@@ -32,18 +32,19 @@
              |
              |-- 结果完整且通过策略
              |      |-- false -> 单意图业务流程
-             |      `-- true  -> DAG Planner
+             |      `-- true  -> DAG Planner（独立重模型）
              |
              `-- 结果异常/低置信度/候选冲突 -> 第三层
                     |
                     v
 第三层：RouterFallbackAdapter
         重新返回 is_composite + intent
-             |-- 合法 -> 单意图流程或 DAG Planner
+             |-- 合法且 false -> 单意图业务流程
+             |-- 合法且 true  -> DAG Planner（独立重模型）
              `-- 失败 -> out_of_scope
 ```
 
-第二层是正常主路径，第三层是可靠性兜底。DAG 不是第三层；DAG 是在复合状态已经确认后，对多个后端任务进行拆解和执行的后续阶段。
+第二层是正常主路径，第三层是可靠性兜底。第三层重模型只负责分类纠错，不生成执行计划。DAG Planner 是复合状态确认后的独立重模型调用，负责将原始请求转换为可校验、可执行的任务图。
 
 ## 3. 第一层精准意图规则
 
@@ -202,7 +203,6 @@ rule_version: local-exact-v1
 normalized_query: 规范化文本
 is_composite: false
 complexity_confidence: 1.0
-plan: null
 ```
 
 `confidence=1.0` 和 `complexity_confidence=1.0` 表示确定性规则命中，不代表统计模型概率。只有满足单意图准入规则的文案才能进入本地表，因此本地命中固定返回 `is_composite=false`。
@@ -343,7 +343,7 @@ decision_model_error
 
 如果第三层仍失败，最终结果为 `intent=out_of_scope`，并记录第三层失败原因，防止错误结果继续进入单意图或 DAG 流程。
 
-## 6. 统一返回对象
+## 6. 意图识别返回对象
 
 项目内部统一使用 `IntentDecision`：
 
@@ -359,7 +359,6 @@ IntentDecision(
     trace_id="trace-001",
     is_composite=True,
     complexity_confidence=0.94,
-    plan=None,
 )
 ```
 
@@ -374,68 +373,119 @@ IntentDecision(
 | `scores` | 主意图候选分数，用于分差判断和审计 |
 | `source` | `local_exact_rule`、`decision_model`、`router_fallback` 或 `fallback` |
 | `fallback_reason` | 记录为什么进入下一层 |
-| `plan` | 可选 DAG 计划；意图识别阶段可以为空 |
 | `rule_version` | 第一层命中时记录规则版本，模型层结果为空 |
 | `normalized_query` | 第一层命中时记录规范化文本，供审计定位 |
 
+`IntentDecision` 不包含 `plan`。意图识别层只回答“请求是什么、是否复合、下一步走哪条路径”，不负责决定工具、参数和依赖关系。
+
 ## 7. 简单请求与复合请求
 
-简单请求不创建 DAG 计划：
+简单请求返回 `IntentDecision` 后直接进入单意图业务流程：
 
 ```json
 {
   "is_composite": false,
   "intent": "order",
   "confidence": 0.91,
-  "source": "decision_model",
-  "plan": null
+  "source": "decision_model"
 }
 ```
 
-复合请求使用同一个外层结果，但增加 DAG 计划：
+复合请求在意图识别阶段仍然只返回 `IntentDecision`：
 
 ```json
 {
   "is_composite": true,
   "intent": "restaurant_recommendation",
   "confidence": 0.88,
-  "source": "decision_model",
-  "plan": {
-    "plan_id": "plan-001",
-    "tasks": [
-      {
-        "task_id": "search_restaurants",
-        "intent": "restaurant_recommendation",
-        "tool": "restaurant_search_api",
-        "depends_on": [],
-        "status": "pending"
-      },
-      {
-        "task_id": "query_reviews",
-        "intent": "review_query",
-        "tool": "restaurant_review_api",
-        "depends_on": ["search_restaurants"],
-        "status": "pending"
-      },
-      {
-        "task_id": "query_coupon",
-        "intent": "coupon",
-        "tool": "coupon_api",
-        "depends_on": ["search_restaurants"],
-        "status": "pending"
-      }
-    ]
-  }
+  "source": "decision_model"
 }
 ```
 
-意图识别返回的是“如何路由”，DAG 执行器返回的是“任务执行结果”：
+路由器看到 `is_composite=true` 后，将原始用户请求和 `IntentDecision` 交给 DAG Planner。Planner 生成独立的 `DAGPlan`，执行器再返回 `DAGExecutionResult`：
 
 ```text
 IntentDecision -> DAG Planner -> DAG Executor -> DAGExecutionResult
 ```
 
-## 8. LangGraph 状态变化
+## 8. DAG Planner 重模型
+
+### 8.1 职责边界
+
+DAG Planner 使用独立重模型，只在 `is_composite=true` 时调用。它负责：
+
+- 从原始请求中拆出多个可执行子任务。
+- 将子任务映射到工具白名单中的后端能力。
+- 生成符合工具 Schema 的结构化参数。
+- 建立子任务之间的依赖关系。
+- 标记可以并行执行的无依赖任务。
+
+DAG Planner 不重新决定请求是否复合，也不覆盖意图层已经确认的主意图。第三层 `RouterFallbackAdapter` 与 DAG Planner 可以使用同一基础大模型服务，但必须使用不同提示词、输出 Schema、适配器和审计来源。
+
+### 8.2 规划输入
+
+```python
+DAGPlanningRequest(
+    query="推荐附近的川菜馆，比较评分后查询第一名的优惠券",
+    primary_intent="restaurant_recommendation",
+    trace_id="trace-001",
+    allowed_tools=(...),
+)
+```
+
+Planner 必须接收当前工具注册表及其参数 Schema，不能根据模型记忆虚构后端接口。
+
+### 8.3 规划输出
+
+```json
+{
+  "plan_id": "plan-001",
+  "planner_model": "heavy-planner-model",
+  "planner_version": "dag-planner-v1",
+  "tasks": [
+    {
+      "task_id": "search_restaurants",
+      "intent": "restaurant_recommendation",
+      "tool": "restaurant_search_api",
+      "arguments": {"category": "川菜"},
+      "depends_on": []
+    },
+    {
+      "task_id": "query_reviews",
+      "intent": "review_query",
+      "tool": "restaurant_review_api",
+      "arguments": {"restaurant_id": "${search_restaurants.top_ids}"},
+      "depends_on": ["search_restaurants"]
+    },
+    {
+      "task_id": "query_coupon",
+      "intent": "coupon",
+      "tool": "coupon_api",
+      "arguments": {"restaurant_id": "${query_reviews.top_restaurant_id}"},
+      "depends_on": ["query_reviews"]
+    }
+  ]
+}
+```
+
+`DAGPlan` 是 Planner 的独立返回对象，不属于 `IntentDecision`。
+
+### 8.4 执行前校验
+
+重模型输出不能直接执行。计划校验器必须检查：
+
+- `plan_id` 和所有 `task_id` 唯一。
+- 工具名称存在于服务端工具白名单。
+- 参数符合对应工具的 JSON Schema。
+- `depends_on` 只引用计划中存在的节点。
+- 依赖图无环。
+- 节点数量不超过配置上限，首版建议最多 8 个。
+- 模型不能直接生成 URL、SQL、Shell 命令或任意代码作为工具。
+- 写操作、退款、投诉提交等高风险动作必须插入用户确认节点。
+
+校验失败时不得执行部分计划。系统记录 `plan_validation_error`，可以重新规划一次；再次失败则转入澄清或受控失败响应，不能直接把规划失败归为 `out_of_scope`。
+
+## 9. LangGraph 状态变化
 
 `QueryState` 新增：
 
@@ -444,17 +494,25 @@ is_composite: NotRequired[bool]
 complexity_confidence: NotRequired[float]
 execution_mode: NotRequired[str]
 dag_plan: NotRequired[dict]
+dag_plan_id: NotRequired[str]
+dag_planner_version: NotRequired[str]
+dag_execution_result: NotRequired[dict]
 ```
 
 路由节点写入：
 
 - `execution_mode="single_intent"`：进入已有单意图流程。
-- `execution_mode="dag"`：标记为复合任务，后续由 DAG Planner/Executor 消费。
-- `dag_plan`：存在已生成计划时写入普通字典，便于 LangGraph checkpoint 序列化。
+- `execution_mode="dag"`：标记为复合任务并路由到 `dag_planner_node`。
 
-当前旧业务子图仍作为兼容入口；复合请求已经通过状态字段标记为 DAG 模式，后续 DAG 执行器应优先读取 `execution_mode` 和 `dag_plan`。
+`dag_planner_node` 在计划通过校验后写入：
 
-## 9. DAG 与后端工具调用
+- `dag_plan`：经过校验的普通字典，便于 LangGraph checkpoint 序列化。
+- `dag_plan_id`：用于规划、执行和审计关联。
+- `dag_planner_version`：用于回放和版本回滚。
+
+`dag_executor_node` 只能读取已通过校验的 `dag_plan`，并将最终结果写入 `dag_execution_result`。意图路由节点不得创建或写入计划内容。
+
+## 10. DAG 与后端工具调用
 
 DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一定都是接口调用：
 
@@ -466,9 +524,9 @@ DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一�
 - 结果汇总节点。
 - 最终自然语言生成节点。
 
-有依赖的节点串行执行，没有依赖的节点可以并行执行。DAG Planner 决定节点和依赖，DAG Executor 负责实际调用工具并记录每个节点状态。
+有依赖的节点串行执行，没有依赖的节点可以并行执行。DAG Planner 决定节点和依赖，计划校验器建立执行边界，DAG Executor 负责实际调用工具并记录每个节点状态。
 
-## 10. 实验依据
+## 11. 实验依据
 
 复合请求实验使用 120 条数据：简单请求 60 条，复合请求 60 条。
 
@@ -481,14 +539,14 @@ DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一�
 | P95 | 1521 ms | 3355 ms |
 | 平均 API 调用次数 | 1 | 2 |
 
-实验只证明第二层请求组织方式的选择：一次多问题请求没有降低准确率，但减少了延迟和成本。第三层的价值来自失败兜底，不属于这组并发对照实验的变量。
+实验只证明第二层请求组织方式的选择：一次多问题请求没有降低准确率，但减少了延迟和成本。它没有验证 DAG Planner 的拆解质量。第三层分类兜底和 DAG 规划都不属于这组并发对照实验的变量，后续必须为 Planner 单独建立任务完整率、依赖正确率、工具选择准确率和计划可执行率评测。
 
-## 11. 文件职责与实现边界
+## 12. 文件职责与实现边界
 
 | 文件 | 职责 |
 |---|---|
 | `config/local_exact_intents.yaml` | 计划新增；保存第一层人工审核整句和规范化版本 |
-| `intent/models.py` | 定义 `ModelDecision`、`IntentDecision`、`DAGPlan` 和 `DAGTask` |
+| `intent/models.py` | 定义 `ModelDecision` 和不含执行计划的 `IntentDecision` |
 | `intent/local_exact_template_loader.py` | 计划新增；校验本地规则配置、版本和规范化冲突 |
 | `intent/local_rules.py` | 计划重构；执行有限规范化和只读哈希表整句查询 |
 | `intent/decision_model_adapter.py` | 一次读取 `is_composite + intent` |
@@ -498,5 +556,13 @@ DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一�
 | `states/QueryState.py` | 保存复杂度和 DAG 执行信息 |
 | `config/intent_templates.yaml` | 保存意图定义和模型提示词 |
 | `tests/compare_compound_intent_requests.py` | 验证一次多问题请求与并发请求 |
+| `dag/models.py` | 计划新增；定义 `DAGPlanningRequest`、`DAGPlan`、`DAGTask` 和执行结果 |
+| `dag/planner.py` | 计划新增；调用独立重模型生成结构化计划 |
+| `dag/validator.py` | 计划新增；校验工具、参数、依赖和无环约束 |
+| `dag/executor.py` | 计划新增；按依赖顺序串行或并行调用后端工具 |
+| `node/base_node/dagPlannerNode.py` | 计划新增；接收复合路由结果并写入已校验计划 |
+| `node/base_node/dagExecutorNode.py` | 计划新增；执行 DAG 并写入节点结果 |
 
-当前代码已完成统一结果契约、第二层双问题请求、第三层完整字段校验和 LangGraph 状态传递。第一层精准整句规则是本文新增的目标设计，`local_exact_intents.yaml`、加载器、分类器重构和影子运行尚未实现。DAG 计划对象已经可以被返回和序列化，但具体 Planner、Executor 以及餐厅搜索、评价、优惠券等后端工具节点仍应在业务接口明确后独立实现。
+当前代码已完成第二层双问题请求、第三层完整字段校验和基础 LangGraph 状态传递，但 `IntentDecision` 目前仍暂时包含 `plan` 字段。按本文目标设计，后续实现时应删除该字段，并将 `DAGPlan` 移入独立 DAG 模块。
+
+第一层精准整句规则、独立 DAG Planner、计划校验器、Executor 以及餐厅搜索、评价、优惠券等工具节点尚未实现。实现顺序应先完成第一层规则重构，再拆分 `IntentDecision` 与 `DAGPlan`，最后接入 Planner、Validator 和 Executor。
