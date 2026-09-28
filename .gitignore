@@ -54,6 +54,7 @@ checkpoints/
 .coverage
 htmlcov/
 .pytest_cache/
+.pytest-*/
 
 # Jupyter Notebook
 .ipynb_checkpoints
