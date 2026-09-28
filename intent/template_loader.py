@@ -61,23 +61,31 @@ def _load_intents(raw: Any) -> tuple[IntentDefinition, ...]:
             raise ValueError(f"意图名称重复：{name}")
         if name not in INTENT_NAMES:
             raise ValueError(f"未知意图：{name}")
-        description = _required_text(item, "description")
-        positive = _examples(item, "positive_examples")
-        negative = _examples(item, "negative_examples")
         names.append(name)
-        definitions.append(IntentDefinition(name, description, positive, negative))
 
     if set(names) != set(INTENT_NAMES):
         raise ValueError("intents 必须完整覆盖 12 个意图")
-    if len(definitions) != len(INTENT_NAMES):
+    if len(names) != len(INTENT_NAMES):
         raise ValueError(f"intents 必须包含 {len(INTENT_NAMES)} 个意图")
+
+    for item in raw:
+        name = item["name"]
+        description = _required_text(item, "description")
+        positive = _examples(item, "positive_examples", minimum=6)
+        negative = _examples(item, "negative_examples", minimum=3)
+        boundary = _examples(item, "boundary_examples", minimum=2)
+        definitions.append(IntentDefinition(name, description, positive, negative, boundary))
     return tuple(definitions)
 
 
-def _examples(data: dict[str, Any], key: str) -> tuple[str, ...]:
+def _examples(data: dict[str, Any], key: str, minimum: int) -> tuple[str, ...]:
     values = data.get(key)
-    if not isinstance(values, list) or not values or not all(isinstance(x, str) and x.strip() for x in values):
-        raise ValueError(f"意图缺少有效的 {key}")
+    if (
+        not isinstance(values, list)
+        or len(values) < minimum
+        or not all(isinstance(x, str) and x.strip() for x in values)
+    ):
+        raise ValueError(f"意图的 {key} 至少需要 {minimum} 条有效样例")
     return tuple(value.strip() for value in values)
 
 

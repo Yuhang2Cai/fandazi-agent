@@ -7,52 +7,64 @@ thresholds:
 intents:
   - name: greeting
     description: 纯问候、助手身份和能力介绍，不包含业务请求
-    positive_examples: ["你好", "你是谁"]
-    negative_examples: ["你好，帮我找附近的火锅店"]
+    positive_examples: ["你好", "您好", "你好呀", "哈喽", "早上好", "你是谁"]
+    negative_examples: ["帮我找附近的火锅店", "我的订单到哪了", "我想申请退款"]
+    boundary_examples: ["你好，帮我推荐一家川菜馆", "嗨，帮我查一下订单"]
   - name: chitchat
     description: 与美食平台业务无关的普通闲聊
-    positive_examples: ["今天心情不好", "给我讲个笑话"]
-    negative_examples: ["今天有什么好吃的"]
+    positive_examples: ["今天心情不好", "给我讲个笑话", "随便聊聊", "讲个故事吧", "我现在很无聊", "今天天气怎么样"]
+    negative_examples: ["今天有什么好吃的", "帮我查昨天的订单", "优惠券怎么使用"]
+    boundary_examples: ["你好，今天心情不好", "陪我聊聊附近有什么美食"]
   - name: restaurant_recommendation
     description: 按位置、场景、菜系或预算寻找餐厅
-    positive_examples: ["推荐附近适合约会的川菜馆"]
-    negative_examples: ["推荐一道川菜"]
+    positive_examples: ["推荐附近适合约会的川菜馆", "帮我找一家火锅店", "附近有什么好吃的餐厅", "人均一百元有哪些餐厅", "适合聚餐的餐厅推荐", "帮我找评分高的日料店"]
+    negative_examples: ["推荐一道川菜", "这家店几点关门", "这家店评分怎么样"]
+    boundary_examples: ["今天有什么推荐的美食", "我想吃麻婆豆腐，去哪家店好"]
   - name: dish_recommendation
     description: 推荐具体菜品、套餐或饮食选择
-    positive_examples: ["今天晚饭吃什么菜"]
-    negative_examples: ["附近哪家餐厅好"]
+    positive_examples: ["今天晚饭吃什么菜", "推荐一道下饭菜", "有什么好吃的面条", "想吃低脂餐，有什么推荐", "两个人点什么菜合适", "推荐几道川菜"]
+    negative_examples: ["附近哪家餐厅好", "这家店的菜单在哪里", "这道菜多少钱"]
+    boundary_examples: ["附近有什么好吃的", "帮我推荐一家有牛肉面的店"]
   - name: restaurant_info
     description: 查询指定餐厅的营业时间、地址、电话、人均或设施
-    positive_examples: ["这家店几点关门"]
-    negative_examples: ["这家店评价怎么样"]
+    positive_examples: ["这家店几点关门", "餐厅地址在哪里", "这家店电话多少", "人均消费大概多少钱", "店里有包间吗", "这家餐厅支持停车吗"]
+    negative_examples: ["这家店评价怎么样", "附近有什么餐厅", "这家店有什么优惠券"]
+    boundary_examples: ["这家店评分多少，几点关门", "菜单上宫保鸡丁多少钱"]
   - name: review_query
     description: 查询餐厅或菜品的评分、评价和口碑
-    positive_examples: ["这家店评分多少"]
-    negative_examples: ["这家店地址在哪"]
+    positive_examples: ["这家店评分多少", "这家餐厅口碑怎么样", "大家对这家店评价好吗", "有没有真实食客评价", "这家店值得去吗", "这道菜好评多不多"]
+    negative_examples: ["这家店地址在哪", "这家店几点营业", "帮我找一家评分高的餐厅"]
+    boundary_examples: ["评分高的餐厅推荐", "这家店人均多少钱，评价怎么样"]
   - name: order
     description: 查询或操作订单、配送状态和收货信息
-    positive_examples: ["我的订单到哪了"]
-    negative_examples: ["订单里的菜洒了怎么退款"]
+    positive_examples: ["我的订单到哪了", "帮我查昨天的订单", "订单为什么还没送到", "配送员到哪里了", "订单可以取消吗", "我想修改收货地址"]
+    negative_examples: ["订单里的菜洒了怎么退款", "我要投诉骑手", "优惠券怎么用"]
+    boundary_examples: ["订单还没送到我想退款", "订单状态显示已送达但我没收到"]
   - name: coupon
     description: 团购、优惠券、优惠活动、会员和积分
-    positive_examples: ["优惠券怎么使用"]
-    negative_examples: ["平台退款规则是什么"]
+    positive_examples: ["优惠券怎么使用", "现在有什么满减活动", "这家店支持团购吗", "会员积分怎么兑换", "哪里可以领优惠券", "新人有什么优惠"]
+    negative_examples: ["平台退款规则是什么", "我的订单到哪了", "我要投诉商家"]
+    boundary_examples: ["优惠券用不了怎么办", "这笔订单能不能退优惠券"]
   - name: refund_after_sale
     description: 退款、缺漏餐、餐损和其他订单售后处理
-    positive_examples: ["外卖洒了怎么退款"]
-    negative_examples: ["我要投诉商家态度差"]
+    positive_examples: ["外卖洒了怎么退款", "我要申请退款", "餐品少了一份怎么办", "收到的餐品坏了", "订单如何申请售后", "商家做错菜怎么处理"]
+    negative_examples: ["我要投诉商家态度差", "我的订单到哪了", "平台退款规则是什么"]
+    boundary_examples: ["商家拒绝退款怎么办", "餐品质量有问题我想投诉并退款"]
   - name: complaint
     description: 对商家、骑手或平台发起投诉和追责
-    positive_examples: ["我要投诉骑手态度差"]
-    negative_examples: ["餐少了一份怎么退款"]
+    positive_examples: ["我要投诉骑手态度差", "怎么投诉这家商户", "我要投诉平台客服", "商家服务态度很差", "骑手没有送到家我想投诉", "投诉配送超时"]
+    negative_examples: ["餐少了一份怎么退款", "订单预计多久送到", "优惠券怎么使用"]
+    boundary_examples: ["餐品洒了我想投诉", "商家拒绝退款我要投诉"]
   - name: faq
     description: 平台规则、功能说明和通用使用帮助
-    positive_examples: ["平台支持开发票吗"]
-    negative_examples: ["我的发票开好了吗"]
+    positive_examples: ["平台支持开发票吗", "怎么修改账号信息", "配送费是怎么计算的", "平台的配送范围是什么", "如何联系在线客服", "外卖平台有哪些服务"]
+    negative_examples: ["我的发票开好了吗", "我的订单到哪了", "现在有什么优惠券"]
+    boundary_examples: ["这笔订单可以开发票吗", "退款规则是什么，帮我申请退款"]
   - name: out_of_scope
     description: 无法归入以上意图或不属于平台能力范围
-    positive_examples: ["帮我修电脑"]
-    negative_examples: ["推荐一家电脑城附近的餐厅"]
+    positive_examples: ["帮我修电脑", "写一首诗给我", "解释一下量子力学", "帮我制定学习计划", "现在几点了", "帮我翻译这句话"]
+    negative_examples: ["推荐一家电脑城附近的餐厅", "今天心情不好", "平台支持开发票吗"]
+    boundary_examples: ["帮我找电脑城附近的餐厅", "天气这么热适合吃什么"]
 
 models:
   decision:

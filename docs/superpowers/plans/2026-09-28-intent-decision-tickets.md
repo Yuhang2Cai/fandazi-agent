@@ -127,6 +127,15 @@ class ModelDecision:
 
 
 @dataclass(frozen=True)
+class IntentDefinition:
+    name: str
+    description: str
+    positive_examples: tuple[str, ...]
+    negative_examples: tuple[str, ...]
+    boundary_examples: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class IntentDecision:
     intent: IntentName
     confidence: float
@@ -153,6 +162,7 @@ intents:
     description: 纯问候、助手身份和能力介绍，不包含业务请求
     positive_examples: ["你好", "你是谁"]
     negative_examples: ["你好，帮我找附近的火锅店"]
+    boundary_examples: ["你好，帮我推荐一家川菜馆", "嗨，帮我查一下订单"]
   - name: chitchat
     description: 与美食平台业务无关的普通闲聊
     positive_examples: ["今天心情不好", "给我讲个笑话"]
@@ -204,7 +214,7 @@ models:
     system_prompt: "从给定的 12 个意图中选择唯一最匹配项，并输出 JSON。"
 ```
 
-加载器必须检查意图集合与 `IntentName` 完全相等，并校验阈值在 `[0, 1]` 内。
+加载器必须检查意图集合与 `IntentName` 完全相等，并校验阈值在 `[0, 1]` 内。每个意图必须至少包含 6 个正例、3 个反例和 2 个边界例，边界例会被渲染进模型提示词。
 
 - [ ] **Step 6: 运行测试并提交**
 

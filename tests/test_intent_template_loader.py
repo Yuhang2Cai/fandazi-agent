@@ -17,6 +17,9 @@ def test_project_template_contains_all_intents():
     assert template.thresholds.margin == 0.10
     assert template.models["decision"].instructions
     assert template.models["fallback"].system_prompt
+    assert all(len(item.positive_examples) >= 6 for item in template.intents)
+    assert all(len(item.negative_examples) >= 3 for item in template.intents)
+    assert all(len(item.boundary_examples) >= 2 for item in template.intents)
 
 
 def test_loader_rejects_missing_intent(tmp_path):

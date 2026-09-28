@@ -45,6 +45,7 @@ class IntentDefinition:
     description: str
     positive_examples: tuple[str, ...]
     negative_examples: tuple[str, ...]
+    boundary_examples: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -66,6 +67,7 @@ class IntentTemplate:
             item.name: (
                 f"{item.description}。正例：{'；'.join(item.positive_examples)}。"
                 f"反例：{'；'.join(item.negative_examples)}。"
+                f"边界例：{'；'.join(item.boundary_examples)}。"
             )
             for item in self.intents
         }
