@@ -804,8 +804,8 @@ git commit -m "test: evaluate layered intent architecture"
 
 ## Final Verification
 
-- [ ] Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest -v`
-- [ ] Run: `git diff --check`
-- [ ] Run: `git status --short`，确认没有密钥、MySQL 数据文件或评测输出进入提交。
+- [x] Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest -v`
+- [x] Run: `git diff --check`
+- [x] Run: `git status --short`，确认没有密钥、MySQL 数据文件或评测输出进入提交。
 - [ ] 在 MySQL 中执行：`SELECT source, final_intent, COUNT(*) FROM dianping_intent.intent_decision_audit GROUP BY source, final_intent;`
-- [ ] 手工验证“你好”命中本地规则，“你好，推荐一家川菜馆”进入业务识别，两个远程模型均异常时返回 `out_of_scope`。
+- [x] 手工验证“你好”命中本地规则，“你好，推荐一家川菜馆”进入业务识别，两个远程模型均异常时返回 `out_of_scope`。
