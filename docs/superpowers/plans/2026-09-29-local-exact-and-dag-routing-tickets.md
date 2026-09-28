@@ -169,35 +169,35 @@ def normalize_for_exact_match(query: str) -> CleaningResult:
     """按固定顺序清洗输入；无法证明语义不变时设置有损标记。"""
 ```
 
-- [ ] **Step 1: 编写无损清洗测试**
+- [x] **Step 1: 编写无损清洗测试**
 
 覆盖 `NFKC`、英文小写、连续标点、空格、换行、emoji、安全展示型 HTML、首尾 `~~~`/`***` 和句尾语气标点，断言标准文本及 `cleaning_events`。
 
-- [ ] **Step 2: 编写有损短路测试**
+- [x] **Step 2: 编写有损短路测试**
 
 覆盖合法 URL、短链、带属性或脚本的 HTML、未闭合标签、正文内部星号/波浪线、混淆 URL、清洗后为空，断言 `lossy_cleanup is True`。
 
-- [ ] **Step 3: 运行测试并确认失败**
+- [x] **Step 3: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_text_cleaner.py -v`
 
 Expected: FAIL，清洗模块尚不存在。
 
-- [ ] **Step 4: 实现固定顺序清洗流水线**
+- [x] **Step 4: 实现固定顺序清洗流水线**
 
 使用 `unicodedata.normalize`、`html.parser.HTMLParser` 和 `urllib.parse.urlparse` 等结构化能力；仅对格式明确的展示噪声清洗。不得用一个宽泛正则同时删除 emoji、HTML、URL 和业务字符。
 
-- [ ] **Step 5: 记录稳定清洗事件**
+- [x] **Step 5: 记录稳定清洗事件**
 
 事件名称固定为 `normalized_nfkc`、`removed_control_whitespace`、`stripped_safe_html`、`removed_invalid_url_noise`、`removed_emoji`、`collapsed_punctuation`、`removed_edge_decorations`、`lowercased_ascii`、`collapsed_whitespace`、`trimmed_terminal_punctuation`；同一事件每次请求最多记录一次。
 
-- [ ] **Step 6: 运行测试**
+- [x] **Step 6: 运行测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_text_cleaner.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 7: 提交 T02**
+- [x] **Step 7: 提交 T02**
 
 Run: `git add intent/local_text_cleaner.py tests/test_local_text_cleaner.py && git commit -m "feat: add safe local intent text normalization"`
 
