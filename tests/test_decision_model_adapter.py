@@ -2,7 +2,11 @@ from pathlib import Path
 
 import pytest
 
-from intent.decision_model_adapter import DecisionModelAdapter, InvalidModelOutput
+from intent.decision_model_adapter import (
+    DecisionModelAdapter,
+    InvalidModelOutput,
+    build_decision_state,
+)
 from intent.template_loader import load_intent_template
 
 
@@ -60,7 +64,17 @@ def test_adapter_reads_choice_answer_attributes(intent_template):
     assert result.confidence == 0.88
     assert result.scores["coupon"] == 0.88
     assert client.calls[0]["model"] == "decision-model-preview"
-    assert client.calls[0]["state"] == "有什么优惠券"
+    assert "大众点评类美食 APP" in client.calls[0]["state"]
+    assert "有什么优惠券" in client.calls[0]["state"]
+
+
+def test_decision_state_prioritizes_business_request_after_greeting():
+    """结构化 state 必须明确礼貌开场不能覆盖后续业务请求。"""
+    state = build_decision_state("你好，帮我推荐一家川菜馆")
+
+    assert "礼貌性开场" in state
+    assert "必须按后面的真实业务请求分类" in state
+    assert state.endswith("你好，帮我推荐一家川菜馆")
 
 
 def test_adapter_rejects_unknown_intent(intent_template):

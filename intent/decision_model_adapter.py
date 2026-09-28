@@ -8,6 +8,18 @@ class InvalidModelOutput(ValueError):
     """表示决策模型返回了无法安全进入路由流程的结果。"""
 
 
+def build_decision_state(query: str) -> str:
+    """为决策模型补充美食 APP 背景和本次用户输入。"""
+    # 稳定的分类背景放在 state 前部，让模型先理解任务再解释用户短句。
+    return (
+        "应用背景：你正在为大众点评类美食 APP 进行用户意图识别。\n"
+        "当前任务：识别用户当前消息的主要真实需求，并从给定的 12 个意图中选择一个。\n"
+        "特别注意：问候语只是礼貌性开场时，不要将其判为 greeting；"
+        "如果问候后包含推荐餐厅、查询订单、退款等业务请求，必须按后面的真实业务请求分类。\n"
+        f"用户当前输入：\n{query}"
+    )
+
+
 class DecisionModelAdapter:
     """把 TypeSafe SDK 的决策模型响应转换为统一的 ModelDecision。"""
 
@@ -21,7 +33,7 @@ class DecisionModelAdapter:
         # 模板负责提供 12 类意图和边界示例，适配器只负责填入本次用户输入。
         result = self._client.system_one(
             model="decision-model-preview",
-            state=query,
+            state=build_decision_state(query),
             questions={"intent": self._template.to_choice_question()},
         )
 
