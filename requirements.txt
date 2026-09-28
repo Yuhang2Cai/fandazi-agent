@@ -1,0 +1,4 @@
+PyYAML==6.0.3
+SQLAlchemy==2.0.54
+PyMySQL>=1.1,<2
+pytest>=8,<9

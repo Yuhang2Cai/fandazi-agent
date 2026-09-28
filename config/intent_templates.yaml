@@ -1,0 +1,65 @@
+version: intent-v1
+
+thresholds:
+  confidence: 0.70
+  margin: 0.10
+
+intents:
+  - name: greeting
+    description: 纯问候、助手身份和能力介绍，不包含业务请求
+    positive_examples: ["你好", "你是谁"]
+    negative_examples: ["你好，帮我找附近的火锅店"]
+  - name: chitchat
+    description: 与美食平台业务无关的普通闲聊
+    positive_examples: ["今天心情不好", "给我讲个笑话"]
+    negative_examples: ["今天有什么好吃的"]
+  - name: restaurant_recommendation
+    description: 按位置、场景、菜系或预算寻找餐厅
+    positive_examples: ["推荐附近适合约会的川菜馆"]
+    negative_examples: ["推荐一道川菜"]
+  - name: dish_recommendation
+    description: 推荐具体菜品、套餐或饮食选择
+    positive_examples: ["今天晚饭吃什么菜"]
+    negative_examples: ["附近哪家餐厅好"]
+  - name: restaurant_info
+    description: 查询指定餐厅的营业时间、地址、电话、人均或设施
+    positive_examples: ["这家店几点关门"]
+    negative_examples: ["这家店评价怎么样"]
+  - name: review_query
+    description: 查询餐厅或菜品的评分、评价和口碑
+    positive_examples: ["这家店评分多少"]
+    negative_examples: ["这家店地址在哪"]
+  - name: order
+    description: 查询或操作订单、配送状态和收货信息
+    positive_examples: ["我的订单到哪了"]
+    negative_examples: ["订单里的菜洒了怎么退款"]
+  - name: coupon
+    description: 团购、优惠券、优惠活动、会员和积分
+    positive_examples: ["优惠券怎么使用"]
+    negative_examples: ["平台退款规则是什么"]
+  - name: refund_after_sale
+    description: 退款、缺漏餐、餐损和其他订单售后处理
+    positive_examples: ["外卖洒了怎么退款"]
+    negative_examples: ["我要投诉商家态度差"]
+  - name: complaint
+    description: 对商家、骑手或平台发起投诉和追责
+    positive_examples: ["我要投诉骑手态度差"]
+    negative_examples: ["餐少了一份怎么退款"]
+  - name: faq
+    description: 平台规则、功能说明和通用使用帮助
+    positive_examples: ["平台支持开发票吗"]
+    negative_examples: ["我的发票开好了吗"]
+  - name: out_of_scope
+    description: 无法归入以上意图或不属于平台能力范围
+    positive_examples: ["帮我修电脑"]
+    negative_examples: ["推荐一家电脑城附近的餐厅"]
+
+models:
+  decision:
+    instructions: >-
+      你是大众点评类美食 APP 的意图分类器。只能从给定的 12 个意图中选择一个。
+      同时包含问候和明确业务请求时，优先选择业务意图。只返回结构化选择结果。
+  fallback:
+    system_prompt: >-
+      你是大众点评类美食 APP 的细粒度意图兜底分类器。
+      只能从给定的 12 个意图中选择一个，并严格返回 JSON，禁止输出解释或 Markdown。
