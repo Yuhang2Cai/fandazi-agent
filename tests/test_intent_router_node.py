@@ -60,6 +60,27 @@ def test_chat_route_adds_human_message():
     assert command.update["messages"] == [HumanMessage(content="今天心情不好")]
 
 
+def test_composite_route_only_marks_dag_mode_without_creating_plan():
+    """复合请求只写入 DAG 模式标记，防止意图节点越权生成执行计划。"""
+    decision = IntentDecision(
+        intent="restaurant_recommendation",
+        confidence=0.88,
+        scores={"restaurant_recommendation": 0.88},
+        source="decision_model",
+        fallback_reason=None,
+        template_version="intent-v1",
+        latency_ms=12,
+        trace_id="trace-router-composite-001",
+        is_composite=True,
+        complexity_confidence=0.92,
+    )
+
+    command = command_from_decision(decision, "推荐餐厅，再查一下评价")
+
+    assert command.update["execution_mode"] == "dag"
+    assert "dag_plan" not in command.update
+
+
 def test_router_node_uses_orchestrator_result(monkeypatch):
     """路由节点应消费编排器结果，并把细粒度元数据写入状态更新。"""
     decision = sample_decision("order")

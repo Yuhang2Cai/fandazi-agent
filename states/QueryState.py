@@ -10,7 +10,7 @@ class QueryState(TypedDict):
     context: Annotated[str, operator.add]          # 上下文
     current_intent: int      # 当前意图 (如: 0: ChatNode, 1: Agent_as_tool, 2: FixedResponseNode)
     next_node: str           # 下一个节点名称
-    # 以下字段由新的细粒度意图路由节点写入，使用 NotRequired 保持旧状态构造兼容。
+    # 以下字段由细粒度意图路由节点写入，使用 NotRequired 保持旧状态构造兼容。
     fine_intent: NotRequired[str]
     intent_confidence: NotRequired[float]
     intent_source: NotRequired[str]
@@ -20,4 +20,9 @@ class QueryState(TypedDict):
     is_composite: NotRequired[bool]
     complexity_confidence: NotRequired[float]
     execution_mode: NotRequired[str]
+    # 下面的计划字段只供后续 DAG 节点使用，意图路由节点不得提前创建计划。
     dag_plan: NotRequired[dict]
+    dag_plan_id: NotRequired[str]
+    dag_planner_version: NotRequired[str]
+    dag_execution_result: NotRequired[dict]
+    dag_error: NotRequired[str]

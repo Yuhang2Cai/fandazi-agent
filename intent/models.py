@@ -94,25 +94,6 @@ class IntentTemplate:
 
 
 @dataclass(frozen=True)
-class DAGTask:
-    """描述一个等待 DAG 执行器处理的后端任务节点。"""
-
-    task_id: str
-    intent: str
-    tool: str
-    depends_on: tuple[str, ...] = ()
-    status: str = "pending"
-
-
-@dataclass(frozen=True)
-class DAGPlan:
-    """描述复合请求的任务计划；计划由后续 DAG 规划器补全。"""
-
-    plan_id: str
-    tasks: tuple[DAGTask, ...] = ()
-
-
-@dataclass(frozen=True)
 class ModelDecision:
     intent: IntentName
     confidence: float
@@ -120,7 +101,6 @@ class ModelDecision:
     # 第二层和第三层必须同时返回复杂度，避免只得到 intent 却无法决定是否进入 DAG。
     is_composite: bool = False
     complexity_confidence: float = 1.0
-    plan: DAGPlan | None = None
 
 
 @dataclass(frozen=True)
@@ -134,7 +114,6 @@ class IntentDecision:
     latency_ms: int
     trace_id: str
     audit_error: str | None = None
-    # 统一对外契约：简单请求为 False，复合请求为 True，并可携带待执行的 DAG 计划。
+    # 统一对外契约：简单请求为 False，复合请求为 True；执行计划由独立 DAG 模块负责。
     is_composite: bool = False
     complexity_confidence: float = 1.0
-    plan: DAGPlan | None = None

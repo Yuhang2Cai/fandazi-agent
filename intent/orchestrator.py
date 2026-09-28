@@ -191,7 +191,6 @@ class IntentDecisionOrchestrator:
             trace_id=trace_id,
             is_composite=result.is_composite,
             complexity_confidence=result.complexity_confidence,
-            plan=result.plan,
         )
 
         try:
