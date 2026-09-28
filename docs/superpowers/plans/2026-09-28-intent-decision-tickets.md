@@ -409,7 +409,7 @@ git commit -m "feat: add decision model intent adapter"
 - Produces: `RouterFallbackAdapter.classify(query: str) -> ModelDecision`。
 - Invariant: 不调用旧 `router_node()`，不接受旧 `0/1/2` 结果，只接受 12 类 JSON 输出。
 
-- [ ] **Step 1: 编写 JSON 解析测试**
+- [x] **Step 1: 编写 JSON 解析测试**
 
 ```python
 import pytest
@@ -429,13 +429,13 @@ def test_fallback_rejects_old_or_invalid_output(content, fake_template):
         RouterFallbackAdapter(FakeChatModel(content), fake_template).classify("查询")
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_router_fallback_adapter.py -v`
 
 Expected: FAIL，原因是适配器尚不存在。
 
-- [ ] **Step 3: 实现细粒度提示词和严格 JSON 解析**
+- [x] **Step 3: 实现细粒度提示词和严格 JSON 解析**
 
 适配器将 YAML 中 12 类定义渲染到提示词，要求返回：
 
@@ -445,7 +445,7 @@ Expected: FAIL，原因是适配器尚不存在。
 
 使用 `json.loads` 解析，拒绝 Markdown 代码块、额外文本、未知意图、缺失字段和 `[0,1]` 以外的数值。网络异常原样抛给编排器记录。
 
-- [ ] **Step 4: 运行测试并提交**
+- [x] **Step 4: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_router_fallback_adapter.py -v`
 
@@ -456,7 +456,7 @@ git add intent/router_fallback_adapter.py tests/test_router_fallback_adapter.py
 git commit -m "feat: add fine grained heavy model fallback"
 ```
 
-**Acceptance:** 第三层能输出 12 类统一契约，并明确拒绝旧三分类结果。
+- [x] **Acceptance:** 第三层能输出 12 类统一契约，并明确拒绝旧三分类结果。
 
 ---
 

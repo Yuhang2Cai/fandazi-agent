@@ -1,0 +1,88 @@
+import json
+from collections.abc import Mapping
+from typing import Any
+
+from intent.models import INTENT_NAMES, IntentTemplate, ModelDecision
+
+
+class InvalidFallbackOutput(ValueError):
+    """表示第三层重型模型返回了无法安全使用的结果。"""
+
+
+class RouterFallbackAdapter:
+    """复用原重型模型，并将其响应转换为 12 类细粒度意图结果。"""
+
+    def __init__(self, llm: Any, template: IntentTemplate):
+        """注入模型客户端和模板，方便使用 fake 模型进行离线测试。"""
+        self._llm = llm
+        self._template = template
+
+    def classify(self, query: str) -> ModelDecision:
+        """调用重型模型并严格解析其 JSON 意图结果。"""
+        # 第三层使用独立提示词，但共享同一份 12 类标签、定义和边界样例。
+        response = self._llm.invoke(self._build_prompt(query))
+        content = getattr(response, "content", response)
+        if not isinstance(content, str) or not content.strip():
+            raise InvalidFallbackOutput("模型响应缺少文本内容")
+
+        # 只接受纯 JSON；拒绝 Markdown 代码块和 JSON 前后的解释文本。
+        stripped = content.strip()
+        if "```" in stripped:
+            raise InvalidFallbackOutput("模型响应不能包含 Markdown 代码块")
+        try:
+            payload = json.loads(stripped)
+        except json.JSONDecodeError as exc:
+            raise InvalidFallbackOutput("模型响应不是合法 JSON") from exc
+        if not isinstance(payload, dict):
+            raise InvalidFallbackOutput("模型响应必须是 JSON 对象")
+
+        # 统一读取三个必需字段，缺字段时直接进入编排器的最终兜底。
+        intent = payload.get("intent")
+        confidence = payload.get("confidence")
+        scores = payload.get("scores")
+        if intent not in INTENT_NAMES:
+            raise InvalidFallbackOutput(f"未知意图：{intent}")
+        if not isinstance(confidence, (int, float)) or isinstance(confidence, bool):
+            raise InvalidFallbackOutput("confidence 必须是数字")
+        if not 0 <= float(confidence) <= 1:
+            raise InvalidFallbackOutput("confidence 必须在 0 到 1 之间")
+        if not isinstance(scores, Mapping) or not scores:
+            raise InvalidFallbackOutput("scores 必须是非空映射")
+
+        # 校验候选标签和分数，保证后续策略可以安全计算最高分和分差。
+        normalized_scores: dict[str, float] = {}
+        for label, score in scores.items():
+            if label not in INTENT_NAMES:
+                raise InvalidFallbackOutput(f"未知候选意图：{label}")
+            if not isinstance(score, (int, float)) or isinstance(score, bool):
+                raise InvalidFallbackOutput(f"候选意图 {label} 的分数不是数字")
+            if not 0 <= float(score) <= 1:
+                raise InvalidFallbackOutput(f"候选意图 {label} 的分数超出范围")
+            normalized_scores[label] = float(score)
+        if intent not in normalized_scores:
+            raise InvalidFallbackOutput("scores 缺少最终意图的分数")
+
+        return ModelDecision(
+            intent=intent,
+            confidence=float(confidence),
+            scores=normalized_scores,
+        )
+
+    def _build_prompt(self, query: str) -> str:
+        """将 YAML 中的兜底提示词、标签定义和用户问题拼成模型输入。"""
+        system_prompt = self._template.models["fallback"].system_prompt
+        if not system_prompt:
+            raise InvalidFallbackOutput("fallback 模型缺少 system_prompt")
+
+        # 使用统一的 choice 目录，避免第二层和第三层出现不同的意图边界。
+        criteria = self._template.to_choice_question()["criteria"]
+        labels = "\n".join(
+            f"- {label}: {criteria[label]}" for label in INTENT_NAMES
+        )
+        return (
+            f"{system_prompt}\n\n"
+            f"可选意图：\n{labels}\n\n"
+            f"用户消息：\n{query}\n\n"
+            "严格输出 JSON："
+            '{"intent":"<intent>","confidence":0.0,"scores":{"<intent>":0.0}}'
+        )
