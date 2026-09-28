@@ -127,3 +127,4 @@ class IntentDecision:
     normalized_query: str | None = None
     cleaning_events: tuple[str, ...] = ()
     lossy_cleanup: bool = False
+    execution_mode: str = "single_intent"

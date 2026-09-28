@@ -1,4 +1,7 @@
 import json
+from pathlib import Path
+
+import pytest
 
 from intent.models import IntentDecision
 from persistence.mysql_audit_repository import MySqlAuditRepository
@@ -32,6 +35,29 @@ def sample_intent_decision() -> IntentDecision:
         template_version="intent-v1",
         latency_ms=120,
         trace_id="trace-001",
+    )
+
+
+def rich_intent_decision(source: str, is_composite: bool) -> IntentDecision:
+    """构造包含本地清洗审计和复合任务字段的完整决策结果。"""
+    return IntentDecision(
+        intent="restaurant_recommendation",
+        confidence=0.93,
+        scores={"restaurant_recommendation": 0.93, "faq": 0.02},
+        source=source,
+        fallback_reason="low_confidence" if source == "router_fallback" else None,
+        template_version="intent-v1",
+        latency_ms=240,
+        trace_id=f"trace-{source}",
+        is_composite=is_composite,
+        complexity_confidence=0.97 if is_composite else 0.99,
+        rule_version="local-exact-v1" if source == "local_rule" else None,
+        normalized_query="推荐附近的西餐厅" if source == "local_rule" else None,
+        cleaning_events=("normalized_nfkc", "trimmed_terminal_punctuation")
+        if source == "local_rule"
+        else (),
+        lossy_cleanup=False,
+        execution_mode="dag" if is_composite else "single_intent",
     )
 
 
@@ -87,3 +113,68 @@ def test_repository_preserves_fallback_metadata():
 
     assert session.last_params["source"] == "router_fallback"
     assert session.last_params["fallback_reason"] == "low_confidence"
+
+
+@pytest.mark.parametrize(
+    ("source", "is_composite"),
+    [("local_rule", False), ("decision_model", False), ("router_fallback", True)],
+)
+def test_repository_serializes_extended_decision_fields(source, is_composite):
+    """本地、第二层和第三层结果都必须参数化写入新增审计字段。"""
+    session = FakeSession()
+
+    MySqlAuditRepository(session).record(
+        rich_intent_decision(source, is_composite),
+        "推荐附近的西餐厅",
+        {},
+    )
+
+    params = session.last_params
+    assert params["is_composite"] is is_composite
+    assert params["complexity_confidence"] == (0.97 if is_composite else 0.99)
+    assert params["execution_mode"] == ("dag" if is_composite else "single_intent")
+    assert params["rule_version"] == ("local-exact-v1" if source == "local_rule" else None)
+    assert json.loads(params["cleaning_events_json"]) == list(
+        rich_intent_decision(source, is_composite).cleaning_events
+    )
+    assert params["lossy_cleanup"] is False
+
+
+def test_repository_preserves_chinese_cleaning_events_as_utf8_json():
+    """清洗事件 JSON 使用 UTF-8 序列化，不能把中文转成 ASCII 转义序列。"""
+    session = FakeSession()
+    decision = rich_intent_decision("local_rule", False)
+    decision = IntentDecision(
+        **{
+            **decision.__dict__,
+            "cleaning_events": ("移除表情", "压缩连续标点"),
+        }
+    )
+
+    MySqlAuditRepository(session).record(decision, "你好", {})
+
+    assert "\\u79fb" not in session.last_params["cleaning_events_json"]
+    assert "移除表情" in session.last_params["cleaning_events_json"]
+
+
+def test_t06_migration_only_adds_columns_and_indexes():
+    """T06 迁移必须只追加新增字段和索引，不能删除或改写历史审计数据。"""
+    migration = Path("database/schema/002_extend_intent_audit.sql").read_text(
+        encoding="utf-8"
+    )
+
+    for field in (
+        "is_composite",
+        "complexity_confidence",
+        "rule_version",
+        "normalized_query",
+        "cleaning_events_json",
+        "lossy_cleanup",
+        "execution_mode",
+    ):
+        assert field in migration
+    assert "DROP TABLE" not in migration.upper()
+    assert "DELETE FROM" not in migration.upper()
+    assert "idx_intent_audit_source" in migration
+    assert "idx_intent_audit_rule_version" in migration
+    assert "idx_intent_audit_composite" in migration

@@ -364,7 +364,7 @@ Run: `git add intent/models.py intent/local_rules.py intent/orchestrator.py node
 **Files:**
 
 - Create: `database/schema/002_extend_intent_audit.sql`
-- Modify: `intent/mysql_audit_repository.py`
+- Modify: `persistence/mysql_audit_repository.py`
 - Modify: `tests/test_mysql_audit_repository.py`
 
 **Interfaces:**
@@ -373,29 +373,29 @@ Run: `git add intent/models.py intent/local_rules.py intent/orchestrator.py node
 - 迁移只允许增加字段和索引，不修改或删除历史审计数据。
 - 审计失败只写入 `audit_error` 和日志，不改变路由结果。
 
-- [ ] **Step 1: 编写序列化测试**
+- [x] **Step 1: 编写序列化测试**
 
 分别覆盖本地命中、第二层成功、第三层兜底和审计异常，断言 JSON 使用 `ensure_ascii=False` 且新增字段参数化写入。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_mysql_audit_repository.py -v`
 
 Expected: FAIL，仓库尚未写入新增字段。
 
-- [ ] **Step 3: 添加幂等迁移并更新仓库**
+- [x] **Step 3: 添加幂等迁移并更新仓库**
 
 为筛选频繁的 `source`、`rule_version`、`is_composite` 建索引；清洗事件使用 JSON 文本保存。数据库连接继续复用环境变量，不写真实凭据。
 
-- [ ] **Step 4: 运行审计测试**
+- [x] **Step 4: 运行审计测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_mysql_audit_repository.py tests/test_intent_orchestrator.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 5: 提交 T06**
+- [x] **Step 5: 提交 T06**
 
-Run: `git add database/schema/002_extend_intent_audit.sql intent/mysql_audit_repository.py tests/test_mysql_audit_repository.py && git commit -m "feat: audit local normalization and complexity decisions"`
+Run: `git add database/schema/002_extend_intent_audit.sql persistence/mysql_audit_repository.py tests/test_mysql_audit_repository.py && git commit -m "feat: audit local normalization and complexity decisions"`
 
 ---
 

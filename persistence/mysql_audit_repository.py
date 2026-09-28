@@ -11,11 +11,15 @@ _INSERT_AUDIT = text(
     INSERT INTO intent_decision_audit (
         trace_id, query_text, final_intent, confidence, scores_json,
         source, fallback_reason, template_version, confidence_threshold,
-        margin_threshold, latency_ms, error_message
+        margin_threshold, latency_ms, error_message, is_composite,
+        complexity_confidence, rule_version, normalized_query,
+        cleaning_events_json, lossy_cleanup, execution_mode
     ) VALUES (
         :trace_id, :query_text, :final_intent, :confidence, :scores_json,
         :source, :fallback_reason, :template_version, :confidence_threshold,
-        :margin_threshold, :latency_ms, :error_message
+        :margin_threshold, :latency_ms, :error_message, :is_composite,
+        :complexity_confidence, :rule_version, :normalized_query,
+        :cleaning_events_json, :lossy_cleanup, :execution_mode
     )
     """
 )
@@ -49,6 +53,17 @@ class MySqlAuditRepository:
             "margin_threshold": metadata.get("margin_threshold", 0.10),
             "latency_ms": decision.latency_ms,
             "error_message": metadata.get("error_message"),
+            "is_composite": decision.is_composite,
+            "complexity_confidence": decision.complexity_confidence,
+            "rule_version": decision.rule_version,
+            "normalized_query": decision.normalized_query,
+            # 审计事件是内部固定枚举，使用 UTF-8 JSON 保留中文事件名并保持顺序。
+            "cleaning_events_json": json.dumps(
+                list(decision.cleaning_events),
+                ensure_ascii=False,
+            ),
+            "lossy_cleanup": decision.lossy_cleanup,
+            "execution_mode": decision.execution_mode,
         }
 
         # 提交事务由仓库负责，数据库异常向编排器上抛，由编排器保证不阻塞路由。

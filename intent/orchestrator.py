@@ -209,6 +209,7 @@ class IntentDecisionOrchestrator:
             normalized_query=result.normalized_query,
             cleaning_events=result.cleaning_events,
             lossy_cleanup=result.lossy_cleanup,
+            execution_mode="dag" if result.is_composite else "single_intent",
         )
 
         try:
