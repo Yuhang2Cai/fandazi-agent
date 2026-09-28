@@ -578,7 +578,7 @@ git commit -m "feat: add mysql intent decision audit"
 - Produces: `IntentDecisionOrchestrator.decide(query: str, trace_id: str | None = None) -> IntentDecision`。
 - Invariant: 只在前一层未命中或不可信时调用下一层；第三层失败返回 `out_of_scope`。
 
-- [ ] **Step 1: 编写顺序和短路测试**
+- [x] **Step 1: 编写顺序和短路测试**
 
 ```python
 def test_local_hit_skips_both_models(orchestrator_fakes):
@@ -606,7 +606,7 @@ def test_all_layers_fail_returns_out_of_scope(orchestrator_fakes):
     assert decision.source == "fallback"
 ```
 
-- [ ] **Step 2: 编写审计降级测试**
+- [x] **Step 2: 编写审计降级测试**
 
 ```python
 def test_audit_failure_does_not_break_decision(orchestrator_fakes):
@@ -616,19 +616,19 @@ def test_audit_failure_does_not_break_decision(orchestrator_fakes):
     assert "mysql unavailable" in decision.audit_error
 ```
 
-- [ ] **Step 3: 运行测试并确认失败**
+- [x] **Step 3: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_orchestrator.py -v`
 
 Expected: FAIL，原因是编排器尚不存在。
 
-- [ ] **Step 4: 实现编排器**
+- [x] **Step 4: 实现编排器**
 
 `decide()` 必须用 `time.perf_counter()` 统计总耗时，用 `uuid.uuid4()` 生成默认 trace id，并按固定顺序执行。回退原因使用稳定枚举文本：`local_miss`、`low_confidence`、`ambiguous_scores`、`invalid_output`、`decision_model_error`、`router_fallback_error`。
 
 模型异常不得向 LangGraph 冒泡；编程错误如构造参数缺失可以在启动时失败。
 
-- [ ] **Step 5: 运行测试并提交**
+- [x] **Step 5: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_orchestrator.py -v`
 
@@ -639,7 +639,7 @@ git add intent/orchestrator.py tests/test_intent_orchestrator.py
 git commit -m "feat: orchestrate layered intent decisions"
 ```
 
-**Acceptance:** 三层调用顺序、短路条件、最终兜底和审计降级均由测试证明。
+- [x] **Acceptance:** 三层调用顺序、短路条件、最终兜底和审计降级均由测试证明。
 
 ---
 
