@@ -1,0 +1,62 @@
+from collections.abc import Mapping
+from typing import Any
+
+from intent.models import INTENT_NAMES, IntentTemplate, ModelDecision
+
+
+class InvalidModelOutput(ValueError):
+    """表示决策模型返回了无法安全进入路由流程的结果。"""
+
+
+class DecisionModelAdapter:
+    """把 TypeSafe SDK 的决策模型响应转换为统一的 ModelDecision。"""
+
+    def __init__(self, client: Any, template: IntentTemplate):
+        """注入 SDK 客户端和已校验的 YAML 模板，便于单元测试替换客户端。"""
+        self._client = client
+        self._template = template
+
+    def classify(self, query: str) -> ModelDecision:
+        """调用 decision-model-preview，并校验意图、置信度和候选分数。"""
+        # 模板负责提供 12 类意图和边界示例，适配器只负责填入本次用户输入。
+        result = self._client.system_one(
+            model="decision-model-preview",
+            state=query,
+            questions={"intent": self._template.to_choice_question()},
+        )
+
+        # ChoiceAnswer 是对象而不是字典，必须通过 choices 取出后访问其属性。
+        try:
+            answer = result.choices["intent"]
+            choice = answer.choice
+            confidence = float(answer.confidence)
+            probabilities = answer.probabilities
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
+            raise InvalidModelOutput("决策模型缺少有效的 intent 结果") from exc
+
+        # 只允许 YAML 中声明的意图继续流转，防止模型生成未注册的路由标签。
+        if choice not in INTENT_NAMES:
+            raise InvalidModelOutput(f"未知意图：{choice}")
+        if not 0 <= confidence <= 1:
+            raise InvalidModelOutput("confidence 必须在 0 到 1 之间")
+
+        # 候选分数用于计算分差和后续审计；缺失或包含非法键值时不能进入策略判断。
+        if not isinstance(probabilities, Mapping) or not probabilities:
+            raise InvalidModelOutput("probabilities 必须是非空映射")
+        scores: dict[str, float] = {}
+        for label, score in probabilities.items():
+            if label not in INTENT_NAMES:
+                raise InvalidModelOutput(f"未知候选意图：{label}")
+            try:
+                numeric_score = float(score)
+            except (TypeError, ValueError) as exc:
+                raise InvalidModelOutput(f"候选意图 {label} 的分数不是数字") from exc
+            if not 0 <= numeric_score <= 1:
+                raise InvalidModelOutput(f"候选意图 {label} 的分数超出范围")
+            scores[label] = numeric_score
+
+        return ModelDecision(
+            intent=choice,
+            confidence=confidence,
+            scores=scores,
+        )

@@ -316,7 +316,7 @@ git commit -m "feat: add high precision local intent rules"
 - Produces: `DecisionPolicy.evaluate(result: ModelDecision) -> tuple[bool, str | None]`。
 - Produces: `DecisionModelAdapter.classify(query: str) -> ModelDecision`。
 
-- [ ] **Step 1: 编写阈值和分差测试**
+- [x] **Step 1: 编写阈值和分差测试**
 
 ```python
 from intent.models import ModelDecision
@@ -341,7 +341,7 @@ def test_policy_rejects_close_candidates():
     assert policy.evaluate(result) == (False, "ambiguous_scores")
 ```
 
-- [ ] **Step 2: 编写 TypeSafe 结果归一化测试**
+- [x] **Step 2: 编写 TypeSafe 结果归一化测试**
 
 使用 fake client 返回具有 `choice`、`confidence` 和 `probabilities` 属性的对象，验证适配器通过 `result.choices["intent"]` 读取，不再使用下标访问 `ChoiceAnswer`。
 
@@ -353,13 +353,13 @@ def test_adapter_reads_choice_answer_attributes(fake_template):
     assert result.confidence == 0.88
 ```
 
-- [ ] **Step 3: 运行两组测试并确认失败**
+- [x] **Step 3: 运行两组测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_policy.py tests/test_decision_model_adapter.py -v`
 
 Expected: FAIL，原因是策略和适配器尚不存在。
 
-- [ ] **Step 4: 实现策略和适配器**
+- [x] **Step 4: 实现策略和适配器**
 
 适配器调用形态固定为：
 
@@ -379,7 +379,7 @@ return ModelDecision(
 
 未知意图、缺少字段和非数值分数抛出 `InvalidModelOutput`，由编排器转换为第三层回退原因。
 
-- [ ] **Step 5: 运行测试并提交**
+- [x] **Step 5: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_policy.py tests/test_decision_model_adapter.py -v`
 
@@ -390,7 +390,7 @@ git add intent/policy.py intent/decision_model_adapter.py tests/test_intent_poli
 git commit -m "feat: add decision model intent adapter"
 ```
 
-**Acceptance:** 正确使用 `ChoiceAnswer` 属性；低置信度、候选接近和非法输出均产生稳定的回退原因。
+- [x] **Acceptance:** 正确使用 `ChoiceAnswer` 属性；低置信度、候选接近和非法输出均产生稳定的回退原因。
 
 ---
 

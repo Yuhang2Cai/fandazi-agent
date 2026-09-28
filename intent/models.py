@@ -62,7 +62,7 @@ class IntentTemplate:
     models: Mapping[str, ModelPrompt]
 
     def to_choice_question(self) -> dict:
-        """Render the shared intent catalog for TypeSafe choice questions."""
+        """将共享意图目录转换为 TypeSafe choice 问题所需的结构。"""
         criteria = {
             item.name: (
                 f"{item.description}。正例：{'；'.join(item.positive_examples)}。"

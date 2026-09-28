@@ -13,7 +13,7 @@ from intent.models import (
 
 
 def load_intent_template(path: Path) -> IntentTemplate:
-    """Load and validate the versioned intent catalog from YAML."""
+    """从 YAML 加载并校验带版本号的意图目录。"""
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(raw, dict):
         raise ValueError("模板根节点必须是对象")
