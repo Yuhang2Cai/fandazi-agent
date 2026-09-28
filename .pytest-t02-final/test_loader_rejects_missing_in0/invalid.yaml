@@ -1,0 +1,6 @@
+version: intent-v1
+thresholds:
+  confidence: 0.70
+  margin: 0.10
+intents: []
+models: {}

@@ -479,7 +479,7 @@ git commit -m "feat: add fine grained heavy model fallback"
 - Produces: `MySqlAuditRepository.record(decision: IntentDecision, query: str, metadata: dict) -> None`。
 - Invariant: 目标数据库固定为 `dianping_intent`；写入异常由调用方降级处理。
 
-- [ ] **Step 1: 编写 URL 转换和审计测试**
+- [x] **Step 1: 编写 URL 转换和审计测试**
 
 ```python
 from persistence.mysql_connection import build_mysql_url
@@ -501,13 +501,13 @@ def test_repository_serializes_scores(fake_session, sample_intent_decision):
     assert '"order"' in params["scores_json"]
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_mysql_audit_repository.py -v`
 
 Expected: FAIL，原因是持久化模块尚不存在。
 
-- [ ] **Step 3: 创建数据库脚本**
+- [x] **Step 3: 创建数据库脚本**
 
 `001_create_dianping_intent.sql` 使用以下确定结构：
 
@@ -538,7 +538,7 @@ CREATE TABLE IF NOT EXISTS intent_decision_audit (
 ) ENGINE=InnoDB;
 ```
 
-- [ ] **Step 4: 实现连接和参数化写入**
+- [x] **Step 4: 实现连接和参数化写入**
 
 使用 SQLAlchemy `create_engine(pool_pre_ping=True, pool_recycle=1800)`；仓库使用 `sqlalchemy.text()` 和参数绑定，不拼接用户输入。`utils/envUtils.py` 新增：
 
@@ -548,7 +548,7 @@ DB_USERNAME = os.getenv("DB_USERNAME", "fandazi")
 DB_PASSWORD = os.getenv("DB_PASSWORD", "")
 ```
 
-- [ ] **Step 5: 运行测试并提交**
+- [x] **Step 5: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_mysql_audit_repository.py -v`
 
@@ -559,7 +559,7 @@ git add database persistence tests/test_mysql_audit_repository.py utils/envUtils
 git commit -m "feat: add mysql intent decision audit"
 ```
 
-**Acceptance:** JDBC 配置可转换，密码正确编码，审计采用参数化 SQL，单元测试不依赖真实数据库。
+- [x] **Acceptance:** JDBC 配置可转换，密码正确编码，审计采用参数化 SQL，单元测试不依赖真实数据库。
 
 ---
 

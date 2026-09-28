@@ -1,0 +1,18 @@
+version: intent-v1
+thresholds:
+  confidence: 0.70
+  margin: 0.10
+intents:
+  - name: greeting
+    description: greeting
+    positive_examples: [你好]
+    negative_examples: [查订单]
+  - name: greeting
+    description: duplicate
+    positive_examples: [您好]
+    negative_examples: [查订单]
+models:
+  decision:
+    instructions: classify
+  fallback:
+    system_prompt: classify
