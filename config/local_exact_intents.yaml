@@ -1,0 +1,53 @@
+# 第一层只保存人工审核后可以整句确定的本地规则，不保存 out_of_scope。
+version: local-exact-v1
+
+# 这里声明的规范化版本必须与 intent/local_text_cleaner.py 的实现一致。
+# 所有开关都必须为 true；如果清洗逻辑发生变化，应先升级版本再更新规则。
+normalization:
+  version: local-exact-normalization-v1
+  unicode: NFKC
+  lowercase_ascii: true
+  trim_whitespace: true
+  trim_terminal_punctuation: true
+  collapse_repeated_punctuation: true
+  remove_line_breaks: true
+  remove_emoji: true
+  strip_html_tags: true
+  remove_invalid_urls: true
+  remove_redundant_decorations: true
+
+# 每条文案必须只表达一个确定意图；复合请求、否定请求和依赖上下文的表达不放入这里。
+intents:
+  greeting:
+    - "你好"
+    - "您好"
+  chitchat:
+    - "随便聊聊"
+    - "讲个故事吧"
+  restaurant_recommendation:
+    - "推荐一家餐厅"
+    - "帮我找一家火锅店"
+  dish_recommendation:
+    - "给我推荐一道菜"
+    - "今天吃什么菜"
+  restaurant_info:
+    - "这家店几点关门"
+    - "餐厅地址在哪里"
+  review_query:
+    - "这家店评分多少"
+    - "这家餐厅口碑怎么样"
+  order:
+    - "我的订单到哪了"
+    - "帮我查订单"
+  coupon:
+    - "优惠券怎么使用"
+    - "哪里可以领优惠券"
+  refund_after_sale:
+    - "我要申请退款"
+    - "外卖洒了怎么退款"
+  complaint:
+    - "我要投诉商家"
+    - "怎么投诉骑手"
+  faq:
+    - "怎么联系在线客服"
+    - "配送费怎么算"

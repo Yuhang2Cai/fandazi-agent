@@ -213,7 +213,7 @@ Run: `git add intent/local_text_cleaner.py tests/test_local_text_cleaner.py && g
 - Create: `intent/local_exact_template_loader.py`
 - Create: `tests/test_local_exact_template_loader.py`
 
-**Interfaces:**
+**Interfaces:**t
 
 ```python
 @dataclass(frozen=True)
@@ -230,31 +230,31 @@ def load_local_exact_template(
     """严格校验 YAML，并返回不可变的规范化整句索引。"""
 ```
 
-- [ ] **Step 1: 创建最小合法配置与失败测试**
+- [x] **Step 1: 创建最小合法配置与失败测试**
 
 先加入每类 2 至 3 条人工可核对样例；测试未知意图、`out_of_scope`、空文案、额外字段、不支持版本、同意图重复、跨意图规范化冲突和会产生有损清洗的规则。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_exact_template_loader.py -v`
 
 Expected: FAIL，加载器尚不存在。
 
-- [ ] **Step 3: 实现严格 YAML 校验**
+- [x] **Step 3: 实现严格 YAML 校验**
 
 加载器调用 T02 的同一规范化函数构建索引；任何规则产生 `lossy_cleanup=true` 都视为配置错误。发现任一错误时整体加载失败，不保留部分规则。
 
-- [ ] **Step 4: 构建只读哈希映射**
+- [x] **Step 4: 构建只读哈希映射**
 
 用 `MappingProxyType` 包装 `normalized_query -> intent`；加载阶段允许 `O(N x L)`，请求查询必须为单次哈希查找，不遍历全部规则。
 
-- [ ] **Step 5: 运行配置测试**
+- [x] **Step 5: 运行配置测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_exact_template_loader.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 6: 提交 T03**
+- [x] **Step 6: 提交 T03**
 
 Run: `git add config/local_exact_intents.yaml intent/local_exact_template_loader.py tests/test_local_exact_template_loader.py && git commit -m "feat: load exact intent rules into immutable index"`
 
