@@ -9,7 +9,7 @@
 ### 1. 主工作流 (Main Graph) - [graph/main_graph.py](graph/main_graph.py)
 作为系统的入口，负责全局调度：
 - **`summary_node`**: 基于 [SummaryNode.py](node/base_node/SummaryNode.py) 维护历史对话摘要，解决长对话 Context 窗口限制。
-- **`router_node`**: 通过 [routerNode.py](node/base_node/routerNode.py) 执行意图识别，分发至 `ChatNode`、`FixedResponseNode` 或 `sub_graph`。
+- **`router_node`**: 通过 [intentRouterNode.py](node/base_node/intentRouterNode.py) 执行三层细粒度意图识别，分发至 `ChatNode`、`FixedResponseNode` 或 `sub_graph`。
 
 ### 2. 业务协作层 (Sub Graph) - [graph/sub_graph.py](graph/sub_graph.py)
 采用 Supervisor 模式，由 `MainAgentNode` 统一调度：
@@ -131,7 +131,7 @@ CQ_toC_demo/
 ## ✨ 技术亮点
 
 - **Parent-Child Retriever**: [vector_store.py](node/agent/rag/vector_store.py) 实现了基于 Redis 存储父文档、Chroma 存储子块的高级检索策略。
-- **多级意图识别**: 结合 `router_node` 与 `main_agent_node` 的两级决策，确保业务逻辑精准路由。
+- **三层意图识别**: 依次使用本地高精度规则、决策模型和原重型模型，并在最后统一兜底为 `out_of_scope`。
 - **记忆持久化**: 完全集成 LangGraph 的 `MemorySaver` 机制，支持 Thread 隔离的会话持久化。
 - **流式输出**: 支持自定义 Token 流式回调（`agent_token`），提升前端交互体验。
 
@@ -156,3 +156,30 @@ python graph/main_graph.py
 - `messages`: 存储对话历史。
 - `current_intent`: 当前意图标识位。
 - `next_node`: 下一步执行节点决策。
+
+## 🎯 细粒度意图识别
+
+系统使用 12 类统一意图：`greeting`、`chitchat`、`restaurant_recommendation`、`dish_recommendation`、`restaurant_info`、`review_query`、`order`、`coupon`、`refund_after_sale`、`complaint`、`faq`、`out_of_scope`。
+
+路由分为三层：
+
+1. 本地规则只拦截高置信度的纯问候和助手自我介绍。
+2. 决策模型读取 [intent_templates.yaml](config/intent_templates.yaml)，根据置信度和候选分差判断是否接受。
+3. 第二层不可信时调用重型模型；第三层仍失败则返回 `out_of_scope`。
+
+### 初始化 MySQL 审计库
+
+```powershell
+mysql -u root -p < database/schema/001_create_dianping_intent.sql
+$env:DB_URL = "jdbc:mysql://localhost:3306/dianping_intent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+$env:DB_USERNAME = "fandazi"
+$env:DB_PASSWORD = "<local-db-password>"
+```
+
+### 运行 100 条细粒度评测
+
+评测包含 12 类各 8 条的 96 条核心集，以及 4 条问候叠加业务的边界样本。脚本会输出准确率、每类 precision/recall、平均耗时、P95、三层调用率、混淆矩阵和高置信度错误数，并将结果写入 `tests/results/intent_architecture_results.json`。
+
+```powershell
+C:\Users\caid0\anaconda3\envs\pinnT\python.exe tests\evaluate_intent_architecture.py
+```

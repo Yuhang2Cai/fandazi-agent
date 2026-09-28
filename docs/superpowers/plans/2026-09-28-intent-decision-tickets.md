@@ -742,15 +742,15 @@ git commit -m "feat: route langgraph with fine grained intents"
 - Produces: 控制台汇总和 `tests/results/intent_architecture_results.json`。
 - Invariant: 核心集按 12 个意图各 8 条，共 96 条；再增加 4 条“问候加业务”等混合边界样例组成 100 条。每条只有一个主标签，报告同时给出 96 条核心集和 100 条全集指标。
 
-- [ ] **Step 1: 创建均衡细粒度数据集**
+- [x] **Step 1: 创建均衡细粒度数据集**
 
 不要继续沿用旧三分类期望值。数据必须覆盖纯问候、问候加业务、否定表达、投诉与退款边界、餐厅与菜品推荐边界、餐厅信息与评价边界。
 
-- [ ] **Step 2: 实现评测指标**
+- [x] **Step 2: 实现评测指标**
 
 脚本输出：总体准确率、每类 precision/recall、平均耗时、P95 耗时、本地规则命中率、第二层接受率、第三层调用率、`out_of_scope` 率、高置信度错误数和模板版本。结果 JSON 不包含 API key 或数据库密码。
 
-- [ ] **Step 3: 编写指标计算单元测试**
+- [x] **Step 3: 编写指标计算单元测试**
 
 将纯计算函数放在评测脚本中，并验证混淆矩阵和高置信度错误统计：
 
@@ -765,7 +765,7 @@ def test_metrics_count_high_confidence_errors():
     assert metrics["high_confidence_errors"] == 1
 ```
 
-- [ ] **Step 4: 更新运行文档和忽略项**
+- [x] **Step 4: 更新运行文档和忽略项**
 
 README 必须写明：
 
@@ -779,26 +779,26 @@ C:\Users\caid0\anaconda3\envs\pinnT\python.exe tests\evaluate_intent_architectur
 
 `.gitignore` 增加 `tests/results/`，但不得忽略 `config/intent_templates.yaml` 和 `database/schema/`。
 
-- [ ] **Step 5: 运行全部离线测试**
+- [x] **Step 5: 运行全部离线测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_*.py tests/test_decision_model_adapter.py tests/test_router_fallback_adapter.py tests/test_mysql_audit_repository.py -v`
 
 Expected: PASS，且不调用真实远程模型。
 
-- [ ] **Step 6: 在凭据可用时运行在线评测**
+- [x] **Step 6: 在凭据可用时运行在线评测**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe tests/evaluate_intent_architecture.py`
 
 Expected: 完成 100 条测试，输出所有规定指标，并将逐条结果写入 `tests/results/intent_architecture_results.json`。
 
-- [ ] **Step 7: 提交**
+- [x] **Step 7: 提交**
 
 ```bash
 git add tests/evaluate_intent_architecture.py README.md .gitignore
 git commit -m "test: evaluate layered intent architecture"
 ```
 
-**Acceptance:** 离线测试全绿；在线评测可重复运行；结果能够区分提示词错误、阈值错误和各层回退行为。
+- [x] **Acceptance:** 离线测试全绿；在线评测可重复运行；结果能够区分提示词错误、阈值错误和各层回退行为。
 
 ---
 

@@ -55,6 +55,7 @@ checkpoints/
 htmlcov/
 .pytest_cache/
 .pytest-*/
+tests/results/
 
 # Jupyter Notebook
 .ipynb_checkpoints

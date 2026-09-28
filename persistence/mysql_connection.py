@@ -42,4 +42,6 @@ def create_mysql_engine(db_url: str, username: str, password: str):
         build_mysql_url(db_url, username, password),
         pool_pre_ping=True,
         pool_recycle=1800,
+        # 审计库不可用时应尽快降级，不能让数据库连接无限期阻塞主流程。
+        connect_args={"connect_timeout": 3},
     )

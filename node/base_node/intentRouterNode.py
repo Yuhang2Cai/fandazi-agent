@@ -101,7 +101,7 @@ def _get_orchestrator() -> IntentDecisionOrchestrator:
     return _orchestrator
 
 
-def _build_orchestrator() -> IntentDecisionOrchestrator:
+def _build_orchestrator(audit_repository: Any | None = None) -> IntentDecisionOrchestrator:
     """根据项目环境变量组装本地规则、两个模型适配器和 MySQL 审计。"""
     # 统一读取 YAML，确保节点与离线测试使用同一版本和同一套阈值。
     project_root = Path(__file__).resolve().parents[2]
@@ -130,15 +130,16 @@ def _build_orchestrator() -> IntentDecisionOrchestrator:
         template,
     )
 
-    # 审计会话采用短生命周期连接，具体数据库异常由编排器降级为 audit_error。
-    from sqlalchemy.orm import Session
+    if audit_repository is None:
+        # 审计会话采用短生命周期连接，具体数据库异常由编排器降级为 audit_error。
+        from sqlalchemy.orm import Session
 
-    from persistence.mysql_audit_repository import MySqlAuditRepository
-    from persistence.mysql_connection import create_mysql_engine
+        from persistence.mysql_audit_repository import MySqlAuditRepository
+        from persistence.mysql_connection import create_mysql_engine
 
-    engine = create_mysql_engine(DB_URL, DB_USERNAME, DB_PASSWORD)
-    audit_session = Session(engine)
-    audit_repository = MySqlAuditRepository(audit_session)
+        engine = create_mysql_engine(DB_URL, DB_USERNAME, DB_PASSWORD)
+        audit_session = Session(engine)
+        audit_repository = MySqlAuditRepository(audit_session)
 
     return IntentDecisionOrchestrator(
         local_classifier=LocalRuleClassifier(),
