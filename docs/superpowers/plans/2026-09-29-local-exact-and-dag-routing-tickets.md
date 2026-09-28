@@ -273,14 +273,14 @@ Run: `git add config/local_exact_intents.yaml intent/local_exact_template_loader
 **Interfaces and Quality Gates:**
 
 - 覆盖除 `out_of_scope` 外的 11 个意图。
-- 计划规模约 640 条，但准确性优先于条数，不以凑数作为验收标准。
+- 当前目标规模为 1100 条，即除 `out_of_scope` 外的 11 类意图各 100 条；准确性优先于条数，不以凑数作为验收标准。
 - 每条文案必须是单意图、不依赖上下文、不含变量和真实数据、无合理的跨意图解释。
 
-- [ ] **Step 1: 编写语料完整性测试**
+- [x] **Step 1: 编写语料完整性测试**
 
 测试所有意图均有规则、`out_of_scope` 无规则、规范化后全局无冲突、无 URL/HTML/隐私数据形态、无空白文案，并输出各意图条数供审核。
 
-- [ ] **Step 2: 分批增加候选文案**
+- [x] **Step 2: 分批增加候选文案**
 
 按 `greeting/chitchat`、推荐查询、餐厅信息与评价、订单优惠售后、投诉与 FAQ 分组，每批新增后立即运行加载器和语料测试。
 
@@ -288,17 +288,17 @@ Run: `git add config/local_exact_intents.yaml intent/local_exact_template_loader
 
 `docs/reviews/local-exact-v1-review.md` 记录规则版本、各意图数量、审核日期、准入标准、删除的歧义表达及删除原因；不得将“脚本校验通过”等同于“人工语义审核完成”。
 
-- [ ] **Step 4: 验证复合句和否定句不会误命中**
+- [x] **Step 4: 验证复合句和否定句不会误命中**
 
 在测试中为短规则追加前后业务内容，并加入“我不想退款”“查询订单并申请退款”等反例，断言其规范化文本不在索引中。
 
-- [ ] **Step 5: 运行语料测试**
+- [x] **Step 5: 运行语料测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py -v`
 
 Expected: PASS，控制台显示 11 类条数且规范化冲突数为 0。
 
-- [ ] **Step 6: 提交 T04**
+- [x] **Step 6: 提交 T04**
 
 Run: `git add config/local_exact_intents.yaml docs/reviews/local-exact-v1-review.md tests/test_local_exact_corpus.py && git commit -m "data: add reviewed exact intent phrase corpus"`
 
