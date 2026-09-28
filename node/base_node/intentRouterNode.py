@@ -101,7 +101,10 @@ def _get_orchestrator() -> IntentDecisionOrchestrator:
     return _orchestrator
 
 
-def _build_orchestrator(audit_repository: Any | None = None) -> IntentDecisionOrchestrator:
+def _build_orchestrator(
+    audit_repository: Any | None = None,
+    confidence_threshold: float | None = None,
+) -> IntentDecisionOrchestrator:
     """根据项目环境变量组装本地规则、两个模型适配器和 MySQL 审计。"""
     # 统一读取 YAML，确保节点与离线测试使用同一版本和同一套阈值。
     project_root = Path(__file__).resolve().parents[2]
@@ -146,7 +149,9 @@ def _build_orchestrator(audit_repository: Any | None = None) -> IntentDecisionOr
         decision_model=decision_model,
         fallback_model=fallback_model,
         policy=DecisionPolicy(
-            template.thresholds.confidence,
+            confidence_threshold
+            if confidence_threshold is not None
+            else template.thresholds.confidence,
             template.thresholds.margin,
         ),
         audit_repository=audit_repository,
