@@ -36,15 +36,17 @@ class IntentDecisionOrchestrator:
         resolved_trace_id = trace_id or str(uuid.uuid4())
         logger.info("意图识别开始 trace_id=%s query=%s", resolved_trace_id, query)
 
-        # 第一层只处理高精度的纯问候；命中后直接返回，避免无意义的模型调用。
+        # 第一层只处理人工审核的整句规则；命中后直接返回，避免无意义的模型调用。
         logger.info("第一层本地规则开始匹配 trace_id=%s", resolved_trace_id)
         local_result = self._local_classifier.classify(query)
         if local_result is not None:
             logger.info(
-                "第一层本地规则匹配成功 trace_id=%s intent=%s confidence=%.2f",
+                "第一层本地规则匹配成功 trace_id=%s intent=%s confidence=%.2f rule_version=%s cleaning_events=%s",
                 resolved_trace_id,
                 local_result.intent,
                 local_result.confidence,
+                local_result.rule_version,
+                local_result.cleaning_events,
             )
             return self._finish(
                 query=query,
@@ -55,12 +57,24 @@ class IntentDecisionOrchestrator:
                 started_at=started_at,
             )
 
-        # 本地规则未命中是进入第二层的稳定原因，后续若成功也保留在审计记录中。
-        fallback_reason = "local_miss"
+        # 读取本地分类器提供的稳定失败原因，后续模型成功时也保留到审计记录中。
+        fallback_reason = getattr(
+            self._local_classifier,
+            "last_failure_reason",
+            "exact_rule_miss",
+        )
+        if fallback_reason not in {
+            "empty_input",
+            "lossy_cleanup",
+            "exact_rule_miss",
+            "local_rule_unavailable",
+        }:
+            fallback_reason = "exact_rule_miss"
         logger.info(
-            "第一层本地规则匹配失败 trace_id=%s reason=%s detail=不是纯问候或包含业务请求，进入第二层",
+            "第一层本地规则匹配失败 trace_id=%s reason=%s detail=%s，进入第二层",
             resolved_trace_id,
             fallback_reason,
+            self._local_failure_detail(fallback_reason),
         )
 
         # 第二层负责快速细粒度判断；模型异常和非法结果都转成稳定回退原因。
@@ -191,6 +205,10 @@ class IntentDecisionOrchestrator:
             trace_id=trace_id,
             is_composite=result.is_composite,
             complexity_confidence=result.complexity_confidence,
+            rule_version=result.rule_version,
+            normalized_query=result.normalized_query,
+            cleaning_events=result.cleaning_events,
+            lossy_cleanup=result.lossy_cleanup,
         )
 
         try:
@@ -227,4 +245,14 @@ class IntentDecisionOrchestrator:
         if error_name in {"InvalidModelOutput", "ValueError", "TypeError", "KeyError"}:
             return "invalid_output"
         return "decision_model_error"
+
+    @staticmethod
+    def _local_failure_detail(reason: str) -> str:
+        """将第一层稳定原因转换为可读日志，不记录用户原文或敏感参数。"""
+        return {
+            "empty_input": "输入为空或清洗后为空",
+            "lossy_cleanup": "清洗可能改变业务语义",
+            "exact_rule_miss": "规范化整句未命中审核规则",
+            "local_rule_unavailable": "本地规则配置不可用",
+        }.get(reason, "本地规则未命中")
 

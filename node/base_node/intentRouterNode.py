@@ -68,6 +68,10 @@ def command_from_decision(
         "intent_source": decision.source,
         "intent_template_version": decision.template_version,
         "intent_trace_id": decision.trace_id,
+        "intent_rule_version": decision.rule_version,
+        "intent_normalized_query": decision.normalized_query,
+        "intent_cleaning_events": decision.cleaning_events,
+        "intent_lossy_cleanup": decision.lossy_cleanup,
     }
     if decision.audit_error:
         update["intent_audit_error"] = decision.audit_error
@@ -89,11 +93,13 @@ def router_node(query_state: QueryState) -> Command:
     )
     command = command_from_decision(decision, query)
     logger.info(
-        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f fallback_reason=%s audit_error=%s",
+        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f is_composite=%s complexity_confidence=%.2f fallback_reason=%s audit_error=%s",
         decision.intent,
         decision.source,
         command.goto,
         decision.confidence,
+        decision.is_composite,
+        decision.complexity_confidence,
         decision.fallback_reason,
         decision.audit_error,
     )

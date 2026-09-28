@@ -101,6 +101,11 @@ class ModelDecision:
     # 第二层和第三层必须同时返回复杂度，避免只得到 intent 却无法决定是否进入 DAG。
     is_composite: bool = False
     complexity_confidence: float = 1.0
+    # 第一层命中时记录规则和清洗信息；模型层结果保持默认值，避免改变既有调用方。
+    rule_version: str | None = None
+    normalized_query: str | None = None
+    cleaning_events: tuple[str, ...] = ()
+    lossy_cleanup: bool = False
 
 
 @dataclass(frozen=True)
@@ -117,3 +122,8 @@ class IntentDecision:
     # 统一对外契约：简单请求为 False，复合请求为 True；执行计划由独立 DAG 模块负责。
     is_composite: bool = False
     complexity_confidence: float = 1.0
+    # 保留第一层的确定性规则审计字段，便于观察清洗和规则命中质量。
+    rule_version: str | None = None
+    normalized_query: str | None = None
+    cleaning_events: tuple[str, ...] = ()
+    lossy_cleanup: bool = False

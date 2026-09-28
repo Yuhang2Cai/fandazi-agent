@@ -323,35 +323,35 @@ Run: `git add config/local_exact_intents.yaml docs/reviews/local-exact-v1-review
 - 本地命中的 `ModelDecision` 携带 `rule_version`、`normalized_query`、`cleaning_events`、`lossy_cleanup=False`。
 - 配置不可用、未命中或有损清洗均返回 `None`，由编排器进入第二层。
 
-- [ ] **Step 1: 将现有包含匹配测试改为整句契约测试**
+- [x] **Step 1: 将现有包含匹配测试改为整句契约测试**
 
 断言审核文案命中；文案前后增加业务内容不命中；有损输入不命中；本地命中不会调用两个模型；未命中和配置错误会调用第二层。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_local_rules.py tests/test_intent_orchestrator.py -v`
 
 Expected: FAIL，当前实现仍使用 greeting 子串和业务信号否决逻辑。
 
-- [ ] **Step 3: 替换本地分类实现**
+- [x] **Step 3: 替换本地分类实现**
 
 删除 `_PURE_GREETING_PHRASES`、`_SELF_INTRO_PHRASES`、`_BUSINESS_SIGNALS` 和包含判断；初始化时加载只读索引，分类时只执行清洗、安全短路和一次 `index.get(normalized_query)`。
 
-- [ ] **Step 4: 实现配置故障降级**
+- [x] **Step 4: 实现配置故障降级**
 
 加载失败时记录高优先级日志并禁用第一层，不在每次请求重复加载或重复报错；模型路由仍可正常工作。
 
-- [ ] **Step 5: 更新编排结果映射和逐层日志**
+- [x] **Step 5: 更新编排结果映射和逐层日志**
 
 本地未命中日志必须区分 `empty_input`、`lossy_cleanup`、`exact_rule_miss`、`local_rule_unavailable`；命中日志记录规则版本和清洗事件，但不得记录密钥或完整敏感参数。
 
-- [ ] **Step 6: 运行第一层和编排回归测试**
+- [x] **Step 6: 运行第一层和编排回归测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_local_text_cleaner.py tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py tests/test_intent_local_rules.py tests/test_intent_orchestrator.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 7: 提交 T05**
+- [x] **Step 7: 提交 T05**
 
 Run: `git add intent/models.py intent/local_rules.py intent/orchestrator.py node/base_node/intentRouterNode.py tests/test_intent_local_rules.py tests/test_intent_orchestrator.py && git commit -m "feat: route exact local intent matches"`
 

@@ -14,6 +14,7 @@ class FakeClassifier:
     result: ModelDecision | None = None
     error: Exception | None = None
     calls: int = 0
+    failure_reason: str = "exact_rule_miss"
 
     def classify(self, query: str) -> ModelDecision | None:
         """记录一次调用后返回结果或抛出预设异常。"""
@@ -21,6 +22,11 @@ class FakeClassifier:
         if self.error:
             raise self.error
         return self.result
+
+    @property
+    def last_failure_reason(self) -> str:
+        """暴露与真实本地分类器相同的失败原因接口。"""
+        return self.failure_reason
 
 
 class FakeAuditRepository:
@@ -156,4 +162,15 @@ def test_accepted_decision_preserves_composite_state(orchestrator_fakes):
 
     assert decision.is_composite is True
     assert decision.complexity_confidence == 0.92
+
+
+def test_local_failure_reason_is_preserved_for_second_layer(orchestrator_fakes):
+    """第一层失败原因应保留到第二层成功结果，方便按原因统计路由质量。"""
+    orchestrator_fakes.local.failure_reason = "lossy_cleanup"
+    orchestrator_fakes.decision_model.result = model_result("faq", 0.90)
+
+    decision = orchestrator_fakes.orchestrator.decide("你好请问 https://example.com")
+
+    assert decision.source == "decision_model"
+    assert decision.fallback_reason == "lossy_cleanup"
 
