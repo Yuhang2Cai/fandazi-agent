@@ -80,12 +80,47 @@ class IntentTemplate:
             "criteria": criteria,
         }
 
+    def to_complexity_question(self) -> dict:
+        """将复合任务判断转换为 TypeSafe SDK 的二元问题。"""
+        # 复杂度问题与细粒度意图问题共用同一个 state，但只负责判断是否存在多个独立任务。
+        return {
+            "type": "noul",
+            "instructions": "判断用户请求是否包含两个或以上需要独立执行的任务。",
+            "criteria": {
+                "true": "包含多个独立业务动作、多个查询目标或明确的先后依赖。",
+                "false": "只有一个主要任务；礼貌性问候不算独立任务。",
+            },
+        }
+
+
+@dataclass(frozen=True)
+class DAGTask:
+    """描述一个等待 DAG 执行器处理的后端任务节点。"""
+
+    task_id: str
+    intent: str
+    tool: str
+    depends_on: tuple[str, ...] = ()
+    status: str = "pending"
+
+
+@dataclass(frozen=True)
+class DAGPlan:
+    """描述复合请求的任务计划；计划由后续 DAG 规划器补全。"""
+
+    plan_id: str
+    tasks: tuple[DAGTask, ...] = ()
+
 
 @dataclass(frozen=True)
 class ModelDecision:
     intent: IntentName
     confidence: float
     scores: Mapping[str, float]
+    # 第二层和第三层必须同时返回复杂度，避免只得到 intent 却无法决定是否进入 DAG。
+    is_composite: bool = False
+    complexity_confidence: float = 1.0
+    plan: DAGPlan | None = None
 
 
 @dataclass(frozen=True)
@@ -99,3 +134,7 @@ class IntentDecision:
     latency_ms: int
     trace_id: str
     audit_error: str | None = None
+    # 统一对外契约：简单请求为 False，复合请求为 True，并可携带待执行的 DAG 计划。
+    is_composite: bool = False
+    complexity_confidence: float = 1.0
+    plan: DAGPlan | None = None

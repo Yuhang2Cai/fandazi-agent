@@ -36,7 +36,8 @@ def fallback_template():
 def test_fallback_parses_fine_grained_json(fallback_template):
     """第三层应将合法 JSON 转换为统一的细粒度模型结果。"""
     llm = FakeChatModel(
-        '{"intent":"refund_after_sale","confidence":0.86,'
+        '{"is_composite":true,"complexity_confidence":0.91,'
+        '"intent":"refund_after_sale","confidence":0.86,'
         '"scores":{"refund_after_sale":0.86,"complaint":0.10}}'
     )
 
@@ -44,6 +45,8 @@ def test_fallback_parses_fine_grained_json(fallback_template):
 
     assert result.intent == "refund_after_sale"
     assert result.confidence == 0.86
+    assert result.is_composite is True
+    assert result.complexity_confidence == 0.91
     assert result.scores["complaint"] == 0.10
     assert "refund_after_sale" in llm.prompts[0]
     assert "餐洒了怎么退款" in llm.prompts[0]
@@ -55,6 +58,7 @@ def test_fallback_parses_fine_grained_json(fallback_template):
         "1",
         "order",
         '{"intent":"unknown","confidence":0.90,"scores":{"unknown":0.90}}',
+        '{"is_composite":true,"intent":"order","confidence":0.90,"scores":{"order":0.90}}',
         '```json\n{"intent":"order"}\n```',
     ],
 )
@@ -67,9 +71,21 @@ def test_fallback_rejects_old_or_invalid_output(content, fallback_template):
 def test_fallback_rejects_out_of_range_score(fallback_template):
     """候选分数超出概率范围时，不能生成可用的意图结果。"""
     content = (
-        '{"intent":"order","confidence":0.90,'
+        '{"is_composite":false,"complexity_confidence":0.95,'
+        '"intent":"order","confidence":0.90,'
         '"scores":{"order":1.20,"faq":0.05}}'
     )
 
     with pytest.raises(InvalidFallbackOutput, match="分数"):
+        RouterFallbackAdapter(FakeChatModel(content), fallback_template).classify("查询")
+
+
+def test_fallback_rejects_missing_complexity_fields(fallback_template):
+    """第三层缺少复合状态时不能只返回单意图结果。"""
+    content = (
+        '{"intent":"order","confidence":0.90,'
+        '"scores":{"order":0.90,"faq":0.05}}'
+    )
+
+    with pytest.raises(InvalidFallbackOutput, match="is_composite"):
         RouterFallbackAdapter(FakeChatModel(content), fallback_template).classify("查询")

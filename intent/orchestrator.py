@@ -189,6 +189,9 @@ class IntentDecisionOrchestrator:
             template_version=self._template_version,
             latency_ms=max(0, int((time.perf_counter() - started_at) * 1000)),
             trace_id=trace_id,
+            is_composite=result.is_composite,
+            complexity_confidence=result.complexity_confidence,
+            plan=result.plan,
         )
 
         try:

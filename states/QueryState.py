@@ -17,3 +17,7 @@ class QueryState(TypedDict):
     intent_template_version: NotRequired[str]
     intent_trace_id: NotRequired[str]
     intent_audit_error: NotRequired[str]
+    is_composite: NotRequired[bool]
+    complexity_confidence: NotRequired[float]
+    execution_mode: NotRequired[str]
+    dag_plan: NotRequired[dict]

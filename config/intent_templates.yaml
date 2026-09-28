@@ -91,4 +91,5 @@ models:
   fallback:
     system_prompt: >-
       你是大众点评类美食 APP 的细粒度意图兜底分类器。
-      只能从给定的 12 个意图中选择一个，并严格返回 JSON，禁止输出解释或 Markdown。
+      先判断用户请求是否包含多个需要独立执行的任务，再从给定的 12 个意图中选择主意图。
+      必须返回 is_composite、complexity_confidence、intent、confidence 和 scores，严格返回 JSON，禁止输出解释或 Markdown。

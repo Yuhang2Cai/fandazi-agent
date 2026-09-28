@@ -20,6 +20,20 @@ def test_policy_rejects_low_confidence():
     assert policy.evaluate(result) == (False, "low_confidence")
 
 
+def test_policy_rejects_low_complexity_confidence():
+    """复杂度置信度不足时，不能冒险把请求送入错误的单意图或 DAG 流程。"""
+    policy = DecisionPolicy(0.70, 0.10)
+    result = ModelDecision(
+        "restaurant_recommendation",
+        0.92,
+        {"restaurant_recommendation": 0.92, "review_query": 0.10},
+        is_composite=True,
+        complexity_confidence=0.65,
+    )
+
+    assert policy.evaluate(result) == (False, "low_complexity_confidence")
+
+
 def test_policy_rejects_close_candidates():
     """两个候选分数过近时，即使最高分较高也不能直接接受。"""
     policy = DecisionPolicy(0.70, 0.10)

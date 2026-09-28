@@ -76,6 +76,17 @@ def model_result(intent: str, confidence: float) -> ModelDecision:
     )
 
 
+def composite_model_result(intent: str, confidence: float) -> ModelDecision:
+    """构造复合请求结果，验证复杂状态能从模型层传到统一结果。"""
+    return ModelDecision(
+        intent=intent,
+        confidence=confidence,
+        scores={intent: confidence, "faq": max(0.0, confidence - 0.30)},
+        is_composite=True,
+        complexity_confidence=0.92,
+    )
+
+
 def test_local_hit_skips_both_models(orchestrator_fakes):
     """本地规则命中后不应调用第二层和第三层。"""
     orchestrator_fakes.local.result = model_result("greeting", 1.0)
@@ -133,4 +144,16 @@ def test_accepted_decision_model_skips_heavy_fallback(orchestrator_fakes):
     assert decision.intent == "order"
     assert decision.source == "decision_model"
     assert orchestrator_fakes.fallback_model.calls == 0
+
+
+def test_accepted_decision_preserves_composite_state(orchestrator_fakes):
+    """第二层成功时，复合标记和复杂度置信度必须进入统一决策结果。"""
+    orchestrator_fakes.decision_model.result = composite_model_result(
+        "restaurant_recommendation", 0.90
+    )
+
+    decision = orchestrator_fakes.orchestrator.decide("推荐餐厅，再查一下评价")
+
+    assert decision.is_composite is True
+    assert decision.complexity_confidence == 0.92
 

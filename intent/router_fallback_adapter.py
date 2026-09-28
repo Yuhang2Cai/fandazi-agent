@@ -36,10 +36,18 @@ class RouterFallbackAdapter:
         if not isinstance(payload, dict):
             raise InvalidFallbackOutput("模型响应必须是 JSON 对象")
 
-        # 统一读取三个必需字段，缺字段时直接进入编排器的最终兜底。
+        # 统一读取复杂度和意图字段；第三层必须提供完整契约，才能决定是否进入 DAG。
+        is_composite = payload.get("is_composite")
+        complexity_confidence = payload.get("complexity_confidence")
         intent = payload.get("intent")
         confidence = payload.get("confidence")
         scores = payload.get("scores")
+        if not isinstance(is_composite, bool):
+            raise InvalidFallbackOutput("is_composite 必须是布尔值")
+        if not isinstance(complexity_confidence, (int, float)) or isinstance(complexity_confidence, bool):
+            raise InvalidFallbackOutput("complexity_confidence 必须是数字")
+        if not 0 <= float(complexity_confidence) <= 1:
+            raise InvalidFallbackOutput("complexity_confidence 必须在 0 到 1 之间")
         if intent not in INTENT_NAMES:
             raise InvalidFallbackOutput(f"未知意图：{intent}")
         if not isinstance(confidence, (int, float)) or isinstance(confidence, bool):
@@ -66,6 +74,8 @@ class RouterFallbackAdapter:
             intent=intent,
             confidence=float(confidence),
             scores=normalized_scores,
+            is_composite=is_composite,
+            complexity_confidence=float(complexity_confidence),
         )
 
     def _build_prompt(self, query: str) -> str:
@@ -84,5 +94,6 @@ class RouterFallbackAdapter:
             f"可选意图：\n{labels}\n\n"
             f"用户消息：\n{query}\n\n"
             "严格输出 JSON："
-            '{"intent":"<intent>","confidence":0.0,"scores":{"<intent>":0.0}}'
+            '{"is_composite":false,"complexity_confidence":0.0,"intent":"<intent>",'
+            '"confidence":0.0,"scores":{"<intent>":0.0}}'
         )

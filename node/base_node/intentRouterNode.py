@@ -7,7 +7,7 @@ from langgraph.types import Command
 
 from intent.decision_model_adapter import DecisionModelAdapter
 from intent.local_rules import LocalRuleClassifier
-from intent.models import IntentDecision
+from intent.models import DAGPlan, IntentDecision
 from intent.orchestrator import IntentDecisionOrchestrator
 from intent.policy import DecisionPolicy
 from intent.router_fallback_adapter import RouterFallbackAdapter
@@ -56,14 +56,34 @@ def command_from_decision(
         route_target = "ChatNode"
 
     # 细粒度结果和置信度写入状态，供后续节点、日志和审计展示使用。
+    # 复合请求先标记为 DAG 执行模式；当前旧业务子图继续承接入口，后续 DAG 执行器从 dag_plan 消费任务。
+    execution_mode = "dag" if decision.is_composite else "single_intent"
     update: dict[str, Any] = {
         "current_intent": legacy_intent,
         "fine_intent": decision.intent,
         "intent_confidence": decision.confidence,
+        "is_composite": decision.is_composite,
+        "complexity_confidence": decision.complexity_confidence,
+        "execution_mode": execution_mode,
         "intent_source": decision.source,
         "intent_template_version": decision.template_version,
         "intent_trace_id": decision.trace_id,
     }
+    if decision.plan is not None:
+        # LangGraph 状态保存普通字典，避免把不可序列化的数据类直接写入检查点。
+        update["dag_plan"] = {
+            "plan_id": decision.plan.plan_id,
+            "tasks": [
+                {
+                    "task_id": task.task_id,
+                    "intent": task.intent,
+                    "tool": task.tool,
+                    "depends_on": list(task.depends_on),
+                    "status": task.status,
+                }
+                for task in decision.plan.tasks
+            ],
+        }
     if decision.audit_error:
         update["intent_audit_error"] = decision.audit_error
 

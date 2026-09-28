@@ -18,10 +18,16 @@ class DecisionPolicy:
         # 置信度是模型对最终选择的整体判断，超出概率范围说明响应本身非法。
         if not 0 <= result.confidence <= 1:
             raise ValueError("confidence 必须在 0 到 1 之间")
+        if not 0 <= result.complexity_confidence <= 1:
+            raise ValueError("complexity_confidence 必须在 0 到 1 之间")
 
         # 先检查置信度，避免低质量结果因为候选分数看似分离而被误接受。
         if result.confidence < self.confidence_threshold:
             return False, "low_confidence"
+
+        # 复杂度决定是否进入 DAG；复杂度判断不可靠时必须交给第三层重新确认。
+        if result.complexity_confidence < self.confidence_threshold:
+            return False, "low_complexity_confidence"
 
         # 只比较最高和次高候选；分数过近表示模型在两个意图之间没有做出清晰选择。
         scores = sorted(result.scores.values(), reverse=True)
