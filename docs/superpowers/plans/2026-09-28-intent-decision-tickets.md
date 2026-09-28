@@ -59,7 +59,7 @@ T08 Evaluation and documentation
 - Produces: `load_intent_template(path: Path) -> IntentTemplate`。
 - Invariant: YAML 必须且只能声明 12 个白名单意图，版本、阈值和两个模型模板不能为空。
 
-- [ ] **Step 1: 声明运行和测试依赖**
+- [x] **Step 1: 声明运行和测试依赖**
 
 在 `requirements.txt` 中固定已确认版本，并补齐缺失依赖：
 
@@ -70,7 +70,7 @@ PyMySQL>=1.1,<2
 pytest>=8,<9
 ```
 
-- [ ] **Step 2: 编写模板加载失败测试**
+- [x] **Step 2: 编写模板加载失败测试**
 
 在 `tests/test_intent_template_loader.py` 覆盖有效模板、缺少意图、重复意图、阈值越界和缺少提示词：
 
@@ -97,13 +97,13 @@ def test_loader_rejects_missing_intent(tmp_path):
         load_intent_template(path)
 ```
 
-- [ ] **Step 3: 运行测试并确认失败**
+- [x] **Step 3: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_template_loader.py -v`
 
 Expected: FAIL，原因是 `intent.template_loader` 尚不存在。
 
-- [ ] **Step 4: 实现数据契约**
+- [x] **Step 4: 实现数据契约**
 
 `intent/models.py` 提供以下稳定接口：
 
@@ -148,7 +148,7 @@ class IntentDecision:
     audit_error: str | None = None
 ```
 
-- [ ] **Step 5: 创建 YAML 并实现严格加载**
+- [x] **Step 5: 创建 YAML 并实现严格加载**
 
 `config/intent_templates.yaml` 顶层结构固定为：
 
@@ -216,7 +216,7 @@ models:
 
 加载器必须检查意图集合与 `IntentName` 完全相等，并校验阈值在 `[0, 1]` 内。每个意图必须至少包含 6 个正例、3 个反例和 2 个边界例，边界例会被渲染进模型提示词。
 
-- [ ] **Step 6: 运行测试并提交**
+- [x] **Step 6: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_template_loader.py -v`
 
@@ -227,7 +227,7 @@ git add requirements.txt config/intent_templates.yaml intent tests/test_intent_t
 git commit -m "feat: define intent contracts and templates"
 ```
 
-**Acceptance:** YAML 能被严格解析；任一意图缺失、重复或阈值非法都会在启动阶段失败。
+- [x] **Acceptance:** YAML 能被严格解析；任一意图缺失、重复或阈值非法都会在启动阶段失败。
 
 ---
 
@@ -246,7 +246,7 @@ git commit -m "feat: define intent contracts and templates"
 - Produces: `LocalRuleClassifier.classify(query: str) -> ModelDecision | None`。
 - Invariant: 只识别纯问候和纯自我介绍；任何明确业务请求都返回 `None`。
 
-- [ ] **Step 1: 编写规则边界测试**
+- [x] **Step 1: 编写规则边界测试**
 
 ```python
 import pytest
@@ -274,17 +274,17 @@ def test_unrelated_chat_is_not_intercepted():
     assert LocalRuleClassifier().classify("今天心情不太好") is None
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_local_rules.py -v`
 
 Expected: FAIL，原因是 `LocalRuleClassifier` 尚不存在。
 
-- [ ] **Step 3: 实现规范化和高精度匹配**
+- [x] **Step 3: 实现规范化和高精度匹配**
 
 实现要求：统一大小写和首尾标点；问候短语采用完整短句或受控正则匹配；业务排除词覆盖找店、菜品、订单、优惠、退款、投诉、评价和平台规则。不要使用单字“吃”“店”等宽泛信号作为独立触发条件。
 
-- [ ] **Step 4: 运行测试并提交**
+- [x] **Step 4: 运行测试并提交**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_local_rules.py -v`
 
@@ -295,7 +295,7 @@ git add intent/local_rules.py tests/test_intent_local_rules.py
 git commit -m "feat: add high precision local intent rules"
 ```
 
-**Acceptance:** 纯问候全部本地命中；带业务需求的问候句和普通闲聊均进入第二层。
+- [x] **Acceptance:** 纯问候全部本地命中；带业务需求的问候句和普通闲聊均进入第二层。
 
 ---
 
