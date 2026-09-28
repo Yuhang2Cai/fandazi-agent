@@ -5,6 +5,7 @@ from typing import Any
 
 from intent.models import IntentDecision, ModelDecision
 from intent.policy import DecisionPolicy
+from utils.logger_handler import logger
 
 
 class IntentDecisionOrchestrator:
@@ -33,10 +34,18 @@ class IntentDecisionOrchestrator:
         """执行三层意图识别，并保证审计故障不会阻断最终路由。"""
         started_at = time.perf_counter()
         resolved_trace_id = trace_id or str(uuid.uuid4())
+        logger.info("意图识别开始 trace_id=%s query=%s", resolved_trace_id, query)
 
         # 第一层只处理高精度的纯问候；命中后直接返回，避免无意义的模型调用。
+        logger.info("第一层本地规则开始匹配 trace_id=%s", resolved_trace_id)
         local_result = self._local_classifier.classify(query)
         if local_result is not None:
+            logger.info(
+                "第一层本地规则匹配成功 trace_id=%s intent=%s confidence=%.2f",
+                resolved_trace_id,
+                local_result.intent,
+                local_result.confidence,
+            )
             return self._finish(
                 query=query,
                 result=local_result,
@@ -48,14 +57,27 @@ class IntentDecisionOrchestrator:
 
         # 本地规则未命中是进入第二层的稳定原因，后续若成功也保留在审计记录中。
         fallback_reason = "local_miss"
+        logger.info(
+            "第一层本地规则匹配失败 trace_id=%s reason=%s detail=不是纯问候或包含业务请求，进入第二层",
+            resolved_trace_id,
+            fallback_reason,
+        )
 
         # 第二层负责快速细粒度判断；模型异常和非法结果都转成稳定回退原因。
         try:
+            logger.info("第二层决策模型开始匹配 trace_id=%s", resolved_trace_id)
             decision_result = self._decision_model.classify(query)
             if decision_result is None:
                 raise ValueError("决策模型返回空结果")
             accepted, policy_reason = self._policy.evaluate(decision_result)
             if accepted:
+                logger.info(
+                    "第二层决策模型匹配成功 trace_id=%s intent=%s confidence=%.2f scores=%s",
+                    resolved_trace_id,
+                    decision_result.intent,
+                    decision_result.confidence,
+                    self._score_summary(decision_result),
+                )
                 return self._finish(
                     query=query,
                     result=decision_result,
@@ -65,15 +87,49 @@ class IntentDecisionOrchestrator:
                     started_at=started_at,
                 )
             fallback_reason = policy_reason or "invalid_output"
+            logger.warning(
+                "第二层决策模型匹配失败 trace_id=%s reason=%s intent=%s confidence=%.2f scores=%s，进入第三层",
+                resolved_trace_id,
+                fallback_reason,
+                decision_result.intent,
+                decision_result.confidence,
+                self._score_summary(decision_result),
+            )
         except Exception as exc:
             # 模型服务异常不能冒泡到图执行器，具体错误只用于审计和排障。
             fallback_reason = self._decision_error_reason(exc)
+            logger.warning(
+                "第二层决策模型匹配失败 trace_id=%s reason=%s error_type=%s error=%s，进入第三层",
+                resolved_trace_id,
+                fallback_reason,
+                type(exc).__name__,
+                str(exc),
+            )
 
         # 第三层复用原重型模型；它是最后一次业务意图判断机会。
         try:
+            logger.info(
+                "第三层重型模型开始匹配 trace_id=%s previous_reason=%s",
+                resolved_trace_id,
+                fallback_reason,
+            )
             fallback_result = self._fallback_model.classify(query)
             if fallback_result is None:
                 raise ValueError("重型模型返回空结果")
+            logger.info(
+                "第三层重型模型匹配成功 trace_id=%s intent=%s confidence=%.2f scores=%s",
+                resolved_trace_id,
+                fallback_result.intent,
+                fallback_result.confidence,
+                self._score_summary(fallback_result),
+            )
+            if fallback_result.confidence <= 0:
+                logger.warning(
+                    "第三层重型模型置信度异常 trace_id=%s confidence=%.2f intent=%s",
+                    resolved_trace_id,
+                    fallback_result.confidence,
+                    fallback_result.intent,
+                )
             return self._finish(
                 query=query,
                 result=fallback_result,
@@ -82,8 +138,14 @@ class IntentDecisionOrchestrator:
                 trace_id=resolved_trace_id,
                 started_at=started_at,
             )
-        except Exception:
+        except Exception as exc:
             # 第三层也失败时，返回明确的范围外意图，防止错误结果继续路由。
+            logger.error(
+                "第三层重型模型匹配失败 trace_id=%s reason=router_fallback_error error_type=%s error=%s，进入最终兜底",
+                resolved_trace_id,
+                type(exc).__name__,
+                str(exc),
+            )
             return self._finish(
                 query=query,
                 result=ModelDecision(
@@ -96,6 +158,16 @@ class IntentDecisionOrchestrator:
                 trace_id=resolved_trace_id,
                 started_at=started_at,
             )
+
+    @staticmethod
+    def _score_summary(result: ModelDecision) -> str:
+        """只记录候选分数摘要，避免日志内容过长。"""
+        ordered_scores = sorted(
+            result.scores.items(),
+            key=lambda item: item[1],
+            reverse=True,
+        )[:3]
+        return ",".join(f"{label}:{score:.2f}" for label, score in ordered_scores)
 
     def _finish(
         self,
@@ -130,7 +202,20 @@ class IntentDecisionOrchestrator:
                 },
             )
         except Exception as exc:
+            logger.error(
+                "意图审计写入失败 trace_id=%s error_type=%s error=%s，保留路由结果继续返回",
+                trace_id,
+                type(exc).__name__,
+                str(exc),
+            )
             return replace(decision, audit_error=str(exc))
+        logger.info(
+            "意图识别完成 trace_id=%s intent=%s source=%s latency_ms=%s",
+            trace_id,
+            decision.intent,
+            decision.source,
+            decision.latency_ms,
+        )
         return decision
 
     @staticmethod

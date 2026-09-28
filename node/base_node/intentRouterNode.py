@@ -84,11 +84,13 @@ def router_node(query_state: QueryState) -> Command:
     )
     command = command_from_decision(decision, query)
     logger.info(
-        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f",
+        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f fallback_reason=%s audit_error=%s",
         decision.intent,
         decision.source,
         command.goto,
         decision.confidence,
+        decision.fallback_reason,
+        decision.audit_error,
     )
     return command
 
