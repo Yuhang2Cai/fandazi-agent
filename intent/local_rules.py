@@ -36,8 +36,7 @@ _SELF_INTRO_PHRASES = (
     "你可以提供哪些服务",
 )
 
-# These signals only veto local greeting handling. They are intentionally not
-# used to decide a fine-grained business intent.
+# 这些信号只用于阻止本地问候规则误命中，不负责判断具体的业务意图。
 _BUSINESS_SIGNALS = (
     "推荐",
     "餐厅",
@@ -83,7 +82,7 @@ def _normalize(query: str) -> str:
 
 
 class LocalRuleClassifier:
-    """High-precision local classifier for obvious social greetings."""
+    """使用高精度本地规则识别明显的问候和自我介绍。"""
 
     def classify(self, query: str) -> ModelDecision | None:
         if not isinstance(query, str) or not query.strip():
