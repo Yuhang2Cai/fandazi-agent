@@ -13,7 +13,7 @@ def test_project_template_contains_all_intents():
 
     assert template.version == "intent-v1"
     assert len(template.intents) == 12
-    assert template.thresholds.confidence == 0.70
+    assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10
     assert template.models["decision"].instructions
     assert template.models["fallback"].system_prompt

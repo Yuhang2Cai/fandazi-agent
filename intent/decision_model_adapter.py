@@ -4,29 +4,6 @@ from typing import Any
 from intent.models import INTENT_NAMES, IntentTemplate, ModelDecision
 
 
-_DECISION_FEW_SHOT = (
-    "分类示例：\n"
-    "用户：你好\n"
-    "意图：greeting\n"
-    "说明：纯问候，没有其他请求。\n\n"
-    "用户：你好，帮我推荐一家川菜馆\n"
-    "意图：restaurant_recommendation\n"
-    "说明：你好只是礼貌性开场，真实需求是推荐餐厅。\n\n"
-    "用户：嗨，帮我查一下订单\n"
-    "意图：order\n"
-    "说明：嗨不改变后面的订单查询意图。\n\n"
-    "用户：给我讲个笑话\n"
-    "意图：chitchat\n"
-    "说明：这是普通闲聊，不是问候。\n\n"
-    "用户：帮我写一段代码\n"
-    "意图：out_of_scope\n"
-    "说明：不属于大众点评美食 APP 的平台能力。\n\n"
-    "用户：附近有什么好吃的早餐店\n"
-    "意图：restaurant_recommendation\n"
-    "说明：询问的是餐厅，不是具体菜品。"
-)
-
-
 class InvalidModelOutput(ValueError):
     """表示决策模型返回了无法安全进入路由流程的结果。"""
 
@@ -39,7 +16,6 @@ def build_decision_state(query: str) -> str:
         "当前任务：识别用户当前消息的主要真实需求，并从给定的 12 个意图中选择一个。\n"
         "特别注意：问候语只是礼貌性开场时，不要将其判为 greeting；"
         "如果问候后包含推荐餐厅、查询订单、退款等业务请求，必须按后面的真实业务请求分类。\n"
-        f"{_DECISION_FEW_SHOT}\n\n"
         f"用户当前输入：\n{query}"
     )
 

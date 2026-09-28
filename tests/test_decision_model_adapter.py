@@ -74,8 +74,7 @@ def test_decision_state_prioritizes_business_request_after_greeting():
 
     assert "礼貌性开场" in state
     assert "必须按后面的真实业务请求分类" in state
-    assert "分类示例" in state
-    assert "意图：restaurant_recommendation" in state
+    assert "分类示例" not in state
     assert state.endswith("你好，帮我推荐一家川菜馆")
 
 
