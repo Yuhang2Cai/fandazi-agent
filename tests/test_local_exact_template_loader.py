@@ -73,7 +73,7 @@ def test_project_local_exact_config_loads_with_all_intent_names():
     )
 
     assert template.version == "local-exact-v1"
-    assert len(template.index) == 1100
+    assert len(template.index) == 1760
     assert "out_of_scope" not in template.index.values()
 
 

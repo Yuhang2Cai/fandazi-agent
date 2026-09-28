@@ -273,7 +273,7 @@ Run: `git add config/local_exact_intents.yaml intent/local_exact_template_loader
 **Interfaces and Quality Gates:**
 
 - 覆盖除 `out_of_scope` 外的 11 个意图。
-- 当前目标规模为 1100 条，即除 `out_of_scope` 外的 11 类意图各 100 条；准确性优先于条数，不以凑数作为验收标准。
+- 当前目标规模为 1760 条，即除 `out_of_scope` 外的 11 类意图各 160 条；本轮额外覆盖以“请”或“帮我”开头文案的去礼貌前缀变体，准确性优先于条数，不以凑数作为验收标准。
 - 每条文案必须是单意图、不依赖上下文、不含变量和真实数据、无合理的跨意图解释。
 
 - [x] **Step 1: 编写语料完整性测试**
