@@ -1,4 +1,5 @@
 from typing import TypedDict, Annotated, List
+from typing_extensions import NotRequired
 from langchain_core.messages import BaseMessage
 import operator
 
@@ -9,3 +10,10 @@ class QueryState(TypedDict):
     context: Annotated[str, operator.add]          # 上下文
     current_intent: int      # 当前意图 (如: 0: ChatNode, 1: Agent_as_tool, 2: FixedResponseNode)
     next_node: str           # 下一个节点名称
+    # 以下字段由新的细粒度意图路由节点写入，使用 NotRequired 保持旧状态构造兼容。
+    fine_intent: NotRequired[str]
+    intent_confidence: NotRequired[float]
+    intent_source: NotRequired[str]
+    intent_template_version: NotRequired[str]
+    intent_trace_id: NotRequired[str]
+    intent_audit_error: NotRequired[str]

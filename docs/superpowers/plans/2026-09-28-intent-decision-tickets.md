@@ -660,7 +660,7 @@ git commit -m "feat: orchestrate layered intent decisions"
 - Produces: `router_node(query_state: QueryState) -> Command`。
 - State additions: `fine_intent`、`intent_confidence`、`intent_source`、`intent_template_version`、`intent_trace_id`。
 
-- [ ] **Step 1: 编写细粒度到现有节点的映射测试**
+- [x] **Step 1: 编写细粒度到现有节点的映射测试**
 
 ```python
 import pytest
@@ -686,13 +686,13 @@ def test_route_mapping(intent, goto, legacy, sample_decision):
     assert command.update["fine_intent"] == intent
 ```
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_router_node.py -v`
 
 Expected: FAIL，原因是新节点尚不存在。
 
-- [ ] **Step 3: 扩展状态并实现接入节点**
+- [x] **Step 3: 扩展状态并实现接入节点**
 
 `current_intent` 保持整数兼容字段；新增字段使用 `NotRequired`，避免已有测试构造的最小状态失效。`ChatNode` 路由继续补充 `HumanMessage(content=query)`。
 
@@ -705,24 +705,24 @@ BUSINESS_INTENTS = {
 }
 ```
 
-- [ ] **Step 4: 切换主图入口**
+- [x] **Step 4: 切换主图入口**
 
 仅将 `graph/main_graph.py` 的导入从旧 `routerNode` 改为新 `intentRouterNode`；图节点名称仍使用 `routerNode`，避免修改边和可视化结构。
 
-- [ ] **Step 5: 运行接入测试和旧测试收集**
+- [x] **Step 5: 运行接入测试和旧测试收集**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_intent_router_node.py tests/test_intent_orchestrator.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 6: 提交**
+- [x] **Step 6: 提交**
 
 ```bash
 git add node/base_node/intentRouterNode.py states/QueryState.py graph/main_graph.py tests/test_intent_router_node.py
 git commit -m "feat: route langgraph with fine grained intents"
 ```
 
-**Acceptance:** 12 类结果均能稳定映射到现有三个执行分支，旧 `current_intent` 消费者继续工作。
+- [x] **Acceptance:** 12 类结果均能稳定映射到现有三个执行分支，旧 `current_intent` 消费者继续工作。
 
 ---
 

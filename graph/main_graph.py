@@ -8,7 +8,7 @@ from states.QueryState import QueryState
 from node.base_node.response_node import response_node
 from node.base_node.ChatNode import chat_node
 from node.base_node.FixedResponseNode import fixed_response_node
-from node.base_node.routerNode import router_node
+from node.base_node.intentRouterNode import router_node
 from node.base_node.SummaryNode import summary_node
 
 from graph.sub_graph import sub_graph
