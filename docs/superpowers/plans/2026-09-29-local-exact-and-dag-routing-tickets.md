@@ -578,35 +578,35 @@ class DAGExecutor:
     ) -> DAGExecutionResult: ...
 ```
 
-- [ ] **Step 1: 编写执行顺序和并发测试**
+- [x] **Step 1: 编写执行顺序和并发测试**
 
 使用可控假工具断言：依赖节点串行、同层节点通过 `asyncio.gather` 并发、参数中的 `${task_id.field}` 只从已完成结果解析、失败节点阻止其后继但不误执行依赖它的任务。
 
-- [ ] **Step 2: 编写确认与失败测试**
+- [x] **Step 2: 编写确认与失败测试**
 
 高风险任务未确认时返回 `waiting_confirmation` 且不调用工具；工具超时、输出不可序列化和引用字段不存在时返回稳定失败结果，并记录已完成节点。
 
-- [ ] **Step 3: 运行测试并确认失败**
+- [x] **Step 3: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_executor.py -v`
 
 Expected: FAIL，Executor 尚不存在。
 
-- [ ] **Step 4: 实现拓扑分层执行**
+- [x] **Step 4: 实现拓扑分层执行**
 
 Executor 只接受已经通过 Validator 的计划；每层执行前解析参数引用，同层并发调用，层结束后统一写入任务结果，再释放下一层。
 
-- [ ] **Step 5: 实现稳定状态与错误码**
+- [x] **Step 5: 实现稳定状态与错误码**
 
 任务状态限定为 `pending/running/completed/failed/blocked/waiting_confirmation`；异常不得直接泄漏堆栈或敏感参数到用户响应。
 
-- [ ] **Step 6: 运行 Executor 测试**
+- [x] **Step 6: 运行 Executor 测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_executor.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 7: 提交 T10**
+- [x] **Step 7: 提交 T10**
 
 Run: `git add dag/executor.py tests/test_dag_executor.py && git commit -m "feat: execute validated dag plans by dependency"`
 
