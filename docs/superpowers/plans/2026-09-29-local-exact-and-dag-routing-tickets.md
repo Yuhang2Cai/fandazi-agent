@@ -527,31 +527,31 @@ class DAGPlanValidator:
     def validate(self, plan: DAGPlan, registry: ToolRegistry) -> PlanValidationResult: ...
 ```
 
-- [ ] **Step 1: 编写完整拒绝矩阵测试**
+- [x] **Step 1: 编写完整拒绝矩阵测试**
 
 覆盖重复任务 ID、未知工具、参数缺失/多余/类型错误、未知依赖、自依赖、循环依赖、节点超限、URL/SQL/Shell/代码字段、高风险工具缺少确认节点以及合法并行图。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_validator.py -v`
 
 Expected: FAIL，Validator 尚不存在。
 
-- [ ] **Step 3: 按固定顺序执行校验**
+- [x] **Step 3: 按固定顺序执行校验**
 
 顺序固定为结构上限、ID 唯一性、工具白名单、参数 JSON Schema、依赖存在性、无环检测、危险内容、确认要求；错误使用稳定代码，便于审计和 Planner 重试提示。
 
-- [ ] **Step 4: 保证全有或全无**
+- [x] **Step 4: 保证全有或全无**
 
 任一错误存在时只返回错误列表，不返回“部分可执行任务”；Validator 不调用任何工具，也不修改计划。
 
-- [ ] **Step 5: 运行校验器测试**
+- [x] **Step 5: 运行校验器测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_validator.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 6: 提交 T09**
+- [x] **Step 6: 提交 T09**
 
 Run: `git add dag/validator.py tests/test_dag_validator.py && git commit -m "feat: validate dag plans before execution"`
 
