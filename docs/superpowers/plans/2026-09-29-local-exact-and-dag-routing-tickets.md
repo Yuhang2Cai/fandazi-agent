@@ -427,31 +427,31 @@ class ToolRegistry:
     async def invoke(self, name: str, arguments: Mapping[str, Any]) -> Any: ...
 ```
 
-- [ ] **Step 1: 编写注册、重复名称和未知工具测试**
+- [x] **Step 1: 编写注册、重复名称和未知工具测试**
 
 首版注册现有只读能力：`top_menu`、`search_menu_by_taste`、`search_orders`、`rag_search`。写操作能力只注册 Schema 和风险级别，不在没有真实后端接口时伪造成功实现。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_tool_registry.py -v`
 
 Expected: FAIL，注册表尚不存在。
 
-- [ ] **Step 3: 封装现有 LangChain 工具**
+- [x] **Step 3: 封装现有 LangChain 工具**
 
 适配器把 LangChain `StructuredTool` 的调用形式转换为统一异步接口；返回值保持 JSON 可序列化，异常转换为包含工具名和稳定错误码的 `ToolExecutionError`。
 
-- [ ] **Step 4: 固定风险分类**
+- [x] **Step 4: 固定风险分类**
 
 查询类工具为 `read`；退款申请、投诉提交和会改变订单状态的工具必须标为 `high_risk`，后续 Validator 据此要求确认节点。
 
-- [ ] **Step 5: 运行注册表测试**
+- [x] **Step 5: 运行注册表测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_tool_registry.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 6: 提交 T07**
+- [x] **Step 6: 提交 T07**
 
 Run: `git add dag/tool_registry.py dag/tool_adapters.py tests/test_dag_tool_registry.py && git commit -m "feat: add schema driven dag tool registry"`
 
