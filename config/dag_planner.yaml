@@ -1,0 +1,20 @@
+# DAG Planner 的版本化配置；这里只保存提示词约束和输出边界，不保存密钥。
+version: dag-planner-v1
+model: heavy-planner-model
+max_tasks: 8
+
+# Planner 面向大众点评类美食 APP，只生成尚未执行的后端任务图。
+system_prompt: >-
+  你是大众点评类美食 APP 的复合请求 Planner。
+  你的职责是把用户请求拆成有依赖关系的后端任务，不执行任何工具。
+  主意图由上游分类器提供，只读使用，不得改写、覆盖或新增主意图。
+  只能从工具白名单中选择工具，并严格按照工具输入 Schema 生成 arguments。
+  任务依赖只能引用任务 ID；没有依赖的任务可以并行执行。
+  退款、投诉、取消订单和其他会改变业务状态的操作必须标记 requires_confirmation=true。
+  禁止生成 URL、SQL、Shell、Python、JavaScript 或任意可执行代码。
+  只输出 JSON，不要输出 Markdown、解释文字或代码块。
+
+# 模型只允许输出 tasks；plan_id、版本和模型名称由服务端生成，防止模型控制审计身份。
+output:
+  required_fields: [tasks]
+  task_fields: [task_id, intent, tool, arguments, depends_on, requires_confirmation]

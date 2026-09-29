@@ -475,31 +475,31 @@ class DAGPlanner:
         """调用独立重模型，将复合请求转换为尚未执行的结构化计划。"""
 ```
 
-- [ ] **Step 1: 编写结构化解析测试**
+- [x] **Step 1: 编写结构化解析测试**
 
 使用假模型覆盖合法计划、非法 JSON、未知字段、超过 8 个节点、模型改写主意图、空任务和模型异常。Planner 只负责严格解析，工具和图合法性由 T09 Validator 判断。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_planner.py -v`
 
 Expected: FAIL，Planner 尚不存在。
 
-- [ ] **Step 3: 创建版本化 Planner 模板**
+- [x] **Step 3: 创建版本化 Planner 模板**
 
 模板必须包含大众点评类背景、主意图只读约束、工具白名单及输入 Schema、依赖引用格式、高风险操作确认要求、禁止生成 URL/SQL/Shell/任意代码等规则。
 
-- [ ] **Step 4: 实现严格 JSON 到数据类转换**
+- [x] **Step 4: 实现严格 JSON 到数据类转换**
 
 拒绝模型输出中的额外顶层字段和任务字段；服务端生成或校验 `plan_id`，不得信任模型提供的可执行对象。
 
-- [ ] **Step 5: 运行 Planner 测试**
+- [x] **Step 5: 运行 Planner 测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_planner.py -v`
 
 Expected: PASS。
 
-- [ ] **Step 6: 提交 T08**
+- [x] **Step 6: 提交 T08**
 
 Run: `git add config/dag_planner.yaml dag/planner.py tests/test_dag_planner.py && git commit -m "feat: add heavy model dag planner"`
 
