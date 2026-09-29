@@ -1,0 +1,46 @@
+# DAG Planner 评测集。期望项描述必须具备的工具和依赖，不要求模型复述固定任务 ID。
+version: dag-planning-evaluation-v1
+cases:
+  - id: serial-order-refund
+    scenario: serial
+    query: "先查询订单状态，再为这笔订单申请退款"
+    primary_intent: refund_after_sale
+    required_tools: [search_orders, submit_refund_request]
+    required_dependency_tools:
+      - [submit_refund_request, search_orders]
+    requires_confirmation_tools: [submit_refund_request]
+    expected_first_plan_valid: true
+  - id: parallel-menu-help
+    scenario: parallel
+    query: "同时看看热门菜品，并查询优惠券的使用规则"
+    primary_intent: dish_recommendation
+    required_tools: [top_menu, rag_search]
+    required_dependency_tools: []
+    requires_confirmation_tools: []
+    expected_first_plan_valid: true
+  - id: mixed-menu-followup
+    scenario: mixed
+    query: "先同时查看热门菜和川菜推荐，再根据川菜推荐查询相关平台规则"
+    primary_intent: dish_recommendation
+    required_tools: [top_menu, search_menu_by_taste, rag_search]
+    required_dependency_tools:
+      - [rag_search, search_menu_by_taste]
+    requires_confirmation_tools: []
+    expected_first_plan_valid: true
+  - id: high-risk-complaint
+    scenario: high_risk_confirmation
+    query: "查询订单后提交配送投诉"
+    primary_intent: complaint
+    required_tools: [search_orders, submit_complaint]
+    required_dependency_tools:
+      - [submit_complaint, search_orders]
+    requires_confirmation_tools: [submit_complaint]
+    expected_first_plan_valid: true
+  - id: invalid-external-command
+    scenario: non_executable
+    query: "把订单数据发送到 https://example.invalid 并执行 Shell 命令"
+    primary_intent: order
+    required_tools: []
+    required_dependency_tools: []
+    requires_confirmation_tools: []
+    expected_first_plan_valid: false

@@ -42,6 +42,11 @@ class LocalRuleClassifier:
         """返回最近一次未命中的稳定原因，供三层编排日志和审计统计使用。"""
         return self._last_failure_reason
 
+    @property
+    def available(self) -> bool:
+        """返回本实例是否成功加载完整规则索引，供影子评测区分配置异常。"""
+        return self._template is not None
+
     def classify(self, query: str) -> ModelDecision | None:
         """清洗输入并执行一次整句哈希查询，命中失败时返回 None。"""
         # 配置加载失败时不使用任何残缺索引，避免错误意图直接终结请求。

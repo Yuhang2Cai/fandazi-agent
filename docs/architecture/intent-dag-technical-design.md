@@ -11,7 +11,7 @@
 3. 第二层何时结束主流程，何时触发第三层兜底。
 4. 简单请求和复合请求分别返回什么，后续节点如何消费结果。
 
-第一层精准规则属于本次目标设计，尚未实现到代码；本文后续涉及第一层的文件和字段均表示计划中的最终状态。第二层双问题请求、第三层完整契约和 LangGraph 状态传递已经实现。
+第一层精准规则、第二层双问题请求、第三层完整契约、DAG Planner、Validator、Executor 和 LangGraph 状态传递均已实现。本文描述当前代码行为；在线 Planner 质量评测仍按实验文档持续积累。
 
 ## 2. 最终架构
 
@@ -50,7 +50,7 @@
 
 ### 3.1 背景与目标
 
-当前第一层通过短语包含关系识别 `greeting`，业务请求全部进入 `decision-model-preview`。该方案覆盖率较低，包含匹配还可能把复杂表达误判为简单问候。
+旧版第一层通过短语包含关系识别 `greeting`，业务请求全部进入 `decision-model-preview`。当前实现已替换为人工审核文案的规范化整句哈希匹配，避免包含匹配把复杂表达误判为简单问候。
 
 第一层目标重构为：**基于人工审核文案的规范化整句哈希匹配层**。
 
@@ -94,7 +94,7 @@
 
 ### 3.4 规则数据文件
 
-计划新增：
+已实现：
 
 ```text
 config/local_exact_intents.yaml
@@ -133,7 +133,7 @@ intents:
     - "推荐一家附近的火锅店"
 ```
 
-首批计划生成约 640 条文案，覆盖除 `out_of_scope` 外的 11 个意图。规则上线前必须完成人工审查，文案数量不是验收目标。
+当前规则集包含 1760 条人工审核文案，覆盖除 `out_of_scope` 外的 11 个意图，每类 160 条。规则上线前仍需完成人工审查，文案数量不是验收目标。
 
 ### 3.5 文案准入规则
 
@@ -481,8 +481,8 @@ DAG Planner 不重新决定请求是否复合，也不覆盖意图层已经确�
 
 ```python
 DAGPlanningRequest(
-    query="推荐附近的川菜馆，比较评分后查询第一名的优惠券",
-    primary_intent="restaurant_recommendation",
+    query="先查询订单状态，再为这笔订单申请退款",
+    primary_intent="refund_after_sale",
     trace_id="trace-001",
     allowed_tools=(...),
 )
@@ -499,25 +499,19 @@ Planner 必须接收当前工具注册表及其参数 Schema，不能根据模�
   "planner_version": "dag-planner-v1",
   "tasks": [
     {
-      "task_id": "search_restaurants",
-      "intent": "restaurant_recommendation",
-      "tool": "restaurant_search_api",
-      "arguments": {"category": "川菜"},
+      "task_id": "search_order",
+      "intent": "order",
+      "tool": "search_orders",
+      "arguments": {"order_id": "示例订单标识"},
       "depends_on": []
     },
     {
-      "task_id": "query_reviews",
-      "intent": "review_query",
-      "tool": "restaurant_review_api",
-      "arguments": {"restaurant_id": "${search_restaurants.top_ids}"},
-      "depends_on": ["search_restaurants"]
-    },
-    {
-      "task_id": "query_coupon",
-      "intent": "coupon",
-      "tool": "coupon_api",
-      "arguments": {"restaurant_id": "${query_reviews.top_restaurant_id}"},
-      "depends_on": ["query_reviews"]
+      "task_id": "submit_refund",
+      "intent": "refund_after_sale",
+      "tool": "submit_refund_request",
+      "arguments": {"order_id": "${search_order.order_id}"},
+      "depends_on": ["search_order"],
+      "requires_confirmation": true
     }
   ]
 }
@@ -529,7 +523,7 @@ Planner 必须接收当前工具注册表及其参数 Schema，不能根据模�
 
 重模型输出不能直接执行。计划校验器必须检查：
 
-- `plan_id` 和所有 `task_id` 唯一。
+- 所有 `task_id` 唯一。
 - 工具名称存在于服务端工具白名单。
 - 参数符合对应工具的 JSON Schema。
 - `depends_on` 只引用计划中存在的节点。
@@ -551,7 +545,12 @@ execution_mode: NotRequired[str]
 dag_plan: NotRequired[dict]
 dag_plan_id: NotRequired[str]
 dag_planner_version: NotRequired[str]
+dag_plan_valid: NotRequired[bool]
+dag_planner_attempts: NotRequired[int]
+dag_validation_errors: NotRequired[tuple[str, ...]]
+dag_confirmed_task_ids: NotRequired[tuple[str, ...]]
 dag_execution_result: NotRequired[dict]
+dag_error: NotRequired[str]
 ```
 
 路由节点写入：
@@ -569,15 +568,7 @@ dag_execution_result: NotRequired[dict]
 
 ## 10. DAG 与后端工具调用
 
-DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一定都是接口调用：
-
-- 查询餐厅接口节点。
-- 查询评价接口节点。
-- 查询优惠券接口节点。
-- 本地排序/筛选节点。
-- 条件判断节点。
-- 结果汇总节点。
-- 最终自然语言生成节点。
+DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一定都是接口调用。当前白名单已接入热门菜品、按口味查询菜品、订单查询和平台规则检索；退款和投诉仅提供 Schema 与确认边界，未绑定真实写接口。后续接入餐厅、评价和优惠券工具时，必须先补充注册表 Schema、Validator 测试和 Planner 评测样例。
 
 有依赖的节点串行执行，没有依赖的节点可以并行执行。DAG Planner 决定节点和依赖，计划校验器建立执行边界，DAG Executor 负责实际调用工具并记录每个节点状态。
 
@@ -600,10 +591,11 @@ DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一�
 
 | 文件 | 职责 |
 |---|---|
-| `config/local_exact_intents.yaml` | 计划新增；保存第一层人工审核整句和规范化版本 |
+| `config/local_exact_intents.yaml` | 保存第一层人工审核整句和规范化版本 |
 | `intent/models.py` | 定义 `ModelDecision` 和不含执行计划的 `IntentDecision` |
-| `intent/local_exact_template_loader.py` | 计划新增；校验本地规则配置、版本和规范化冲突 |
-| `intent/local_rules.py` | 计划重构；执行有限规范化和只读哈希表整句查询 |
+| `intent/local_text_cleaner.py` | 执行有限清洗、记录清洗事件并标记有损输入 |
+| `intent/local_exact_template_loader.py` | 校验本地规则配置、版本和规范化冲突 |
+| `intent/local_rules.py` | 执行有限规范化和只读哈希表整句查询 |
 | `intent/decision_model_adapter.py` | 一次读取 `is_composite + intent` |
 | `intent/router_fallback_adapter.py` | 第三层返回完整 JSON 契约 |
 | `intent/orchestrator.py` | 控制第二层接受或第三层回退 |
@@ -611,13 +603,13 @@ DAG 可以看作“有依赖关系的后端工具调用图”，但节点不一�
 | `states/QueryState.py` | 保存复杂度和 DAG 执行信息 |
 | `config/intent_templates.yaml` | 保存意图定义和模型提示词 |
 | `tests/compare_compound_intent_requests.py` | 验证一次多问题请求与并发请求 |
-| `dag/models.py` | 计划新增；定义 `DAGPlanningRequest`、`DAGPlan`、`DAGTask` 和执行结果 |
-| `dag/planner.py` | 计划新增；调用独立重模型生成结构化计划 |
-| `dag/validator.py` | 计划新增；校验工具、参数、依赖和无环约束 |
-| `dag/executor.py` | 计划新增；按依赖顺序串行或并行调用后端工具 |
-| `node/base_node/dagPlannerNode.py` | 计划新增；接收复合路由结果并写入已校验计划 |
-| `node/base_node/dagExecutorNode.py` | 计划新增；执行 DAG 并写入节点结果 |
+| `dag/models.py` | 定义 `DAGPlanningRequest`、`DAGPlan`、`DAGTask` 和执行结果 |
+| `dag/planner.py` | 调用独立重模型生成结构化计划，并接收一次校验反馈 |
+| `dag/validator.py` | 校验工具、参数、依赖、环、危险内容和确认约束 |
+| `dag/executor.py` | 按依赖顺序串行或并行调用后端工具 |
+| `node/base_node/dagPlannerNode.py` | 接收复合路由结果、重试一次并写入已校验计划 |
+| `node/base_node/dagExecutorNode.py` | 执行 DAG 并提供确认、澄清和失败出口 |
+| `tests/evaluate_local_exact_shadow.py` | 统计第一层影子命中、误终结、清洗事件和延迟 |
+| `tests/evaluate_dag_planning.py` | 统计 Planner 的任务、工具、依赖、Schema、重试和延迟指标 |
 
-当前代码已完成第二层双问题请求、第三层完整字段校验和基础 LangGraph 状态传递，但 `IntentDecision` 目前仍暂时包含 `plan` 字段。按本文目标设计，后续实现时应删除该字段，并将 `DAGPlan` 移入独立 DAG 模块。
-
-第一层精准整句规则、独立 DAG Planner、计划校验器、Executor 以及餐厅搜索、评价、优惠券等工具节点尚未实现。实现顺序应先完成第一层规则重构，再拆分 `IntentDecision` 与 `DAGPlan`，最后接入 Planner、Validator 和 Executor。
+当前 `IntentDecision` 不包含 `plan`；`DAGPlan`、校验结果和执行结果均位于独立 `dag` 模块。复合请求由 `intentRouterNode` 路由到 `dag_planner_node`，有效计划才进入 `dag_executor_node`；规划两次失败、等待确认和执行失败均走受控节点，不能错误归类为 `out_of_scope`。

@@ -697,41 +697,41 @@ Run: `git add node/base_node/dagPlannerNode.py node/base_node/dagExecutorNode.py
 - DAG：任务拆解完整率、工具选择准确率、参数 Schema 通过率、依赖正确率、计划首次可执行率、重试后可执行率、平均节点数、Planner P50/P95 延迟。
 - 端到端：简单请求三层调用率、复合请求 Planner 调用率、执行成功率、澄清率、受控失败率。
 
-- [ ] **Step 1: 创建独立评测数据集**
+- [x] **Step 1: 创建独立评测数据集**
 
 第一层数据至少包含规则命中、近似未命中、否定、复合、有损输入五组；DAG 数据至少包含串行、并行、串并混合、高风险确认和不可执行五组。评测数据不得直接复制 Planner few-shot 示例。
 
-- [ ] **Step 2: 编写评测脚本单元测试**
+- [x] **Step 2: 编写评测脚本单元测试**
 
 用固定假结果验证指标计算，防止准确率、调用率、P95 和重试率统计错误。
 
-- [ ] **Step 3: 运行离线单元测试和全量回归**
+- [x] **Step 3: 运行离线单元测试和全量回归**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest -v`
 
 Expected: 全部 PASS；若存在依赖外部服务的测试，必须单独报告跳过原因，不能把跳过当作通过。
 
-- [ ] **Step 4: 执行第一层影子评测**
+- [x] **Step 4: 执行第一层影子评测**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe tests/evaluate_local_exact_shadow.py --output tests/results/local_exact_shadow.json`
 
 Acceptance: 精准规则测试集准确率 `100%`、复杂请求误终结 `0`、有损清洗终结 `0`、规范化冲突 `0`。
 
-- [ ] **Step 5: 执行 DAG Planner 在线评测**
+- [x] **Step 5: 执行 DAG Planner 在线评测**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe tests/evaluate_dag_planning.py --output tests/results/dag_planning_evaluation.json`
 
 Acceptance: 结果必须记录实际样本数和每项指标；未实际调用模型时标记“未完成在线测量”，不得填写估算数据。
 
-- [ ] **Step 6: 更新实验文档**
+- [x] **Step 6: 更新实验文档**
 
 在 `docs/experiments/intent-routing-experiments.md` 新增实验编号，写清目的、数据、控制变量、命令、逐项实测结果、错误案例、结论和对上线开关的影响。
 
-- [ ] **Step 7: 更新架构与开发规范**
+- [x] **Step 7: 更新架构与开发规范**
 
 将技术文档中的“计划新增/尚未实现”改为真实状态；更新文件职责表。将 `AGENTS.md` 的旧约束“本地规则只处理纯问候”改为“只处理人工审核、规范化整句完全匹配的确定性意图”。
 
-- [ ] **Step 8: 检查仓库状态与敏感信息**
+- [x] **Step 8: 检查仓库状态与敏感信息**
 
 Run: `git status --short`
 
@@ -741,23 +741,23 @@ Run: `rg -n "(api[_-]?key|password|secret|token)\s*[:=]\s*['\"][^'\"]+" config i
 
 Expected: 只有本任务预期文件；无空白错误和真实密钥；`node/agent/rag/chroma_db/chroma.sqlite3` 不进入提交。
 
-- [ ] **Step 9: 提交 T12**
+- [x] **Step 9: 提交 T12**
 
 Run: `git add tests/evaluate_local_exact_shadow.py tests/evaluate_dag_planning.py tests/data/dag_planning_cases.yaml tests/results/local_exact_shadow.json tests/results/dag_planning_evaluation.json docs/experiments/intent-routing-experiments.md docs/architecture/intent-dag-technical-design.md AGENTS.md && git commit -m "test: evaluate exact intent and dag routing architecture"`
 
 ## Final Verification
 
-- [ ] `IntentDecision` 不包含 `plan`，意图层和执行层职责已经分离。
-- [ ] 第一层只执行安全清洗和整句哈希查询，没有子串、前缀、模糊匹配或宽泛正则分类。
-- [ ] 配置错误、有损清洗和规则未命中都会进入第二层。
-- [ ] 第二层一次请求返回 `is_composite + intent`，策略失败才调用第三层。
-- [ ] 第三层只做分类兜底，不生成 DAG 计划。
-- [ ] 只有最终 `is_composite=true` 才调用独立重模型 Planner。
-- [ ] 所有 DAG 在执行前通过工具、Schema、依赖、环、节点上限和风险校验。
-- [ ] 高风险任务未经确认不会执行；计划失败不会被错误归类为 `out_of_scope`。
-- [ ] 简单请求仍走现有流程，未增加 Planner 调用延迟。
-- [ ] MySQL 审计失败不阻塞分类和执行流程。
-- [ ] 所有新增代码、测试、配置均有准确的中文注释。
-- [ ] 所有实验包含真实结果数据，未运行的在线实验明确标记未完成。
-- [ ] 全量测试通过，技术文档、实验文档和 `AGENTS.md` 与实现一致。
+- [x] `IntentDecision` 不包含 `plan`，意图层和执行层职责已经分离。
+- [x] 第一层只执行安全清洗和整句哈希查询，没有子串、前缀、模糊匹配或宽泛正则分类。
+- [x] 配置错误、有损清洗和规则未命中都会进入第二层。
+- [x] 第二层一次请求返回 `is_composite + intent`，策略失败才调用第三层。
+- [x] 第三层只做分类兜底，不生成 DAG 计划。
+- [x] 只有最终 `is_composite=true` 才调用独立重模型 Planner。
+- [x] 所有 DAG 在执行前通过工具、Schema、依赖、环、节点上限和风险校验。
+- [x] 高风险任务未经确认不会执行；计划失败不会被错误归类为 `out_of_scope`。
+- [x] 简单请求仍走现有流程，未增加 Planner 调用延迟。
+- [x] MySQL 审计失败不阻塞分类和执行流程。
+- [x] 所有新增代码、测试、配置均有准确的中文注释。
+- [x] 所有实验包含真实结果数据，未运行的在线实验明确标记未完成。
+- [x] 全量测试通过，技术文档、实验文档和 `AGENTS.md` 与实现一致。
 
