@@ -638,39 +638,39 @@ dag_executor_node(completed)       -> response_node
 dag_executor_node(waiting)         -> 用户确认路径
 ```
 
-- [ ] **Step 1: 编写图路由测试**
+- [x] **Step 1: 编写图路由测试**
 
 用假 Orchestrator、Planner、Validator、Executor 覆盖简单请求、复合请求、首次校验失败后重试成功、连续两次失败、等待确认和执行失败。
 
-- [ ] **Step 2: 运行测试并确认失败**
+- [x] **Step 2: 运行测试并确认失败**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_nodes.py tests/test_main_graph_routing.py -v`
 
 Expected: FAIL，图中尚无 DAG 节点和条件边。
 
-- [ ] **Step 3: 实现 Planner 节点与一次重试**
+- [x] **Step 3: 实现 Planner 节点与一次重试**
 
 节点从 `query`、`fine_intent`、`intent_trace_id` 和注册表构造 `DAGPlanningRequest`；校验失败时把稳定错误代码反馈给 Planner，仅允许一次重试。第二次失败写入 `dag_error`，不得改写为 `out_of_scope`。
 
-- [ ] **Step 4: 实现 Executor 节点**
+- [x] **Step 4: 实现 Executor 节点**
 
 节点只能读取已经通过校验并序列化到状态的计划；将 `DAGExecutionResult` 转换为普通字典写入 `dag_execution_result`，供响应节点汇总。
 
-- [ ] **Step 5: 修改主图条件边**
+- [x] **Step 5: 修改主图条件边**
 
 简单请求保持现有 `ChatNode/sub_graph/FixedResponseNode` 行为；复合请求进入新增 DAG 路径。旧调用方未提供新增状态字段时仍可启动。
 
-- [ ] **Step 6: 增加逐阶段日志**
+- [x] **Step 6: 增加逐阶段日志**
 
 日志至少包含 `trace_id`、`plan_id`、节点数、校验结果、重试次数、任务状态和总耗时；不得输出订单详情、用户地址或工具完整敏感返回。
 
-- [ ] **Step 7: 运行端到端图测试与全部单元测试**
+- [x] **Step 7: 运行端到端图测试与全部单元测试**
 
 Run: `C:/Users/caid0/anaconda3/envs/pinnT/python.exe -m pytest tests/test_dag_nodes.py tests/test_main_graph_routing.py tests -v`
 
 Expected: PASS，且现有简单请求路由无回归。
 
-- [ ] **Step 8: 提交 T11**
+- [x] **Step 8: 提交 T11**
 
 Run: `git add node/base_node/dagPlannerNode.py node/base_node/dagExecutorNode.py node/base_node/intentRouterNode.py graph/main_graph.py states/QueryState.py tests/test_dag_nodes.py tests/test_main_graph_routing.py && git commit -m "feat: integrate composite dag flow into langgraph"`
 

@@ -39,9 +39,19 @@ class DAGPlanner:
         self._model = model
         self._config = self._load_config(self._config_path)
 
-    async def plan(self, request: DAGPlanningRequest) -> DAGPlan:
-        """调用重模型并将合法 JSON 转换为尚未执行的 DAGPlan。"""
-        prompt = self._build_prompt(request)
+    async def plan(
+        self,
+        request: DAGPlanningRequest,
+        retry_feedback: tuple[str, ...] = (),
+    ) -> DAGPlan:
+        """调用重模型并将合法 JSON 转换为尚未执行的 DAGPlan。
+
+        参数：
+            request: 上游已确认的复合请求上下文和工具白名单。
+            retry_feedback: 首次校验失败后的稳定错误码；只用于指导一次修复，
+                不包含订单、地址或工具原始返回。
+        """
+        prompt = self._build_prompt(request, retry_feedback)
         response = await self._invoke_model(prompt)
         payload = self._parse_response(response)
         tasks = self._parse_tasks(payload["tasks"])
@@ -90,8 +100,12 @@ class DAGPlanner:
             # 模型网络、认证和 SDK 异常都由上层按同一稳定码处理。
             raise DAGPlannerError("planner_model_error", str(exc), exc) from exc
 
-    def _build_prompt(self, request: DAGPlanningRequest) -> str:
-        """将模板、用户请求、主意图和工具 Schema 拼成模型输入。"""
+    def _build_prompt(
+        self,
+        request: DAGPlanningRequest,
+        retry_feedback: tuple[str, ...] = (),
+    ) -> str:
+        """将模板、用户请求、工具 Schema 和可选校验反馈拼成模型输入。"""
         tools = [
             {
                 "name": spec.name,
@@ -108,12 +122,19 @@ class DAGPlanner:
             "query": request.query,
             "allowed_tools": tools,
         }
+        feedback_context = (
+            "\n\n上一次计划校验失败，请仅根据以下稳定错误码修复 JSON："
+            f"{json.dumps(retry_feedback, ensure_ascii=False)}"
+            if retry_feedback
+            else ""
+        )
         return (
             f"{self._config['system_prompt']}\n\n"
             "输出格式：{\"tasks\":[{\"task_id\":\"...\",\"intent\":\"...\","
             "\"tool\":\"...\",\"arguments\":{},\"depends_on\":[],"
             "\"requires_confirmation\":false}]}\n\n"
             f"本次请求上下文：\n{json.dumps(request_context, ensure_ascii=False)}"
+            f"{feedback_context}"
         )
 
     def _parse_response(self, response: Any) -> dict[str, Any]:

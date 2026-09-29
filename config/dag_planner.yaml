@@ -10,6 +10,8 @@ system_prompt: >-
   主意图由上游分类器提供，只读使用，不得改写、覆盖或新增主意图。
   只能从工具白名单中选择工具，并严格按照工具输入 Schema 生成 arguments。
   任务依赖只能引用任务 ID；没有依赖的任务可以并行执行。
+  需要引用前序任务输出时，只能使用 ${task_id.field} 形式；field 可继续使用 .0 表示列表下标。
+  引用的任务必须写入 depends_on，禁止使用 $task_id[0].field 等旧格式或未声明依赖。
   退款、投诉、取消订单和其他会改变业务状态的操作必须标记 requires_confirmation=true。
   禁止生成 URL、SQL、Shell、Python、JavaScript 或任意可执行代码。
   只输出 JSON，不要输出 Markdown、解释文字或代码块。

@@ -42,8 +42,8 @@ _orchestrator: IntentDecisionOrchestrator | None = None
 def command_from_decision(
     decision: IntentDecision,
     query: str,
-) -> Command[Literal["ChatNode", "sub_graph", "FixedResponseNode"]]:
-    """将统一意图结果转换成旧图可以消费的 Command。"""
+) -> Command[Literal["ChatNode", "sub_graph", "FixedResponseNode", "dag_planner_node"]]:
+    """将统一意图结果转换成旧图或复合 DAG 流程可以消费的 Command。"""
     # 先保留旧整数意图，确保现有业务子节点仍能读取 current_intent。
     if decision.intent == "greeting":
         legacy_intent = 2
@@ -55,9 +55,11 @@ def command_from_decision(
         legacy_intent = 0
         route_target = "ChatNode"
 
-    # 细粒度结果和置信度写入状态，供后续节点、日志和审计展示使用。
-    # 复合请求只标记为 DAG 执行模式；本节点不负责生成计划，避免把分类职责和工具编排职责混在一起。
+    # 复合请求优先进入 DAG Planner；主意图保留在状态中，供 Planner 作为只读上下文使用。
+    # 意图节点只决定入口，不生成计划，避免把分类职责和工具编排职责混在一起。
     execution_mode = "dag" if decision.is_composite else "single_intent"
+    if decision.is_composite:
+        route_target = "dag_planner_node"
     update: dict[str, Any] = {
         "current_intent": legacy_intent,
         "fine_intent": decision.intent,
