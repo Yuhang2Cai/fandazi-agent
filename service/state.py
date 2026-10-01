@@ -1,0 +1,40 @@
+"""短期任务持久化：独立 Agent MySQL 保存暂停槽位和内部凭证，公开事件不含这些私有字段。"""
+
+import copy
+from datetime import datetime, timezone
+
+from sqlalchemy import JSON, Column, DateTime, MetaData, String, Table, select
+
+
+class MySqlRunStore:
+    """只接受 MySQL 引擎，生产不使用内存、SQLite 或旧外卖工作流文件作隐式降级。"""
+
+    def __init__(self, engine):
+        """创建本服务拥有的任务表；MySQL 不可用时启动失败，避免丢失确认恢复状态。"""
+        if engine.dialect.name != "mysql":
+            raise ValueError("生产任务状态必须使用 MySQL")
+        self.engine = engine
+        metadata = MetaData()
+        self.runs = Table("agent_service_runs", metadata,
+                          Column("run_id", String(100), primary_key=True),
+                          Column("user_id", String(100), nullable=False),
+                          Column("session_id", String(100), nullable=False),
+                          Column("snapshot", JSON, nullable=False),
+                          Column("updated_at", DateTime, nullable=False))
+        metadata.create_all(engine)
+
+    def load(self, run_id):
+        """按任务取独立 JSON 快照；会话与用户归属由入口在流开始前复核。"""
+        with self.engine.connect() as connection:
+            value = connection.execute(select(self.runs.c.snapshot).where(self.runs.c.run_id == run_id)).scalar_one_or_none()
+            return copy.deepcopy(value)
+
+    def save(self, state):
+        """原子保存暂停或终态；只保存恢复需要的槽位，不把长期记忆混入此表。"""
+        from sqlalchemy.dialects.mysql import insert
+        now = datetime.now(timezone.utc).replace(tzinfo=None)
+        statement = insert(self.runs).values(run_id=state["runId"], user_id=state["userId"],
+                                             session_id=state["sessionId"], snapshot=copy.deepcopy(state), updated_at=now)
+        statement = statement.on_duplicate_key_update(snapshot=statement.inserted.snapshot, updated_at=statement.inserted.updated_at)
+        with self.engine.begin() as connection:
+            connection.execute(statement)

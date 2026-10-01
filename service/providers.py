@@ -1,0 +1,81 @@
+"""生产依赖装配：复用三层意图识别，使用重模型抽取槽位和规划，状态存入独立 MySQL。"""
+
+import json
+import os
+
+from sqlalchemy.orm import Session
+from sqlalchemy import create_engine, make_url
+
+from dag.planner import DAGPlanner
+from persistence.mysql_audit_repository import MySqlAuditRepository
+from persistence.mysql_connection import create_mysql_engine
+from persistence.mysql_connection import build_mysql_url
+from service.engine import RunEngine
+from service.models import Slots
+from service.spring_client import SpringToolClient
+from service.state import MySqlRunStore
+
+
+class ProductionClassifier:
+    """每次分类使用独立审计 Session，避免并发复用 ORM 会话和第一层临时失败原因。"""
+
+    def __init__(self, engine):
+        """保留线程安全连接池，不保存跨请求的 SQLAlchemy Session。"""
+        self.engine = engine
+
+    def decide(self, query, trace_id):
+        """复用现有三层构建函数，保持同一背景 state、一次双问题调用和 0.80 策略。"""
+        from node.base_node.intentRouterNode import _build_orchestrator
+        with Session(self.engine) as session:
+            router = _build_orchestrator(audit_repository=MySqlAuditRepository(session))
+            return router.decide(query, trace_id)
+
+
+class ModelExtractor:
+    """只提取用户明确给出的业务槽位；默认身份和资源以 Spring 已验证上下文为准。"""
+
+    def __init__(self, model):
+        """注入与重型分类同配置的模型客户端，不使用新的硬编码 API 密钥。"""
+        self.model = model
+
+    async def extract(self, query, context):
+        """按严格 JSON 模型抽取查询参数，不能推测券号、价格、确认或授权。"""
+        prompt = ("你是团购业务槽位抽取器，不负责重新分类。只输出 JSON 对象，字段缺失就省略。"
+                  "门店名称可用 keyword，明确菜系可用 category；ID只能在用户或可信上下文明确提供时使用，禁止编造。"
+                  "订单查询用 operation=query，明确购买套餐用 operation=purchase；不明确则省略并追问。"
+                  "不输出身份、价格、凭证、URL或工具名称。城市需明确行政区代码，无法确定则省略。"
+                  f"允许的结构：{json.dumps(Slots.model_json_schema(), ensure_ascii=False)}\n"
+                  f"用户原文：{json.dumps(query, ensure_ascii=False)}\n"
+                  f"可信页面上下文：{json.dumps(context, ensure_ascii=False)}")
+        response = await self.model.ainvoke(prompt)
+        result = Slots.model_validate_json(response.content).model_dump(exclude_none=True)
+        # 页面资源比语言模型输出更可信，但仍由工具边界重查资源存在和归属。
+        for source, destination in (("selectedStoreId", "storeId"), ("selectedDealId", "dealId")):
+            if context.get(source):
+                result[destination] = context[source]
+        return result
+
+    async def chat(self, query):
+        """闲聊可调用模型，但不得编造门店价格、交易结果或已经执行的操作。"""
+        response = await self.model.ainvoke("你是饭搭子助手，进行简短中文闲聊。没有业务工具事实，不声称已经查询、下单、支付或退款。\n用户：" + query)
+        return response.content
+
+
+def build_engine():
+    """从环境加载生产依赖；MySQL、密钥或模型配置缺失时显式失败，旧服务不会被导入。"""
+    from utils.envUtils import DB_URL, DB_USERNAME, DB_PASSWORD, QWEN_KEY, QWEN_NAME, QWEN_URL
+    from langchain_openai import ChatOpenAI
+    # 历史 URL 转换保留作为基线；新服务过滤 JDBC 专属选项，防止 PyMySQL 初始化报未知参数。
+    engine = create_engine(service_database_url(DB_URL, DB_USERNAME, DB_PASSWORD), pool_pre_ping=True,
+                           pool_recycle=1800, connect_args={"connect_timeout": 3})
+    store = MySqlRunStore(engine)
+    model = ChatOpenAI(model=QWEN_NAME, api_key=QWEN_KEY, base_url=QWEN_URL, temperature=0, streaming=False)
+    tools = SpringToolClient(os.environ.get("SPRING_BOOT_BASE_URL", "http://127.0.0.1:8080"), os.environ["AGENT_INTERNAL_TOKEN"])
+    return RunEngine(ProductionClassifier(engine), ModelExtractor(model), tools, store, DAGPlanner(model))
+
+
+def service_database_url(db_url, username, password):
+    """将独立库 URL 转为实际驱动支持的配置；不输出密码，不改变业务库或历史实验助手。"""
+    url = make_url(build_mysql_url(db_url, username, password))
+    # 固定 UTF-8 字符集；JDBC 时区仅作用于 Java，Agent 时间戳自行按 UTC 序列化。
+    return url.set(query={"charset": "utf8mb4"}).render_as_string(hide_password=False)

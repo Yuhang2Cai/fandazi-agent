@@ -3,6 +3,7 @@
 第一层只允许查询 ``local_exact_intents.yaml`` 构建的规范化整句索引，不执行关键词、
 前缀、子串或模糊匹配。规则配置加载失败时整个第一层进入禁用状态，所有请求继续交给
 第二层模型处理，避免部分配置导致错误的本地终结。
+团购默认仅加载最小新版；config/baselines/ 中的完整旧语料不自动合并或作为后备配置。
 """
 
 from pathlib import Path
@@ -24,6 +25,7 @@ class LocalRuleClassifier:
         self._last_failure_reason = "local_rule_unavailable"
 
         # 规则只在实例创建时加载一次；失败后不在每个请求中重复读取和刷屏报错。
+        # 仅传入当前团购标签白名单；即便显式指定整份旧基线，也会因旧标签而整体禁用。
         try:
             self._template = load_local_exact_template(
                 self._template_path,

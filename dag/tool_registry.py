@@ -89,13 +89,13 @@ _DEFAULT_SPECS: tuple[ToolSpec, ...] = (
 class ToolRegistry:
     """提供工具定义查询、重复检测、参数校验和统一异步调用。"""
 
-    def __init__(self, bindings: Mapping[str, Any] | None = None) -> None:
-        """创建默认注册表，并绑定调用方显式提供的底层工具。"""
+    def __init__(self, bindings: Mapping[str, Any] | None = None, specs: tuple[ToolSpec, ...] | None = None) -> None:
+        """使用显式白名单或历史默认定义；新服务必须传入团购契约，不能混入旧外卖工具。"""
         self._specs: dict[str, ToolSpec] = {}
         self._adapters: dict[str, Any] = {}
 
         # 固定注册表内容，保证每个 Planner 实例看到完全一致的工具边界。
-        for spec in _DEFAULT_SPECS:
+        for spec in (_DEFAULT_SPECS if specs is None else specs):
             self.register(spec)
 
         # 只绑定调用方明确传入的工具；未绑定工具仍可被查看但不能执行。
@@ -137,6 +137,10 @@ class ToolRegistry:
         if adapter is None:
             raise ToolExecutionError(name, "tool_unavailable", "工具尚未绑定真实后端适配器")
         return await adapter.invoke(arguments)
+
+    async def invoke_task(self, task_id: str, name: str, arguments: Mapping[str, Any]) -> Any:
+        """兼容历史适配器；生产服务重写此方法，把真实节点编号用于幂等键和步骤事件。"""
+        return await self.invoke(name, arguments)
 
     @staticmethod
     def _coerce_adapter(name: str, tool: Any) -> Any:

@@ -1,3 +1,9 @@
+"""编排团购整句规则、快模型、重型模型与最终范围外兜底。
+
+公开接口为 IntentDecisionOrchestrator.decide(query, trace_id=None)，返回 IntentDecision。
+本模块依赖注入的分类器、DecisionPolicy 和审计仓库；不初始化工具或生成业务执行计划。
+"""
+
 import time
 import uuid
 from dataclasses import replace
@@ -31,10 +37,15 @@ class IntentDecisionOrchestrator:
         self._template_version = template_version
 
     def decide(self, query: str, trace_id: str | None = None) -> IntentDecision:
-        """执行三层意图识别，并保证审计故障不会阻断最终路由。"""
+        """接收原始 query 和可选 trace_id，返回团购标签、复杂度及路由审计元数据。
+
+        规则未命中、有损清洗或配置不可用均进入快模型；低置信度、复杂度不可靠、
+        候选分差不足或非法输出进入重型。重型也失败时返回 out_of_scope，审计故障不阻塞。
+        """
         started_at = time.perf_counter()
         resolved_trace_id = trace_id or str(uuid.uuid4())
-        logger.info("意图识别开始 trace_id=%s query=%s", resolved_trace_id, query)
+        # 新服务处理本人订单和售后，日志只保留链路与输入长度，避免把用户正文写入通用日志。
+        logger.info("意图识别开始 trace_id=%s query_length=%s", resolved_trace_id, len(query) if isinstance(query, str) else 0)
 
         # 第一层只处理人工审核的整句规则；命中后直接返回，避免无意义的模型调用。
         logger.info("第一层本地规则开始匹配 trace_id=%s", resolved_trace_id)

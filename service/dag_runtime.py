@@ -1,0 +1,192 @@
+"""团购 DAG 桥接：重模型生成计划，可信检查点恢复，Spring 凭证控制每一个写节点。"""
+
+import asyncio
+import json
+import re
+from dataclasses import asdict
+
+from dag.executor import DAGExecutor
+from dag.models import DAGPlan, DAGPlanningRequest, DAGTask, DAGTaskResult, ToolSpec
+from dag.tool_adapters import ToolExecutionError
+from dag.tool_registry import ToolRegistry
+from dag.validator import DAGPlanValidator
+from service.models import ToolFailure
+
+
+# 写动作只能引用各自准备节点的凭证；不能使用模型编造的值或复用另一动作授权。
+PREPARATIONS = {"request_refund": ("prepare_refund", "confirmationGrantId"),
+                "submit_complaint": ("prepare_complaint", "confirmationGrantId"),
+                "create_group_buy_order": ("create_purchase_quote", "confirmationGrantId"),
+                "pay_mock_order": ("create_group_buy_order", "paymentConfirmationGrantId")}
+
+
+def _resolved_schema(value, document, path=()):
+    """展开本地 JSON Schema 引用，Planner 只看该工具实际结构，不重复复制整份 17 工具文档。"""
+    if isinstance(value, list):
+        return [_resolved_schema(item, document, path) for item in value]
+    if not isinstance(value, dict):
+        return value
+    if "$ref" in value:
+        reference = value["$ref"]
+        if not reference.startswith("#/") or reference in path:
+            raise ToolFailure("VALIDATION_ERROR", "工具 Schema 引用不受支持")
+        target = document
+        # 仅解析受控配置的 JSON Pointer，不访问网络地址，也不执行用户输入。
+        for key in reference[2:].split("/"):
+            target = target[key.replace("~1", "/").replace("~0", "~")]
+        return _resolved_schema(target, document, (*path, reference))
+    return {key: _resolved_schema(item, document, path) for key, item in value.items()}
+
+
+class SpringDagRegistry(ToolRegistry):
+    """按唯一 YAML 白名单绑定真实 Spring 客户端，成功后立即保存节点输出。"""
+
+    def __init__(self, engine, state, request, emit):
+        """不加载历史默认工具；生产可用集合严格等于当前 17 个团购工具。"""
+        self.engine, self.state, self.request, self.emit = engine, state, request, emit
+        specs = tuple(ToolSpec(name=item["name"], description=item["description"], input_schema=item["input"],
+                               output_schema=_resolved_schema(item["output"]["schema"], engine.contracts.tools),
+                               risk_level="high_risk" if item["confirmationRequired"] else
+                               "write" if item["risk"] == "WRITE_PREVIEW" else "read")
+                      for item in engine.contracts.by_name.values())
+        super().__init__(specs=specs)
+
+    async def invoke_task(self, task_id, name, arguments):
+        """调用节点并落库；成功检查点只能来自后端，恢复时不重复调用已完成节点。"""
+        try:
+            result = await self.engine._call(self.state, self.request, self.emit, name, arguments,
+                                             self.require(name).description, task_id=task_id)
+        except ToolFailure as error:
+            # 写入不确定信息保存在内部状态；公开 DAG 错误只给稳定码。
+            self.state["uncertain"] = self.state.get("uncertain", False) or error.uncertain
+            raise ToolExecutionError(name, error.code, "后端工具未完成") from error
+        self.state.setdefault("completedTasks", {})[task_id] = result
+        await self.engine.save(self.state)
+        return result
+
+
+def _validate_authorizations(plan, registry):
+    """验证授权引用链与结构；任何一个违规节点都阻止整张图执行。"""
+    validation = DAGPlanValidator().validate(plan, registry)
+    errors = [item.code for item in validation.errors]
+    by_id = {task.task_id: task for task in plan.tasks}
+    for task in plan.tasks:
+        if task.tool not in PREPARATIONS:
+            continue
+        preparation, field = PREPARATIONS[task.tool]
+        value = task.arguments.get("confirmationGrantId", "")
+        match = re.fullmatch(r"\$\{([A-Za-z0-9_-]+)\." + field + r"\}", value) if isinstance(value, str) else None
+        source = by_id.get(match[1]) if match else None
+        # 凭证必须由直接依赖准备节点提供；最终资源、金额、版本还由 Spring 消费时重查。
+        if not source or source.tool != preparation or source.task_id not in task.depends_on:
+            errors.append("invalid_authorization_reference")
+    return errors
+
+
+def _restore_plan(snapshot):
+    """只恢复服务器保存的计划，不从本轮用户 context 读取节点或检查点。"""
+    return DAGPlan(snapshot["plan_id"], snapshot["planner_model"], snapshot["planner_version"],
+                   tuple(DAGTask(**{**item, "depends_on": tuple(item["depends_on"])}) for item in snapshot["tasks"]))
+
+
+def _summary(task, state, plan):
+    """从真实准备输出构造本次确认摘要，不公开任何 confirmationGrantId。"""
+    arguments = DAGExecutor._resolve_references(task.arguments, {
+        key: DAGTaskResult(key, "completed", output=value) for key, value in state["completedTasks"].items()})
+    preparation_name, _ = PREPARATIONS[task.tool]
+    source = next(item for item in plan.tasks if item.task_id in task.depends_on and item.tool == preparation_name)
+    prepared = state["completedTasks"][source.task_id]
+    summary = dict(action=task.tool, title="请确认本次操作", amountCents=0, ruleVersion="complaint-v1")
+    if task.tool == "request_refund":
+        summary.update(resourceId=prepared["voucherId"], amountCents=prepared["amountCents"],
+                       dealTitle=prepared["dealTitle"], reason=arguments["reason"], ruleVersion="refund-v1")
+    elif task.tool == "submit_complaint":
+        summary.update(resourceId=arguments.get("orderId") or "general", subject=arguments["subject"], description=arguments["description"])
+    elif task.tool == "create_group_buy_order":
+        # 报价没有名称，必须额外查询实际套餐；执行函数在进入摘要构造前准备此事实。
+        summary.update(resourceId=prepared["quoteId"], amountCents=prepared["totalCents"],
+                       dealTitle=state["confirmationDealTitle"], quantity=prepared["quantity"],
+                       ruleVersion=prepared.get("confirmationRuleVersion", "deal-v" + str(prepared["dealVersion"])))
+    else:
+        summary.update(resourceId=prepared["orderId"], amountCents=prepared["totalCents"], ruleVersion="pay-v1")
+    expires = prepared.get("paymentConfirmationExpiresAt") if task.tool == "pay_mock_order" else (
+        prepared.get("confirmationExpiresAt") or prepared.get("expiresAt") if task.tool == "create_group_buy_order" else prepared.get("confirmationExpiresAt"))
+    if expires:
+        summary["expiresAt"] = expires
+    return summary
+
+
+async def execute_composite(engine, state, request, emit):
+    """一次重型规划后按拓扑执行；每轮最多确认一个写节点，失败后禁止扩大写入。"""
+    registry = SpringDagRegistry(engine, state, request, emit)
+    if not state.get("plan"):
+        # 上下文只补受控资源和位置；不把密钥、凭证或持久化状态交给 Planner。
+        context = {key: value for key, value in request.context.items() if key in {
+            "cityCode", "selectedStoreId", "selectedDealId", "latitude", "longitude"}}
+        query = state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
+        feedback = ()
+        for _ in range(2):
+            plan = await engine.planner.plan(DAGPlanningRequest(query, state["intent"], request.trace_id, registry.specs()), feedback)
+            errors = _validate_authorizations(plan, registry)
+            if not errors:
+                break
+            feedback = tuple(errors)
+        else:
+            raise ToolFailure("VALIDATION_ERROR", "暂时无法生成安全执行计划，请将目标拆开说明")
+        state.update(plan=asdict(plan), completedTasks={}, confirmedTasks=[])
+        await engine.save(state)
+    else:
+        plan = _restore_plan(state["plan"])
+        if _validate_authorizations(plan, registry):
+            raise ToolFailure("VALIDATION_ERROR", "保存的执行计划不再符合当前工具约束")
+
+    confirmed = set(state.get("confirmedTasks", []))
+    original_emit = emit
+
+    async def emit(kind, payload, status="running"):
+        """图的后续事件统一带服务保存的 planId，不让模型或前端更换关联标识。"""
+        await original_emit(kind, payload, status, plan_id=plan.plan_id)
+
+    registry.emit = emit
+    if state.get("phase") == "confirmation":
+        if not engine._confirmation_ready(state, request):
+            await engine._confirm(state, emit, state["action"], state["summary"])
+            return
+        confirmed.add(state["waitingTaskId"])
+        state["confirmedTasks"] = sorted(confirmed)
+    checkpoints = {key: DAGTaskResult(key, "completed", output=value) for key, value in state["completedTasks"].items()}
+    result = await DAGExecutor().execute(plan, registry, frozenset(confirmed), checkpoints)
+    # 失败优先于等待；不能在前一步写结果不确定时仍让用户确认另一写操作。
+    if any(item.status == "failed" for item in result.task_results.values()):
+        raise ToolFailure("DEPENDENCY_UNAVAILABLE", "部分步骤未完成，请先查看已有操作状态，不要重复提交", uncertain=state.get("uncertain", False))
+    waiting = next((task for task in plan.tasks if result.task_results[task.task_id].status == "waiting_confirmation"), None)
+    if waiting:
+        if waiting.tool == "create_group_buy_order":
+            source = next(task for task in plan.tasks if task.task_id in waiting.depends_on and task.tool == "create_purchase_quote")
+            detail = await engine._call(state, request, emit, "get_deal_detail",
+                                       {"dealId": state["completedTasks"][source.task_id]["dealId"]}, "正在核对套餐名称", "confirmation-detail")
+            state["confirmationDealTitle"] = detail["deal"]["title"]
+        summary = _summary(waiting, state, plan)
+        state["waitingTaskId"] = waiting.task_id
+        # 用公开截止时间检查过期，但凭证始终保存在已完成准备节点的内部输出。
+        state["prepared"] = {"confirmationExpiresAt": summary.get("expiresAt")}
+        await engine._confirm(state, emit, waiting.tool, summary)
+        return
+    messages = []
+    for task in plan.tasks:
+        output = state["completedTasks"].get(task.task_id, {})
+        # 图的已完成读取节点可产生真实卡片；中间准备凭证或失败结果不投影到 UI。
+        for key, kind, action in (("stores", "store", "open_store"), ("deals", "deal", "open_deal"),
+                                  ("orders", "order", "open_order"), ("vouchers", "voucher", "open_voucher")):
+            for row in output.get(key, []):
+                await emit("card", {"card": engine._card(kind, row, action)})
+            if key in output:
+                messages.append(f"查询到 {len(output[key])} 条" + {"stores": "门店", "deals": "套餐", "orders": "订单", "vouchers": "团购券"}[key] + "记录")
+        # 文字同样来自实际工具事实；不能只报“执行成功”却遗漏用户要求的规则或查询答案。
+        messages.extend(item["answer"] for item in output.get("faqs", [])[:5])
+        messages.extend(item["content"] for item in output.get("reviews", [])[:5])
+        action_messages = {"request_refund": "退款申请已提交，正在等待处理。", "submit_complaint": "投诉已提交，等待客服处理。",
+                           "create_group_buy_order": "订单已创建，请确认是否进行模拟支付。", "pay_mock_order": "模拟支付已完成。"}
+        if task.tool in action_messages:
+            messages.append(action_messages[task.tool])
+    await engine._finish(state, emit, "\n".join(messages) or "没有查到符合条件的结果。")

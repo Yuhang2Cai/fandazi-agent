@@ -31,22 +31,22 @@ class FakePlannerModel:
 
 
 def planning_request() -> DAGPlanningRequest:
-    """构造餐饮复合请求和最小工具目录。"""
+    """构造团购复合请求和合成工具目录；这里仅测规划协议，不调用真实 Spring。"""
     return DAGPlanningRequest(
-        query="推荐附近的火锅店，然后查询第一家店的评价",
-        primary_intent="restaurant_recommendation",
+        query="推荐附近的团购火锅门店，然后查询第一家门店的评价",
+        primary_intent="store_recommendation",
         trace_id="trace-planner-001",
         allowed_tools=(
             ToolSpec(
-                name="search_restaurants",
-                description="查询附近餐厅",
+                name="search_stores",
+                description="查询附近团购门店",
                 input_schema={"type": "object", "properties": {"keyword": {"type": "string"}}},
                 output_schema={"type": "array"},
             ),
             ToolSpec(
-                name="review_query",
-                description="查询餐厅评价",
-                input_schema={"type": "object", "properties": {"restaurant_id": {"type": "string"}}},
+                name="search_reviews",
+                description="查询团购门店评价",
+                input_schema={"type": "object", "properties": {"storeId": {"type": "string"}}},
                 output_schema={"type": "object"},
             ),
         ),
@@ -58,17 +58,18 @@ def valid_payload() -> dict:
     return {
         "tasks": [
             {
-                "task_id": "search_restaurants",
-                "intent": "restaurant_recommendation",
-                "tool": "search_restaurants",
+                "task_id": "search_stores",
+                "intent": "store_recommendation",
+                "tool": "search_stores",
                 "arguments": {"keyword": "火锅"},
             },
             {
                 "task_id": "query_reviews",
                 "intent": "review_query",
-                "tool": "review_query",
-                "arguments": {"restaurant_id": "$search_restaurants[0].id"},
-                "depends_on": ["search_restaurants"],
+                "tool": "search_reviews",
+                # 使用当前引用协议，不让旧外卖式下标语法出现在有效计划样例中。
+                "arguments": {"storeId": "${search_stores.stores.0.storeId}"},
+                "depends_on": ["search_stores"],
                 "requires_confirmation": False,
             },
         ]
@@ -84,13 +85,13 @@ def test_planner_parses_valid_plan_and_generates_server_plan_id():
 
     UUID(plan.plan_id)
     assert plan.planner_model == "heavy-planner-model"
-    assert plan.planner_version == "dag-planner-v1"
+    assert plan.planner_version == "group-buying-dag-planner-v1"
     assert len(plan.tasks) == 2
-    assert plan.tasks[1].depends_on == ("search_restaurants",)
+    assert plan.tasks[1].depends_on == ("search_stores",)
     assert "大众点评类美食 APP" in model.prompts[0]
     assert "禁止生成 URL、SQL、Shell" in model.prompts[0]
     assert "任意可执行代码" in model.prompts[0]
-    assert "search_restaurants" in model.prompts[0]
+    assert "search_stores" in model.prompts[0]
 
 
 def test_planner_rejects_invalid_json():
@@ -106,7 +107,7 @@ def test_planner_rejects_invalid_json():
     [
         {"tasks": [], "plan_id": "model-controlled"},
         {"tasks": [{**valid_payload()["tasks"][0], "unexpected": True}]},
-        {"tasks": [{**valid_payload()["tasks"][0], "primary_intent": "order"}]},
+        {"tasks": [{**valid_payload()["tasks"][0], "primary_intent": "group_buy_order"}]},
     ],
 )
 def test_planner_rejects_extra_top_level_or_task_fields(payload):
@@ -122,8 +123,8 @@ def test_planner_rejects_more_than_eight_tasks():
     payload = {"tasks": [
         {
             "task_id": f"task_{index}",
-            "intent": "restaurant_recommendation",
-            "tool": "search_restaurants",
+            "intent": "store_recommendation",
+            "tool": "search_stores",
             "arguments": {},
         }
         for index in range(9)

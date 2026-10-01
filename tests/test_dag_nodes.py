@@ -17,7 +17,7 @@ def _task(task_id: str, tool: str = "top_menu") -> DAGTask:
     """构造满足默认工具注册表约束的最小 DAG 任务。"""
     return DAGTask(
         task_id=task_id,
-        intent="restaurant_recommendation",
+        intent="store_recommendation",
         tool=tool,
         arguments={},
     )
@@ -70,7 +70,7 @@ def test_planner_node_first_invalid_plan_retries_once_then_serializes(monkeypatc
     update = dagPlannerNode.dag_planner_node(
         {
             "query": "先看热门菜，再给我推荐",
-            "fine_intent": "restaurant_recommendation",
+            "fine_intent": "store_recommendation",
             "intent_trace_id": "trace-dag-node-001",
         }
     )
@@ -91,7 +91,7 @@ def test_planner_node_second_invalid_plan_returns_controlled_error(monkeypatch):
     update = dagPlannerNode.dag_planner_node(
         {
             "query": "先查订单，再申请退款",
-            "fine_intent": "order",
+            "fine_intent": "group_buy_order",
             "intent_trace_id": "trace-dag-node-002",
         }
     )

@@ -1,3 +1,9 @@
+"""适配团购快模型输出，依赖 TypeSafe 对象协议和共享意图模板。
+
+每轮只调用一次 system_one，同时获得 is_composite 与 intent；标签、概率或字段非法
+时抛出 InvalidModelOutput，由编排器进入重型兜底，不能转换旧菜品或配送意图。
+"""
+
 from collections.abc import Mapping
 from typing import Any
 
@@ -9,13 +15,16 @@ class InvalidModelOutput(ValueError):
 
 
 def build_decision_state(query: str) -> str:
-    """为决策模型补充美食 APP 背景和本次用户输入。"""
+    """将团购业务背景与原始 query 拼成 state；返回文本且不清洗或改写用户输入。"""
     # 稳定的分类背景放在 state 前部，让模型先理解任务再解释用户短句。
     return (
-        "应用背景：你正在为大众点评类美食 APP 进行用户意图识别。\n"
+        "应用背景：你正在为大众点评类美食 APP 的餐饮到店团购业务进行用户意图识别。\n"
+        "业务范围：门店、固定团购套餐、购买与模拟支付、团购订单及券、优惠券只读查询、"
+        "退款申请与待处理进度、评价、投诉和平台帮助。没有外卖配送、骑手和收货地址业务。\n"
         "当前任务：识别用户当前消息的主要真实需求，并从给定的 12 个意图中选择一个。\n"
         "特别注意：问候语只是礼貌性开场时，不要将其判为 greeting；"
-        "如果问候后包含推荐餐厅、查询订单、退款等业务请求，必须按后面的真实业务请求分类。\n"
+        "如果问候后包含推荐门店、推荐团购套餐、查询团购订单、退款等业务请求，必须按后面的真实业务请求分类。\n"
+        "复杂度依据独立目标数判断；单个购买或退款目标中的查询、准备与确认等多工具步骤不算复合。\n"
         f"用户当前输入：\n{query}"
     )
 
@@ -29,7 +38,10 @@ class DecisionModelAdapter:
         self._template = template
 
     def classify(self, query: str) -> ModelDecision:
-        """一次调用同时判断复合状态、主意图、置信度和候选分数。"""
+        """为 query 发出一次双问题请求，返回 ModelDecision；非法响应抛 InvalidModelOutput。
+
+        SDK 的网络与认证异常原样交给编排器处理；本方法不生成 DAG、不执行工具。
+        """
         # 一次请求包含两个命名问题，保证复杂度和意图使用同一个用户 state，减少延迟和成本。
         result = self._client.system_one(
             model="decision-model-preview",
@@ -78,6 +90,7 @@ class DecisionModelAdapter:
                 raise InvalidModelOutput(f"候选意图 {label} 的分数超出范围")
             scores[label] = numeric_score
 
+        # 合法团购标签和复杂度一起返回，后续才能在 0.80 策略下选择单意图或 DAG。
         return ModelDecision(
             intent=choice,
             confidence=confidence,

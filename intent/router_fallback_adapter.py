@@ -1,3 +1,9 @@
+"""使用原重型客户端执行团购 12 类兜底分类，并严格解析纯 JSON 响应。
+
+提示词依赖共享模板的定义、正反边界例和独立目标复杂度规则。旧标签与非法输出
+一律抛出 InvalidFallbackOutput，交由编排器返回 out_of_scope，不机械转换旧标签。
+"""
+
 import json
 from collections.abc import Mapping
 from typing import Any
@@ -18,7 +24,10 @@ class RouterFallbackAdapter:
         self._template = template
 
     def classify(self, query: str) -> ModelDecision:
-        """调用重型模型并严格解析其 JSON 意图结果。"""
+        """接收原始 query，调用一次重型模型并返回完整 ModelDecision。
+
+        模型或网络异常向编排器传播；字段缺失、旧标签或非法概率抛 InvalidFallbackOutput。
+        """
         # 第三层使用独立提示词，但共享同一份 12 类标签、定义和边界样例。
         response = self._llm.invoke(self._build_prompt(query))
         content = getattr(response, "content", response)
@@ -70,6 +79,7 @@ class RouterFallbackAdapter:
         if intent not in normalized_scores:
             raise InvalidFallbackOutput("scores 缺少最终意图的分数")
 
+        # 构造与快模型相同的结果，保留复合状态供下游选择 DAG 或单目标工作流。
         return ModelDecision(
             intent=intent,
             confidence=float(confidence),
@@ -91,6 +101,8 @@ class RouterFallbackAdapter:
         )
         return (
             f"{system_prompt}\n\n"
+            # 共享复杂度定义，避免重型模型把退款中的多个工具误判成独立目标。
+            f"复合目标判断：{json.dumps(self._template.to_complexity_question(), ensure_ascii=False)}\n\n"
             f"可选意图：\n{labels}\n\n"
             f"用户消息：\n{query}\n\n"
             "严格输出 JSON："

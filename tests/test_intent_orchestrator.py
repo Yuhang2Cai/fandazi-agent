@@ -1,3 +1,8 @@
+"""验证当前团购意图契约的离线回归，依赖真实模块与受控外部替身。
+
+本次将现行测试输入迁移到团购标签；历史实验脚本和结果保持原版本，不能横向混比。
+"""
+
 from dataclasses import dataclass
 
 import pytest
@@ -56,9 +61,9 @@ def orchestrator_fakes():
         local_classifier=local,
         decision_model=decision_model,
         fallback_model=fallback_model,
-        policy=DecisionPolicy(0.70, 0.10),
+        policy=DecisionPolicy(0.80, 0.10),
         audit_repository=audit,
-        template_version="intent-v1",
+        template_version="group-buying-intent-v1",
     )
     return type(
         "OrchestratorFakes",
@@ -107,10 +112,10 @@ def test_local_hit_skips_both_models(orchestrator_fakes):
 
 def test_low_confidence_calls_heavy_fallback(orchestrator_fakes):
     """第二层低置信度时应进入第三层，并保留触发回退的原因。"""
-    orchestrator_fakes.decision_model.result = model_result("order", 0.51)
+    orchestrator_fakes.decision_model.result = model_result("group_buy_order", 0.51)
     orchestrator_fakes.fallback_model.result = model_result("refund_after_sale", 0.88)
 
-    decision = orchestrator_fakes.orchestrator.decide("餐洒了怎么退款")
+    decision = orchestrator_fakes.orchestrator.decide("团购券无法使用怎么退款")
 
     assert decision.intent == "refund_after_sale"
     assert decision.source == "router_fallback"
@@ -143,11 +148,11 @@ def test_audit_failure_does_not_break_decision(orchestrator_fakes):
 
 def test_accepted_decision_model_skips_heavy_fallback(orchestrator_fakes):
     """第二层结果达到策略阈值时，不应继续调用第三层。"""
-    orchestrator_fakes.decision_model.result = model_result("order", 0.90)
+    orchestrator_fakes.decision_model.result = model_result("group_buy_order", 0.90)
 
     decision = orchestrator_fakes.orchestrator.decide("查看订单")
 
-    assert decision.intent == "order"
+    assert decision.intent == "group_buy_order"
     assert decision.source == "decision_model"
     assert orchestrator_fakes.fallback_model.calls == 0
 
@@ -155,7 +160,7 @@ def test_accepted_decision_model_skips_heavy_fallback(orchestrator_fakes):
 def test_accepted_decision_preserves_composite_state(orchestrator_fakes):
     """第二层成功时，复合标记和复杂度置信度必须进入统一决策结果。"""
     orchestrator_fakes.decision_model.result = composite_model_result(
-        "restaurant_recommendation", 0.90
+        "store_recommendation", 0.90
     )
 
     decision = orchestrator_fakes.orchestrator.decide("推荐餐厅，再查一下评价")

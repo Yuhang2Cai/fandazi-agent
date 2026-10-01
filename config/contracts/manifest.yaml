@@ -1,0 +1,9 @@
+# 新 Agent 的受控副本清单；摘要针对原始字节计算，不能只比较解析后的 YAML 对象。
+# 手机 contracts 是权威来源；source.sha256 保持历史兼容，继续只保存工具契约摘要。
+schemaVersion: "1.1"
+authority: mobile/contracts
+files:
+  agent-protocol-v1.yaml:
+    sha256: "a6f6a9f4544c37105b77bee3b9dac357febec0a1a91e010717870bc592cff2d5"
+  agent-tools-v1.yaml:
+    sha256: "a17702e36789e05ba1dd1c62d7c1a7ff923b019e69d0741cbde3d269aa35b954"

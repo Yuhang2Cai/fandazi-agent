@@ -49,6 +49,7 @@ class DAGExecutor:
         plan: DAGPlan,
         registry: ToolRegistry,
         confirmed_task_ids: frozenset[str] = frozenset(),
+        completed_results: Mapping[str, DAGTaskResult] | None = None,
     ) -> DAGExecutionResult:
         """校验并执行计划，返回完整的 DAG 结果。
 
@@ -56,6 +57,7 @@ class DAGExecutor:
             plan: Planner 生成的计划；Executor 不接受未通过 Validator 的计划。
             registry: 工具白名单和统一异步调用入口。
             confirmed_task_ids: 用户已经明确确认、允许执行的高风险任务编号。
+            completed_results: 服务从可信持久化状态恢复的成功节点，不接受端上自报结果。
 
         返回：
             计划完成、失败或等待确认时的稳定结果。非法计划不会调用任何工具。
@@ -76,8 +78,12 @@ class DAGExecutor:
         task_results = {
             task.task_id: DAGTaskResult(task.task_id, "pending") for task in plan.tasks
         }
+        # 恢复只接受计划内已经成功的节点；暂停和阻塞节点本轮重新调度，成功写操作绝不重放。
+        for task_id, result in (completed_results or {}).items():
+            if task_id in task_results and result.status == "completed":
+                task_results[task_id] = result
         task_by_id = {task.task_id: task for task in plan.tasks}
-        pending = set(task_by_id)
+        pending = {key for key, result in task_results.items() if result.status != "completed"}
 
         # 每一轮先处理依赖失败的节点，再找出所有依赖已完成的同层节点。
         while pending:
@@ -119,9 +125,18 @@ class DAGExecutor:
 
             if executable:
                 # 同一拓扑层的节点互不依赖，可以并发执行；统一等待后才释放下一层。
-                layer_results = await asyncio.gather(
-                    *(self._execute_task(task, registry, task_results) for task in executable)
-                )
+                # 只读节点仍按拓扑层并发；写节点依次执行，任一写失败后阻断后续写，避免扩大不确定结果。
+                reads = [task for task in executable if registry.require(task.tool).risk_level == "read"]
+                writes = [task for task in executable if registry.require(task.tool).risk_level != "read"]
+                layer_results = list(await asyncio.gather(*(self._execute_task(task, registry, task_results) for task in reads)))
+                write_failed = any(result.status == "failed" and registry.require(task_by_id[key].tool).risk_level != "read" for key, result in task_results.items())
+                for task in sorted(writes, key=lambda item: item.task_id):
+                    if write_failed:
+                        result = (task.task_id, DAGTaskResult(task.task_id, "blocked", error_code="previous_write_failed"))
+                    else:
+                        result = await self._execute_task(task, registry, task_results)
+                        write_failed = result[1].status != "completed"
+                    layer_results.append(result)
                 for task_id, task_result in layer_results:
                     task_results[task_id] = task_result
                     pending.remove(task_id)
@@ -155,7 +170,7 @@ class DAGExecutor:
 
         try:
             output = await asyncio.wait_for(
-                registry.invoke(task.tool, arguments),
+                registry.invoke_task(task.task_id, task.tool, arguments),
                 timeout=self._timeout_seconds,
             )
             # 即使自定义注册表适配器没有提前检查，也在写入状态前阻止不可序列化结果。

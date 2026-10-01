@@ -531,3 +531,115 @@ EXP-010 只回答一个局部问题：**第二层决策模型应该用一次多�
 python 命令
 ```
 ````
+
+### EXP-012：Task3 最小团购意图迁移离线验证
+
+**目的**
+
+按手机项目设计第 9 节，将新 Agent 当前分类、映射和 DAG 标签统一为团购 12 类。
+验证最小新版整句规则不会激活旧菜品或配送语料，也不会因业务关键词拦截未审核请求。
+
+**测试内容与控制变量**
+
+- 模板版本：`group-buying-intent-v1`；规则版本：`group-buying-local-exact-v1`；Planner 版本：`group-buying-dag-planner-v1`。
+- 12 类包含门店、固定套餐、团购购买/订单/券、优惠券只读、具体售后、投诉及通用帮助；每类至少 6 个正例、3 个反例、2 个边界例。
+- 保持一次 `decision-model-preview` 请求返回 `is_composite + intent`、背景 `state`、0.80 意图/复杂度阈值与 0.10 分差；将背景内容及边界改成到店团购。
+- 保持 `local-exact-normalization-v1` 和完整文本哈希查询；旧 1760 条语料原样移动到非激活基线 `config/baselines/local_exact_intents.restaurant-v1.yaml`，当前仅启用逐句检查的 25 条最小团购规则。
+- 影子数据独立保存到 `tests/data/group_buying_local_exact_shadow_cases.yaml`，共 37 条合成输入，覆盖审核命中、安全展示清洗、近似、否定、复合、有损、旧配送/菜品和范围边界。
+- 模型协议、回退、审计与 DAG 测试使用网络和数据库替身；这部分不测真实模型语义准确率。
+
+**运行命令**
+
+```powershell
+python -X utf8 tests/evaluate_local_exact_shadow.py --cases D:/project/-Demo-master/tests/data/group_buying_local_exact_shadow_cases.yaml --output D:/project/-Demo-master/tests/results/group_buying_local_exact_shadow_20261001.json
+```
+
+现行关键回归共 20 个测试文件，实际完整命令和文件清单记录在手机项目的
+`docs/verification/2026-10-01-task3-intent-migration-development.md`。
+
+**实际离线结果**
+
+- 影子样例：37/37 符合预期；本地命中 17/37（45.95%）；命中正确率 100%；未命中 20 条按预期留给模型。
+- 复合误终结 0；有损输入误终结 0；规范化冲突 0；规则加载异常无。
+- 本地清洗与查询耗时：p50 0.0092 ms、p95 0.0418 ms，仅为本机 37 条合成样例的单次观察，不能外推线上并发性能。
+- 测试先出现预期红灯 55 失败、9 通过；首轮迁移集 64 通过；加入复合两节点图与迁移现行回归后，最终 217 通过（1.42 秒）。
+- 旧完整规则基线 SHA-256 为 `C769B2DB0C4EE7DDD2320574752A19147FAB884B4693E89F1AED7F6A400636A5`，与迁移前文件完全一致。
+- 本次只新增结果 `tests/results/group_buying_local_exact_shadow_20261001.json`，没有改写历史实验脚本、历史数据集或历史结果。
+
+**结论与对当前方案的影响**
+
+开发离线自测证明当前团购标签、两模型输出解析、规则拒绝边界、路由入口及 DAG 标签校验一致。
+旧规则保持非激活；不能将旧千级语料规模或历史外卖准确率视为团购迁移结果。
+Task9 的完整模板扩充、千级审核语料和在线测量仍未实施。**未完成在线测量**，没有真实模型准确率、真实模型耗时或业务服务端到端结论。
+状态为开发自测通过、待独立验收，不勾选实施计划。
+
+#### EXP-012 追加版本：v2 明确短问候入口（2026-10-01）
+
+**目的与来源**
+
+用户/父侧真实 smoke 反馈：`你好` 未在原 25 条整句规则中，快模型置信度 0.64 后进入重型，观察到约 20 秒耗时。
+该反馈不是本会话的在线测量；本次仅复现本地未命中和低置信度回退，并在授权范围内补充两条明确问候。
+
+**版本与控制变量**
+
+- 原 EXP-012 的 v1 记录、25 条版本的 37/37 结果及 217 项回归结果全部保留为历史，不抹除、不替换成 v2 的数字。
+- 当前规则版本为 `group-buying-local-exact-v2`：原 25 条逐句保留，仅追加 `你好`、`hello` 两条 `greeting` 整句，共 27 条。
+- `local-exact-normalization-v1`、整句哈希查询、一次双问题调用、背景 `state`、0.80 阈值、0.10 分差及重型模型兜底均不变；没有子串、前缀或关键词分类。
+- 加载器支持 v2，同时保留 v1 供显式离线复核；旧 1760 条餐饮基线仍非激活，未做 Task9 千级扩充。
+- 影子版本为 `group-buying-local-exact-shadow-v2`：原 37 条样例不变，追加两条纯问候、两条安全规范化及六条近似/业务追加/否定/有损拒绝样例，共 47 条。
+- 路由测试让快模型替身预设为 0.64，确认审核问候仍由真实编排器在本地返回 `greeting`，不调用快模型或重型模型；不把替身结果当作在线语义或性能测量。
+
+**实际命令与离线结果**
+
+```powershell
+python -X utf8 -m pytest tests/test_local_exact_corpus.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_group_buying_intent_migration.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-red-20261001
+python -X utf8 -m pytest tests/test_local_exact_corpus.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_group_buying_intent_migration.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-green-20261001
+python -X utf8 -m pytest tests/test_group_buying_intent_migration.py tests/test_intent_template_loader.py tests/test_decision_model_adapter.py tests/test_router_fallback_adapter.py tests/test_intent_orchestrator.py tests/test_intent_policy.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py tests/test_local_text_cleaner.py tests/test_intent_router_node.py tests/test_mysql_audit_repository.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-intent-regression-20261001
+python -X utf8 tests/evaluate_local_exact_shadow.py --cases D:/project/-Demo-master/tests/data/group_buying_local_exact_shadow_cases.yaml --output D:/project/-Demo-master/tests/results/group_buying_local_exact_shadow_v2_20261001.json
+```
+
+- 修改配置前的预期红灯：28 失败、88 通过，退出码 1；短问候未命中、25 不等于 27、v2 未支持均被实际捕获。
+- 配置与加载器最小修复后：116 通过（0.89 秒），退出码 0；扩大到意图与审计现行回归：187 通过（1.29 秒），退出码 0。
+- v2 影子结果：47/47 符合预期；本地命中 21/47（44.68%），命中正确率 100%；剩余 26 条按预期留给模型。
+- 复合误终结 0、有损误终结 0、规范化冲突 0、规则加载异常无；本地查询 p50 0.0100 ms、p95 0.0436 ms，仅为本机合成输入的单次观察。
+- 新结果只写入 `tests/results/group_buying_local_exact_shadow_v2_20261001.json`；旧 v1 结果 SHA-256 仍为 `35259E071C5AEE53AE30FBA6B2F26C2DFFAD61D632BBE121BFF82170DB898F5E`，扩充前后完全一致。
+- 旧非激活基线 SHA-256 仍为 `C769B2DB0C4EE7DDD2320574752A19147FAB884B4693E89F1AED7F6A400636A5`；未编辑历史实验脚本或历史结果。
+
+**结论与限制**
+
+两条明确短问候现在具备本地高精度入口，业务追加、近似、否定与有损输入仍不被第一层误终结。
+v1 与 v2 的影子样例数量和内容不同，17/37 与 21/47 不能直接作为线上覆盖率或准确率提升的对比。
+**未完成在线测量**：未复跑真实模型或在线服务，不能声称已实测消除 20 秒延迟；未运行独立验收，不勾选计划、不提交、不启动 Maven 或服务。
+
+**最终交付离线复验（父侧修复融合后）**
+
+收尾阶段仅重跑现有测试并更新报告，没有继续增加规则、样例或实现范围。
+父侧已将 Spring 业务输出校验异常包装为 `ToolFailure`，本侧未修改服务代码；此前三个失败保留在手机报告第 7 节作为历史，修复后用同一批测试重新运行。
+
+```powershell
+python -X utf8 -m pytest tests/test_agent_service_reads.py tests/test_spring_tool_client.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-v2-handoff-read-client-20261001
+python -X utf8 -m pytest tests/test_group_buying_intent_migration.py tests/test_intent_template_loader.py tests/test_decision_model_adapter.py tests/test_router_fallback_adapter.py tests/test_intent_orchestrator.py tests/test_intent_policy.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py tests/test_local_text_cleaner.py tests/test_intent_router_node.py tests/test_mysql_audit_repository.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-v2-handoff-intent-20261001
+```
+
+- 工具/服务补充回归：65 通过（6.59 秒），退出码 0；其中只读流程 7 项、Spring 客户端 50 项、原基础/DAG 8 项均通过。
+- 意图与审计回归：187 通过（1.32 秒），退出码 0；两组不同测试共 252/252 通过，不替代父侧的统一回归或独立验收。
+- 工具回归仅有一条 Starlette/AnyIO 弃用警告，无失败；非法业务数据的三项测试现已通过，写结果不确定标记得到保留。
+- 已核对保存的 v2 影子仍为 47/47、命中 21/47、复合/有损误终结均为 0，没有重写任何影子结果；v1 结果和旧基线摘要保持不变。
+
+最终状态为 **本范围离线开发自测通过**。在线 smoke 由父侧重启服务执行，独立验收由父侧另行交付；本侧未执行两者、不勾选计划、不提交、不启动 Maven/服务。
+
+### EXP-013：新 Agent 双服务真实闭环（2026-10-01）
+
+**目的**：验证团购三层分类、复合 Planner/DAG、暂停恢复及确认写操作在新项目入口和真实 Spring/MySQL 中接通，不将旧 Agent 的 200 响应或工具替身当成集成成功。
+
+**内容与控制变量**：新服务 `service.app:create_app`，协议 1.1、当前 12 类、背景 state + 0.80、规则 v2 共 27 条；真实 Spring 8080、新 Agent 8091、独立 `dianping_intent` 与业务数据库。每个场景注册随机隔离账号；实际目录、订单、团购券、投诉均来自后端，不打印密码或凭证。没有更改模型、阈值或历史数据集。
+
+**规模与运行命令**：1 个服务来源/JWT/NDJSON 冒烟与 4 个公开网关场景，共 5 项。加载手机启动脚本共享环境、设置 `RUN_AGENT_LIVE=1` 后运行：
+
+```powershell
+C:/Users/caid0/anaconda3/envs/pinnT/python.exe -X utf8 -m pytest tests/test_agent_service_live.py tests/test_agent_service_e2e_live.py -q --tb=short --basetemp=.scratch/task3-live-d
+```
+
+**实际结果**：首次公开链路 2 PASS、2 FAIL，发现九位小数时间解析及暂停元数据丢失；修复并重启后最新 5/5 PASS，26.26 秒，退出码 0。覆盖真实问候/空订单、投诉补槽与确认、真实报价创建支付后退款选券/原因/确认、复合订单+FAQ 重型 Planner 与 DAG。公共结果无凭证；退款为已申请等待处理、不是到账。当前相关离线聚合 283/283 PASS，12.84 秒。
+
+**结论与影响**：本轮证明所列集成场景开发自测接通；不是均衡分类准确率实验，不能计算或宣称 12 类线上准确率、并发吞吐或 p95 延迟。5 项耗时是测试总时长，不是单请求性能。购买创建与支付准备在退款夹具中执行，Agent 独立双确认购买仍需独立验收亲自验证。Task3 目前待独立验收，不代表 Task2/Task8 或最新 APK 通过。

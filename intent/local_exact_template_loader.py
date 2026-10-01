@@ -15,7 +15,11 @@ from intent.local_text_cleaner import normalize_for_exact_match
 from intent.models import IntentName
 
 
-_SUPPORTED_RULE_VERSION = "local-exact-v1"
+# v2 仅追加两条短问候，规范化与冲突检查不变；v1 保留用于显式离线复核历史结果。
+# 旧餐饮版本仍可解析，但当前分类器只允许团购标签，无法激活整份旧规则。
+_SUPPORTED_RULE_VERSIONS = frozenset({
+    "local-exact-v1", "group-buying-local-exact-v1", "group-buying-local-exact-v2",
+})
 _SUPPORTED_NORMALIZATION_VERSION = "local-exact-normalization-v1"
 _EXPECTED_TOP_LEVEL_KEYS = frozenset({"version", "normalization", "intents"})
 _EXPECTED_NORMALIZATION_KEYS = frozenset(
@@ -87,7 +91,7 @@ def _validate_top_level(raw: Any) -> tuple[str, str, dict[str, Any]]:
         raise ValueError(f"本地规则缺少字段：{sorted(missing)}")
 
     version = _required_text(raw.get("version"), "version")
-    if version != _SUPPORTED_RULE_VERSION:
+    if version not in _SUPPORTED_RULE_VERSIONS:
         raise ValueError(f"不支持的本地规则版本：{version}")
     normalization_version = _validate_normalization(raw.get("normalization"))
     intents = raw.get("intents")

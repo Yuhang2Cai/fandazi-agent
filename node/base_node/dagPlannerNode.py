@@ -50,6 +50,11 @@ def deserialize_plan(payload: Mapping[str, Any]) -> DAGPlan:
         raw_tasks = payload["tasks"]
         if not isinstance(raw_tasks, list):
             raise ValueError("tasks 必须是列表")
+        # 恢复边界也采用当前团购白名单；旧检查点不能绕过新版标签解析进入执行阶段。
+        # 只校验任务标签，完整图结构和工具参数仍由独立 Validator 负责。
+        for raw_task in raw_tasks:
+            if not isinstance(raw_task, Mapping) or raw_task.get("intent") not in INTENT_NAMES:
+                raise ValueError("任务意图不属于当前团购目录")
         tasks = tuple(
             DAGTask(
                 task_id=raw_task["task_id"],
@@ -68,7 +73,7 @@ def deserialize_plan(payload: Mapping[str, Any]) -> DAGPlan:
             tasks=tasks,
         )
     except (KeyError, TypeError, ValueError) as exc:
-        raise ValueError("DAG 计划状态格式非法") from exc
+        raise ValueError("DAG 计划状态格式或意图非法") from exc
 
 
 def dag_planner_node(state: QueryState) -> dict[str, Any]:

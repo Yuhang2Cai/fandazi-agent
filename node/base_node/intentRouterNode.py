@@ -1,3 +1,9 @@
+"""将团购三层分类结果接入当前 LangGraph，保持旧整数路由状态兼容。
+
+本节点依赖共享模板和 IntentDecisionOrchestrator；只决定固定回复、聊天、业务子图
+或 DAG 入口，不执行团购工具。新服务可直接消费细粒度结果，工具由服务层负责接入。
+"""
+
 import os
 from pathlib import Path
 from typing import Any, Literal
@@ -24,12 +30,13 @@ from utils.envUtils import (
 from utils.logger_handler import logger
 
 
+# 九个团购业务目标进入当前业务入口；问候、闲聊与范围外另有稳定分支。
 BUSINESS_INTENTS = {
-    "restaurant_recommendation",
-    "dish_recommendation",
-    "restaurant_info",
+    "store_recommendation",
+    "deal_recommendation",
+    "store_info",
     "review_query",
-    "order",
+    "group_buy_order",
     "coupon",
     "refund_after_sale",
     "complaint",
@@ -43,7 +50,10 @@ def command_from_decision(
     decision: IntentDecision,
     query: str,
 ) -> Command[Literal["ChatNode", "sub_graph", "FixedResponseNode", "dag_planner_node"]]:
-    """将统一意图结果转换成旧图或复合 DAG 流程可以消费的 Command。"""
+    """接收 decision 和本轮 query，返回含团购 fine_intent 的 Command。
+
+    非复合业务进入现有业务入口，复合目标进入 Planner；不构造计划或访问外部资源。
+    """
     # 先保留旧整数意图，确保现有业务子节点仍能读取 current_intent。
     if decision.intent == "greeting":
         legacy_intent = 2

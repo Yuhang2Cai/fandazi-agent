@@ -1,3 +1,5 @@
+"""验证团购目录、样例和阈值完整性，损坏配置应在模型请求前被拒绝。"""
+
 from pathlib import Path
 
 import pytest
@@ -9,9 +11,10 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_project_template_contains_all_intents():
+    """当前团购模板保留完整 12 类与既有阈值，防止迁移时丢失边界样例。"""
     template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
 
-    assert template.version == "intent-v1"
+    assert template.version == "group-buying-intent-v1"
     assert len(template.intents) == 12
     assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10
@@ -23,6 +26,7 @@ def test_project_template_contains_all_intents():
 
 
 def test_loader_rejects_missing_intent(tmp_path):
+    """空目录必须失败，不能让快模型或重型使用不完整的标签集合。"""
     path = tmp_path / "invalid.yaml"
     path.write_text(
         "version: intent-v1\n"
@@ -39,6 +43,7 @@ def test_loader_rejects_missing_intent(tmp_path):
 
 
 def test_loader_rejects_duplicate_intent(tmp_path):
+    """重复标签会造成不同定义互相覆盖，加载器必须整体拒绝。"""
     path = tmp_path / "duplicate.yaml"
     path.write_text(
         "version: intent-v1\n"
@@ -67,6 +72,7 @@ def test_loader_rejects_duplicate_intent(tmp_path):
 
 
 def test_loader_rejects_threshold_out_of_range(tmp_path):
+    """非法概率阈值必须阻止配置使用，避免分类回退策略失效。"""
     path = tmp_path / "invalid-threshold.yaml"
     path.write_text(
         "version: intent-v1\n"

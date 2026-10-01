@@ -106,6 +106,11 @@ class DAGPlanner:
         retry_feedback: tuple[str, ...] = (),
     ) -> str:
         """将模板、用户请求、工具 Schema 和可选校验反馈拼成模型输入。"""
+        # 输入校验：主意图必须是上游确定的团购标签；旧标签不应成为重型规划上下文。
+        if request.primary_intent not in INTENT_NAMES:
+            raise DAGPlannerError("planner_input_invalid", f"未知主意图：{request.primary_intent}")
+
+        # 数据规范化：工具内容只从调用方白名单读取，本侧不添加或执行任何业务工具。
         tools = [
             {
                 "name": spec.name,
@@ -118,6 +123,8 @@ class DAGPlanner:
         ]
         request_context = {
             "primary_intent": request.primary_intent,
+            # 把同一份 12 类白名单提供给模型，解析器与 Validator 仍会独立再次检查。
+            "allowed_intents": INTENT_NAMES,
             "trace_id": request.trace_id,
             "query": request.query,
             "allowed_tools": tools,
