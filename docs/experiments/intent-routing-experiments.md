@@ -676,3 +676,17 @@ python -m pytest tests/test_task4_browse_live.py -q
 独立Agent Goodall在同冻结源上亲自运行服务回归37PASS/5SKIP（15.49秒）、真实公开Spring→新Agent→Spring只读推荐3/3（16.83秒），命令同本节实际测试入口，JUnit分别为手机 `docs/verification/task4-independent-evidence/agent.xml` 和 `live.xml`。另跑现行意图基础/边界回归136/136；这些是代码回归，不是新的均衡语料分类准确率实验。真实29店、116套餐、261菜品、296条最新评价逐公开UUID读取核对，宽范围单目标推荐实际一查店加三次查套餐，12张卡真实且isComposite=false。额外Maven213、Android147、最新APK四条规定Maestro及六页当前Figma对照通过；范围误判导致的历史H2守卫失败已明确更正，同源隔离原测试1/1，原真实清单与34张库表不变，未修改原测试或伪造恢复。
 
 独立结论为Task4需求、质量及运行整体PASS（非阻塞关注），手机产品8d1870d、公开证据3aef898，新Agent产品88c386e。完整审计8000容量缺陷和额外图片流程瞬态失败仍保留，不宣称修复。27次运行台账21次退出0、6次历史非0均保留，不能表述全部首次全绿。独立证据支持本轮真实推荐与状态恢复交付；没有新增准确率、消融、并发或P95对照结论，Task8仍待前置完成再恢复。详细报告为手机 `docs/verification/2026-10-02-task4-independent-acceptance.md`。
+
+## EXP-016 Task5 公共聊天、身份桥接与失败恢复（2026-10-02，开发自测）
+
+目的：验证 Android 正式文字聊天的问候、只读卡片、缺城市补充、真实复合进度、公共准备摘要及取消，并核对 HTTP/SSE 原始事件身份；不验收购买、支付、退款、投诉、评价或核销写闭环。
+
+控制变量与版本：D 新 Agent 使用当前既存工作区 `service.app:create_app`，BASE ee04c2c，Task5 未修改 service/tests/config/contracts。仍为现行本地审核整句→decision-model-preview→原重型兜底→out_of_scope；不改提示、阈值、背景 state、17工具 Schema、数据库游标、服务端脱敏与归属规则。手机 BASE c614bd5，Task5 最小桥接保留原 eventId/sequence/runId/traceId/status，Spring 兼容记录不伪造原事件身份。仅随机隔离账号，秘密在忽略 .runtime；目录城市从真实 GET 动态取得。本任务订单展示夹具为本人待支付订单，不扣库存、不付款、不消费 Task8 八券。
+
+规模与命令：11 次公开请求的完整响应与单请求墙钟耗时分别在手机 `readonly-chat-api.json`（6次）和 `public-states-api.json`（5次），由 `scripts/Test-Task5ReadOnly.ps1`、`scripts/Test-Task5PublicStates.ps1` 及同会话只读复合补城市请求产生。设备恢复由 `scripts/Run-Task5Failure.ps1 -Kind unreachable` / `-Kind interrupted` 运行真实 Maestro，不使用网络替身；后者等待新 Agent POST/NDJSON 建立后停该已核验进程，再启动同入口服务。自测仅通过公开 Spring8080，新 Agent8091 从服务内部调用真实 Spring 工具。
+
+实际结果：问候 COMPLETED 781ms；缺城市 NEEDS_INPUT 5099ms，补城市 COMPLETED 1988ms/12张真套餐；多轮2625ms；门店缺城市4509ms，补城市1537ms/29张真门店；本人订单2159ms/1张；真实复合先9289ms NEEDS_INPUT，补城市8292ms COMPLETED/34卡/45事件，实际 list_user_orders/search_stores/list_deal_packages；准备6358ms AWAITING_CONFIRMATION，取消212ms COMPLETED/cancelled，没有调用禁止写工具。首轮6次冷启动连接拒绝保留在 `readonly-chat-api-startup-failure.json`，健康等待后复跑才得到上述结果。
+
+身份与恢复：本轮新订单 run 的 HTTP9条原事件和 SSE 对应9条 eventId/sequence/runId/traceId/status 完全一致，数据库游标2022–2031不等于原sequence0–8。另有3条 Spring parsed/tool_result/completed 兼容记录，只有真实runId/traceId，不能将全量 SSE 视作每条都有原eventId；原 `sse-identity-check.json` false 保留，新结果 `sse-identity-check-r2.json` 限定为原始事件配对。真实不可达及已建立连接中断，两次错误/恢复 Maestro 均退出0，用户问题数前后均1；证据 `unreachable-recovery.json`、`interrupted-recovery.json`。
+
+结论与影响：这些是公共聊天与版本兼容的开发自测，不是独立验收。耗时为上述真实 HTTP 单请求墙钟观测，不是均衡分类语料、模型纯推理、并发、消融或 P95 测量；没有新的12类准确率结论。既有审计 payload 容量8000关注留存，未借此扩大 Task5 改列或删审计。原 EXP-014/015、Task8 源码与真实夹具保持；Android 最新 APK/Maestro/Figma 收尾记录与冻结边界以手机 `2026-10-02-task5-development.md` 为准。
