@@ -670,3 +670,9 @@ python -m pytest tests/test_task4_browse_live.py -q
 结论与影响：本轮开发证据支持真实简单只读推荐与城市恢复，未做12类准确率、消融、并发、p95或模型单请求耗时对照，不能据15项回归或套件总时长宣称分类精度/延迟改善。目录城市目前只有demo，显示其实际代码，不推测所在城市。首次全城市搜索另暴露网关 agent_events.payload 容量错误（审计失败未阻塞读取），已通知控制端，未跨Task4修改审计列。Task4仍待控制端另起独立验收，Task8暂停和原FAQ空结果问题保持不变。
 
 最终同版本复验：在最新APK主浏览、关键词命中/返回、Spring真实不可达→原页重试的4条Maestro退出0之后，运行 `RUN_TASK4_LIVE=1; python -m pytest tests/test_task4_browse_live.py -q --junitxml=C:/fdz-build/docs/verification/task4-evidence/task4-live-final.xml`。实际3/3 PASS（19.33秒），增加中文真实店名+分类AND正向断言，两条公开推荐链路仍为实际search_stores/list_deal_packages。公开JSON证据已刷新；没有购买、支付、退款、评价、核销或夹具初始化。此为开发复验而非独立验收，审计容量关注没有被该小范围成功消除。
+
+**EXP-015 独立复验与Task4收尾**
+
+独立Agent Goodall在同冻结源上亲自运行服务回归37PASS/5SKIP（15.49秒）、真实公开Spring→新Agent→Spring只读推荐3/3（16.83秒），命令同本节实际测试入口，JUnit分别为手机 `docs/verification/task4-independent-evidence/agent.xml` 和 `live.xml`。另跑现行意图基础/边界回归136/136；这些是代码回归，不是新的均衡语料分类准确率实验。真实29店、116套餐、261菜品、296条最新评价逐公开UUID读取核对，宽范围单目标推荐实际一查店加三次查套餐，12张卡真实且isComposite=false。额外Maven213、Android147、最新APK四条规定Maestro及六页当前Figma对照通过；范围误判导致的历史H2守卫失败已明确更正，同源隔离原测试1/1，原真实清单与34张库表不变，未修改原测试或伪造恢复。
+
+独立结论为Task4需求、质量及运行整体PASS（非阻塞关注），手机产品8d1870d、公开证据3aef898，新Agent产品88c386e。完整审计8000容量缺陷和额外图片流程瞬态失败仍保留，不宣称修复。27次运行台账21次退出0、6次历史非0均保留，不能表述全部首次全绿。独立证据支持本轮真实推荐与状态恢复交付；没有新增准确率、消融、并发或P95对照结论，Task8仍待前置完成再恢复。详细报告为手机 `docs/verification/2026-10-02-task4-independent-acceptance.md`。
