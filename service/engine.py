@@ -285,10 +285,15 @@ class RunEngine:
     async def _read(self, state, request, emit):
         """单目标可以调用多个工具；结果都来自后端，空结果不补造推荐卡片。"""
         intent, slots = state["intent"], state["slots"]
+        # Task4 套餐发现可先按真实城市找店再列套餐，仍是单目标，不把工具数量当作复合任务。
+        if intent == "deal_recommendation":
+            from service.recommendation import recommend_deals
+            await recommend_deals(self, state, request, emit)
+            return
         if state["phase"] in {"storeId", "cityCode"}:
             slots[state["phase"]] = request.query.strip()
             Slots.model_validate(slots)
-        if intent in {"store_info", "review_query", "deal_recommendation"} and not slots.get("storeId"):
+        if intent in {"store_info", "review_query"} and not slots.get("storeId"):
             await self._pause(state, emit, "storeId", "请先选择门店，或提供门店编号")
             return
         if intent == "store_recommendation":
@@ -304,12 +309,6 @@ class RunEngine:
             for row in result["stores"]:
                 await emit("card", {"card": self._card("store", row, "open_store")})
             message = f"找到 {len(result['stores'])} 家符合条件的门店" if result["stores"] else "没有找到符合条件的门店"
-        elif intent == "deal_recommendation":
-            payload = {"storeId": slots["storeId"]}
-            result = await self._call(state, request, emit, "list_deal_packages", payload, "正在查询团购套餐")
-            for row in result["deals"]:
-                await emit("card", {"card": self._card("deal", row, "open_deal")})
-            message = f"找到 {len(result['deals'])} 个团购套餐" if result["deals"] else "没有找到符合条件的团购套餐"
         elif intent == "store_info":
             result = await self._call(state, request, emit, "get_store_detail", {"storeId": slots["storeId"]}, "正在查询门店信息")
             await emit("card", {"card": self._card("store", result["store"], "open_store")})

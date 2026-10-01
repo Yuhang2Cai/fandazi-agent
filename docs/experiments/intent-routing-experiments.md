@@ -643,3 +643,30 @@ C:/Users/caid0/anaconda3/envs/pinnT/python.exe -X utf8 -m pytest tests/test_agen
 **实际结果**：首次公开链路 2 PASS、2 FAIL，发现九位小数时间解析及暂停元数据丢失；修复并重启后最新 5/5 PASS，26.26 秒，退出码 0。覆盖真实问候/空订单、投诉补槽与确认、真实报价创建支付后退款选券/原因/确认、复合订单+FAQ 重型 Planner 与 DAG。公共结果无凭证；退款为已申请等待处理、不是到账。当前相关离线聚合 283/283 PASS，12.84 秒。
 
 **结论与影响**：本轮证明所列集成场景开发自测接通；不是均衡分类准确率实验，不能计算或宣称 12 类线上准确率、并发吞吐或 p95 延迟。5 项耗时是测试总时长，不是单请求性能。购买创建与支付准备在退款夹具中执行，Agent 独立双确认购买仍需独立验收亲自验证。Task3 目前待独立验收，不代表 Task2/Task8 或最新 APK 通过。
+
+## EXP-015 Task4 简单套餐发现与真实城市恢复（2026-10-02，开发自测）
+
+目的：在既有三层分类与公开 Spring 网关中实现城市级只读套餐推荐，验证单目标可依次查询门店/套餐而不进入 DAG；缺范围追问城市，非法补充不污染短期任务槽位。
+
+控制变量：现行本地规范化整句→decision-model-preview→原重型细粒度→out_of_scope 不改；背景 state、0.80阈值、17工具 Schema、真实 MySQL/共享密钥不改。不重启旧 Agent，不执行购买、支付、退款、评价、核销，不初始化或消费 Task8 夹具。查询仅通过公开 Spring 注册的随机隔离账号发出，凭据不写结果。
+
+实验版本变化：新增 `service/recommendation.py` 简单只读流程与 engine._read 分派。首次在线确认模型将“火锅”放进 keyword（而非 category），城市级推荐未筛品类。只修改 `service/providers.py` 槽位提示：keyword限明确店/品牌专名、品类放category、显式目录城市代码原样保留；不新增关键词分类。该版本不能与旧提示/流程当作准确率横向对照。
+
+实际命令（执行器 Python 为 C:/Users/caid0/anaconda3/envs/pinnT/python.exe）：
+
+```powershell
+$env:PYTHONUTF8='1'
+python -m pytest tests/test_group_buying_read_tools.py tests/test_agent_service_reads.py -q
+$env:RUN_TASK4_LIVE='1'
+python -m pytest tests/test_task4_browse_live.py -q
+```
+
+数据规模及实测：离线最终15/15 PASS（7.34秒），包含单目标双工具、提示边界、4种非法补充、跨引擎恢复、显式门店读取以及既有9项只读回归。首次在线2项均FAIL：浏览评价懒加载500（手机端已按只读事务修复）；推荐品类丢失返回12张其他店卡片。修复后3/3 PASS（15.72秒）：真实29家营业店目录/排序/位置/菜单/不同套餐详情；明确城市demo+火锅推荐；缺城市→NEEDS_INPUT/cityCode→补实际demo→COMPLETED。两条推荐均实际 search_stores→list_deal_packages，来自唯一真实火锅店的4个可售套餐，与GET详情逐个核对，isComposite=false，无写工具。
+
+适用服务回归：`python -m pytest tests/test_agent_service*.py tests/test_group_buying_read_tools.py tests/test_after_sale_workflow.py -q`（PowerShell实际展开文件列表后调用）37PASS、5SKIP（16.84秒）。SKIP为默认不开在线旧套件；Task4真实套件单独实跑，不冒称旧售后在线通过。
+
+证据：手机 `docs/verification/task4-evidence/browse-api.json`、`recommendation-online.json`、`recommendation-city-resume.json`、`agent-regression.xml`；具体命令/失败/必要重启/Android验证在 `docs/verification/2026-10-02-task4-development.md`。
+
+结论与影响：本轮开发证据支持真实简单只读推荐与城市恢复，未做12类准确率、消融、并发、p95或模型单请求耗时对照，不能据15项回归或套件总时长宣称分类精度/延迟改善。目录城市目前只有demo，显示其实际代码，不推测所在城市。首次全城市搜索另暴露网关 agent_events.payload 容量错误（审计失败未阻塞读取），已通知控制端，未跨Task4修改审计列。Task4仍待控制端另起独立验收，Task8暂停和原FAQ空结果问题保持不变。
+
+最终同版本复验：在最新APK主浏览、关键词命中/返回、Spring真实不可达→原页重试的4条Maestro退出0之后，运行 `RUN_TASK4_LIVE=1; python -m pytest tests/test_task4_browse_live.py -q --junitxml=C:/fdz-build/docs/verification/task4-evidence/task4-live-final.xml`。实际3/3 PASS（19.33秒），增加中文真实店名+分类AND正向断言，两条公开推荐链路仍为实际search_stores/list_deal_packages。公开JSON证据已刷新；没有购买、支付、退款、评价、核销或夹具初始化。此为开发复验而非独立验收，审计容量关注没有被该小范围成功消除。

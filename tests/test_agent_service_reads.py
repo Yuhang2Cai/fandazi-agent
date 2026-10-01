@@ -139,7 +139,7 @@ def test_order_query_never_prepares_a_purchase_even_with_deal_and_confirmation(w
     ("deal_recommendation", "list_deal_packages", {"deals": [deal_row()]}),
 ])
 def test_store_id_question_resumes_after_engine_recreation(intent, tool, result):
-    """门店、评价、套餐缺门店编号时应追问；重建引擎后恢复同一任务且不重复分类。"""
+    """门店/评价缺门店时追问编号，套餐发现缺范围时追问城市；完整 UUID 补充仍能恢复门店读取。"""
     client, secret, repository, first_calls, classifier, extractor = build_read_app(intent, {}, tool, result)
     first = events(send(client, secret, "查询合成门店信息"))
     persisted = repository.load("fixture-run")
@@ -151,7 +151,8 @@ def test_store_id_question_resumes_after_engine_recreation(intent, tool, result)
     second = events(send(restored, next_secret, STORE_ID))
 
     assert first_calls == []
-    assert persisted["phase"] == "storeId"
+    expected_key = "cityCode" if intent == "deal_recommendation" else "storeId"
+    assert persisted["phase"] == expected_key
     assert persisted["status"] == "waiting_input"
     assert_successful_read(second, tool)
     assert second_calls[0]["body"]["payload"] == {"storeId": STORE_ID}
@@ -159,23 +160,23 @@ def test_store_id_question_resumes_after_engine_recreation(intent, tool, result)
     assert len(extractor.calls) == 1
     assert next_classifier.calls == next_extractor.calls == []
     assert first[-1]["eventType"] == "input_required", first
-    assert first[-1]["payload"]["inputKey"] == "storeId"
+    assert first[-1]["payload"]["inputKey"] == expected_key
     assert first[-1]["status"] == "waiting_input"
     assert {item["runId"] for item in first + second} == {"fixture-run"}
     assert first[0]["traceId"] != second[0]["traceId"]
 
 
-def test_deal_discovery_requires_store_id_even_if_extractor_returns_deal_id():
-    """套餐推荐需门店范围，单独套餐编号不能代替 storeId，也不能触发购买准备。"""
+def test_deal_discovery_requires_scope_even_if_extractor_returns_deal_id():
+    """单独套餐编号不能替代城市/门店范围；缺范围继续等待城市，不能触发购买准备。"""
     client, secret, repository, calls, _, _ = build_read_app(
         "deal_recommendation", {"dealId": DEAL_ID}, "list_deal_packages", {"deals": []},
     )
     output = events(send(client, secret, "推荐团购套餐"))
 
     assert calls == []
-    assert repository.load("fixture-run")["phase"] == "storeId"
+    assert repository.load("fixture-run")["phase"] == "cityCode"
     assert output[-1]["eventType"] == "input_required", output
-    assert output[-1]["payload"]["inputKey"] == "storeId"
+    assert output[-1]["payload"]["inputKey"] == "cityCode"
     assert output[-1]["status"] == "waiting_input"
 
 
