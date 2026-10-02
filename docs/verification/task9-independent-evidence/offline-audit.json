@@ -1,0 +1,561 @@
+{
+  "tree": "096754831d583caf59eef35b5454ed4691b51561",
+  "index_tree": "096754831d583caf59eef35b5454ed4691b51561",
+  "provided_snapshot": {
+    "checked": 256,
+    "mismatches": [],
+    "crlf_export_count": 212
+  },
+  "independent_snapshot": {
+    "checked": 256,
+    "mismatches": [],
+    "crlf_export_count": 212
+  },
+  "provided_and_independent_bytes_equal": true,
+  "mobile_snapshot": {
+    "checked": 1677,
+    "mismatches": [],
+    "crlf_export_count": 1260
+  },
+  "rules": {
+    "version": "group-buying-local-exact-v3",
+    "counts": {
+      "greeting": 15,
+      "chitchat": 12,
+      "store_recommendation": 122,
+      "deal_recommendation": 122,
+      "store_info": 121,
+      "review_query": 122,
+      "group_buy_order": 120,
+      "coupon": 121,
+      "refund_after_sale": 121,
+      "complaint": 122,
+      "faq": 122
+    },
+    "original_preserved": true,
+    "normalization_unchanged": true,
+    "four_way_failures": []
+  },
+  "semantic_group_coverage": {
+    "greeting": {
+      "base_count": 10,
+      "prefix_count": 1,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "chitchat": {
+      "base_count": 10,
+      "prefix_count": 1,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "store_recommendation": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "deal_recommendation": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "store_info": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "review_query": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "group_buy_order": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "coupon": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "refund_after_sale": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "complaint": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    },
+    "faq": {
+      "base_count": 30,
+      "prefix_count": 4,
+      "exact_set_equal": true,
+      "unreviewed_extra": [],
+      "missing": []
+    }
+  },
+  "model": {
+    "version": "group-buying-intent-v2",
+    "example_counts": {
+      "greeting": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "chitchat": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "store_recommendation": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "deal_recommendation": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "store_info": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "review_query": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "group_buy_order": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "coupon": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "refund_after_sale": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "complaint": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "faq": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      },
+      "out_of_scope": {
+        "positive_examples": 12,
+        "negative_examples": 6,
+        "boundary_examples": 4
+      }
+    },
+    "thresholds": {
+      "confidence": 0.8,
+      "margin": 0.1
+    },
+    "thresholds_unchanged": true,
+    "instructions_unchanged": true,
+    "definitions_unchanged": true
+  },
+  "online": {
+    "sha256": "2cc897be865001f6996c84af99be00e73799bb296191646bec396e254717d041",
+    "status": "completed_online",
+    "audit_count": 168,
+    "row_count_equal": true,
+    "case_fields_equal": true,
+    "local_hit_flags_equal": true,
+    "recomputed": {
+      "count": 168,
+      "intent_count": 120,
+      "intent_correct": 116,
+      "intent_accuracy": 0.9666666666666667,
+      "heldout_count": 109,
+      "heldout_accuracy": 0.963302752293578,
+      "per_intent": {
+        "greeting": {
+          "support": 10,
+          "correct": 10
+        },
+        "chitchat": {
+          "support": 10,
+          "correct": 10
+        },
+        "store_recommendation": {
+          "support": 10,
+          "correct": 10
+        },
+        "deal_recommendation": {
+          "support": 10,
+          "correct": 9
+        },
+        "store_info": {
+          "support": 10,
+          "correct": 10
+        },
+        "review_query": {
+          "support": 10,
+          "correct": 10
+        },
+        "group_buy_order": {
+          "support": 10,
+          "correct": 10
+        },
+        "coupon": {
+          "support": 10,
+          "correct": 9
+        },
+        "refund_after_sale": {
+          "support": 10,
+          "correct": 9
+        },
+        "complaint": {
+          "support": 10,
+          "correct": 10
+        },
+        "faq": {
+          "support": 10,
+          "correct": 9
+        },
+        "out_of_scope": {
+          "support": 10,
+          "correct": 10
+        }
+      },
+      "complexity_count": 48,
+      "complexity_correct": 46,
+      "complexity_accuracy": 0.9583333333333334,
+      "sources": {
+        "router_fallback": 139,
+        "local_rule": 11,
+        "decision_model": 18
+      },
+      "layer_call_count": {
+        "local": 168,
+        "decision": 157,
+        "heavy": 139
+      },
+      "layer_call_rate": {
+        "local": 1.0,
+        "decision": 0.9345238095238095,
+        "heavy": 0.8273809523809523
+      },
+      "correct_mean_confidence": 0.9780172413793108,
+      "incorrect_mean_confidence": 0.8775,
+      "p50_latency_ms": 2662.43,
+      "p95_latency_ms": 4928.977
+    },
+    "metric_differences": {},
+    "hash_checks": {
+      "config\\intent_templates.yaml": {
+        "recorded": "ecbf7faabebc885a632d789d6597a93703ec507e426ebd00769af5b628bfa3cc",
+        "actual": "ecbf7faabebc885a632d789d6597a93703ec507e426ebd00769af5b628bfa3cc",
+        "lf_sha256": "54a3354a3ba0104ebc8693eb6e204c029b4954f4c0d8fe8c1b1b37e1869cf737",
+        "matched_representation": "原始字节"
+      },
+      "config\\local_exact_intents.yaml": {
+        "recorded": "a1a6488398f046dc2ab5660e4aad14b6f1d94f5d72a49b345f692b538503a42b",
+        "actual": "a1a6488398f046dc2ab5660e4aad14b6f1d94f5d72a49b345f692b538503a42b",
+        "lf_sha256": "d8b949c1385a90cd8c1b9feb45efbc48bbb202369307d1e42fbd6ec8a9e30741",
+        "matched_representation": "原始字节"
+      },
+      "tests\\data\\group_buying_intent_evaluation.yaml": {
+        "recorded": "216a2fbefefd9e4fe95a201b488c974e341fe95374e74a7d4b80f9aadc87b35a",
+        "actual": "ff89c956c89d93700992853742155680af956e0a264ec4eabff10ab5b004d0f8",
+        "lf_sha256": "216a2fbefefd9e4fe95a201b488c974e341fe95374e74a7d4b80f9aadc87b35a",
+        "matched_representation": "仅换行转换"
+      }
+    },
+    "state_hash_equal": true,
+    "network_concurrency": 1,
+    "intent_errors": [
+      {
+        "id": "intent-deal_recommendation-09",
+        "query": "先找到附近的火锅店，再挑个双人套餐",
+        "expected_intent": "deal_recommendation",
+        "predicted_intent": "store_recommendation",
+        "source": "decision_model",
+        "confidence": 0.85
+      },
+      {
+        "id": "intent-coupon-09",
+        "query": "先挑好套餐再看适用的优惠券",
+        "expected_intent": "coupon",
+        "predicted_intent": "deal_recommendation",
+        "source": "router_fallback",
+        "confidence": 0.92
+      },
+      {
+        "id": "intent-refund_after_sale-04",
+        "query": "我的售后申请还在等待审核吗",
+        "expected_intent": "refund_after_sale",
+        "predicted_intent": "out_of_scope",
+        "source": "decision_model",
+        "confidence": 0.84
+      },
+      {
+        "id": "intent-faq-08",
+        "query": "你好，介绍退款申请的一般流程",
+        "expected_intent": "faq",
+        "predicted_intent": "refund_after_sale",
+        "source": "decision_model",
+        "confidence": 0.9
+      }
+    ],
+    "complexity_errors": [
+      {
+        "id": "simple_cases-12",
+        "query": "看看套餐，再匹配我的可用优惠券",
+        "expected_composite": false,
+        "is_composite": true,
+        "source": "router_fallback"
+      },
+      {
+        "id": "simple_cases-13",
+        "query": "先查店家的评价，再推荐它的套餐",
+        "expected_composite": false,
+        "is_composite": true,
+        "source": "router_fallback"
+      }
+    ]
+  },
+  "leakage": {
+    "normalized_duplicate_queries": {},
+    "prompt_exact_overlaps": [
+      {
+        "id": "intent-greeting-10",
+        "query": "你是谁",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "greeting",
+            "positive_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-chitchat-10",
+        "query": "给我讲个笑话",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "greeting",
+            "negative_examples"
+          ],
+          [
+            "chitchat",
+            "positive_examples"
+          ],
+          [
+            "out_of_scope",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-store_recommendation-10",
+        "query": "推荐附近适合到店用餐的门店",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "store_recommendation",
+            "positive_examples"
+          ],
+          [
+            "store_info",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-deal_recommendation-10",
+        "query": "推荐双人火锅团购套餐",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "store_recommendation",
+            "negative_examples"
+          ],
+          [
+            "deal_recommendation",
+            "positive_examples"
+          ],
+          [
+            "group_buy_order",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-store_info-10",
+        "query": "查询星河火锅门店的地址",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "store_recommendation",
+            "negative_examples"
+          ],
+          [
+            "store_info",
+            "positive_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-review_query-10",
+        "query": "查询星河火锅门店的评价",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "store_recommendation",
+            "negative_examples"
+          ],
+          [
+            "review_query",
+            "positive_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-group_buy_order-10",
+        "query": "查询我的团购券",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "group_buy_order",
+            "positive_examples"
+          ],
+          [
+            "coupon",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-coupon-10",
+        "query": "查询我的优惠券",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "coupon",
+            "positive_examples"
+          ],
+          [
+            "faq",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-refund_after_sale-10",
+        "query": "查询我的团购退款申请进度",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "refund_after_sale",
+            "positive_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-complaint-10",
+        "query": "我要投诉平台客服",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "complaint",
+            "positive_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-faq-10",
+        "query": "团购券的退款规则是什么",
+        "initial_local_hit": true,
+        "prompt_slots": [
+          [
+            "refund_after_sale",
+            "negative_examples"
+          ],
+          [
+            "faq",
+            "positive_examples"
+          ],
+          [
+            "out_of_scope",
+            "negative_examples"
+          ]
+        ]
+      },
+      {
+        "id": "intent-out_of_scope-10",
+        "query": "帮我修电脑",
+        "initial_local_hit": false,
+        "prompt_slots": [
+          [
+            "out_of_scope",
+            "positive_examples"
+          ]
+        ]
+      }
+    ],
+    "rule_exact_overlap_count": 11,
+    "strict_unseen_intent_count": 108,
+    "strict_unseen_intent_correct": 104
+  },
+  "preserved_dependencies": {
+    "config/baselines/local_exact_intents.restaurant-v1.yaml": "c769b2db0c4ee7ddd2320574752a19147fab884b4693e89f1aed7f6a400636a5",
+    "intent/decision_model_adapter.py": "ac6ba440bb5c10d34f9f48e690981d1760128e549bcbd9ed3691a98036f553b9",
+    "intent/local_rules.py": "aabf6f3d2b085b22056ed570761cb7d04fa00dbe3ca03fcd654ea96a3a5eb052",
+    "intent/local_text_cleaner.py": "2d9d4d86fca8a4a7e5d48ffc5f863f6b88319e59399fc66177f46c1bc0e202ca",
+    "intent/orchestrator.py": "a40cd3b0814e55fa134ed0252ba9bb924764d290ebd491850485399fab7a2171",
+    "intent/policy.py": "ea161e92f86047c3b7b779622a5325fe4e257492fa5bafdfec40bd6716a12847",
+    "intent/router_fallback_adapter.py": "ca5a8e3a057bd2e586c6238e4063e46b8a740c6cf938c4fdcf56f3d319f4b7c6",
+    "node/base_node/decisionNode.py": "8223f1ffd1adc107db22b44ebbbd705b3046ff4468949de6d3a906832b98f60f",
+    "node/base_node/intentRouterNode.py": "8c5ad02d8761567f2327a0a3dd7b773d19bf92a8625870fbd5238a0ee6b9ae0c",
+    "node/base_node/routerNode.py": "1e97f43c4fa45b2bc5941cd61e483570467d0423248048c667f0df9bed3f24ce",
+    "tests/ablation_intent_routing.py": "fb5c18ec695f8c824ed628d9a54b16aed6ff30f50a6c3a5d6ef2d71b504132f9",
+    "tests/ablation_score_analysis.py": "dfa27a9957f81b3d0ff3fa910281432b422c90a49736105d694a83852f10c276",
+    "tests/compare_compound_intent_requests.py": "f173e1eff9f57f67e617cdcb6ace047b178c50d94080f75e0b483e76333b7fd5",
+    "tests/compare_confidence_thresholds.py": "e64d7e9f00b657362981ef16ad1e19ea5837a7d38990982694708cf6297c1fe4",
+    "tests/compare_intent_routing.py": "07b99a7f3c92202a3db085e44a77def9bf7e4558693b3c7ebef1779261e09816",
+    "tests/data/dag_planning_cases.yaml": "c5b117b89568b1e6661cbccb82cab94fd9c6b2636815ce228deed55823d4a981",
+    "tests/data/group_buying_local_exact_shadow_cases.yaml": "77de6ae6577845f811bd1959b226708a6fb22ad9d4c625699acfc42957b8853d",
+    "tests/data/local_exact_shadow_cases.yaml": "66a7b055519d64fc77919c353c6ab99963f0c4f559fee996dbd0aa0fe8819609",
+    "tests/decision_original_prompt_experiment.py": "76189d6259364b9bb81fe13589e2b7fe283bc1553a7991994401242250da84fe",
+    "tests/decision_prompt_v2_experiment.py": "f45a030d19f058057c0654714a7536697300a8cab154babee7cb26c326e70614",
+    "tests/evaluate_dag_planning.py": "d1b9db32235002216bd6842ca2c62307684425acb0c69c9189361960f4386fdd",
+    "tests/evaluate_intent_architecture.py": "8139cf539f86bf0bdee519b47ad4bd67bee61c7ea7935539dd1551bd6005511b",
+    "tests/evaluate_local_exact_shadow.py": "22a8afcacf18b74bab0aa059ceaf65857b5c0ac4e23b1fd3df8c259c48689dbf"
+  },
+  "preserved_mismatches": []
+}

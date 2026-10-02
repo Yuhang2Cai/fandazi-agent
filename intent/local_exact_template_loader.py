@@ -15,10 +15,11 @@ from intent.local_text_cleaner import normalize_for_exact_match
 from intent.models import IntentName
 
 
-# v2 仅追加两条短问候，规范化与冲突检查不变；v1 保留用于显式离线复核历史结果。
+# v3 扩充团购固定整句；规范化与冲突检查不变，旧版本保留用于离线复核历史结果。
 # 旧餐饮版本仍可解析，但当前分类器只允许团购标签，无法激活整份旧规则。
 _SUPPORTED_RULE_VERSIONS = frozenset({
     "local-exact-v1", "group-buying-local-exact-v1", "group-buying-local-exact-v2",
+    "group-buying-local-exact-v3",
 })
 _SUPPORTED_NORMALIZATION_VERSION = "local-exact-normalization-v1"
 _EXPECTED_TOP_LEVEL_KEYS = frozenset({"version", "normalization", "intents"})

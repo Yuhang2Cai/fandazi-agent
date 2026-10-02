@@ -1,4 +1,4 @@
-"""验证最小团购审核规则只做整句查询，未审核与有损输入继续交给模型。"""
+"""验证千级团购审核规则只做整句查询，未审核与有损输入继续交给模型。"""
 
 import pytest
 
@@ -7,7 +7,7 @@ from intent.local_rules import LocalRuleClassifier
 
 @pytest.mark.parametrize("query", [
     "你好请问", "HELLO请问！", "推荐附近适合到店用餐的门店",
-    "你好", "hello", "你好！", "  HELLO!!!  ",
+    "你好", "hello", "你好！", "  HELLO!!!  ", "您好", "你好呀",
 ])
 def test_audited_exact_phrase_is_handled_locally(query):
     """人工审核过的整句文案才可以由第一层直接终结。"""
@@ -17,14 +17,14 @@ def test_audited_exact_phrase_is_handled_locally(query):
     assert result.intent in {"greeting", "store_recommendation"}
     assert result.confidence == 1.0
     assert result.scores == {result.intent: 1.0}
-    assert result.rule_version == "group-buying-local-exact-v2"
+    assert result.rule_version == "group-buying-local-exact-v3"
     assert result.normalized_query
     assert result.lossy_cleanup is False
 
 
-@pytest.mark.parametrize("query", ["您好", "你好呀", "hello there"])
+@pytest.mark.parametrize("query", ["您好呀朋友", "你好呀朋友", "hello there"])
 def test_unreviewed_greeting_is_not_intercepted(query):
-    """补短问候后仍不能根据子串扩展到近似问候，未审核整句继续进入模型。"""
+    """Task9 已收录您好和你好呀，但追加正文仍不能按子串命中短问候。"""
     classifier = LocalRuleClassifier()
 
     assert classifier.classify(query) is None

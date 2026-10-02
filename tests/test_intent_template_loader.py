@@ -14,7 +14,7 @@ def test_project_template_contains_all_intents():
     """当前团购模板保留完整 12 类与既有阈值，防止迁移时丢失边界样例。"""
     template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
 
-    assert template.version == "group-buying-intent-v1"
+    assert template.version == "group-buying-intent-v2"
     assert len(template.intents) == 12
     assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10

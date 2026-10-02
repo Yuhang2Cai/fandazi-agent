@@ -1,4 +1,4 @@
-"""验证 Task3 最小团购审核语料及其安全边界；完整千级扩充留给 Task9。
+"""验证 Task9 千级团购整句语料及其安全边界，并保护 Task3 原审核清单。
 
 旧完整餐饮语料在非激活基线目录保存，本测试只消费当前团购配置，不混用历史命中率。
 """
@@ -30,8 +30,8 @@ ORIGINAL_REVIEWED_PHRASES = {
 }
 
 
-def test_project_exact_corpus_has_minimal_group_buying_rules():
-    """27 条审核整句覆盖 11 个可本地终结标签，不把旧 1760 条误报为团购规则。"""
+def test_project_exact_corpus_has_thousand_group_buying_rules():
+    """当前 1120 条覆盖 11 个可终结标签，不把旧餐饮基线计入团购规模。"""
     template = load_local_exact_template(
         Path("config/local_exact_intents.yaml"),
         INTENT_NAMES,
@@ -42,7 +42,7 @@ def test_project_exact_corpus_has_minimal_group_buying_rules():
         counts[intent] += 1
 
     # 只统计当前可激活索引，避免基线文件的规模被算作此次团购交付。
-    assert len(template.index) == 27
+    assert len(template.index) == 1120
     assert set(counts) == {
         "greeting",
         "chitchat",
@@ -61,12 +61,12 @@ def test_project_exact_corpus_has_minimal_group_buying_rules():
 
 
 def test_short_greeting_extension_preserves_all_twenty_five_original_phrases():
-    """只追加两个明确问候，原版每个业务标签和整句都必须保留，不引入额外规则。"""
+    """扩充必须保留原版 25 条和两个明确问候，不用替换旧句虚增规模。"""
     template = load_local_exact_template(Path("config/local_exact_intents.yaml"), INTENT_NAMES)
 
-    # 预期来自人工列举的原清单，而非生产 YAML；替换旧句、错标或额外扩充都会失败。
+    # 原清单是独立预期；允许新增，但删除或改标任何既有句都必须失败。
     expected = {**ORIGINAL_REVIEWED_PHRASES, "你好": "greeting", "hello": "greeting"}
-    assert dict(template.index) == expected
+    assert all(template.index.get(phrase) == intent for phrase, intent in expected.items())
 
 
 def test_project_exact_corpus_contains_no_lossy_rule_shapes():

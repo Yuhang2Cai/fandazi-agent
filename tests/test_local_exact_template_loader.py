@@ -73,13 +73,13 @@ def test_project_local_exact_config_loads_with_all_intent_names():
         INTENT_NAMES,
     )
 
-    assert template.version == "group-buying-local-exact-v2"
-    # 原 25 条加两条明确问候共 27 条；千级扩充属于 Task9，不能虚报旧语料规模已迁移。
-    assert len(template.index) == 27
+    assert template.version == "group-buying-local-exact-v3"
+    # 只统计当前团购配置；旧餐饮基线文件不进入这 1120 条交付规模。
+    assert len(template.index) == 1120
     assert "out_of_scope" not in template.index.values()
 
 
-@pytest.mark.parametrize("version", ["group-buying-local-exact-v1", "group-buying-local-exact-v2"])
+@pytest.mark.parametrize("version", ["group-buying-local-exact-v1", "group-buying-local-exact-v2", "group-buying-local-exact-v3"])
 def test_loader_supports_original_and_short_greeting_extension_versions(tmp_path, version):
     """原版本可供离线复核，新版本可供当前加载；两者必须共用原有规范化与冲突检查。"""
     payload = {**valid_payload(), "version": version}

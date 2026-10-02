@@ -56,6 +56,8 @@ htmlcov/
 .pytest_cache/
 .pytest-*/
 tests/results/
+# 私有服务凭证、隔离构建与验收临时文件不进入源码提交。
+.runtime/
 
 # Jupyter Notebook
 .ipynb_checkpoints

@@ -138,7 +138,7 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
     assert fast.intent == slow.intent == intent
     assert tuple(INTENT_NAMES) == EXPECTED_INTENTS
     assert get_args(IntentName) == EXPECTED_INTENTS
-    assert template.version == "group-buying-intent-v1"
+    assert template.version == "group-buying-intent-v2"
     assert len(client.calls) == 1
     request = client.calls[0]
     assert request["model"] == "decision-model-preview"
@@ -181,7 +181,7 @@ def test_minimum_audited_group_buying_phrases_end_locally(template, query, inten
 
     assert result.intent == intent
     assert result.source == "local_rule"
-    assert result.rule_version == "group-buying-local-exact-v2"
+    assert result.rule_version == "group-buying-local-exact-v3"
     assert result.is_composite is False
     assert client.calls == heavy.prompts == []
 
@@ -193,7 +193,7 @@ def test_minimum_audited_group_buying_phrases_end_locally(template, query, inten
     ("你好请问，申请团购券退款", "exact_rule_miss"),
     ("你好，申请团购券退款", "exact_rule_miss"),
     ("hello，查询我的团购订单", "exact_rule_miss"),
-    ("你好呀", "exact_rule_miss"), ("hello there", "exact_rule_miss"),
+    ("你好呀朋友", "exact_rule_miss"), ("hello there", "exact_rule_miss"),
     ("我不想说你好", "exact_rule_miss"),
     ("你好 https://example.invalid", "lossy_cleanup"),
     ("查询我的团购券，再查询我的优惠券", "exact_rule_miss"),
