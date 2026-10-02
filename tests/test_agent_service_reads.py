@@ -223,3 +223,17 @@ def test_city_code_question_restores_category_in_the_correct_spring_field():
     assert first[-1]["payload"]["inputKey"] == "cityCode"
     assert first[-1]["status"] == "waiting_input"
     assert repository.load("fixture-run")["slots"] == {"cityCode": CITY_CODE, "category": "火锅"}
+
+
+@pytest.mark.parametrize(("intent", "tool", "query", "result", "payload"), [
+    ("coupon", "query_coupon", "查询我的优惠券", {"coupons": []}, {}),
+    ("faq", "query_faq", "团购券退款规则是什么", {"faqs": []}, {"question": "团购券退款规则是什么"}),
+])
+def test_parameter_free_reads_do_not_wait_for_unused_slot_model(intent, tool, query, result, payload):
+    """没有缺失参数的已分类读取不调用槽位模型，避免模型超时挡住本可直接执行的真实工具。"""
+    client, secret, repository, calls, classifier, extractor = build_read_app(intent, {}, tool, result)
+    output = events(send(client, secret, query))
+    assert_successful_read(output, tool)
+    # 仍执行三层分类与真实客户端/Schema，优化的只是业务上无用的后续槽位调用。
+    assert classifier.calls == [query] and extractor.calls == []
+    assert calls[0]["body"]["payload"] == payload and repository.load("fixture-run")["slots"] == {}

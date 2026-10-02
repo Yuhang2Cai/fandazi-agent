@@ -644,6 +644,51 @@ C:/Users/caid0/anaconda3/envs/pinnT/python.exe -X utf8 -m pytest tests/test_agen
 
 **结论与影响**：本轮证明所列集成场景开发自测接通；不是均衡分类准确率实验，不能计算或宣称 12 类线上准确率、并发吞吐或 p95 延迟。5 项耗时是测试总时长，不是单请求性能。购买创建与支付准备在退款夹具中执行，Agent 独立双确认购买仍需独立验收亲自验证。Task3 目前待独立验收，不代表 Task2/Task8 或最新 APK 通过。
 
+### EXP-014：Task8 售后状态机与独立 DAG 分支回归（2026-10-02）
+
+**目的**：检查新服务售后补充输入、可信确认、检查点恢复和部分失败的公开结果，防止业务已接通但可纠正输入被当成失败、成功只读答案丢失或不确定写入被重复提交。
+
+**内容与控制变量**：沿用协议1.1、12类、规则v2、背景 state + 0.80、一次请求双命名问题。未修改意图模型、提示词、阈值、历史实验或语义评测数据集。离线测试运行真实 RunEngine/DAG，仅隔离外部模型和工具网络；实际集成仍为 Spring8080、D 新Agent8091、真实MySQL、随机隔离账号。退款状态只能为 REQUESTED（待处理）。
+
+**规模与命令**：新增售后测试10项，公开服务/DAG既有8项，真实目录/权限/503恢复1项，共19项联合验证；最终适用离线全量362项。加载共享启动环境、设置 `MOBILE_PROJECT_ROOT=C:/fdz-build`；在线支持额外设置 `RUN_TASK8_LIVE=1`。
+
+```powershell
+python -X utf8 -m pytest tests/test_after_sale_workflow.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_task8_support_live.py -q --basetemp .scratch/task8-service-final
+python -X utf8 -m pytest tests --ignore=tests/test_agent_service_live.py --ignore=tests/test_agent_service_e2e_live.py --ignore=tests/test_task2_page_data_live.py --ignore=tests/test_task2_fixtures_live.py --ignore=tests/test_task8_support_live.py -q -rs --basetemp .scratch/task8-offline-final
+```
+
+**实际结果**：最初9项4 PASS、5 FAIL，定位空白/超长补充输入污染任务及独立 DAG 答案未发布；修复后联合17/17。重复不确定写入断言首轮8 PASS、1 FAIL；修复后仍保留核查状态。明确拒绝写入新增断言首轮1 FAIL，修复后只保存失败终态、不误报未知结果。最终联合19/19 PASS（5.16秒），离线362/362 PASS（17.21秒），均退出0。真实支持首轮503被ERROR分发覆盖成401，修复后原测试通过，并实际证明其他账号正常、未认证/直接error拒绝。后端全量200/200 PASS。
+
+原双服务5项复验首次启动竞争1连接失败、4通过，确认健康后原样5/5 PASS（27.30秒）。这些首次失败保留在手机 `docs/verification/2026-10-02-task8-service-development.md`；测试总时长不等于单请求延迟。最终源码已重启，独立验收尚在进行。
+
+**结论与影响**：开发证据支持上述状态机和公开结果边界，没有 12 类准确率、并发或模型耗时的新测量，不能把362项代码回归写成分类准确率。没有继续扩展旧手机 Agent。最新Android、Maestro与Figma整体验收未完成，Task8不能据此勾选完成。
+
+**同轮范围扩展与失败保留**：Android 实测发现首次回执之外缺少进度重进入口，新增页面专用本人按券读取，不修改工具契约。退款资格产品套件新增1项后8/8 PASS；支持真实在线套件由1项扩到2项、2/2 PASS（1.28秒）。旧19项联合结果不是新增读取后的完整计数。
+
+独立验收已实际复跑新Agent离线362/362、真实双服务与支持7/7，以及生产MySqlRunStore隔离十项10/10。后端首次200项因验收子进程共享内部令牌覆盖测试配置产生16FAIL，去掉该测试进程覆盖后新增读取版本201/201；两次结果均保留。独立优惠券九项6PASS、3FAIL，证明已过期/未生效/停用仍被标成AVAILABLE；产品八项同样先3FAIL，再按上海业务日做只读投影修复后8PASS，与原四项归属/投诉工具合计12/12。
+
+最终优惠券修复版本已独立复验：最新Maven209/209、定向42/42，原优惠券九项断言不变、重新编译运行9/9；实际PID6740服务环境的售后/支持/真实写边界9项与真实优惠券10项合计19/19。这些不是分类准确率或延时的新对照实验；服务阶段PASS，最新APK、Maestro与Figma整体仍待独立验收，未写成Task8完成。详细独立命令与证据在手机 `docs/verification/task8-acceptance.md`。
+
+**EXP-014 第二次迭代与用户暂停（2026-10-02）**
+
+目的：根据实际 Android 复合请求安全拒绝和优惠券超时，验证缺可信城市时的等待输入/恢复，以及 coupon/faq 跳过没有消费方的槽位提取；不改变三层意图模型、背景 state、0.80阈值或双问题请求方案。规模：新增四项城市回归、两项无槽位读取回归，相关开发联合31项；新增一项真实城市复合测试，使支持在线套件由2项扩为3项。旧362项与新368项是不同版本，不直接作为准确率改善对比。
+
+实际命令如下；共享环境来自手机启动脚本，不输出密钥：
+
+```powershell
+python -X utf8 -m pytest tests/test_agent_service_reads.py tests/test_after_sale_workflow.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --tb=short -p no:cacheprovider
+. C:/fdz-build/scripts/Initialize-FandaziEnvironment.ps1
+$env:MOBILE_PROJECT_ROOT='C:/fdz-build'
+$env:RUN_TASK8_LIVE='1'; $env:RUN_AGENT_LIVE='1'
+python -X utf8 -m pytest tests/test_task8_support_live.py -q --tb=short -p no:cacheprovider --junitxml=C:/fdz-build/.runtime/task8-city-live.xml
+```
+
+实际结果：城市四项最初4FAIL，修后与公开服务/DAG联合22/22；无用提取新增两项最初2FAIL，修后相关联合31/31（11.11秒）。真实支持在线三项为2PASS、1FAIL（20.772秒），退出1；补城市后真实工具已执行，但 query_faq 的 question“退款规则”与页面 keyword 整句包含检索不匹配，返回空 FAQ，答案可见断言失败。该问题尚未修复，不能把流程终态成功或工具已调用算作答案正确。
+
+独立 Agent 亲自复跑最新离线368/368、真实 MySqlRunStore 隔离10/10；首轮367通过/1跳过因缺跨仓路径，补齐后重跑，原证据保留。命令、源指纹及XML位于手机 `docs/verification/task8-acceptance.md`，并非最新运行环境在线验收。Android开发全量143/143、最新八券查询Maestro退出0也不代表独立UI通过。
+
+结论：本轮离线证据支持城市补充状态机和省去无用提取的代码路径；真实复合FAQ能力仍有检索契约问题。**未完成在线准确率/延时对照测量**，没有新的12类准确率、并发或p95结论。用户于01:50明确暂停Task8，代码、数据夹具与失败证据留存，停止新实验和验收；最新在线独立复验及Android整体验收未完成，不能勾选Task8。恢复检查点为 `docs/verification/2026-10-02-task8-paused.md`。
+
 ## EXP-015 Task4 简单套餐发现与真实城市恢复（2026-10-02，开发自测）
 
 目的：在既有三层分类与公开 Spring 网关中实现城市级只读套餐推荐，验证单目标可依次查询门店/套餐而不进入 DAG；缺范围追问城市，非法补充不污染短期任务槽位。
@@ -724,3 +769,26 @@ Tesla独立R0：`Invoke-IndependentChecks.ps1 -Mode Backend/Agent/Android`亲跑
 最终R3：隔离Maven八套32项、隔离Agent五文件93项通过，Android69项因全部287个Android tree文件与R2相同复用。Agent首次92通过/1失败是快照目录名不符合既有sourceRoot断言，改用相同索引导出目录后原断言通过；没有伪造health或引入Task8两项测试凑95。恢复后亲跑4个编译路由/无可选bean场景、16项真实HTTP权限读取、两种APK共110条Maestro命令，全部通过。命令和版本见手机独立报告R3，以及task7-independent-evidence/r3中的Run-Build.ps1、CompiledReadProbe.java、Verify-ReadApi.py、Run-Route.ps1与结果文件。
 
 结论及边界：Task7需求、质量、运行、拟提交源闭合整体PASS；工作区APK54A8AAB1…、拟提交APKDD6441AD…分别记录，后者未注册售后页时明确提示并保留原券。工作区注册页导航会准备未消费退款预览凭证，没有提交退款，不能描述为全GET。真实已有退款申请200和进度页UI留Task8；该路径本轮仅H2持久化和MVC验证。895冻结源、两索引、714原业务行及438私有文件均未变化。结果证明本任务交付与读取边界，不产生新的分类准确率、提示优劣或P95结论。
+
+## EXP-019 Task8 售后与复合请求恢复（2026-10-02，开发验证进行中）
+
+目的：验证售后补槽、明确确认、等待恢复和复合只读分支；修复自然问句“退款规则”检索为空后，检查结果是否包含后端真实答案，而不是仅有成功状态。
+
+控制与版本：手机起点 f2f0803、Agent 起点 9fdc5e1；沿用背景 state、0.80 阈值、12 类及既有工具集合。本轮修改 FAQ Agent 专用检索、售后输入校验和复合城市恢复；历史实验原始结果保留，不能合并作同提示准确率比较。Spring8080、新 Agent8091 和 MySQL 为真实服务，正常启动禁用种子、旧夹具初始化与错误注入。新隔离账号清单仅存手机仓库忽略目录 `.runtime/task8-resumed/`。
+
+实际命令与结果：
+
+- `python -m pytest tests/test_after_sale_workflow.py -q --tb=short`：14 通过，4.18 秒。覆盖输入纠错、过期拒绝、写结果不确定不重放、进程重建、独立 DAG 分支及城市追问；模型和工具在此套被隔离，不属于在线准确率测量。
+- `RUN_TASK8_LIVE=1 RUN_AGENT_LIVE=1 TASK8_FIXTURE_MANIFEST=.runtime/task8-resumed/fixtures-ui.json python -m pytest tests/test_task8_support_live.py -k 'owned_refund or live_composite' -q --tb=short`：2 通过、1 未选择，22.07 秒。真实已有退款按券重入一致；复合请求先追问城市，补充真实目录城市后调用 search_stores/query_faq，回复包含后端 FAQ 原答案，不调用写工具。
+- 手机 `docs/verification/task8-service-evidence/test_live_coupon_projection.py`：10 通过，5.97 秒；8 个新隔离优惠券状态的本人查询与真实 Agent 卡片通过，未修改旧券日期。完整流程总耗时不是模型纯推理耗时。
+- FAQ 首次定向红测 6 项中 1 失败；修改后 FAQ 7 + 优惠/投诉 4 共 11 通过。Android 售后历史动作与共享确认定向 14/14；另发现兼容售后摘要丢失 ruleVersion，单项红测失败后补真实字段透传。完整 Maestro 仍在继续，独立验收尚未启动。
+
+结论与影响：已验证真实复合 FAQ 不再只返回成功空结果；售后旧卡和新摘要需要完整事件身份及后端规则版本共同约束。尚未做均衡分类、消融、请求并发或 P95 实验，不据这些回归条数宣称分类准确率或模型性能提升。Task8 当前不能标为验收通过，后续实际流程与独立结论继续追加。
+
+开发后续实测：售后与DAG16项通过（3.98秒），进度标签不再泄露模型工具说明。真实一次故障目录检查1/1，原两条live结果保留；完整退款、投诉、复合Maestro均最终exit0，首次历史卡选择器、规则版本丢失及未滚动正文失败保留。最终索引APK八券状态查询与帮助投诉完整exit0，真实持久化核对5项通过。Agent索引快照离线361通过/21跳过/18环境错误，换新私有临时目录仅重跑失败18项全部通过，合计379离线通过；21项门控跳过不算在线测量。手机索引Android全量177通过，后端220中一项缺Python解释器环境，配置后定向1/1，未删测试。以上均主Agent开发自测，独立综合验收待运行；不产生新的准确率或延迟比较结论。
+
+独立后续实测（10月2–3日）：Kant从两仓最终索引亲构建，Android177、后端220全通过，Agent380通过/20跳过；实际MySQL10通过，真实HTTP去重16测试通过。20段Maestro中19成功，1次独立选择器失败保留并定向恢复，13条主要用户流程完成。10月3日八券使用当日新批次，未延长旧日期。**综合FAIL（T8-IND-01）**：独立边界脚本误购旧套餐使库存71→70，事实保护未通过；这是测试隔离失误，不改正常业务扣库存来迎合测试。原数据/订单/失败证据不回滚，用户审计处置待确认。主Agent修复独占套餐准备器，离线隔离守卫由3失败转3通过，待原验收者定向线上复验；不能用功能通过替代综合验收。完整证据在手机 `docs/verification/2026-10-02-task8-independent-acceptance.md`。本次仍不是分类准确率、阈值或P95对比实验。
+
+独立R1（10月3日00:42）：原验收者亲跑隔离守卫3/3（0.50秒）、真实退款/投诉2/2（2.71秒）；两库36表7412既有行修改0/删除0，产品blob未变所以复用未受影响构建/UI。技术修复通过，原库存事故未处置，综合仍FAIL且未提交；报告手机`docs/verification/2026-10-03-task8-independent-r1.md`。这些时长是测试总耗时，不代表模型推理速度。
+
+独立R2（10月3日01:12）：用户明确“保留”该笔测试订单和库存71→70，原验收者只读确认同一已披露差异、R1后两库7424行无新增变化、源版本不变；最终整体PASS，剩余阻塞0，包含1项用户接受的审计例外。原guard仍FAIL、R0/R1历史不改。复用未受影响构建/UI，不新增实验样本、不重算准确率；最终报告手机`docs/verification/2026-10-03-task8-independent-final.md`，实际Git提交由主Agent后续精确完成。

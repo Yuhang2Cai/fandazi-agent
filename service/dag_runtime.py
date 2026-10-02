@@ -19,6 +19,18 @@ PREPARATIONS = {"request_refund": ("prepare_refund", "confirmationGrantId"),
                 "create_group_buy_order": ("create_purchase_quote", "confirmationGrantId"),
                 "pay_mock_order": ("create_group_buy_order", "paymentConfirmationGrantId")}
 
+# 用户步骤名称与模型工具说明分离：这里只定义展示文案，数量、结果与进度状态仍由真实调用决定。
+PROGRESS_LABELS = {
+    "search_stores": "查找门店", "get_store_detail": "查询门店详情",
+    "list_deal_packages": "整理团购套餐", "get_deal_detail": "查询套餐详情",
+    "search_reviews": "查询门店评价", "list_user_orders": "查询本人订单",
+    "get_order_detail": "查询订单详情", "list_user_vouchers": "查询本人团购券",
+    "create_purchase_quote": "核对购买报价", "prepare_refund": "核对退款资格",
+    "prepare_complaint": "核对投诉信息", "create_group_buy_order": "提交团购订单",
+    "pay_mock_order": "处理模拟支付", "request_refund": "提交退款申请",
+    "query_coupon": "查询本人优惠券", "query_faq": "查询平台帮助", "submit_complaint": "提交投诉",
+}
+
 
 def _resolved_schema(value, document, path=()):
     """展开本地 JSON Schema 引用，Planner 只看该工具实际结构，不重复复制整份 17 工具文档。"""
@@ -54,8 +66,10 @@ class SpringDagRegistry(ToolRegistry):
     async def invoke_task(self, task_id, name, arguments):
         """调用节点并落库；成功检查点只能来自后端，恢复时不重复调用已完成节点。"""
         try:
+            # 保留白名单校验；未补显示名的新工具也不把内部协议文档泄露到聊天进度中。
+            self.require(name)
             result = await self.engine._call(self.state, self.request, self.emit, name, arguments,
-                                             self.require(name).description, task_id=task_id)
+                                             PROGRESS_LABELS.get(name, "处理请求"), task_id=task_id)
         except ToolFailure as error:
             # 写入不确定信息保存在内部状态；公开 DAG 错误只给稳定码。
             self.state["uncertain"] = self.state.get("uncertain", False) or error.uncertain
@@ -120,13 +134,31 @@ async def execute_composite(engine, state, request, emit):
     """一次重型规划后按拓扑执行；每轮最多确认一个写节点，失败后禁止扩大写入。"""
     registry = SpringDagRegistry(engine, state, request, emit)
     if not state.get("plan"):
+        # 恢复缺城市的复合目标：本轮只补用户明确输入，不把城市回答当作新的分类/规划目标。
+        # 无效补充保持同一等待状态；未经校验的模型计划从不写入可执行检查点。
+        if state.get("phase") == "cityCode":
+            city = request.query.strip()
+            if not city or len(city) > 20:
+                await engine._pause(state, emit, "cityCode", "请填写 1 至 20 字的城市代码；未取得位置，不能猜测附近门店")
+                return
+            state["slots"]["cityCode"] = city
+            state["phase"] = "initial"
+
         # 上下文只补受控资源和位置；不把密钥、凭证或持久化状态交给 Planner。
         context = {key: value for key, value in request.context.items() if key in {
             "cityCode", "selectedStoreId", "selectedDealId", "latitude", "longitude"}}
+        # 后端页面上下文优先，其次才是本任务经过追问保存的用户城市；没有值时不设置默认城市。
+        if not context.get("cityCode") and state["slots"].get("cityCode"):
+            context["cityCode"] = state["slots"]["cityCode"]
         query = state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
         feedback = ()
         for _ in range(2):
             plan = await engine.planner.plan(DAGPlanningRequest(query, state["intent"], request.trace_id, registry.specs()), feedback)
+            # 工具白名单明确门店搜索需要城市。模型猜出的缩写不是定位事实，即使 Schema 合法也不执行。
+            # 先补缺失输入，再重规划并全图校验；不放宽 Shell/授权扫描，也不提前运行独立支路。
+            if any(task.tool == "search_stores" for task in plan.tasks) and not context.get("cityCode"):
+                await engine._pause(state, emit, "cityCode", "请提供所在城市代码；未取得位置，不能判断附近门店")
+                return
             errors = _validate_authorizations(plan, registry)
             if not errors:
                 break
@@ -158,6 +190,11 @@ async def execute_composite(engine, state, request, emit):
     result = await DAGExecutor().execute(plan, registry, frozenset(confirmed), checkpoints)
     # 失败优先于等待；不能在前一步写结果不确定时仍让用户确认另一写操作。
     if any(item.status == "failed" for item in result.task_results.values()):
+        # 拓扑执行已经允许独立只读支路继续；即使整体失败，也不能丢掉它们的真实成功事实。
+        # 仅发布已完成读取输出，不发布准备凭证或任何未确认写入的成功承诺。
+        answers = await _publish_read_results(engine, state, plan, emit)
+        if answers:
+            await emit("text_delta", {"delta": "\n".join(answers) + "\n"})
         raise ToolFailure("DEPENDENCY_UNAVAILABLE", "部分步骤未完成，请先查看已有操作状态，不要重复提交", uncertain=state.get("uncertain", False))
     waiting = next((task for task in plan.tasks if result.task_results[task.task_id].status == "waiting_confirmation"), None)
     if waiting:
@@ -172,6 +209,20 @@ async def execute_composite(engine, state, request, emit):
         state["prepared"] = {"confirmationExpiresAt": summary.get("expiresAt")}
         await engine._confirm(state, emit, waiting.tool, summary)
         return
+    messages = await _publish_read_results(engine, state, plan, emit)
+    for task in plan.tasks:
+        # 仅成功完成的写节点才能报告实际提交；等待、跳过和失败节点不生成成功文案。
+        if task.task_id not in state["completedTasks"]:
+            continue
+        action_messages = {"request_refund": "退款申请已提交，正在等待处理。", "submit_complaint": "投诉已提交，等待客服处理。",
+                           "create_group_buy_order": "订单已创建，请确认是否进行模拟支付。", "pay_mock_order": "模拟支付已完成。"}
+        if task.tool in action_messages:
+            messages.append(action_messages[task.tool])
+    await engine._finish(state, emit, "\n".join(messages) or "没有查到符合条件的结果。")
+
+
+async def _publish_read_results(engine, state, plan, emit):
+    """将检查点里的成功读取结果投影到公开卡片/答案；正常终态与部分失败共用，不泄露私有准备输出。"""
     messages = []
     for task in plan.tasks:
         output = state["completedTasks"].get(task.task_id, {})
@@ -185,8 +236,4 @@ async def execute_composite(engine, state, request, emit):
         # 文字同样来自实际工具事实；不能只报“执行成功”却遗漏用户要求的规则或查询答案。
         messages.extend(item["answer"] for item in output.get("faqs", [])[:5])
         messages.extend(item["content"] for item in output.get("reviews", [])[:5])
-        action_messages = {"request_refund": "退款申请已提交，正在等待处理。", "submit_complaint": "投诉已提交，等待客服处理。",
-                           "create_group_buy_order": "订单已创建，请确认是否进行模拟支付。", "pay_mock_order": "模拟支付已完成。"}
-        if task.tool in action_messages:
-            messages.append(action_messages[task.tool])
-    await engine._finish(state, emit, "\n".join(messages) or "没有查到符合条件的结果。")
+    return messages

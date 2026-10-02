@@ -6,7 +6,7 @@ from weakref import WeakValueDictionary
 from datetime import datetime, timezone
 
 from fastapi import HTTPException
-from pydantic import TypeAdapter
+from pydantic import TypeAdapter, ValidationError
 
 from service.contracts import Contracts
 from service.models import Slots, ToolFailure
@@ -53,14 +53,17 @@ class RunEngine:
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
                                  intent=decision.intent, isComposite=decision.is_composite, phase="initial", slots={}, status="running")
-                    if decision.intent not in {"greeting", "chitchat", "out_of_scope"} and not decision.is_composite:
+                    # 本人优惠券没有工具参数，FAQ直接使用用户原问题；二者不需要也不消费模型槽位。
+                    # 分类仍走原三层入口，仅省掉无用的第二次模型等待，避免外部槽位模型阻塞确定性读取。
+                    if decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"} and not decision.is_composite:
                         extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
                         state["slots"] = extracted.model_dump(exclude_none=True)
                     state["query"] = request.query
+                elif state.get("inFlightWrite"):
+                    # 不确定写入优先于普通终态判断；重复请求仍提示核查，不能抹掉先前的不确定事实。
+                    raise ToolFailure("CONFLICT", "上次写入结果尚待核查，请先查看订单或申请记录，不要重复提交", uncertain=True)
                 elif state["status"] in {"succeeded", "cancelled", "failed"}:
                     raise ToolFailure("CONFLICT", "这个任务已结束，请发起新请求")
-                elif state.get("inFlightWrite"):
-                    raise ToolFailure("CONFLICT", "上次写入结果尚待核查，请先查看订单或申请记录，不要重复提交", uncertain=True)
 
                 # 用户取消仅改变任务状态；不调用退款、投诉、支付等写工具。
                 if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
@@ -113,7 +116,11 @@ class RunEngine:
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="running"))
         try:
             result = await self.tools.invoke(name, payload, request, task_id, state.get("actionVersion", 1))
-        except ToolFailure:
+        except ToolFailure as error:
+            # 可信后端明确拒绝写入时清除进行中标记；只有响应丢失或结果不确定才保留核查状态。
+            # 任务仍进入失败终态，不会因清除此标记而自动重放退款、投诉或支付。
+            if not error.uncertain and state.get("inFlightWrite") == task_id:
+                state.pop("inFlightWrite", None)
             await emit("progress", dict(stepId=task_id, label=label, stepStatus="failed"))
             raise
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="succeeded"))
@@ -134,6 +141,18 @@ class RunEngine:
         await self.save(state)
         actions = [self._action(action, summary["resourceId"], "确认"), self._action("cancel", summary["resourceId"], "取消")]
         await emit("confirmation_required", dict(summary=summary, actions=actions), "waiting_confirmation")
+
+    async def _fill_user_slot(self, state, request, emit, key, question):
+        """用户补充字段先校验独立副本，非法值继续等待同一输入，不污染已保存槽位或结束任务。"""
+        candidate = {**state["slots"], key: request.query.strip()}
+        try:
+            validated = Slots.model_validate(candidate)
+        except ValidationError:
+            # 只提示可纠正的字段限制，不输出验证异常或用户长正文，也不调用准备/写入工具。
+            await self._pause(state, emit, key, question)
+            return False
+        state["slots"].update(validated.model_dump(exclude_none=True))
+        return True
 
     async def _finish(self, state, emit, message, status="succeeded"):
         """先保存业务终态再公开结束事件，重连不会重新执行已完成的写操作。"""
@@ -187,8 +206,8 @@ class RunEngine:
                 await self._pause(state, emit, "voucherId", "请从候选中选择要退款的团购券", [self._card("voucher", row, "select_voucher") for row in choices])
                 return
         elif state["phase"] == "reason":
-            slots["reason"] = request.query.strip()
-            Slots.model_validate(slots)
+            if not await self._fill_user_slot(state, request, emit, "reason", "请填写 1 至 500 字的退款原因"):
+                return
         elif state["phase"] == "confirmation":
             if not self._confirmation_ready(state, request):
                 await self._confirm(state, emit, "request_refund", state["summary"])
@@ -222,8 +241,10 @@ class RunEngine:
         """投诉主题和正文必须由用户提供；准备只签发动作凭证，不创建工单。"""
         slots = state["slots"]
         if state["phase"] in {"subject", "description"}:
-            slots[state["phase"]] = request.query.strip()
-            Slots.model_validate(slots)
+            key = state["phase"]
+            question = "请填写 1 至 255 字的投诉主题" if key == "subject" else "请填写 1 至 2000 字的问题描述"
+            if not await self._fill_user_slot(state, request, emit, key, question):
+                return
         elif state["phase"] == "confirmation":
             if not self._confirmation_ready(state, request):
                 await self._confirm(state, emit, "submit_complaint", state["summary"])
