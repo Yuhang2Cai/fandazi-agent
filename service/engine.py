@@ -276,11 +276,14 @@ class RunEngine:
             return
         prepared = await self._call(state, request, emit, "create_purchase_quote", dict(dealId=slots["dealId"], quantity=slots.get("quantity", 1)), "正在核对套餐与报价")
         detail = await self._call(state, request, emit, "get_deal_detail", {"dealId": prepared["dealId"]}, "正在读取套餐详情")
-        state["prepared"] = {**prepared, "confirmationExpiresAt": prepared["expiresAt"]}
+        # 报价与凭证是独立期限，公开摘要采用二者较早者，不能把短时授权延长到报价期限。
+        deadlines = [prepared["expiresAt"], prepared.get("confirmationExpiresAt", prepared["expiresAt"])]
+        deadline = min(deadlines, key=_CONFIRMATION_TIME.validate_python)
+        state["prepared"] = {**prepared, "confirmationExpiresAt": deadline}
         # 确认资源绑定报价而非套餐；价格、数量和版本由该报价固定，不能用另一报价替换摘要。
         await self._confirm(state, emit, "create_group_buy_order", dict(action="create_group_buy_order", resourceId=prepared["quoteId"],
                             title="确认创建团购订单", dealTitle=detail["deal"]["title"], quantity=prepared["quantity"],
-                            amountCents=prepared["totalCents"], ruleVersion=prepared.get("confirmationRuleVersion", "deal-v" + str(prepared["dealVersion"])), expiresAt=prepared["expiresAt"]))
+                            amountCents=prepared["totalCents"], ruleVersion=prepared.get("confirmationRuleVersion", "deal-v" + str(prepared["dealVersion"])), expiresAt=deadline))
 
     async def _read(self, state, request, emit):
         """单目标可以调用多个工具；结果都来自后端，空结果不补造推荐卡片。"""
