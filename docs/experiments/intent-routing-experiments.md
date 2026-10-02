@@ -706,3 +706,21 @@ Tesla独立R0：`Invoke-IndependentChecks.ps1 -Mode Backend/Agent/Android`亲跑
 结论与当前影响：Task6独立整体FAIL，B1为`PurchaseConfirmationTest.java:38`金额用例仍依赖共享门店种子，交实现者隔离后重新全量复验并继续未覆盖的自然过期/最新APK设备边界；尚不能据部分成功进入Task7。开发曾短时改非隔离原目录套餐价格/版本再恢复，独立只读确认当前原价/版本与报价事实相符，但事后哈希不能证明历史完整行或所有并发影响；偏差如实保留，独立价格实验已改用新隔离资源，结束原事实差异0。未做新的准确率、模型纯推理耗时、消融或P95实验，不能把回归通过数量当分类精度。独立完整命令、失败和未覆盖见手机`docs/verification/2026-10-02-task6-independent-acceptance.md`，本节待复验结果更新。
 
 独立R1最终结果：上段FAIL为R0历史，当前Tesla明确需求、质量、运行及整体PASS。仅金额测试改随机自建H2门店/套餐，R1用`Invoke-R1Backend.ps1`亲跑同源全量217项零失败/错误/跳过；其R0 Android171与Agent378/21跳过源不受影响，未重复全套。实际最新APK两套餐1/2份、购买/支付/成功页自然401、真实无默认网络→恢复、设备报价自然310.016秒过期拒绝和新报价取消、隔离变价重新授权、旧确认卡不能作用新run全部亲跑。30段Maestro中27段退出0、3次环境/验证器失败保留并复验；175条接口/数据库断言全通过，不冒充175个不同业务场景。11个本人新订单（9付款、2待付保留）、17券，精确金额/券分摊一致，原目录/订单/退款/评价与277保护文件无变化。UI07–09逐屏对照当前Figma通过，普通JWT/网络恢复并释放。原共享变价历史限制仍保留；结果支持购买授权与幂等闭环交付，不新增分类精度/P95结论，Task7完整只读和Task8售后另验。
+
+## EXP-018 Task7 本人订单与券真实只读（2026-10-02，独立R3通过）
+
+目的：验证新Agent在同一购买意图下明确区分订单查询与团购券查询，卡片各绑定真实公开资源，不进入购买、售后或核销写工具。
+
+控制与版本：手机BASE c386a05，Agent BASE c339237；本地审核整句→decision-model-preview→重型兜底→out_of_scope、背景state、0.80阈值、12类与17工具不改。新增Slots.queryTarget与提取提示区分orders/vouchers，不新增关键词路由；本版本不能与旧提示混作分类准确率横向对比。Spring8080→D service.app:create_app8091→真实工具，禁代理、关闭Task2夹具和Task8故障开关；两个新随机Task7账号、新UUID套餐，所有密码/JWT仅忽略.runtime。
+
+实际命令：`python -m pytest tests/test_agent_service_reads.py -q -p no:cacheprovider`；相关协议/模型/DAG/迁移回归为`python -m pytest tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_dag_models.py tests/test_group_buying_intent_migration.py -q -p no:cacheprovider`；真实请求由手机`docs/verification/task7-evidence/Verify-Task7Api.py setup/reads/agent`执行（指定pinnT Python、trust_env=False，导入批准数据库环境）。
+
+规模/实测：新券查询红测1failure/9deselected（缺槽位），修复后只读10通过0跳过；相关回归85通过0跳过。新任务真实支付两单14246/9647分，另一单待付7123分，共3订单4券。两次公开真实模型请求“查询我的团购订单/查询我的团购券”均COMPLETED，返回3张order/4张voucher卡；工具审计各只有list_user_orders/list_user_vouchers。HTTP/DB/在线Agent共35项断言通过，读前后完整业务摘要一致；他人400、游客401，无公开确认或核销令牌。
+
+结论/影响：上段35断言、3单4券为早期实测。最终开发交接为累计75断言通过（包含复验，不是75个不同场景）、本人4单5券；Android最终71、后端24、Agent95通过，实际Maestro20次中17次退出0，3次验证器失败保留并复验；显式点击、网络错误恢复及三个入口自然401登录返回已有亲跑证据。10:49冻结893源，10:50交接门禁通过，JWT/网络恢复，双服务健康保留；干净BASE范围投影独立构建未验证，产品不再修改。状态DONE_WITH_CONCERNS，仅结束开发执行，待控制端新独立Agent验收。详细计数、未覆盖和原dirty必要源见手机Task7终版开发报告及写集。本次未做均衡12类准确率、提示消融、并发、模型推理耗时或P95测量，不能用95项离线回归或两次成功宣称分类精度提升。原EXP-014及Task8实验/清单不改，不消费Task8资格。
+
+独立验收与交付补正：原Lorentz的R0发现十三项必要资源遗漏而FAIL，R1补齐并亲跑订单/券自然401返回后功能PASS。按新增交付门槛，主Agent提供精确索引快照；R2亲跑Android69项，但发现按券读取已有申请的后端GET依赖未纳入，整体FAIL。主Agent补三段只读接口链及持久化归属回归，并将可选开发故障钩子解耦为具名JDK接口。原失败、修复与暂停记录全部保留。
+
+最终R3：隔离Maven八套32项、隔离Agent五文件93项通过，Android69项因全部287个Android tree文件与R2相同复用。Agent首次92通过/1失败是快照目录名不符合既有sourceRoot断言，改用相同索引导出目录后原断言通过；没有伪造health或引入Task8两项测试凑95。恢复后亲跑4个编译路由/无可选bean场景、16项真实HTTP权限读取、两种APK共110条Maestro命令，全部通过。命令和版本见手机独立报告R3，以及task7-independent-evidence/r3中的Run-Build.ps1、CompiledReadProbe.java、Verify-ReadApi.py、Run-Route.ps1与结果文件。
+
+结论及边界：Task7需求、质量、运行、拟提交源闭合整体PASS；工作区APK54A8AAB1…、拟提交APKDD6441AD…分别记录，后者未注册售后页时明确提示并保留原券。工作区注册页导航会准备未消费退款预览凭证，没有提交退款，不能描述为全GET。真实已有退款申请200和进度页UI留Task8；该路径本轮仅H2持久化和MVC验证。895冻结源、两索引、714原业务行及438私有文件均未变化。结果证明本任务交付与读取边界，不产生新的分类准确率、提示优劣或P95结论。
