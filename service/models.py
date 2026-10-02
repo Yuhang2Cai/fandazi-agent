@@ -34,6 +34,8 @@ class Slots(BaseModel):
     keyword: str | None = Field(default=None, max_length=100)
     # 查询与购买共享 group_buy_order 标签，槽位只细分处理动作，不重新决定一级意图。
     operation: Literal["query", "purchase"] | None = None
+    # 只细分已有 group_buy_order 的读取资源；不新增意图、工具或身份，旧检查点缺值默认查订单。
+    queryTarget: Literal["orders", "vouchers"] | None = None
     category: str | None = Field(default=None, max_length=100)
     cityCode: str | None = Field(default=None, max_length=20)
     storeId: str | None = Field(default=None, max_length=100)

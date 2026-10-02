@@ -320,12 +320,18 @@ class RunEngine:
             result = await self._call(state, request, emit, "search_reviews", {"storeId": slots["storeId"]}, "正在查询真实评价")
             message = "\n".join(row["content"] for row in result["reviews"][:5]) or "这家门店暂时没有评价"
         elif intent == "group_buy_order":
-            tool = "get_order_detail" if slots.get("orderId") else "list_user_orders"
-            result = await self._call(state, request, emit, tool, {"orderId": slots["orderId"]} if slots.get("orderId") else {}, "正在查询团购订单")
-            rows = [result["order"]] if tool == "get_order_detail" else result["orders"]
+            # 资源目标来自经过严格模型校验的槽位，不按用户原文关键词绕过三层识别。
+            # 券查询只用已有只读工具，可按本人订单收窄；未指定目标的历史检查点保留订单查询行为。
+            voucher_query = slots.get("queryTarget") == "vouchers"
+            tool = "list_user_vouchers" if voucher_query else ("get_order_detail" if slots.get("orderId") else "list_user_orders")
+            payload = {"orderId": slots["orderId"]} if slots.get("orderId") else {}
+            result = await self._call(state, request, emit, tool, payload, "正在查询团购券" if voucher_query else "正在查询团购订单")
+            rows = result["vouchers"] if voucher_query else ([result["order"]] if tool == "get_order_detail" else result["orders"])
             for row in rows:
-                await emit("card", {"card": self._card("order", row, "open_order")})
-            message = f"查询到 {len(rows)} 个团购订单" if rows else "当前没有团购订单"
+                # 每张卡独立绑定真实资源，只有用户点击 open 动作才导航；不准备退款或签发核销令牌。
+                await emit("card", {"card": self._card("voucher" if voucher_query else "order", row, "open_voucher" if voucher_query else "open_order")})
+            name = "张团购券" if voucher_query else "个团购订单"
+            message = f"查询到 {len(rows)} {name}" if rows else ("当前没有团购券" if voucher_query else "当前没有团购订单")
         elif intent == "coupon":
             result = await self._call(state, request, emit, "query_coupon", {}, "正在查询优惠券")
             for row in result["coupons"]:

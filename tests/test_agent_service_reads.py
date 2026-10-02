@@ -69,6 +69,25 @@ def order_row():
     }
 
 
+def test_voucher_query_is_read_only_and_emits_distinct_click_targets():
+    """模型指定券查询时只查本人券；即使携带确认布尔也不准备退款，不自动导航或泄露令牌。"""
+    vouchers = [{"publicId": str(uuid.uuid4()), "orderId": ORDER_ID, "dealId": DEAL_ID,
+                 "dealTitle": "合成券套餐", "storeId": STORE_ID, "storeName": "合成门店",
+                 "status": "UNUSED", "canRefund": False, "expiresAt": "2030-01-01T00:00:00Z",
+                 "redeemedAt": None, "amountCents": None} for _ in range(2)]
+    client, secret, repository, calls, _, _ = build_read_app(
+        "group_buy_order", {"operation": "query", "queryTarget": "vouchers", "orderId": ORDER_ID},
+        "list_user_vouchers", {"vouchers": vouchers})
+    output = events(send(client, secret, "查询这个订单的团购券", confirmed=True))
+    # 真实状态机和协议校验必须保留两个独立 ID，不能退回首张券或其他订单读取。
+    assert_successful_read(output, "list_user_vouchers")
+    assert calls[0]["body"]["payload"] == {"orderId": ORDER_ID}
+    cards = [item["payload"]["card"] for item in output if item["eventType"] == "card"]
+    assert [card["resourceId"] for card in cards] == [row["publicId"] for row in vouchers]
+    assert all(card["actions"][0]["actionType"] == "open_voucher" for card in cards)
+    assert repository.load("fixture-run")["status"] == "succeeded"
+
+
 def build_read_app(intent, slots, expected_tool, result, *, store=None):
     """创建真实应用和状态机，返回客户端、短时测试密钥、仓库及 HTTP 调用记录。
 
