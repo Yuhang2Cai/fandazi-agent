@@ -15,3 +15,7 @@ langchain-core>=1.1,<2
 langgraph>=1.2,<2
 typesafe-sdk>=0.7,<1
 python-dotenv>=1,<2
+# 长期记忆使用独立 Chroma 和既有 DashScope 嵌入，不依赖未声明的旧 RAG 运行目录。
+chromadb>=1.5,<2
+langchain-community>=0.4,<1
+dashscope>=1.25,<2

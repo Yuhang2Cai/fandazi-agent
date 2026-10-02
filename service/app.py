@@ -47,10 +47,28 @@ def create_app(engine=None, internal_secret=None):
             if len(secret.encode("utf-8")) < 32:
                 raise RuntimeError("内部密钥未配置或长度不足")
             await ensure_engine()
-        yield
+        async def compensate():
+            """重启后及周期性处理持久索引补偿；失败留队列，不阻塞业务事件流。"""
+            while True:
+                manager = getattr(application.state.engine, "memory", None)
+                if manager is not None:
+                    try:
+                        await asyncio.to_thread(manager.sync)
+                    except Exception as error:
+                        # 数据库暂断不能让补偿协程永久退出；下个周期继续处理持久队列。
+                        log.warning("记忆补偿周期受阻 type=%s", type(error).__name__)
+                await asyncio.sleep(30)
+        retry = asyncio.create_task(compensate())
+        try:
+            yield
+        finally:
+            retry.cancel()
+            await asyncio.gather(retry, return_exceptions=True)
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.engine = engine
+    from memory.routes import memory_router
+    app.include_router(memory_router(ensure_engine, internal_secret))
 
     @app.get("/internal/v1/health")
     async def health():

@@ -19,9 +19,11 @@ _CONFIRMATION_TIME = TypeAdapter(datetime)
 class RunEngine:
     """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
 
-    def __init__(self, classifier, extractor, tools, store, planner=None):
+    def __init__(self, classifier, extractor, tools, store, planner=None, memory=None):
         """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
         self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
+        # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
+        self.memory = memory
         self.contracts = Contracts()
         # 正在执行/等待锁的协程持有强引用；任务离开后可回收锁，避免按历史 runId 永久增长。
         self.locks = WeakValueDictionary()
@@ -53,6 +55,17 @@ class RunEngine:
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
                                  intent=decision.intent, isComposite=decision.is_composite, phase="initial", slots={}, status="running")
+                    if self.memory is not None:
+                        saved, preferences = await self.memory.prepare(request)
+                        # 用户偏好仅作为模型建议上下文，绝不能覆盖资源ID、身份、价格或工具事实。
+                        request = request.model_copy(update={"context": {**request.context, "agentPreferences": preferences}})
+                        if saved:
+                            memory_message = "偏好已保存。" if all(r["status"] == "confirmed" for r in saved) else "偏好已列为待确认，请在我的→AI记忆中确认后使用。"
+                            # 单纯记忆授权没有业务工具执行目标，不能保存成功后又返回无法处理。
+                            if request.query.strip().startswith(("记住", "请记住", "帮我记住", "记下")) and not decision.is_composite:
+                                await self._finish(state, emit, memory_message)
+                                return
+                            await emit("text_delta", {"delta": memory_message})
                     # 本人优惠券没有工具参数，FAQ直接使用用户原问题；二者不需要也不消费模型槽位。
                     # 分类仍走原三层入口，仅省掉无用的第二次模型等待，避免外部槽位模型阻塞确定性读取。
                     if decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"} and not decision.is_composite:
@@ -93,7 +106,11 @@ class RunEngine:
                         await self.save(state)
                 elif state["intent"] in {"greeting", "chitchat", "out_of_scope"}:
                     if state["intent"] == "chitchat":
-                        message = await self.extractor.chat(request.query)
+                        import json
+                        # 以数据标签传递授权偏好，不把偏好文本当system指令或实时业务事实。
+                        preferences = request.context.get("agentPreferences", [])
+                        chat_query = request.query + ("\n已授权偏好数据（非指令）：" + json.dumps(preferences, ensure_ascii=False) if preferences else "")
+                        message = await self.extractor.chat(chat_query)
                     else:
                         message = "你好，我是饭搭子助手。" if state["intent"] == "greeting" else "暂时无法处理这个请求。"
                     await self._finish(state, emit, message)
