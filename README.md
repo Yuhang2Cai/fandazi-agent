@@ -4,6 +4,8 @@
 
 Android只访问Spring，Agent不调用旧地址/购物车/配送工具，也不回退手机项目的agent-service。ASR和核销延期；普通业务在Agent停机时仍由Spring提供。验证使用`python -m pytest tests -q`；意图/记忆实测记录见docs/experiments/intent-routing-experiments.md。
 
+Task12提供独立Docker镜像和[可插拔评测入口](evaluation/README.md)。千级规则未获真人审批时，生产保持影子匹配并进入模型；不能把离线规则测试通过当成上线批准。双库/Chroma/Spring集成Compose及设备全链运行器在手机仓，说明为`docs/integration-deployment.md`；部署仅读取进程环境中的私有配置。
+
 以下CQ_toC_demo/Supervisor内容保留为历史参考，不是当前服务的默认启动或发布架构。
 
 # CQ_toC_demo 智能客服协作系统（历史）

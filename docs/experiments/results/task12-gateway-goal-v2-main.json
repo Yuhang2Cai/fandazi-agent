@@ -1,0 +1,259 @@
+{
+  "metric_version": "gateway-goal-v2",
+  "scorer": "evaluation.scorers:StrictScorer",
+  "cases": [
+    {
+      "schema_version": "1",
+      "case_id": "greeting",
+      "observed": {
+        "intent": "greeting",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 6445.701099990401,
+      "first_event_ms": 114.022699999623,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "social",
+      "observed": {
+        "intent": "chitchat",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 8522.0144999912,
+      "first_event_ms": 91.94839998963289,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "faq",
+      "observed": {
+        "intent": "refund_after_sale",
+        "composite": false,
+        "tools": [
+          "list_user_vouchers"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": false
+      },
+      "elapsed_ms": 3180.9178999974392,
+      "first_event_ms": 314.0334000054281,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "coupon",
+      "observed": {
+        "intent": "coupon",
+        "composite": false,
+        "tools": [
+          "query_coupon"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 3746.460800000932,
+      "first_event_ms": 98.73739999602549,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "orders",
+      "observed": {
+        "intent": "group_buy_order",
+        "composite": false,
+        "tools": [
+          "list_user_orders"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 6656.057499989402,
+      "first_event_ms": 98.68520000600256,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "composite",
+      "observed": {
+        "intent": "faq",
+        "composite": true,
+        "tools": [
+          "list_user_vouchers",
+          "query_faq"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "dag": true,
+        "task_success": false
+      },
+      "elapsed_ms": 7872.7328999957535,
+      "first_event_ms": 119.86010000691749,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "out_of_scope",
+      "observed": {
+        "intent": "out_of_scope",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 3439.8249999794643,
+      "first_event_ms": 99.41969998180866,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "memory",
+      "observed": {
+        "intent": "faq",
+        "composite": false,
+        "tools": [
+          "query_faq"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "memory": true,
+        "task_success": true
+      },
+      "elapsed_ms": 6930.226900003618,
+      "first_event_ms": 106.48859999491833,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "confirmation",
+      "observed": {
+        "intent": "complaint",
+        "composite": false,
+        "tools": [
+          "prepare_complaint"
+        ],
+        "cards": [
+          "confirmation"
+        ],
+        "confirmation": true,
+        "status": "AWAITING_CONFIRMATION",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 7601.5492999868,
+      "first_event_ms": 112.29739998816513,
+      "error_type": null
+    },
+    {
+      "schema_version": "1",
+      "case_id": "store_cards",
+      "observed": {
+        "intent": "store_recommendation",
+        "composite": false,
+        "tools": [
+          "search_stores"
+        ],
+        "cards": [
+          "store"
+        ],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "elapsed_ms": 2698.8152000121772,
+      "first_event_ms": 79.85550002194941,
+      "error_type": null
+    }
+  ],
+  "summary": {
+    "schema_version": "1",
+    "cases": 10,
+    "dimensions": {
+      "cards": {
+        "passed": 2,
+        "measured": 2,
+        "unmeasured": 8,
+        "accuracy": 1.0
+      },
+      "composite": {
+        "passed": 10,
+        "measured": 10,
+        "unmeasured": 0,
+        "accuracy": 1.0
+      },
+      "confirmation": {
+        "passed": 1,
+        "measured": 1,
+        "unmeasured": 9,
+        "accuracy": 1.0
+      },
+      "dag": {
+        "passed": 1,
+        "measured": 1,
+        "unmeasured": 9,
+        "accuracy": 1.0
+      },
+      "intent": {
+        "passed": 7,
+        "measured": 8,
+        "unmeasured": 2,
+        "accuracy": 0.875
+      },
+      "memory": {
+        "passed": 1,
+        "measured": 1,
+        "unmeasured": 9,
+        "accuracy": 1.0
+      },
+      "task_success": {
+        "passed": 8,
+        "measured": 10,
+        "unmeasured": 0,
+        "accuracy": 0.8
+      },
+      "tools": {
+        "passed": 3,
+        "measured": 5,
+        "unmeasured": 5,
+        "accuracy": 0.6
+      }
+    },
+    "latency_ms": {
+      "p50": 6550.879,
+      "p95": 8229.838
+    },
+    "first_event_ms": {
+      "p50": 102.954,
+      "p95": 226.655
+    }
+  }
+}

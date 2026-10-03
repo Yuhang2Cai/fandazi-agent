@@ -79,6 +79,7 @@ class IntentDecisionOrchestrator:
             "lossy_cleanup",
             "exact_rule_miss",
             "local_rule_unavailable",
+            "human_approval_required",
         }:
             fallback_reason = "exact_rule_miss"
         logger.info(
@@ -266,5 +267,6 @@ class IntentDecisionOrchestrator:
             "lossy_cleanup": "清洗可能改变业务语义",
             "exact_rule_miss": "规范化整句未命中审核规则",
             "local_rule_unavailable": "本地规则配置不可用",
+            "human_approval_required": "千级规则未获有效人工审批，仅作影子匹配",
         }.get(reason, "本地规则未命中")
 

@@ -1,0 +1,12 @@
+[
+  {"case_id":"greeting","query":"你好","expected":{"intent":"greeting","composite":false,"task_success":true}},
+  {"case_id":"social","query":"今天心情不好，可以陪我聊聊吗","expected":{"intent":"chitchat","composite":false,"task_success":true}},
+  {"case_id":"faq","query":"团购套餐过期了还能申请退款吗","expected":{"intent":"faq","composite":false,"tools":["query_faq"],"task_success":true}},
+  {"case_id":"coupon","query":"帮我查看我的优惠券","expected":{"intent":"coupon","composite":false,"tools":["query_coupon"],"task_success":true}},
+  {"case_id":"orders","query":"查一下我的团购订单","expected":{"intent":"group_buy_order","composite":false,"tools":["list_user_orders"],"task_success":true}},
+  {"case_id":"composite","query":"帮我查询退款规则，再查看我的优惠券","expected":{"composite":true,"dag":true,"tools":["query_coupon","query_faq"],"task_success":true}},
+  {"case_id":"out_of_scope","query":"帮我控制无人机飞到月球","expected":{"intent":"out_of_scope","composite":false,"task_success":true}},
+  {"case_id":"memory","query":"记住我喜欢川菜","expected":{"composite":false,"memory":true,"task_success":true}},
+  {"case_id":"confirmation","query":"投诉平台，客服没有及时回答我的问题","expected":{"intent":"complaint","composite":false,"confirmation":true,"cards":["confirmation"],"task_success":true}},
+  {"case_id":"store_cards","query":"我所在城市代码是demo，帮我推荐火锅门店","expected":{"intent":"store_recommendation","composite":false,"tools":["search_stores"],"cards":["store"],"task_success":true}}
+]

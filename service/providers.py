@@ -26,8 +26,16 @@ class ProductionClassifier:
     def decide(self, query, trace_id):
         """复用现有三层构建函数，保持同一背景 state、一次双问题调用和 0.80 策略。"""
         from node.base_node.intentRouterNode import _build_orchestrator
+        from pathlib import Path
+        from intent.local_rules import LocalRuleClassifier
+        from intent.production_rule_gate import ProductionRuleGate
+        root = Path(__file__).resolve().parents[1]
+        # 生产默认影子；审批文件由部署管理员提供且必须绑定本版规则，测试不自动批准。
+        approval = os.getenv("LOCAL_RULE_APPROVAL_PATH")
+        gate = ProductionRuleGate(LocalRuleClassifier(), root / "config/local_exact_intents.yaml",
+                                  Path(approval) if approval else None)
         with Session(self.engine) as session:
-            router = _build_orchestrator(audit_repository=MySqlAuditRepository(session))
+            router = _build_orchestrator(audit_repository=MySqlAuditRepository(session), local_classifier=gate)
             return router.decide(query, trace_id)
 
 
