@@ -1,0 +1,26 @@
+{
+  "beforeDelete": {
+    "recalledCount": 1,
+    "containsExpected": true,
+    "excludesRemoved": true,
+    "deletedRows": 0,
+    "deletedNotIndexed": true,
+    "ownedVectorCount": 1
+  },
+  "afterDelete": {
+    "recalledCount": 0,
+    "containsExpected": true,
+    "excludesRemoved": true,
+    "deletedRows": 1,
+    "deletedNotIndexed": true,
+    "ownedVectorCount": 0
+  },
+  "afterFormalClear": {
+    "recalledCount": 1,
+    "containsExpected": true,
+    "excludesRemoved": true,
+    "deletedRows": 2,
+    "deletedNotIndexed": true,
+    "ownedVectorCount": 1
+  }
+}

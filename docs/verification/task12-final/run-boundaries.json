@@ -1,0 +1,18 @@
+{
+  "main99NaturalExit0": "R5独立一次完整从头，非主自测",
+  "main99FreshR7": false,
+  "sideR6SevenStagesReused": true,
+  "formalTailR7NaturalExit0": true,
+  "fullSideFreshR7Exit0Claimed": false,
+  "extraUIStages": 5,
+  "officialCardsFirstExit": 1,
+  "officialCardsRetryExit": 0,
+  "officialCardsRetrySameInput": true,
+  "firstFailureReason": "双模型连接异常进入安全兜底",
+  "firstFailurePreserved": true,
+  "authFreshR6Reused": true,
+  "evaluationR6IndependentCasesReused": 10,
+  "crossUserWriteFreshR7": true,
+  "deleteClearActualRecallFreshR7": true,
+  "essentialNotRun": 0
+}

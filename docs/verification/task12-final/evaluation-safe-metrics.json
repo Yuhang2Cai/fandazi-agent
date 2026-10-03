@@ -1,0 +1,332 @@
+{
+  "metricVersion": "gateway-goal-v2",
+  "cases": [
+    {
+      "caseId": "greeting",
+      "observed": {
+        "intent": "greeting",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "task_success": true
+      },
+      "elapsedMs": 11384.24529999611,
+      "firstEventMs": 1007.0377999800257,
+      "errorType": null
+    },
+    {
+      "caseId": "social",
+      "observed": {
+        "intent": "chitchat",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "task_success": true
+      },
+      "elapsedMs": 9621.533199999249,
+      "firstEventMs": 99.12630001781508,
+      "errorType": null
+    },
+    {
+      "caseId": "faq",
+      "observed": {
+        "intent": "refund_after_sale",
+        "composite": false,
+        "tools": [
+          "list_user_vouchers"
+        ],
+        "cards": [
+          "after_sale_voucher_choice"
+        ],
+        "confirmation": false,
+        "status": "NEEDS_INPUT",
+        "workflow_completed": true,
+        "task_success": false
+      },
+      "scores": {
+        "intent": false,
+        "composite": true,
+        "tools": false,
+        "task_success": false
+      },
+      "elapsedMs": 4242.517199978465,
+      "firstEventMs": 89.03129998361692,
+      "errorType": null
+    },
+    {
+      "caseId": "coupon",
+      "observed": {
+        "intent": "coupon",
+        "composite": false,
+        "tools": [
+          "query_coupon"
+        ],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "tools": true,
+        "task_success": true
+      },
+      "elapsedMs": 4810.822700004792,
+      "firstEventMs": 184.30130000342615,
+      "errorType": null
+    },
+    {
+      "caseId": "orders",
+      "observed": {
+        "intent": "group_buy_order",
+        "composite": false,
+        "tools": [
+          "list_user_orders"
+        ],
+        "cards": [
+          "order"
+        ],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "tools": true,
+        "task_success": true
+      },
+      "elapsedMs": 9567.743899999186,
+      "firstEventMs": 83.98429999942891,
+      "errorType": null
+    },
+    {
+      "caseId": "composite",
+      "observed": {
+        "intent": "faq",
+        "composite": true,
+        "tools": [
+          "list_user_vouchers",
+          "query_faq"
+        ],
+        "cards": [
+          "voucher"
+        ],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "dag": true,
+        "task_success": false
+      },
+      "scores": {
+        "composite": true,
+        "dag": true,
+        "tools": false,
+        "task_success": false
+      },
+      "elapsedMs": 11885.122000006959,
+      "firstEventMs": 86.42969999345951,
+      "errorType": null
+    },
+    {
+      "caseId": "out_of_scope",
+      "observed": {
+        "intent": "out_of_scope",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "task_success": true
+      },
+      "elapsedMs": 6871.342700003879,
+      "firstEventMs": 2616.6241000173613,
+      "errorType": null
+    },
+    {
+      "caseId": "memory",
+      "observed": {
+        "intent": "faq",
+        "composite": false,
+        "tools": [],
+        "cards": [],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "memory": true,
+        "task_success": true
+      },
+      "scores": {
+        "composite": true,
+        "memory": true,
+        "task_success": true
+      },
+      "elapsedMs": 10628.511399991112,
+      "firstEventMs": 116.61229998571798,
+      "errorType": null
+    },
+    {
+      "caseId": "confirmation",
+      "observed": {
+        "intent": "complaint",
+        "composite": false,
+        "tools": [
+          "prepare_complaint"
+        ],
+        "cards": [
+          "confirmation"
+        ],
+        "confirmation": true,
+        "status": "AWAITING_CONFIRMATION",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "confirmation": true,
+        "cards": true,
+        "task_success": true
+      },
+      "elapsedMs": 8686.163999984274,
+      "firstEventMs": 87.1935999894049,
+      "errorType": null
+    },
+    {
+      "caseId": "store_cards",
+      "observed": {
+        "intent": "store_recommendation",
+        "composite": false,
+        "tools": [
+          "search_stores"
+        ],
+        "cards": [
+          "store"
+        ],
+        "confirmation": false,
+        "status": "COMPLETED",
+        "workflow_completed": true,
+        "task_success": true
+      },
+      "scores": {
+        "intent": true,
+        "composite": true,
+        "tools": true,
+        "cards": true,
+        "task_success": true
+      },
+      "elapsedMs": 3293.104000011226,
+      "firstEventMs": 82.33850001124665,
+      "errorType": null
+    }
+  ],
+  "dimensions": {
+    "cards": {
+      "passed": 2,
+      "measured": 2,
+      "unmeasured": 8,
+      "notApplicable": 8,
+      "missingObservation": 0,
+      "accuracy": 1.0
+    },
+    "composite": {
+      "passed": 10,
+      "measured": 10,
+      "unmeasured": 0,
+      "notApplicable": 0,
+      "missingObservation": 0,
+      "accuracy": 1.0
+    },
+    "confirmation": {
+      "passed": 1,
+      "measured": 1,
+      "unmeasured": 9,
+      "notApplicable": 9,
+      "missingObservation": 0,
+      "accuracy": 1.0
+    },
+    "dag": {
+      "passed": 1,
+      "measured": 1,
+      "unmeasured": 9,
+      "notApplicable": 9,
+      "missingObservation": 0,
+      "accuracy": 1.0
+    },
+    "intent": {
+      "passed": 7,
+      "measured": 8,
+      "unmeasured": 2,
+      "notApplicable": 2,
+      "missingObservation": 0,
+      "accuracy": 0.875
+    },
+    "memory": {
+      "passed": 1,
+      "measured": 1,
+      "unmeasured": 9,
+      "notApplicable": 9,
+      "missingObservation": 0,
+      "accuracy": 1.0
+    },
+    "task_success": {
+      "passed": 8,
+      "measured": 10,
+      "unmeasured": 0,
+      "notApplicable": 0,
+      "missingObservation": 0,
+      "accuracy": 0.8
+    },
+    "tools": {
+      "passed": 3,
+      "measured": 5,
+      "unmeasured": 5,
+      "notApplicable": 5,
+      "missingObservation": 0,
+      "accuracy": 0.6
+    }
+  },
+  "latencyMs": {
+    "p50": 9126.954,
+    "p95": 11659.727
+  },
+  "firstEventMs": {
+    "p50": 94.079,
+    "p95": 1892.31
+  },
+  "firstEventMeasured": 10,
+  "simpleSampleCount": 9,
+  "simpleLatencyMs": {
+    "p50": 8686.164,
+    "p95": 11081.952
+  },
+  "workflowCompleted": 10,
+  "goalSucceeded": 8,
+  "pressureTested": false,
+  "unmeasuredMeaning": "工具汇总的unmeasured含未声明维度；本报告拆为notApplicable与真正缺失观测missingObservation。"
+}

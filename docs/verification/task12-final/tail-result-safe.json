@@ -1,0 +1,10 @@
+{
+  "newOwnedIdentity": true,
+  "actualPendingAndSensitive": true,
+  "formalTailExit": 0,
+  "publicListEmptyAfterClear": true,
+  "sensitiveCancelAndConfirm": true,
+  "ordinaryConfirm": true,
+  "clear": true,
+  "fullSideFreshExitClaimed": false
+}

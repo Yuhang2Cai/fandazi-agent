@@ -1,0 +1,66 @@
+{
+  "defaultSpring": true,
+  "faultFalse": true,
+  "defaultFaultControlHTTP": 404,
+  "networkConnected": true,
+  "containers": [
+    {
+      "name": "/fandazi-t12-business-db-1",
+      "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581",
+      "status": "running",
+      "health": "healthy",
+      "env": []
+    },
+    {
+      "name": "/fandazi-t12-agent-db-1",
+      "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581",
+      "status": "running",
+      "health": "healthy",
+      "env": []
+    },
+    {
+      "name": "/fandazi-t12-chroma-1",
+      "image": "sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6",
+      "status": "running",
+      "health": null,
+      "env": []
+    },
+    {
+      "name": "/fandazi-t12-spring-1",
+      "image": "sha256:a679765da9e0210b8897acc3f452ad2c7db73217af8f5a1faaeefe2861692d5d",
+      "status": "running",
+      "health": "healthy",
+      "env": [
+        "SPRING_PROFILES_ACTIVE=default",
+        "SEED_ENABLED=false",
+        "TASK8_FAILURES_ENABLED=false"
+      ]
+    },
+    {
+      "name": "/fandazi-t12-agent-1",
+      "image": "sha256:9aa83ac102f687bad73725000db4e9beee674f2d11b3cc7a23d47e047d1ff230",
+      "status": "running",
+      "health": "healthy",
+      "env": [
+        "AGENT_BUILD_VERSION=task12-independent-b5ac59a-adab1ff"
+      ]
+    }
+  ],
+  "sourceFreeze": {
+    "agent": {
+      "tree": "da02e2e74ed409c904a3c6eb1b079b30b0ea908f",
+      "statusUnchanged": true,
+      "runtimeIgnored": true
+    },
+    "phone": {
+      "tree": "a8383641b36ad115a88e4254317d6a662b38420b",
+      "statusUnchanged": true,
+      "runtimeIgnored": true
+    }
+  },
+  "device": "emulator-5554",
+  "deviceApkSha256": "f0353c70c9c82e524068fc70f8551a09f7afe8561ccef95d544809dd2dd50884",
+  "humanApprovalProvided": false,
+  "finallyRestored": true,
+  "environmentReleased": true
+}
