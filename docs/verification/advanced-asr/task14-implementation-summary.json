@@ -1,0 +1,13 @@
+{
+  "ImplementationCommit": "35d555a51221629ae17b9da14d16bce48b376d67",
+  "SourceTree": "cf0035ac06ff5983ae680b0b10af702fbcf786bd",
+  "SourceFiles": 24,
+  "LocalModelFiles": 2,
+  "APK_SHA256": "ED84E8BE60DC0C5F0B2370CA0307714AAA6343A86789E3E48DE918A05B6F7DBA",
+  "APK_Bytes": 237782144,
+  "BuildExitCode": 0,
+  "ASRTests": "未运行，待人工",
+  "ModelRedistributionLicense": "未核实",
+  "FigmaConfirmation": "2026-10-04 用户确认UI-14A–I",
+  "PreservedStagedFiles": 5
+}
