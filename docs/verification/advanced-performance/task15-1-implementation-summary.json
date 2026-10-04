@@ -1,0 +1,77 @@
+{
+  "task": "15.1",
+  "commit": "bb34ad5a6733c3c7dc3648ab7da1c7083f70c426",
+  "tree": "9bb4bc9b8faab52a10c5e400ae8fa46c47274b94",
+  "files": [
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStreamBackpressureTest.kt",
+    "maestro/advanced-15-sse-delivery.yaml",
+    "scripts/Run-AdvancedSseDelivery.ps1"
+  ],
+  "apkSha256": "c9727435aeeb1346abba496a68048bc9ca9dd873277d5fc0f963a30967720cfa",
+  "tests": [
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentSessionExpiryTest",
+      "tests": 4
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentStreamBackpressureTest",
+      "tests": 6
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentViewModelTest",
+      "tests": 25
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.HttpAgentRepositoryTest",
+      "tests": 11
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ChatStateTest",
+      "tests": 10
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ConfirmationActionTest",
+      "tests": 9
+    }
+  ],
+  "totalTests": 65,
+  "failures": 0,
+  "lint": {
+    "errors": 0,
+    "warnings": 659
+  },
+  "phases": {
+    "progress": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r2/progress"
+    },
+    "terminal": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r2/terminal"
+    },
+    "error": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r2/error"
+    },
+    "retry": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r3/retry"
+    },
+    "confirmation": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r6/confirmation"
+    },
+    "logout": {
+      "exitCode": 0,
+      "evidence": ".runtime/advanced/task15-1-stage/maestro-r6/logout"
+    }
+  },
+  "preservedStaged": 5,
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "ee6c541945e3c42b8bdb49398282649168c738822f4321279906b11dde749d42",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "cc73f1ed6b397c68bbc56fc1208a5b548130aa76ca3c5b5321bdcd4d3dc10e63"
+  },
+  "asr": "最终验收排除ASR；开发初轮误含1例历史草稿桩，迁移录音/模型未运行",
+  "performance": "可靠性交付，不宣称速度收益"
+}
