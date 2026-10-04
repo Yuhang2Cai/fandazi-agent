@@ -1,6 +1,6 @@
 # 饭搭子进阶实施与验收索引
 
-日期：2026-10-04。执行者：主 Agent。状态：Task13按步骤验收、隔离构建及精确源码提交完成；已顺序进入原2026-10-03进阶计划第4节Task14，用户确认UI-14A–I后已接入正式聊天输入页，24项实现提交35d555a，精确隔离应用/测试入口编译通过；ASR验收按用户要求未运行，Task15.0测量设施13项精确提交0ab7ca3、隔离源码构建和S01–S04通过，正式真机/全指标受阻；Task15.1五步已通过并精确提交bb34ad5，Task15.2六步通过，83项非ASR测试、最终APK三场景和精确提交eb07d9c已闭合；Task15.3实现/线程/源码与真实只读验收通过，手机提交1531816，39非ASR及最终APK通过；现顺序进入Task15.4；Task14和Task15.0整体验收仍未通过，后续尚无完成结论。
+日期：2026-10-04。执行者：主 Agent。状态：Task13按步骤验收、隔离构建及精确源码提交完成；已顺序进入原2026-10-03进阶计划第4节Task14，用户确认UI-14A–I后已接入正式聊天输入页，24项实现提交35d555a，精确隔离应用/测试入口编译通过；ASR验收按用户要求未运行，Task15.0测量设施13项精确提交0ab7ca3、隔离源码构建和S01–S04通过，正式真机/全指标受阻；Task15.1五步已通过并精确提交bb34ad5，Task15.2六步通过，83项非ASR测试、最终APK三场景和精确提交eb07d9c已闭合；Task15.3实现/线程/源码与真实只读验收通过，手机提交1531816，39非ASR及最终APK通过；Task15.4公开缓存/缩略图/局部图片刷新实现和源码验收通过，手机提交40a2e53，37非ASR、真实Glide及最终同APK五UI阶段通过，S01–S04通过而S05正式性能仍受阻；现顺序进入Task15.5；Task14和Task15.0整体验收仍未通过，后续尚无完成结论。
 
 ## 用户指令与执行边界
 
@@ -41,6 +41,8 @@
 | 15.2-S01–S06 | 通过 | 手机提交`eb07d9ccba0c3bf6d7d24d37ed7716f4f74b034d`、树`4409b7cebe17a3d82d081becf27d5f03d1e0930f`；隔离构建退出0，83非ASR测试及筛选/详情/聊天实际Call取消通过，修正统计后前后0订单/0券，原五暂存与日志保留；详见[报告](advanced-performance/task15-2-step-acceptance.md)及[源码/命令结果摘要](advanced-performance/task15-2-implementation-summary.json)，私有证据`.runtime/advanced/task15-2-stage/`。 | 可靠性通过不代表真机性能达标，ASR人工及许可仍未验收；立即进入15.3 |
 
 | 15.3-S01–S04 | 实现/可靠性与源码通过，正式真机性能受阻 | 提交`1531816aba3937088edc689b88debde0329b480f`、树`b2aad8249b8ef8b6cc24795d9c7fde8a9fccf484`；隔离87任务退出0，39非ASR、最终APK两段只读UI及21解析区间非主线程通过，前后1订单/3券不变。动作/退出码/源码摘要与私有证据`.runtime/advanced/task15-3-stage/`详见[报告](advanced-performance/task15-3-step-acceptance.md)和[安全摘要](advanced-performance/task15-3-implementation-summary.json)。 | 模拟器单批数据只参考，不冒称正式三批/arm64或20%性能目标；继续15.4 |
+
+| 15.4-S01–S05 | S01–S04通过；实现/源码已提交，正式真机性能受阻 | 25项提交`40a2e53faab73fa4b7893db40f5e2b0a03daaf79`，树`3924227c0c087af262ab661f601669622fc9f610`；精确87任务、37非ASR、真实Glide与最新APK五UI阶段通过，目录及本人订单前后不变；详见[报告](advanced-performance/task15-4-step-acceptance.md)和[安全摘要](advanced-performance/task15-4-implementation-summary.json)，私有证据`.runtime/advanced/task15-4-stage/`。 | 正式arm64/三批未测，S05保持未勾，按规格6.12继续15.5；ASR仍未运行 |
 
 本索引只记录当前实际结果，不代替各 Task 的逐步验收报告。后续证据记录须包含冻结版本、命令/动作、退出码、实际结果与脱敏路径。
 
