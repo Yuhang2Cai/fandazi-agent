@@ -904,3 +904,18 @@ Archimedes在R6亲跑相同10场景、公开网关与gateway-goal-v2，R7核对�
 所有维度缺失观测0；未声明维度分别不适用：intent2、DAG9、tools5、confirmation9、memory9、cards8。独立工作流终结10/10不等于目标成功8/10。同样的通用退款FAQ误分类和复合优惠券工具选择错误保留；独立简单P95和首事件P95均超过观察目标，不能将本期源码交付PASS解释为性能达标。
 
 结论与方案影响：评测口径和可替换入口被独立真实复核，可用于后续策略替换；提示词语义边界与远程模型尾延迟仍需另立优化实验，本期不改答案/阈值调绿。十条非均衡样本不能代替EXP020分类集、压力实验或线上SLA。R7额外卡片首次双模型连接异常、同输入重试exit0独立另列，不混入固定十条统计。Task12最终R7四轴PASS、阻塞0，产品精确提交Agent d3e2db6、手机10abc6c；ASR/核销、真人规则审批和未测容量仍单列。
+
+
+## EXP-ADV-O1-20261005：Android四类聊天定向展示测量
+
+目的：观察Task15.6可见行回收、正文差量和滚动/重建可靠性，不调整意图规则、模型、提示词或阈值。源码手机`8f4b65487c7576e6bd589e789768e1f6d4c71c9b`、树`66a824f700835d11a04c29ecfcae1fafdc1bce78`、APK SHA256=`370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193`；完整条件与失败版本见[Task15.6报告](../verification/advanced-performance/task15-6-step-acceptance.md)。
+
+测试内容和规模：真实后端200条完整历史；固定回放300个text_delta，30批每批10个、批间20ms、完整2100字；同一正式Fragment/Adapter实际触控进入DRAGGING，终态保持锚点，程序定位第60行写入薄状态后Activity真实重建。另3项同Holder设备测试及真实只读门店/套餐详情往返、九恢复阶段提供功能证据。
+
+控制变量：专用emulator-5560/API36.1/x86_64、60Hz、1080×2400/420dpi、debug编译、Java17、相同实际200历史夹具、Spring18080与隔离13307/13308；单批定向观察，没有arm64三批/冷热缓存全指标对比，PSS为该点采样而非全程峰值。
+
+运行命令：`.runtime/advanced/task15-6-stage/run-rendering.py submit-r2`安装精确导出树新APK，instrument仅AgentChatRenderingDeviceTest；`run-recycling.py submit-r2`仅AgentChatRecyclingTest。隔离`build.py submit-r2`20套110非ASR、lint及应用/测试入口编译退出0；ASR测试/音频/推理均未运行。
+
+关键结果：首次200历史Holder创建`[0, 6, 0, 0]`（合计6），300增量完整2100字、正文payload 3次、展示帧35次；主线程投影/提交总34.135ms、最大2.887ms，固定回放1400.97ms、PSS 171673KB。4项设备断言通过，实际拖动、程序定位薄锚点和重建草稿保持；最终同APK九阶段/四真实进程死亡与卡片只读流程通过，订单不变。原始安全指标在`.runtime/advanced/task15-6-stage/render-submit-r2/`及[安全摘要](../verification/advanced-performance/task15-6-implementation-summary.json)。
+
+结论与影响：可见行回收和正文局部更新实际生效，不能按四类数量推断性能收益。帧数据只测主线程投影/提交，不含后台Diff/GPU/模型/网络；真实端到端功能已运行，但没有精确首token延迟/P95或正式≥20%收益结论。正式真机及ASR人工仍未完成在线测量，计划性能项保持未勾选，按授权继续Task15.7。首次代理/构建/旧APK/手势速度/锚点保存等失败保留在报告，不把不同版本结果直接横比。
