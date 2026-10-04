@@ -1,0 +1,181 @@
+{
+  "task": "15.3",
+  "commit": "1531816aba3937088edc689b88debde0329b480f",
+  "tree": "b2aad8249b8ef8b6cc24795d9c7fde8a9fccf484",
+  "files": [
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/RepositoryParsingDeviceTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherRepository.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRepositoryTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/voucher/VoucherRepositoryTest.kt",
+    "maestro/advanced-15-parsing-read.yaml",
+    "scripts/Run-AdvancedParsingRead.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/RepositoryParsingDeviceTest.kt": "c9910567fb4f7d669fdbe46be191c8f2c07e8a28c410ebb58750c099510e41f5",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt": "be6fac0a4727ed831d9e07699daf51783187d99fc366edd0d288a8ff416a7877",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt": "5d00a6acf5b2a98455c075ee211285abae01bc69e7f5468b47b239fd29fc24b8",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherRepository.kt": "6ea0cb4487340624c550a39bc9ddd371e9e23c5f742764de6a794087f3388d80",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRepositoryTest.kt": "fa5043f412b8470a4c8efe4cf41d8278a3c12e03516b1fc9141e21e03131a7fc",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt": "ee12aa84b59efd00bdf8a9862933bc56ff0f53f009a598bc9fa8adcb824a2401",
+    "android-app/app/src/test/java/com/fandazi/app/feature/voucher/VoucherRepositoryTest.kt": "9e7be51e4795a933b1db0c53b7c1fe9619fd4c40ab1f3f8ee40f1f26e8496632",
+    "maestro/advanced-15-parsing-read.yaml": "be828157cf76b6e69974b7a0f1b338a9602f93bd8f5161c1bde4edc248dd0d71",
+    "scripts/Run-AdvancedParsingRead.py": "6794c905153181af2770389131d512e0fd2a9e38067138b46e1b38a1894b41ef"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "0e997a1e8dbdf5ba76fc37626e427e6683f6fa6690d27a4a1bec0626cc6f2d5e",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "cc73f1ed6b397c68bbc56fc1208a5b548130aa76ca3c5b5321bdcd4d3dc10e63"
+  },
+  "tests": [
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+      "tests": 7
+    },
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientIdentityTest",
+      "tests": 3
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.HttpAgentRepositoryTest",
+      "tests": 11
+    },
+    {
+      "suite": "com.fandazi.app.feature.deal.GroupBuyingRepositoryTest",
+      "tests": 2
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.CatalogRepositoryTest",
+      "tests": 5
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.RepositoryParsingDispatcherTest",
+      "tests": 5
+    },
+    {
+      "suite": "com.fandazi.app.feature.voucher.VoucherRepositoryTest",
+      "tests": 6
+    }
+  ],
+  "totalTests": 39,
+  "failures": 0,
+  "apkSha256": "2330263d1a12f05c87bfb785abfafa0c60422920de37a3f669a002040e84a281",
+  "lint": {
+    "errors": 0,
+    "warnings": 659
+  },
+  "ui": {
+    "apkSha256": "2330263d1a12f05c87bfb785abfafa0c60422920de37a3f669a002040e84a281",
+    "phases": {
+      "catalog": 0,
+      "orders": 0
+    },
+    "before": {
+      "orders": 1,
+      "vouchers": 3,
+      "sha256": "5de618a5477778724f76c852165999de0dfb585499483b407005a7d00de238be"
+    },
+    "after": {
+      "orders": 1,
+      "vouchers": 3,
+      "sha256": "5de618a5477778724f76c852165999de0dfb585499483b407005a7d00de238be"
+    }
+  },
+  "device": {
+    "phase": "submit",
+    "apkSha256": "2330263d1a12f05c87bfb785abfafa0c60422920de37a3f669a002040e84a281",
+    "instrumentExit": 0,
+    "samples": 15,
+    "expectedBackground": true,
+    "traceBytes": 1247764
+  },
+  "trace": {
+    "totalCatalogSlices": 21,
+    "mainSlices": 0,
+    "threads": [
+      {
+        "name": "fdz.parse.catalog",
+        "thread_name": "DefaultDispatch",
+        "tid": "10395",
+        "pid": "10376",
+        "process_name": "[NULL]",
+        "slices": "11",
+        "total_millis": "218.651900",
+        "main_slices": "0"
+      },
+      {
+        "name": "fdz.parse.catalog",
+        "thread_name": "DefaultDispatch",
+        "tid": "10396",
+        "pid": "10376",
+        "process_name": "[NULL]",
+        "slices": "5",
+        "total_millis": "178.058100",
+        "main_slices": "0"
+      },
+      {
+        "name": "fdz.parse.catalog",
+        "thread_name": "DefaultDispatch",
+        "tid": "10397",
+        "pid": "10376",
+        "process_name": "[NULL]",
+        "slices": "5",
+        "total_millis": "75.843400",
+        "main_slices": "0"
+      }
+    ]
+  },
+  "developmentMetrics": {
+    "before": [
+      {
+        "rows": 30,
+        "samples": 5,
+        "medianRequestMillis": 20.2559,
+        "medianProcessAllocatedBytes": 630784,
+        "parsedOnMain": true
+      },
+      {
+        "rows": 100,
+        "samples": 5,
+        "medianRequestMillis": 27.6942,
+        "medianProcessAllocatedBytes": 1978368,
+        "parsedOnMain": true
+      },
+      {
+        "rows": 500,
+        "samples": 5,
+        "medianRequestMillis": 77.9928,
+        "medianProcessAllocatedBytes": 10293248,
+        "parsedOnMain": true
+      }
+    ],
+    "after": [
+      {
+        "rows": 30,
+        "samples": 5,
+        "medianRequestMillis": 18.4244,
+        "medianProcessAllocatedBytes": 376832,
+        "parsedOnMain": false
+      },
+      {
+        "rows": 100,
+        "samples": 5,
+        "medianRequestMillis": 30.5145,
+        "medianProcessAllocatedBytes": 1060864,
+        "parsedOnMain": false
+      },
+      {
+        "rows": 500,
+        "samples": 5,
+        "medianRequestMillis": 45.5171,
+        "medianProcessAllocatedBytes": 5541888,
+        "parsedOnMain": false
+      }
+    ]
+  },
+  "metricScope": "同模拟器debug：请求总时延含HTTP/调度/观测，进程分配含其他线程；单批各5次，仅参考，不声明真机或正式20%收益",
+  "originalStagedPreserved": 5,
+  "originalApiLogPreserved": true,
+  "asr": "未运行"
+}
