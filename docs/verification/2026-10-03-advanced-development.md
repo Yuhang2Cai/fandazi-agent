@@ -58,3 +58,5 @@
 ## 顺序偏差与纠正
 
 2026-10-04 在 PRE 和 Task13 尚未完成时，主 Agent 错误地提前着手 Task14：只向手机工作区新增了 `core/speech/AsrInputPolicy.kt`，并在本仓私有 `.runtime/advanced/asr-stage/` 生成八份临时草稿。未修改正式聊天页、构建配置、模型或数据库，也未运行 ASR 验收。用户指出顺序偏差后，已先核对该手机文件与本轮草稿的 SHA256 完全一致，再仅删除该文件、其空目录及八份本轮临时草稿；其他原有未提交改动保持原样。Task14 回到“未开始实施、待顺序进入”状态；下一步从 PRE 未完成步骤继续，Task13 完成后才进入 Task14。ASR 次日人工验收的用户安排不变。
+
+| 15.5-S01–S09 | 通过 | 32项手机提交`c1ce35cf2b747f1d9924b631e624e033b4dfc7e9`、树`2e7f9ffa2606ecad5ad0bfa93b5511f48a67cad7`；58非ASR/33Spring、2设备及最新APK九UI阶段/四次真实进程死亡，完整50/200历史、薄Bundle、权限/旧确认/迟到trace/进度归属通过；详见[报告](advanced-performance/task15-5-step-acceptance.md)与[安全摘要](advanced-performance/task15-5-implementation-summary.json)，安全证据`.runtime/advanced/task15-5-stage/`。 | 正式arm64三批与ASR人工/许可未测；不宣称全计划通过，立即进入15.6 |
