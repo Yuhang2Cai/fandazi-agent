@@ -1,0 +1,50 @@
+# 饭搭子进阶实施与验收索引
+
+日期：2026-10-04。执行者：主 Agent。状态：Task13按步骤验收、隔离构建及精确源码提交完成；下一步Task14，Task14–18尚无完成结论。
+
+## 用户指令与执行边界
+
+- 用户先要求按整体实施计划逐项执行；2026-10-04 又明确要求 ASR 本轮只实施、不验证，次日由用户人工验证。
+- ASR 的录音、识别、模拟器、真机、指标、Maestro 与 Figma 对照均不得凭代码阅读判为通过。相关步骤在人工实测前保持“待人工验收”，任务整体不得勾选完成。原验收标准不变。
+- 用户本轮更新的 AGENTS.md 要求单 Agent 按步骤验收；手机仓旧版 AGENTS.md 仍写独立验收 Agent，以用户最新直接指令为准。不另派验收 Agent。
+- 用户再次明确授权补齐演示套餐组成，并要求 ASR 实施后即使人工验收未完成也继续下一任务。已在正式规格/计划中记录范围：组成只作按公开 UUID 的演示照片审核依据，不修改会影响既有订单/券展示的套餐 `description`；ASR 未验收的步骤继续保持未通过，后续任务不冒称 Task14 闭合。
+- 图片、性能、对比、离线等任务继续遵守计划内各自的逐步验收；原有两仓未提交改动不自动纳入本轮。
+
+## 开工快照
+
+| 项目 | 当前事实 | 结论 |
+|---|---|---|
+| 新 Agent 仓 | `D:/project/-Demo-master`；规格、计划、AGENTS.md 有既有未提交改动，另有测试临时文件及本地数据库改动 | 须按精确清单区分任务增量；未完成拟提交树闭合 |
+| 手机仓 | `C:/Users/caid0/Documents/ChatGPT/手机agent/.worktrees/fandazi-ai`，短路径 `C:/fdz-build`；HEAD `87fabd12af7e02a6ea905430312541aa7711417a`，分支 `feature/fandazi-ai`；约131项已跟踪文件有原工作树改动 | 不覆盖、不全仓暂存；来源清单尚待逐项核对 |
+| ASR 来源 | `D:/project/redBook` 有 `SherpaOnnxSpeechRecognizer.kt`、录音流程、Sherpa AAR及Paraformer INT8模型 | 仅确认文件存在；hash、许可、ABI及迁移正确性尚未验收 |
+| 设备与服务 | 尚未作本轮固定 | PRE-S05 待执行；ASR 设备验证按用户指令延期 |
+
+## 步骤状态
+
+| 步骤 | 状态 | 实际动作与证据 | 未满足条件 |
+|---|---|---|---|
+| PRE-S01 | 通过 | G：核对本会话“按计划文档挨个执行”和“记住按这个计划文档进行完毕”两次明确编码指令；规格SHA256=`025C9231564D14F766EB1CC93E188A5FEC11528FF32762018AE69E7A69DA825A`，执行前计划SHA256=`2C5816D614C21A6117BC267B82BBC924D8285ECAEDDFEBFB0DA225BD30A58799`。只读核对，无命令退出码；结果为明确授权本计划实施。 | 无；本步只确认编码授权，不代表后续资源/设计门槛通过 |
+| PRE-S02 | 通过（旧dirty来源待逐文件追溯） | G：`git rev-parse`、两仓 `git status --porcelain=v1 --untracked-files=all` 退出码均为0；两仓根 `AGENTS.md` 已读，目标子目录未发现额外AGENTS。新Agent仓HEAD=`bedfdb7309aec9e2fb32622c745426b9be0a9661`，分支=`codex/group-buying-protocol-service`，git目录=`.git`；手机仓HEAD=`87fabd12af7e02a6ea905430312541aa7711417a`，分支=`feature/fandazi-ai`，git目录=`.../.git/worktrees/fandazi-ai`。私有状态快照`.runtime/advanced/preflight/agent-status.txt` SHA256=`98F6A47900434BB030DF504551662DD76111165099723E4B98BE08862494AA21`、`phone-status.txt` SHA256=`D34045EB4F1DDB0E07FEA51EFFDC6606A63D3DC246A2024B13B6C198409FCF29`；分别90和1207行（手机9项暂存、122项未暂存、1076项未跟踪）。Figma文件`FxsWKGs10z7BL1MhFAOqFN`的`UI-15A`节点`56:2`已从连接器读到；已确认128状态索引`active-states.json`查询日期`2026-10-03`、SHA256=`6D16C5103DD943AF343A26863007975C03FE10222872317D4E3E45BD73BD9032`，作为本轮现有UI视觉版本。 | 手机目录实体与`ImageLoader.kt`等目标文件已有前轮dirty，不能视为本Task增量；原作者/逐文件历史未全可追，只能据开工快照归为“本轮前已有”，后续每Task需按目标文件逐项比较并排除无关改动。Figma连接器未返回独立revision号，新增状态仍待确认。 |
+| PRE-S03 | 通过 | C：从手机仓提交`87fabd12af7e02a6ea905430312541aa7711417a`执行`git archive`导出仅`android-app`至私有`phone-head-android.zip`（SHA256=`1848542810777FD5AA640B68F9EDADA47B9D5201DF6ADAB6061E6AA496AA7E37`），在隔离目录运行`gradlew.bat testDebugUnitTest`与`assembleDebug`，最终退出码均为0；35套件、180测试、0失败/错误/跳过，APK 12,787,322字节、SHA256=`F0353C70C9C82E524068FC70F8551A09F7AFE8561CCEF95D544809DD2DD50884`。手机工作树状态前后SHA256均为`D34045EB4F1DDB0E07FEA51EFFDC6606A63D3DC246A2024B13B6C198409FCF29`。首次命令因沙箱阻止Gradle下载退出1，第二次因隔离目录缺SDK位置退出1；分别设置已有`GRADLE_USER_HOME`与`ANDROID_HOME`后成功，两次环境错误未算测试失败。 | HEAD基线无需拷入原dirty；后续任务若引用未提交依赖须逐项追溯。既有编译警告单列，不宣称零警告。 |
+| PRE-S04 | 通过 | A+C+G：历史`.runtime/asr-baseline.log`因PowerShell参数被Gradle误读为任务`.proxyHost=`而未执行测试；`.runtime/asr-baseline-r2.log`在旧dirty版188测试中有`AgentSessionExpiryTest`两项401断言失败；后续`.runtime/chat-rv-baseline-r2.log`显示另一dirty版构建成功，但不能替代当前证据。本轮从旧提交HEAD+仅新增该测试的隔离快照运行`gradlew.bat :app:testDebugUnitTest --tests '*AgentSessionExpiryTest'`，退出1，4例中仅`message401InvalidatesApplicationSession`和`stream401InvalidatesApplicationSession`按预期失败。再将旧暂存的`FandaziApplication.kt`、`AgentRepository.kt`、`SessionRepository.kt`三文件精确加入另一隔离快照，4例全部通过、退出0；完整`testDebugUnitTest assembleDebug`退出0，36套件/184测试/0失败/0错误/0跳过，APK SHA256=`090262379A995780D7C2EC109FB552359899999D140E0B39AF5EF08097610767`。四文件在工作树、暂存区与隔离树Git blob完全一致，`git diff --cached --check`退出0；仅这四文件提交`99025248fa9247b74b643db26ad47932681835c4`，其他旧暂存仍保留。 | 两项历史业务失败已归因并由本轮隔离复现/修复复验；首次命令错误保留为环境错误，不计业务失败。 |
+| PRE-S05 | 通过 | G：只读 `adb devices -l`、`getprop`、`dumpsys display`、`df -h /data`、SDK目录、Java版本、磁盘、Docker端口/数据库名及无代理 HTTP 健康检查。设备只有 `emulator-5554`（Android 16 / API 36、1080×2400、60 Hz）；模拟器 `/data` 尚余 753 MiB，C/D 盘分别约 55.6/19.0 GB；Java 17.0.17，已安装 Android 30/31/34/35/36。现有容器 `fandazi-t12-spring-1` 在 127.0.0.1:18080、业务库在 13307 且数据库名 `fandazi_groupbuy_integration`；Agent 在 18091、Agent 库在 13308 且数据库名 `dianping_intent`。`GET /api/stores/cities` 与 Agent 健康入口均为 HTTP 200。上述最终检查退出码均 0，未访问独立 3306 或打印凭证。 | 只有 x86_64 模拟器，arm64 真机与真实设备性能条件仍待补；模拟器剩余空间可能影响后续大模型 APK 安装。第一次 Java/SDK 组合命令因当前 PATH 不含 Java 且 SDK 读取被沙箱拦截退出 1，改为明确 Java 路径并获准只读 SDK 后复查成功，未将命令错误计为功能失败。 |
+| PRE-S06 | 受阻，已完成来源初查 | G：确认 Unsplash 与 Commons 官方许可规则并建立[逐图候选审查](advanced-images/candidate-review.md)；重算 redBook AAR、模型、tokens、识别源码四项 SHA，与规格5.1一致，录音源码 `ChatDetailViewModel.kt` SHA256=`0C79A7C5BF7207EB6021A089405332366630C3630540B0F2EEE16762AD295ABD`；AAR 内含 arm64-v8a、armeabi-v7a、x86、x86_64 各四个 JNI `.so`。只有 x86_64 模拟器，未检测到 arm64 真机。追加只读查询原模型 [ModelScope 官方元数据](https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary)：`License`、`LicenseName`、`LicenseLink` 均为空；[Sherpa 模型卡](https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09)也未声明模型许可，不能以相似模型的 Apache 许可代替。 | 图片尚非全实体审定与项目托管；AAR 的 Sherpa-ONNX v1.12.39 源仓 Apache-2.0 许可已查，但模型再分发许可没有直接证据；30条授权录音集、arm64 真机及新增 Figma 录音/对比/离线状态确认均缺。用户已收到异步澄清问题；本步不勾选。 |
+| PRE-S07 | 进行中，未通过 | G：只读核对 Android 构建参数、当前 39 家权威门店/38 家公开门店及 `agent_messages` 0 行，整理[性能场景控制草稿](advanced-performance/preflight-controls.md)；该草稿锁定应采集的输入、指标和版本比较口径，未作性能实测。相关只读命令退出码 0。 | arm64 真机、50/200 条合成聊天、100/500 条目录夹具、SavedState 实际字节和预算尚无；采样变量未完全冻结，不勾选。 |
+| 13-S01 | 通过 | H：手机仓新增只读 `scripts/Audit-CatalogImages.py`，在 13307 与 18080 运行退出0；数据库/公开投影差异0。完整数值、文件 SHA 与首次环境错误见[Task13按步骤报告](2026-10-03-task13-step-acceptance.md)及[安全摘要](advanced-images/manifest-summary.json)。 | 内容错配候选尚须逐图确认；不代表13-S02或Task13通过 |
+| 13-S02–S10 | 通过 | 120菜品、129活动套餐及15张授权真图逐实体审核；30派生图HTTP/解码/SHA通过；249图片字段隔离应用、幂等、恢复且交易字段不变。拟提交树`020ec2c1b1c718fcb7d9bb41b24c46b7dcf1fdb8`隔离Android187单测、lint无错误、后端10定向测试及映射5场景通过；对应APK完整Maestro退出0。手机提交`614cad8cb68298a3370aa36a1f88abdca70074d9`、本仓契约提交`bd15f0f7b5a6fc201b63e4136d93e5ae961d5edb`；详见[Task13报告](2026-10-03-task13-step-acceptance.md)。 | 聊天既有紧凑缩略图与15E整体布局差异留Task15；本Task不宣称性能收益。ASR未实施，不影响本Task餐图通过 |
+| 14-S01–S11 | 待人工验收 | 用户要求只实施，不在本轮运行 ASR 验收 | 次日人工验证前不得勾选或声明通过 |
+
+本索引只记录当前实际结果，不代替各 Task 的逐步验收报告。后续证据记录须包含冻结版本、命令/动作、退出码、实际结果与脱敏路径。
+
+## 当前必须澄清的外部事实
+
+1. **演示套餐组成：** 用户已授权补齐。13-S02 将按[新增规格](../superpowers/specs/2026-10-03-fandazi-advanced-features-design.md)建立版本化、逐公开 UUID 的审核组成，并据此选真实照片；历史订单/券实时读取当前套餐 `description`，故原字段仍不改。原[缺口清单](advanced-images/candidate-review.md)保留为授权前事实，不再作为停工理由。
+2. **新增 UI 设计：** 既有聊天 UI 有确认版，录音、套餐对比和弱网离线新增状态尚无确认的 Figma Frame。产品 XML 和逐屏验收需对应确认设计，不能从计划文字虚构已批准的视觉细节。
+3. **真机与录音：** 当前只有 x86_64 模拟器；至少一台 arm64 真机、30 条经授权的固定中文音频和用户次日人工录音验证尚未到位。用户已明确本轮 ASR 只实施、不验证，相关验收步骤不得提前勾选。
+4. **ASR 模型许可：** 原模型官方元数据的三个许可字段为空。现有本地模型可做受控迁移准备，但当前没有可审计的再分发许可结论；不能以 Sherpa AAR 或相似 Paraformer 模型的 Apache 许可替代原模型许可。
+
+以上各项不改变规格或计划原通过条件。未通过门槛及步骤保持未勾选；用户补充事实后继续沿 Task13→Task14→Task15 的顺序执行。
+
+## 顺序偏差与纠正
+
+2026-10-04 在 PRE 和 Task13 尚未完成时，主 Agent 错误地提前着手 Task14：只向手机工作区新增了 `core/speech/AsrInputPolicy.kt`，并在本仓私有 `.runtime/advanced/asr-stage/` 生成八份临时草稿。未修改正式聊天页、构建配置、模型或数据库，也未运行 ASR 验收。用户指出顺序偏差后，已先核对该手机文件与本轮草稿的 SHA256 完全一致，再仅删除该文件、其空目录及八份本轮临时草稿；其他原有未提交改动保持原样。Task14 回到“未开始实施、待顺序进入”状态；下一步从 PRE 未完成步骤继续，Task13 完成后才进入 Task14。ASR 次日人工验收的用户安排不变。
