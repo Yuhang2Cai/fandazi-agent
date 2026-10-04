@@ -1,0 +1,118 @@
+{
+  "task": "15.2",
+  "commit": "eb07d9ccba0c3bf6d7d24d37ed7716f4f74b034d",
+  "tree": "4409b7cebe17a3d82d081becf27d5f03d1e0930f",
+  "files": [
+    "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/network/ApiClient.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/network/CoroutineCallExecutor.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientCancellationTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientIdentityTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/network/CoroutineCallExecutorTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt",
+    "maestro/advanced-15-request-cancellation.yaml",
+    "scripts/AdvancedRequestDelayProxy.py",
+    "scripts/Run-AdvancedRequestCancellation.ps1"
+  ],
+  "tests": [
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+      "tests": 7
+    },
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientIdentityTest",
+      "tests": 3
+    },
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientTest",
+      "tests": 3
+    },
+    {
+      "suite": "com.fandazi.app.core.network.CoroutineCallExecutorTest",
+      "tests": 4
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentPageCancellationTest",
+      "tests": 1
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentSessionExpiryTest",
+      "tests": 4
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentStreamBackpressureTest",
+      "tests": 6
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentViewModelTest",
+      "tests": 25
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.HttpAgentRepositoryTest",
+      "tests": 11
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ChatStateTest",
+      "tests": 10
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ConfirmationActionTest",
+      "tests": 9
+    }
+  ],
+  "totalTests": 83,
+  "failures": 0,
+  "apkSha256": "d6ef89c440f190320ae70375c709f9b60ec53bbbb914d7d06dac147b1978165e",
+  "lint": {
+    "errors": 0,
+    "warnings": 659
+  },
+  "phases": {
+    "filter": {
+      "delayedCompleted": 0,
+      "cancelled": 1,
+      "exitCode": 0,
+      "apkSha256": "D6EF89C440F190320AE70375C709F9B60EC53BBBB914D7D06DAC147B1978165E",
+      "delayed": 1,
+      "phase": "filter"
+    },
+    "detail": {
+      "delayedCompleted": 0,
+      "cancelled": 1,
+      "exitCode": 0,
+      "apkSha256": "D6EF89C440F190320AE70375C709F9B60EC53BBBB914D7D06DAC147B1978165E",
+      "delayed": 1,
+      "phase": "detail"
+    },
+    "chat": {
+      "cancelled": 1,
+      "exitCode": 0,
+      "apkSha256": "D6EF89C440F190320AE70375C709F9B60EC53BBBB914D7D06DAC147B1978165E",
+      "delayed": 1,
+      "phase": "chat",
+      "delayedCompleted": 0
+    }
+  },
+  "orderFacts": {
+    "before": {
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "vouchers": 0,
+      "orders": 0
+    },
+    "after": {
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "vouchers": 0,
+      "orders": 0
+    }
+  },
+  "preservedStaged": 5,
+  "preservedApiOriginalLog": true,
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "89d91bee2a39f3a4cefb9daf891150dba6fb7b3c46d1c94aadb12dd0fa5c8601",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "cc73f1ed6b397c68bbc56fc1208a5b548130aa76ca3c5b5321bdcd4d3dc10e63"
+  },
+  "asr": "未运行，全部用例排除",
+  "performance": "连接可靠性通过，无真机速度收益结论"
+}
