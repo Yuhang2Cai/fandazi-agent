@@ -1,0 +1,51 @@
+{
+  "commit": "0ab7ca31ef287f3f813b2452d494ca0bac869238",
+  "sourceTree": "a1c1e50ce69e28b360ea986bbf1ddf2079517f36",
+  "sourceFiles": 13,
+  "sourceSha256": {
+    "android-app/app/build.gradle.kts": "6780f69db1c310b6a4b1af91c846ad053e67f4f7d9e8f69044815240dd4adaa3",
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentSavedStateBaselineTest.kt": "560a7b2b8994986675fbe94f984303f9c14a1414e5d6369108c30be386f47ff5",
+    "android-app/app/src/benchmark/AndroidManifest.xml": "15df2deb6536b649f48422c8db8911ec57c0b8f9a2a840c4f5166a28a9b45f82",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/PerformanceReplayInputTest.kt": "3fd4d6c7689a5573b6afa527977e74771be09d501580c9f37e5c81f99654340b",
+    "android-app/benchmark/build.gradle.kts": "61ff8806f457db42f4dbd532318dac12f175e493229c8f0839e8d94bf45f9e60",
+    "android-app/benchmark/src/main/AndroidManifest.xml": "3af40bfa05233ea262b3b394ababb00cc722314a378567dd8615bca11b260c11",
+    "android-app/benchmark/src/main/res/xml/network_security_config.xml": "ac7e7ed63dbccf2c272af82391d1c0d8ee92695155fa61c51862a8d67e0e9bd5",
+    "android-app/benchmark/src/main/java/com/fandazi/app/benchmark/FandaziJourneyBenchmark.kt": "4550a166d5c216bfc64eb4ccbb1319b40e9658f6aa2d7d6bdac0c3d4b6418335",
+    "android-app/build.gradle.kts": "caadb17c5b227dd82ab1b81c7de1f6335a4573978a1951a66dc89b989199456b",
+    "android-app/settings.gradle.kts": "73d91ab7b719896a3d5c06733c5f326ae6269378c768fa547200c3c881605e0f",
+    "maestro/advanced-15-baseline.yaml": "a8a9a5092d7ea96abf785a823f586cfd9349668e00017867441d6f92286aea1a",
+    "scripts/Prepare-AdvancedPerformanceFixtures.py": "a21d73ac7d64e1c078ecadfd44539dccf08750e23aaad4231f67df80395d2071",
+    "scripts/test_advanced_performance_fixtures.py": "ffc3bd0e026d574a53cf3c1fe136342f68b5908ea4fa19b6781090a5183371e7"
+  },
+  "apks": {
+    "debug": {
+      "sha256": "ed84e8be60dc0c5f0b2370ca0307714aaa6343a86789e3e48de918a05b6f7dba",
+      "bytes": 237782144
+    },
+    "benchmark": {
+      "sha256": "1755248de86ff7ec58bade240e98c0c828e8abf39bedd1645cba93677aa618cb",
+      "bytes": 235612619
+    },
+    "driver": {
+      "sha256": "dea05c56eb9fa79105c14671f84646764be06913714522834ea26f802fc636e0",
+      "bytes": 42382283
+    }
+  },
+  "buildExitCode": 0,
+  "unitTests": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 659
+  },
+  "stateTest": "1测试通过，实际Activity Parcel",
+  "fixtureTests": "3测试通过",
+  "maestro": "筛选及20轮Tab通过",
+  "measurementEntry": "同版本启动3批各10次；聊天3次各5轮，后端计数精确；未改目录/Tab入口复用已通过证据",
+  "formalPerformance": "受阻，未通过",
+  "ASRRuntime": "未运行，待人工",
+  "preservedStagedFiles": 5
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "messages": 50,
+    "draftCharacters": 2048,
+    "agentBundleBytes": 171468,
+    "activityBundleBytes": 182252,
+    "source": "actual-activity-saved-state",
+    "pssKb": 157689,
+    "gcCount": "0",
+    "allocatedBytes": "19606176"
+  },
+  {
+    "messages": 200,
+    "draftCharacters": 2048,
+    "agentBundleBytes": 668140,
+    "activityBundleBytes": 678924,
+    "source": "actual-activity-saved-state",
+    "pssKb": 157659,
+    "gcCount": "0",
+    "allocatedBytes": "28531360"
+  }
+]

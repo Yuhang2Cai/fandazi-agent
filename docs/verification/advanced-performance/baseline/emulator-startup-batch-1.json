@@ -1,0 +1,243 @@
+{
+  "referenceOnly": true,
+  "batch": 1,
+  "sourceTree": "a1c1e50ce69e28b360ea986bbf1ddf2079517f36",
+  "targetApkSha256": "1755248de86ff7ec58bade240e98c0c828e8abf39bedd1645cba93677aa618cb",
+  "context": {
+    "build": {
+      "brand": "google",
+      "device": "emu64xa",
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BP41.250916.009.A1/14246511:user/release-keys",
+      "id": "BP41.250916.009.A1",
+      "model": "sdk_gphone64_x86_64",
+      "type": "user",
+      "version": {
+        "codename": "REL",
+        "sdk": 36
+      }
+    },
+    "cpuCoreCount": 4,
+    "cpuLocked": false,
+    "cpuMaxFreqHz": 2000,
+    "memTotalBytes": 2061959168,
+    "sustainedPerformanceModeEnabled": false,
+    "artMainlineVersion": 361153120,
+    "osCodenameAbbreviated": "B",
+    "compilationMode": "run-from-apk"
+  },
+  "benchmark": {
+    "name": "coldStartup",
+    "params": {},
+    "className": "com.fandazi.app.benchmark.FandaziJourneyBenchmark",
+    "totalRunTimeNs": 44723279500,
+    "metrics": {
+      "frameCount": {
+        "minimum": 3.0,
+        "maximum": 3.0,
+        "median": 3.0,
+        "runs": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ]
+      },
+      "timeToInitialDisplayMs": {
+        "minimum": 933.8579,
+        "maximum": 1278.9371,
+        "median": 984.4222,
+        "runs": [
+          984.4555,
+          933.8579,
+          984.3889,
+          1278.9371,
+          949.049,
+          971.164,
+          935.9877,
+          1080.6617,
+          991.1491,
+          1072.1473
+        ]
+      }
+    },
+    "sampledMetrics": {
+      "frameDurationCpuMs": {
+        "P50": 30.6309,
+        "P90": 239.15096000000003,
+        "P95": 254.94801,
+        "P99": 399.90557800000016,
+        "runs": [
+          [
+            252.3761,
+            9.7145,
+            41.3881
+          ],
+          [
+            218.4489,
+            31.7496,
+            29.1236
+          ],
+          [
+            237.6815,
+            13.1112,
+            24.4856
+          ],
+          [
+            458.2541,
+            8.748,
+            29.1056
+          ],
+          [
+            222.6001,
+            8.7326,
+            35.7191
+          ],
+          [
+            229.2629,
+            17.4343,
+            31.7563
+          ],
+          [
+            213.2611,
+            6.8986,
+            21.1771
+          ],
+          [
+            257.0523,
+            8.1862,
+            48.2381
+          ],
+          [
+            234.3451,
+            8.4494,
+            29.5122
+          ],
+          [
+            231.833,
+            13.2624,
+            29.3553
+          ]
+        ]
+      },
+      "frameOverrunMs": {
+        "P50": 221.4997315,
+        "P90": 266.63166240000004,
+        "P95": 366.3272359999996,
+        "P99": 463.77673668,
+        "runs": [
+          [
+            281.413176,
+            242.266878,
+            30.927024
+          ],
+          [
+            203.157491,
+            221.968579,
+            14.05577
+          ],
+          [
+            250.923664,
+            233.045187,
+            13.749612
+          ],
+          [
+            475.202884,
+            435.802376,
+            14.933868
+          ],
+          [
+            234.488898,
+            210.949711,
+            21.043356
+          ],
+          [
+            241.249716,
+            229.419484,
+            40.821928
+          ],
+          [
+            209.64955,
+            200.988386,
+            13.079696
+          ],
+          [
+            264.989272,
+            241.504135,
+            40.550552
+          ],
+          [
+            228.40305,
+            221.030884,
+            19.860228
+          ],
+          [
+            243.219028,
+            223.918096,
+            15.02084
+          ]
+        ]
+      }
+    },
+    "warmupIterations": 0,
+    "repeatIterations": 10,
+    "thermalThrottleSleepSeconds": 0,
+    "profilerOutputs": [
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 0",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter000_2026-10-04-08-03-47.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 1",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter001_2026-10-04-08-03-51.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 2",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter002_2026-10-04-08-03-56.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 3",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter003_2026-10-04-08-04-01.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 4",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter004_2026-10-04-08-04-05.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 5",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter005_2026-10-04-08-04-10.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 6",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter006_2026-10-04-08-04-14.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 7",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter007_2026-10-04-08-04-18.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 8",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter008_2026-10-04-08-04-23.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 9",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter009_2026-10-04-08-04-27.perfetto-trace"
+      }
+    ]
+  }
+}
