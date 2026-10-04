@@ -4,6 +4,6 @@ schemaVersion: "1.1"
 authority: mobile/contracts
 files:
   agent-protocol-v1.yaml:
-    sha256: "838542d06b2ef05bf3e2ba125d3cab9ba28533359883334ecf002683544d7019"
+    sha256: "eaea8c503de2c2ceedadde857e184bbe6c51f9d709a46e4eb33078506bee6238"
   agent-tools-v1.yaml:
-    sha256: "56d52e44c6e89998eb26c2e43d43e41fa9fce82c2434347d6392b5b01253dcd4"
+    sha256: "df185cac6ae6c254fe3bb1a6a15793b62ae7d536c6ba839214349cc3c2e9d19b"
