@@ -55,7 +55,9 @@ class RunEngine:
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
                                  intent=decision.intent, isComposite=decision.is_composite, phase="initial", slots={}, status="running")
-                    if self.memory is not None:
+                    # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
+                    # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
+                    if self.memory is not None and not request.context.get("comparisonDeals"):
                         saved, preferences = await self.memory.prepare(request)
                         # 用户偏好仅作为模型建议上下文，绝不能覆盖资源ID、身份、价格或工具事实。
                         request = request.model_copy(update={"context": {**request.context, "agentPreferences": preferences}})
@@ -68,7 +70,11 @@ class RunEngine:
                             await emit("text_delta", {"delta": memory_message})
                     # 本人优惠券没有工具参数，FAQ直接使用用户原问题；二者不需要也不消费模型槽位。
                     # 分类仍走原三层入口，仅省掉无用的第二次模型等待，避免外部槽位模型阻塞确定性读取。
-                    if decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"} and not decision.is_composite:
+                    # 比较资源身份已由Spring逐项校验，不让槽位模型重新选套餐或补入交易目标。
+                    # 只省略多余推断，三层意图分类与普通业务的原槽位流程保持原职责。
+                    if (not request.context.get("comparisonDeals")
+                            and decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"}
+                            and not decision.is_composite):
                         extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
                         state["slots"] = extracted.model_dump(exclude_none=True)
                     state["query"] = request.query
@@ -82,7 +88,12 @@ class RunEngine:
                 if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
                     await self._finish(state, emit, "已取消本次操作", "cancelled")
                     return
-                if state["isComposite"]:
+                # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
+                # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
+                if request.context.get("comparisonDeals"):
+                    from service.compare import compare_selected
+                    await compare_selected(self, state, request, emit)
+                elif state["isComposite"]:
                     await self._dag(state, request, emit)
                 elif state["intent"] == "refund_after_sale":
                     await self._refund(state, request, emit)

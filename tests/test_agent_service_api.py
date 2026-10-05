@@ -103,12 +103,15 @@ def events(response):
 
 
 def test_health_identifies_new_source_and_protocol():
-    """健康响应必须可区分新项目与旧服务，避免同端口旧进程造成伪验收。"""
+    """健康响应必须指向本次交付源码根目录；隔离构建目录也必须准确，不能依赖检出目录名称。"""
+    from pathlib import Path
     client, *_ = build()
     health = client.get("/internal/v1/health").json()
     assert health["schemaVersion"] == "1.1"
     assert health["service"] == "group-buying-agent"
-    assert health["sourceRoot"].replace("\\", "/").endswith("-Demo-master")
+    # 依据当前测试文件所在交付树计算预期；错误服务即使目录名称相同也不能通过。
+    assert Path(health["sourceRoot"]).resolve() == Path(__file__).resolve().parents[1]
+    assert health["entryPoint"] == "service.app:create_app"
 
 
 def test_missing_jwt_and_wrong_subject_are_rejected():
