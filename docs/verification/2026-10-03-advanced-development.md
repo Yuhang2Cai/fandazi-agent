@@ -70,3 +70,7 @@
 ## Task15.8 顶层导航适用实现闭合
 
 手机`9fd242b9a6a32ff4033feb9b123422138cf3787d`、树`8e2b3d0b73334bc2cad409de5ab09b72375bfd06`，13项。48非ASR、最新设备20轮及真实Maestro20轮、查询/锚点/实时资格/401/账号/模拟支付返回通过。详见[按步骤报告](advanced-performance/task15-8-step-acceptance.md)和[安全摘要](advanced-performance/task15-8-implementation-summary.json)。原两项认证依赖明确吸收，其他三项原暂存及ApiClient保持。正式真机收益未运行，ASR未验证，立即15.9。
+
+## Task15.9 详情分阶段与门店调度闭合
+
+手机`7fa7478c41472c863b4faf9ddcdaae5f5723bc10`、树`ebf2a13a7ee203ba98e8be2a2f09926dc7baa8f1`，精确15项。58非ASR、最新设备2方法、Maestro12状态阶段及实际报价/取消/模拟购买恰1单通过，15实际截图亲核。可信首屏171ms/完整入口3243ms为固定HTTP延迟单次模拟器观察，正式真机未测；ASR未验证。原三项暂存/诊断保持。见[按步骤报告](advanced-performance/task15-9-step-acceptance.md)与[安全摘要](advanced-performance/task15-9-implementation-summary.json)，立即15.10。
