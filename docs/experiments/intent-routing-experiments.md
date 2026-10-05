@@ -961,3 +961,23 @@ Archimedes在R6亲跑相同10场景、公开网关与gateway-goal-v2，R7核对�
 关键结果：首个可信内容171ms、完整可操作3243ms；只读内容先显且选项通过前禁购。局部重试详情请求数3→3（没有重复详情读取），只读UI0POST。摘要晚到不重读评价，同条件在途合并，显式重试与业务返回当前两读取均1→2；query变化保留完整身份。真实采购只在明确提交后创建恰一单。原7个指定失败和开发旧不完整DTO夹具首次失败保留，补完整DTO后原30/100/500顺序/金额/线程预期保持。
 
 结论/影响：分阶段与安全门槛、取消/代次、局部恢复及必要刷新实现符合；不把HTTP注入延迟、模型等待或单次模拟器时序当正式≥20%收益。正式真机三批性能测量未完成，≥20%/≤5%无法确认，按规格6.12继续15.10及后续，不勾Task15整体，ASR未运行。
+
+## EXP-ADV-COMBINATION-20261005：九项组合与三批参考测量
+
+目的：验证O1–O9同时工作时的可靠性、可构建性与固定条件性能参考，按规格6.12区分实现/可靠性/性能，不改意图规则、模型、阈值或生产交易。
+
+版本：手机`027c1e94e497d7c5c1e0d093f7916fafc71ec133`、树`fc30129e7c19e9b164ed9d7a374780493622faed`，debug APK `49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b`，benchmark `accc02ce4fcdd636217f80dc0d3c5d7d5d681bb3d3041a10652aaf8680878479`，同原始驱动`dea05c56eb9fa79105c14671f84646764be06913714522834ea26f802fc636e0`及固定回放`a9d2ecf9705da44912e752d1f3f12c35b21cbb14832154d061cb20301195ef49`。测量专用直连18094、真实debug Spring18080，Perfetto localhost直连；与初始端口不同是已说明的环境传输差异，未改变驱动/样本/缓存/编译策略。
+
+内容/规模：62套296非ASR；六段同APK组合1000压力事件、200真实Spring消息/实际进程死亡、20轮四Tab、筛选取消/实际照片/局部失败重试；三批每批五Macrobenchmark方法，启动每批10次，冷/暖各5次，Tab/聊天各3次。另三批六类设备方法共27测试，记录历史50/200、事件4000→2000、解析30/100/500、图片/四类Holder/导航20轮的现有真实指标。
+
+控制变量：专用API36.1/x86_64模拟器1080×2400/420dpi/60Hz、4核心2GB/SwiftShader，Java17、Macrobenchmark1.3.4、CompilationMode.None、固定目录100行、startupProfiles=false；源、设备、服务在冻结测量阶段一致。初始启动三批/其他仅单批，不补造重复基线；局部真实长正文与初始字数不同，不能跨payload制造恢复改善率。debug局部与非debuggable测量变体分列，模型/后端等待不算Android收益。
+
+命令：`build.py submit-r2`退出0；精确源码的`Run-AdvancedPerformanceBatches.py`三批均OK(5 tests)，`Run-AdvancedLocalMetricBatches.py`每类精确OK数量共27通过；`Run-AdvancedPerformanceRegression.py`六段组合退出0，r2普通应用/测试APK逐字相同且组合源码/夹具/Maestro不变，未受影响证据按版本理由复用。源树新目录编译及实际pm path/sha核对。证据`.runtime/advanced/task15-10-stage/`及[六步报告](../verification/advanced-performance/task15-10-step-acceptance.md)。
+
+关键结果：实际完整三批P50/P95/P99、frameOverrun正值比例和全部逐帧/逐次样本见[纯数值参考](../verification/advanced-performance/final/emulator-reference-summary.json)，局部PSS/分配/GC/Holder/图片/解析/薄状态/恢复/导航见[局部参考](../verification/advanced-performance/final/local-device-reference.json)。薄恢复200消息未重发，订单0→0，详情局部重试读1→1。首次组合token/进程查询运行器失败与首次Perfetto13469次误转均保留；修复退出冻结、冷启动pilot10次误转0及完整r2三批复验，失败未计为有效帧样本。lint0错误/657警告保留。
+
+导出失败/恢复：第三批仪表实际输出OK(5 tests)，但D盘耗尽导致随后adb pull失败，原宏入口最终退出1；第三批adb进程退出码未单独保存，保留null。只恢复设备原批次26个trace与JSON，27文件逐一核对设备/本地SHA一致，恢复退出0；没有重新采样。第三批请求前后快照未保存，独立请求差分明确缺失，不以累计数填补。首次磁盘失败和截断文件保留，详见六步报告。
+
+追加启动诊断：旧版与新版在当前环境各10次冷启动，旧版中位2292.11495ms、新版2074.77865ms；原始旧版三批参考中位984.4222ms。历史环境变化显著，这个顺序单批A/B不能证明因果，也不替代原始三批或正式性能门槛；全部样本和trace保留在[诊断参考](../verification/advanced-performance/final/startup-drift-diagnostic.json)，结束实际装回当前debug并恢复代理。
+
+结论/影响：九项组合实现、可靠性及源码适用验收符合；帧参考保留全部批次，不选最好值，第三批独立请求差分缺失。没有arm64真机、正式全指标与充分初始重复样本，≥20%改善/其他≤5%退化无法确认，未完成正式性能测量，Task15整体及相关步骤保持未勾。ASR未验证，按原6.12继续Task16/17，待人工ASR和正式性能后补相应验收，不声明整份计划完成。

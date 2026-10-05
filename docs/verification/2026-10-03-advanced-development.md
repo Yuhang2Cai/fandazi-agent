@@ -74,3 +74,7 @@
 ## Task15.9 详情分阶段与门店调度闭合
 
 手机`7fa7478c41472c863b4faf9ddcdaae5f5723bc10`、树`ebf2a13a7ee203ba98e8be2a2f09926dc7baa8f1`，精确15项。58非ASR、最新设备2方法、Maestro12状态阶段及实际报价/取消/模拟购买恰1单通过，15实际截图亲核。可信首屏171ms/完整入口3243ms为固定HTTP延迟单次模拟器观察，正式真机未测；ASR未验证。原三项暂存/诊断保持。见[按步骤报告](advanced-performance/task15-9-step-acceptance.md)与[安全摘要](advanced-performance/task15-9-implementation-summary.json)，立即15.10。
+
+## Task15.10 九项组合和正式性能分列
+
+手机`027c1e94e497d7c5c1e0d093f7916fafc71ec133`、树`fc30129e7c19e9b164ed9d7a374780493622faed`，六项精确增量。296非ASR、六段组合/11截图、三批宏15方法、局部27方法及精确构建通过。正式arm64及完整指标受阻，初始样本不足/噪声明确，不勾Task15整体或未闭合步骤；ASR未运行。见[六步报告](advanced-performance/task15-10-step-acceptance.md)与[安全摘要](advanced-performance/task15-10-implementation-summary.json)，顺序继续Task16。

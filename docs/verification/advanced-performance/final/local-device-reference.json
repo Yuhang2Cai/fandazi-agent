@@ -1,0 +1,1327 @@
+{
+  "referenceOnly": true,
+  "sourceTree": "fc30129e7c19e9b164ed9d7a374780493622faed",
+  "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+  "testApkSha256": "a2f853ae4c2532a6d4f7a5a8989fe94b88718d08ba220d5bdc415c85d36a1ad2",
+  "batches": [
+    {
+      "batch": 1,
+      "records": {
+        "chat-recycling-device.json": {
+          "progressHoldersCreated": 1,
+          "progressBinds": 21,
+          "stepSlotsCreated": 2,
+          "wholeSubtreesInflatedDuringBind": 0,
+          "asr": "未运行"
+        },
+        "chat-rendering-device.json": {
+          "historyMessages": 200,
+          "fixedReplayDeltas": 300,
+          "fullCharacters": 2100,
+          "holderCreates": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "holderBinds": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "textPayloads": 3,
+          "stepSlots": 0,
+          "renderedFrames": 36,
+          "renderTotalNanos": 50188500,
+          "renderMaxNanos": 5863100,
+          "eventBatchNanos": [
+            1879100,
+            2397700,
+            3262300,
+            2053500,
+            3272600,
+            1916100,
+            2773300,
+            3160400,
+            3519200,
+            1571400,
+            1836900,
+            1463300,
+            2890300,
+            3287500,
+            1658900,
+            2943100,
+            10165400,
+            1327300,
+            9504200,
+            2456100,
+            1758800,
+            2644100,
+            1402700,
+            2694100,
+            1743600,
+            15560500,
+            1991600,
+            7275900,
+            6665200,
+            1914400
+          ],
+          "totalReplayMillis": 1482.1323,
+          "pssKb": 141072,
+          "draggedAnchorPreserved": true,
+          "scope": "固定事件回放及x86_64调试单批观察，非模型端到端/正式arm64三批性能验收",
+          "asr": "未运行",
+          "activityRecreatedAnchorPreserved": true,
+          "activityRecreatedDraftPreserved": true,
+          "programmaticAnchorCheckpointed": true,
+          "anchorOffset": -20,
+          "bottomFollowingCheckpointed": true,
+          "bottomRecreatedFollowsTail": true
+        },
+        "event-index-allocation-device.json": {
+          "inputEvents": 4000,
+          "uniqueEvents": 2000,
+          "resultAndOrderEqual": true,
+          "legacy": {
+            "allocatedBytes": 206721024,
+            "elapsedMillis": 1833.6509
+          },
+          "indexed": {
+            "allocatedBytes": 536576,
+            "elapsedMillis": 4.6683
+          },
+          "scope": "专用x86_64模拟器debug定向分配观察，非正式arm64性能验收"
+        },
+        "history-recovery-device.json": [
+          {
+            "messages": 50,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 1093.5588,
+            "pssKb": 143759,
+            "allocatedBytes": "17010896",
+            "gcCount": "2",
+            "source": "实际Spring历史GET及Activity保存树"
+          },
+          {
+            "messages": 200,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 1023.7533,
+            "pssKb": 127170,
+            "allocatedBytes": "23956288",
+            "gcCount": "4",
+            "source": "实际Spring历史GET及Activity保存树"
+          }
+        ],
+        "image-cache-device.json": {
+          "requests": 1,
+          "responseBytes": 28117,
+          "photoBytes": 28117,
+          "versionRequests": 2,
+          "versionContentChanged": true,
+          "failureThenRetryRequests": 2,
+          "privateAccountRequests": 2,
+          "lateOldImageIgnored": true,
+          "metadataRefreshes": 1,
+          "staleMetadataRefreshes": 0,
+          "lateOldMetadataIgnored": true,
+          "oldMetadataRequestCancelled": true,
+          "thumbnailAdditionalRequests": 0,
+          "decodedWidth": 100,
+          "decodedHeight": 75,
+          "decodedBytes": 30000,
+          "totalRequests": 10,
+          "totalResponseBytes": 279748
+        },
+        "repository-parsing-device.json": {
+          "expectedBackground": true,
+          "samples": [
+            {
+              "rows": 30,
+              "iteration": 0,
+              "elapsedNanos": 12154200,
+              "processAllocatedBytes": 368640,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 1,
+              "elapsedNanos": 16257900,
+              "processAllocatedBytes": 442368,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 2,
+              "elapsedNanos": 14353600,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 3,
+              "elapsedNanos": 10824500,
+              "processAllocatedBytes": 409600,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 4,
+              "elapsedNanos": 13135300,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 0,
+              "elapsedNanos": 16376200,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 1,
+              "elapsedNanos": 21912100,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 2,
+              "elapsedNanos": 22751500,
+              "processAllocatedBytes": 1265664,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 3,
+              "elapsedNanos": 18855300,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 4,
+              "elapsedNanos": 22439500,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 0,
+              "elapsedNanos": 34065500,
+              "processAllocatedBytes": 6012928,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 1,
+              "elapsedNanos": 63533600,
+              "processAllocatedBytes": 2613248,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 2,
+              "elapsedNanos": 51778200,
+              "processAllocatedBytes": 7913472,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 3,
+              "elapsedNanos": 49678300,
+              "processAllocatedBytes": 8957952,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 4,
+              "elapsedNanos": 35091600,
+              "processAllocatedBytes": 6402048,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            }
+          ]
+        },
+        "tab-navigation-t15-10-b1.json": {
+          "rounds": 20,
+          "maxDepth": 1,
+          "maxLiveFragments": 1,
+          "uniqueHomeEntries": 1,
+          "publicRepositoryReads": 1,
+          "orderRepositoryReads": 20,
+          "samples": [
+            {
+              "round": 0,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 0,
+              "pssKb": 111317
+            },
+            {
+              "round": 1,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 1,
+              "pssKb": 123109
+            },
+            {
+              "round": 2,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 2,
+              "pssKb": 125903
+            },
+            {
+              "round": 3,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 3,
+              "pssKb": 128647
+            },
+            {
+              "round": 4,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 4,
+              "pssKb": 131391
+            },
+            {
+              "round": 5,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 5,
+              "pssKb": 134151
+            },
+            {
+              "round": 6,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 6,
+              "pssKb": 136911
+            },
+            {
+              "round": 7,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 7,
+              "pssKb": 139639
+            },
+            {
+              "round": 8,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 8,
+              "pssKb": 142661
+            },
+            {
+              "round": 9,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 9,
+              "pssKb": 145441
+            },
+            {
+              "round": 10,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 10,
+              "pssKb": 148197
+            },
+            {
+              "round": 11,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 11,
+              "pssKb": 150925
+            },
+            {
+              "round": 12,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 12,
+              "pssKb": 153701
+            },
+            {
+              "round": 13,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 13,
+              "pssKb": 156441
+            },
+            {
+              "round": 14,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 14,
+              "pssKb": 159323
+            },
+            {
+              "round": 15,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 15,
+              "pssKb": 162075
+            },
+            {
+              "round": 16,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 16,
+              "pssKb": 164783
+            },
+            {
+              "round": 17,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 17,
+              "pssKb": 167559
+            },
+            {
+              "round": 18,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 18,
+              "pssKb": 128347
+            },
+            {
+              "round": 19,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 19,
+              "pssKb": 131459
+            },
+            {
+              "round": 20,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 20,
+              "pssKb": 133879
+            }
+          ],
+          "scope": "合成已登录身份真实菜单，空目录/本人订单边界；无录音/推理/业务写入；PSS为点样本"
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "records": {
+        "chat-recycling-device.json": {
+          "progressHoldersCreated": 1,
+          "progressBinds": 21,
+          "stepSlotsCreated": 2,
+          "wholeSubtreesInflatedDuringBind": 0,
+          "asr": "未运行"
+        },
+        "chat-rendering-device.json": {
+          "historyMessages": 200,
+          "fixedReplayDeltas": 300,
+          "fullCharacters": 2100,
+          "holderCreates": [
+            0,
+            5,
+            0,
+            0
+          ],
+          "holderBinds": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "textPayloads": 3,
+          "stepSlots": 0,
+          "renderedFrames": 35,
+          "renderTotalNanos": 51913600,
+          "renderMaxNanos": 4072000,
+          "eventBatchNanos": [
+            3466600,
+            1702800,
+            4270900,
+            2525300,
+            6827100,
+            2406500,
+            2079700,
+            5237600,
+            2116900,
+            4261600,
+            7202600,
+            5682200,
+            4168900,
+            7490100,
+            3177800,
+            6079500,
+            1465000,
+            1460700,
+            1999700,
+            6159900,
+            7394600,
+            6095700,
+            1449800,
+            1359500,
+            2784100,
+            2144100,
+            1287700,
+            1326600,
+            11399800,
+            3103300
+          ],
+          "totalReplayMillis": 1440.2353,
+          "pssKb": 141815,
+          "draggedAnchorPreserved": true,
+          "scope": "固定事件回放及x86_64调试单批观察，非模型端到端/正式arm64三批性能验收",
+          "asr": "未运行",
+          "activityRecreatedAnchorPreserved": true,
+          "activityRecreatedDraftPreserved": true,
+          "programmaticAnchorCheckpointed": true,
+          "anchorOffset": -20,
+          "bottomFollowingCheckpointed": true,
+          "bottomRecreatedFollowsTail": true
+        },
+        "event-index-allocation-device.json": {
+          "inputEvents": 4000,
+          "uniqueEvents": 2000,
+          "resultAndOrderEqual": true,
+          "legacy": {
+            "allocatedBytes": 204701696,
+            "elapsedMillis": 1812.7091
+          },
+          "indexed": {
+            "allocatedBytes": 2924544,
+            "elapsedMillis": 5.5081
+          },
+          "scope": "专用x86_64模拟器debug定向分配观察，非正式arm64性能验收"
+        },
+        "history-recovery-device.json": [
+          {
+            "messages": 50,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 446.9398,
+            "pssKb": 141130,
+            "allocatedBytes": "14892528",
+            "gcCount": "0",
+            "source": "实际Spring历史GET及Activity保存树"
+          },
+          {
+            "messages": 200,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 881.2956,
+            "pssKb": 139316,
+            "allocatedBytes": "25093984",
+            "gcCount": "0",
+            "source": "实际Spring历史GET及Activity保存树"
+          }
+        ],
+        "image-cache-device.json": {
+          "requests": 1,
+          "responseBytes": 28117,
+          "photoBytes": 28117,
+          "versionRequests": 2,
+          "versionContentChanged": true,
+          "failureThenRetryRequests": 2,
+          "privateAccountRequests": 2,
+          "lateOldImageIgnored": true,
+          "metadataRefreshes": 1,
+          "staleMetadataRefreshes": 0,
+          "lateOldMetadataIgnored": true,
+          "oldMetadataRequestCancelled": true,
+          "thumbnailAdditionalRequests": 0,
+          "decodedWidth": 100,
+          "decodedHeight": 75,
+          "decodedBytes": 30000,
+          "totalRequests": 10,
+          "totalResponseBytes": 279748
+        },
+        "repository-parsing-device.json": {
+          "expectedBackground": true,
+          "samples": [
+            {
+              "rows": 30,
+              "iteration": 0,
+              "elapsedNanos": 14546200,
+              "processAllocatedBytes": 368640,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 1,
+              "elapsedNanos": 13640900,
+              "processAllocatedBytes": 442368,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 2,
+              "elapsedNanos": 15153800,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 3,
+              "elapsedNanos": 13419500,
+              "processAllocatedBytes": 442368,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 4,
+              "elapsedNanos": 11545900,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 0,
+              "elapsedNanos": 20269500,
+              "processAllocatedBytes": 1257472,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 1,
+              "elapsedNanos": 23829000,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 2,
+              "elapsedNanos": 21221000,
+              "processAllocatedBytes": 1265664,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 3,
+              "elapsedNanos": 18888800,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 4,
+              "elapsedNanos": 18387600,
+              "processAllocatedBytes": 1191936,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 0,
+              "elapsedNanos": 35120100,
+              "processAllocatedBytes": 6033408,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 1,
+              "elapsedNanos": 31777700,
+              "processAllocatedBytes": 6074368,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 2,
+              "elapsedNanos": 33701900,
+              "processAllocatedBytes": 6074368,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 3,
+              "elapsedNanos": 33079300,
+              "processAllocatedBytes": 6041600,
+              "parseThread": "DefaultDispatcher-worker-3",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 4,
+              "elapsedNanos": 33521400,
+              "processAllocatedBytes": 6033408,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            }
+          ]
+        },
+        "tab-navigation-t15-10-b2.json": {
+          "rounds": 20,
+          "maxDepth": 1,
+          "maxLiveFragments": 1,
+          "uniqueHomeEntries": 1,
+          "publicRepositoryReads": 1,
+          "orderRepositoryReads": 20,
+          "samples": [
+            {
+              "round": 0,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 0,
+              "pssKb": 111388
+            },
+            {
+              "round": 1,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 1,
+              "pssKb": 123478
+            },
+            {
+              "round": 2,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 2,
+              "pssKb": 125338
+            },
+            {
+              "round": 3,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 3,
+              "pssKb": 128142
+            },
+            {
+              "round": 4,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 4,
+              "pssKb": 130926
+            },
+            {
+              "round": 5,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 5,
+              "pssKb": 133670
+            },
+            {
+              "round": 6,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 6,
+              "pssKb": 136749
+            },
+            {
+              "round": 7,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 7,
+              "pssKb": 139437
+            },
+            {
+              "round": 8,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 8,
+              "pssKb": 142398
+            },
+            {
+              "round": 9,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 9,
+              "pssKb": 145122
+            },
+            {
+              "round": 10,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 10,
+              "pssKb": 147874
+            },
+            {
+              "round": 11,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 11,
+              "pssKb": 150606
+            },
+            {
+              "round": 12,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 12,
+              "pssKb": 153374
+            },
+            {
+              "round": 13,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 13,
+              "pssKb": 156095
+            },
+            {
+              "round": 14,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 14,
+              "pssKb": 158799
+            },
+            {
+              "round": 15,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 15,
+              "pssKb": 161559
+            },
+            {
+              "round": 16,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 16,
+              "pssKb": 164299
+            },
+            {
+              "round": 17,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 17,
+              "pssKb": 166946
+            },
+            {
+              "round": 18,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 18,
+              "pssKb": 129873
+            },
+            {
+              "round": 19,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 19,
+              "pssKb": 133149
+            },
+            {
+              "round": 20,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 20,
+              "pssKb": 135445
+            }
+          ],
+          "scope": "合成已登录身份真实菜单，空目录/本人订单边界；无录音/推理/业务写入；PSS为点样本"
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "records": {
+        "chat-recycling-device.json": {
+          "progressHoldersCreated": 1,
+          "progressBinds": 21,
+          "stepSlotsCreated": 2,
+          "wholeSubtreesInflatedDuringBind": 0,
+          "asr": "未运行"
+        },
+        "chat-rendering-device.json": {
+          "historyMessages": 200,
+          "fixedReplayDeltas": 300,
+          "fullCharacters": 2100,
+          "holderCreates": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "holderBinds": [
+            0,
+            6,
+            0,
+            0
+          ],
+          "textPayloads": 3,
+          "stepSlots": 0,
+          "renderedFrames": 36,
+          "renderTotalNanos": 53144600,
+          "renderMaxNanos": 6950300,
+          "eventBatchNanos": [
+            2050500,
+            2082200,
+            6514100,
+            3013000,
+            3324900,
+            1580000,
+            1643700,
+            2616700,
+            2480900,
+            1662500,
+            4028600,
+            2869100,
+            2329900,
+            2271100,
+            3297500,
+            1648900,
+            3042100,
+            2677900,
+            2354000,
+            1575800,
+            1502100,
+            1743600,
+            1768600,
+            3054800,
+            1725200,
+            4564700,
+            1602800,
+            1731600,
+            1742400,
+            2530400
+          ],
+          "totalReplayMillis": 1449.339,
+          "pssKb": 139839,
+          "draggedAnchorPreserved": true,
+          "scope": "固定事件回放及x86_64调试单批观察，非模型端到端/正式arm64三批性能验收",
+          "asr": "未运行",
+          "activityRecreatedAnchorPreserved": true,
+          "activityRecreatedDraftPreserved": true,
+          "programmaticAnchorCheckpointed": true,
+          "anchorOffset": -20,
+          "bottomFollowingCheckpointed": true,
+          "bottomRecreatedFollowsTail": true
+        },
+        "event-index-allocation-device.json": {
+          "inputEvents": 4000,
+          "uniqueEvents": 2000,
+          "resultAndOrderEqual": true,
+          "legacy": {
+            "allocatedBytes": 206794752,
+            "elapsedMillis": 1989.2032
+          },
+          "indexed": {
+            "allocatedBytes": 536576,
+            "elapsedMillis": 3.7123
+          },
+          "scope": "专用x86_64模拟器debug定向分配观察，非正式arm64性能验收"
+        },
+        "history-recovery-device.json": [
+          {
+            "messages": 50,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 472.9282,
+            "pssKb": 140142,
+            "allocatedBytes": "14892528",
+            "gcCount": "0",
+            "source": "实际Spring历史GET及Activity保存树"
+          },
+          {
+            "messages": 200,
+            "draftCharacters": 2048,
+            "agentBundleBytes": 4712,
+            "activityBundleBytes": 15724,
+            "recoveryMillis": 969.9957,
+            "pssKb": 138171,
+            "allocatedBytes": "24983488",
+            "gcCount": "0",
+            "source": "实际Spring历史GET及Activity保存树"
+          }
+        ],
+        "image-cache-device.json": {
+          "requests": 1,
+          "responseBytes": 28117,
+          "photoBytes": 28117,
+          "versionRequests": 2,
+          "versionContentChanged": true,
+          "failureThenRetryRequests": 2,
+          "privateAccountRequests": 2,
+          "lateOldImageIgnored": true,
+          "metadataRefreshes": 1,
+          "staleMetadataRefreshes": 0,
+          "lateOldMetadataIgnored": true,
+          "oldMetadataRequestCancelled": true,
+          "thumbnailAdditionalRequests": 0,
+          "decodedWidth": 100,
+          "decodedHeight": 75,
+          "decodedBytes": 30000,
+          "totalRequests": 10,
+          "totalResponseBytes": 279748
+        },
+        "repository-parsing-device.json": {
+          "expectedBackground": true,
+          "samples": [
+            {
+              "rows": 30,
+              "iteration": 0,
+              "elapsedNanos": 13888500,
+              "processAllocatedBytes": 368640,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 1,
+              "elapsedNanos": 15027600,
+              "processAllocatedBytes": 442368,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 2,
+              "elapsedNanos": 11989700,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 3,
+              "elapsedNanos": 15490300,
+              "processAllocatedBytes": 442368,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 30,
+              "iteration": 4,
+              "elapsedNanos": 12197500,
+              "processAllocatedBytes": 401408,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 0,
+              "elapsedNanos": 19478100,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 1,
+              "elapsedNanos": 21030300,
+              "processAllocatedBytes": 1191936,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 2,
+              "elapsedNanos": 23730600,
+              "processAllocatedBytes": 1298432,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 3,
+              "elapsedNanos": 16048200,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 100,
+              "iteration": 4,
+              "elapsedNanos": 24013500,
+              "processAllocatedBytes": 1224704,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 0,
+              "elapsedNanos": 46017900,
+              "processAllocatedBytes": 6033408,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 1,
+              "elapsedNanos": 33872300,
+              "processAllocatedBytes": 6041600,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 2,
+              "elapsedNanos": 33976400,
+              "processAllocatedBytes": 6074368,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 3,
+              "elapsedNanos": 31028000,
+              "processAllocatedBytes": 6041600,
+              "parseThread": "DefaultDispatcher-worker-2",
+              "parsedOnMain": false
+            },
+            {
+              "rows": 500,
+              "iteration": 4,
+              "elapsedNanos": 35373600,
+              "processAllocatedBytes": 6033408,
+              "parseThread": "DefaultDispatcher-worker-1",
+              "parsedOnMain": false
+            }
+          ]
+        },
+        "tab-navigation-t15-10-b3.json": {
+          "rounds": 20,
+          "maxDepth": 1,
+          "maxLiveFragments": 1,
+          "uniqueHomeEntries": 1,
+          "publicRepositoryReads": 1,
+          "orderRepositoryReads": 20,
+          "samples": [
+            {
+              "round": 0,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 0,
+              "pssKb": 117852
+            },
+            {
+              "round": 1,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 1,
+              "pssKb": 123443
+            },
+            {
+              "round": 2,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 2,
+              "pssKb": 125431
+            },
+            {
+              "round": 3,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 3,
+              "pssKb": 128155
+            },
+            {
+              "round": 4,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 4,
+              "pssKb": 131270
+            },
+            {
+              "round": 5,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 5,
+              "pssKb": 134002
+            },
+            {
+              "round": 6,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 6,
+              "pssKb": 136893
+            },
+            {
+              "round": 7,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 7,
+              "pssKb": 139637
+            },
+            {
+              "round": 8,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 8,
+              "pssKb": 142421
+            },
+            {
+              "round": 9,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 9,
+              "pssKb": 145157
+            },
+            {
+              "round": 10,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 10,
+              "pssKb": 147905
+            },
+            {
+              "round": 11,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 11,
+              "pssKb": 150653
+            },
+            {
+              "round": 12,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 12,
+              "pssKb": 153401
+            },
+            {
+              "round": 13,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 13,
+              "pssKb": 156177
+            },
+            {
+              "round": 14,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 14,
+              "pssKb": 158901
+            },
+            {
+              "round": 15,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 15,
+              "pssKb": 161645
+            },
+            {
+              "round": 16,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 16,
+              "pssKb": 164317
+            },
+            {
+              "round": 17,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 17,
+              "pssKb": 167097
+            },
+            {
+              "round": 18,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 18,
+              "pssKb": 126820
+            },
+            {
+              "round": 19,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 19,
+              "pssKb": 130132
+            },
+            {
+              "round": 20,
+              "stackDepth": 1,
+              "liveFragments": 1,
+              "publicRepositoryReads": 1,
+              "orderRepositoryReads": 20,
+              "pssKb": 132448
+            }
+          ],
+          "scope": "合成已登录身份真实菜单，空目录/本人订单边界；无录音/推理/业务写入；PSS为点样本"
+        }
+      }
+    }
+  ],
+  "formalPerformance": "受阻：x86_64调试局部观察，PSS为点样本；不替代正式arm64三批全指标",
+  "ASR": "未运行"
+}
