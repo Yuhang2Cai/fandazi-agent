@@ -66,3 +66,7 @@
 ## Task15.7 业务长列表闭合
 
 手机`87ec869f156597b1002c1ca8cbb58e3c9fb0342f`、树`283cd24058755fd50e62a0d0b0b475d2c242abf0`，35项。六步、42非ASR、18后端、六类18规模/真实Glide和15 UI阶段通过；实际进程恢复及新演示付款/售后/账号资格已核对。详见[按步骤报告](advanced-performance/task15-7-step-acceptance.md)与[安全摘要](advanced-performance/task15-7-implementation-summary.json)。正式真机收益及ASR人工待办保持，立即15.8。
+
+## Task15.8 顶层导航适用实现闭合
+
+手机`9fd242b9a6a32ff4033feb9b123422138cf3787d`、树`8e2b3d0b73334bc2cad409de5ab09b72375bfd06`，13项。48非ASR、最新设备20轮及真实Maestro20轮、查询/锚点/实时资格/401/账号/模拟支付返回通过。详见[按步骤报告](advanced-performance/task15-8-step-acceptance.md)和[安全摘要](advanced-performance/task15-8-implementation-summary.json)。原两项认证依赖明确吸收，其他三项原暂存及ApiClient保持。正式真机收益未运行，ASR未验证，立即15.9。
