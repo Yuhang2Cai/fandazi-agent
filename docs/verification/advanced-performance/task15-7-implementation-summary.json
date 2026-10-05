@@ -1,0 +1,814 @@
+{
+  "task": "15.7",
+  "tree": "283cd24058755fd50e62a0d0b0b475d2c242abf0",
+  "files": [
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/GroupOrderListAdapter.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRowIdentity.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/ListAnchor.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreDetailListAdapter.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+    "android-app/app/src/main/res/layout/fragment_home.xml",
+    "android-app/app/src/main/res/layout/fragment_orders.xml",
+    "android-app/app/src/main/res/layout/fragment_search.xml",
+    "android-app/app/src/main/res/layout/fragment_store.xml",
+    "android-app/app/src/main/res/layout/item_catalog_list_status.xml",
+    "android-app/app/src/main/res/layout/item_store_header.xml",
+    "android-app/app/src/main/res/layout/item_store_tabs.xml",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/BusinessListStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRowIdentityTest.kt",
+    "backend/src/main/java/com/fandazi/feature/catalog/DishEntity.java",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreBrowseService.java",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewEntity.java",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewResponse.java",
+    "backend/src/main/resources/db/migration/V18__public_menu_review_identity.sql",
+    "backend/src/test/java/com/fandazi/feature/catalog/PublicBrowseIdentityMigrationTest.java",
+    "backend/src/test/java/com/fandazi/feature/catalog/StoreDealApiTest.java",
+    "maestro/advanced-15-business-lists.yaml",
+    "scripts/Serve-AdvancedBusinessListFixtures.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt": "420aa5bb04c9a98a37c10ca2d1aa60cf2bef9a0c859d912cabed10aab8fceb5e",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt": "61466b05302ab2f837248a1869748a65bee004880690bf14db0991216b083598",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt": "949613c0e68f1f4530bff4fc2d3b489ba450d7777c0d3afe3cac3dbb8ed9d079",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt": "c8b972e4755486444322f8a2206601587bed05fd4a1917a961db152f653b9b4e",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/GroupOrderListAdapter.kt": "37eb5b8a5718f8662e7abd0c42e63f40e1bbf6b8c99d37024f330cd49d7ce4bc",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt": "1e7cf71751245389bfc6ecfb0fb0e2ee05726cc8323cc2a51eef4527a6bfc3ff",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersViewModel.kt": "dd4e305b76bc728f9f241d9c94a5ed6e13c7f58092281dbdab9778d999cda978",
+    "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt": "2417f2ce71e6dcf564453c037a820007c47cd2e49187622c7c8627be6de0994e",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt": "4d3aae42e23c8e6d0392ede4272a16df8f954476c1ef1e71f94d5bdd1ba71eed",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt": "e441598d4255a2fbe851c82182eb163d7a91b19c3f396d545db12558e2d37bee",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRowIdentity.kt": "759970d861684ebcb78178ecd805f63df4b0d5e1382cffc156c8ea4a729306d3",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/ListAnchor.kt": "fa049cf471cb8d01e97daac63e9ae4ded1f7094f7f1ff27f889358cdd74f6a1d",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt": "20dc911148d1857cf1a134c9e68d643abd6150386d647e917aec680edfe37f3b",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreDetailListAdapter.kt": "0245badeeffd2a4a06881c0c3c13224698be5f44b0135ff1f6361bb946067dcb",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt": "1ef2b662d6682d30a30a1a6137f089a6dba2678851b5b2f7f82b9041f43bf58e",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt": "bb3eefeffd6bc2ba770502033eda8691488a2c38d667ec4d2f415ac07f22a26d",
+    "android-app/app/src/main/res/layout/fragment_home.xml": "877ace72e1b816965f4bbacc1460a4c69aceb6fc7b8a324e07e4e37403dfd4d3",
+    "android-app/app/src/main/res/layout/fragment_orders.xml": "621b807cf44db3f7c7ce0b57d3e260bdf162a2b8dbe1abc4cbcdb3e7e63bb343",
+    "android-app/app/src/main/res/layout/fragment_search.xml": "cd39881dfc6676eaa0455c1bd0eb215626952eb2bd43b2011013d60e2b51ac54",
+    "android-app/app/src/main/res/layout/fragment_store.xml": "9da7d65ad47fb87e2d68b09902369ba281155ef80b3b9836b5099259553dcac6",
+    "android-app/app/src/main/res/layout/item_catalog_list_status.xml": "1063ce20ddf8449c6bf5cafee34567b1790ed1dd50f23f2cea6eeb930ab3fb5e",
+    "android-app/app/src/main/res/layout/item_store_header.xml": "d8d02d8e2151b221c53033360ccac31998fd8e6a4cdbe5a63c1de54a47b8cdef",
+    "android-app/app/src/main/res/layout/item_store_tabs.xml": "bf8acbe0b026775fdf337fb3ded7e919e2878098004af93beea52a3c70b9dfac",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt": "00748da62a74638cbe753fead6a07359db1348512a425fa28628046095eff802",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/BusinessListStateTest.kt": "b7b1b23f03226414efb45836d215a6e16a83f2a13e4a703930efe69a7a64e5a9",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRowIdentityTest.kt": "7f75ab562039edc0ab373da5cf97a2afaa450ade54943e700cc38c5842df9bde",
+    "backend/src/main/java/com/fandazi/feature/catalog/DishEntity.java": "81c208f32f4d54c08b60f010c3d511c850201e96e7e0f04088390d105f0536c3",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreBrowseService.java": "2317a36f40661f1c9eccf4d96d0cdeb863dfd3b3de63380a040675f52ba06adb",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewEntity.java": "67feb0aed25a87fb94592a9a01279dd3e0bce43cea79a0c2b6c3cf7279f658f1",
+    "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewResponse.java": "fb61a6d656737105573e5991b2ca7499e6a9bd9ee85be8cc5475b1b941dbec91",
+    "backend/src/main/resources/db/migration/V18__public_menu_review_identity.sql": "bd00f2b3b5f63edd42f6106220103e7bff4456d054aa10f18f31720db727c283",
+    "backend/src/test/java/com/fandazi/feature/catalog/PublicBrowseIdentityMigrationTest.java": "2bf01d6377288c2a30bbfc4c1eba2450c4d85945b9377c625b803e3450fe8ebf",
+    "backend/src/test/java/com/fandazi/feature/catalog/StoreDealApiTest.java": "d7dc1d2b07f1bdece5d0a119d7fb10360735ad7a6b3ca661d88903dcafafa3a2",
+    "maestro/advanced-15-business-lists.yaml": "8f477ac9de99102c55083fe3f97402f37e21b639c373ed34e15b6047cb4721f3",
+    "scripts/Serve-AdvancedBusinessListFixtures.py": "48cc61ba616f82db7667dc003128b397039d103c197654142b0975c1893af23e"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "0a9440ad4be54d8f187a74c192f90a1a50e14038eb15ac22183350a13269b685",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "16ecfa455e29b348b1b18a923988acd3b9c6b7d4f3ae11a02eae2299e37b3284"
+  },
+  "androidTests": 42,
+  "backendTests": 18,
+  "androidSuites": [
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageRequestPolicyTest",
+      "tests": 4,
+      "reportSha256": "48cecd5f7596497fcd2d44c2ae4961e1d8c37887315b86a5fce8cebeacbc08f1"
+    },
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageThumbnailUrlTest",
+      "tests": 5,
+      "reportSha256": "681ecbd5668047221770b53178ef30ea66e0830f329a1df4c052fb1d3ad99e2f"
+    },
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageUrlsTest",
+      "tests": 3,
+      "reportSha256": "d860c144d85ad6da99dc247964297da9a06a9813b98eddc72df879b630a63996"
+    },
+    {
+      "suite": "com.fandazi.app.core.image.DestroyedCatalogImageReleaseTest",
+      "tests": 1,
+      "reportSha256": "caa242cc9d527370e4d790f2510094cce876dc12fa6ac90dfe81702f0bfc5a21"
+    },
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+      "tests": 7,
+      "reportSha256": "2d7ed4d09ea21df7113c926a68797f82166bb39cd62b68095e8b41f15417ccc0"
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.BusinessListStateTest",
+      "tests": 7,
+      "reportSha256": "0f351a3239f34e512895ced8790c3e3e4c3b3fcfda7292135f7737e3da4c4c18"
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.CatalogRepositoryTest",
+      "tests": 5,
+      "reportSha256": "ecd764832d5e2a20b0d4de9523c944e560d0695978e660e18f73e96acea0f183"
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.CatalogRowIdentityTest",
+      "tests": 5,
+      "reportSha256": "cfcdca2aad854988ae8174ba5192553a92660ea186ef9067c8241a896bd968eb"
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.RepositoryParsingDispatcherTest",
+      "tests": 5,
+      "reportSha256": "04c58b3e26373edf6ecce45b38e1fe333a6ff07affd96a01eb2c82ba888ee0e5"
+    }
+  ],
+  "backendSuites": [
+    {
+      "suite": "com.fandazi.feature.catalog.CatalogImageMappingTest",
+      "tests": 5,
+      "reportSha256": "fa924351829523d69d6f1110f4cd111354edd6cafca3f1bc90566dab1d90e975"
+    },
+    {
+      "suite": "com.fandazi.feature.catalog.PublicBrowseIdentityMigrationTest",
+      "tests": 1,
+      "reportSha256": "f2810b5e3f98f421f3e249d78b3d611369f6ea833649da0ea3185ae53dbf6f42"
+    },
+    {
+      "suite": "com.fandazi.feature.catalog.StoreDealApiTest",
+      "tests": 8,
+      "reportSha256": "a0ed7d884b8c178cb3a15766e01e8aa35c93588d4521629a75e87f5f712ad782"
+    },
+    {
+      "suite": "com.fandazi.feature.review.ReviewEligibilityTest",
+      "tests": 4,
+      "reportSha256": "3587f2f8f0a430670b80fca6b04acd70a0d5a55a1ecfccb3b6aebac8b89faaaf"
+    }
+  ],
+  "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+  "lint": {
+    "errors": 0,
+    "warnings": 657
+  },
+  "device": {
+    "exitCode": 0,
+    "passed": true,
+    "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+    "asr": "未运行",
+    "cases": 18,
+    "sizes": [
+      30,
+      100,
+      500
+    ],
+    "imageCacheTest": {
+      "exitCode": 0,
+      "passed": true
+    }
+  },
+  "businessListMetrics": {
+    "samples": [
+      {
+        "kind": "home",
+        "rows": 30,
+        "initialCreates": 6,
+        "creates": [
+          16,
+          0
+        ],
+        "binds": [
+          41,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 21,
+        "frameP50Ms": 42.725146,
+        "frameP95Ms": 67.715578,
+        "frameP99Ms": 67.715578,
+        "pssKb": 153358,
+        "elapsedMs": 1342.9499,
+        "anchorRestored": true
+      },
+      {
+        "kind": "search",
+        "rows": 30,
+        "initialCreates": 6,
+        "creates": [
+          18,
+          0
+        ],
+        "binds": [
+          42,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 20,
+        "frameP50Ms": 37.760506,
+        "frameP95Ms": 72.776768,
+        "frameP99Ms": 72.776768,
+        "pssKb": 158349,
+        "elapsedMs": 1208.5143,
+        "anchorRestored": true
+      },
+      {
+        "kind": "deals",
+        "rows": 30,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          0,
+          29,
+          0,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          58,
+          0,
+          0,
+          0
+        ],
+        "attached": 10,
+        "windowFrameSamples": 21,
+        "frameP50Ms": 22.069324,
+        "frameP95Ms": 46.194152,
+        "frameP99Ms": 46.194152,
+        "pssKb": 163517,
+        "elapsedMs": 1053.4687,
+        "anchorRestored": true
+      },
+      {
+        "kind": "dishes",
+        "rows": 30,
+        "initialCreates": 9,
+        "creates": [
+          1,
+          1,
+          0,
+          0,
+          26,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          0,
+          55,
+          0,
+          0
+        ],
+        "attached": 9,
+        "windowFrameSamples": 18,
+        "frameP50Ms": 15.83072,
+        "frameP95Ms": 29.243668,
+        "frameP99Ms": 29.243668,
+        "pssKb": 138011,
+        "elapsedMs": 996.9186,
+        "anchorRestored": true
+      },
+      {
+        "kind": "reviews",
+        "rows": 30,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          30,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          3,
+          0,
+          0,
+          58,
+          0
+        ],
+        "attached": 11,
+        "windowFrameSamples": 21,
+        "frameP50Ms": 23.399984,
+        "frameP95Ms": 45.585284,
+        "frameP99Ms": 45.585284,
+        "pssKb": 146501,
+        "elapsedMs": 1042.5123,
+        "anchorRestored": true
+      },
+      {
+        "kind": "orders",
+        "rows": 30,
+        "initialCreates": 5,
+        "creates": [
+          13
+        ],
+        "binds": [
+          34
+        ],
+        "attached": 5,
+        "windowFrameSamples": 19,
+        "frameP50Ms": 12.424062,
+        "frameP95Ms": 34.15814,
+        "frameP99Ms": 34.15814,
+        "pssKb": 150557,
+        "elapsedMs": 1009.6552,
+        "anchorRestored": true
+      },
+      {
+        "kind": "home",
+        "rows": 100,
+        "initialCreates": 6,
+        "creates": [
+          16,
+          0
+        ],
+        "binds": [
+          38,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 23.704296,
+        "frameP95Ms": 27.684688,
+        "frameP99Ms": 27.684688,
+        "pssKb": 144811,
+        "elapsedMs": 892.7963,
+        "anchorRestored": true
+      },
+      {
+        "kind": "search",
+        "rows": 100,
+        "initialCreates": 6,
+        "creates": [
+          17,
+          0
+        ],
+        "binds": [
+          39,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 21.978088,
+        "frameP95Ms": 33.299858,
+        "frameP99Ms": 33.299858,
+        "pssKb": 148151,
+        "elapsedMs": 902.6414,
+        "anchorRestored": true
+      },
+      {
+        "kind": "deals",
+        "rows": 100,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          0,
+          33,
+          0,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          60,
+          0,
+          0,
+          0
+        ],
+        "attached": 10,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 18.677196,
+        "frameP95Ms": 29.712636,
+        "frameP99Ms": 29.712636,
+        "pssKb": 152811,
+        "elapsedMs": 927.4372,
+        "anchorRestored": true
+      },
+      {
+        "kind": "dishes",
+        "rows": 100,
+        "initialCreates": 9,
+        "creates": [
+          1,
+          1,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          0,
+          55,
+          0,
+          0
+        ],
+        "attached": 9,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 18.435672,
+        "frameP95Ms": 25.47144,
+        "frameP99Ms": 25.47144,
+        "pssKb": 155200,
+        "elapsedMs": 875.9462,
+        "anchorRestored": true
+      },
+      {
+        "kind": "reviews",
+        "rows": 100,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          33,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          3,
+          0,
+          0,
+          60,
+          0
+        ],
+        "attached": 11,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 25.785892,
+        "frameP95Ms": 44.934684,
+        "frameP99Ms": 44.934684,
+        "pssKb": 148160,
+        "elapsedMs": 941.7515,
+        "anchorRestored": true
+      },
+      {
+        "kind": "orders",
+        "rows": 100,
+        "initialCreates": 5,
+        "creates": [
+          12
+        ],
+        "binds": [
+          31
+        ],
+        "attached": 5,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 13.674602,
+        "frameP95Ms": 28.905456,
+        "frameP99Ms": 28.905456,
+        "pssKb": 149793,
+        "elapsedMs": 900.2199,
+        "anchorRestored": true
+      },
+      {
+        "kind": "home",
+        "rows": 500,
+        "initialCreates": 6,
+        "creates": [
+          16,
+          0
+        ],
+        "binds": [
+          38,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 22.82982,
+        "frameP95Ms": 36.12664,
+        "frameP99Ms": 36.12664,
+        "pssKb": 147873,
+        "elapsedMs": 889.3162,
+        "anchorRestored": true
+      },
+      {
+        "kind": "search",
+        "rows": 500,
+        "initialCreates": 6,
+        "creates": [
+          17,
+          0
+        ],
+        "binds": [
+          39,
+          0
+        ],
+        "attached": 6,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 18.021212,
+        "frameP95Ms": 31.47158,
+        "frameP99Ms": 31.47158,
+        "pssKb": 152141,
+        "elapsedMs": 879.1157,
+        "anchorRestored": true
+      },
+      {
+        "kind": "deals",
+        "rows": 500,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          0,
+          33,
+          0,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          60,
+          0,
+          0,
+          0
+        ],
+        "attached": 10,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 24.25742,
+        "frameP95Ms": 36.213646,
+        "frameP99Ms": 36.213646,
+        "pssKb": 156749,
+        "elapsedMs": 926.9736,
+        "anchorRestored": true
+      },
+      {
+        "kind": "dishes",
+        "rows": 500,
+        "initialCreates": 9,
+        "creates": [
+          1,
+          1,
+          0,
+          0,
+          28,
+          0,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          0,
+          0,
+          55,
+          0,
+          0
+        ],
+        "attached": 9,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 15.81099,
+        "frameP95Ms": 23.828776,
+        "frameP99Ms": 23.828776,
+        "pssKb": 159061,
+        "elapsedMs": 876.5312,
+        "anchorRestored": true
+      },
+      {
+        "kind": "reviews",
+        "rows": 500,
+        "initialCreates": 10,
+        "creates": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          33,
+          0
+        ],
+        "binds": [
+          3,
+          3,
+          3,
+          0,
+          0,
+          60,
+          0
+        ],
+        "attached": 11,
+        "windowFrameSamples": 8,
+        "frameP50Ms": 20.31055,
+        "frameP95Ms": 26.981368,
+        "frameP99Ms": 26.981368,
+        "pssKb": 166917,
+        "elapsedMs": 912.5551,
+        "anchorRestored": true
+      },
+      {
+        "kind": "orders",
+        "rows": 500,
+        "initialCreates": 5,
+        "creates": [
+          12
+        ],
+        "binds": [
+          31
+        ],
+        "attached": 5,
+        "windowFrameSamples": 7,
+        "frameP50Ms": 16.014208,
+        "frameP95Ms": 19.500636,
+        "frameP99Ms": 19.500636,
+        "pssKb": 169337,
+        "elapsedMs": 865.1136,
+        "anchorRestored": true
+      }
+    ],
+    "scope": "合成HTTP边界/生产Adapter/原XML/x86_64调试单批，非正式arm64性能收益",
+    "realReviewContract": "真实Spring仍为最近20条，不把500条夹具当新分页能力",
+    "asr": "未运行"
+  },
+  "imageCacheMetrics": {
+    "scenario": "public-cold-memory-disk",
+    "requests": 1,
+    "responseBytes": 28117,
+    "photoBytes": 28117,
+    "versionRequests": 2,
+    "versionContentChanged": true,
+    "failureThenRetryRequests": 2,
+    "privateAccountRequests": 2,
+    "lateOldImageIgnored": true,
+    "metadataRefreshes": 1,
+    "staleMetadataRefreshes": 0,
+    "lateOldMetadataIgnored": true,
+    "oldMetadataRequestCancelled": true,
+    "thumbnailAdditionalRequests": 0,
+    "decodedWidth": 100,
+    "decodedHeight": 75,
+    "decodedBytes": 30000,
+    "totalRequests": 10,
+    "totalResponseBytes": 279748
+  },
+  "ui": {
+    "real-submit-r2": {
+      "stages": {
+        "real-browse": {
+          "exitCode": 0
+        }
+      },
+      "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+      "ordersUnchanged": true,
+      "asr": "未运行",
+      "scope": "合成规模与真实Spring分别记录"
+    },
+    "scales-submit-r2": {
+      "stages": {
+        "size-30": {
+          "exitCode": 0
+        },
+        "size-100": {
+          "exitCode": 0
+        },
+        "size-500": {
+          "exitCode": 0
+        }
+      },
+      "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+      "ordersUnchanged": true,
+      "asr": "未运行",
+      "scope": "合成规模与真实Spring分别记录"
+    },
+    "negative-submit-r1": {
+      "stages": {
+        "public-failure": {
+          "exitCode": 0
+        },
+        "public-retry": {
+          "exitCode": 0
+        },
+        "login": {
+          "exitCode": 0
+        },
+        "order-failure": {
+          "exitCode": 0
+        },
+        "order-retry": {
+          "exitCode": 0
+        }
+      },
+      "apkSha256": "26f6f24fb17ce3c9547505cb8addb4e8b029deea52ababdc32da263bf56dd688",
+      "ordersUnchanged": true,
+      "asr": "未运行",
+      "scope": "合成规模与真实Spring分别记录"
+    },
+    "restore-submit-r2": {
+      "stages": {
+        "restore-prepare": {
+          "exitCode": 0
+        },
+        "restore-after": {
+          "exitCode": 0
+        }
+      },
+      "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+      "ordersUnchanged": true,
+      "asr": "未运行",
+      "scope": "合成规模与真实Spring分别记录"
+    },
+    "transaction-submit-r1": {
+      "stages": {
+        "transaction-before": {
+          "exitCode": 0
+        },
+        "transaction-after": {
+          "exitCode": 0
+        },
+        "transaction-refund": {
+          "exitCode": 0
+        },
+        "account-changed": {
+          "exitCode": 0
+        }
+      },
+      "apkSha256": "26f6f24fb17ce3c9547505cb8addb4e8b029deea52ababdc32da263bf56dd688",
+      "ordersUnchanged": true,
+      "asr": "未运行",
+      "scope": "合成规模与真实Spring分别记录"
+    }
+  },
+  "visual": {
+    "allViewed": true,
+    "noBlockingFindings": true,
+    "apkSha256": "9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535",
+    "screenshotCount": 49,
+    "viewedContactSheets": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "figmaFile": "FxsWKGs10z7BL1MhFAOqFN",
+    "figmaNodes": [
+      "63:2",
+      "63:88",
+      "64:2",
+      "64:88",
+      "64:144",
+      "31:2"
+    ],
+    "r1Failure": "门店列表滚动内容进入状态栏；退出冻结后固定安全边距并补实际系统边界断言",
+    "r2Conclusion": "真实首页/搜索/门店套餐/菜单/评价、合成规模与恢复均无重叠；旧错误/订单/售后屏幕按完整Git树无相关变化复用，无旧资格入口或账号行。合成图片缺失仅测试夹具，真实目录图片实际加载。",
+    "reuseProof": "reuse-proof.json",
+    "asr": "未运行"
+  },
+  "reuseProof": {
+    "previousTree": "4b7227cfb74fd83b9a47cf1118da412553bda2a4",
+    "currentTree": "283cd24058755fd50e62a0d0b0b475d2c242abf0",
+    "changedFiles": [
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+      "android-app/app/src/main/res/layout/fragment_store.xml",
+      "android-app/app/src/main/res/layout/item_store_header.xml"
+    ],
+    "reusedUi": {
+      "negative-submit-r1": {
+        "apkSha256": "26f6f24fb17ce3c9547505cb8addb4e8b029deea52ababdc32da263bf56dd688",
+        "evidenceSha256": "2ee2c83643e4cbaad28903a2396162b78c3907459eed3dfd406935015110d654",
+        "stageCount": 5
+      },
+      "transaction-submit-r1": {
+        "apkSha256": "26f6f24fb17ce3c9547505cb8addb4e8b029deea52ababdc32da263bf56dd688",
+        "evidenceSha256": "7f61f2871abced7e8953eabffe2d4213ac610cc5d1fc7eb9ce74eb0b7e97d83b",
+        "stageCount": 4
+      }
+    },
+    "reason": "完整Git树仅门店Fragment、安全边距根布局、摘要布局及业务设备边界断言变化。错误阶段只运行首页/订单；交易阶段只运行本人订单/券/认证/售后，生产源码、布局、依赖、后端部署及设备配置未变。受影响门店、规模、进程恢复与设备链路r2重新验收。",
+    "backendDeployment": "r1与r2完整后端、data、contracts、compose均无差异，沿用r1服务"
+  },
+  "originalStagedPreserved": 5,
+  "originalApiLogPreserved": true,
+  "asr": "未运行",
+  "formalPerformance": "arm64真机/三批收益未运行，不能确认≥20%及其他≤5%退化",
+  "commit": "87ec869f156597b1002c1ca8cbb58e3c9fb0342f"
+}

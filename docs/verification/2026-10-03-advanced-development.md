@@ -62,3 +62,7 @@
 | 15.5-S01–S09 | 通过 | 32项手机提交`c1ce35cf2b747f1d9924b631e624e033b4dfc7e9`、树`2e7f9ffa2606ecad5ad0bfa93b5511f48a67cad7`；58非ASR/33Spring、2设备及最新APK九UI阶段/四次真实进程死亡，完整50/200历史、薄Bundle、权限/旧确认/迟到trace/进度归属通过；详见[报告](advanced-performance/task15-5-step-acceptance.md)与[安全摘要](advanced-performance/task15-5-implementation-summary.json)，安全证据`.runtime/advanced/task15-5-stage/`。 | 正式arm64三批与ASR人工/许可未测；不宣称全计划通过，立即进入15.6 |
 
 | 15.6-S01–S10 | 通过（ASR人工豁免单列） | 手机`8f4b65487c7576e6bd589e789768e1f6d4c71c9b`、树`66a824f700835d11a04c29ecfcae1fafdc1bce78`；20套110非ASR、4设备、真实卡片详情及九恢复阶段同APK通过，逐屏已确认Figma、按四类复用/完整文字payload/滚动和账号核对；详见[报告](advanced-performance/task15-6-step-acceptance.md)与[安全摘要](advanced-performance/task15-6-implementation-summary.json)，证据`.runtime/advanced/task15-6-stage/`。 | 正式arm64三批、ASR人工/许可仍待办，立即进入15.7 |
+
+## Task15.7 业务长列表闭合
+
+手机`87ec869f156597b1002c1ca8cbb58e3c9fb0342f`、树`283cd24058755fd50e62a0d0b0b475d2c242abf0`，35项。六步、42非ASR、18后端、六类18规模/真实Glide和15 UI阶段通过；实际进程恢复及新演示付款/售后/账号资格已核对。详见[按步骤报告](advanced-performance/task15-7-step-acceptance.md)与[安全摘要](advanced-performance/task15-7-implementation-summary.json)。正式真机收益及ASR人工待办保持，立即15.8。
