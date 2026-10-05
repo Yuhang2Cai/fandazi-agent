@@ -78,3 +78,11 @@
 ## Task15.10 九项组合和正式性能分列
 
 手机`027c1e94e497d7c5c1e0d093f7916fafc71ec133`、树`fc30129e7c19e9b164ed9d7a374780493622faed`，六项精确增量。296非ASR、六段组合/11截图、三批宏15方法、局部27方法及精确构建通过。正式arm64及完整指标受阻，初始样本不足/噪声明确，不勾Task15整体或未闭合步骤；ASR未运行。见[六步报告](advanced-performance/task15-10-step-acceptance.md)与[安全摘要](advanced-performance/task15-10-implementation-summary.json)，顺序继续Task16。
+
+## Task16 开发检查点：界面待确认
+
+手机仍以前置027c1e9、Agent仍以cb23081为基线，原三项暂存/两项dirty字节保持。非UI候选315项Android（非ASR）、192项后端、86项Agent回归通过，真实V19/可信ID/改价下架/在线只读比较通过，0报价/订单副作用。UI-16A–J及UI-17A–K设计已完成主Agent实际截图复核，用户确认尚未收到；没有新增XML、Task16完整APK或Task17产品代码。各步骤未勾、最终冻结与精确提交未执行。见[Task16阶段记录](2026-10-03-task16-step-acceptance.md)及[精确开发检查点](task16-development-checkpoint.json)。ASR及正式真机性能保持未验证/受阻。
+
+## Task16 正式按步骤闭合
+
+2026-10-05正式闭合：16-S01–S08全部按步骤验收通过。手机54项`17d9ce7ee0f24edcc2a7ecbcb8bb7c86764ffda1`、Agent6项`cfefe2d8f68d298e7a1612fc4cb78ff4bed7a007`；318非ASR/192后端/88Agent、19正式Maestro阶段与30亲阅截图、真实改价/下架/只读AI及显式1新单模拟付款/返回通过。首次失败/退出冻结/修复/r2新归档及证据复用理由见[报告](2026-10-03-task16-step-acceptance.md)和[安全摘要](task16-implementation-summary.json)。原三项暂存/两项dirty及未来导航保持；UI17已确认，立即继续Task17→Task18；ASR与正式真机性能未验证/受阻不改事实。

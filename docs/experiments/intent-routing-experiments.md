@@ -981,3 +981,41 @@ Archimedes在R6亲跑相同10场景、公开网关与gateway-goal-v2，R7核对�
 追加启动诊断：旧版与新版在当前环境各10次冷启动，旧版中位2292.11495ms、新版2074.77865ms；原始旧版三批参考中位984.4222ms。历史环境变化显著，这个顺序单批A/B不能证明因果，也不替代原始三批或正式性能门槛；全部样本和trace保留在[诊断参考](../verification/advanced-performance/final/startup-drift-diagnostic.json)，结束实际装回当前debug并恢复代理。
 
 结论/影响：九项组合实现、可靠性及源码适用验收符合；帧参考保留全部批次，不选最好值，第三批独立请求差分缺失。没有arm64真机、正式全指标与充分初始重复样本，≥20%改善/其他≤5%退化无法确认，未完成正式性能测量，Task15整体及相关步骤保持未勾。ASR未验证，按原6.12继续Task16/17，待人工ASR和正式性能后补相应验收，不声明整份计划完成。
+
+## EXP-ADV-COMPARE-20261005：可信比较与普通消费者回复
+
+目的：验证用户显式选择2–3套餐时，原三层分类仍执行，Spring重查公开事实进入只读比较；未知人数不从“双人”标题推算，改价/下架不沿用缓存，不签发确认或执行交易。另核验生成回复的工程括注问题。
+
+内容/规模：本Task一个独占合成身份、四项公开验收套餐（两店），实际比较使用2项；顺序五轮Spring→Agent→分类→生成请求，每轮五项非法选择（1项、重复、4项、短写UUID、资源不存在）在模型前拒绝。86项离线分类/引擎/消费者/API/DAG/记忆回归，Android315非ASR、后端192全量适用回归。没有运行标准意图准确率数据集或ASR。
+
+控制变量：独立13307业务库/13308意图库，已有私有模型设置与原分类规则/提示词/阈值不变；比较两项为88元及改价99元/下架，第二项peopleCount/contents/usageRules均NULL。合成套餐事实仅是验收输入，未写回原目录。五轮使用新会话，不能称相同会话或严格单变量耗时实验；未测模型准确率、正式延时/性能收益。生成提示词与出口实现按下述版本明确分列。
+
+版本变化：首次直接列可信JSON生成正常比较，但含Spring/字段注释；加入普通中文提示后仍出现active=false；再次明确禁止字段注释后仍出现。最后在只读比较出口精确删除单独括起的已知协议字段注释，并保持金额、门店名、普通括号说明与下架文字原样；真实引擎红测1失败/6通过，修复后86项通过，最终在线回复不含工程字段。过滤不是意图规则，不参与关键词分类，也不据此改变业务资格。
+
+命令：`run-tests.py`定向红绿；`run-android-full.py`；`run-backend-full.py core-final-r1`；pytest `test_compare_context.py/test_cross_repo_contracts.py/test_agent_service_api.py/test_agent_service_reads.py/test_agent_service_dag.py/test_memory_routes.py/test_memory_policy.py -q -p no:cacheprovider`；`rebuild-services.ps1 -Phase core-final-r1`；`inspect-runtime.py`、`verify-runtime.py core-final-r1`，最后运行均退出0。完整安全计数及候选源码SHA见[开发检查点](../verification/task16-development-checkpoint.json)，步骤状态见[Task16记录](../verification/2026-10-03-task16-step-acceptance.md)；原始回包/凭据仅在忽略目录。
+
+关键结果：V19真实MySQL成功、三字段可空、双仓协议SHA一致；五类非法选择各HTTP400，未创建会话/报价/订单；下架详情200、实际报价400。五轮在线比较均返回COMPLETED，第一轮只因验收断言误要求NULL而流程退出失败（持久化实际为空对象{}），不冒称该轮验收通过；修正后逐轮状态复验。最终模型回复明确88元、99元、人数/规则未提供、下架，无卡片/确认/自动导航；本Task报价0、订单0。阶段记录保留工程括注首次结果、测试编译失误、前置旧种子测试问题及首次全量原始日志覆盖的证据缺口。
+
+结论/影响：只读可信上下文与开发非UI行为有实际证据；仅靠生成提示词不足以稳定约束工程注释，精确出口处理及真实终态测试补足此边界。样本不支持意图准确率或模型收益结论。UI16/17设计仍待确认，Task16整体、正式APK/UI、Task17产品及Task18未完成，不能将开发回归写成整份计划已通过。
+
+## EXP-ADV-COMPARE-CONSUMER-20261005：消费者中文事实投影与正式问AI入口
+
+目的：正式UI接通后，验证选择ID仍由Spring复核、用户原问题不改写，同时避免模型把接口字段名带入消费者回复。
+
+版本/控制：原本地整句→decision-model-preview→重型模型分类及配置不变；仅比较生成资料投影更新为消费者中文字段，金额由整数分精确转两位元，未知标为“未提供”。公开ID仍在协议/Spring/执行边界验证，模型资料不需要展示ID。此提示词版本SHA256为 `3a5c69f6477c3474a3e9b7bd1ed3af7eb9970c84117ffd6418ad1df0fdb4300b`；与前条工程括注精确移除版本不同，不能把回复长度直接横向解释为模型收益。
+
+数据规模/内容：本Task独占合成账号及跨两店三个公开套餐，含明确两人、未知人数/内容/规则；一个完整中文问题经真实Android→Spring→Agent链路发送。没有使用真实用户录音或敏感数据。
+
+命令/关键结果：消费者提示词指定红测1失败/7通过，断言确实发现peopleCount泄漏；一次误指定不存在的测试文件退出4、不算红测；纠正后61项消费者/协议/API/DAG/读取/数据库配置通过，最终加入记忆边界后 `python -m pytest tests/test_compare_context.py tests/test_cross_repo_contracts.py tests/test_agent_service_api.py tests/test_agent_service_reads.py tests/test_agent_service_dag.py tests/test_memory_routes.py tests/test_memory_policy.py tests/test_service_mysql_settings.py -q -p no:cacheprovider` 实测88通过、0跳过、1条既有Starlette弃用警告。Maestro `question-r4` 实际4张截图、退出0，发送正文逐字匹配19个字符；真实回复675字符、包含未知说明，10类接口标识均未出现；会话succeeded，无确认/自动导航，本身份报价及订单保持0。原始凭据/回包/命令仅在忽略目录，安全计数见后续Task16正式报告。
+
+首次问题/修复：旧710字符回复出现peopleCount，宽松的等号检查曾漏报，已改成逐项禁止接口标识；真实完整复验通过。Maestro点击中段后默认退格会留下后文，已按实际Select all菜单清空并断言完整正文；无条件hideKeyboard会触发系统返回，改为显式可达发送和有条件返回。修正MainActivity聊天业务来源返回后，已发草稿不再复活，清除对比上下文后普通聊天不隐式携带旧选择。
+
+结论/影响：消费者投影、真实原文发送、只读回复及返回边界已有实际证据；单样本不能支持意图准确率或长期模型稳定性结论。UI16/17现已获用户确认，Task16整体仍需购买/冻结精确树闭合。Task17产品和Task18尚未执行；ASR未运行，正式真机性能仍待测。
+
+## EXP-ADV-COMPARE-FORMAL-20261005：冻结树只读比较与显式购买
+
+目的：验证已确认UI进入真实Spring可信对比、原分类与中文事实生成，保持人工编辑/发送且没有自动交易；显式购买重新报价并保持幂等。版本：手机`17d9ce7ee0f24edcc2a7ecbcb8bb7c86764ffda1`、Agent`cfefe2d8f68d298e7a1612fc4cb78ff4bed7a007`，协议LF摘要61b0fc9f…，APK0dad5555…。控制变量：同emulator-5560/API36.1、同隔离18080/18091与13307/13308、四项本Task合成套餐和同身份；分类规则/提示词/阈值/意图基线未改，比较生成改为中文消费字段且明确未知，不能与旧直接JSON提示混做同版本性能比较。
+
+规模/命令：`build-root-submit.py r2`真实88项回归，318项非ASR/192后端隔离构建；`run-maestro.py question-r5`人工19字原问题，3项有序ID、实际未知事实；完整19设备阶段/30截图，定向负面/加载/进程/购买控制命令见[报告](../verification/2026-10-03-task16-step-acceptance.md)。全部正式出口0；Agent首归档86通过2失败（LF摘要、目录名健康断言），修正后88通过；旧错误态YAML断言正式失败及r2复验保留。
+
+关键结果：提问会话7→8，报价3/订单1均不变，最新问题19字一致、734字回复明确未知且10项内部工程字段均未出现，确认false；取消报价不建单；人工双击提交仅1新单9200分，双击模拟支付同单PAID/对应1券，支付返回报价5/订单2不变。所有状态是实际后端事实，不代表模型准确率或性能改善。结论：可信只读比较/显式最新报价交付通过；未完成标准意图准确率或正式耗时在线测量，ASR及arm64性能仍未测，继续Task17。

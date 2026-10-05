@@ -1,0 +1,32 @@
+# UI16G加载态补充验收；配合隔离DB短时锁真实读取，保持冻结产品及公开主流程不变。
+appId: com.fandazi.app
+---
+- runFlow:
+    when:
+      true: ${MAESTRO_COMPARE_PHASE == "loading"}
+    commands:
+      - back
+      - tapOn:
+          id: com.fandazi.app:id/compare_start
+      - assertVisible: 正在读取所选套餐最新信息…
+      - assertNotVisible:
+          id: com.fandazi.app:id/compare_ask
+      - assertNotVisible:
+          id: com.fandazi.app:id/compare_buy
+      - assertVisible:
+          id: com.fandazi.app:id/compare_loading_action
+          enabled: false
+      - assertVisible: 读取套餐 3
+      - takeScreenshot: compare-real-pending-reads
+- runFlow:
+    when:
+      true: ${MAESTRO_COMPARE_PHASE == "loading-recovered"}
+    commands:
+      - extendedWaitUntil:
+          visible:
+            id: com.fandazi.app:id/compare_ask
+            enabled: true
+          timeout: 30000
+      - assertVisible: ¥92.00
+      - assertVisible: ¥90.00
+      - takeScreenshot: compare-pending-reads-real-recovery
