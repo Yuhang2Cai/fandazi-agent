@@ -353,3 +353,7 @@ Task14的识别初始化放后台并按需创建属于新ASR迁移的必要生�
 - [Android状态保存](https://developer.android.com/topic/libraries/architecture/saving-states)、[多导航栈](https://developer.android.com/guide/navigation/backstack/multi-back-stacks)：轻量恢复和底部导航状态。
 - [协程与View生命周期](https://developer.android.com/topic/libraries/architecture/views/coroutines-views)：XML/Fragment页面可见期间收集。
 - [Sherpa Android](https://k2-fsa.github.io/sherpa/onnx/android/index.html)、[离线Paraformer](https://k2-fsa.github.io/sherpa/onnx/pretrained_models/offline-paraformer/paraformer-models.html)：以用户指定redBook本地固定文件为迁移选型依据。
+
+## 2026-10-05 Task17实际执行状态
+
+公开缓存按第8节与UI17A–K完成，原计划17-S01–S08已按步骤验收/精确提交闭合，手机提交 `b589aed71d7d996063d6ae2e70b4d2441b200e40`。具体来源/产物/首次失败/复验见[验收报告](../../verification/2026-10-03-task17-step-acceptance.md)。本状态只记已发生事实，不修改功能、时效、性能门槛或延期范围；继续Task18适用综合回归。ASR人工及正式arm64性能仍待验收。
