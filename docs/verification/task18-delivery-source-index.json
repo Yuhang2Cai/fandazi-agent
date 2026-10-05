@@ -1,0 +1,2604 @@
+{
+  "task": "Task18",
+  "phoneTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+  "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+  "sourceParents": {
+    "phone": "b589aed71d7d996063d6ae2e70b4d2441b200e40",
+    "agent": "b9dce22d2b1a8ec40f387a8a8094ff50971c22fb"
+  },
+  "historicalTasks": [
+    {
+      "task": "13",
+      "repo": "phone",
+      "commit": "614cad8cb68298a3370aa36a1f88abdca70074d9",
+      "report": "docs/verification/2026-10-03-task13-step-acceptance.md",
+      "status": "按步骤验收通过",
+      "files": [
+        "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/ImageLoader.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardRenderer.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageUrlsTest.kt",
+        "backend/src/main/java/com/fandazi/core/security/SecurityConfiguration.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java",
+        "backend/src/main/java/com/fandazi/seed/SeedDataLoader.java",
+        "backend/src/main/resources/fixtures/catalog-images-v1.json",
+        "backend/src/main/resources/static/catalog-images/v1/CREDITS.md",
+        "backend/src/main/resources/static/catalog-images/v1/full/avocado-bowl-d522dfaa354d.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/beef-noodle-42f34ebef0e9.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/chicken-leg-rice-96290f2ebb70.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/chicken-skewers-d5a950e3b8a6.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/chili-chicken-rice-5ec12eff9907.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/chili-oil-dumplings-f23e6309e573.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/dim-sum-7b62b7c9c192.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/grilled-chicken-salad-661b8ce0fa07.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/hot-pot-d9d6e6ba4370.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/lemongrass-chicken-soup-b3e2697bad3a.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/mapo-tofu-rice-c36b3fac60b6.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/milk-tea-7d6607552ce5.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/pumpkin-millet-b8963b53efce.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/tomato-egg-noodles-aaec774a72d9.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/full/vegetable-rice-de2d10fae70e.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/avocado-bowl-d522dfaa354d.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/beef-noodle-42f34ebef0e9.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/chicken-leg-rice-96290f2ebb70.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/chicken-skewers-d5a950e3b8a6.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/chili-chicken-rice-5ec12eff9907.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/chili-oil-dumplings-f23e6309e573.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/dim-sum-7b62b7c9c192.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/grilled-chicken-salad-661b8ce0fa07.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/hot-pot-d9d6e6ba4370.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/lemongrass-chicken-soup-b3e2697bad3a.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/mapo-tofu-rice-c36b3fac60b6.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/milk-tea-7d6607552ce5.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/pumpkin-millet-b8963b53efce.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/tomato-egg-noodles-aaec774a72d9.jpg",
+        "backend/src/main/resources/static/catalog-images/v1/thumb/vegetable-rice-de2d10fae70e.jpg",
+        "backend/src/test/java/com/fandazi/feature/agent/CatalogImageContractTest.java",
+        "backend/src/test/java/com/fandazi/feature/catalog/CatalogImageMappingTest.java",
+        "backend/src/test/java/com/fandazi/feature/catalog/StoreDealApiTest.java",
+        "contracts/agent-protocol-v1.yaml",
+        "contracts/agent-tools-v1.yaml",
+        "data/seed/deals.json",
+        "data/seed/dishes.json",
+        "maestro/advanced-13-images.yaml",
+        "maestro/advanced-13-protected-images.yaml",
+        "maestro/group-buying-12-chat-cards.yaml",
+        "scripts/Apply-CatalogImages.py",
+        "scripts/Audit-CatalogImages.py",
+        "scripts/Run-Advanced13Images.ps1",
+        "scripts/Test-CatalogImages.py",
+        "scripts/requirements-catalog-images.txt"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "13契约",
+      "repo": "agent",
+      "commit": "bd15f0f7b5a6fc201b63e4136d93e5ae961d5edb",
+      "report": "docs/verification/2026-10-03-task13-step-acceptance.md",
+      "status": "按步骤验收通过",
+      "files": [
+        "config/contracts/agent-protocol-v1.yaml",
+        "config/contracts/agent-tools-v1.yaml",
+        "config/contracts/manifest.yaml",
+        "config/contracts/source.sha256"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "14",
+      "repo": "phone",
+      "commit": "35d555a51221629ae17b9da14d16bce48b376d67",
+      "report": "docs/verification/2026-10-03-task14-step-acceptance.md",
+      "status": "实现/隔离编译通过；人工ASR及模型再分发许可待验收",
+      "files": [
+        "android-app/app/build.gradle.kts",
+        "android-app/app/libs/sherpa-onnx-1.12.39.aar",
+        "android-app/app/src/androidTest/java/com/fandazi/app/core/speech/SherpaOfflineRecognitionTest.kt",
+        "android-app/app/src/main/AndroidManifest.xml",
+        "android-app/app/src/main/java/com/fandazi/app/core/speech/AsrInputPolicy.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/speech/LocalAudioRecorder.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/speech/SherpaOnnxSpeechRecognizer.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputController.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelFactory.kt",
+        "android-app/app/src/main/res/drawable/agent_voice_panel_background.xml",
+        "android-app/app/src/main/res/drawable/agent_voice_primary_background.xml",
+        "android-app/app/src/main/res/drawable/agent_voice_secondary_background.xml",
+        "android-app/app/src/main/res/drawable/agent_voice_send_background.xml",
+        "android-app/app/src/main/res/drawable/ic_agent_voice.xml",
+        "android-app/app/src/main/res/layout/dialog_agent_voice_input.xml",
+        "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+        "android-app/app/src/main/res/values/strings_asr.xml",
+        "android-app/app/src/test/java/com/fandazi/app/core/speech/AsrInputPolicyTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelTest.kt",
+        "docs/asr/migration-source.md",
+        "maestro/advanced-14-asr.yaml",
+        "scripts/Import-RedBookAsr.ps1"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.0",
+      "repo": "phone",
+      "commit": "0ab7ca31ef287f3f813b2452d494ca0bac869238",
+      "report": "docs/verification/advanced-performance/task15-0-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/build.gradle.kts",
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentSavedStateBaselineTest.kt",
+        "android-app/app/src/benchmark/AndroidManifest.xml",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/PerformanceReplayInputTest.kt",
+        "android-app/benchmark/build.gradle.kts",
+        "android-app/benchmark/src/main/AndroidManifest.xml",
+        "android-app/benchmark/src/main/java/com/fandazi/app/benchmark/FandaziJourneyBenchmark.kt",
+        "android-app/benchmark/src/main/res/xml/network_security_config.xml",
+        "android-app/build.gradle.kts",
+        "android-app/settings.gradle.kts",
+        "maestro/advanced-15-baseline.yaml",
+        "scripts/Prepare-AdvancedPerformanceFixtures.py",
+        "scripts/test_advanced_performance_fixtures.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.1",
+      "repo": "phone",
+      "commit": "bb34ad5a6733c3c7dc3648ab7da1c7083f70c426",
+      "report": "docs/verification/advanced-performance/task15-1-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStreamBackpressureTest.kt",
+        "maestro/advanced-15-sse-delivery.yaml",
+        "scripts/Run-AdvancedSseDelivery.ps1"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.2",
+      "repo": "phone",
+      "commit": "eb07d9ccba0c3bf6d7d24d37ed7716f4f74b034d",
+      "report": "docs/verification/advanced-performance/task15-2-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/network/ApiClient.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/network/CoroutineCallExecutor.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientCancellationTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientIdentityTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/network/CoroutineCallExecutorTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt",
+        "maestro/advanced-15-request-cancellation.yaml",
+        "scripts/AdvancedRequestDelayProxy.py",
+        "scripts/Run-AdvancedRequestCancellation.ps1"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.3",
+      "repo": "phone",
+      "commit": "1531816aba3937088edc689b88debde0329b480f",
+      "report": "docs/verification/advanced-performance/task15-3-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/RepositoryParsingDeviceTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherRepository.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRepositoryTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/voucher/VoucherRepositoryTest.kt",
+        "maestro/advanced-15-parsing-read.yaml",
+        "scripts/Run-AdvancedParsingRead.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.4",
+      "repo": "phone",
+      "commit": "40a2e53faab73fa4b7893db40f5e2b0a03daaf79",
+      "report": "docs/verification/advanced-performance/task15-4-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/assets/catalog-cache/tomato-egg-noodles-aaec774a72d9.jpg",
+        "android-app/app/src/androidTest/assets/catalog-cache/vegetable-rice-de2d10fae70e.jpg",
+        "android-app/app/src/androidTest/java/com/fandazi/app/core/image/CatalogImageCacheTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/purchase/DealCheckoutBottomSheetFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/purchase/GroupBuyPaymentFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundProgressFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundRequestFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/review/ReviewFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/voucher/GroupOrderDetailFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherDetailFragment.kt",
+        "android-app/app/src/main/res/values/catalog_image_ids.xml",
+        "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageRequestPolicyTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageThumbnailUrlTest.kt",
+        "maestro/advanced-15-images-cache.yaml",
+        "scripts/AdvancedImageCacheProxy.py",
+        "scripts/Run-AdvancedImageCache.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.5",
+      "repo": "phone",
+      "commit": "c1ce35cf2b747f1d9924b631e624e033b4dfc7e9",
+      "report": "docs/verification/advanced-performance/task15-5-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentEventIdentityIndex.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentHistoryRecovery.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentStateCheckpoint.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentEventIdentityIndexTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryHttpRepositoryTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryRecoveryTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStateCheckpointTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentViewModelTest.kt",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentContractCompatibility.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentEventEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentEventRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryCursor.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryRecordingService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryResponse.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentMessageEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentMessageRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentMessageWriter.java",
+        "backend/src/main/resources/db/migration/V16__recover_complete_agent_history.sql",
+        "backend/src/main/resources/db/migration/V17__retain_agent_history_recording_fault.sql",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentHistoryRecoveryTest.java",
+        "maestro/advanced-15-chat-recovery.yaml",
+        "scripts/Run-AdvancedHistoryRecovery.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.6",
+      "repo": "phone",
+      "commit": "8f4b65487c7576e6bd589e789768e1f6d4c71c9b",
+      "report": "docs/verification/advanced-performance/task15-6-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/build.gradle.kts",
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRecyclingTest.kt",
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRenderingDeviceTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardViewHolder.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentGuideViewHolder.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageAdapter.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageViewHolder.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentProgressViewHolder.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRenderRows.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSendFocus.kt",
+        "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+        "android-app/app/src/main/res/layout/item_agent_reusable_card.xml",
+        "android-app/app/src/main/res/layout/item_agent_reusable_guide.xml",
+        "android-app/app/src/main/res/layout/item_agent_reusable_message.xml",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentMessageIdentityTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentRenderRowsTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSendFocusTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ChatStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ConfirmationActionTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task8AfterSaleActionTest.kt",
+        "maestro/advanced-15-chat-history.yaml",
+        "maestro/advanced-15-chat-recyclerview.yaml",
+        "scripts/Run-AdvancedChatRecycling.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.7",
+      "repo": "phone",
+      "commit": "87ec869f156597b1002c1ca8cbb58e3c9fb0342f",
+      "report": "docs/verification/advanced-performance/task15-7-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/order/GroupOrderListAdapter.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRowIdentity.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/ListAnchor.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreDetailListAdapter.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+        "android-app/app/src/main/res/layout/fragment_home.xml",
+        "android-app/app/src/main/res/layout/fragment_orders.xml",
+        "android-app/app/src/main/res/layout/fragment_search.xml",
+        "android-app/app/src/main/res/layout/fragment_store.xml",
+        "android-app/app/src/main/res/layout/item_catalog_list_status.xml",
+        "android-app/app/src/main/res/layout/item_store_header.xml",
+        "android-app/app/src/main/res/layout/item_store_tabs.xml",
+        "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/BusinessListStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRowIdentityTest.kt",
+        "backend/src/main/java/com/fandazi/feature/catalog/DishEntity.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/StoreBrowseService.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewEntity.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewResponse.java",
+        "backend/src/main/resources/db/migration/V18__public_menu_review_identity.sql",
+        "backend/src/test/java/com/fandazi/feature/catalog/PublicBrowseIdentityMigrationTest.java",
+        "backend/src/test/java/com/fandazi/feature/catalog/StoreDealApiTest.java",
+        "maestro/advanced-15-business-lists.yaml",
+        "scripts/Serve-AdvancedBusinessListFixtures.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.8",
+      "repo": "phone",
+      "commit": "9fd242b9a6a32ff4033feb9b123422138cf3787d",
+      "report": "docs/verification/advanced-performance/task15-8-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/auth/SessionTokenInvalidationTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/search/MerchantNavigationPagesTest.kt",
+        "maestro/advanced-15-tab-navigation.yaml",
+        "maestro/advanced-15-tab-purchase-return.yaml",
+        "scripts/Serve-AdvancedNavigationFixtures.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.9",
+      "repo": "phone",
+      "commit": "7fa7478c41472c863b4faf9ddcdaae5f5723bc10",
+      "report": "docs/verification/advanced-performance/task15-9-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/src/androidTest/java/com/fandazi/app/feature/deal/DealDetailLoadingDeviceTest.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailPayloadContractTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailSchedulingTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/StoreQuerySchedulingTest.kt",
+        "maestro/advanced-15-detail-loading.yaml",
+        "maestro/advanced-15-detail-purchase-return.yaml",
+        "scripts/Serve-AdvancedDetailFixtures.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "15.10",
+      "repo": "phone",
+      "commit": "027c1e94e497d7c5c1e0d093f7916fafc71ec133",
+      "report": "docs/verification/advanced-performance/task15-10-step-acceptance.md",
+      "status": "实现与适用步骤证据齐全；正式arm64性能待验收",
+      "files": [
+        "android-app/app/build.gradle.kts",
+        "maestro/advanced-15-performance-regression.yaml",
+        "scripts/Run-AdvancedLocalMetricBatches.py",
+        "scripts/Run-AdvancedPerformanceBatches.py",
+        "scripts/Run-AdvancedPerformanceRegression.py",
+        "scripts/Serve-AdvancedCombinedFixtures.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "16",
+      "repo": "phone",
+      "commit": "17d9ce7ee0f24edcc2a7ecbcb8bb7c86764ffda1",
+      "report": "docs/verification/2026-10-03-task16-step-acceptance.md",
+      "status": "按步骤验收通过",
+      "files": [
+        "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+        "android-app/app/src/main/res/drawable/compare_column.xml",
+        "android-app/app/src/main/res/drawable/compare_photo.xml",
+        "android-app/app/src/main/res/drawable/compare_primary.xml",
+        "android-app/app/src/main/res/drawable/compare_secondary.xml",
+        "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+        "android-app/app/src/main/res/layout/fragment_compare_purchase.xml",
+        "android-app/app/src/main/res/layout/fragment_compare_question.xml",
+        "android-app/app/src/main/res/layout/fragment_compare_selection.xml",
+        "android-app/app/src/main/res/layout/fragment_deal_compare.xml",
+        "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+        "android-app/app/src/main/res/layout/fragment_store.xml",
+        "android-app/app/src/main/res/layout/item_compare_column.xml",
+        "android-app/app/src/main/res/layout/item_compare_loading_footer.xml",
+        "android-app/app/src/main/res/layout/item_compare_selection.xml",
+        "android-app/app/src/main/res/navigation/nav_graph.xml",
+        "android-app/app/src/main/res/values/compare_styles.xml",
+        "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java",
+        "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java",
+        "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java",
+        "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java",
+        "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java",
+        "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java",
+        "contracts/agent-protocol-v1.yaml",
+        "maestro/advanced-16-compare.yaml"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "16协议/Agent",
+      "repo": "agent",
+      "commit": "cfefe2d8f68d298e7a1612fc4cb78ff4bed7a007",
+      "report": "docs/verification/2026-10-03-task16-step-acceptance.md",
+      "status": "按步骤验收通过",
+      "files": [
+        "config/contracts/agent-protocol-v1.yaml",
+        "config/contracts/manifest.yaml",
+        "service/compare.py",
+        "service/engine.py",
+        "tests/test_agent_service_api.py",
+        "tests/test_compare_context.py"
+      ],
+      "ancestorOfFinalHead": true
+    },
+    {
+      "task": "17",
+      "repo": "phone",
+      "commit": "b589aed71d7d996063d6ae2e70b4d2441b200e40",
+      "report": "docs/verification/2026-10-03-task17-step-acceptance.md",
+      "status": "按步骤验收通过",
+      "files": [
+        "android-app/app/build.gradle.kts",
+        "android-app/app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json",
+        "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheDatabaseTest.kt",
+        "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheScenarioTest.kt",
+        "android-app/app/src/main/AndroidManifest.xml",
+        "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheBanner.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheDao.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheEngine.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCachePolicy.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheStore.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogDatabase.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRead.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRecoveryRefresh.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogSources.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecs.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+        "android-app/app/src/main/java/com/fandazi/app/core/network/OfflineWriteInterceptor.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/CachedGroupBuyingRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CachedCatalogRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+        "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+        "android-app/app/src/main/res/drawable/catalog_cache_banner.xml",
+        "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+        "android-app/app/src/main/res/layout/fragment_home.xml",
+        "android-app/app/src/main/res/layout/fragment_search.xml",
+        "android-app/app/src/main/res/layout/fragment_store.xml",
+        "android-app/app/src/main/res/layout/include_catalog_cache_banner.xml",
+        "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogCachePolicyTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOfflineStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOnlineTestEnvironment.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogRecoveryRefreshTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecsTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/core/network/OfflineWriteInterceptorTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSessionExpiryTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/store/CachedCatalogRepositoryTest.kt",
+        "android-app/build.gradle.kts",
+        "android-app/settings.gradle.kts",
+        "maestro/advanced-17-loading.yaml",
+        "maestro/advanced-17-offline.yaml",
+        "maestro/advanced-17-session-login.yaml"
+      ],
+      "ancestorOfFinalHead": true
+    }
+  ],
+  "finalDeliveryFiles": {
+    "phone": {
+      "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "014fb492e7a79cab690b2d6e83086a172c4b9de2",
+        "sha256": "cf1e1997bf77fb470b66f3d764fa7bc7f5966d72f22e360d30bace0c46dd52b9"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "c59dd1297e8268da3a26f2aa4b909d87320309dd",
+        "sha256": "324682e380cfa5ff22e0a8f4df0af46e5d8fcc404fbb530695e9c420d7a05bc6"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/image/ImageLoader.kt": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b66fb3fc84c83ffd640e365452c41950cf38af86",
+        "sha256": "f4dfb95c997b18acfd77927867c9254f59832b1a7240e9ce4eba6362edd096f2"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardRenderer.kt": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "2e3cd769291048cd2e3efb42264ed900c3570454",
+        "sha256": "93f6e7790c374faca8a5096e0092b1576a557fc9afd35cf873f2fd8ec297fe8f"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "b5707544515bc75ed24e103e439d0c91e1e5377f",
+        "sha256": "3ac06a405d7e64914decbafa95b555e6348d9e9336de37d05ec5e80b7bf74538"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageUrlsTest.kt": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "706c1d1890bc495b660fee686a5245b8ddb379ac",
+        "sha256": "cb2ef9fc628ee9f2cd6a4eba2de599d3f01759dfe731099ece5c19cf2e6157ea"
+      },
+      "backend/src/main/java/com/fandazi/core/security/SecurityConfiguration.java": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "39ecf490455e268f21c7aef00bb5a26fca546ca8",
+        "sha256": "e40857d660798745d36c6ea1df058d59dfff37367366066b5b8ea4c4fecfb1fd"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "ecf6e059b93e9d8eda506cc66eb796986ff706f1",
+        "sha256": "6dfa22730b225a8aaebf728c1bb9520771c0bd9481f57176912003e756768d02"
+      },
+      "backend/src/main/java/com/fandazi/seed/SeedDataLoader.java": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "c71e3eccb60895214506f4d060e3fdf9acf7c1bf",
+        "sha256": "d1e38149331da693238e15f22bdfb72055e9004f6b36fee39ac363d76750277a"
+      },
+      "backend/src/main/resources/fixtures/catalog-images-v1.json": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "2ff54a015860f2123f011d93db1b749db36679fa",
+        "sha256": "3e620442759ae38f28ea624913af8b41808c473880e08a399586e4b5906298b4"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/CREDITS.md": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "3576de0190ccf0acccccfc0d32ba41ddc78e06cb",
+        "sha256": "8eafb90872a5241f391bd17907ed85c3756df9b338cd7c9884f72b1d76e55a8a"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/avocado-bowl-d522dfaa354d.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "f7832f2833bd40e1412cf541d3ff464a2e9df7aa",
+        "sha256": "49c008c5f9745b4bb1220f51146d397cf51f82dd7e45a03499e72e0684772bd3"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/beef-noodle-42f34ebef0e9.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "0aa4a7173cdab9ef2d8cca4b7c19cf781017b9e7",
+        "sha256": "93192a743561eb92a09d6edddfdb201bdc784ebbc508db44b4718c8b6e3f8856"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/chicken-leg-rice-96290f2ebb70.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "cd421369dd1b61837edac794623e256a46447856",
+        "sha256": "ec9d6412f747d6135fe51979341d65406e376b73a8efe5e26206a18d7f040ca5"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/chicken-skewers-d5a950e3b8a6.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "76702f8e7f9f835d7d8576ab0bcecf537c3830bf",
+        "sha256": "d0c9249d1f268a856f33358c86634a466542e7e15986166429689faf80a9ff76"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/chili-chicken-rice-5ec12eff9907.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "c6ddeda791cbd6308aaf8d6cf671575b95b6db9c",
+        "sha256": "ce116db49c179ab168c2d2585a5a61b24a571cf4b9980fc3fc54937c9e97422b"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/chili-oil-dumplings-f23e6309e573.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "8631430d10bc0b2d42807120c7e8adae5174ce82",
+        "sha256": "133e27b43475285dce16fb628196fd06a0c525f76eb4baa6129402ba9d1ee13b"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/dim-sum-7b62b7c9c192.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "e036d588b00e130558a1f853e7024b29ea97854f",
+        "sha256": "dee074598729d9d00925a380be96f57200393ed6598c8e25a1cfe8d44d9255e4"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/grilled-chicken-salad-661b8ce0fa07.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "cd83f509c16a41c4eba8258a90ae114d355dbe95",
+        "sha256": "5ef3bbceae0097ebe23813a2125ffb2b19c7d923e187b1a08abcb79a3a9638f8"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/hot-pot-d9d6e6ba4370.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "9b95a34b8da39d2d92f0367c459a8453ae7003d0",
+        "sha256": "910eadf4b9efbfa4f8a1148ff9de724687a449bc0fe632d48f2b1e858b0c4384"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/lemongrass-chicken-soup-b3e2697bad3a.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "3798ccf5b8f3abaf8d15cc347998450640666c6a",
+        "sha256": "604e167dfcae4c266f006b9efa10a5cb2f5325859e7e60d5719c1f8a4816579a"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/mapo-tofu-rice-c36b3fac60b6.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "3bbd2332770bec925d59138ee71fc92d6f2bdae0",
+        "sha256": "abcb7640f09a844675b1c13e4ef98b9c3525c34a4690cc3ad09b4aa8afe0ed0a"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/milk-tea-7d6607552ce5.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "d9727e12d41988f5a869395fa208efe538270740",
+        "sha256": "14bc023c8e6608ab58a608fa656bf74da6cf2ee2b179c05763f1fa366ff52cd6"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/pumpkin-millet-b8963b53efce.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b2fb0a81db9ad476be1346dea930db3e30e577a6",
+        "sha256": "43a8826dd3896fdd1f2dfb7db7fe5959e146c0e4effccc852cc9092b9b87ef3e"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/tomato-egg-noodles-aaec774a72d9.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "9df21b76e97ec65c4153f98ab142a2778af16361",
+        "sha256": "80cccfe9b606886bb638321ee8f317e0237e77a10968d6cc0c69578701008745"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/full/vegetable-rice-de2d10fae70e.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "fadcb3684a3c185df08e147e615412d2fa304a47",
+        "sha256": "720b51674749e5224e5ca58cf8500a027d8a3a54be3294b1a0e817dd80a97388"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/avocado-bowl-d522dfaa354d.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "e172cefdd302b8c479f2942d2c91eeb6c5384a4b",
+        "sha256": "22fa4cb9b384cfbc3f5e3447ede36fb98cf8befa90c8a1840cff8af2b5825b29"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/beef-noodle-42f34ebef0e9.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "9e6e7c9dd29397887cbc78cda7744328b47c3cef",
+        "sha256": "cbc2209a4ac8442d891282e5f77e187afe99450273207e0a987cf182a9dea662"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/chicken-leg-rice-96290f2ebb70.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "7a51e0afeaee991e715e4b6e29d076399387d895",
+        "sha256": "a8416854151de15dc507b938c7d3b69b3e57027e74fa371248530481085cead3"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/chicken-skewers-d5a950e3b8a6.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b1c921ac7a50f5dc6fdb0cba07fa4de02b6c4fd5",
+        "sha256": "7ec273252c419f8a7a6aedb8f9135c6cfd9863865762ca35a523434a6beba4c6"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/chili-chicken-rice-5ec12eff9907.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "34629ba6f0d46e86d5b0678c4dbae9f48a640fec",
+        "sha256": "89164b4605e09d89b9b9126de61780f411317345287989f94cf4b4a53b31b745"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/chili-oil-dumplings-f23e6309e573.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "a41f89db10fe07ad60f193ff8d9cc91d0363e1e7",
+        "sha256": "0d576b76efb332de37a0b092ff162acfd432a1466a83597a14c944b28291795c"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/dim-sum-7b62b7c9c192.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "04ba33eea155f531dfc65685eeff1aa7e16cb24d",
+        "sha256": "731e34e3875fda34aab163d6430ae99badda3ea18ee06a8213246e9cd678cfda"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/grilled-chicken-salad-661b8ce0fa07.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "f4e380199d4d0b9d35eaa5ccf4a37847e70218f8",
+        "sha256": "f99bccb08d5d18fb01ff326134075fe45025d737266531d44d0bf1b688047c01"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/hot-pot-d9d6e6ba4370.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "261816784df986079f21fc02c3be1436c495001f",
+        "sha256": "2e6089fa921e7dead61ef57398083a3c5e021257a250735b1c48c55c611df6cd"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/lemongrass-chicken-soup-b3e2697bad3a.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "c03f3f03e8e893bd0e373fe5a0316a742cd2ff4a",
+        "sha256": "59f8b1d869be81be918ea5616079e8bdccd20f3dc6877642978c51834ef99323"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/mapo-tofu-rice-c36b3fac60b6.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "7a2a6c475aca7f0d412e4f1d4b702574f8e96784",
+        "sha256": "b42634e3f93179273836a8e0c2877b43bc53af8f000d9213071a1252df2ce3b5"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/milk-tea-7d6607552ce5.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "f5118b9cba0c0bef0753f345a51215bd83d28032",
+        "sha256": "138b0109f7375c42d6e57f1275d50dc5da9e185454fab776059d38c6e18e9666"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/pumpkin-millet-b8963b53efce.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "508352649e58d3f393f3050c2ca763ffb4291373",
+        "sha256": "e668f94b7ed69d155bb7a210987b04b3168704dfdcb9880e0156c0b1da29acef"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/tomato-egg-noodles-aaec774a72d9.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "6b36fb8197a6f78f0e84b96c69d12b23cdacd272",
+        "sha256": "32521b4243e9cae1b087c325d8c19fe900363879bc0608c89940ab45e4794406"
+      },
+      "backend/src/main/resources/static/catalog-images/v1/thumb/vegetable-rice-de2d10fae70e.jpg": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "3110106f5d4a975bf9288f3eac981f6a409d4bfb",
+        "sha256": "b182b10400e6d31cd0202590f1b951801e731bda179f028ca42b9d98905e0f5f"
+      },
+      "backend/src/test/java/com/fandazi/feature/agent/CatalogImageContractTest.java": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "cfb97caa93b6118403f14141250c401eb5f8b112",
+        "sha256": "0804820e85d846f756a41060a587a2f7406198c34b92fcff5681e14b4993cd22"
+      },
+      "backend/src/test/java/com/fandazi/feature/catalog/CatalogImageMappingTest.java": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "e42c00e3e41714c818a4ad9af147ec404f1dd43d",
+        "sha256": "019ca1acd6165e05a15a5540a22d79087869130f40fea54c6551bb6610e02201"
+      },
+      "backend/src/test/java/com/fandazi/feature/catalog/StoreDealApiTest.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "97058bb8af166d687b3e4e5d78570946f638b81f",
+        "sha256": "b2ab1bdff9774cbf9ea7595e461d3a6ba8cb69c55de84825eee0e826b07e2d04"
+      },
+      "contracts/agent-protocol-v1.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "0b160c42dd1bbb6b0e0fdfe069946755825b109a",
+        "sha256": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad"
+      },
+      "contracts/agent-tools-v1.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "0303b97b7e37fca7253d2670d203f7823c691200",
+        "sha256": "f9f2a4a852d08fc335872b2a132db970e8501c34f03544dcd89c668fc2248eee"
+      },
+      "data/seed/deals.json": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "882cda221eef8937a210ba67524179c6c0a937bb",
+        "sha256": "c223dd9a622444addd75467fe053dd25827583ea1751bbfd949d5c5f12987a9a"
+      },
+      "data/seed/dishes.json": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "81ec79340fa04ac0424b9dd714a122a60dc88bd6",
+        "sha256": "e723e20bb6475bf123e89e5367ea41442b74fda9a092c7c8025efda4a84f0e6a"
+      },
+      "maestro/advanced-13-images.yaml": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "2dee0b7c2ae88df6e93b1a40d5646f7d01998f6a",
+        "sha256": "2024ccf3ced4dd1fa3b75f6e3c930649a75fd63265a33ea67ea462d6b3fecf3b"
+      },
+      "maestro/advanced-13-protected-images.yaml": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b04b69e9276827759fe74df9e06d31e1b32eb154",
+        "sha256": "726a8e32d3d4a3e7dcc39ebed338daeda12edcde39003693cb9fc2028e15dbd8"
+      },
+      "maestro/group-buying-12-chat-cards.yaml": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "14662db693561f1e2a14d2d7ae8ca5f99073694e",
+        "sha256": "fce0a96008336e250a4842b1316912cbcf1be677d0fc55235f429b4fc001ebd1"
+      },
+      "scripts/Apply-CatalogImages.py": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b0659fc3c6ab90936202925d9e90f57d6d976861",
+        "sha256": "839840687436f8adf45356b41644983883e19fe2676e0961c83ee1d65345e9a0"
+      },
+      "scripts/Audit-CatalogImages.py": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "81f6e91dec4a98d11f0df4d9a86a5a4fb40e04b7",
+        "sha256": "8448f2520c963d549842f7fb4111ad0b731b745736ef97110d5c4b48ae3eccec"
+      },
+      "scripts/Run-Advanced13Images.ps1": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "b43f58e796c2afdcbedc1e7823030d908ee88c51",
+        "sha256": "e8101b369e2a572094c1f2390d36bc12e5c12e5b6c4f8ff16d7139781d8f8ad4"
+      },
+      "scripts/Test-CatalogImages.py": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "454f0e9edfd67bda54be9b0f5a63b2052e291467",
+        "sha256": "6de50e57d3ace0ca61de439368c9517686d05d00ae914df30b3ce03fdeefbd81"
+      },
+      "scripts/requirements-catalog-images.txt": {
+        "lastTask": "13",
+        "presentInFinalTree": true,
+        "blob": "a4ae9a3b6c7c276dc8b590c35a241597ce972e88",
+        "sha256": "e7d7a69580c49c413ddfed2ea5a89f72c869af9bbe590c6516f4a9cfe580e6ec"
+      },
+      "android-app/app/build.gradle.kts": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "23169aeaeff99b1b0155cd029181e22296aedff9",
+        "sha256": "96ddbefa386d2d13edd166287b2e6674de934b318cc0de237392c6d59c8d88ec"
+      },
+      "android-app/app/libs/sherpa-onnx-1.12.39.aar": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "2fcee1bfce3d7b2d70ece8f5de7efee048781196",
+        "sha256": "d228a731ec3125170c962e2d52ad3fe012f3616e5047a87e2743d851d69c176d"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/speech/SherpaOfflineRecognitionTest.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "bcfef41b0e9857de49c68043a3dccc35d59612bc",
+        "sha256": "d67fc7e2c6f5a607d0700e6ef9ef4c73d4e0f6e905d9ebf1d5279f6d93045010"
+      },
+      "android-app/app/src/main/AndroidManifest.xml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "85e2e5d23ddc786aa92c05df3c985fde332aec58",
+        "sha256": "a84d1b2e71b14d38a94ee10b06a99206a3edcb8b98347444c3a76f139cb458b2"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/speech/AsrInputPolicy.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "cb29b9abd2a4708a735b0a4e859a6a2bf32f6baf",
+        "sha256": "8faa96c085e62ce752d3225af43c877639283a1aaf66f7c368c9378d196723fa"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/speech/LocalAudioRecorder.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "15347c37e7387f1aebfcf6bb2fddf8e23800bc6b",
+        "sha256": "a93ee8caceeecac7a5391eec7550a2ff2de61a4f29afe84f1d70f3257bc371ba"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/speech/SherpaOnnxSpeechRecognizer.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "6e360c9070fa0b27ac7174e3476536e63931fcd4",
+        "sha256": "cc13ee6d49e27695a244dfc4312d8922f71c92e96b3abd9ec5e8fb92ec4ea921"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "12d0c4851d2f34fb3d64f689410e55d2d60448e6",
+        "sha256": "e57141fa188298c71cbcd0002070b05cc3d84b55b5194d0e9586f6ea7a892c54"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputController.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "87d49977b14fd930ebb9ca8f657978afb16fc184",
+        "sha256": "5d08cfda8fe7a967286c2d8b64b98ff4033b81c6edd3ce0bab16fd34477bfbb4"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModel.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "e2c07b6bc734c7a9fca24541df9ed1158c76e951",
+        "sha256": "cfe8710e17239768e7e6fe119ad0c133d80e0e5e2f0fc8cf77195fdb7bb2dd82"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelFactory.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "063248dc25c9f64c83780acbc09e9e0511392991",
+        "sha256": "358399c28d31a70007c3df8de36e2deebd94ec238751a2ebcd3dab5db9d584b6"
+      },
+      "android-app/app/src/main/res/drawable/agent_voice_panel_background.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "87db4d2b67bc29c44f91dcffa37ee9b6a5c38e42",
+        "sha256": "17055e9b9bf2a5152423f9d5fedb540ac0237c3b82f5808d4646cca08f44e4fe"
+      },
+      "android-app/app/src/main/res/drawable/agent_voice_primary_background.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "585171890771f3f2c89dc3a54815ebf0fe93391e",
+        "sha256": "e0697dee4356dc5b29f7542485b0b5dbacc41bb138698b7138829c5c16ef605b"
+      },
+      "android-app/app/src/main/res/drawable/agent_voice_secondary_background.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "6b442e0b16987be20630193500f4a04ab60a1a0a",
+        "sha256": "c1ecca9b9117a41747751854e1b2b3f25c2b1a198a0b50042f2ef23974ae0ec5"
+      },
+      "android-app/app/src/main/res/drawable/agent_voice_send_background.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "f130528a372281896cd676a7b77254b369122763",
+        "sha256": "7c4682936b9c6ef642af0891c4bca5a8ca7af70e490ddb68713c7709765ce742"
+      },
+      "android-app/app/src/main/res/drawable/ic_agent_voice.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "8eb59ecf1775c02da9cc91d730656428bef840a3",
+        "sha256": "e6ffe21b7f3a5c27b456230721d38713d86f1ee63f8bf8f2849ee205ffbf1731"
+      },
+      "android-app/app/src/main/res/layout/dialog_agent_voice_input.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "b8571603c004d0d12328788f13ac1752679b1974",
+        "sha256": "85abf4d94a82a6ce0366f71458e5fa1fd89f27db36cc24dc9305f77dbe142aa5"
+      },
+      "android-app/app/src/main/res/layout/fragment_agent_chat.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "fb156f3d651813c0ebe5a4e5bb8a6b0d2c2a35c3",
+        "sha256": "a62b01758c8c8259cb41a8121400c89e6274a7a579adb4c5864d9b1247941ace"
+      },
+      "android-app/app/src/main/res/values/strings_asr.xml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "757f29e7613b48ba5be7e68095f6167bc3ee1a60",
+        "sha256": "5968a71c385668fe3fd804abddd6a87f699cf8dadeb76eadcb1a3f53b64b73bc"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/speech/AsrInputPolicyTest.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "d3a5e2fab56821c12c66257f2aaab44ad33509b4",
+        "sha256": "43ec660d5b9658bb4ce61c396c8f7162de81323d6cf582e74f2a384dcccf0ec3"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelTest.kt": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "d46fef82c7a7ced52ab9ed7e923e4f20f11a380f",
+        "sha256": "54141d4c1a036a3c11a0a3f4d2e32771d20ae74db1f7a00a7240ab0a72696eff"
+      },
+      "docs/asr/migration-source.md": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "b95446eed4ae20f739c2d36590cdf5cfc2ee7f5e",
+        "sha256": "399ae3cc5332b01aabcf57a70b2c832057f52adc56ba298749646dbeffcef13f"
+      },
+      "maestro/advanced-14-asr.yaml": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "f7ca2a1128f66fb87a0fcbb0c9a6e375b87d495a",
+        "sha256": "5dbf2b55330fb4d26f53b7f966718eac604281cee55923f96fb544014bd45e98"
+      },
+      "scripts/Import-RedBookAsr.ps1": {
+        "lastTask": "14",
+        "presentInFinalTree": true,
+        "blob": "b5ec92d9889696edcb6655b6d0e9efcfc87d2216",
+        "sha256": "76c68cdfb35aa79146cc7600198317d6758b88dbb979bec5594f2d4ca3b9b953"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentSavedStateBaselineTest.kt": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "e2a41c9197b356857c0d32c7c59a149cd586b45d",
+        "sha256": "5b04f2bfb364028867c5f839ecbb16fa768735b4cf61fc92f6a2e72fffabfc64"
+      },
+      "android-app/app/src/benchmark/AndroidManifest.xml": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "659a482d451e0035bca01486d25557c465e98453",
+        "sha256": "ef2bf54a5df18f3d6ed74e58ac152f4d57e023d64376425a6b833ec5c789ff57"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/PerformanceReplayInputTest.kt": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "5273ea1f89ba9bc77786edb11983b928bcc9eb8b",
+        "sha256": "00809c95ab4601e9cb4da909cabfcedba84d82c2e475e618cc3bbbc925ba4d9a"
+      },
+      "android-app/benchmark/build.gradle.kts": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "2696f6096b7ac9be7e492c739f344c36de6f38cf",
+        "sha256": "aeaa1047a18ed2c2257e68f8cbc010a9cf5eb69679ab352f97616e8ac9acb1ec"
+      },
+      "android-app/benchmark/src/main/AndroidManifest.xml": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "53d8a1692037c2e8501ae98bec033ebc8eb99c9c",
+        "sha256": "01b1d73484e13f61699b635fad4dbf01f064e52da62888e149ece0ce751c084b"
+      },
+      "android-app/benchmark/src/main/java/com/fandazi/app/benchmark/FandaziJourneyBenchmark.kt": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "48fe796a97df24192ad82f0e8f5b0842ea3e34f0",
+        "sha256": "f4cef2807ed064cab1ff56af1fac6d918f6b3c83c9ec56120e89dd7de260047e"
+      },
+      "android-app/benchmark/src/main/res/xml/network_security_config.xml": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "3d8ff64ca107fd6c1b447819b6d09a6942765b3d",
+        "sha256": "cd47c64486763ada8b7742ebab15974c67adcd724d0aadcd76de6d60cf7bcde6"
+      },
+      "android-app/build.gradle.kts": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "57d842aad953b4b82eb120e92344deb0d9e5fb08",
+        "sha256": "9c4d7c21ee4861b0eac0bc27e477ca61967f9f04aa8b323f59df8abe61acc133"
+      },
+      "android-app/settings.gradle.kts": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "44465829efac5f106b1803a6c11d316b7011cf4c",
+        "sha256": "236d2b3c3fa1d555fe45bd339fd54d33a71271a4c3fcd291c60148da6649ad4a"
+      },
+      "maestro/advanced-15-baseline.yaml": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "1d68595b2ab2ac5aec1a485f22a725bcd45e06b2",
+        "sha256": "a4dc2f58305eb9f51a002eeb6c278348c1af77b39ee0b3162ff32391ca038b52"
+      },
+      "scripts/Prepare-AdvancedPerformanceFixtures.py": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "e695aa5dd573866075b97a3c80618fa18dfc8657",
+        "sha256": "510b66e6adb4477cb3e44877fe97e1756097265ba74fbf14708e84e16400e1ba"
+      },
+      "scripts/test_advanced_performance_fixtures.py": {
+        "lastTask": "15.0",
+        "presentInFinalTree": true,
+        "blob": "40a9357704cf3e3b36e41d0ddaa359ebaba4e870",
+        "sha256": "b935ca03a769367d100bc78efd933e0df5c2c895a21bb45a06ce300427fcbafb"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "1b6bcd8c6abd93f42dd507aca9276b2eaa7453e3",
+        "sha256": "afe35372737c2f9cadd99c11db290619665430acbfafc56b93efc801956e1c18"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStreamBackpressureTest.kt": {
+        "lastTask": "15.1",
+        "presentInFinalTree": true,
+        "blob": "6f99c29be7bb4dd514dbfa35267e9fc371f2962f",
+        "sha256": "c043c1ffe7eb0bb17df96b59fd8ddd13cfdda26fe4f589fda2b3272a2599b2dc"
+      },
+      "maestro/advanced-15-sse-delivery.yaml": {
+        "lastTask": "15.1",
+        "presentInFinalTree": true,
+        "blob": "09b0539f241d4506e22860ecd145f90190ebe67d",
+        "sha256": "fc805b34c1181a357b8850e880645c8a1d497ae3e6eb0b188ba8f23e95bc5a9d"
+      },
+      "scripts/Run-AdvancedSseDelivery.ps1": {
+        "lastTask": "15.1",
+        "presentInFinalTree": true,
+        "blob": "16b8837104a41ef23a1070ce9a3bcdd4b3277225",
+        "sha256": "94d93e76af825d9c8d4650bf30cfdf876bd4150a91e03126f6c67cdf4924f697"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "23b191aa8c1411cd619295540c1188fa1d8e25b4",
+        "sha256": "b45f3037a4907d53a7187d41283533f13a6bfd5bdc927bf3d2ea9e046de59539"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/network/ApiClient.kt": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "0b008a662898af4d0bde058518637e81cf802167",
+        "sha256": "adba8b88fa8d140979829c29b4a4cd36cdfb90c72393da829aabcc508b1063f0"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/network/CoroutineCallExecutor.kt": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "312ab0b5ba94eec089f3c36f459ba67b749c7198",
+        "sha256": "44ed482573d7575266968dbaf47479509612a8f13adf013a3af5277d1f06179d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "299b8ac408a29e97735c24d3a3a02b3cb20e9b84",
+        "sha256": "564199f2c9a9fc75bc047d7508c1a0dea86ba30cc155066e95a7a09bec93d3da"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientCancellationTest.kt": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "28e3176c90c866c8114415f9e0b012f35d930a86",
+        "sha256": "2e56914ef6a3530f5558cbc030d61ee9b86ea55e3a4570b8c34aec0cd53c8514"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/network/ApiClientIdentityTest.kt": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "d0acae68125164d3f34726ad35b495c71c7f8b41",
+        "sha256": "8b36c994f7b5baecb8d057cf2ab8fcfe63981b782a1107b0fdb386bb430ff9ca"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/network/CoroutineCallExecutorTest.kt": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "c942106a76906c751813ca7105280a11d7032287",
+        "sha256": "c24d0a50747db2f92aad662241e217dbd134e286bfdee87c18f1543fba1a1c8a"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "47102c96495c39c951791b8cb6a2356c7751f8c7",
+        "sha256": "f077509f5f5ef23ebd537835c561fc3b991582947ad9ac2f46aea83a620beae8"
+      },
+      "maestro/advanced-15-request-cancellation.yaml": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "2721d1b9ed49f8ba630f47f8a3fab0ef98ec28e4",
+        "sha256": "1bf5ceb4aa08ede0f15fa3aaf2505f30ed6c6e6164289588c99ffee8dd1a5e0c"
+      },
+      "scripts/AdvancedRequestDelayProxy.py": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "fe7518d110480863a466d8fc6f0a278359de3db9",
+        "sha256": "28009df566fba285bf0ab36620fab08eb73b84fff557230ee5db83fb3b74656f"
+      },
+      "scripts/Run-AdvancedRequestCancellation.ps1": {
+        "lastTask": "15.2",
+        "presentInFinalTree": true,
+        "blob": "970770c956abbb8e4d3ba95f0669b2840464d2b2",
+        "sha256": "e4c52cddc1f36dceb3487317e7f362332908f4db9dea61c9ccc6802a566d7a3f"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/RepositoryParsingDeviceTest.kt": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "905b5337bb6b07d81a9e8e302efba34be9151cee",
+        "sha256": "d7c0dc8d1f3143da01f8d04deaf6baa76db9d853456dd6601782c08cbe54119d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "2d22e85bcc0fe81240bac816260c0e5d2cb0dc2e",
+        "sha256": "baf780ea9df4f1e7aae4a953cd31516ca347556d22b54d804a1465741f60a2d3"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "bd2ff34b7c1f5cce954dd3996fc241b73c275add",
+        "sha256": "ae70f8a4a1044c538b411028c0431eea4b7ae410ac08b25e83aadc97b26679c8"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherRepository.kt": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "b0a332ab343894272ae47424fce990ad6b997a10",
+        "sha256": "a4bdfea01a13489cbe8a74fd8081eb95f3516885a827f46e9b8c02bccb3fb2a2"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRepositoryTest.kt": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "d4c9b9283dd9a95e88cbc66a52eae3bd8d74598c",
+        "sha256": "92c78bd793f1b6333d041f845954f9f9234c67ef3b7521c438e49f0fe1899ec4"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "792c262d9cef657fb8dce269a007683a4cab461b",
+        "sha256": "002fb45f1d06962e2a39283275855e8e4e756c651d4552322011c8455e3bf751"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/voucher/VoucherRepositoryTest.kt": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "bdae2ffe51f0da0410276acfc7032be41957f174",
+        "sha256": "334dd8e09ab084cec63e9ebf89fb22e49c86ddc9ec27178ef0aaf067e0b5ccba"
+      },
+      "maestro/advanced-15-parsing-read.yaml": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "2e90eab811ebae7d0d17ef6b0c8ae0746931a52d",
+        "sha256": "32a44a14d5e2aefe95c34dd8d9f8f46ba407195ec1625a2338870d0bc3ee4c90"
+      },
+      "scripts/Run-AdvancedParsingRead.py": {
+        "lastTask": "15.3",
+        "presentInFinalTree": true,
+        "blob": "ae73df18917ab0ce78c8dc7875487ad81c23352e",
+        "sha256": "cc0b019a0f087d0fe3a0c38fd6f03416ba6945722a269e651a0e5a8fd5761ea1"
+      },
+      "android-app/app/src/androidTest/assets/catalog-cache/tomato-egg-noodles-aaec774a72d9.jpg": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "6b36fb8197a6f78f0e84b96c69d12b23cdacd272",
+        "sha256": "32521b4243e9cae1b087c325d8c19fe900363879bc0608c89940ab45e4794406"
+      },
+      "android-app/app/src/androidTest/assets/catalog-cache/vegetable-rice-de2d10fae70e.jpg": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "3110106f5d4a975bf9288f3eac981f6a409d4bfb",
+        "sha256": "b182b10400e6d31cd0202590f1b951801e731bda179f028ca42b9d98905e0f5f"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/image/CatalogImageCacheTest.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "31f6269e5356a7e32307e3820b3c85d3cd64e5c4",
+        "sha256": "7699aa0b1fe042f13c1b22d383edf6b684a2faf8ec3e7b63e488049c7ff2b1c9"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "b8c5c67e4b0f0ff3353e62df139b187b2708f4a0",
+        "sha256": "a344996b16b17dfe3ffcc12b63e2c1f14168110c16659a2019f79ee3ba4b6421"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "9190214934ae639d0e7f9528dc43f90841b12f21",
+        "sha256": "467d8d3875215211c2a4da16556c54cf8c2254be96af9b858ec126ffac652226"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "218ae7b9703b61b9dc052f3063984b20d8997367",
+        "sha256": "f137ac2314be645f6815616ece66c0ad309d4a7ac765aa911f4d1b4c8bbf4f8d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/purchase/DealCheckoutBottomSheetFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "3af8ba595247aad3f6b30c4585ffb8bf7fed986a",
+        "sha256": "9d0015b169bb277a50a4c3af4ca5cc8b339b34adf72d87eda2321be28ccf7e50"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/purchase/GroupBuyPaymentFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "9bf1833f6446cb0926fee8d542fb2b616217ad6f",
+        "sha256": "7108be9cebb388eddc99d9c707c8feb989892747b9dff16ce2a42f271f5176e1"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "ba80251dbb284f4221c67e559e5f1de629e9f4ac",
+        "sha256": "59644c6c5195390130aa4348afe3cbac2ec8cbb81622f68a79ec2f6a36370b00"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundProgressFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "b88c9de85858aedde365c399efd12fdc02e0700f",
+        "sha256": "e5eb4db39e88aabcf56c79bc3717785f5da13a1956cf8e4b35ec108960792116"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundRequestFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "b8f8c6c44358ecf613d8d678c2920387b06537d8",
+        "sha256": "4af51ff4e4ad4ad264626bad9511b05ec539d0ee79e63f7957ea370c38135479"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/review/ReviewFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "37b60ea3b0f8b37b567b8f9851f4e8c2d53a1fe5",
+        "sha256": "85e9bf978e74fa3df4a78211c23ab237521695d626d0ea6b63d7ca24d2a99727"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "7a5d21fe59df17e3ef2e758a21192b1adbfedbbd",
+        "sha256": "135a796893aa8964fb941b8faace9c8869e20f1483680a464283dfc5d7d4d40f"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "fb229a593178cde1a4f3fb00c18017293b0bbb09",
+        "sha256": "0f0a11f23f19d913e286438e604a6a80a918c0630eb4a996f429729bdace76dc"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/voucher/GroupOrderDetailFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "fae4012456ac22e7e23bdde872523ab19c68851a",
+        "sha256": "4b36cb75b75cb8693a7a23b63cad7646b693c3c973487b41e29fa7e67908a82b"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherDetailFragment.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "d815b70d87c4f4da9737371a93fe67b5506cc7f2",
+        "sha256": "251e4d0708ade83e2d828b4bf6258efca2d87785b538f0fcf3187e9aa2bd58ab"
+      },
+      "android-app/app/src/main/res/values/catalog_image_ids.xml": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "5530cc4ee1ecdfd2f01becbe6de229e44370fc53",
+        "sha256": "eb540ac625338cf6c81c00e5c6fad570a93041fa6e6d8881ead962e6dfcc8346"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageRequestPolicyTest.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "39b26f9c0caeab2d9ef7d0762f2258eb226c3449",
+        "sha256": "3366a22ae3cccc51f4cedb5a303472705eb5b9a97a32e7f36863ff700d0f2be8"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageThumbnailUrlTest.kt": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "f00613a652ec7c8e6bfd0e1c51a432bac9423c6c",
+        "sha256": "93eb758e197f4415af5bd3dbeeecf707d691e1612fa619aca54e6021db83787b"
+      },
+      "maestro/advanced-15-images-cache.yaml": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "e7429ffd22c501e8858b6e03872b7813637c4bfb",
+        "sha256": "02091672b31754c3fcdd63135b6da0dc49cf2bd58e6376f2e7e49c718fdd2175"
+      },
+      "scripts/AdvancedImageCacheProxy.py": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "1644cd0f784ce550817386a51fdded05480ee077",
+        "sha256": "6fb995d49df4817bd32a3f0b79550d87f4f9887d97c54af92de96c52075306f6"
+      },
+      "scripts/Run-AdvancedImageCache.py": {
+        "lastTask": "15.4",
+        "presentInFinalTree": true,
+        "blob": "fefa6a031b7ba19fa4adc79dce9d5e74d5f2272c",
+        "sha256": "61d6334da397236e4e09e042cebb78097a0b1c6e84c5411547c298e51e40ee74"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "534c072bf4ea0e8a754583c89c1e9e1da0b29836",
+        "sha256": "f3c8be42fd1be1665fc22f515730e008b57910ebb9ff60843c0ed9d86cacb037"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentEventIdentityIndex.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "8b6b1f36e63639cc51d7f7c8da32a04a9d04896b",
+        "sha256": "0f2b2986161ae7e2167164f7112f4a22cd40a003e27a3b242ae5a7229b2985ac"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentHistoryRecovery.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "c2916e80e75c6742f36daeb05ae89fe0b80d4b84",
+        "sha256": "236d689898a91d17f3a55387f0064b963520368ca49720409c9e12e2c28a6b0d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "1a1f69f4f909f4215470a39ce7fe0208c05cbdab",
+        "sha256": "bba3e17f812f9d6dd374e574f2a3fcffe9730046957ed99ee55afac5015b474b"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentStateCheckpoint.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "f76a106f2a8b6fdcca0b3850d351916a80ca1536",
+        "sha256": "f8fad21de6869bf415aed783a58a9ef84b99ccdef94af6501f2dd74d41ebd774"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentEventIdentityIndexTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "217e0cb10ddf9ddd3137606b980fa44092414e43",
+        "sha256": "cdb26133096491f3ddbb636899c534d0d48c64945619232310dfb2101e36230f"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryHttpRepositoryTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "78779c073dc95599665dd9f3d89ead7c512cacba",
+        "sha256": "fcb3b81dedef0d0adea5fae7247f0445affb08662ce38a22b300ec8f9f45e3ed"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryRecoveryTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "88fec327028f747ac450483c954d5f2f0f7a6cbf",
+        "sha256": "a3718e9b8ea70b881a334a3db2cb3f2e4d82c6dabb0836b5dcaed192a15092ad"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStateCheckpointTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "92f09fb4ef57e9ce660aff850e41a2b7211103dd",
+        "sha256": "b7728687da8382f671da89593dd9e79863ea2764f4a1b6e8d99d4e477f5a31e0"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentViewModelTest.kt": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "2ac11232eed5f8d9aaacd540281bcf76e7ad0456",
+        "sha256": "bc723b9adbac0601297b0d4fef1a9662ad0cbebbfd50c26c3c39d29ba810f357"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentContractCompatibility.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "59abb10bc76e358229ac148b73154e4e407944ad",
+        "sha256": "58137901551593abcbb52500ec983e41937b1f54368f240a0c2acf4e4a5e2f6a"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentEventEntity.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "27e11208cdffe04216aac73de0bbe0a8ee1d6648",
+        "sha256": "1d47e2e091236924119f57126e4ce88410e93514dbebe8f0f20a42bb8fa705f5"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentEventRepository.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "11562a35424a82b3a661ace02aa117d650f48b90",
+        "sha256": "ad11bf008fc68d09c125e0a851f5ccc178eba70c6e764c862a0c75dc0502bbdc"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "d777f6df59dfa3b0333f4ae910ed97df51b657d8",
+        "sha256": "ab247fb111c33490fdd0d1878ef9174c5cce655f10ad16a0e23c9266480eaafd"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "6c35eb3e7be9971c6ad831b14077efa672ee5cf2",
+        "sha256": "f0a9f86079b6fc93e9cef1a62ad3140e7ace05b0d1bbe93539c6e9b315e39b84"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryCursor.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "6da3c493536f788fad59e79604b70ed8ee9d3616",
+        "sha256": "7628add3350609f8ea9d0c90589dbea9cce7d45245f388822294402f98250aff"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultEntity.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "96ee7ec0e3909c818f0627cc6fbd817df323e527",
+        "sha256": "a33cdbc9312f865a0957b3f9081dbff4df3ab5d622ae754b70678c635c00d7d8"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultRepository.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "319f2b848ef5b625532c67c29155ffd85a7af8f0",
+        "sha256": "9c337f0218e336b60b4fbc23af561023bda796e1dfc2f8e91a62769ff4f19bc2"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryRecordingService.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "47b1dec752cdd3b95dc1807fb229fc7cc0842812",
+        "sha256": "20df7b44682df812d920cfafcc57d5e66c53765ca8cee4a25d503a596d2c279c"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryResponse.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "2945ff1e1b81762e1f9b58327cc01f678807ff0a",
+        "sha256": "8337a07b78cfa2fad987a04ebc50e17f04a75cba868bfc339db7b2505dbeea21"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryService.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "fec3d9f96b1ab0c3f82d29e4f2d7c762021eb8d8",
+        "sha256": "7a3af0bef85d95591eb66d1de30bea6fe18138ae67db380187939db2efc21fe4"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentMessageEntity.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "6538883a1abd6ac10756fadbf25dd16ddb233e02",
+        "sha256": "2b4b804c272b04bc71392843d92d44450c6fbc475b05a52eded0cf82a1737bc1"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentMessageRepository.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "38a38aff538fac12f31dbb71480db803758979cc",
+        "sha256": "e3f8c0529e3527cdc6be882396988c5717d735da997a3c320821d23546dff800"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentMessageWriter.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "44a5646120bd7ab5944e8af5a200d4371dcb9f39",
+        "sha256": "415bd497ccd8b51604561f650bc28a831744bae1421fd972e392074be992a8a1"
+      },
+      "backend/src/main/resources/db/migration/V16__recover_complete_agent_history.sql": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "543a0872ba4a7576327a2920e41af6b484cacf35",
+        "sha256": "74fc27623cacc51f211ef139498856e13e3fcf77571f0840a46de664e46a1062"
+      },
+      "backend/src/main/resources/db/migration/V17__retain_agent_history_recording_fault.sql": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "1d68310045c441a18142e640b490de29c14090b7",
+        "sha256": "8e9c24263f662a478fda4477a28746759615f47a75a074c783e9195c9f305797"
+      },
+      "backend/src/test/java/com/fandazi/feature/agent/AgentHistoryRecoveryTest.java": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "aab28691ff7bf8493db22eab8340ad4da1a4027e",
+        "sha256": "74751f5fd2031f8aaaa79a225bf46c121b6ac30333c77da6d24f4eb2ef0f7724"
+      },
+      "maestro/advanced-15-chat-recovery.yaml": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "c30c95601312a8fa62215065fb54dd1b62c3044c",
+        "sha256": "fe68bb23d4b06a886b62e331ab6be7eab1a8a10e273a54d2772d38693e3e8bc8"
+      },
+      "scripts/Run-AdvancedHistoryRecovery.py": {
+        "lastTask": "15.5",
+        "presentInFinalTree": true,
+        "blob": "802b2e78caed070003cbd82d605c84b2394e8bbb",
+        "sha256": "d3ddc43db8f42bc58fc2bd4e7bb1c14fa5543529ac568ebc0f1053da389f85f5"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRecyclingTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "5576a7d541957b259d8c1534b25e0b54eeb5c11a",
+        "sha256": "7ca78b5ed221ea1c2b3a958976762bf6dc7515bec6564711040cd9cf45fdb794"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRenderingDeviceTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "3c2ba885529900fb17dfa156fec6c4f890595030",
+        "sha256": "cd5ccdc1912cf05a1a74f221a823529447c9dbbebef1ff98373d933cddc3a999"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardViewHolder.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "f5e36b8f25e85eac791c88cb167783ce4fb25b98",
+        "sha256": "66b056a02c9533f7786adab510dba8272c7395b5c3b43bffc26d8b1c0cb90339"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentGuideViewHolder.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "95fa974d886e90933810232a19fcdd7dbfef763e",
+        "sha256": "29b20479539cfe7683da910d102e24dea5443d85d6088cff634051360932f976"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageAdapter.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "cd3ee1f6f740f22c4e47d01ff56b8189cccadc06",
+        "sha256": "567d425f4cb64463ecd379c90cd7bfffe183d908e178dfabae8a9e12f7fee039"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageViewHolder.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "57ed49bc824265b774340ffba0253aa4e05e7d1b",
+        "sha256": "31ebb76c7c6a4bdf527ec4174355d40e451eae65eec0fc7e6e12334c798bce4e"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentProgressViewHolder.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "aa0ad53314bba71baac33a200b4b778efe0bc2fb",
+        "sha256": "5be772ba38396a6d94debcd1caad19cb86bf7ab435f522933150fca6e8afaec8"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRenderRows.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "0bc69189cfd3624b35b9bcf301a5ef06dff7db0a",
+        "sha256": "cb05e642b99aab4009abf071d49d748a4f316e4e44bf446f9556cc6c9c55d68d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSendFocus.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "6102c33c28a1591716b363c83f8faddc8a43306b",
+        "sha256": "17f5e59084cab6411036ba5ebdd285ae195b9c3d404f63945b6f1d6a3c2294a6"
+      },
+      "android-app/app/src/main/res/layout/item_agent_reusable_card.xml": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "cf567dbcda35165530632c8d89cb0c3b98ad1841",
+        "sha256": "9dec9b446de3934aa4902bebaa0c6e042acfaf9ecc82b4673e7ceb0ca284dd18"
+      },
+      "android-app/app/src/main/res/layout/item_agent_reusable_guide.xml": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "2f59f14f97c2f053ada3b81bf19a292adb71dd36",
+        "sha256": "817551298618acf64ad6509bcb665f1d9d9eb7ebd5f4f69758dd2a19aedc9644"
+      },
+      "android-app/app/src/main/res/layout/item_agent_reusable_message.xml": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "0a167cba3b2bc20f9bfbf1f505ab8745fbb38f5e",
+        "sha256": "d3c25867462d7fd7e2c574bf3241c760f1c8642f89e028bc9de5116f3b59f19e"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentMessageIdentityTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "b09b3628a423e273304a6666c99bda8f95fadbfa",
+        "sha256": "f39b4d9503fd2a9ef89a7b332a30b7f4426b3086a059356a89bb3532b312a14d"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentRenderRowsTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "5f8d2a800e908338566eac298470fdbeac11f666",
+        "sha256": "aae4d33660c0270cd4a01a61b31fdb0e638b1da6d32e8a79bf7587ceab3f9c98"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSendFocusTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "56ba35bed31c67c395f2ce157e744c75c5d60aa9",
+        "sha256": "7d732047e58e2b66aed54421fa9b22af3631320040568987368fd3b069ae1db4"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ChatStateTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "2e73aa4b8d88302d48e66ad404f284e9360b41bc",
+        "sha256": "4c87d9e7ca1d44845cea89af866b1e1ea86b834aefe5989aff1a41a55b9b4269"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ConfirmationActionTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "3ecf0ea3aa58ebc864fd0acbf090265853230ede",
+        "sha256": "fa11996da335dccf837c1ee6cbad66f529d878dd77706fdf04ee94100d3abf8a"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task8AfterSaleActionTest.kt": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "c934ced79ea571f6ae9c9f7776d2fcef65dde150",
+        "sha256": "5fb4bff6668b87ca60f5ba9387887976d041df5009a992a86bbbace9ff448189"
+      },
+      "maestro/advanced-15-chat-history.yaml": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "b8258fb710997c0733f1ee94cf5b08fbc632f204",
+        "sha256": "8b263be0f0951ed6088fee97278e491825f1f25b99b154faa3519cce99e4fd4b"
+      },
+      "maestro/advanced-15-chat-recyclerview.yaml": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "5e68fd70e0b361517c69d9a11301cc77844ed2c9",
+        "sha256": "b43ba3b1ab17fd3d97bba067fe4b89cbd124f1ddbd7cd91599f9f899440a87f8"
+      },
+      "scripts/Run-AdvancedChatRecycling.py": {
+        "lastTask": "15.6",
+        "presentInFinalTree": true,
+        "blob": "2b3c1b6ed867a5dc8e3524d107ff89e9b2c5873d",
+        "sha256": "6fdf0446fc88c287af8e3d693656f2a9f4910c32dac94b2eb932d87e93b10c8d"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "51d1c1be3f594295fd31e4014f4a540fab8029b9",
+        "sha256": "a41685cac47d18efca1710faa1ab371d2a5549423e1ade5b024dbe071721b0f7"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "8d52952dccfbbb5b55cd0d7de98fcbb613b695e7",
+        "sha256": "6c7f6964f8d7eaaa1a7385c913aea18ce9f02d1099be667491e14f88ca08ec7a"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "ffe9abda529f4a7fc10861f937b4ecbd64bfe244",
+        "sha256": "ee4f93b12004b94ced76a31fd927874fbbd58f06c0d9b06001f2b53e7f616625"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/order/GroupOrderListAdapter.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "5a41cef9feadb442e9675542516736a61bf4e526",
+        "sha256": "d22c3d7a469374cf4a768f83265905c149f694e9356cba384125c4603b0a2542"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "020222ffb8137a09205dd1de90be574a94a256e6",
+        "sha256": "c11cab2a00f1b16d9ea6c4e308dc62f4979114d22e92ab618e930580c9e6a764"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersViewModel.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "a356b0df757342f8490f90ba85cd8e07a93a7827",
+        "sha256": "c0decb0d588c6f38ed2722d4021460302869698fa876b504b2effa99eb4afe4a"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "28747f7284803232dafd302f79f6ac9803cac043",
+        "sha256": "c3cb860a0e09f09ce26ab7e8454365b8bd0137370b97bbb2018b0386a2383251"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRowIdentity.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "9308588157a71c5c8d6ae14ec9cb21eb79e0124b",
+        "sha256": "88e0194959d5bc82f3bb146f06748e73e397134abc9bf8bebe14bfee38eca975"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/ListAnchor.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "b51b1e42f8b21648175ef437bc47b1c0d2860d46",
+        "sha256": "ab6e23695c7c1e39fcb8219a3a8e523c31e1e1b3a25e7570892a388fda87f92b"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "29a6710573585ff1933695538e79fb8aed0acb60",
+        "sha256": "eb778337b8960b1576f9774606ffec2ea9e8503ca0ebfa0b52724ad2d72dba75"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreDetailListAdapter.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "71c97c47d908d6f350f2a34d038050996d5a32ad",
+        "sha256": "e71e60ffbee93131a01a9578924d46ec70cfb3cf452f8a89225cfe2757701ffe"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "e4ec30332c4bc22495668e2ffe4e51e4c12e321f",
+        "sha256": "e259eac712e3c34cd8739ee929b9a68bae346fca7a41895c579242b3fd34b1ee"
+      },
+      "android-app/app/src/main/res/layout/fragment_home.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "18a03b42faf263e0b02eae8ae1eb5577c7c2e70e",
+        "sha256": "4ca8f497a673636adc00ae57300f7fe2ca1cf90101268194c4ee5fd1938b7149"
+      },
+      "android-app/app/src/main/res/layout/fragment_orders.xml": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "5b79df8326aec3e8050b30a0ee4865784e52ee3b",
+        "sha256": "17c00a0d9c094f2bf347bbb5d932d77d75a08e3db324fd84f6c34f056fcf2ca3"
+      },
+      "android-app/app/src/main/res/layout/fragment_search.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "0177f7fed6fc4f3f62902ab019e30da316fa8365",
+        "sha256": "c4a02e5602a0631ec46305a1c94a933c0fbc5565ad1d3d9da9f575ef6df11eb2"
+      },
+      "android-app/app/src/main/res/layout/fragment_store.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "6b1bf2a1e16eaea41340fc8aab368e83b80eb9d2",
+        "sha256": "47a0828cbeb8b304e6a332d2a0c2b80a7192c1b885b97841cc021a3a91f31b09"
+      },
+      "android-app/app/src/main/res/layout/item_catalog_list_status.xml": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "def648c09b8275c11075b90c7988088354a141a7",
+        "sha256": "ff2cc561a06e1adaa6fd9e044627816abbfb910f395c4267d4e327a2a6a81a66"
+      },
+      "android-app/app/src/main/res/layout/item_store_header.xml": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "71f2de957d8dee4f2db7b9b495f9f061a2f78c6c",
+        "sha256": "5300130b1fb5ee60649c3f31fdee918db407a8a33e8b45d00174a62128ea0d19"
+      },
+      "android-app/app/src/main/res/layout/item_store_tabs.xml": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "bb2afa1fb7554f721b4c20479a5e28cc3163c909",
+        "sha256": "2cc5646e4b40691a139993769e19b8a50e9bd001171388b562612813b75f8280"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "bd11c75a24cf7edd8de5062beb4b5b7f447bfa43",
+        "sha256": "6f6e05c2bd20631b9cca02a9e7bd34329c654de55cfef61b1c4b87e8a5461cfb"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/BusinessListStateTest.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "60493036acd1d3d4c858bd5a65a946ce710b5dc1",
+        "sha256": "68694b0fecf0fab000233919ba2727c439d80c8b63b8af5f1aaf0399d45b7ccd"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/CatalogRowIdentityTest.kt": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "e05d265e3cf7718240945e20777c9f4017f72dcd",
+        "sha256": "1dc16a7cb395c5bc830702f1c9069f7c2fad12610b4d3d43be70db8fa08a5eb0"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DishEntity.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "1711d0aba31b14ccb846b5683b412dc221b7ded0",
+        "sha256": "59b9646de35f97cbc9942872aef1f9a3d4019131b83a283f8238ec5a0b3e582c"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/StoreBrowseService.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "9c0a1d29f44334afe6414d9c199114b9a5e2326d",
+        "sha256": "80589d336bcf659e782ccdb330075a443493743d809c84594949d10d9f6404eb"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewEntity.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "9985836c9b1c4e78e72f435fc06cc2d1b8544d8f",
+        "sha256": "8f12874f73803a15aae899c71e6b9b7d5efa579eb102be9c7f06afcbcf56785f"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/StoreReviewResponse.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "7ca866f4f589deece63e724c4829346776ac983f",
+        "sha256": "ea2a288823413d2249445dd7417ff660361b1e799b29f80d99cd2e10d9bda009"
+      },
+      "backend/src/main/resources/db/migration/V18__public_menu_review_identity.sql": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "2352bfd8838a62b0b85fa3f8cbe4a1bfd4ed3c5f",
+        "sha256": "10b9d5f0d4b19cf29892acc30467cfc525a6e70ec1cb110287767d31e18ac1da"
+      },
+      "backend/src/test/java/com/fandazi/feature/catalog/PublicBrowseIdentityMigrationTest.java": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "e6a48c85ddab1420fb565587093d7fe8a82a6970",
+        "sha256": "0ff97fec9f7daa76697947defb4520981d7e84359a20c26e883987fc0df384c7"
+      },
+      "maestro/advanced-15-business-lists.yaml": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "ddd9e869782a99fe1c949d39a8b15105c3b1171f",
+        "sha256": "84e77847936cc7001d71b1c509fe0b486cef21a90756026d0813dd6160308c84"
+      },
+      "scripts/Serve-AdvancedBusinessListFixtures.py": {
+        "lastTask": "15.7",
+        "presentInFinalTree": true,
+        "blob": "60581bd9daaa5a63a4d00dbfc47d7524f5ebf23c",
+        "sha256": "791431ea9bdba9bf6c05d3cf3614b5a41b2b82fb95a912409a8e2dda8a139ac0"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "1e49f4ec8159e628c75cccefc591f2075ca473db",
+        "sha256": "34a360d574d4bc9e6ea2892d044102bdd94c46a09120b07a85ba6d71a5c09181"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "53770f1fe5682c787cb64758c5faff07db1ebfd8",
+        "sha256": "b3f0c7290cae15b6b714c0bc6903f4500c82fe716ab5e3fcd68b58bf3073d59b"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "d9717477299de6321d907ba350a20c0255bf2068",
+        "sha256": "a7e6540211210640c2c8ab1cfe70553be8b7c52408a2becc6b3d62b845cac38d"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "94774785f353e6cddbd7dda5f0dd9ad3e9b35aa1",
+        "sha256": "65b52f2ed4793402fa6a238cf0a687737a58fd4413064ad70eddf4719dde4103"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/auth/SessionTokenInvalidationTest.kt": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "cf0d4638adec82259bcbb6a3f41e8ce5b49c7bc3",
+        "sha256": "43b273ca7c67f99aabbdd2da99def115aa091ec8cab8716e39071819eb2715cd"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/search/MerchantNavigationPagesTest.kt": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "86f2cd2461e59017989a718dd0dd96720b0ae756",
+        "sha256": "f8913d196574a4a24994a0adf71d571f0092ecc3b242872b606a50ae773497bc"
+      },
+      "maestro/advanced-15-tab-navigation.yaml": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "55eadcdf39b6c235b0e8d7e0501d0a304aa69856",
+        "sha256": "6c51976aec3a556d835a40f7f039a0a806c1cbc17ebf19f6c711b68690b4644d"
+      },
+      "maestro/advanced-15-tab-purchase-return.yaml": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "54c72fdada3f83e00deb927e59deffd56de269b2",
+        "sha256": "c06e62705d992598287477d80e5ecb0e001734537b15684a3590c8c9ff48addc"
+      },
+      "scripts/Serve-AdvancedNavigationFixtures.py": {
+        "lastTask": "15.8",
+        "presentInFinalTree": true,
+        "blob": "76887be3664b4acb45711d24a884232f0b09e1ad",
+        "sha256": "3cd64e8cc2405f8a1e8047f05234ed2ef90ef57e506bcca2319adcbf0aa12a85"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/feature/deal/DealDetailLoadingDeviceTest.kt": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "7a175a4538bd54336d22f8be532b857287f42117",
+        "sha256": "2e66971236966d2bfbc39db1eb0bf5e5565e95fcbc6351d9c7907b8f6b8079a8"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "d018cdc84493641e667cf655c0e2b46a473abd98",
+        "sha256": "c53c3d8ca4f796e3f1d950f4dd172fcb085c178470ef4d36068660fff940a348"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "81335d1a164d326d1b0728f88803191e1b6ccde8",
+        "sha256": "fbfb1d9b0e190f829073a382889712dd93f2dfaf8eb3403150ba9a97961948ee"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "dfdfaaa54749a64085cd6c0a9d26dcd1dfbdf656",
+        "sha256": "e7ff5bcf6b2e593f763898b5530f8c38cf5d0741b015e9db8cdf5cae01b263fe"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailPayloadContractTest.kt": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "dc620aeac82a9dce4fc46a30cb3d4aa5b4793db0",
+        "sha256": "3a6a429b95c189f1a7f7bcd2cf046490f89ed44989cd935560943c7eda70e387"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailSchedulingTest.kt": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "b204ea641352e0d05340590b593b75615c39cb25",
+        "sha256": "6434b6a1e761e7820945ccb96ab8747a7ceb47516a0384fb520cbf86a96fd15e"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/StoreQuerySchedulingTest.kt": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "0f334d3860dcfd539a46d545f2560f9d6d728e1c",
+        "sha256": "2af6cf90e0fe0b02eec19e0fd9b3bcd2bd3d24e1fb0762506ae47c5cb56f0958"
+      },
+      "maestro/advanced-15-detail-loading.yaml": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "dad74aa1ac9df74576c6dc42df61d3b21006e8fd",
+        "sha256": "2364a4a0c04780737741c78bd5fd31a982e3d9c2eae4019bed24dfc9978f871f"
+      },
+      "maestro/advanced-15-detail-purchase-return.yaml": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "a7daa6159c3c39dfbdba8d44b6a87961819f1afa",
+        "sha256": "035c2a3b44b4bda449d9fce7d0bdb55e566ef8ac2c3ab27f2d9dd7ea39168629"
+      },
+      "scripts/Serve-AdvancedDetailFixtures.py": {
+        "lastTask": "15.9",
+        "presentInFinalTree": true,
+        "blob": "ed51aa5eee05768d95657618b89be199fb135201",
+        "sha256": "d15d0cb7730e403d4a35c33610878631832d0566a681ebfc97cd7bf8d4e371ff"
+      },
+      "maestro/advanced-15-performance-regression.yaml": {
+        "lastTask": "15.10",
+        "presentInFinalTree": true,
+        "blob": "0225229507ee7b3ca5c29ef8b2062da506a4e4ea",
+        "sha256": "ff17d4ff6dcebe310d254f9732bd7e571028400ea59168d1fb5bf603f23bb84a"
+      },
+      "scripts/Run-AdvancedLocalMetricBatches.py": {
+        "lastTask": "15.10",
+        "presentInFinalTree": true,
+        "blob": "c92f4da635fb60fb7a6788ed574c93f99cc316fc",
+        "sha256": "45389c3acd3bbf50357bd2f67e633d2a935587e98a004b550eec6cced0966bea"
+      },
+      "scripts/Run-AdvancedPerformanceBatches.py": {
+        "lastTask": "15.10",
+        "presentInFinalTree": true,
+        "blob": "ee294f79eadabecb214678a00cf2dba88ade38e6",
+        "sha256": "ae4513a5a8e4701dd5c4127a0ea066cab13186432a927e198452a7bfb6a6e077"
+      },
+      "scripts/Run-AdvancedPerformanceRegression.py": {
+        "lastTask": "15.10",
+        "presentInFinalTree": true,
+        "blob": "3cc4530844f8cca60a2bdad87ac5f0b318b30059",
+        "sha256": "b3c05cdf66c60b884d4905e1e8ecd259b195d227948d0fbb9c422d9dfcf36685"
+      },
+      "scripts/Serve-AdvancedCombinedFixtures.py": {
+        "lastTask": "15.10",
+        "presentInFinalTree": true,
+        "blob": "955b55517bf982bde67987e849f415566074868d",
+        "sha256": "661d6491df15e4776e64ac1aa6ecc0921f4fc4f30f63406d12e459dd3418407e"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "3e2927d96b8e77a9eec0cd27c758d2adece1c310",
+        "sha256": "5c33162a7e434d9934ce7a6fdf0bfd8f17dbc0781d021ddde2e4023cf9320cee"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "0ce33ed0b671612028362060642e6d9946e7a468",
+        "sha256": "c4cd77a27f3fbb6be74187bf212c6ed7a0b1e5dea2be03f6e01e03e063d026b4"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "b160f533281a41f61f24b03e2f4a2cf301a0e4ca",
+        "sha256": "546289b85602599cc8f6caf71fabbffa900b69a5d5e3d3ff071491d96b6592c2"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "c851865c9966f95d36aa0412f78df28e3b58a5bf",
+        "sha256": "f83b53ebcbf778d63bb244b25bc7e2ce35a9226ae866625558c0b1f849abaa73"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "ca430c8b43bf522a6e347cc68e3ea49b7c52c24c",
+        "sha256": "63ec0428464cb89b01ccff30b7830dc78e0f7c0c7a0ba5fdbb56e9f9b205fbe0"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "25953807e87d6eb89c78997287109ac759a0e511",
+        "sha256": "7425957ac9bcbe187e7352d219a6793f2969e78350e1cfab4f9668d057b22632"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "7ab51273a834923d1878c112afa7bc31985f73ed",
+        "sha256": "7f9b1882ab4554dd86cd1851ef2fdfbc827ef24f3e8f48563cea7d5872c2f46f"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "013e0ffdd1cc2c42702a638bf7d5a0735a6c10ae",
+        "sha256": "15949913128f9fc494c45ef1c650cf38de1d50e364bbfbf9a265b46f23b390fa"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "c9c853b17d704746e1e8484db8ec754153e593b8",
+        "sha256": "0bda6b635068a7438229a6a143b5fec6892baa226e6a03b05da0d1a30731af69"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "bad6f4b1e981fa7979a5b61aef382ba4493eb510",
+        "sha256": "ea7cf72dc9481713a5032388f546b4574cd4c64676bfd43d265e5defe60d2955"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "9be344579ae8b18ee6a0941f3230edf5b122abab",
+        "sha256": "e937b3b5ad16024115b28017fc851564ac31ad1dcc1afd099091b03a1dfb2f9f"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "10314104003b143f41e3da7b214c2d253776c68d",
+        "sha256": "2ebe5919c554d1c8faeaff6b796c753f3795709277169a12cf5f717c38d0d2a2"
+      },
+      "android-app/app/src/main/res/drawable/compare_column.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "6f5c575fe9de2f07b0f7e9478aeb7a20ff825401",
+        "sha256": "4d82d705ca24853a383045fa1111a872aa8fdac43c95180d8920b545fc5a3f24"
+      },
+      "android-app/app/src/main/res/drawable/compare_photo.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "f256af2f0d2959c953bdd960cc5ac6d833e282f8",
+        "sha256": "3b17babe5b536a11df9100e81ae0a17f102e7578b18659af6379405540f913ce"
+      },
+      "android-app/app/src/main/res/drawable/compare_primary.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "eaf77a127b66b57c32a127fdb6ad4ba565b42873",
+        "sha256": "460ac42fb1e666a5f11d3342ddb56e83318393b77af7ff67db0b8fb9afdf4031"
+      },
+      "android-app/app/src/main/res/drawable/compare_secondary.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "576ff0db6951c9d9d402730e3fb88c6ae79d84c4",
+        "sha256": "c759c9d0fada7743f8b1202d66c196c2fc6cee18504e7b2e4d0af28a6ba9e473"
+      },
+      "android-app/app/src/main/res/layout/fragment_compare_purchase.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "0e24debcdffee2a6c193ed3f3bba0ce2670662dc",
+        "sha256": "7b49b1f465aaf72e4254e364c2032a08eabc32c6d7a39c66ce4ed99009df9b88"
+      },
+      "android-app/app/src/main/res/layout/fragment_compare_question.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "f7669594620507e6606dc2baf31e1de9884e6720",
+        "sha256": "66a0befdc8cbc14ef926e05bab673078e4204c343aeca1c8c6baf273d3c50e86"
+      },
+      "android-app/app/src/main/res/layout/fragment_compare_selection.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "674c0567808bf8401e9e4623281ce37184133edc",
+        "sha256": "bd32eb521e39f26d2c0dc4fa5634376d58e9126b71e0baa47df428ceca4c191f"
+      },
+      "android-app/app/src/main/res/layout/fragment_deal_compare.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "6cad5380b7e9b912dea9ef5977165d66e038bd5a",
+        "sha256": "9956e19ce4dcd6d1d973e6bd9c427e49583446d136c50efeb4bc5acf5c0aea8a"
+      },
+      "android-app/app/src/main/res/layout/fragment_deal_detail.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "3c1989a32a5c3dd0f5cf366daa8be002da7ca7e2",
+        "sha256": "b3a1c6679da84f82369b15d0ef15ad885818064c021b4b6d37933073813720ff"
+      },
+      "android-app/app/src/main/res/layout/item_compare_column.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "99a834a71e65ee1c8140a019d0ac43e6d525b178",
+        "sha256": "d71534f3835b1c71e3a99e9004e6abe56bfb3e501b683fe61d1e9c4dcfdf0f2f"
+      },
+      "android-app/app/src/main/res/layout/item_compare_loading_footer.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "35e56449e300ea37f69f8e5c62b1b62288c9d121",
+        "sha256": "153028aeabeb406cb76d6f63bb0d8e59ad5234e8818b7b29476ffcc4c5427024"
+      },
+      "android-app/app/src/main/res/layout/item_compare_selection.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "203d358b5ebb0487036d451338124bc18c2dfe58",
+        "sha256": "e8d150c8928c33665e1b0d055e09ba42c092b7c69ec35282f36861dfcdfafa1e"
+      },
+      "android-app/app/src/main/res/navigation/nav_graph.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "191f9eb309e7691e25237c2ca86e38a303975a64",
+        "sha256": "4a1a5a979066f1ce86dc5da66f8f952e260ba23246a997c719c274098dc2e6c6"
+      },
+      "android-app/app/src/main/res/values/compare_styles.xml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "58fbdfd07df331874c2dcb93ccd84ff3121226bd",
+        "sha256": "8d9a17818e08e59932cd9f2e3df03182ce1a1e5536f99a4681eda41ea7f36f22"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "3f1f39a000885c11c1ba298ec82f62f53c8797a6",
+        "sha256": "3f9669a6e2eb19744b0392925aa4629e3f449bf03fede322aa95c96cab3118d0"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "37c0d549cd0eb98d563aff61bf0039912a0c6941",
+        "sha256": "261157627d4af146df6631f4409769436b34b5d736c346f00aae5d5236d59f36"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "e520ece53b36b4308578a8ea7e36d15fc26b553c",
+        "sha256": "303b986897d82f4f4bd383558a093fa08e468505f9c990488ad7254c3656f96c"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "b1544328c41617a15ca64028e615e600a7353f1f",
+        "sha256": "e46363013b0903cf21d1d5c0d069ef8a084dfe421ef5d9cab49e6f1abf377b9e"
+      },
+      "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "c4a47f001dd75cfc079999c64ee0bae75922c24e",
+        "sha256": "a7e92401ab4995a0e680f95167e9beb27ccba511096f65d9d5b797eba90ec204"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "4382e8edfa13bbe0f8c8da04f51ca70b7b416087",
+        "sha256": "7202dba248ebbec85ec07d4e655507f014d49546d5df5cdf912ac0c336c062da"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "cc778dbb7c064378195a462e36286601a10d45d4",
+        "sha256": "28c64e9dca9c8ea098ff1eef43c53974a77e63ca8197a7a3e54eced986bdf5bd"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "af34b38b02ff4d2234f44bcee886568a8f481874",
+        "sha256": "e34f17fa324ae2247d49b8192a424698ff9af6a44edd9e9939c0db3ba66d873d"
+      },
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "ae3d9f5972530318a026899da61425d552d3b420",
+        "sha256": "e4f1474034d599f11e238f0f3bf12e1cb0b520ca43262aaf7337c98f72c3758a"
+      },
+      "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "0bbe87a46c470c3c82419f44f4b8228bf871655b",
+        "sha256": "f98de0c78a2189215752218decadebee5b559be021a33dae633d57cd0b2afcfc"
+      },
+      "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "3beb35182f4dbe7a34244f7ad0c3bc3a794bbd82",
+        "sha256": "2c0172b8309a61f7caa36a630f806a63ec3db807669253e57cdd58c77a48cd5d"
+      },
+      "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "5c322690fffa9785b4e2894b8041c50b67e4343b",
+        "sha256": "df385698f2c556fe3befeb252d7d2ac7e0d0f2b4da29a6ecc04426731c62df71"
+      },
+      "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "f636f2778cf3f338b23aac7d7f451af2a4cec48e",
+        "sha256": "3bb2824aad2360bfd9fc864ff4e266ac001bfb3995e7425ea30ccdfa1014056d"
+      },
+      "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "24121a92fa79825246f857385b9c84c13bcd54a6",
+        "sha256": "7d24c0f9a7fa6962e03a47f96395ca803f26b8b210a2cae6b25b707f39156f60"
+      },
+      "maestro/advanced-16-compare.yaml": {
+        "lastTask": "16",
+        "presentInFinalTree": true,
+        "blob": "1de381dcf5241c660c1ce16589ddaa243d63bcd3",
+        "sha256": "9327199fd41ba90913d53eb4496ea7ebf4f3dfefd0a3d0f450b70207d51740e9"
+      },
+      "android-app/app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "a9db464e57fb0d1400b68e2ec25b3afce39b2738",
+        "sha256": "6d01260a528c2439d01018fa41369b42f90956642f304938684ddc39840c8dbe"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheDatabaseTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "4a96e56b06eea314c20bfb8def6c1048ab45b4c9",
+        "sha256": "5354f8aea8aff5fb87956c01f6518fb7b355be44b416524fd66bd0138c75732d"
+      },
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheScenarioTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "0661f9d4f7553adb1d8c509c83456f43203f9453",
+        "sha256": "424e575f8132618292db90077902442edab8c1a1a858e8f5e26258e272457c36"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheBanner.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "8455d20022f2e92c10a11b197e02048779d7183f",
+        "sha256": "7f09ce2ffe4dc3b841962194ae5066e6542fa16e4fea28467d2b13cca026ba96"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheDao.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "212810ff25959b435578146b1d60099843be3838",
+        "sha256": "a710c9673a4dff33e4577bf3ac0fabbc7e30f897643239a89a83c92754c50a9e"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheEngine.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "10cb48334a2c5b941cc28ee14bbedb0cd479311a",
+        "sha256": "a92fd0106beaa3616fc9fadbbaf0aa528480cea90c6db27d285f6cbf71c5a8e0"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCachePolicy.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "3b01882bcc381e6da84a0c452f7aa9a0aece610c",
+        "sha256": "149ee24c1bc7cd439cbc36960171c85f7e3e7cf5e1e65eeb68368a7a37e48056"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheStore.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "30fb8ef96c6b2879276464f39e1fec80f6983a31",
+        "sha256": "334b0537ea48083771da51b7636d422094d6f8e5ef26bf00e3810d321a812f11"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogDatabase.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "8ddb235299173d5a13d9797ba33438550bb7eaac",
+        "sha256": "48c430fde1f40adfc90aaa3de796a048795f559558ecd8ffd0575266f547b45e"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "0fba11d40f866a0b3acc2b75d904fdc6555f5a82",
+        "sha256": "2f91d6fd5031ba1fc18ed86ba2a0111a753a104b44d2b2a4fd30156555db5d1d"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRead.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "0dcdefaa4b5e52a0c97b1a97c7b8db439ab7389d",
+        "sha256": "3918968edf0045784c038d1d4cbf0af3747789c28c2b845a9d4acf2d33746a6f"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRecoveryRefresh.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "ce812e7f6a35273ed461d2fd82036887774248ed",
+        "sha256": "c825eed6646a816f4aba4f5c31aecfa34d41b0b2af43ca9df53e5e6768ce2a84"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogSources.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "21259cb8a4678395883347a38f5382ea49f4b516",
+        "sha256": "dce9b27c77fa906aff7198a596f4f069a020347aae7e137ccec911b6e2e33436"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecs.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "80622514bb88c78fb7bc0d25e545b91a8a34f918",
+        "sha256": "b5a2dcef4d405171de8db65838fb378592e3b1151a87b7aed241b80882c27ff9"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/core/network/OfflineWriteInterceptor.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "e3b983782217f2f7df31384a26f5a3e6243cd870",
+        "sha256": "03287430b6c7b73bc8dcdef9ffc74475a9bf48994595419783986d02842f83c3"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/CachedGroupBuyingRepository.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "930ca04af297eb12141900984efd01e6662a3c68",
+        "sha256": "df4f13efa69117522919ddfcaddbb06022717e347c355127d0b6d20e6c736177"
+      },
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CachedCatalogRepository.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "aaf6553c29a92feb1d05d86953e56f4edec174f3",
+        "sha256": "969c1c8b2c06b852a8a4795cd435f58630437c59d0f1c5a5ea3b22038b9857d2"
+      },
+      "android-app/app/src/main/res/drawable/catalog_cache_banner.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "8971b4232318ce3379d7f9ea7f708e76d548ff87",
+        "sha256": "e1817e45f0da85bfcbdd787bd881f6d984697f4570587b590faebcca4d928722"
+      },
+      "android-app/app/src/main/res/layout/include_catalog_cache_banner.xml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "8ff9253730b50fd1351c8408478f570e2b4ae61e",
+        "sha256": "f27cceff25a606bdf04858d2b2c10432439574375ed437c82aba884874ba0a0a"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogCachePolicyTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "f66f6f91ad8fee4cd400b3d868a471325398d97f",
+        "sha256": "c102a6032c43ceba08e8f08b2e142f8b5b38edabe44c0fd3f7e361c829d98543"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOfflineStateTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "6fc9b7a23a7de38412ac9cc51a69ccc6b4444ef2",
+        "sha256": "6f26c0f45dae78c193049f1b9bc4598d7d8181be109e556e885f8691127fe4a8"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOnlineTestEnvironment.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "4d40c30fcac66ff29ab1672237e277f2875bd9e0",
+        "sha256": "40c41c6c301fae0a3902925843320e54d56381f2dcc86c6d4782efaa4fdfc2a0"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogRecoveryRefreshTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "3663ceb22ba6bac382b562cd739ddb6078e0f9b6",
+        "sha256": "260d36b97b2e7f3570cd024106144d4dc8de6c97ead28d3f17962d78baba3c08"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecsTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "b6d8a7415e5eb3fd4d32270b5d33c013302c3301",
+        "sha256": "34af67d0204e20b6853d34e68b4691eed1c7ecc601924f55f48c8ef5451a2696"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/core/network/OfflineWriteInterceptorTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "1cb7590dad5e10b468694a9eb73279b47620dd6a",
+        "sha256": "a1e1c64f8a49a4515ae17f6c0860ac2018e404b9a957b2c0bb0db2b23cc93403"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSessionExpiryTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "5d630d4e91b7128e922b0f9b1aef933dc24e157d",
+        "sha256": "bd21f00752a6a21f7642aa9c4655f07c6e917efd672dc76f90443b73611484ce"
+      },
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/CachedCatalogRepositoryTest.kt": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "f3f2f8070546d79bb467e11a95ae329e546d739f",
+        "sha256": "64461d10e663545a21ea827de58d56c2b11686d98192f0c309a45393bb44dd89"
+      },
+      "maestro/advanced-17-loading.yaml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "a1db6f6a620f6685d56b3898976def87efc7f0e5",
+        "sha256": "fd8e959bb82900c9e034d8f6bc2f877b64db436686b58597e2ae8703b835f09f"
+      },
+      "maestro/advanced-17-offline.yaml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "eb477404cb194ddf6a00b4a96c319761f2545ae3",
+        "sha256": "9393ed85edcba309ae098d227191cc8f5a7024aef4f75bd08745fc58a38ceb09"
+      },
+      "maestro/advanced-17-session-login.yaml": {
+        "lastTask": "17",
+        "presentInFinalTree": true,
+        "blob": "dd5a1c49bd44c9d6cec1ab12229c74bb189cab82",
+        "sha256": "e45a2e89642c0c8d96242295d95b989adb295548ba33563ca33690b67ac34e0d"
+      },
+      "maestro/advanced-18-full.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "666840c07e493be43428ae958cdc2f0c7219d46b",
+        "sha256": "852a679f9ff289ee12926a1d70a9857535815ef075119dab8c967291be894732"
+      },
+      "maestro/advanced-18-compare-selection.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "23c41f6130dee9f246f1ace68fbd1cdac57030f9",
+        "sha256": "a695f091587f66de1b27dd66007219330644fce4507f063e65e4963748ac62d3"
+      },
+      "scripts/Exclude-AdvancedAsrTests.init.gradle": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "f11ce8c98b2bde6887ebf98f06b034f176a38c43",
+        "sha256": "c8e0ad7b8c003d7918335fc16c85f832b5e8f8956b516abaffff05e378c91e76"
+      },
+      "docs/advanced-features-delivery.md": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "ee21731af78b3288f8619c753b3b5b22fbe8266b",
+        "sha256": "063fd6f42fd8d18da899ae313cafafdf4e01a12a9534709c91ddfc894aa98f2c"
+      },
+      "backend/src/main/java/com/fandazi/feature/DomainExceptionHandler.java": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "e530d63b4a3bef9943dc7d84735d81cbb7fcb4e9",
+        "sha256": "3c89690904a1c3b4c6dc866f79f1521f6cc05ae629821658ca97798e5a8aa5e6"
+      },
+      "backend/src/test/java/com/fandazi/feature/DomainExceptionMediaTypeTest.java": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "d86b71e8d2a8ee356f9c8f816ebdb4460ea25ef1",
+        "sha256": "e94dd16f2a7c9ddfe533fd0a0b0dba8821835358ac3c571c74f01b0e5353b6f6"
+      }
+    },
+    "agent": {
+      "config/contracts/agent-protocol-v1.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "0b160c42dd1bbb6b0e0fdfe069946755825b109a",
+        "sha256": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad"
+      },
+      "config/contracts/agent-tools-v1.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "0303b97b7e37fca7253d2670d203f7823c691200",
+        "sha256": "f9f2a4a852d08fc335872b2a132db970e8501c34f03544dcd89c668fc2248eee"
+      },
+      "config/contracts/manifest.yaml": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "042921c2bc9aa5490ba2ed648128512545e09090",
+        "sha256": "2dc715fbe68e101b77d066913269799cf7742579c6b56f1b658ef672d9cfaec0"
+      },
+      "config/contracts/source.sha256": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "e08304bc0bdc22da3dbc6a8867e9086011f7f1c5",
+        "sha256": "e7d046834af2e6c70730827c1802cb78ffad061facc63db23ae291fb82b396e8"
+      },
+      "service/compare.py": {
+        "lastTask": "16协议/Agent",
+        "presentInFinalTree": true,
+        "blob": "5cb756e88b81d68e2484615ac1d197039f3c46cf",
+        "sha256": "ee30aedc6144dda8c36f0cd463fe0eb48e56f85f3ac03eab80d0b8eba8589faa"
+      },
+      "service/engine.py": {
+        "lastTask": "16协议/Agent",
+        "presentInFinalTree": true,
+        "blob": "ce56c0246e3cab766d85ae086568bc89792fc38a",
+        "sha256": "a2244239344ceab013a6bd188865473780d40e42ddf2c50028a6d651ca8480fd"
+      },
+      "tests/test_agent_service_api.py": {
+        "lastTask": "16协议/Agent",
+        "presentInFinalTree": true,
+        "blob": "45ae5e5c5cfc2bdea1d9927805ef5709661b285f",
+        "sha256": "de698f46d7197af8ba1f9b6ec20c4d921f1579c29d4bdac03e8ac7cac3ffe3c2"
+      },
+      "tests/test_compare_context.py": {
+        "lastTask": "16协议/Agent",
+        "presentInFinalTree": true,
+        "blob": "56412606f3ee977766389dbcdf1c6b6ffe934069",
+        "sha256": "06a99948c5f508902c1ec750e85dfca1dd52bc5474b3f6b8d76968be4341a99c"
+      },
+      "tests/test_task2_page_data_contract.py": {
+        "lastTask": "18当前适用修复与交付",
+        "presentInFinalTree": true,
+        "blob": "f8fb78cd2b9c6dad8bb13a6d727c679224221d96",
+        "sha256": "d1e0738eca100394f2c997e689fa668762da050d6cb28f83f38c5bc6f9d85bef"
+      }
+    }
+  },
+  "fileCounts": {
+    "phone": 319,
+    "agent": 9
+  },
+  "task18SourceFiles": {
+    "phone": [
+      "maestro/advanced-18-full.yaml",
+      "maestro/advanced-18-compare-selection.yaml",
+      "scripts/Exclude-AdvancedAsrTests.init.gradle",
+      "docs/advanced-features-delivery.md",
+      "contracts/agent-tools-v1.yaml",
+      "android-app/app/src/main/AndroidManifest.xml",
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+      "backend/src/main/java/com/fandazi/feature/DomainExceptionHandler.java",
+      "backend/src/test/java/com/fandazi/feature/DomainExceptionMediaTypeTest.java",
+      "contracts/agent-protocol-v1.yaml",
+      "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt"
+    ],
+    "agent": [
+      "tests/test_task2_page_data_contract.py",
+      "config/contracts/agent-tools-v1.yaml",
+      "config/contracts/manifest.yaml",
+      "config/contracts/source.sha256",
+      "config/contracts/agent-protocol-v1.yaml"
+    ]
+  },
+  "asrSourceReference": {
+    "checkedAt": "2026-10-05",
+    "scope": "只核对来源元数据，不运行ASR、录音、推理或识别测试",
+    "model": "sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx",
+    "localFixedSha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+    "publisherFileSha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+    "publisherFile": "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09/blob/main/model.int8.onnx",
+    "publisherCard": "https://huggingface.co/csukuangfj/sherpa-onnx-paraformer-zh-small-2024-03-09",
+    "publisherDocumentation": "https://github.com/k2-fsa/sherpa/blob/master/docs/source/onnx/pretrained_models/offline-paraformer/paraformer-models.rst",
+    "upstream": "https://www.modelscope.cn/models/crazyant/speech_paraformer_asr_nat-zh-cn-16k-common-vocab8358-onnx/summary",
+    "sourceIdentity": "来源模型公开SHA256与本轮固定redBook迁移资产一致",
+    "licenseStatus": "原发布者模型卡缺少许可元数据，ModelScope原页未能取得可读许可；再分发许可仍未闭合。其他镜像的Apache标签不能代替该权重的直接授权依据。",
+    "modelDownloaded": false,
+    "asrRun": false,
+    "manualAsr": "未运行，待人工"
+  },
+  "task18Complete": false,
+  "asrRun": false,
+  "formalPerformancePassed": false,
+  "note": "所有当前摘要由精确冻结Git树读取；Task14人工/模型许可与正式arm64性能仍待验收，历史实现提交不改变此事实。",
+  "sourceCommits": {
+    "phone": "6945d1a1f6cbef6e351b15a3adbe52032cf642b6",
+    "agent": "4e87ced0f3aedf2de055a6511e605abeed129d4a"
+  },
+  "preciseSourceCommitVerified": true
+}
