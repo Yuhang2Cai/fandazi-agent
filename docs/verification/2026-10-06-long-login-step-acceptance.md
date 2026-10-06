@@ -18,7 +18,7 @@
 | LL-S02 | 通过 | 定向7通过；最终完整200通过。真实MySQL V20、HTTP包/轮换/同标识恢复/摘要、随机秘密不可撤销、重放撤销、并发单后继、退出和空闲截止通过。online-safe.json、release-safe.json。 |
 | LL-S03 | 通过 | 最终371通过，其中18新增回归；并发20合并、网络重建同请求标识、存储失败、旧响应/新登录/退出竞争、POST0重放、GET一次重读、独立认证Dispatcher饱和回归成立。AndroidJUnit与MockWebServer断言。 |
 | LL-S04 | 通过 | 精确隔离源码两端构建0；八段Maestro实际画面0、逐张亲阅，真实无默认网络、自然130.35秒等待、真实桌面点击/PID死亡。原业务计数1226/8/3/3未变，测试四表0；默认60分钟与设备真实HTTP仪器1项0，原合成账号恢复，加密XML无凭据包明文。device-final-safe.json、screens-reviewed-safe.json、offline-network-safe.json、device-release-safe.json。 |
-| LL-S05 | 待精确提交 | 文档/安全扫描和原28项/索引保护已经建立；源码与两仓文档提交、最终清单复核后才写通过和回写计划。 |
+| LL-S05 | 通过 | 手机源码精确树、仅文档元数据及根仓四文档精确提交完成；原28项字节、原3项暂存blob及根私有3项保留。29项公开文件真实凭据扫描0，技术说明两仓字节一致，报告先登记再勾计划。证据phone-source-commit-safe.json、docs-commit-safe.json、final-verification-safe.json。 |
 
 设备：emulator-5560、Fandazi_Advanced_API_36_1，x86_64，固定同一设备；没有运行ASR或正式性能测试。测试短JWT120秒，真实无摘要轮换等待130.35秒后桌面重开；只首次登录输入密码，后续无隐式密码重登。在线退出有真实MySQL撤销行及受保护JWT401接口证据，退出后的冷启仍为表单。
 
@@ -46,6 +46,6 @@
 
 ## 提交闭合
 
-手机源码提交：`2ad3ee87e58bc574a93dbe8a1c213c989c2997b1`，精确树`4b3a80f2316c106a9550b28a390a649c8c4ac420`；手机技术文档元数据：`0aad72a325465f35eeb5437f38e1495bcdae7fe8`，仅一文档，无可执行源码变化。根仓文档源码提交与最终状态回写：待提交。原ApiClient私人六行本次没有修改，无需三方合并；原28项和原暂存不覆盖、不纳入。最终核对后追加提交号、精确树、文件清单及保护证据，再回写计划。
+手机源码提交：`2ad3ee87e58bc574a93dbe8a1c213c989c2997b1`，精确树`4b3a80f2316c106a9550b28a390a649c8c4ac420`；手机技术文档元数据：`0aad72a325465f35eeb5437f38e1495bcdae7fe8`，仅一文档，无可执行源码变化。根仓四文档精确提交：`89a3cbce559cb99362aec23a9b79b7e3bc3ee766`，树`b70bd898e2234ace5013e744d2510ae315967e70`；最终报告/计划状态回写为本报告所在的后续元数据提交，完整提交号登记在.runtime/long-login/final-verification-safe.json。原ApiClient私人六行本次没有修改，无需三方合并；原28项和原暂存不覆盖、不纳入。保护及精确清单已经实际核对，源码验收报告先写状态后回写计划；文件清单25项见冻结JSON，根仓仅四份文档。
 
-技术文档：[长期登录技术说明](../architecture/2026-10-06-long-login-technical.md)。本报告先登记实际结果，计划此刻保持冻结原勾选状态。所有安全JSON、原始私有日志和截图位于D:/project/-Demo-master/.runtime/long-login；公开文件不包含密码、JWT、刷新秘密、密钥或真实用户数据。
+技术文档：[长期登录技术说明](../architecture/2026-10-06-long-login-technical.md)。本报告先登记实际结果；退出冻结后仅回写计划状态和必要元数据，未修改验收动作、通过条件与证据要求。所有安全JSON、原始私有日志和截图位于D:/project/-Demo-master/.runtime/long-login；公开文件不包含密码、JWT、刷新秘密、密钥或真实用户数据。
