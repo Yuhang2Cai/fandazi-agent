@@ -37,6 +37,8 @@ Embedding 模型也可走 MNN，例如[官方组织](https://huggingface.co/taob
 
 ### 2.1 Jev 类决策模型也可以考虑
 
+GitHub 上进一步核对的 Kev、NanoJev、Laya、decider、OpenDecider 等源码、权重入口和同名项目区别，见 [Jev 类开源模型清单](2026-10-06-open-jev-models.md)。
+
 2026-10-06 补充：前文展开 Qwen 路线，没有覆盖专用决策模型。对当前意图分类任务，Jev 类模型值得进入候选；任务形态更接近直接选择标签和判断复合意图，而非生成聊天文本。工程收益需以本项目评测确认。
 
 | 候选 | 本轮核对的使用方式 | 与 Android 端侧的关系 |
