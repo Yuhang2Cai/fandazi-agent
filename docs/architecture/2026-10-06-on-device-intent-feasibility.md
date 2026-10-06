@@ -43,3 +43,19 @@ Qwen 官方说明其 Embedding 系列支持文本分类等任务，提供不同�
 ## 资料核查范围
 
 前置根仓提交 `530546f8867309bc47477440fae2b6760a61bb90`；核对当前架构文档、意图规格及实验记录。此次仅新增本文；生产源码、规格、规则、阈值、设备和服务均不变。链接正文可访问性与本项目推理能力分开报告，正式路由仍按现有规格执行。
+
+## 延伸阅读：端侧部署博客
+
+2026-10-06按用户要求检索并打开下列文章，发布日期按文章正文记录。此追加仅整理阅读资料，未执行文章中的安装、下载、转换、模型推理或性能实验。内容摘要用于选择阅读顺序，不把作者设备上的数据当作本项目实测。
+
+| 顺序 | 文章 / 日期 | 来源类型与阅读重点 | 对当前项目的参考价值 |
+|---|---|---|---|
+| 1 | [MNN × Qwen 实战：离线运行大模型的正确姿势](https://developer.aliyun.com/article/1688650)，2025-11-13 | 中文，阿里云社区刊载的端侧 AI 创新挑战赛教程；包括引擎编译、模型转换/量化、Android 核心库与 App 构建 | 最适合先理解模型到手机 App 的完整链路；页面属于社区贡献，不把阿里云域名本身当作官方 API 保证，命令与当前 MNN 源码核对 |
+| 2 | [LiteRT: The Universal Framework for On-Device AI](https://developers.googleblog.com/litert-the-universal-framework-for-on-device-ai/)，2026-01-28 | Google 官方博客，介绍转换、CPU/GPU/NPU、AOT/JIT 与回退 | 了解统一运行时如何组织跨芯片适配；涉及 Google Play 分发的路径需结合国内目标设备判断 |
+| 3 | [LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!](https://huggingface.co/blog/llm-inference-on-edge)，2025-03-07 | Hugging Face 博客原始应用教程，包含模型选择、GGUF 量化、环境和手机 Demo | 可参考模型下载与加载、资源管理和本地生成；示例采用 React Native，当前 Kotlin/XML 项目不直接迁移整套 UI |
+| 4 | [Building real-world on-device AI with LiteRT and NPU](https://developers.googleblog.com/en/building-real-world-on-device-ai-with-litert-and-npu/)，2026-04-23 | Google 官方博客，讨论 NPU 生产案例、热管理/电池/帧率、AOT/JIT 与设备覆盖验证 | 对“是否要适配不同设备”有直接参考价值；供应商案例性能不代表分类模型收益 |
+| 5 | [Accelerating on-device AI: A look at Arm and Google AI Edge optimization](https://developers.googleblog.com/en/accelerating-on-device-ai-a-look-at-arm-and-google-ai-edge-optimization/)，2026-05-14 | Google 与 Arm 工程人员撰文，讲模型导出、FP16/INT8、XNNPACK/KleidiAI 和 CPU 基准 | 用于理解 CPU 推理也能优化，以及为何单线程/多线程和实际硬件应分别测试；音频模型案例不等于意图识别案例 |
+
+更直接对应意图分类的补充资料是[BERT 自然语言分类器教程](https://ai.google.dev/edge/litert/libraries/task_library/bert_nl_classifier?hl=zh-CN)，它是官方技术文档，不是博客。配合[ONNX Runtime 移动部署说明](https://onnxruntime.ai/docs/tutorials/mobile/)阅读模型体积、CPU 基线、加速后端与实测指标，比只看聊天生成 Demo 更接近固定业务标签的部署问题。
+
+工程阅读建议：先读第1篇理解 Android 部署链路，再读 BERT 分类教程确定任务接口，最后读第2/4/5篇处理运行时和设备性能。本文中的这个顺序是针对当前项目的判断，不代表框架已经选定或端侧替换已获验收。
