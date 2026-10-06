@@ -30,9 +30,11 @@
 4. 初次隔离Android全量入口用相对批处理路径失败，0测试；改绝对路径。其后371全通过但聚合构建基准模块InvocationTargetException使整体退出1；调整受控JVM到768m/512m后构建0，未改生产代码。最终r5快照重新完整执行371与全部构建，不依赖这一旧失败版本作为最终构建证据。
 5. 首次设备驱动未以-e传LOGIN_PHASE，错误跳过首次登录；第二轮在冷启空容器上提前点我的。都保留失败，正式Maestro增加认证/底栏就绪等待后再冻结，不修改功能通过条件。首次正确登录Maestro0但截图收集仅glob漏掉嵌套文件，改rglob并复用真实通过段，未重复输入密码。
 6. am kill一次未实际回收进程，验收因此停；后续普通死亡真实旧PID消失才计通过，必要时同UID SIGKILL。恢复/退出冷启的固定3秒PID/表单检查过早停；读日志证明进程稍后正常建立，改有界就绪检查及最后额外Maestro表单断言，复验0，首次失败未覆盖。
-7. 最后只校正五个文件的整行中文注释，执行代码与行号逐行一致；仍重新冻结r5、运行最终371/200和构建。新APK/测试APK与已运行八段产物字节摘要完全一致，所有Android资源未变；新旧jar全部解压条目逐字相同，仅包装时间改变。源码修正没有冒用旧APK：最新重新构建的同字节APK与八段设备实际安装SHA一一对应。comment-revision-safe.json、android-full-r7-safe.json、release-safe.json、device-release-safe.json。
+7. 最后只校正五个文件的整行中文注释，执行代码与行号逐行一致；仍重新冻结r5、运行最终371/200和构建。新App APK与八段实际运行产物字节摘要完全一致；测试APK与r3构建摘要一致，并在收尾实际安装运行HTTP仪器，所有Android资源未变；新旧jar全部解压条目逐字相同，仅包装时间改变。源码修正没有冒用旧APK：最新重新构建的同字节APK与八段设备实际安装SHA一一对应。comment-revision-safe.json、android-full-r7-safe.json、release-safe.json、device-release-safe.json。
 
 补充提交预检首次失败：归档统一CRLF而候选补丁含混合换行，误将候选原始SHA与归档原始SHA比较；首次在复制首文件之前停止、没有提交或覆盖。改用带路径属性的Git blob核对拟提交树后通过，构建用的始终为同一精确归档。
+
+最终清单检查器首次把没有Docker HEALTHCHECK的原Chroma容器也要求healthy标签，因此退出1；四个带健康检查的容器均healthy、Chroma保持Up。改为核对其原运行状态并实际GET /api/v2/heartbeat 200，复验通过；没有改服务或降低源码/功能验收标准。
 
 ## 分项判断与边界
 
