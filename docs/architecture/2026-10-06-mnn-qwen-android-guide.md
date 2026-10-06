@@ -35,6 +35,28 @@ MNN 导出映射还包含 Qwen2/Qwen2.5、Llama、Gemma2、Gemma3 文本、Phi�
 
 Embedding 模型也可走 MNN，例如[官方组织](https://huggingface.co/taobao-mnn)中的 Qwen3-Embedding、BGE、GTE；它们输出向量，需要另配经过训练、校准的分类流程，不能直接套聊天提示词输出标签。当前第一层精确规则不能换成向量近似匹配。
 
+### 2.1 Jev 类决策模型也可以考虑
+
+2026-10-06 补充：前文展开 Qwen 路线，没有覆盖专用决策模型。对当前意图分类任务，Jev 类模型值得进入候选；任务形态更接近直接选择标签和判断复合意图，而非生成聊天文本。工程收益需以本项目评测确认。
+
+| 候选 | 本轮核对的使用方式 | 与 Android 端侧的关系 |
+|---|---|---|
+| TypeSafe 官方 Jev | 官方通过 `POST /v1/systemone` 提供；当前列出 `jev-1.13.0` | 可用于后端分类；本轮未找到公开官方离线权重或现成 MNN 包，不能宣称可直接打包到手机 |
+| Laya Multilingual | 开放权重，mmBERT-base 编码器加决策头，约 322M 参数，支持多语言 | 中文候选；电脑推理与 ONNX 路径已有资料，Android 导出、量化和运行仍待验证 |
+| jevos | 第三方本地决策模型，当前 README 提供桌面 OpenVINO INT8 与 GGUF 路径 | 可以考虑本地电脑/服务端对照；桌面发布产物不等于 Android 可直接使用 |
+
+来源：[TypeSafe 官方模型说明](https://docs.typesafe.ai/models)、[Laya 多语言模型卡](https://huggingface.co/convaiinnovations/laya-multilingual)、[jevos 作者仓库](https://github.com/feder-cr/jev)。Laya、jevos 是第三方项目，不是 TypeSafe 发布的 Jev 权重。上述版本和能力按本轮页面核对，尚未固定或运行这些候选模型。
+
+项目实际源码使用 TypeSafe SDK、`decision-model-preview` 和既有服务端地址，第二层一次请求判断 `intent` 与 `is_composite`。这证明已有决策模型接入，不证明该服务端模型与当前官方 `jev-1.13.0` 是同一权重，也不能直接更换模型 ID 后沿用旧阈值和旧证据。依据：[现有路由装配](../../node/base_node/intentRouterNode.py)、[第二层契约](intent-dag-technical-design.md)。
+
+Jev 的 `choice`、`score`、`noul` 直接输出结构化判定与概率，不需要先生成 JSON 字符串；官方也提供[意图路由示例](https://docs.typesafe.ai/patterns/intent-routing)。本项目可继续用 `choice` 表达 12 类意图，以另一个问题表达复合目标，但不同 SDK、响应结构和服务端能力必须做兼容验证。
+
+Laya 接入不能直接照搬 Qwen 的 `llmexport` 命令：它包含编码器、自定义决策头、候选项编码与概率后处理。建议先验证原生推理，再沿作者提供的 ONNX 导出路径做数值与标签对照，最后选择 ONNX Runtime Android，或另行验证通用 ONNX → MNN 转换。权重转换之外，还须迁移分词、输入张量、选项位置和后处理；电脑跑通不等于 Android 跑通。依据：[Laya 作者仓库](https://github.com/NandhaKishorM/laya)、[ORT Mobile](https://onnxruntime.ai/docs/get-started/with-mobile.html)。
+
+本项目候选顺序可调整为：**Laya Multilingual 与 Qwen3-0.6B 同数据对照，现有 TypeSafe 第二层作为基线**。这只是评测建议，不修改正式路由。重点测中文、12 类边界、复合意图、越界误接与置信度校准。Laya 主模型卡明确记录基础模型零样本能力和过度自信限制，不能把特定数据微调后的指标当作未微调模型的通用结果；也不能把作者 GPU/桌面延迟写成手机实测。依据：[Laya 模型卡限制说明](https://huggingface.co/convaiinnovations/laya#honest-limits)。
+
+此补充以 `b86022d` 为前置版本，只修改本指南；未下载、转换、调用付费接口、安装模型或改变源码和设备。以上均属资料核对，不是完成在线测量。
+
 ## 3. 最快上手：先用官方 MNN Chat
 
 1. 从[官方 Android README](https://github.com/alibaba/MNN/blob/024a946b0b8fcf87c8a418229fadd4cd7858ffba/apps/Android/MnnLlmChat/README.md)的 Releases 下载 App；核对版本包含 0.8.3。App 与 MNN 引擎版本号分别管理。
