@@ -1,0 +1,907 @@
+{
+  "task": "Task17",
+  "status": "17-S01–S08通过；精确源码已提交",
+  "sourceTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+  "sourceFiles": [
+    "android-app/app/build.gradle.kts",
+    "android-app/app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json",
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheDatabaseTest.kt",
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheScenarioTest.kt",
+    "android-app/app/src/main/AndroidManifest.xml",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheBanner.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheDao.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheEngine.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCachePolicy.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheStore.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogDatabase.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRead.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRecoveryRefresh.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogSources.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecs.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/network/OfflineWriteInterceptor.kt",
+    "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/CachedGroupBuyingRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CachedCatalogRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+    "android-app/app/src/main/res/drawable/catalog_cache_banner.xml",
+    "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+    "android-app/app/src/main/res/layout/fragment_home.xml",
+    "android-app/app/src/main/res/layout/fragment_search.xml",
+    "android-app/app/src/main/res/layout/fragment_store.xml",
+    "android-app/app/src/main/res/layout/include_catalog_cache_banner.xml",
+    "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogCachePolicyTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOfflineStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOnlineTestEnvironment.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogRecoveryRefreshTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecsTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/network/OfflineWriteInterceptorTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSessionExpiryTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/CachedCatalogRepositoryTest.kt",
+    "android-app/build.gradle.kts",
+    "android-app/settings.gradle.kts",
+    "maestro/advanced-17-loading.yaml",
+    "maestro/advanced-17-offline.yaml",
+    "maestro/advanced-17-session-login.yaml"
+  ],
+  "sourceFileCount": 63,
+  "build": {
+    "sourceTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+    "exitCode": 0,
+    "suites": 72,
+    "tests": 352,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "asrRun": false,
+    "lintErrors": 0,
+    "lintWarnings": 709,
+    "apkSha256": "75cf858f1bd1f5f6649093119fd753de78f2811b0d9ea80681022f47314d5642",
+    "testApkSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+    "developmentApkIdentical": false
+  },
+  "formal": {
+    "sourceTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+    "phase": "r5",
+    "stages": [
+      {
+        "stage": "warm",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "compare",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "loading",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "runtime",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "account",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "hidden",
+        "exitCode": 0,
+        "reusedFrom": "formal-r4-safe.json",
+        "reason": "仅设备备份恢复测试改变；所有生产/界面/流程源码与应用APK逐字不变，该六组实际运行结果不依赖修改的测试方法，且网络/夹具均finally恢复。新测试APK影响Room/缓存仪器，均另亲跑。"
+      },
+      {
+        "stage": "room",
+        "exitCode": 0
+      },
+      {
+        "stage": "original-backup-restore",
+        "exitCode": 0
+      },
+      {
+        "stage": "conditions",
+        "exitCode": 0
+      },
+      {
+        "stage": "images",
+        "exitCode": 0
+      },
+      {
+        "stage": "payload-whitelist",
+        "exitCode": 0
+      },
+      {
+        "stage": "finally-http",
+        "exitCode": 0
+      }
+    ],
+    "executionCompleted": true,
+    "visualReviewed": false,
+    "asrRun": false
+  },
+  "room": {
+    "phase": "room-formal-r5",
+    "device": "emulator-5560",
+    "appSha256": "75cf858f1bd1f5f6649093119fd753de78f2811b0d9ea80681022f47314d5642",
+    "testSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+    "commandExitCode": 0,
+    "testsPassed": true,
+    "specifiedRedAssertion": false,
+    "asrRun": false
+  },
+  "visual": {
+    "sourceTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+    "apkSha256": "75cf858f1bd1f5f6649093119fd753de78f2811b0d9ea80681022f47314d5642",
+    "reviewed": true,
+    "screenshots": 39,
+    "frames": "UI17A–K及既有首页/搜索/聊天/订单/对比/购买",
+    "observations": "主Agent全部实际亲阅；动态真实目录/价格/时间不同于Figma示例，不影响语义。进程恢复IME正常显示；下架只禁用对应套餐，仍可选另一个有效套餐。未见功能缺失、重叠、假图、误启用只读购买或错误确认。",
+    "asrRun": false
+  },
+  "compare": {
+    "phase": "formal-r4",
+    "stages": [
+      {
+        "stage": "selected-online",
+        "counts": {
+          "quotes": 6,
+          "orders": 2,
+          "vouchers": 2,
+          "latestQuote": {
+            "quantity": 1,
+            "totalCents": 9500,
+            "selectedIndex": 2
+          }
+        }
+      },
+      {
+        "stage": "restored-current-price",
+        "counts": {
+          "quotes": 6,
+          "orders": 2,
+          "vouchers": 2,
+          "latestQuote": {
+            "quantity": 1,
+            "totalCents": 9500,
+            "selectedIndex": 2
+          }
+        }
+      },
+      {
+        "stage": "restored-inactive",
+        "counts": {
+          "quotes": 6,
+          "orders": 2,
+          "vouchers": 2,
+          "latestQuote": {
+            "quantity": 1,
+            "totalCents": 9500,
+            "selectedIndex": 2
+          }
+        }
+      },
+      {
+        "stage": "explicit-one-new-quote-cancelled",
+        "counts": {
+          "quotes": 7,
+          "orders": 2,
+          "vouchers": 2,
+          "latestQuote": {
+            "quantity": 1,
+            "totalCents": 9500,
+            "selectedIndex": 2
+          }
+        }
+      }
+    ],
+    "before": {
+      "quotes": 6,
+      "orders": 2,
+      "vouchers": 2,
+      "latestQuote": {
+        "quantity": 1,
+        "totalCents": 9500,
+        "selectedIndex": 2
+      }
+    },
+    "after": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2,
+      "latestQuote": {
+        "quantity": 1,
+        "totalCents": 9500,
+        "selectedIndex": 2
+      }
+    },
+    "actualRequests": [
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/purchases/quotes",
+        "status": 200
+      }
+    ],
+    "readCount": 10,
+    "writeCount": 1,
+    "businessFixtureRestored": true,
+    "actualDeviceHttp": true,
+    "asrRun": false,
+    "complete": true
+  },
+  "runtime": {
+    "phase": "formal-r4",
+    "completedStages": [
+      "runtime-prepare",
+      "runtime-offline",
+      "runtime-restored",
+      "search-offline",
+      "search-process",
+      "search-restored"
+    ],
+    "anchors": {
+      "before": {
+        "publicKey": "store-card-97baea6e-3dc9-4251-bb8a-e0593018e223",
+        "visibleTopRelativeToList": 0,
+        "listTop": 489
+      },
+      "offline": {
+        "publicKey": "store-card-97baea6e-3dc9-4251-bb8a-e0593018e223",
+        "visibleTopRelativeToList": 0,
+        "listTop": 704
+      }
+    },
+    "process": {
+      "oldPid": "4111",
+      "newPid": "5449",
+      "actualDeath": true
+    },
+    "actualRequests": [
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/milk-tea-7d6607552ce5.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/milk-tea-7d6607552ce5.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/dim-sum-7b62b7c9c192.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/dim-sum-7b62b7c9c192.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/pumpkin-millet-b8963b53efce.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/pumpkin-millet-b8963b53efce.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/chicken-leg-rice-96290f2ebb70.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/chicken-leg-rice-96290f2ebb70.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/beef-noodle-42f34ebef0e9.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/tomato-egg-noodles-aaec774a72d9.jpg",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/tomato-egg-noodles-aaec774a72d9.jpg",
+        "status": 200
+      }
+    ],
+    "readCount": 18,
+    "writeCount": 0,
+    "before": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "after": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "deviceActualHttpPassed": true,
+    "asrRun": false,
+    "completed": true
+  },
+  "account": {
+    "phase": "formal-r4",
+    "stages": [
+      "account-switch",
+      "account-offline",
+      "account-restore-owner"
+    ],
+    "emptyAccountBefore": {
+      "quotes": 0,
+      "orders": 0,
+      "vouchers": 0
+    },
+    "emptyAccountAfter": {
+      "quotes": 0,
+      "orders": 0,
+      "vouchers": 0
+    },
+    "actualRequests": [
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/auth/login",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/cities",
+        "status": 200
+      }
+    ],
+    "businessWrites": 0,
+    "actualDeviceHttp": true,
+    "asrRun": false,
+    "complete": true
+  },
+  "hidden": {
+    "phase": "formal-r4",
+    "stages": [
+      "hidden-prepare",
+      "hidden-offline-return",
+      "hidden-restored"
+    ],
+    "requests": [
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      }
+    ],
+    "reads": 3,
+    "writes": 0,
+    "actualDeviceHttp": true,
+    "complete": true,
+    "asrRun": false
+  },
+  "conditions": {
+    "phase": "formal-r5",
+    "conditions": [
+      {
+        "condition": "12h",
+        "exitCode": 0
+      },
+      {
+        "condition": "25h",
+        "exitCode": 0
+      },
+      {
+        "condition": "incomplete",
+        "exitCode": 0
+      },
+      {
+        "condition": "cold",
+        "exitCode": 0
+      },
+      {
+        "condition": "detail",
+        "exitCode": 0
+      },
+      {
+        "condition": "different-condition",
+        "exitCode": 0
+      }
+    ],
+    "cacheRestored": true,
+    "networkSwitchesRestored": {
+      "wifi": "1",
+      "data": "1"
+    },
+    "deviceActualHttpPassed": true,
+    "completed": true,
+    "asrRun": false
+  },
+  "images": {
+    "phase": "formal-r5",
+    "source": "实际Spring同镜像Tomcat访问日志，城市健康探测另列",
+    "catalogRequests": [
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200,
+        "durationNative": "90602"
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/chili-chicken-rice-5ec12eff9907.jpg",
+        "status": 200,
+        "durationNative": "31642"
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/chili-chicken-rice-5ec12eff9907.jpg",
+        "status": 200,
+        "durationNative": "5570"
+      }
+    ],
+    "catalogReadCount": 3,
+    "catalogWriteCount": 0,
+    "healthOrCityReadCount": 8,
+    "before": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "after": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "actualPartialPhotoWarm": true,
+    "actualMissingImageUi": true,
+    "deviceActualHttpPassed": true,
+    "networkRestored": true,
+    "backendMutated": false,
+    "asrRun": false,
+    "completed": true
+  },
+  "loading": {
+    "phase": "formal-r4",
+    "stages": [
+      "loading-cache-first",
+      "loading-refresh",
+      "loading-restored"
+    ],
+    "before": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "after": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2
+    },
+    "oldPid": "1871",
+    "newPid": "2640",
+    "actualProcessRestart": true,
+    "finallyUnlocked": true,
+    "actualDeviceHttp": true,
+    "asrRun": false,
+    "complete": true
+  },
+  "actualPayloadWhitelist": {
+    "phase": "formal-r5-actual-whitelist",
+    "method": "actualPublicCacheWhitelist",
+    "exitCode": 0,
+    "actualPass": true,
+    "apkSha256": "75cf858f1bd1f5f6649093119fd753de78f2811b0d9ea80681022f47314d5642",
+    "testApkSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+    "asrRun": false
+  },
+  "steps": {
+    "sourceTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+    "apkSha256": "75cf858f1bd1f5f6649093119fd753de78f2811b0d9ea80681022f47314d5642",
+    "steps": {
+      "17-S01": {
+        "status": "通过",
+        "evidence": [
+          "task17-cache-contract.md",
+          "android-app/app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json",
+          "formal-r5-actual-whitelist-safe.json"
+        ]
+      },
+      "17-S02": {
+        "status": "通过",
+        "evidence": [
+          "2026-10-05-advanced-ui-confirmation.md",
+          "visual-formal-r5-safe.json"
+        ]
+      },
+      "17-S03": {
+        "status": "通过",
+        "evidence": [
+          "policy-red-r2.xml",
+          "repository-red-r2-safe.json",
+          "stale-first-red.xml",
+          "recovery-events-red.xml",
+          "recovery-resume-red.xml",
+          "android-submit-r5-safe.json"
+        ]
+      },
+      "17-S04": {
+        "status": "通过",
+        "evidence": [
+          "room-formal-r5-safe.json",
+          "android-submit-r5-safe.json",
+          "formal-r5-actual-whitelist-safe.json"
+        ]
+      },
+      "17-S05": {
+        "status": "通过",
+        "evidence": [
+          "runtime-state-formal-r4-safe.json",
+          "hidden-return-formal-r4-safe.json",
+          "loading-cache-formal-r4-safe.json"
+        ]
+      },
+      "17-S06": {
+        "status": "通过",
+        "evidence": [
+          "real-images-formal-r5-safe.json",
+          "compare-recovery-formal-r4-safe.json"
+        ]
+      },
+      "17-S07": {
+        "status": "通过",
+        "evidence": [
+          "cache-states-formal-r5-safe.json",
+          "account-switch-formal-r4-safe.json",
+          "runtime-state-formal-r4-safe.json"
+        ]
+      },
+      "17-S08": {
+        "status": "通过",
+        "evidence": [
+          "freeze-r5.json",
+          "android-submit-r5-safe.json",
+          "formal-r5-safe.json",
+          "visual-formal-r5-safe.json",
+          "b589aed71d7d996063d6ae2e70b4d2441b200e40"
+        ]
+      }
+    },
+    "asrRun": false
+  },
+  "asrRun": false,
+  "formalPerformanceRun": false,
+  "unrun": [
+    "Task14人工ASR及模型再分发许可",
+    "Task15正式arm64三批性能"
+  ],
+  "evidenceRoot": ".runtime/advanced/task17-stage/",
+  "commits": {
+    "phoneCommit": "b589aed71d7d996063d6ae2e70b4d2441b200e40",
+    "phoneTree": "3f60549afa9e2e1f8f0331ba84b48ef29730fbd3",
+    "phoneFiles": [
+      "android-app/app/build.gradle.kts",
+      "android-app/app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json",
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheDatabaseTest.kt",
+      "android-app/app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheScenarioTest.kt",
+      "android-app/app/src/main/AndroidManifest.xml",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheBanner.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheDao.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheEngine.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCachePolicy.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogCacheStore.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogDatabase.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRead.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogRecoveryRefresh.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/CatalogSources.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecs.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+      "android-app/app/src/main/java/com/fandazi/app/core/network/OfflineWriteInterceptor.kt",
+      "android-app/app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/CachedGroupBuyingRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CachedCatalogRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+      "android-app/app/src/main/res/drawable/catalog_cache_banner.xml",
+      "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+      "android-app/app/src/main/res/layout/fragment_home.xml",
+      "android-app/app/src/main/res/layout/fragment_search.xml",
+      "android-app/app/src/main/res/layout/fragment_store.xml",
+      "android-app/app/src/main/res/layout/include_catalog_cache_banner.xml",
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogCachePolicyTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOfflineStateTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogOnlineTestEnvironment.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/CatalogRecoveryRefreshTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecsTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/network/OfflineWriteInterceptorTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSessionExpiryTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/store/CachedCatalogRepositoryTest.kt",
+      "android-app/build.gradle.kts",
+      "android-app/settings.gradle.kts",
+      "maestro/advanced-17-loading.yaml",
+      "maestro/advanced-17-offline.yaml",
+      "maestro/advanced-17-session-login.yaml"
+    ],
+    "files": 63,
+    "originalStagedPreserved": true,
+    "dirtyPrivateAndFuturePreserved": true,
+    "asrRun": false
+  }
+}

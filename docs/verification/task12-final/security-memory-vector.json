@@ -1,0 +1,50 @@
+{
+  "anonymous": {
+    "/api/group-orders": 401,
+    "/api/agent/memories": 401,
+    "/error": 401
+  },
+  "retiredJWT": {
+    "/api/addresses": 403,
+    "/api/cart": 403,
+    "/api/carts": 403,
+    "/api/orders": 403,
+    "/api/automation": 403,
+    "/internal/tools/query_faq": 403
+  },
+  "defaultFaultControl": 404,
+  "crossUserOrder": 400,
+  "crossUserMemory": {
+    "edit": 404,
+    "confirm": 404,
+    "delete": 404,
+    "listOwnerOverrideIgnored": true,
+    "clearOwnerOverrideIgnored": true,
+    "victimFactUnchanged": true
+  },
+  "internalMemoryAnonymous": 401,
+  "internalMemoryWrongJWT": 401,
+  "memoryAuthorityAndVector": {
+    "ownedRows": 7,
+    "statuses": {
+      "confirmed": 2,
+      "deleted": 3,
+      "pending": 1,
+      "pending_sensitive": 1
+    },
+    "confirmedActive": 2,
+    "ownedVectorCount": 2,
+    "pendingOutbox": 0,
+    "activeIdsAndVersionsMatch": true,
+    "deletedAndPendingNotIndexed": true,
+    "checkedUsers": 3
+  },
+  "globalMemoryIndexReadonly": {
+    "mysqlRows": 21,
+    "activeConfirmed": 8,
+    "vectorRows": 8,
+    "activeIdsOwnersVersionsMatch": true,
+    "noDeletedPendingOrOrphanVector": true
+  },
+  "allAssertionsPassed": true
+}

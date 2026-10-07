@@ -1,0 +1,281 @@
+{
+  "tree": "ebf2a13a7ee203ba98e8be2a2f09926dc7baa8f1",
+  "files": [
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/deal/DealDetailLoadingDeviceTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailPayloadContractTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailSchedulingTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/StoreQuerySchedulingTest.kt",
+    "maestro/advanced-15-detail-loading.yaml",
+    "maestro/advanced-15-detail-purchase-return.yaml",
+    "scripts/Serve-AdvancedDetailFixtures.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/deal/DealDetailLoadingDeviceTest.kt": "7a04b4e1a54090b088c3a61ea3f596d43c6828c4c042ef47aa35c430167023d8",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt": "b011d14ddecdfb32cba05716b38c2f72441bf87ba97dec298c684d50717e7d3a",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt": "e21c8dd9754ffb0b71f03784bca52f0a5ff166a3ab02850a074f1c3453ef95e7",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt": "2f95ad866dd53135b80256ed1a56b18f0c6482a57070fd36f8a15d72f23dc528",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt": "6be90027b01df30ece6bbcf6cf3ab32928beae945de522df448f2544a8574c17",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt": "511e85b01eec340f66f147bffd559f71484fc51df3f09d3500af045d770d2979",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt": "c61674d35b00c38f7e2936bf899310be77e7e47bc5eeb933b08f45fa06de7ab8",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt": "283cc73227b1beb5e8cf77a659ccc7bba082311ac499d77e1722c45849d81d48",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailPayloadContractTest.kt": "7a8153317182708b38d20d8fa050052d861baa4840eae5d0258cbd99357d4a92",
+    "android-app/app/src/test/java/com/fandazi/app/feature/deal/DealDetailSchedulingTest.kt": "3151daabcbcc8cbb7befe50639d195e4de58a179a2293827b6c0cc26a6ea4de4",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt": "64626d18084380f1c992d9ddb462dcada0e4b05ca6254d93fd5febb8096dca07",
+    "android-app/app/src/test/java/com/fandazi/app/feature/store/StoreQuerySchedulingTest.kt": "ebb994eeeeb1f745e66443b8a212f200830bf2c432ca4b82a8b816556f1b8639",
+    "maestro/advanced-15-detail-loading.yaml": "26d821861b49a9d0bf4caa36012d19652b0131f094210dc6ebaa59da141f86e8",
+    "maestro/advanced-15-detail-purchase-return.yaml": "5fe325d1dd3917f1550f2bf223994b8eb0ea111ec95f2caa7eff06e45d3ccc43",
+    "scripts/Serve-AdvancedDetailFixtures.py": "4a0623df5be0cadee04b0ff077742ed28f120b99db2109dbda772b86122b59e0"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "b1826c33f46c6336c3892f84fdd0296ed2b4ffd426d3753399238e74ec5d2aa0",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "deb6ec4942dedbda97c03cdb2ceacbbb50850e3de4b00f58c728072ee096c15f"
+  },
+  "androidTests": 58,
+  "androidSuites": 11,
+  "lintErrors": 0,
+  "lintWarnings": 657,
+  "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+  "device": {
+    "passed": true,
+    "deviceTests": 2,
+    "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+    "testApkSha256": "a2f853ae4c2532a6d4f7a5a8989fe94b88718d08ba220d5bdc415c85d36a1ad2",
+    "firstTrustedContentMs": 171,
+    "fullyOperableMs": 3243,
+    "httpDetailRequests": 3,
+    "httpOptionsRequests": 3,
+    "httpWrites": 0,
+    "scope": "三个详情/选项请求：首屏方法1组，切换/退出方法2组；非正式arm64性能",
+    "ASR": "未运行"
+  },
+  "ui": {
+    "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+    "stages": {
+      "slow-open-store": {
+        "exitCode": 0
+      },
+      "slow-first": {
+        "exitCode": 0
+      },
+      "slow-full": {
+        "exitCode": 0
+      },
+      "failure-open-store": {
+        "exitCode": 0
+      },
+      "list-failure": {
+        "exitCode": 0
+      },
+      "local-retry": {
+        "exitCode": 0
+      },
+      "wrong-list-open-store": {
+        "exitCode": 0
+      },
+      "wrong-list-store": {
+        "exitCode": 0
+      },
+      "wrong-detail-open-store": {
+        "exitCode": 0
+      },
+      "wrong-detail-id": {
+        "exitCode": 0
+      },
+      "missing-price-open-store": {
+        "exitCode": 0
+      },
+      "missing-price": {
+        "exitCode": 0
+      }
+    },
+    "ASR": "未运行",
+    "scope": "明确合成公开HTTP状态，真实导航/页面；慢截图10秒，设备性能方法3秒另记"
+  },
+  "readBoundaries": {
+    "detailRequestsBeforeLocalRetry": 3,
+    "detailRequestsAfterLocalRetry": 3,
+    "localRetryNoDetailRequest": true,
+    "httpWrites": 0,
+    "slowScreenshotDelayMs": 10000,
+    "performanceMeasurementDelayMs": 3000
+  },
+  "purchase": {
+    "exitCode": 0,
+    "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+    "beforeOrders": 0,
+    "afterOrders": 1,
+    "mockPaymentOnly": true,
+    "ASR": "未运行",
+    "status": "PAID",
+    "paidAmountMatchesActualDeal": true,
+    "publicDealId": "3ddc59e3-dd17-4f48-aef0-7e60101f9ad6"
+  },
+  "visualReview": "主Agent实际逐屏核对",
+  "visualEvidence": {
+    "reviewedByMainAgent": true,
+    "apkSha256": "49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b",
+    "screenshots": 15,
+    "source": "submit-r1实际Maestro；最终r2 Android/backend/data/contracts/两Maestro完整树相同，未使用私人夹具分支移除不改变公开界面或实际购买",
+    "figma": {
+      "UI06": "64:225",
+      "UI03": "64:2",
+      "UI07": "29:41",
+      "UI08": "29:59",
+      "UI09": "29:82",
+      "UI01": "63:2",
+      "UI10": "31:2"
+    },
+    "checked": "四个联系表及选项就绪原始全图实际查看；详情/慢选项/错误/重试/切换/返回，实际取消确认/支付/成功/订单/首页逐屏核对",
+    "result": "无新增结构错误、重叠、不可点击或默认业务事实；合成公开DTO图片null明确缺图，实际交易真实目录图片及整数分金额",
+    "images": [
+      {
+        "index": 1,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\tab-purchase-return-no-old-payment.png",
+        "sha256": "fe427957855a527a92f1d764f93ba29de38dae5c5badbbe95f8e54515665a7a2"
+      },
+      {
+        "index": 2,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\tab-purchase-success-order-root.png",
+        "sha256": "71e56020a8a4415202ffbbc29109562090fb981e16a8b08befc82bef14ab908b"
+      },
+      {
+        "index": 3,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\UI-07-cancel-before-submit.png",
+        "sha256": "c10b5785003eee8ecf8dc98668cf36cd4d88d143c20a1e0c48b6360ab22d322b"
+      },
+      {
+        "index": 4,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\UI-07-confirmation.png",
+        "sha256": "c10b5785003eee8ecf8dc98668cf36cd4d88d143c20a1e0c48b6360ab22d322b"
+      },
+      {
+        "index": 5,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\UI-08-payment.png",
+        "sha256": "9945307635918739da15f255b567521e74a1fc99d17ba8841d6df837e1d48500"
+      },
+      {
+        "index": 6,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\purchase-submit-r1\\2026-10-05_110129\\advanced-15-detail-purchase-return\\takeScreenshot\\UI-09-success.png",
+        "sha256": "9662d29385969149a942dbb888fe23b194348c15b3e96f6189f772cacf1ef05a"
+      },
+      {
+        "index": 7,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\list-failure\\2026-10-05_105805\\advanced-15-detail-loading\\takeScreenshot\\detail-options-failure-keeps-content.png",
+        "sha256": "b69e1699bef46913d0b4f3c014ccaa76d3295e9f91bc684a0b4dc960e0bfd2a9"
+      },
+      {
+        "index": 8,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\local-retry\\2026-10-05_105825\\advanced-15-detail-loading\\takeScreenshot\\detail-options-local-retry-restored.png",
+        "sha256": "09bacc11ae36c370a5fcc0314d758832d034747fcbddecf4e6829703d596c984"
+      },
+      {
+        "index": 9,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\missing-price\\2026-10-05_110050\\advanced-15-detail-loading\\takeScreenshot\\detail-rejects-missing-price.png",
+        "sha256": "f2ebe02834cc599f5dd975da27fe44a998b1491bfdcafc2b30e3e4aea9d9bfb2"
+      },
+      {
+        "index": 10,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\slow-first\\2026-10-05_105637\\advanced-15-detail-loading\\takeScreenshot\\detail-readonly-before-options.png",
+        "sha256": "7b55e317e153b8a0f949dfab90fa1057ab001aea599e5f67b1f9981774570d46"
+      },
+      {
+        "index": 11,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\slow-full\\2026-10-05_105657\\advanced-15-detail-loading\\takeScreenshot\\detail-business-return-store.png",
+        "sha256": "cf8b5ad150c800ddd24183ca5073e1dcc2bdd4cdf8b4e9a0ab4936d3ad884271"
+      },
+      {
+        "index": 12,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\slow-full\\2026-10-05_105657\\advanced-15-detail-loading\\takeScreenshot\\detail-options-ready.png",
+        "sha256": "a21c9ac35946854301e2357717da3a693ed6e7245e38e0b97f8de5bbdd776be4"
+      },
+      {
+        "index": 13,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\slow-full\\2026-10-05_105657\\advanced-15-detail-loading\\takeScreenshot\\detail-switch-new-trusted-content.png",
+        "sha256": "a8a1ad74a9de0352c40bcb546f574fa4772df9cf070aa876b8572e4ce11d5603"
+      },
+      {
+        "index": 14,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\wrong-detail-id\\2026-10-05_110000\\advanced-15-detail-loading\\takeScreenshot\\detail-rejects-wrong-detail-id.png",
+        "sha256": "8080b7ccebffd30dffcb8bf54c4517c94d0b32fa352e507a370817a12088f7ac"
+      },
+      {
+        "index": 15,
+        "path": "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-9-stage\\ui-submit-r1\\wrong-list-store\\2026-10-05_105912\\advanced-15-detail-loading\\takeScreenshot\\detail-rejects-wrong-list-store.png",
+        "sha256": "a728582c16eeab558c7d8de1a5c99591ca5badfc5dc7b0fbc1465baada20da69"
+      }
+    ],
+    "readyOriginalPixelInfo": {
+      "mode": "RGB",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "size": [
+        1080,
+        2400
+      ]
+    },
+    "asr": "未操作"
+  },
+  "baseline": {
+    "tests": 9,
+    "failures": 7,
+    "specifiedNewFailures": {
+      "businessReturnRefreshesStoreFacts": "业务返回不能吞掉门店刷新",
+      "missingRequiredFieldsAreRejected": "缺字段必须拒绝",
+      "coerciblePriceIsNotTrusted": "错误金额类型必须拒绝"
+    },
+    "allFailedNames": [
+      "businessReturnRefreshesStoreFacts",
+      "coerciblePriceIsNotTrusted",
+      "missingRequiredFieldsAreRejected",
+      "optionsFailureKeepsVerifiedReadOnlyDetail",
+      "trustworthyDetailIsVisibleBeforeThreeSecondOptions",
+      "wrongDetailIdNeverDisplaysAnotherDeal",
+      "wrongStoreInOptionsNeverAuthorizesPurchase"
+    ]
+  },
+  "backend": "完整backend/data/contracts/compose树未变，复用15.7冻结部署和18项后端测试；本轮实际报价/订单/模拟支付另验",
+  "performance": "固定100ms/3000ms公开HTTP响应的x86_64单次局部时序；正式arm64三批/≥20%/≤5%未运行，无法确认",
+  "asr": "所有ASR/音频验证未运行",
+  "commit": "7fa7478c41472c863b4faf9ddcdaae5f5723bc10",
+  "fixtureScopeRecheck": {
+    "checks": {
+      "privateReadUsesRealSpring401": true,
+      "normalPublicReads": true,
+      "localOptionsFailure": true,
+      "wrongStoreInjection": true,
+      "wrongIdInjection": true,
+      "missingPriceInjection": true,
+      "actual100And3000Delay": true
+    },
+    "exitCode": 0,
+    "oldFixtureStatus": 200,
+    "newFixtureStatus": 401,
+    "newFixturePort": 18093,
+    "detailDelayObservedMs": 123.5,
+    "optionsDelayObservedMs": 3023.2,
+    "businessWrites": 0,
+    "publicLogicByteProof": "fixture-scope-diff.json"
+  },
+  "revision": "r2",
+  "unaffectedEvidenceReuse": "Android/后端/数据/契约/Compose/两Maestro文件逐树相同；公开HTTP逻辑逐字不变，改动仅未使用私人合成分支。新进程18093实际边界/全部公开注入复验通过，12公开UI及真实Spring购买复用r1同APK事实；重新隔离构建和设备复验。"
+}

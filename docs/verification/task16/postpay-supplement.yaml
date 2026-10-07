@@ -1,0 +1,38 @@
+# 显式离开交易叶子后回到公开对比；不点击旧确认、不自动发起第二笔交易。
+appId: com.fandazi.app
+---
+- tapOn:
+    id: com.fandazi.app:id/payment_success_orders
+- tapOn:
+    id: com.fandazi.app:id/homeFragment
+- extendedWaitUntil:
+    visible:
+      id: com.fandazi.app:id/store_name
+    timeout: 30000
+- tapOn:
+    id: com.fandazi.app:id/store_name
+    index: 0
+- tapOn:
+    id: com.fandazi.app:id/store_compare_open
+- extendedWaitUntil:
+    visible: 已选3项 · 开始对比
+    timeout: 60000
+- tapOn:
+    id: com.fandazi.app:id/compare_start
+- extendedWaitUntil:
+    visible:
+      id: com.fandazi.app:id/compare_ask
+      enabled: true
+    timeout: 30000
+- assertVisible: compare-column-${MAESTRO_DEAL_1}
+- assertVisible: compare-column-${MAESTRO_DEAL_2}
+- assertVisible: ¥92.00
+- assertVisible: ¥90.00
+- takeScreenshot: compare-after-purchase-public-selection
+- swipe:
+    start: 85%, 45%
+    end: 20%, 45%
+    duration: 500
+- assertVisible: compare-column-${MAESTRO_DEAL_3}
+- assertNotVisible: compare-column-${MAESTRO_DEAL_4}
+- takeScreenshot: compare-after-purchase-third-preserved

@@ -1,0 +1,59 @@
+{
+  "protected": {
+    "r7": {
+      "rows": 8870,
+      "modified": 0,
+      "deleted": 0
+    },
+    "r1": {
+      "rows": 7837,
+      "modified": 0,
+      "deleted": 0
+    },
+    "r5": {
+      "rows": 8336,
+      "modified": 0,
+      "deleted": 0
+    },
+    "r6": {
+      "rows": 8836,
+      "modified": 0,
+      "deleted": 0
+    }
+  },
+  "finalRows": 9039,
+  "tables": 40,
+  "oldColumnProjection": true,
+  "legacyNicknameNullVerified": true,
+  "newColumnProtectedRows": 228,
+  "newColumnModified": 0,
+  "preservedFixtures": [
+    {
+      "round": "r1",
+      "inventory": 2,
+      "purchaseOrders": 1
+    },
+    {
+      "round": "r3",
+      "inventory": 2,
+      "purchaseOrders": 1
+    },
+    {
+      "round": "r5",
+      "inventory": 2,
+      "purchaseOrders": 1
+    },
+    {
+      "round": "r6",
+      "inventory": 4,
+      "purchaseOrders": 0
+    },
+    {
+      "round": "r7",
+      "inventory": 4,
+      "purchaseOrders": 0
+    }
+  ],
+  "r7ReviewWrites": 0,
+  "task8OriginalFactsProtectedByR1Hashes": true
+}

@@ -1,0 +1,1710 @@
+{
+  "phoneTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+  "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+  "applicableChecksPassed": true,
+  "visualReviewed": true,
+  "environmentReleased": true,
+  "task18Complete": false,
+  "asrRun": false,
+  "formalPerformanceRun": false,
+  "screensActuallyViewed": 38,
+  "unrun": [
+    "人工ASR/语音回填及取消权限后台场景",
+    "原模型再分发许可核实",
+    "固定arm64真机三批正式性能"
+  ],
+  "passedStepIds": [
+    "18-S02",
+    "18-S06"
+  ],
+  "task": "Task18",
+  "status": "所有本轮适用实现/自动验收通过；人工ASR/模型许可/正式真机性能待验收，整体未完成",
+  "sourceParents": {
+    "phone": "b589aed71d7d996063d6ae2e70b4d2441b200e40",
+    "agent": "b9dce22d2b1a8ec40f387a8a8094ff50971c22fb"
+  },
+  "sourceFiles": {
+    "phone": [
+      "maestro/advanced-18-full.yaml",
+      "maestro/advanced-18-compare-selection.yaml",
+      "scripts/Exclude-AdvancedAsrTests.init.gradle",
+      "docs/advanced-features-delivery.md",
+      "contracts/agent-tools-v1.yaml",
+      "android-app/app/src/main/AndroidManifest.xml",
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+      "backend/src/main/java/com/fandazi/feature/DomainExceptionHandler.java",
+      "backend/src/test/java/com/fandazi/feature/DomainExceptionMediaTypeTest.java",
+      "contracts/agent-protocol-v1.yaml",
+      "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt",
+      "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt"
+    ],
+    "agent": [
+      "tests/test_task2_page_data_contract.py",
+      "config/contracts/agent-tools-v1.yaml",
+      "config/contracts/manifest.yaml",
+      "config/contracts/source.sha256",
+      "config/contracts/agent-protocol-v1.yaml"
+    ]
+  },
+  "tests": {
+    "agent": {
+      "exitCode": 0,
+      "tests": 575,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 20,
+      "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+      "phoneTree": "99a1e73467933eeacb9fa9608a829fecf8c6f2c8",
+      "skipDetails": [
+        {
+          "class": "tests.test_agent_service_e2e_live",
+          "name": "test_spring_gateway_uses_new_agent_for_greeting_and_empty_orders",
+          "reason": "需真实 Spring/MySQL/新 Agent 同时运行"
+        },
+        {
+          "class": "tests.test_agent_service_e2e_live",
+          "name": "test_spring_complaint_pause_and_explicit_confirmation",
+          "reason": "需真实 Spring/MySQL/新 Agent 同时运行"
+        },
+        {
+          "class": "tests.test_agent_service_e2e_live",
+          "name": "test_spring_refund_uses_owned_voucher_and_waits_for_confirmation",
+          "reason": "需真实 Spring/MySQL/新 Agent 同时运行"
+        },
+        {
+          "class": "tests.test_agent_service_e2e_live",
+          "name": "test_spring_composite_read_request_uses_real_planner_and_dag",
+          "reason": "需真实 Spring/MySQL/新 Agent 同时运行"
+        },
+        {
+          "class": "tests.test_agent_service_live",
+          "name": "test_live_health_jwt_and_greeting_ndjson",
+          "reason": "需显式启用真实新 Agent 进程"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[no_orders]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[pending_payment]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[refundable]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[refund_requested]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[reviewable]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[reviewed]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_fixtures_live",
+          "name": "test_real_isolated_fixture_states_and_ownership[no_candidates]",
+          "reason": "需要真实 MySQL 与显式开启的 development 夹具"
+        },
+        {
+          "class": "tests.test_task2_page_data_live",
+          "name": "test_real_catalog_uses_uuid_and_has_actual_and_missing_image_paths",
+          "reason": "需要 Task2 最新 Spring 与真实 MySQL"
+        },
+        {
+          "class": "tests.test_task2_page_data_live",
+          "name": "test_real_payment_snapshot_and_refund_summary_are_backend_owned",
+          "reason": "需要 Task2 最新 Spring 与真实 MySQL"
+        },
+        {
+          "class": "tests.test_task4_browse_live",
+          "name": "test_real_directory_sort_filter_null_location_and_distinct_packages",
+          "reason": "需要最新双服务与真实 MySQL"
+        },
+        {
+          "class": "tests.test_task4_browse_live",
+          "name": "test_public_gateway_real_single_goal_recommendation",
+          "reason": "需要最新双服务与真实 MySQL"
+        },
+        {
+          "class": "tests.test_task4_browse_live",
+          "name": "test_public_gateway_missing_city_then_reply_restores_real_recommendation",
+          "reason": "需要最新双服务与真实 MySQL"
+        },
+        {
+          "class": "tests.test_task8_support_live",
+          "name": "test_support_catalog_and_owned_one_shot_error",
+          "reason": "需要真实开发 Spring/MySQL 及显式错误验证开关"
+        },
+        {
+          "class": "tests.test_task8_support_live",
+          "name": "test_owned_refund_progress_reloads_from_voucher",
+          "reason": "需要真实开发 Spring/MySQL 及显式错误验证开关"
+        },
+        {
+          "class": "tests.test_task8_support_live",
+          "name": "test_live_composite_city_question_resumes_and_keeps_actual_faq",
+          "reason": "需要真实新 Agent 模型、规划与持久化"
+        }
+      ],
+      "asrRun": false
+    },
+    "backend": {
+      "sourceTree": "09a318db24e84feda30d4192ebb3363e1333fb4e",
+      "exitCode": 0,
+      "suites": 48,
+      "tests": 193,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "asrRun": false,
+      "jarSha256": "fe1f9fc1f3f653c6700ba531b26d0d531046ab7f6e13567eaadf69495b54c707"
+    },
+    "android": {
+      "sourceTree": "99a1e73467933eeacb9fa9608a829fecf8c6f2c8",
+      "exitCode": 0,
+      "suites": 72,
+      "tests": 353,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "asrRun": false,
+      "lintErrors": 0,
+      "lintWarnings": 709,
+      "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+      "testApkSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8"
+    }
+  },
+  "runtime": {
+    "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+    "phoneTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+    "agentFileCount": 64,
+    "agentSourceMatches": true,
+    "springExecutionEntries": 276,
+    "springSourceMatches": true,
+    "springDifferences": [],
+    "servedPhotoFiles": 30,
+    "springClassDigest": "5b77f571c5309a453ecf06e7d96955e45b3b6fe94eea31dacb0c5dae641a34b5",
+    "health": {
+      "spring": 200,
+      "agent": 200
+    },
+    "asrRun": false
+  },
+  "integrated": {
+    "phase": "r16",
+    "combinationMode": "前九段r11同字节复用；故障三阶段r16连续亲跑，额外一次明确故障问题单列，无自动重发或重复建单",
+    "stages": [
+      {
+        "stage": "keyboard",
+        "exitCode": 0,
+        "screenshots": 2,
+        "seconds": 97.01,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "online",
+        "exitCode": 0,
+        "screenshots": 5,
+        "seconds": 158.55,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "cards",
+        "exitCode": 0,
+        "screenshots": 3,
+        "seconds": 120.66,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "history",
+        "exitCode": 0,
+        "screenshots": 3,
+        "seconds": 306.59,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "tabs",
+        "exitCode": 0,
+        "screenshots": 1,
+        "seconds": 287.99,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "offline-prepare",
+        "exitCode": 0,
+        "screenshots": 2,
+        "seconds": 88.99,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "offline",
+        "exitCode": 0,
+        "screenshots": 1,
+        "seconds": 47.61,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "quote",
+        "exitCode": 0,
+        "screenshots": 3,
+        "seconds": 66.46,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "confirm",
+        "exitCode": 0,
+        "screenshots": 1,
+        "seconds": 48.38,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+        "evidenceRun": "r11",
+        "validReuse": true
+      },
+      {
+        "stage": "fault-catalog",
+        "exitCode": 0,
+        "screenshots": 2,
+        "seconds": 96.71,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb"
+      },
+      {
+        "stage": "fault-chat",
+        "exitCode": 0,
+        "screenshots": 1,
+        "seconds": 80.34,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb"
+      },
+      {
+        "stage": "fault-restored",
+        "exitCode": 0,
+        "screenshots": 1,
+        "seconds": 52.14,
+        "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb"
+      }
+    ],
+    "state": {
+      "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+      "testApkSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+      "currentPriceCents": 9000,
+      "cityCode": "demo",
+      "history": {
+        "actualMessagesBefore": 6,
+        "syntheticMessagesAdded": 194,
+        "messagesAfter": 200
+      },
+      "process": {
+        "oldPid": "27583",
+        "newPid": "28951",
+        "oldProcessActuallyGone": true,
+        "oldTask": "502",
+        "newTask": "502",
+        "backKeySent": false,
+        "restoredChatInputActuallyVisible": true
+      },
+      "afterExplicitQuote": {
+        "quotes": 8,
+        "orders": 2,
+        "vouchers": 2,
+        "messages": 1024,
+        "latestQuote": {
+          "quantity": 1,
+          "totalCents": 9000
+        },
+        "latestOrder": {
+          "status": "PAID",
+          "totalCents": 9200,
+          "quantity": 1,
+          "paidTotalCents": 9200
+        }
+      },
+      "afterExplicitOrder": {
+        "quotes": 8,
+        "orders": 3,
+        "vouchers": 3,
+        "messages": 1024,
+        "latestQuote": {
+          "quantity": 1,
+          "totalCents": 9000
+        },
+        "latestOrder": {
+          "status": "PENDING_PAYMENT",
+          "totalCents": 9000,
+          "quantity": 1,
+          "paidTotalCents": null
+        }
+      },
+      "finallyHostHealth": {
+        "spring": 200,
+        "agent": 200
+      },
+      "restoredHostHealth": {
+        "spring": 200,
+        "agent": 200
+      },
+      "recoveryWriteCount": 0,
+      "explicitMessagePosts": 5,
+      "additionalExplicitFaultMessagePosts": 1,
+      "explicitBusinessWrites": 2
+    },
+    "before": {
+      "quotes": 7,
+      "orders": 2,
+      "vouchers": 2,
+      "messages": 824,
+      "latestQuote": {
+        "quantity": 1,
+        "totalCents": 9500
+      },
+      "latestOrder": {
+        "status": "PAID",
+        "totalCents": 9200,
+        "quantity": 1,
+        "paidTotalCents": 9200
+      }
+    },
+    "after": {
+      "messages": 1226,
+      "quotes": 8,
+      "orders": 3,
+      "vouchers": 3
+    },
+    "actualRequests": [
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/agent/sessions/:id/messages",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/internal/v1/tools/search_stores",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/agent/sessions/:id/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/events",
+        "status": 500
+      },
+      {
+        "method": "POST",
+        "route": "/internal/v1/tools/search_stores",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/internal/v1/tools/list_deal_packages",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/agent/sessions/:id/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/history",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/history",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/history",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/history",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/history",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/deals/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores/:id/deals",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/purchases/quotes",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/group-orders",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/group-orders/:id",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "route": "/api/agent/sessions/:id/messages",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200
+      },
+      {
+        "method": "GET",
+        "route": "/api/agent/sessions/:id/events",
+        "status": 400
+      },
+      {
+        "method": "POST",
+        "route": "/api/agent/sessions/:id/messages",
+        "status": 200
+      }
+    ],
+    "writeCount": 10,
+    "deviceActualHttp": true,
+    "asrRun": false,
+    "formalPerformanceRun": false,
+    "executionCompleted": true,
+    "visualReviewed": false,
+    "continuation": {
+      "originalSummaryPreserved": true,
+      "originalFailure": "历史前置混淆message与error字段，错误断言时未写夹具或运行HTTP仪器",
+      "correctedHistoryProof": "strong-history-r19-safe.json",
+      "additionalSyntheticFixtures": 198,
+      "faultStagesRepeated": false,
+      "businessWritesRepeated": false,
+      "deviceHttpProof": "task18-r17-finally-http-safe.json"
+    }
+  },
+  "currentControlledIme": {
+    "actualScreenPersonallyViewed": true,
+    "beforeScreenSha256": "b86bb673f74d82847ab549f12f00a5b51609001f259eed3c605d78e322038fa4",
+    "actualInputShownBefore": true,
+    "singleBackAfterConfirmedRestoredChatAndIme": true,
+    "actualInputShownAfter": false,
+    "beforeOrdinaryDeathBackSent": false,
+    "asrRun": false
+  },
+  "actualUpScroll188": {
+    "sourceTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+    "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+    "phases": [
+      {
+        "phase": "prepare",
+        "exitCode": 0,
+        "screenshots": 1
+      },
+      {
+        "phase": "history-188",
+        "exitCode": 0,
+        "screenshots": 3
+      }
+    ],
+    "process": {
+      "oldPid": "6280",
+      "newPid": "6658",
+      "oldTask": "506",
+      "newTask": "506",
+      "oldProcessActuallyGone": true,
+      "asrRun": false,
+      "actualChatAndDraftRestored": true,
+      "actualRestoredImeClosed": true
+    },
+    "historyPrevious": 188,
+    "before": {
+      "messages": 1226,
+      "quotes": 8,
+      "orders": 3,
+      "vouchers": 3
+    },
+    "after": {
+      "messages": 1226,
+      "quotes": 8,
+      "orders": 3,
+      "vouchers": 3
+    },
+    "historyPreparation": {
+      "currentMessagesBefore": 2,
+      "syntheticMessagesAdded": 198,
+      "currentMessagesAfter": 200,
+      "oldHistoriesPreserved": true,
+      "uiOrHttpSendPerformed": false
+    },
+    "ordinaryDeathEvidenceRun": "r18",
+    "continuationReason": "固定时间读取Activity早于实际异步恢复；原新PID与任务保持，之后核对实际聊天草稿并续验",
+    "messageOrBusinessWrites": false,
+    "asrRun": false,
+    "passed": true,
+    "screenshots": 5
+  },
+  "currentRoom": {
+    "phase": "room-task18-final-r3",
+    "device": "emulator-5560",
+    "appSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+    "testSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+    "commandExitCode": 0,
+    "testsPassed": true,
+    "specifiedRedAssertion": false,
+    "asrRun": false
+  },
+  "currentPublicWhitelist": {
+    "phase": "task18-final-public-whitelist",
+    "method": "actualPublicCacheWhitelist",
+    "exitCode": 0,
+    "actualPass": true,
+    "apkSha256": "c4b7241fdfc0b4f38cb87c9a488e6b5ab8773b7022ea09dd4b4930ec65e2f5fb",
+    "testApkSha256": "6e3b7e5cfecb823fb652ab4bf6506d78833e6790811d6379bbe3e837a87de2a8",
+    "asrRun": false
+  },
+  "currentCache": {
+    "phase": "task18-final-r3",
+    "conditions": [
+      {
+        "condition": "12h",
+        "exitCode": 0
+      },
+      {
+        "condition": "25h",
+        "exitCode": 0
+      },
+      {
+        "condition": "incomplete",
+        "exitCode": 0
+      },
+      {
+        "condition": "cold",
+        "exitCode": 0
+      },
+      {
+        "condition": "warm",
+        "exitCode": 0
+      },
+      {
+        "condition": "detail",
+        "exitCode": 0
+      },
+      {
+        "condition": "different-condition",
+        "exitCode": 0
+      }
+    ],
+    "cacheRestored": true,
+    "networkSwitchesRestored": {
+      "wifi": "1",
+      "data": "1"
+    },
+    "deviceActualHttpPassed": true,
+    "completed": true,
+    "asrRun": false,
+    "validReuse": {
+      "phases": [
+        "12h",
+        "25h",
+        "incomplete"
+      ],
+      "reason": "同一冻结源码、同一正确c4 APK、原三项通过且已亲阅；首次冷态未通过，重新建立驱动后原流程复验，剩余场景另亲跑"
+    },
+    "originalFailureProof": "cache-states-task18-final-safe.json"
+  },
+  "currentPhotoCache": {
+    "phase": "task18-final",
+    "source": "实际Spring同镜像Tomcat访问日志，城市健康探测另列",
+    "catalogRequests": [
+      {
+        "method": "GET",
+        "route": "/api/stores",
+        "status": 200,
+        "durationNative": "315220"
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/full/chili-chicken-rice-5ec12eff9907.jpg",
+        "status": 200,
+        "durationNative": "98214"
+      },
+      {
+        "method": "GET",
+        "route": "/catalog-images/v1/thumb/chili-chicken-rice-5ec12eff9907.jpg",
+        "status": 200,
+        "durationNative": "15615"
+      }
+    ],
+    "catalogReadCount": 3,
+    "catalogWriteCount": 0,
+    "healthOrCityReadCount": 12,
+    "before": {
+      "quotes": 8,
+      "orders": 3,
+      "vouchers": 3
+    },
+    "after": {
+      "quotes": 8,
+      "orders": 3,
+      "vouchers": 3
+    },
+    "actualPartialPhotoWarm": true,
+    "actualMissingImageUi": true,
+    "deviceActualHttpPassed": true,
+    "networkRestored": true,
+    "backendMutated": false,
+    "asrRun": false,
+    "completed": true
+  },
+  "currentPhotos": {
+    "phase": "r8",
+    "commandExitCode": 0,
+    "manifestSha256": "6a73f4343d32d25ec8e503ecb998a62e44e94f9811e173bde2219a4a0396aec3",
+    "uniqueEntityCounts": {
+      "dish": 120,
+      "deal": 141,
+      "store": 39
+    },
+    "publicStoreCount": 38,
+    "projectionCounts": {
+      "store": 38,
+      "deal": 129,
+      "dish": 342
+    },
+    "problemCounts": {},
+    "projectionMismatches": 0,
+    "photos": 15,
+    "servedDerivatives": 30,
+    "assets": [
+      {
+        "url": "/catalog-images/v1/full/avocado-bowl-d522dfaa354d.jpg",
+        "sha256": "49c008c5f9745b4bb1220f51146d397cf51f82dd7e45a03499e72e0684772bd3",
+        "http": 200,
+        "decoded": true,
+        "width": 528,
+        "height": 960
+      },
+      {
+        "url": "/catalog-images/v1/thumb/avocado-bowl-d522dfaa354d.jpg",
+        "sha256": "22fa4cb9b384cfbc3f5e3447ede36fb98cf8befa90c8a1840cff8af2b5825b29",
+        "http": 200,
+        "decoded": true,
+        "width": 264,
+        "height": 480
+      },
+      {
+        "url": "/catalog-images/v1/full/beef-noodle-42f34ebef0e9.jpg",
+        "sha256": "93192a743561eb92a09d6edddfdb201bdc784ebbc508db44b4718c8b6e3f8856",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "url": "/catalog-images/v1/thumb/beef-noodle-42f34ebef0e9.jpg",
+        "sha256": "cbc2209a4ac8442d891282e5f77e187afe99450273207e0a987cf182a9dea662",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "url": "/catalog-images/v1/full/chicken-leg-rice-96290f2ebb70.jpg",
+        "sha256": "ec9d6412f747d6135fe51979341d65406e376b73a8efe5e26206a18d7f040ca5",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "url": "/catalog-images/v1/thumb/chicken-leg-rice-96290f2ebb70.jpg",
+        "sha256": "a8416854151de15dc507b938c7d3b69b3e57027e74fa371248530481085cead3",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "url": "/catalog-images/v1/full/chicken-skewers-d5a950e3b8a6.jpg",
+        "sha256": "d0c9249d1f268a856f33358c86634a466542e7e15986166429689faf80a9ff76",
+        "http": 200,
+        "decoded": true,
+        "width": 857,
+        "height": 1200
+      },
+      {
+        "url": "/catalog-images/v1/thumb/chicken-skewers-d5a950e3b8a6.jpg",
+        "sha256": "7ec273252c419f8a7a6aedb8f9135c6cfd9863865762ca35a523434a6beba4c6",
+        "http": 200,
+        "decoded": true,
+        "width": 343,
+        "height": 480
+      },
+      {
+        "url": "/catalog-images/v1/full/chili-chicken-rice-5ec12eff9907.jpg",
+        "sha256": "ce116db49c179ab168c2d2585a5a61b24a571cf4b9980fc3fc54937c9e97422b",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "url": "/catalog-images/v1/thumb/chili-chicken-rice-5ec12eff9907.jpg",
+        "sha256": "89164b4605e09d89b9b9126de61780f411317345287989f94cf4b4a53b31b745",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "url": "/catalog-images/v1/full/chili-oil-dumplings-f23e6309e573.jpg",
+        "sha256": "133e27b43475285dce16fb628196fd06a0c525f76eb4baa6129402ba9d1ee13b",
+        "http": 200,
+        "decoded": true,
+        "width": 642,
+        "height": 1200
+      },
+      {
+        "url": "/catalog-images/v1/thumb/chili-oil-dumplings-f23e6309e573.jpg",
+        "sha256": "0d576b76efb332de37a0b092ff162acfd432a1466a83597a14c944b28291795c",
+        "http": 200,
+        "decoded": true,
+        "width": 257,
+        "height": 480
+      },
+      {
+        "url": "/catalog-images/v1/full/dim-sum-7b62b7c9c192.jpg",
+        "sha256": "dee074598729d9d00925a380be96f57200393ed6598c8e25a1cfe8d44d9255e4",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "url": "/catalog-images/v1/thumb/dim-sum-7b62b7c9c192.jpg",
+        "sha256": "731e34e3875fda34aab163d6430ae99badda3ea18ee06a8213246e9cd678cfda",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 360
+      },
+      {
+        "url": "/catalog-images/v1/full/grilled-chicken-salad-661b8ce0fa07.jpg",
+        "sha256": "5ef3bbceae0097ebe23813a2125ffb2b19c7d923e187b1a08abcb79a3a9638f8",
+        "http": 200,
+        "decoded": true,
+        "width": 800,
+        "height": 1200
+      },
+      {
+        "url": "/catalog-images/v1/thumb/grilled-chicken-salad-661b8ce0fa07.jpg",
+        "sha256": "f99bccb08d5d18fb01ff326134075fe45025d737266531d44d0bf1b688047c01",
+        "http": 200,
+        "decoded": true,
+        "width": 320,
+        "height": 480
+      },
+      {
+        "url": "/catalog-images/v1/full/hot-pot-d9d6e6ba4370.jpg",
+        "sha256": "910eadf4b9efbfa4f8a1148ff9de724687a449bc0fe632d48f2b1e858b0c4384",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "url": "/catalog-images/v1/thumb/hot-pot-d9d6e6ba4370.jpg",
+        "sha256": "2e6089fa921e7dead61ef57398083a3c5e021257a250735b1c48c55c611df6cd",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 360
+      },
+      {
+        "url": "/catalog-images/v1/full/lemongrass-chicken-soup-b3e2697bad3a.jpg",
+        "sha256": "604e167dfcae4c266f006b9efa10a5cb2f5325859e7e60d5719c1f8a4816579a",
+        "http": 200,
+        "decoded": true,
+        "width": 960,
+        "height": 638
+      },
+      {
+        "url": "/catalog-images/v1/thumb/lemongrass-chicken-soup-b3e2697bad3a.jpg",
+        "sha256": "59f8b1d869be81be918ea5616079e8bdccd20f3dc6877642978c51834ef99323",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 319
+      },
+      {
+        "url": "/catalog-images/v1/full/mapo-tofu-rice-c36b3fac60b6.jpg",
+        "sha256": "abcb7640f09a844675b1c13e4ef98b9c3525c34a4690cc3ad09b4aa8afe0ed0a",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "url": "/catalog-images/v1/thumb/mapo-tofu-rice-c36b3fac60b6.jpg",
+        "sha256": "b42634e3f93179273836a8e0c2877b43bc53af8f000d9213071a1252df2ce3b5",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 360
+      },
+      {
+        "url": "/catalog-images/v1/full/milk-tea-7d6607552ce5.jpg",
+        "sha256": "14bc023c8e6608ab58a608fa656bf74da6cf2ee2b179c05763f1fa366ff52cd6",
+        "http": 200,
+        "decoded": true,
+        "width": 900,
+        "height": 1200
+      },
+      {
+        "url": "/catalog-images/v1/thumb/milk-tea-7d6607552ce5.jpg",
+        "sha256": "138b0109f7375c42d6e57f1275d50dc5da9e185454fab776059d38c6e18e9666",
+        "http": 200,
+        "decoded": true,
+        "width": 360,
+        "height": 480
+      },
+      {
+        "url": "/catalog-images/v1/full/pumpkin-millet-b8963b53efce.jpg",
+        "sha256": "43a8826dd3896fdd1f2dfb7db7fe5959e146c0e4effccc852cc9092b9b87ef3e",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "url": "/catalog-images/v1/thumb/pumpkin-millet-b8963b53efce.jpg",
+        "sha256": "e668f94b7ed69d155bb7a210987b04b3168704dfdcb9880e0156c0b1da29acef",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 320
+      },
+      {
+        "url": "/catalog-images/v1/full/tomato-egg-noodles-aaec774a72d9.jpg",
+        "sha256": "80cccfe9b606886bb638321ee8f317e0237e77a10968d6cc0c69578701008745",
+        "http": 200,
+        "decoded": true,
+        "width": 1200,
+        "height": 900
+      },
+      {
+        "url": "/catalog-images/v1/thumb/tomato-egg-noodles-aaec774a72d9.jpg",
+        "sha256": "32521b4243e9cae1b087c325d8c19fe900363879bc0608c89940ab45e4794406",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 360
+      },
+      {
+        "url": "/catalog-images/v1/full/vegetable-rice-de2d10fae70e.jpg",
+        "sha256": "720b51674749e5224e5ca58cf8500a027d8a3a54be3294b1a0e817dd80a97388",
+        "http": 200,
+        "decoded": true,
+        "width": 960,
+        "height": 640
+      },
+      {
+        "url": "/catalog-images/v1/thumb/vegetable-rice-de2d10fae70e.jpg",
+        "sha256": "b182b10400e6d31cd0202590f1b951801e731bda179f028ca42b9d98905e0f5f",
+        "http": 200,
+        "decoded": true,
+        "width": 480,
+        "height": 320
+      }
+    ],
+    "contentReviewReusedFrom": "614cad8cb68298a3370aa36a1f88abdca70074d9",
+    "reuseReason": "全部15条来源/授权/内容审核记录与Task13提交相同，全部30张照片字节和实际HTTP返回相同；旧逐项视觉审核仍有效。当前新增QA实体只复用这些已授权照片；组合UI另用当前APK检查。",
+    "asrRun": false,
+    "passed": true
+  },
+  "sseAndHistory": {
+    "phoneTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+    "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+    "missingSession": {
+      "status": 400,
+      "contentType": "application/json",
+      "code": "DOMAIN_ERROR"
+    },
+    "ownedStream": {
+      "status": 200,
+      "contentType": "text/event-stream",
+      "realPersistedEventReceived": true
+    },
+    "unauthorized": {
+      "status": 401
+    },
+    "history": {
+      "pages": 5,
+      "messages": 200,
+      "events": 2,
+      "noDuplicateIds": true,
+      "fullSyntheticLongBodyPreserved": true
+    },
+    "businessCountsUnchanged": true,
+    "asrRun": false,
+    "passed": true
+  },
+  "environment": {
+    "phoneTree": "beaa37a79602da7145b15d1bb3020484006a3f2e",
+    "rootTree": "7bfa97cc1035b210c902cc5a00c1468aac62b9a6",
+    "switches": {
+      "wifi": "1",
+      "data": "1",
+      "proxy": ":0"
+    },
+    "health": {
+      "spring": 200,
+      "agent": 200
+    },
+    "services": {
+      "fandazi-t12-spring-1": {
+        "running": true,
+        "image": "sha256:1871495854e40ab5f00bf2db993ddc6bd9d61722491c091679a501aef4080a43"
+      },
+      "fandazi-t12-agent-1": {
+        "running": true,
+        "image": "sha256:2ad8e103c135c4384e236598d3f79e14fd876191f0cc739fa1116dc3364880e6"
+      },
+      "fandazi-t12-business-db-1": {
+        "running": true,
+        "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581"
+      },
+      "fandazi-t12-agent-db-1": {
+        "running": true,
+        "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581"
+      },
+      "fandazi-t12-chroma-1": {
+        "running": true,
+        "image": "sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6"
+      }
+    },
+    "retiredHostPortsListening": {
+      "8080": false,
+      "8090": false,
+      "8091": false
+    },
+    "temporaryAccessLogRemoved": true,
+    "databaseRestarted": false,
+    "deviceActualHttpPassed": true,
+    "released": true,
+    "asrRun": false
+  },
+  "visualEvidence": {
+    "currentCombinationScreens": 25,
+    "oldCacheScreens": 8,
+    "strongHistoryScreens": 5,
+    "actuallyReviewed": true,
+    "approvedFigma": "FxsWKGs10z7BL1MhFAOqFN：UI16A–J224:38/UI17A–K229:6；用户2026-10-05确认"
+  },
+  "validReuse": [
+    {
+      "from": "android-r10-safe.json",
+      "reason": "r10→r14 精确差量仅综合 Maestro 后续故障前置；Android 源码、测试、资源、依赖和构建配置相同，r10 的353项/lint/两APK证据可复用，故障与历史另实际执行。"
+    },
+    {
+      "from": "设备r11前九阶段",
+      "reason": "前九段r11同字节复用；故障三阶段r16连续亲跑，额外一次明确故障问题单列，无自动重发或重复建单"
+    },
+    {
+      "from": "backend-r8-safe.json",
+      "reason": "r8→r14 差量仅 Android 导航及综合 Maestro；全部后端构建输入与193项测试、可运行jar相同，当前服务运行字节另核对。"
+    },
+    {
+      "from": "Task13图片来源/逐图审核614cad8cb68298a3370aa36a1f88abdca70074d9",
+      "reason": "15条来源记录与30张字节未变；本轮当前服务HTTP/解码/实体映射和新APK图屏另实际复验"
+    }
+  ],
+  "safety": {
+    "asrNeverExecuted": true,
+    "credentialsPublished": false,
+    "retiredServicesStarted": false,
+    "paymentRefundRedemptionExecuted": false,
+    "originalDatabase3306Changed": false,
+    "preservedOriginalStagedAndPrivateRequired": true
+  },
+  "sourceCommits": {
+    "phone": "6945d1a1f6cbef6e351b15a3adbe52032cf642b6",
+    "agent": "4e87ced0f3aedf2de055a6511e605abeed129d4a"
+  },
+  "preciseSourceCommitVerified": true
+}

@@ -1,0 +1,9 @@
+{
+  "mysqlRows": 21,
+  "activeConfirmed": 8,
+  "vectorRows": 8,
+  "pendingOutbox": 0,
+  "allActiveIdsOwnersVersionsMatch": true,
+  "noDeletedPendingOrOrphanVectors": true,
+  "readonly": true
+}

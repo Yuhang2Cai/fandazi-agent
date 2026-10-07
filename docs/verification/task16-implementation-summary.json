@@ -1,0 +1,1086 @@
+{
+  "status": "16-S01–S08通过；精确源码提交及原改动保护闭合",
+  "freeze": {
+    "phoneHead": "027c1e94e497d7c5c1e0d093f7916fafc71ec133",
+    "rootHead": "cb23081d578d303bf80f4406167491bdcb2a28e9",
+    "sourceTree": "57d333fcb087f8de7d732ea75ccefa6e3ee789b7",
+    "phoneFiles": [
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+      "android-app/app/src/main/res/drawable/compare_column.xml",
+      "android-app/app/src/main/res/drawable/compare_photo.xml",
+      "android-app/app/src/main/res/drawable/compare_primary.xml",
+      "android-app/app/src/main/res/drawable/compare_secondary.xml",
+      "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_purchase.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_question.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_selection.xml",
+      "android-app/app/src/main/res/layout/fragment_deal_compare.xml",
+      "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+      "android-app/app/src/main/res/layout/fragment_store.xml",
+      "android-app/app/src/main/res/layout/item_compare_column.xml",
+      "android-app/app/src/main/res/layout/item_compare_loading_footer.xml",
+      "android-app/app/src/main/res/layout/item_compare_selection.xml",
+      "android-app/app/src/main/res/navigation/nav_graph.xml",
+      "android-app/app/src/main/res/values/compare_styles.xml",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java",
+      "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java",
+      "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java",
+      "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java",
+      "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java",
+      "contracts/agent-protocol-v1.yaml",
+      "maestro/advanced-16-compare.yaml"
+    ],
+    "phoneSource": {
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt": "e03316459aee3b8cd6bc504744b5a492927054727a04bdd41d31d893229b1a46",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt": "7618843b8de8523b15c8a0d3defec7857297cd9c0689b907202e9bfec6f572a2",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt": "ac9197e8ef20784c00b5f1978c5dde5c3af5b97e2835a12186df90c89f99134d",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt": "46a32ce4a6c717fd446ab3a327a88d8e4cf3a2ef91813da56a8f7b75cb73621f",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt": "763d3194bc30b13d0fe279a935185aa931c4c7c72cc420a1f91ed3a47bb09018",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt": "df9adec9514c765091409b14493164cb1d346199cc836af2b5899dece4c1a1a1",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt": "451972c7c314d9024d9ea3ef95cb06bc35263a6e57653e725107e5a013b9fb6a",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt": "237a1ed7c164610077205d368448ef01a59a1358ef672a000ec7b50589f8945c",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt": "9e7efc779fc8a19f4a4418df2ec4cf953c23c6e375e1a7cce467500c9a86f9cf",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt": "950adb446cdb2665e1932c5b5799e8fe1fd647348e88d206073e804ccb444f01",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt": "c331168e38d9538f8bc06a09fd700c164c636d066b2f6806076bb8a0665fa20e",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt": "1e261b568e316128977607b2089039226e03899b959758c6ce54ea5636cb2ee8",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt": "2487f8f8e56f89eefda8614d33b30cf748ea60e5228f651b4bf80371ad49980f",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt": "2e7e2228e950e25220edf6a68f682b726f6692d7483748e6b824c6553d0401e9",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt": "6028d8fb66b5c39a7938d66b69853785f66892c6a3367d6aecbde2c1bce9f204",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt": "570f691c22c566acbf38487ea80147451659c5e5b8d9ac64d935eed2857feadb",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt": "cc039481607c60cd519f99bfbf6af8f8dfe40abe1eeef67dfbea3eca845cb3dd",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt": "c353016aaf181be00a05b9e1a86d4ac46ed891ecec31d47cf39421af400e6141",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt": "0dc5b8178dff6885fd325f6220964973e0360ef95a364ebd8e6503e52080ed84",
+      "android-app/app/src/main/res/drawable/compare_column.xml": "12bb66c1aff0ed99802a27fe7a89cdd862629532272b6feca9f3a4071343cdf2",
+      "android-app/app/src/main/res/drawable/compare_photo.xml": "461afead5135e0c9128c8f8611949f8964e3c730acf1bab281f27c9b9f9b6e79",
+      "android-app/app/src/main/res/drawable/compare_primary.xml": "73045467b6a6dc1f522b820c724704c6a4d5e8dd5dbb88a03d7316b1272f0852",
+      "android-app/app/src/main/res/drawable/compare_secondary.xml": "c2c27663b553aba71c9bd795f1dcf458b00ec394a5d2f11d7e0b87e975990910",
+      "android-app/app/src/main/res/layout/fragment_agent_chat.xml": "88aac6717ca7a9dcc70bc2751fc638acc5bda2cce2eee4be728fe6f1120f72fe",
+      "android-app/app/src/main/res/layout/fragment_compare_purchase.xml": "93e8dfd87630cd06778eda45bdf53f987692594860402e0901b9a32364dc0aa5",
+      "android-app/app/src/main/res/layout/fragment_compare_question.xml": "6841af1e740ad11496037a6df5ccbb20cac6de3373ec636fdf5aadb71cb3da66",
+      "android-app/app/src/main/res/layout/fragment_compare_selection.xml": "6e77dbb5c4d90196548cc32031b8d3442c00d28aad9c7a19d784302cb68493e7",
+      "android-app/app/src/main/res/layout/fragment_deal_compare.xml": "14d18bff56aac104462ea81fa47704d92d791a4b4b084535fd6e2987e2370b9a",
+      "android-app/app/src/main/res/layout/fragment_deal_detail.xml": "32bd167f4c54080e53c754f49f111d5622e207a47e34b0f8912e9749d0721dee",
+      "android-app/app/src/main/res/layout/fragment_store.xml": "f0dfc47771663657d781a10e15412d9b0bbb0233b1ddf65534ebbd7af0d8c21d",
+      "android-app/app/src/main/res/layout/item_compare_column.xml": "cd65d9cea0c650394c47eda9a9bd2fe3062b13be028012a5bdb191fe01ab622e",
+      "android-app/app/src/main/res/layout/item_compare_loading_footer.xml": "ffc05da276c799d33fc0d7a9afa48f30063a37564f5f2ffce6739eab0fc3440d",
+      "android-app/app/src/main/res/layout/item_compare_selection.xml": "904d0f462f392cc83b4a4e051259f4f906617e7666169bacab2fab0c45bd1105",
+      "android-app/app/src/main/res/navigation/nav_graph.xml": "887ab653f822d8ab6884c6c0b434d955130cbad783d89fef79b8c10f92170172",
+      "android-app/app/src/main/res/values/compare_styles.xml": "a6ad15da668e3998ff1d5a19d6877a32bc9f8bd18c5a52afeac8c4ed502dea55",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt": "60211ae2768aa53bb8865dfe4f4549a1d2021a2f8b2d14ce5e0197f2dce87ad3",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt": "83bfa7cb38d705ce471886bb54d99c722cdce4316d196c9777c91d52469e394b",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt": "5fb6edecd5f44a79b1bc7c445df789ae03b2251ae0e564bb8d68d8103a55c6c2",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt": "16bb524d96a478202c8fd85c2c92c3dfe8a8f951b55c71a197d0b44cc12c083c",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java": "1f84e227b81063aaa1b558b2bdbb4911c10f2a3a42817b6c32cb53362549c8f8",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java": "896cfd82c3da0b8288fe0f32a20874d0b92933c58ee6199e2a59def1675d0021",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java": "6e1d15fc83ff257f982c30fa8f511c700e7d98ee49d03ec2209dce3ef31face2",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java": "f3b7786298179bb6390b796ad26d97c8a7e85f659abac7e5d64ce295e5ed9bee",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java": "f105a2087ba28a18b44245ce490a61bff9a806facc11d5c6319bd1c69fd5463e",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java": "375fe15d4745515f253a040a1093fe3b30bea98db692e8e890b2b82228294bce",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java": "d7858b31c70920d2d9dcf7a4c96ab8166dee8a4ee4d017d970e9ad9d1adfe708",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java": "8265658568219d1cb4f6848c083b08e8b9a4adc8544d242793ed88aedc965dac",
+      "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql": "fe977b9016f0b8fc7d55bef25e495a88a18c328512b4ff30a0e17dade674fde0",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java": "39f150d4a621380d08899e213045844e399cffd248edf6551b9fe9bab8705b47",
+      "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java": "58b5512c7bd4d9103e8d26595522e44ee3cad4844bfe78708631f4640e3ffb55",
+      "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java": "9725802d2d5b8a016e8980ce3afced3669486e52fb6061482d7367b4e76efeec",
+      "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java": "4d25f866be6f30bd1a9de85ecf0b1597169385048115036357d5e8019bc6a40a",
+      "contracts/agent-protocol-v1.yaml": "61b0fc9f838acfeeb598dea3f35769463ee5ee5daf4f7a6e7454aa3a31cf7d66",
+      "maestro/advanced-16-compare.yaml": "b60bf8e674d8774a9a469424b68b2ea343b99a5dafac5c451bbb280048a099dd"
+    },
+    "rootSource": {
+      "config/contracts/agent-protocol-v1.yaml": "61b0fc9f838acfeeb598dea3f35769463ee5ee5daf4f7a6e7454aa3a31cf7d66",
+      "config/contracts/manifest.yaml": "58eb0551979b9a205ab262c2c69877236e9bc9146d39e582baef9ebec3031f0a",
+      "service/engine.py": "b929bfb498cf90b4205c6adc4e8674df806c1d7baf1329088344f8c57f740ad5",
+      "service/compare.py": "3a5c69f6477c3474a3e9b7bd1ed3af7eb9970c84117ffd6418ad1df0fdb4300b",
+      "tests/test_compare_context.py": "06a99948c5f508902c1ec750e85dfca1dd52bc5474b3f6b8d76968be4341a99c",
+      "tests/test_agent_service_api.py": "de698f46d7197af8ba1f9b6ec20c4d921f1579c29d4bdac03e8ac7cac3ffe3c2"
+    },
+    "basis": {
+      "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "a5bffc570d395614956f21e9b510c70d55ec0fb694b7e3f87637243dc0813d86",
+      "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "acf9db88bf0d17d9beb2c2e9416c0dc7683d630c78fe3e304e84d7a25de92b4a"
+    },
+    "buildEvidenceReuse": {
+      "android": "android-submit-r1-safe.json",
+      "backend": "backend-submit-r1-safe.json",
+      "reason": "Android及后端源码/配置、固定依赖和环境未改；仅Maestro断言及Agent摘要/测试变更",
+      "r1Tree": "3a364cf852f23102e5aa3db58ccd2ff2a59013f4"
+    }
+  },
+  "android": {
+    "exitCode": 0,
+    "sourceTree": "3a364cf852f23102e5aa3db58ccd2ff2a59013f4",
+    "suites": 66,
+    "tests": 318,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "asrRun": false,
+    "lintErrors": 0,
+    "lintWarnings": 708,
+    "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+    "developmentApkIdentical": false
+  },
+  "backend": {
+    "exitCode": 0,
+    "sourceTree": "3a364cf852f23102e5aa3db58ccd2ff2a59013f4",
+    "suites": 47,
+    "tests": 192,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "asrRun": false,
+    "jarSha256": {
+      "fandazi-backend-0.0.1-SNAPSHOT.jar": "a95186827e9cfda68815fc1a44dac53e6d151332c92a764ef6b02c38a4668fe9"
+    }
+  },
+  "agent": {
+    "exitCode": 0,
+    "tree": "acbb828987087565dd3ed498884cb63baf83d4e1",
+    "sourceFiles": [
+      "config/contracts/agent-protocol-v1.yaml",
+      "config/contracts/manifest.yaml",
+      "service/engine.py",
+      "service/compare.py",
+      "tests/test_compare_context.py",
+      "tests/test_agent_service_api.py"
+    ],
+    "snapshot": "C:\\fdz-build\\.runtime\\task16-root-submit-r2",
+    "asrRun": false,
+    "tests": 88,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "runtime": {
+    "agentSourceSha256": {
+      "config/contracts/agent-protocol-v1.yaml": "61b0fc9f838acfeeb598dea3f35769463ee5ee5daf4f7a6e7454aa3a31cf7d66",
+      "config/contracts/manifest.yaml": "58eb0551979b9a205ab262c2c69877236e9bc9146d39e582baef9ebec3031f0a",
+      "service/engine.py": "b929bfb498cf90b4205c6adc4e8674df806c1d7baf1329088344f8c57f740ad5",
+      "service/compare.py": "3a5c69f6477c3474a3e9b7bd1ed3af7eb9970c84117ffd6418ad1df0fdb4300b"
+    },
+    "agentSourceMatchesFreeze": true,
+    "springClassesSha256": "06e3684d4dbd56f3a2912f413a45281e202cadb00ddee4afd7c705403283b713",
+    "springExecutionEntries": 276,
+    "springDifferences": [],
+    "health": {
+      "spring": {
+        "http": 200
+      },
+      "agent": {
+        "http": 200,
+        "service": "group-buying-agent",
+        "schemaVersion": "1.1",
+        "sourceRoot": "/app/-Demo-master",
+        "entryPoint": "service.app:create_app"
+      }
+    },
+    "asrRun": false
+  },
+  "maestro": [
+    {
+      "phase": "selection-r7",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 91.95,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\selection-r7",
+      "asrRun": false
+    },
+    {
+      "phase": "third-r5",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 40.31,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\third-r5",
+      "asrRun": false
+    },
+    {
+      "phase": "question-r5",
+      "exitCode": 0,
+      "screenshots": 4,
+      "verifiedExecution": true,
+      "seconds": 80.91,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\question-r5",
+      "asrRun": false
+    },
+    {
+      "phase": "rotation-r4",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 44.49,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\rotation-r4",
+      "asrRun": false
+    },
+    {
+      "phase": "restored-r3",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 36.06,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\restored-r3",
+      "asrRun": false
+    },
+    {
+      "phase": "inactive-r2",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 29.89,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\inactive-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "error-start-r4",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 48.77,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\error-start-r4",
+      "asrRun": false
+    },
+    {
+      "phase": "error-retry-r4",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 30.39,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\error-retry-r4",
+      "asrRun": false
+    },
+    {
+      "phase": "unavailable-r2",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 34.78,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\unavailable-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "local-retry-r2",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 31.62,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\local-retry-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "image-empty-r2",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 32.26,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\image-empty-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "image-retry-r2",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 27.61,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\image-retry-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "loading-r1",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 27.98,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\loading-r1",
+      "asrRun": false
+    },
+    {
+      "phase": "loading-recovered-r1",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 25.13,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\loading-recovered-r1",
+      "asrRun": false
+    },
+    {
+      "phase": "purchase-r3",
+      "exitCode": 0,
+      "screenshots": 3,
+      "verifiedExecution": true,
+      "seconds": 33.57,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\purchase-r3",
+      "asrRun": false
+    },
+    {
+      "phase": "cancel-quote-r3",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 29.64,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\cancel-quote-r3",
+      "asrRun": false
+    },
+    {
+      "phase": "confirm-order-r3",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 31.94,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\confirm-order-r3",
+      "asrRun": false
+    },
+    {
+      "phase": "pay-order-r2",
+      "exitCode": 0,
+      "screenshots": 1,
+      "verifiedExecution": true,
+      "seconds": 31.67,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\pay-order-r2",
+      "asrRun": false
+    },
+    {
+      "phase": "postpay-r1",
+      "exitCode": 0,
+      "screenshots": 2,
+      "verifiedExecution": true,
+      "seconds": 46.39,
+      "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+      "evidence": "C:\\fdz-build\\.runtime\\task16-device\\postpay-r1",
+      "asrRun": false
+    }
+  ],
+  "visual": {
+    "apkSha256": "0dad5555586a83a6dae9de4d46a21900ac852174da321052cf0e3c8dd0e5b06d",
+    "screenshots": [
+      {
+        "phase": "selection-r7",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\selection-r7\\screenshots\\2026-10-05_170334\\advanced-16-compare\\takeScreenshot\\compare-one-selected.png",
+        "sha256": "645cd7a2bb150a87c9fbfee4378407c3c468c2e68f1a39f0cb78dad7f1ff7203",
+        "visualReviewed": true
+      },
+      {
+        "phase": "selection-r7",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\selection-r7\\screenshots\\2026-10-05_170334\\advanced-16-compare\\takeScreenshot\\compare-two-real-facts.png",
+        "sha256": "2135a347f17dd9844c0911a901a8ab1b89a48c01493bf230fb476c8b102bacd6",
+        "visualReviewed": true
+      },
+      {
+        "phase": "third-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\third-r5\\screenshots\\2026-10-05_170507\\advanced-16-compare\\takeScreenshot\\compare-fourth-rejected.png",
+        "sha256": "9485a70f51ce7a3e95aaa5af2f8a5f3cbdd81109736189447947c98d6236817c",
+        "visualReviewed": true
+      },
+      {
+        "phase": "third-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\third-r5\\screenshots\\2026-10-05_170507\\advanced-16-compare\\takeScreenshot\\compare-third-unknown.png",
+        "sha256": "c07a43e0190aa6801d9ddc2d0f51d79c8182fe75abfa40fe68693e6b088fe088",
+        "visualReviewed": true
+      },
+      {
+        "phase": "question-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\question-r5\\screenshots\\2026-10-05_170549\\advanced-16-compare\\takeScreenshot\\compare-ai-consumer-reply.png",
+        "sha256": "17c3134e6d717161a9893a4559f5b5bf18d3c84678269322e64c28ee9347a69c",
+        "visualReviewed": true
+      },
+      {
+        "phase": "question-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\question-r5\\screenshots\\2026-10-05_170549\\advanced-16-compare\\takeScreenshot\\compare-ai-explicit-send.png",
+        "sha256": "b5c7dbc4598359a618dc5099fbb85bf5abeaf159b488a2f7ef26e1ac871a55f3",
+        "visualReviewed": true
+      },
+      {
+        "phase": "question-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\question-r5\\screenshots\\2026-10-05_170549\\advanced-16-compare\\takeScreenshot\\compare-question-edited.png",
+        "sha256": "a0beea5603494feab22366efb8f9de94c3dfe10198c4bd2d81ffc786757b5137",
+        "visualReviewed": true
+      },
+      {
+        "phase": "question-r5",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\question-r5\\screenshots\\2026-10-05_170549\\advanced-16-compare\\takeScreenshot\\compare-question-retained-draft.png",
+        "sha256": "fbfd77fbd0f3c1339c027f8bf523383b0232e3be235c2749a839408585132bc9",
+        "visualReviewed": true
+      },
+      {
+        "phase": "rotation-r4",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\rotation-r4\\screenshots\\2026-10-05_170712\\advanced-16-compare\\takeScreenshot\\compare-landscape-selection-order.png",
+        "sha256": "517d2166ccbdb10d0a42cd9385fc675dbef7ebcc3380c3979f085f9a43be6100",
+        "visualReviewed": true
+      },
+      {
+        "phase": "rotation-r4",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\rotation-r4\\screenshots\\2026-10-05_170712\\advanced-16-compare\\takeScreenshot\\compare-portrait-selection-order.png",
+        "sha256": "26edd3e5c5510d81d1ff0e13eadd9ccada04ff43fee0427bc3fdf648f804970b",
+        "visualReviewed": true
+      },
+      {
+        "phase": "restored-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\restored-r3\\screenshots\\2026-10-05_170806\\advanced-16-compare\\takeScreenshot\\compare-process-new-price-and-order.png",
+        "sha256": "db88515b85c630784e8b7f2f4d8b708f8c56f727a9c48b590c35e07e0c413645",
+        "visualReviewed": true
+      },
+      {
+        "phase": "restored-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\restored-r3\\screenshots\\2026-10-05_170806\\advanced-16-compare\\takeScreenshot\\compare-process-third-preserved.png",
+        "sha256": "db88515b85c630784e8b7f2f4d8b708f8c56f727a9c48b590c35e07e0c413645",
+        "visualReviewed": true
+      },
+      {
+        "phase": "inactive-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\inactive-r2\\screenshots\\2026-10-05_170936\\advanced-16-compare\\takeScreenshot\\compare-inactive-read-only.png",
+        "sha256": "1631ec46c0a065e201cec78df19fe0e450a4d8108d59e57d909c8922270990d8",
+        "visualReviewed": true
+      },
+      {
+        "phase": "error-start-r4",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\error-start-r4\\screenshots\\2026-10-05_171613\\advanced-16-compare\\takeScreenshot\\compare-whole-error-disabled-actions.png",
+        "sha256": "3d0cc27ed31eb2bfdb6653d2038c7e343ba5c206cc0c51b00365460289399bf2",
+        "visualReviewed": true
+      },
+      {
+        "phase": "error-retry-r4",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\error-retry-r4\\screenshots\\2026-10-05_171713\\advanced-16-compare\\takeScreenshot\\compare-error-recovered-real-facts.png",
+        "sha256": "dc5ff4bdacc6c6b9c6728ac056a2253841688f3c3186ccc0f3de4c4e1a27d754",
+        "visualReviewed": true
+      },
+      {
+        "phase": "unavailable-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\unavailable-r2\\screenshots\\2026-10-05_171745\\advanced-16-compare\\takeScreenshot\\compare-one-resource-unavailable.png",
+        "sha256": "c5546b2f2afbb9d52b89e2744a0d1cfc5a5208e69ad1e9068c3d79566264a32a",
+        "visualReviewed": true
+      },
+      {
+        "phase": "unavailable-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\unavailable-r2\\screenshots\\2026-10-05_171745\\advanced-16-compare\\takeScreenshot\\compare-unavailable-other-column-kept.png",
+        "sha256": "2bf2b17eabbdab716eb5049fee133244ca57bc4199f99e029944e7aea1817280",
+        "visualReviewed": true
+      },
+      {
+        "phase": "local-retry-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\local-retry-r2\\screenshots\\2026-10-05_171821\\advanced-16-compare\\takeScreenshot\\compare-local-retry-current-resource.png",
+        "sha256": "7a9fe96986a701ce2a35e267f1ed2ff031ccccf303f701322da65d23b8743406",
+        "visualReviewed": true
+      },
+      {
+        "phase": "image-empty-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\image-empty-r2\\screenshots\\2026-10-05_171854\\advanced-16-compare\\takeScreenshot\\compare-real-missing-image.png",
+        "sha256": "ac660ca35cf1c59989102022584393eb0a4362b8031f505bf86c3b362d8b1180",
+        "visualReviewed": true
+      },
+      {
+        "phase": "image-retry-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\image-retry-r2\\screenshots\\2026-10-05_171927\\advanced-16-compare\\takeScreenshot\\compare-image-only-real-recovery.png",
+        "sha256": "90333abba01dcdf6083aff0bd22c2e96dc744a1347e51e127298668f36df2dbc",
+        "visualReviewed": true
+      },
+      {
+        "phase": "loading-r1",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\loading-r1\\screenshots\\2026-10-05_171957\\loading-supplement\\takeScreenshot\\compare-real-pending-reads.png",
+        "sha256": "d416e5519214a52ae8acb79a8823291eae4e18cbc0661a834ad6f209a858d043",
+        "visualReviewed": true
+      },
+      {
+        "phase": "loading-recovered-r1",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\loading-recovered-r1\\screenshots\\2026-10-05_172025\\loading-supplement\\takeScreenshot\\compare-pending-reads-real-recovery.png",
+        "sha256": "e6be4e556005806cbcfe26c38e0c2cb7912086cc0642e014a6f8765f3ab08e64",
+        "visualReviewed": true
+      },
+      {
+        "phase": "purchase-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\purchase-r3\\screenshots\\2026-10-05_172052\\advanced-16-compare\\takeScreenshot\\compare-latest-explicit-quote.png",
+        "sha256": "1bee965fca98e6867e6f10e2b62c4ce5e717e2e9c54ee40c299743e425407072",
+        "visualReviewed": true
+      },
+      {
+        "phase": "purchase-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\purchase-r3\\screenshots\\2026-10-05_172052\\advanced-16-compare\\takeScreenshot\\compare-purchase-real-facts.png",
+        "sha256": "ee5599f90965c5ae3630f51744eba618795916fb2eb37bf30048767b40def958",
+        "visualReviewed": true
+      },
+      {
+        "phase": "purchase-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\purchase-r3\\screenshots\\2026-10-05_172052\\advanced-16-compare\\takeScreenshot\\compare-return-latest-detail.png",
+        "sha256": "0bf33b8cfae51f4e6f9ac643677f263d144d571c14a450578f8025deec1137de",
+        "visualReviewed": true
+      },
+      {
+        "phase": "cancel-quote-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\cancel-quote-r3\\screenshots\\2026-10-05_172128\\advanced-16-compare\\takeScreenshot\\compare-explicit-quote-cancelled.png",
+        "sha256": "6135b2ec8ec00de7a67d8d02f4e68f0cc70e86505d97d2cfd0134626a2f25ad3",
+        "visualReviewed": true
+      },
+      {
+        "phase": "confirm-order-r3",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\confirm-order-r3\\screenshots\\2026-10-05_172159\\advanced-16-compare\\takeScreenshot\\compare-explicit-single-order.png",
+        "sha256": "18df312b8999dbc35794432589e683efa303f6c19bc97ec68e1d49b764bcb45e",
+        "visualReviewed": true
+      },
+      {
+        "phase": "pay-order-r2",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\pay-order-r2\\screenshots\\2026-10-05_172233\\advanced-16-compare\\takeScreenshot\\compare-owned-mock-payment-success.png",
+        "sha256": "a0ae4a5a3a00ae01a0e5d9c366c8a1d45c186bd746e0077c3c3cce5fad5b6734",
+        "visualReviewed": true
+      },
+      {
+        "phase": "postpay-r1",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\postpay-r1\\screenshots\\2026-10-05_172446\\postpay-supplement\\takeScreenshot\\compare-after-purchase-public-selection.png",
+        "sha256": "09fdcdad2051e6ef5d0c4e997012d3f09672040e50ee2a15fd871ff1610d2e59",
+        "visualReviewed": true
+      },
+      {
+        "phase": "postpay-r1",
+        "path": "C:\\fdz-build\\.runtime\\task16-device\\postpay-r1\\screenshots\\2026-10-05_172446\\postpay-supplement\\takeScreenshot\\compare-after-purchase-third-preserved.png",
+        "sha256": "b2a2c5fae1cea911a153fa793e093021926511081cff394ca328fa1913370859",
+        "visualReviewed": true
+      }
+    ],
+    "confirmedFrames": {
+      "UI16A": "224:42",
+      "UI16B": "224:67",
+      "UI16C": "224:88",
+      "UI16D": "224:149",
+      "UI16E": "224:230",
+      "UI16F": "224:287",
+      "UI16G": "224:347",
+      "UI16H": "224:365",
+      "UI16I": "224:377",
+      "UI16J": "224:392"
+    },
+    "conclusion": "主Agent已实际查看全部30张正式截图；结构/动作/未知/失效/加载/错误/返回符合已确认状态",
+    "observations": [
+      "真实长标题自然换行，第三列横滑；横屏可纵向读完整字段",
+      "既有购买金额去掉整数小数零，与新对比两位小数格式分开",
+      "聊天保留现有四类及正文Markdown原文展示；未新增卡片样式或语音测试"
+    ],
+    "asrRun": false
+  },
+  "aiBefore": {
+    "phase": "before-ai-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 7,
+      "quotes": 3,
+      "orders": 1
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 675,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PAID"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "CONSUMED",
+      "selectedIndex": 1
+    },
+    "voucherCount": 1,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 8800,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "aiAfter": {
+    "phase": "after-ai-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 8,
+      "quotes": 3,
+      "orders": 1
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 734,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PAID"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "CONSUMED",
+      "selectedIndex": 1
+    },
+    "voucherCount": 1,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 8800,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "cancelled": {
+    "phase": "cancelled-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 8,
+      "quotes": 4,
+      "orders": 1
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 734,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PAID"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "ACTIVE",
+      "selectedIndex": 1
+    },
+    "voucherCount": 1,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 9200,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "confirmed": {
+    "phase": "confirmed-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 8,
+      "quotes": 5,
+      "orders": 2
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 734,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PENDING_PAYMENT"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "CONSUMED",
+      "selectedIndex": 1
+    },
+    "voucherCount": 2,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 9200,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "paid": {
+    "phase": "paid-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 8,
+      "quotes": 5,
+      "orders": 2
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 734,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PAID"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "CONSUMED",
+      "selectedIndex": 1
+    },
+    "voucherCount": 2,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 9200,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "postpay": {
+    "phase": "postpay-final-r1",
+    "databasePort": 13307,
+    "asrRun": false,
+    "counts": {
+      "sessions": 8,
+      "quotes": 5,
+      "orders": 2
+    },
+    "lastTwoMessages": [
+      {
+        "role": "assistant",
+        "length": 734,
+        "explicitQuestionMatches": false,
+        "unknownPresent": true,
+        "engineeringAnnotationsAbsent": true
+      },
+      {
+        "role": "user",
+        "length": 19,
+        "explicitQuestionMatches": true,
+        "unknownPresent": false,
+        "engineeringAnnotationsAbsent": true
+      }
+    ],
+    "latestSession": {
+      "status": "succeeded",
+      "hasConfirmation": false
+    },
+    "latestOrder": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "PAID"
+    },
+    "latestQuote": {
+      "quantity": 1,
+      "totalCents": 9200,
+      "status": "CONSUMED",
+      "selectedIndex": 1
+    },
+    "voucherCount": 2,
+    "selectedFacts": [
+      {
+        "index": 1,
+        "priceCents": 9200,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 2,
+        "priceCents": 9000,
+        "active": true,
+        "peopleCount": null
+      },
+      {
+        "index": 3,
+        "priceCents": 9900,
+        "active": true,
+        "peopleCount": 2
+      },
+      {
+        "index": 4,
+        "priceCents": 10800,
+        "active": true,
+        "peopleCount": 2
+      }
+    ]
+  },
+  "asrRun": false,
+  "commits": {
+    "phoneCommit": "17d9ce7ee0f24edcc2a7ecbcb8bb7c86764ffda1",
+    "phoneTree": "57d333fcb087f8de7d732ea75ccefa6e3ee789b7",
+    "rootCommit": "cfefe2d8f68d298e7a1612fc4cb78ff4bed7a007",
+    "rootTree": "acbb828987087565dd3ed498884cb63baf83d4e1",
+    "phoneFiles": [
+      "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+      "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+      "android-app/app/src/main/res/drawable/compare_column.xml",
+      "android-app/app/src/main/res/drawable/compare_photo.xml",
+      "android-app/app/src/main/res/drawable/compare_primary.xml",
+      "android-app/app/src/main/res/drawable/compare_secondary.xml",
+      "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_purchase.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_question.xml",
+      "android-app/app/src/main/res/layout/fragment_compare_selection.xml",
+      "android-app/app/src/main/res/layout/fragment_deal_compare.xml",
+      "android-app/app/src/main/res/layout/fragment_deal_detail.xml",
+      "android-app/app/src/main/res/layout/fragment_store.xml",
+      "android-app/app/src/main/res/layout/item_compare_column.xml",
+      "android-app/app/src/main/res/layout/item_compare_loading_footer.xml",
+      "android-app/app/src/main/res/layout/item_compare_selection.xml",
+      "android-app/app/src/main/res/navigation/nav_graph.xml",
+      "android-app/app/src/main/res/values/compare_styles.xml",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java",
+      "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java",
+      "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java",
+      "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java",
+      "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java",
+      "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java",
+      "contracts/agent-protocol-v1.yaml",
+      "maestro/advanced-16-compare.yaml"
+    ],
+    "rootFiles": [
+      "config/contracts/agent-protocol-v1.yaml",
+      "config/contracts/manifest.yaml",
+      "service/engine.py",
+      "service/compare.py",
+      "tests/test_compare_context.py",
+      "tests/test_agent_service_api.py"
+    ],
+    "originalStagedPreserved": true,
+    "dirtyPrivateAndFuturePreserved": true,
+    "asrRun": false
+  }
+}

@@ -1,3 +1,8 @@
+"""验证当前团购意图契约的离线回归，依赖真实模块与受控外部替身。
+
+本次将现行测试输入迁移到团购标签；历史实验脚本和结果保持原版本，不能横向混比。
+"""
+
 import json
 from pathlib import Path
 
@@ -27,12 +32,12 @@ class FakeSession:
 def sample_intent_decision() -> IntentDecision:
     """构造包含审计全部核心字段的统一决策结果。"""
     return IntentDecision(
-        intent="order",
+        intent="group_buy_order",
         confidence=0.91,
-        scores={"order": 0.91, "faq": 0.05},
+        scores={"group_buy_order": 0.91, "faq": 0.05},
         source="decision_model",
         fallback_reason=None,
-        template_version="intent-v1",
+        template_version="group-buying-intent-v1",
         latency_ms=120,
         trace_id="trace-001",
     )
@@ -41,18 +46,18 @@ def sample_intent_decision() -> IntentDecision:
 def rich_intent_decision(source: str, is_composite: bool) -> IntentDecision:
     """构造包含本地清洗审计和复合任务字段的完整决策结果。"""
     return IntentDecision(
-        intent="restaurant_recommendation",
+        intent="store_recommendation",
         confidence=0.93,
-        scores={"restaurant_recommendation": 0.93, "faq": 0.02},
+        scores={"store_recommendation": 0.93, "faq": 0.02},
         source=source,
         fallback_reason="low_confidence" if source == "router_fallback" else None,
-        template_version="intent-v1",
+        template_version="group-buying-intent-v1",
         latency_ms=240,
         trace_id=f"trace-{source}",
         is_composite=is_composite,
         complexity_confidence=0.97 if is_composite else 0.99,
-        rule_version="local-exact-v1" if source == "local_rule" else None,
-        normalized_query="推荐附近的西餐厅" if source == "local_rule" else None,
+        rule_version="group-buying-local-exact-v1" if source == "local_rule" else None,
+        normalized_query="推荐附近适合到店用餐的门店" if source == "local_rule" else None,
         cleaning_events=("normalized_nfkc", "trimmed_terminal_punctuation")
         if source == "local_rule"
         else (),
@@ -84,14 +89,14 @@ def test_repository_serializes_scores_and_commits():
         sample_intent_decision(),
         "查订单",
         {
-            "confidence_threshold": 0.70,
+            "confidence_threshold": 0.80,
             "margin_threshold": 0.10,
         },
     )
 
     params = session.last_params
-    assert params["final_intent"] == "order"
-    assert json.loads(params["scores_json"])["order"] == 0.91
+    assert params["final_intent"] == "group_buy_order"
+    assert json.loads(params["scores_json"])["group_buy_order"] == 0.91
     assert params["query_text"] == "查订单"
     assert session.committed is True
     assert "INSERT INTO intent_decision_audit" in str(session.statement)
@@ -125,7 +130,7 @@ def test_repository_serializes_extended_decision_fields(source, is_composite):
 
     MySqlAuditRepository(session).record(
         rich_intent_decision(source, is_composite),
-        "推荐附近的西餐厅",
+        "推荐附近适合到店用餐的门店",
         {},
     )
 
@@ -133,7 +138,7 @@ def test_repository_serializes_extended_decision_fields(source, is_composite):
     assert params["is_composite"] is is_composite
     assert params["complexity_confidence"] == (0.97 if is_composite else 0.99)
     assert params["execution_mode"] == ("dag" if is_composite else "single_intent")
-    assert params["rule_version"] == ("local-exact-v1" if source == "local_rule" else None)
+    assert params["rule_version"] == ("group-buying-local-exact-v1" if source == "local_rule" else None)
     assert json.loads(params["cleaning_events_json"]) == list(
         rich_intent_decision(source, is_composite).cleaning_events
     )

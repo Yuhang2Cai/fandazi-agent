@@ -1,0 +1,61 @@
+{
+  "newTrees": {
+    "agent": "da02e2e74ed409c904a3c6eb1b079b30b0ea908f",
+    "phone": "a8383641b36ad115a88e4254317d6a662b38420b"
+  },
+  "sourceFiles": 2028,
+  "zipSha256": {
+    "agent": "68ffa5ea6e0d4da8a2c15feb4ebcdee88c430d50cf9d4a51d984ca2dd4cd12c9",
+    "phone": "8e9694e861553a68d6f78ca4c9524b4c4a3e27601a3dcd35d0c8ceb0691ee67b"
+  },
+  "changedBlobs": {
+    "agent": [
+      {
+        "path": "docs/verification/2026-10-03-task12-development.md",
+        "old": "a538db17da059094c0a5e839e3522488efe0efa8",
+        "new": "c858fbfa19fbef4f2f61b75dc92f13fd663fa437"
+      },
+      {
+        "path": "docs/verification/2026-10-03-task12-independent-r6.md",
+        "old": null,
+        "new": "64dfec8e068b15574f3989481fbb19c41f3f5ec4"
+      }
+    ],
+    "phone": [
+      {
+        "path": "docs/integration-deployment.md",
+        "old": "0cb748bc3a9ad0512fc2022de59677e84bd0a7a6",
+        "new": "b778004e5d7263625ed8886b871d505d7b924853"
+      },
+      {
+        "path": "maestro/group-buying-10-memory-confirm-clear.yaml",
+        "old": "90b55014b26cb1ea425277a5993569e271bf5661",
+        "new": "95efd5508a1b425bfcec4e4dee779f462e96d9ed"
+      }
+    ]
+  },
+  "productBlobsUnchanged": true,
+  "reusedApkSha256": "f0353c70c9c82e524068fc70f8551a09f7afe8561ccef95d544809dd2dd50884",
+  "reusedAndroid": {
+    "tests": 180,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reusedBackend": {
+    "tests": 163,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reusedLint": {
+    "Error": 0,
+    "Warning": 653
+  },
+  "referencedFlows": 26,
+  "missing": 0,
+  "agent421passed20skippedReused": true,
+  "main99R5NaturalExit0Reused": true,
+  "evaluationR6TenReused": true,
+  "sideScope": "R6七阶段异常实际通过保留，R7正式尾段亲跑；不声称R7新完整副链exit0"
+}

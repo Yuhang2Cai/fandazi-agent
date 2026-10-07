@@ -1,0 +1,299 @@
+{
+  "task": "15.5",
+  "commit": "c1ce35cf2b747f1d9924b631e624e033b4dfc7e9",
+  "tree": "2e7f9ffa2606ecad5ad0bfa93b5511f48a67cad7",
+  "files": [
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentEventIdentityIndex.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentHistoryRecovery.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentStateCheckpoint.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentEventIdentityIndexTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryHttpRepositoryTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryRecoveryTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStateCheckpointTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentViewModelTest.kt",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentContractCompatibility.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentEventEntity.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentEventRepository.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryCursor.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultEntity.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultRepository.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryRecordingService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryResponse.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageEntity.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageRepository.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageWriter.java",
+    "backend/src/main/resources/db/migration/V16__recover_complete_agent_history.sql",
+    "backend/src/main/resources/db/migration/V17__retain_agent_history_recording_fault.sql",
+    "backend/src/test/java/com/fandazi/feature/agent/AgentHistoryRecoveryTest.java",
+    "maestro/advanced-15-chat-recovery.yaml",
+    "scripts/Run-AdvancedHistoryRecovery.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt": "14af35b9d2337d9bb6a8e366cf68aacce85b260e2d8908abe02b5a1966b629f7",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt": "95acc247bbb5f71a576288665c30842de200d0236a08a363589543fb68acd13a",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentEventIdentityIndex.kt": "3679a54e38f48c1723cdb93576082c6e656b100d3746864cccaafb9e72cd7135",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentHistoryRecovery.kt": "00e41467d917fb9d9627f6df0e7dc352eb85b3ee91e568790382e74eca74bfbd",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt": "785f430adeee1e9eee9b52b7ed942d923f4f13b72a23c055cf6d33410a145747",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt": "e0d92d3c3ff56200ea2f4624e8a6ede75369db656622ebc741e00447dcc40f00",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentStateCheckpoint.kt": "350b0422410af8c447cc0e76f80d52299e6066ace167df6e426529e723c290ed",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt": "e5b81e3a8cffc790d0a8827a836f9688b964ec4d5f2c51afaf52c123635868d2",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentEventIdentityIndexTest.kt": "1f3f808049ef5612d522fe269fa105da724f998bc5373d619348539a9553d0bf",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryHttpRepositoryTest.kt": "f10b9d8ccfd97e1ada0d9be8df16f5c368b5acac509984478d3d45ca33b4e595",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryRecoveryTest.kt": "2d38deaed7f417851983fbdf8df75e8c70d31f86ef5a4fa16fd72c01b45e5f7d",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentStateCheckpointTest.kt": "a8b272942a8521cd6e884992f06c92e9318b2a87fa84014ffaa87019750f00d0",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentViewModelTest.kt": "384adda1091bd0997fb9ef16d375318ba9cdfe62fa4a65cb782e41f3a6cb1a9c",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentContractCompatibility.java": "f46a8012f48887fcf6ebc85b4eebad5b44eb79572520846e2a9d9c17fb631dab",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentEventEntity.java": "2ac2feaeb4587aaba314ca6486ce10ee28da892d5a9e7cb012aa405814bda94f",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentEventRepository.java": "745051db6e758e33f1f4bfb3cd92f65fd788b2a3f359bf4a9956155059794f6a",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java": "4e3d12d99bfba69b64ec4f4720bd6aed8f248ddcb029db48727f09e04929a9c2",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java": "231e42d1665b553cb25a334c566e42a732e08ba5a68f03e3d1c1ea5d456aa759",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryCursor.java": "1572c49bf55d5103fcade207d1ace12ef8c2f904fa7ee5b3ea77f5298d068bb0",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultEntity.java": "cb3a5a2da4f2fad5a0a08fef475e04fc9ed6bf0fd12a3fffe354a7404c2e1697",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryFaultRepository.java": "9ae234a184583fedac85af761270ae143502b389e818f17e2c84f1111cd879ae",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryRecordingService.java": "115b4945cd6b3bf992153f2b4ca757ac34e6e1f62aeaeb2b88e693309f05778f",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryResponse.java": "a73eeff6d2b74e017a3e6b855815168a8ec6fa45671b4dba48edf4ee881f8f73",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryService.java": "c0699106e9d264d1ac621205995582edd32ca28eb74b13eb86696c588fe945e9",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageEntity.java": "b289c776c85d4d172b21d1a61251d6d97c7573d021d3ae669dc3ce74580699af",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageRepository.java": "b484c8bfc0c96aba55a635e73eaf959a10fff4474883c8988d3886034420ff2e",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentMessageWriter.java": "53073a3a65da5842c7f7b33f5c65de6c01b58f19e05883b6ef6ea63981800e3d",
+    "backend/src/main/resources/db/migration/V16__recover_complete_agent_history.sql": "1938d41b8080639ea325e9b61bff54887e8c796a58ba7bb8dd5c9f117bb3639e",
+    "backend/src/main/resources/db/migration/V17__retain_agent_history_recording_fault.sql": "1ca8b50930777c82249bb408ade805663f08983f6a2a8ce4bc0545a34a470c38",
+    "backend/src/test/java/com/fandazi/feature/agent/AgentHistoryRecoveryTest.java": "a774353c2a00f9f19c32e0f7d8e62c256bb6ad7ba33e5af5876119a5ca88f5a6",
+    "maestro/advanced-15-chat-recovery.yaml": "c71d81471aaeb99517889c15e2a3b5f442c5e5f60d93e599fa7c45f58680097c",
+    "scripts/Run-AdvancedHistoryRecovery.py": "67760966694efc0da8c44d933eab9db5e8c67c6cc15b29400c11611701e0d753"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "d1b97887ebd54c76872a5fb57f9be08394f4776ec163731ef806541a39b41b9d",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "cc73f1ed6b397c68bbc56fc1208a5b548130aa76ca3c5b5321bdcd4d3dc10e63"
+  },
+  "tests": {
+    "android": [
+      {
+        "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+        "tests": 7,
+        "reportSha256": "f8a6cd830ac9ad89fe994108906cbcfd37c2072b81d1f94d551d76b7f9074eba"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.AgentEventIdentityIndexTest",
+        "tests": 2,
+        "reportSha256": "c2fd24a8952eb8bd70ddb1391f8e71d145d3872c662ef3c63dc20a797353591a"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.AgentHistoryHttpRepositoryTest",
+        "tests": 2,
+        "reportSha256": "e3c982782c114790309aee4e0eb5fbe38e65ac52b986ea7d3596e7085e7abe77"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.AgentHistoryRecoveryTest",
+        "tests": 9,
+        "reportSha256": "89a10bc766e142816b319c41c777a2143057eae3e300ec41d1d0e72fc8aa41e8"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.AgentStateCheckpointTest",
+        "tests": 2,
+        "reportSha256": "4af7331da755d1c0bb272e7151478685729041030d1942a1d8ab89cd487642cc"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.AgentViewModelTest",
+        "tests": 25,
+        "reportSha256": "110e4deb04de8bd85a4675316cd21d7a46e214462de8ce239ab78c10de98f7a8"
+      },
+      {
+        "suite": "com.fandazi.app.feature.agent.HttpAgentRepositoryTest",
+        "tests": 11,
+        "reportSha256": "06190761695cdc7b4eb23f36019f695732b5c667b887004b25a0b3fae4b3379c"
+      }
+    ],
+    "spring": [
+      {
+        "suite": "com.fandazi.feature.agent.AgentGatewayTest",
+        "tests": 6,
+        "reportSha256": "45ac5f32abbc09304818a43bded96315fcb4f46d7faa7ca263c18c3203aa0b2b"
+      },
+      {
+        "suite": "com.fandazi.feature.agent.AgentGatewayV1ContractTest",
+        "tests": 4,
+        "reportSha256": "210b29ccff2dee3a8c81f8b2d4baca23ccadd7146620dee6e4241fc90e89c0a0"
+      },
+      {
+        "suite": "com.fandazi.feature.agent.AgentHistoryRecoveryTest",
+        "tests": 9,
+        "reportSha256": "3e27ff55c917afe1270a27c9b92a4ed91a4f4d2569d7c330dec35115ceb49748"
+      },
+      {
+        "suite": "com.fandazi.feature.agent.AgentProtocolBoundaryTest",
+        "tests": 11,
+        "reportSha256": "b5c1e08d2b4937d820b082c4dec55b0abd14e359403859db71901531083024b9"
+      },
+      {
+        "suite": "com.fandazi.feature.agent.AgentRunIdentityTest",
+        "tests": 3,
+        "reportSha256": "d4e26c86e88bada3ef2c3019a4ee3a128a4d27bacef882a807160e4b06f3f69e"
+      }
+    ]
+  },
+  "androidTests": 58,
+  "springTests": 33,
+  "failures": 0,
+  "apkSha256": "00e6691b71844414351a878b3ed4af3ff49ab3796bd7747e3ecff26c81bc2ce1",
+  "lint": {
+    "errors": 0,
+    "warnings": 646
+  },
+  "device": {
+    "apkSha256": "00e6691b71844414351a878b3ed4af3ff49ab3796bd7747e3ecff26c81bc2ce1",
+    "instrumentExit": 0,
+    "metrics": [
+      {
+        "messages": 50,
+        "draftCharacters": 2048,
+        "agentBundleBytes": 4704,
+        "activityBundleBytes": 15488,
+        "recoveryMillis": 444.8409,
+        "pssKb": 166699,
+        "allocatedBytes": "17242448",
+        "gcCount": "0",
+        "source": "实际Spring历史GET及Activity保存树"
+      },
+      {
+        "messages": 200,
+        "draftCharacters": 2048,
+        "agentBundleBytes": 4704,
+        "activityBundleBytes": 15488,
+        "recoveryMillis": 678.1906,
+        "pssKb": 137571,
+        "allocatedBytes": "32412576",
+        "gcCount": "2",
+        "source": "实际Spring历史GET及Activity保存树"
+      }
+    ],
+    "indexAllocation": {
+      "inputEvents": 4000,
+      "uniqueEvents": 2000,
+      "resultAndOrderEqual": true,
+      "legacy": {
+        "allocatedBytes": 207077376,
+        "elapsedMillis": 1723.2798
+      },
+      "indexed": {
+        "allocatedBytes": 487424,
+        "elapsedMillis": 3.4064
+      },
+      "scope": "专用x86_64模拟器debug定向分配观察，非正式arm64性能验收"
+    },
+    "asr": "未运行"
+  },
+  "ui": {
+    "apkSha256": "00e6691b71844414351a878b3ed4af3ff49ab3796bd7747e3ecff26c81bc2ce1",
+    "phases": {
+      "prepare": {
+        "exitCode": 0,
+        "phase": "prepare"
+      },
+      "restored-50": {
+        "exitCode": 0,
+        "phase": "restored"
+      },
+      "restored-200": {
+        "exitCode": 0,
+        "phase": "restored"
+      },
+      "offline": {
+        "exitCode": 0,
+        "phase": "offline"
+      },
+      "network-restored": {
+        "exitCode": 0,
+        "phase": "retry-restored"
+      },
+      "unfinished-send": {
+        "exitCode": 0,
+        "phase": "unfinished"
+      },
+      "unfinished-restored": {
+        "exitCode": 0,
+        "phase": "unfinished-restored"
+      },
+      "unfinished-completed": {
+        "exitCode": 0,
+        "phase": "unfinished-completed"
+      },
+      "logout": {
+        "exitCode": 0,
+        "phase": "logout"
+      }
+    },
+    "processRebuilds": [
+      {
+        "beforePid": "32093",
+        "afterPid": "32324",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "32324",
+        "afterPid": "32662",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "32662",
+        "afterPid": "771",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "771",
+        "afterPid": "2662",
+        "oldProcessTerminated": true
+      }
+    ],
+    "persistedMessageCounts": [
+      50,
+      200,
+      201,
+      202
+    ],
+    "ordersUnchanged": true,
+    "orderFactsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "serverRunStatus": "succeeded",
+    "lastRoundSingleTrace": true,
+    "asr": "未运行"
+  },
+  "actualApi": {
+    "phase": "submit",
+    "migrationVersion": 17,
+    "scenarios": [
+      {
+        "messages": 50,
+        "pages": 2,
+        "fullBodyExact": true,
+        "fixedThroughEventId": 5903,
+        "unauthenticated": 401,
+        "invalidLimitAndCursor": 400,
+        "recursivePrivateFieldsRemoved": true
+      },
+      {
+        "messages": 200,
+        "pages": 5,
+        "fullBodyExact": true,
+        "fixedThroughEventId": 5904,
+        "unauthenticated": 401,
+        "invalidLimitAndCursor": 400,
+        "recursivePrivateFieldsRemoved": true
+      }
+    ],
+    "crossSessionCursor": 400,
+    "source": "真实MySQL及受认证Spring历史GET",
+    "asr": "未运行"
+  },
+  "originalStagedPreserved": 5,
+  "originalApiLogPreserved": true,
+  "formalPerformance": "arm64真机/三批全指标未测；定向x86_64保存状态及索引分配测量不能替代正式验收",
+  "asr": "未运行"
+}

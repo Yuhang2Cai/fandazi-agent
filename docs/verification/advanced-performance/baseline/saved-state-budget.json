@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "agentRestoreBundleBudgetBytes": 32768,
+  "wholeActivityBundleBudgetBytes": 131072,
+  "draftCharacters": 2048,
+  "messageCounts": [
+    50,
+    200
+  ],
+  "anchorPolicy": "单一稳定行身份与顶部像素偏移；不得存完整聊天列表",
+  "budgetNature": "项目固定场景约束，不是Android平台上限，也不是用户草稿长度限制",
+  "basis": "2048字UTF-16草稿约4KiB；会话/账户/游标/锚点约2KiB，加序列化及索引余量冻结32KiB；实测非Agent框架树10784字节，整Activity预留128KiB覆盖额外页面状态",
+  "baselineFile": "initial-saved-state.json",
+  "baselineSha256": "94059ef19e94a3c84aca407ea6a1e9b81580fd41f46d2bd8312a80f633d2528c"
+}

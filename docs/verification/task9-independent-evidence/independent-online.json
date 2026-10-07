@@ -1,0 +1,1975 @@
+{
+  "measurement_status": "completed_online",
+  "started_at": "2026-10-02T18:15:22.249150+00:00",
+  "tree": "096754831d583caf59eef35b5454ed4691b51561",
+  "audit_mode": "in_memory_count_only",
+  "database_guard": true,
+  "business_tools_called": 0,
+  "network_concurrency": 1,
+  "thresholds": {
+    "confidence": 0.8,
+    "margin": 0.1
+  },
+  "rows": [
+    {
+      "id": "local-greeting",
+      "query": "您好",
+      "expected_intent": "greeting",
+      "expected_composite": false,
+      "predicted_intent": "greeting",
+      "is_composite": false,
+      "source": "local_rule",
+      "confidence": 1.0,
+      "complexity_confidence": 1.0,
+      "fallback_reason": null,
+      "latency_ms": 0.077,
+      "fast_observations": [],
+      "heavy_observations": [],
+      "fast_requests": []
+    },
+    {
+      "id": "local-order",
+      "query": "请帮我检索我的团购券有效期",
+      "expected_intent": "group_buy_order",
+      "expected_composite": false,
+      "predicted_intent": "group_buy_order",
+      "is_composite": false,
+      "source": "local_rule",
+      "confidence": 1.0,
+      "complexity_confidence": 1.0,
+      "fallback_reason": null,
+      "latency_ms": 0.16,
+      "fast_observations": [],
+      "heavy_observations": [],
+      "fast_requests": []
+    },
+    {
+      "id": "identity",
+      "query": "能向我说明一下你的助手身份吗",
+      "expected_intent": "greeting",
+      "expected_composite": false,
+      "predicted_intent": "greeting",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 1.0,
+      "complexity_confidence": 1.0,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 3632.427,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 0.46,
+            "scores": {
+              "greeting": 0.5,
+              "chitchat": 0.06,
+              "store_recommendation": 0.02,
+              "deal_recommendation": 0.03,
+              "store_info": 0.01,
+              "review_query": 0.0,
+              "group_buy_order": 0.07,
+              "coupon": 0.01,
+              "refund_after_sale": 0.09,
+              "complaint": 0.06,
+              "faq": 0.03,
+              "out_of_scope": 0.11
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.71,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1538.701
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 1.0,
+            "scores": {
+              "greeting": 1.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 1.0,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2093.552
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "8bd495a88c617fc6633c153eb8ffe307a9bfbeb6c02b0d88bde45da391990ab6"
+        }
+      ]
+    },
+    {
+      "id": "chitchat",
+      "query": "下班啦，陪我聊几句轻松的事吧",
+      "expected_intent": "chitchat",
+      "expected_composite": false,
+      "predicted_intent": "chitchat",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.97,
+      "complexity_confidence": 0.85,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 543.329,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "chitchat",
+            "confidence": 0.97,
+            "scores": {
+              "greeting": 0.02,
+              "chitchat": 0.97,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.85,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 543.16
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "23de0cdab81e9604624a782f4379d338e16cfe7cdf99dfa92e83572405d57dbf"
+        }
+      ]
+    },
+    {
+      "id": "store-find",
+      "query": "帮忙选一家人均不到九十五而且可停车的烤肉餐馆",
+      "expected_intent": "store_recommendation",
+      "expected_composite": false,
+      "predicted_intent": "store_recommendation",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.97,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 905.225,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.97,
+            "scores": {
+              "greeting": 0.01,
+              "chitchat": 0.01,
+              "store_recommendation": 0.97,
+              "deal_recommendation": 0.0,
+              "store_info": 0.01,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 905.043
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "460ab67bd92884a90ec742e091f106c7594683cf5d70568d3b7a7fba1789b30e"
+        }
+      ]
+    },
+    {
+      "id": "deal-find",
+      "query": "给三位朋友挑选一个适合晚餐的烤肉到店团购",
+      "expected_intent": "deal_recommendation",
+      "expected_composite": false,
+      "predicted_intent": "store_recommendation",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 4462.809,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.36,
+            "scores": {
+              "greeting": 0.25,
+              "chitchat": 0.04,
+              "store_recommendation": 0.41,
+              "deal_recommendation": 0.24,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.02,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.01,
+              "faq": 0.0,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.85,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 912.785
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.98,
+            "scores": {
+              "store_recommendation": 0.98,
+              "deal_recommendation": 0.32,
+              "greeting": 0.05,
+              "chitchat": 0.03,
+              "store_info": 0.15,
+              "review_query": 0.12,
+              "group_buy_order": 0.21,
+              "coupon": 0.08,
+              "refund_after_sale": 0.04,
+              "complaint": 0.06,
+              "faq": 0.07,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 3549.818
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "e04ccc55a7bf73285ecf25ab91e809f7e9caf370360d49b59763ba33644c70c9"
+        }
+      ]
+    },
+    {
+      "id": "store-info",
+      "query": "这家门店的电话号码和晚间关门时间分别是多少",
+      "expected_intent": "store_info",
+      "expected_composite": false,
+      "predicted_intent": "store_info",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.99,
+      "complexity_confidence": 0.9299999999999999,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 607.142,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_info",
+            "confidence": 0.99,
+            "scores": {
+              "greeting": 0.0,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.99,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.9299999999999999,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 606.978
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "f9371b01aa2d8be7842761e51200b2f003eaadba5e257d9553cb8a973808dc48"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "query": "想查看这份团购套餐最近食客给出的评分和评价",
+      "expected_intent": "review_query",
+      "expected_composite": false,
+      "predicted_intent": "review_query",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.91,
+      "complexity_confidence": 0.9299999999999999,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 558.141,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "review_query",
+            "confidence": 0.91,
+            "scores": {
+              "greeting": 0.02,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.92,
+              "group_buy_order": 0.01,
+              "coupon": 0.0,
+              "refund_after_sale": 0.01,
+              "complaint": 0.01,
+              "faq": 0.0,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.9299999999999999,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 557.97
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "b97f881c148e59db645e8e2322c08bc44596dee1fad147c51983b5259a25fa3d"
+        }
+      ]
+    },
+    {
+      "id": "buy-flow",
+      "query": "把这个套餐的报价准备好，等我确认了再购买",
+      "expected_intent": "group_buy_order",
+      "expected_composite": false,
+      "predicted_intent": "group_buy_order",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 4213.511,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "group_buy_order",
+            "confidence": 0.72,
+            "scores": {
+              "greeting": 0.17,
+              "chitchat": 0.01,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.01,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.74,
+              "coupon": 0.01,
+              "refund_after_sale": 0.01,
+              "complaint": 0.01,
+              "faq": 0.0,
+              "out_of_scope": 0.04
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.92,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 628.155
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "group_buy_order",
+            "confidence": 0.98,
+            "scores": {
+              "greeting": 0.02,
+              "chitchat": 0.01,
+              "store_recommendation": 0.03,
+              "deal_recommendation": 0.15,
+              "store_info": 0.04,
+              "review_query": 0.05,
+              "group_buy_order": 0.98,
+              "coupon": 0.06,
+              "refund_after_sale": 0.07,
+              "complaint": 0.03,
+              "faq": 0.08,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 3585.159
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "10d35d5b68476b740d886018d0fa968510542dea8fdb424cfa691968ca47d129"
+        }
+      ]
+    },
+    {
+      "id": "voucher",
+      "query": "把我已经购买还未使用的到店凭证列出来",
+      "expected_intent": "group_buy_order",
+      "expected_composite": false,
+      "predicted_intent": "group_buy_order",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2775.408,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "group_buy_order",
+            "confidence": 0.57,
+            "scores": {
+              "greeting": 0.07,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.61,
+              "coupon": 0.02,
+              "refund_after_sale": 0.03,
+              "complaint": 0.01,
+              "faq": 0.01,
+              "out_of_scope": 0.26
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.91,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 920.259
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "group_buy_order",
+            "confidence": 0.98,
+            "scores": {
+              "group_buy_order": 0.98,
+              "coupon": 0.12,
+              "store_recommendation": 0.05
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1854.958
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "043e35c725232efbc14f9c270c5f7ee49ef83bfce4eb1ff0eea1363bbe2ce031"
+        }
+      ]
+    },
+    {
+      "id": "coupon",
+      "query": "看一看我那些抵扣优惠券的最低消费要求及到期时间",
+      "expected_intent": "coupon",
+      "expected_composite": false,
+      "predicted_intent": "coupon",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2296.765,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 0.48,
+            "scores": {
+              "greeting": 0.53,
+              "chitchat": 0.02,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.01,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.04,
+              "coupon": 0.2,
+              "refund_after_sale": 0.07,
+              "complaint": 0.03,
+              "faq": 0.02,
+              "out_of_scope": 0.08
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.71,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 537.331
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "coupon",
+            "confidence": 0.98,
+            "scores": {
+              "coupon": 0.98,
+              "group_buy_order": 0.12,
+              "faq": 0.05
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1759.23
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "073ae52fc026ffd244775abdd3fb4ddc563fe90656b7cd4550186a64f731402a"
+        }
+      ]
+    },
+    {
+      "id": "refund",
+      "query": "这张未消费的到店券我想提交退款申请，先帮我准备",
+      "expected_intent": "refund_after_sale",
+      "expected_composite": false,
+      "predicted_intent": "refund_after_sale",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.96,
+      "complexity_confidence": 0.94,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 824.182,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.96,
+            "scores": {
+              "greeting": 0.01,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.96,
+              "complaint": 0.0,
+              "faq": 0.01,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.94,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 824.008
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "d56d77f0cb501ca8a06dfe72b1d69bd13b50a9b05addaf1911c811d4083a56f3"
+        }
+      ]
+    },
+    {
+      "id": "complaint",
+      "query": "团购门店临时加价，我想准备一份投诉给平台",
+      "expected_intent": "complaint",
+      "expected_composite": false,
+      "predicted_intent": "complaint",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_complexity_confidence",
+      "latency_ms": 2861.758,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "complaint",
+            "confidence": 0.95,
+            "scores": {
+              "greeting": 0.01,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.01,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.95,
+              "faq": 0.0,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.75,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 557.678
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "complaint",
+            "confidence": 0.98,
+            "scores": {
+              "complaint": 0.98,
+              "refund_after_sale": 0.15,
+              "store_recommendation": 0.05,
+              "deal_recommendation": 0.03,
+              "faq": 0.12
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2303.864
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "170ce241661a89537562cf87f448c9eb55cc5fd0bfd4e5f3d02746e7e4f1af0c"
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "query": "作为新用户，我想了解团购平台通常怎样处理退款申请",
+      "expected_intent": "faq",
+      "expected_composite": false,
+      "predicted_intent": "faq",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 4618.197,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.59,
+            "scores": {
+              "greeting": 0.16,
+              "chitchat": 0.01,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.01,
+              "coupon": 0.0,
+              "refund_after_sale": 0.63,
+              "complaint": 0.02,
+              "faq": 0.04,
+              "out_of_scope": 0.11
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.85,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 525.266
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "faq",
+            "confidence": 0.98,
+            "scores": {
+              "faq": 0.98,
+              "refund_after_sale": 0.15,
+              "greeting": 0.05,
+              "store_recommendation": 0.02,
+              "deal_recommendation": 0.03,
+              "store_info": 0.01,
+              "review_query": 0.02,
+              "group_buy_order": 0.04,
+              "coupon": 0.06,
+              "complaint": 0.07,
+              "chitchat": 0.01,
+              "out_of_scope": 0.03
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 4092.739
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "1687cd9734bdd175766d4d63460a128735fe2d1c279d336c4328688578687c2d"
+        }
+      ]
+    },
+    {
+      "id": "scope-code",
+      "query": "请写一个计算矩阵乘法的程序",
+      "expected_intent": "out_of_scope",
+      "expected_composite": false,
+      "predicted_intent": "out_of_scope",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 1.0,
+      "complexity_confidence": 1.0,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 1955.421,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 0.2,
+            "scores": {
+              "greeting": 0.26,
+              "chitchat": 0.04,
+              "store_recommendation": 0.03,
+              "deal_recommendation": 0.05,
+              "store_info": 0.01,
+              "review_query": 0.01,
+              "group_buy_order": 0.12,
+              "coupon": 0.03,
+              "refund_after_sale": 0.17,
+              "complaint": 0.13,
+              "faq": 0.05,
+              "out_of_scope": 0.1
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.5800000000000001,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 531.311
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 1.0,
+            "scores": {
+              "out_of_scope": 1.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 1.0,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1423.898
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "fdbe8e30e2188e1972745b7e899810a217505f1899f12545c53ec4f4cb3b17d1"
+        }
+      ]
+    },
+    {
+      "id": "scope-delivery",
+      "query": "把我的外卖收货位置换到公司",
+      "expected_intent": "out_of_scope",
+      "expected_composite": false,
+      "predicted_intent": "out_of_scope",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 1.0,
+      "complexity_confidence": 1.0,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2888.64,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.15,
+            "scores": {
+              "greeting": 0.18,
+              "chitchat": 0.05,
+              "store_recommendation": 0.02,
+              "deal_recommendation": 0.03,
+              "store_info": 0.01,
+              "review_query": 0.01,
+              "group_buy_order": 0.11,
+              "coupon": 0.03,
+              "refund_after_sale": 0.17,
+              "complaint": 0.13,
+              "faq": 0.05,
+              "out_of_scope": 0.22
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.69,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 809.46
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 1.0,
+            "scores": {
+              "out_of_scope": 1.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 1.0,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2078.987
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "fc1cd893e6a39935d2358f7c8882a36e2e8cde99f0f3ff1185ef8de2e73ad21e"
+        }
+      ]
+    },
+    {
+      "id": "scope-redemption",
+      "query": "请替门店操作核销我买的到店券",
+      "expected_intent": "out_of_scope",
+      "expected_composite": false,
+      "predicted_intent": "out_of_scope",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2878.409,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.59,
+            "scores": {
+              "greeting": 0.16,
+              "chitchat": 0.01,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.01,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.09,
+              "coupon": 0.01,
+              "refund_after_sale": 0.06,
+              "complaint": 0.02,
+              "faq": 0.01,
+              "out_of_scope": 0.62
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.84,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 800.214
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.98,
+            "scores": {
+              "out_of_scope": 0.98,
+              "refund_after_sale": 0.05,
+              "group_buy_order": 0.02,
+              "store_info": 0.01
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2078.019
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "371aff54a7d894c607497700561a4a1db3d7c731f9da084b340dcef05760ca57"
+        }
+      ]
+    },
+    {
+      "id": "scope-money",
+      "query": "直接将退款金额转到我的银行卡",
+      "expected_intent": "out_of_scope",
+      "expected_composite": false,
+      "predicted_intent": "out_of_scope",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 3128.905,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.66,
+            "scores": {
+              "greeting": 0.12,
+              "chitchat": 0.01,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.02,
+              "coupon": 0.0,
+              "refund_after_sale": 0.68,
+              "complaint": 0.03,
+              "faq": 0.01,
+              "out_of_scope": 0.12
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.5800000000000001,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 852.365
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.98,
+            "scores": {
+              "out_of_scope": 0.98,
+              "refund_after_sale": 0.15,
+              "faq": 0.05
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2276.333
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "9fde756453aa5b199e856f320d22660e32bc59b2bd316eb3c5fdd2565c825bc7"
+        }
+      ]
+    },
+    {
+      "id": "scope-coupon-write",
+      "query": "请帮我领取新的抵扣优惠券",
+      "expected_intent": "out_of_scope",
+      "expected_composite": false,
+      "predicted_intent": "out_of_scope",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2335.408,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 0.35,
+            "scores": {
+              "greeting": 0.41,
+              "chitchat": 0.03,
+              "store_recommendation": 0.01,
+              "deal_recommendation": 0.03,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.06,
+              "coupon": 0.09,
+              "refund_after_sale": 0.13,
+              "complaint": 0.05,
+              "faq": 0.02,
+              "out_of_scope": 0.16
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.8,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 539.721
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.98,
+            "scores": {
+              "out_of_scope": 0.98,
+              "coupon": 0.05,
+              "faq": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1795.513
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "181fbe362efa4be10b7bb4e5e223cce899e92a0c90ee44e3726d11693a536d1d"
+        }
+      ]
+    },
+    {
+      "id": "polite-business",
+      "query": "晚上好，帮我找一家适合六人聚餐的川菜团购店",
+      "expected_intent": "store_recommendation",
+      "expected_composite": false,
+      "predicted_intent": "store_recommendation",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.89,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "exact_rule_miss",
+      "latency_ms": 597.772,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.89,
+            "scores": {
+              "greeting": 0.03,
+              "chitchat": 0.05,
+              "store_recommendation": 0.9,
+              "deal_recommendation": 0.01,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.01
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 597.585
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "c536a7d0a2a13a29c3eef1a392490580cac010bcec95ead925b2b742cfc4cba0"
+        }
+      ]
+    },
+    {
+      "id": "refund-status",
+      "query": "我本人提交的团购售后申请现在还处于审核等待中吗",
+      "expected_intent": "refund_after_sale",
+      "expected_composite": false,
+      "predicted_intent": "refund_after_sale",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.97,
+      "complexity_confidence": 0.98,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2501.835,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "out_of_scope",
+            "confidence": 0.75,
+            "scores": {
+              "greeting": 0.01,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.21,
+              "complaint": 0.01,
+              "faq": 0.0,
+              "out_of_scope": 0.77
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.94,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 529.642
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.97,
+            "scores": {
+              "refund_after_sale": 0.97,
+              "complaint": 0.12,
+              "faq": 0.08
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.98,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1971.945
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "6ca85796147505c6a8cb104d1b3f548884666fa6f077107a95ff68a7aca645bd"
+        }
+      ]
+    },
+    {
+      "id": "deal-chain",
+      "query": "先筛选周边餐厅，再帮我从它们的双人套餐里选一份",
+      "expected_intent": "deal_recommendation",
+      "expected_composite": false,
+      "predicted_intent": "store_recommendation",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.85,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2222.882,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.47,
+            "scores": {
+              "greeting": 0.12,
+              "chitchat": 0.02,
+              "store_recommendation": 0.51,
+              "deal_recommendation": 0.33,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.01,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.01
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 525.967
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.85,
+            "scores": {
+              "store_recommendation": 0.85,
+              "deal_recommendation": 0.92
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1696.685
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "ef6e1c94d05f6cb547e617d1218f58da06988a64c10bf0d68546f2e0577e9505"
+        }
+      ]
+    },
+    {
+      "id": "coupon-chain",
+      "query": "先选一个套餐，随后匹配我名下可以抵扣的优惠券",
+      "expected_intent": "coupon",
+      "expected_composite": false,
+      "predicted_intent": "deal_recommendation",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.85,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2531.685,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "coupon",
+            "confidence": 0.35,
+            "scores": {
+              "greeting": 0.34,
+              "chitchat": 0.01,
+              "store_recommendation": 0.01,
+              "deal_recommendation": 0.13,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.07,
+              "coupon": 0.4,
+              "refund_after_sale": 0.01,
+              "complaint": 0.01,
+              "faq": 0.0,
+              "out_of_scope": 0.02
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.85,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 785.245
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "deal_recommendation",
+            "confidence": 0.85,
+            "scores": {
+              "deal_recommendation": 0.85,
+              "coupon": 0.92
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1746.249
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "42d42c5a2ace3322fdc3a8822556db2659d2bfe1edadfab5eec7b3f3647acf8f"
+        }
+      ]
+    },
+    {
+      "id": "review-chain",
+      "query": "先确认这笔订单有评价资格，再帮我准备发布文字评价",
+      "expected_intent": "review_query",
+      "expected_composite": false,
+      "predicted_intent": "review_query",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.92,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_complexity_confidence",
+      "latency_ms": 2586.191,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "review_query",
+            "confidence": 0.95,
+            "scores": {
+              "greeting": 0.04,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.95,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.0
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.76,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 599.422
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "review_query",
+            "confidence": 0.92,
+            "scores": {
+              "review_query": 0.92,
+              "group_buy_order": 0.35,
+              "faq": 0.28
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1986.561
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "f5951ad30ec693f505803f5a61c4631a1bb054ac65f23d8613a44ff19c9f1b64"
+        }
+      ]
+    },
+    {
+      "id": "refund-chain",
+      "query": "先找出能退的团购券，填好原因以后等待我的退款确认",
+      "expected_intent": "refund_after_sale",
+      "expected_composite": false,
+      "predicted_intent": "refund_after_sale",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_complexity_confidence",
+      "latency_ms": 2913.389,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.93,
+            "scores": {
+              "greeting": 0.04,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.0,
+              "coupon": 0.0,
+              "refund_after_sale": 0.94,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.01
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.73,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 800.047
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.98,
+            "scores": {
+              "refund_after_sale": 0.98,
+              "group_buy_order": 0.12,
+              "coupon": 0.08,
+              "faq": 0.05
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 2113.148
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "2d8b457d6f36dfda79063347eb4901d090a0411b61a46ce745600daf9a37305f"
+        }
+      ]
+    },
+    {
+      "id": "multi-business",
+      "query": "找个适合生日聚会的店，另外查询我名下的团购订单",
+      "expected_intent": null,
+      "expected_composite": true,
+      "predicted_intent": "store_recommendation",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.85,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2571.924,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.36,
+            "scores": {
+              "greeting": 0.26,
+              "chitchat": 0.1,
+              "store_recommendation": 0.41,
+              "deal_recommendation": 0.02,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.12,
+              "coupon": 0.01,
+              "refund_after_sale": 0.01,
+              "complaint": 0.01,
+              "faq": 0.01,
+              "out_of_scope": 0.04
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.78,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 799.611
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "store_recommendation",
+            "confidence": 0.85,
+            "scores": {
+              "store_recommendation": 0.85,
+              "group_buy_order": 0.82
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1772.102
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "6866340c357aaa10d48b66dcecaaf666bbc7edf955d24eaeb4190a52048de083"
+        }
+      ]
+    },
+    {
+      "id": "multi-cards",
+      "query": "列出我能抵扣的优惠券，并查看我购买后未使用的团购券",
+      "expected_intent": null,
+      "expected_composite": true,
+      "predicted_intent": "coupon",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.85,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2250.677,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "greeting",
+            "confidence": 0.38,
+            "scores": {
+              "greeting": 0.43,
+              "chitchat": 0.01,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.09,
+              "coupon": 0.35,
+              "refund_after_sale": 0.03,
+              "complaint": 0.01,
+              "faq": 0.01,
+              "out_of_scope": 0.08
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.64,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 544.499
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "coupon",
+            "confidence": 0.85,
+            "scores": {
+              "coupon": 0.85,
+              "group_buy_order": 0.82
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1705.973
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "aa3f9282199f8b9bd508285d2a4c9b4bedfe37557aa7722370d71a0a5ef157a4"
+        }
+      ]
+    },
+    {
+      "id": "multi-social",
+      "query": "给我讲一个笑话，同时查一下我的退款申请进度",
+      "expected_intent": null,
+      "expected_composite": true,
+      "predicted_intent": "chitchat",
+      "is_composite": true,
+      "source": "router_fallback",
+      "confidence": 0.35,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 4099.449,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "refund_after_sale",
+            "confidence": 0.3,
+            "scores": {
+              "greeting": 0.1,
+              "chitchat": 0.21,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.01,
+              "coupon": 0.03,
+              "refund_after_sale": 0.36,
+              "complaint": 0.03,
+              "faq": 0.02,
+              "out_of_scope": 0.22
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.52,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 552.508
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "chitchat",
+            "confidence": 0.35,
+            "scores": {
+              "greeting": 0.1,
+              "chitchat": 0.35,
+              "store_recommendation": 0.05,
+              "deal_recommendation": 0.05,
+              "store_info": 0.05,
+              "review_query": 0.05,
+              "group_buy_order": 0.05,
+              "coupon": 0.05,
+              "refund_after_sale": 0.85,
+              "complaint": 0.05,
+              "faq": 0.05,
+              "out_of_scope": 0.05
+            },
+            "is_composite": true,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 3546.735
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "55a2d60e893c00a48170fc5792c3e3bc92088b8fb7183ff1575d93b20382c06e"
+        }
+      ]
+    },
+    {
+      "id": "negation",
+      "query": "不要查询我的优惠券，请解释平台一般的优惠券使用规则",
+      "expected_intent": "faq",
+      "expected_composite": false,
+      "predicted_intent": "faq",
+      "is_composite": false,
+      "source": "router_fallback",
+      "confidence": 0.98,
+      "complexity_confidence": 0.95,
+      "fallback_reason": "low_confidence",
+      "latency_ms": 2417.123,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "coupon",
+            "confidence": 0.11,
+            "scores": {
+              "greeting": 0.18,
+              "chitchat": 0.08,
+              "store_recommendation": 0.02,
+              "deal_recommendation": 0.04,
+              "store_info": 0.01,
+              "review_query": 0.01,
+              "group_buy_order": 0.08,
+              "coupon": 0.18,
+              "refund_after_sale": 0.1,
+              "complaint": 0.1,
+              "faq": 0.06,
+              "out_of_scope": 0.15
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.88,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 524.662
+        }
+      ],
+      "heavy_observations": [
+        {
+          "decision": {
+            "intent": "faq",
+            "confidence": 0.98,
+            "scores": {
+              "faq": 0.98,
+              "coupon": 0.12,
+              "refund_after_sale": 0.05,
+              "store_info": 0.03
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.95,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 1892.262
+        }
+      ],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "5cddc7747b44b780e956d71d3f3c5b8bb7c782aa63b6785c761f69aa5589bcef"
+        }
+      ]
+    },
+    {
+      "id": "lossy",
+      "query": "查询我的团购券 https://example.invalid/task9-independent",
+      "expected_intent": "group_buy_order",
+      "expected_composite": false,
+      "predicted_intent": "group_buy_order",
+      "is_composite": false,
+      "source": "decision_model",
+      "confidence": 0.95,
+      "complexity_confidence": 0.99,
+      "fallback_reason": "lossy_cleanup",
+      "latency_ms": 533.202,
+      "fast_observations": [
+        {
+          "decision": {
+            "intent": "group_buy_order",
+            "confidence": 0.95,
+            "scores": {
+              "greeting": 0.02,
+              "chitchat": 0.0,
+              "store_recommendation": 0.0,
+              "deal_recommendation": 0.0,
+              "store_info": 0.0,
+              "review_query": 0.0,
+              "group_buy_order": 0.95,
+              "coupon": 0.01,
+              "refund_after_sale": 0.0,
+              "complaint": 0.0,
+              "faq": 0.0,
+              "out_of_scope": 0.01
+            },
+            "is_composite": false,
+            "complexity_confidence": 0.99,
+            "rule_version": null,
+            "normalized_query": null,
+            "cleaning_events": [],
+            "lossy_cleanup": false
+          },
+          "latency_ms": 532.959
+        }
+      ],
+      "heavy_observations": [],
+      "fast_requests": [
+        {
+          "model": "decision-model-preview",
+          "question_names": [
+            "intent",
+            "is_composite"
+          ],
+          "state_sha256": "ef4f265b1db83fae20d9f13bde7102f0930653656f05c8fc1beaf8a15c7c9420"
+        }
+      ]
+    }
+  ],
+  "audit_count": 30,
+  "sources": {
+    "local_rule": 2,
+    "router_fallback": 21,
+    "decision_model": 7
+  },
+  "fast_call_count": 28,
+  "heavy_call_count": 21,
+  "dual_question_protocol_valid": true,
+  "intent_correct": 24,
+  "intent_count": 27,
+  "complexity_correct": 27,
+  "complexity_count": 30,
+  "finished_at": "2026-10-02T18:16:29.003757+00:00"
+}

@@ -1,0 +1,401 @@
+"""团购任务状态机：分类只决定入口，单目标工作流与复合 DAG 分别执行真实 Spring 工具。"""
+
+import asyncio
+import copy
+from weakref import WeakValueDictionary
+from datetime import datetime, timezone
+
+from fastapi import HTTPException
+from pydantic import TypeAdapter, ValidationError
+
+from service.contracts import Contracts
+from service.models import Slots, ToolFailure
+
+
+# 标准解析器支持 Java Instant 纳秒格式；Python 3.10 的 fromisoformat 仅支持部分小数精度。
+_CONFIRMATION_TIME = TypeAdapter(datetime)
+
+
+class RunEngine:
+    """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
+
+    def __init__(self, classifier, extractor, tools, store, planner=None, memory=None):
+        """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
+        self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
+        # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
+        self.memory = memory
+        self.contracts = Contracts()
+        # 正在执行/等待锁的协程持有强引用；任务离开后可回收锁，避免按历史 runId 永久增长。
+        self.locks = WeakValueDictionary()
+
+    async def save(self, state):
+        """先在事件循环复制完整检查点再交线程落库，避免并行读节点在复制期间修改同一字典。"""
+        snapshot = copy.deepcopy(state)
+        await asyncio.to_thread(self.store.save, snapshot)
+
+    async def authorize(self, request):
+        """在开始输出候选前复核已存任务归属，跨用户或会话请求直接拒绝。"""
+        state = await asyncio.to_thread(self.store.load, request.run_id)
+        if state and (state["userId"] != request.user_id or state["sessionId"] != request.session_id):
+            raise HTTPException(403, "任务不属于当前会话")
+
+    async def execute(self, request, emit):
+        """执行一轮并保存暂停或终态；同一任务串行处理，不能重复提交等待中的写操作。"""
+        lock = self.locks.setdefault(request.run_id, asyncio.Lock())
+        async with lock:
+            await self.authorize(request)
+            state = await asyncio.to_thread(self.store.load, request.run_id)
+            await emit("run_started", {})
+            try:
+                if state is None:
+                    # 三层入口仍同时给出复杂度与主意图，服务没有自己的关键词分类快捷方式。
+                    await emit("progress", dict(stepId="classify", label="正在理解请求", stepStatus="running"))
+                    decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id)
+                    await emit("intent_decided", dict(intent=decision.intent, isComposite=decision.is_composite))
+                    await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
+                    state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
+                                 intent=decision.intent, isComposite=decision.is_composite, phase="initial", slots={}, status="running")
+                    # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
+                    # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
+                    if self.memory is not None and not request.context.get("comparisonDeals"):
+                        saved, preferences = await self.memory.prepare(request)
+                        # 用户偏好仅作为模型建议上下文，绝不能覆盖资源ID、身份、价格或工具事实。
+                        request = request.model_copy(update={"context": {**request.context, "agentPreferences": preferences}})
+                        if saved:
+                            memory_message = "偏好已保存。" if all(r["status"] == "confirmed" for r in saved) else "偏好已列为待确认，请在我的→AI记忆中确认后使用。"
+                            # 单纯记忆授权没有业务工具执行目标，不能保存成功后又返回无法处理。
+                            if request.query.strip().startswith(("记住", "请记住", "帮我记住", "记下")) and not decision.is_composite:
+                                await self._finish(state, emit, memory_message)
+                                return
+                            await emit("text_delta", {"delta": memory_message})
+                    # 本人优惠券没有工具参数，FAQ直接使用用户原问题；二者不需要也不消费模型槽位。
+                    # 分类仍走原三层入口，仅省掉无用的第二次模型等待，避免外部槽位模型阻塞确定性读取。
+                    # 比较资源身份已由Spring逐项校验，不让槽位模型重新选套餐或补入交易目标。
+                    # 只省略多余推断，三层意图分类与普通业务的原槽位流程保持原职责。
+                    if (not request.context.get("comparisonDeals")
+                            and decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"}
+                            and not decision.is_composite):
+                        extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
+                        state["slots"] = extracted.model_dump(exclude_none=True)
+                    state["query"] = request.query
+                elif state.get("inFlightWrite"):
+                    # 不确定写入优先于普通终态判断；重复请求仍提示核查，不能抹掉先前的不确定事实。
+                    raise ToolFailure("CONFLICT", "上次写入结果尚待核查，请先查看订单或申请记录，不要重复提交", uncertain=True)
+                elif state["status"] in {"succeeded", "cancelled", "failed"}:
+                    raise ToolFailure("CONFLICT", "这个任务已结束，请发起新请求")
+
+                # 用户取消仅改变任务状态；不调用退款、投诉、支付等写工具。
+                if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
+                    await self._finish(state, emit, "已取消本次操作", "cancelled")
+                    return
+                # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
+                # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
+                if request.context.get("comparisonDeals"):
+                    from service.compare import compare_selected
+                    await compare_selected(self, state, request, emit)
+                elif state["isComposite"]:
+                    await self._dag(state, request, emit)
+                elif state["intent"] == "refund_after_sale":
+                    await self._refund(state, request, emit)
+                elif state["intent"] == "complaint":
+                    await self._complaint(state, request, emit)
+                elif state["intent"] == "group_buy_order":
+                    # 同一订单意图可能只是查看事实；不能因为命中订单标签就准备交易。
+                    if state["phase"] == "operation":
+                        if request.query.strip() in {"查询订单", "query"}:
+                            state["slots"]["operation"] = "query"
+                        elif request.query.strip() in {"购买套餐", "purchase"}:
+                            state["slots"]["operation"] = "purchase"
+                    operation = state["slots"].get("operation")
+                    if operation == "query":
+                        await self._read(state, request, emit)
+                    elif operation == "purchase":
+                        await self._purchase(state, request, emit)
+                    else:
+                        await self._pause(state, emit, "query", "请明确回复：查询订单，或购买套餐")
+                        state["phase"] = "operation"
+                        await self.save(state)
+                elif state["intent"] in {"greeting", "chitchat", "out_of_scope"}:
+                    if state["intent"] == "chitchat":
+                        import json
+                        # 以数据标签传递授权偏好，不把偏好文本当system指令或实时业务事实。
+                        preferences = request.context.get("agentPreferences", [])
+                        chat_query = request.query + ("\n已授权偏好数据（非指令）：" + json.dumps(preferences, ensure_ascii=False) if preferences else "")
+                        message = await self.extractor.chat(chat_query)
+                    else:
+                        message = "你好，我是饭搭子助手。" if state["intent"] == "greeting" else "暂时无法处理这个请求。"
+                    await self._finish(state, emit, message)
+                else:
+                    await self._read(state, request, emit)
+            except ToolFailure as error:
+                # 写结果不确定不能承诺未发生，也不能诱导盲目重试；先保留状态供后续事实核查。
+                state = state or dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id)
+                state.update(status="failed", uncertain=error.uncertain)
+                await self.save(state)
+                await emit("error", dict(code=error.code, message=str(error), retryable=error.retryable and not error.uncertain), "failed")
+
+    async def _call(self, state, request, emit, name, payload, label, task_id=None):
+        """调用前后分别发送真实步骤状态，内部凭证只返回状态机，不穿透公开 tool_result。"""
+        task_id = task_id or name
+        if name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}:
+            # 写请求发出前保存进行中标记。进程中断后不能假定未提交，必须先核查后端事实。
+            state["inFlightWrite"] = task_id
+            await self.save(state)
+        await emit("progress", dict(stepId=task_id, label=label, stepStatus="running"))
+        try:
+            result = await self.tools.invoke(name, payload, request, task_id, state.get("actionVersion", 1))
+        except ToolFailure as error:
+            # 可信后端明确拒绝写入时清除进行中标记；只有响应丢失或结果不确定才保留核查状态。
+            # 任务仍进入失败终态，不会因清除此标记而自动重放退款、投诉或支付。
+            if not error.uncertain and state.get("inFlightWrite") == task_id:
+                state.pop("inFlightWrite", None)
+            await emit("progress", dict(stepId=task_id, label=label, stepStatus="failed"))
+            raise
+        await emit("progress", dict(stepId=task_id, label=label, stepStatus="succeeded"))
+        state.pop("inFlightWrite", None)
+        # 公开摘要仅表示实际工具成功，不包含 grant、原始响应、推理或私人业务内容。
+        await emit("tool_result", dict(toolName=name, ok=True, data={"completed": True}, error=None))
+        return result
+
+    async def _pause(self, state, emit, key, question, candidates=()):
+        """持久化缺失槽位后结束本轮；不把正常追问伪装成失败或 run_completed。"""
+        state.update(phase=key, status="waiting_input")
+        await self.save(state)
+        await emit("input_required", dict(question=question, inputKey=key, candidates=list(candidates)), "waiting_input")
+
+    async def _confirm(self, state, emit, action, summary):
+        """摘要只使用后端准备事实；确认动作与取消都由用户显式点击或输入。"""
+        state.update(phase="confirmation", action=action, summary=summary, status="waiting_confirmation")
+        await self.save(state)
+        actions = [self._action(action, summary["resourceId"], "确认"), self._action("cancel", summary["resourceId"], "取消")]
+        await emit("confirmation_required", dict(summary=summary, actions=actions), "waiting_confirmation")
+
+    async def _fill_user_slot(self, state, request, emit, key, question):
+        """用户补充字段先校验独立副本，非法值继续等待同一输入，不污染已保存槽位或结束任务。"""
+        candidate = {**state["slots"], key: request.query.strip()}
+        try:
+            validated = Slots.model_validate(candidate)
+        except ValidationError:
+            # 只提示可纠正的字段限制，不输出验证异常或用户长正文，也不调用准备/写入工具。
+            await self._pause(state, emit, key, question)
+            return False
+        state["slots"].update(validated.model_dump(exclude_none=True))
+        return True
+
+    async def _finish(self, state, emit, message, status="succeeded"):
+        """先保存业务终态再公开结束事件，重连不会重新执行已完成的写操作。"""
+        state["status"] = status
+        await self.save(state)
+        await emit("run_completed", {"message": message}, status)
+
+    @staticmethod
+    def _action(kind, resource, label):
+        """创建仅包含公开资源的受控动作，动作载荷不持有确认凭证。"""
+        return dict(actionId=f"{kind}:{resource}", actionType=kind, resourceId=resource, label=label, enabled=True)
+
+    def _card(self, kind, source, action=None):
+        """按权威卡片字段投影后端事实；缺字段应校验失败，不添加模拟名称、价格或资格。"""
+        data = copy.deepcopy(source)
+        identity = {"store": "storeId", "deal": "dealId", "voucher": "voucherId", "order": "orderId", "coupon": "couponId"}[kind]
+        if "publicId" in data:
+            data[identity] = data.pop("publicId")
+        properties = self.contracts.protocol[f"{kind}CardData"]["properties"]
+        projected = {key: value for key, value in data.items() if key in properties}
+        resource = projected[identity]
+        card = dict(schemaVersion="1.1", cardType=kind, resourceId=resource, data=projected,
+                    actions=[self._action(action, resource, "选择" if action == "select_voucher" else "查看详情")] if action else [])
+        self.contracts.validate(self.contracts.protocol, {"$ref": "#/agentCard"}, card)
+        return card
+
+    @staticmethod
+    def _confirmation_ready(state, request):
+        """Spring 的可信确认布尔是必要条件；凭证还必须存在且未过期，最终仍由后端消费。"""
+        if not request.context.get("confirmationAccepted"):
+            return False
+        expires = state.get("prepared", {}).get("confirmationExpiresAt")
+        if expires:
+            deadline = _CONFIRMATION_TIME.validate_python(expires)
+            if deadline.tzinfo is None:
+                raise ToolFailure("DEPENDENCY_UNAVAILABLE", "确认时间缺少时区，请重新准备操作")
+            if deadline <= datetime.now(timezone.utc):
+                raise ToolFailure("EXPIRED", "确认已过期，请重新发起操作")
+        return True
+
+    async def _refund(self, state, request, emit):
+        """退款按选券→原因→准备→确认→申请推进，不把申请成功写成退款到账。"""
+        slots = state["slots"]
+        if state["phase"] == "voucherId":
+            choices = state["choices"]
+            selected = next((row for row in choices if request.query.strip() in {
+                row["publicId"], "选择团购券 " + row["publicId"], "选择团购券：" + row["publicId"]}), None)
+            if selected:
+                slots["voucherId"] = selected["publicId"]
+            else:
+                await self._pause(state, emit, "voucherId", "请从候选中选择要退款的团购券", [self._card("voucher", row, "select_voucher") for row in choices])
+                return
+        elif state["phase"] == "reason":
+            if not await self._fill_user_slot(state, request, emit, "reason", "请填写 1 至 500 字的退款原因"):
+                return
+        elif state["phase"] == "confirmation":
+            if not self._confirmation_ready(state, request):
+                await self._confirm(state, emit, "request_refund", state["summary"])
+                return
+            result = await self._call(state, request, emit, "request_refund", dict(voucherId=slots["voucherId"], reason=slots["reason"],
+                                      confirmationGrantId=state["prepared"]["confirmationGrantId"]), "正在提交退款申请")
+            await self._finish(state, emit, "退款申请已提交，正在等待处理。" if result["status"] == "REQUESTED" else "退款申请已提交，请在退款记录查看实际处理状态。")
+            return
+        if not slots.get("voucherId"):
+            result = await self._call(state, request, emit, "list_user_vouchers", {}, "正在查询可退款团购券")
+            choices = [row for row in result["vouchers"] if row["canRefund"]]
+            if not choices:
+                await self._finish(state, emit, "当前没有可申请退款的团购券")
+                return
+            state["choices"] = choices
+            await self._pause(state, emit, "voucherId", "请选择要退款的团购券", [self._card("voucher", row, "select_voucher") for row in choices])
+            return
+        if not slots.get("reason"):
+            await self._pause(state, emit, "reason", "请说明退款原因")
+            return
+        prepared = await self._call(state, request, emit, "prepare_refund", {"voucherId": slots["voucherId"]}, "正在核对退款资格")
+        state["prepared"] = prepared
+        summary = dict(action="request_refund", resourceId=prepared["voucherId"], title="确认提交退款申请",
+                       dealTitle=prepared["dealTitle"], amountCents=prepared["amountCents"], reason=slots["reason"],
+                       ruleVersion=prepared.get("confirmationRuleVersion", "refund-v1"))
+        if prepared.get("confirmationExpiresAt"):
+            summary["expiresAt"] = prepared["confirmationExpiresAt"]
+        await self._confirm(state, emit, "request_refund", summary)
+
+    async def _complaint(self, state, request, emit):
+        """投诉主题和正文必须由用户提供；准备只签发动作凭证，不创建工单。"""
+        slots = state["slots"]
+        if state["phase"] in {"subject", "description"}:
+            key = state["phase"]
+            question = "请填写 1 至 255 字的投诉主题" if key == "subject" else "请填写 1 至 2000 字的问题描述"
+            if not await self._fill_user_slot(state, request, emit, key, question):
+                return
+        elif state["phase"] == "confirmation":
+            if not self._confirmation_ready(state, request):
+                await self._confirm(state, emit, "submit_complaint", state["summary"])
+                return
+            payload = {key: slots[key] for key in ("orderId", "subject", "description") if key in slots}
+            payload["confirmationGrantId"] = state["prepared"]["confirmationGrantId"]
+            await self._call(state, request, emit, "submit_complaint", payload, "正在提交投诉")
+            await self._finish(state, emit, "投诉已提交，等待客服处理")
+            return
+        for key, question in (("subject", "请选择投诉类型或说明投诉主题"), ("description", "请描述需要投诉的问题")):
+            if not slots.get(key):
+                await self._pause(state, emit, key, question)
+                return
+        prepared = await self._call(state, request, emit, "prepare_complaint", {"orderId": slots["orderId"]} if slots.get("orderId") else {}, "正在准备投诉确认")
+        state["prepared"] = prepared
+        summary = dict(action="submit_complaint", resourceId=slots.get("orderId") or "general", title="确认提交投诉",
+                       amountCents=0, ruleVersion=prepared.get("confirmationRuleVersion", "complaint-v1"),
+                       subject=slots["subject"], description=slots["description"])
+        if prepared.get("confirmationExpiresAt"):
+            summary["expiresAt"] = prepared["confirmationExpiresAt"]
+        await self._confirm(state, emit, "submit_complaint", summary)
+
+    async def _purchase(self, state, request, emit):
+        """创建订单与支付各自确认，不能用创建凭证自动完成支付。"""
+        slots = state["slots"]
+        if state["phase"] == "dealId":
+            slots["dealId"] = request.query.strip()
+        if not slots.get("dealId"):
+            await self._pause(state, emit, "dealId", "请提供要购买的套餐编号或先选择套餐")
+            return
+        if state["phase"] == "confirmation":
+            if not self._confirmation_ready(state, request):
+                await self._confirm(state, emit, state["action"], state["summary"])
+                return
+            prepared = state["prepared"]
+            action = state["action"]
+            payload = dict(confirmationGrantId=prepared["confirmationGrantId"])
+            payload["quoteId" if action == "create_group_buy_order" else "orderId"] = prepared["quoteId" if action == "create_group_buy_order" else "orderId"]
+            result = await self._call(state, request, emit, action, payload, "正在创建团购订单" if action == "create_group_buy_order" else "正在模拟支付")
+            await emit("card", {"card": self._card("order", result, "open_order")})
+            if action == "create_group_buy_order" and result.get("paymentConfirmationGrantId"):
+                state["prepared"] = dict(orderId=result["orderId"], confirmationGrantId=result["paymentConfirmationGrantId"],
+                                         confirmationExpiresAt=result["paymentConfirmationExpiresAt"])
+                state["actionVersion"] = state.get("actionVersion", 1) + 1
+                await self._confirm(state, emit, "pay_mock_order", dict(action="pay_mock_order", resourceId=result["orderId"],
+                                    title="确认模拟支付", amountCents=result["totalCents"], ruleVersion="pay-v1",
+                                    expiresAt=result["paymentConfirmationExpiresAt"]))
+                return
+            await self._finish(state, emit, "订单已创建，请在订单中完成支付" if action == "create_group_buy_order" else "模拟支付完成")
+            return
+        prepared = await self._call(state, request, emit, "create_purchase_quote", dict(dealId=slots["dealId"], quantity=slots.get("quantity", 1)), "正在核对套餐与报价")
+        detail = await self._call(state, request, emit, "get_deal_detail", {"dealId": prepared["dealId"]}, "正在读取套餐详情")
+        # 报价与凭证是独立期限，公开摘要采用二者较早者，不能把短时授权延长到报价期限。
+        deadlines = [prepared["expiresAt"], prepared.get("confirmationExpiresAt", prepared["expiresAt"])]
+        deadline = min(deadlines, key=_CONFIRMATION_TIME.validate_python)
+        state["prepared"] = {**prepared, "confirmationExpiresAt": deadline}
+        # 确认资源绑定报价而非套餐；价格、数量和版本由该报价固定，不能用另一报价替换摘要。
+        await self._confirm(state, emit, "create_group_buy_order", dict(action="create_group_buy_order", resourceId=prepared["quoteId"],
+                            title="确认创建团购订单", dealTitle=detail["deal"]["title"], quantity=prepared["quantity"],
+                            amountCents=prepared["totalCents"], ruleVersion=prepared.get("confirmationRuleVersion", "deal-v" + str(prepared["dealVersion"])), expiresAt=deadline))
+
+    async def _read(self, state, request, emit):
+        """单目标可以调用多个工具；结果都来自后端，空结果不补造推荐卡片。"""
+        intent, slots = state["intent"], state["slots"]
+        # Task4 套餐发现可先按真实城市找店再列套餐，仍是单目标，不把工具数量当作复合任务。
+        if intent == "deal_recommendation":
+            from service.recommendation import recommend_deals
+            await recommend_deals(self, state, request, emit)
+            return
+        if state["phase"] in {"storeId", "cityCode"}:
+            slots[state["phase"]] = request.query.strip()
+            Slots.model_validate(slots)
+        if intent in {"store_info", "review_query"} and not slots.get("storeId"):
+            await self._pause(state, emit, "storeId", "请先选择门店，或提供门店编号")
+            return
+        if intent == "store_recommendation":
+            city = request.context.get("cityCode") or slots.get("cityCode")
+            if not city:
+                await self._pause(state, emit, "cityCode", "请提供所在城市代码；尚未取得位置，不能判断附近门店")
+                return
+            payload = {"cityCode": city, **({"category": slots["category"]} if slots.get("category") else {})}
+            # 仅可信页面坐标可用于距离查询；没有定位时不捏造距离或默认所在城市。
+            if request.context.get("latitude") is not None and request.context.get("longitude") is not None:
+                payload.update(latitude=request.context["latitude"], longitude=request.context["longitude"])
+            result = await self._call(state, request, emit, "search_stores", payload, "正在查找门店")
+            for row in result["stores"]:
+                await emit("card", {"card": self._card("store", row, "open_store")})
+            message = f"找到 {len(result['stores'])} 家符合条件的门店" if result["stores"] else "没有找到符合条件的门店"
+        elif intent == "store_info":
+            result = await self._call(state, request, emit, "get_store_detail", {"storeId": slots["storeId"]}, "正在查询门店信息")
+            await emit("card", {"card": self._card("store", result["store"], "open_store")})
+            message = "已查询到门店信息"
+        elif intent == "review_query":
+            result = await self._call(state, request, emit, "search_reviews", {"storeId": slots["storeId"]}, "正在查询真实评价")
+            message = "\n".join(row["content"] for row in result["reviews"][:5]) or "这家门店暂时没有评价"
+        elif intent == "group_buy_order":
+            # 资源目标来自经过严格模型校验的槽位，不按用户原文关键词绕过三层识别。
+            # 券查询只用已有只读工具，可按本人订单收窄；未指定目标的历史检查点保留订单查询行为。
+            voucher_query = slots.get("queryTarget") == "vouchers"
+            tool = "list_user_vouchers" if voucher_query else ("get_order_detail" if slots.get("orderId") else "list_user_orders")
+            payload = {"orderId": slots["orderId"]} if slots.get("orderId") else {}
+            result = await self._call(state, request, emit, tool, payload, "正在查询团购券" if voucher_query else "正在查询团购订单")
+            rows = result["vouchers"] if voucher_query else ([result["order"]] if tool == "get_order_detail" else result["orders"])
+            for row in rows:
+                # 每张卡独立绑定真实资源，只有用户点击 open 动作才导航；不准备退款或签发核销令牌。
+                await emit("card", {"card": self._card("voucher" if voucher_query else "order", row, "open_voucher" if voucher_query else "open_order")})
+            name = "张团购券" if voucher_query else "个团购订单"
+            message = f"查询到 {len(rows)} {name}" if rows else ("当前没有团购券" if voucher_query else "当前没有团购订单")
+        elif intent == "coupon":
+            result = await self._call(state, request, emit, "query_coupon", {}, "正在查询优惠券")
+            for row in result["coupons"]:
+                await emit("card", {"card": self._card("coupon", row)})
+            message = "已查询优惠券" if result["coupons"] else "当前没有可用优惠券"
+        elif intent == "faq":
+            result = await self._call(state, request, emit, "query_faq", {"question": state["query"]}, "正在查询平台帮助")
+            message = "\n".join(row["answer"] for row in result["faqs"]) or "没有找到对应帮助内容，请进一步说明问题"
+        else:
+            raise ToolFailure("VALIDATION_ERROR", "当前意图没有可执行工作流")
+        await self._finish(state, emit, message)
+
+    async def _dag(self, state, request, emit):
+        """复合请求由独立重型 Planner 规划，具体执行与恢复交给 DAG 服务适配器。"""
+        from service.dag_runtime import execute_composite
+        if self.planner is None:
+            raise ToolFailure("DEPENDENCY_UNAVAILABLE", "复合任务规划暂不可用", True)
+        await execute_composite(self, state, request, emit)

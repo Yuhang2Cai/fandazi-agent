@@ -1,5 +1,7 @@
 """验证第一层影子评测和 DAG Planner 评测的指标计算。"""
 
+# 仅迁移当前 Validator 消费的合成单测标签；历史评测脚本、数据集与结果不改写。
+
 from __future__ import annotations
 
 import asyncio
@@ -77,11 +79,12 @@ def test_dag_evaluation_retries_with_validator_error_code():
                 plan_id=f"plan-{len(self.feedback)}",
                 planner_model="fake",
                 planner_version="fake-v1",
-                tasks=(DAGTask("task", "restaurant_recommendation", tool, {}),),
+                tasks=(DAGTask("task", "store_recommendation", tool, {}),),
             )
 
     planner = FakePlanner()
-    cases = [{"id": "retry", "scenario": "serial", "query": "查看热门菜", "primary_intent": "dish_recommendation", "required_tools": ["top_menu"], "required_dependency_tools": [], "requires_confirmation_tools": []}]
+    # top_menu 在此仅为注册表中的合成只读替身，不表示团购业务会使用旧菜品工具。
+    cases = [{"id": "retry", "scenario": "serial", "query": "查询合成团购门店数据", "primary_intent": "store_recommendation", "required_tools": ["top_menu"], "required_dependency_tools": [], "requires_confirmation_tools": []}]
     rows = asyncio.run(module.evaluate_cases(planner, ToolRegistry(), cases))
 
     assert rows[0]["final_plan_valid"] is True

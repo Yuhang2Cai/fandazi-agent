@@ -23,20 +23,20 @@ def test_dag_contracts_live_in_dag_module():
     )
     request = DAGPlanningRequest(
         query="推荐餐厅并查询评价",
-        primary_intent="restaurant_recommendation",
+        primary_intent="store_recommendation",
         trace_id="trace-dag-001",
         allowed_tools=(tool,),
     )
     task = DAGTask(
         task_id="search_restaurants",
-        intent="restaurant_recommendation",
+        intent="store_recommendation",
         tool=tool.name,
         arguments={"category": "川菜"},
     )
     plan = DAGPlan(
         plan_id="plan-001",
         planner_model="heavy-planner-model",
-        planner_version="dag-planner-v1",
+        planner_version="group-buying-dag-planner-v1",
         tasks=(task,),
     )
 

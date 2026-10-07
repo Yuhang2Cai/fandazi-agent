@@ -1,0 +1,92 @@
+{
+  "health": {
+    "status": "ok",
+    "schemaVersion": "1.1",
+    "service": "group-buying-agent",
+    "sourceRoot": "/app/-Demo-master",
+    "entryPoint": "service.app:create_app",
+    "buildVersion": "task12-independent-b5ac59a-adab1ff"
+  },
+  "citiesHTTP": 200,
+  "internalWithoutJWT": 401,
+  "developmentDefaultHTTP": 401,
+  "image": {
+    "bytes": 41914,
+    "sha256": "cf24343486e74671e021a08d0f5d53ab68a032ddbee9ea4aa16882fd017b78ba",
+    "contentType": "image/jpeg",
+    "unknownPath": 404
+  },
+  "agentImageSource": {
+    "files": 63,
+    "failures": [],
+    "reusedImageFrom": "R1独立Compose真实build，新R7 Agent产品/配置blob一致"
+  },
+  "containers": [
+    {
+      "name": "/fandazi-t12-business-db-1",
+      "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581",
+      "status": "running",
+      "health": "healthy",
+      "safeEnv": []
+    },
+    {
+      "name": "/fandazi-t12-agent-db-1",
+      "image": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581",
+      "status": "running",
+      "health": "healthy",
+      "safeEnv": []
+    },
+    {
+      "name": "/fandazi-t12-chroma-1",
+      "image": "sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6",
+      "status": "running",
+      "health": null,
+      "safeEnv": []
+    },
+    {
+      "name": "/fandazi-t12-spring-1",
+      "image": "sha256:a679765da9e0210b8897acc3f452ad2c7db73217af8f5a1faaeefe2861692d5d",
+      "status": "running",
+      "health": "healthy",
+      "safeEnv": [
+        "SPRING_PROFILES_ACTIVE=default",
+        "SEED_ENABLED=false",
+        "TASK8_FAILURES_ENABLED=false"
+      ]
+    },
+    {
+      "name": "/fandazi-t12-agent-1",
+      "image": "sha256:9aa83ac102f687bad73725000db4e9beee674f2d11b3cc7a23d47e047d1ff230",
+      "status": "running",
+      "health": "healthy",
+      "safeEnv": [
+        "AGENT_BUILD_VERSION=task12-independent-b5ac59a-adab1ff"
+      ]
+    }
+  ],
+  "humanApprovalProvided": false,
+  "readonlyInitMounts": [
+    {
+      "destination": "/docker-entrypoint-initdb.d/001-intent.sql",
+      "readOnly": true
+    },
+    {
+      "destination": "/docker-entrypoint-initdb.d/002-intent.sql",
+      "readOnly": true
+    }
+  ],
+  "shadowGateLogCount": 60,
+  "audit": {
+    "newRows": 13,
+    "localRuleTerminations": 0,
+    "confidenceRange": [
+      0.8,
+      0.8
+    ],
+    "marginRange": [
+      0.1,
+      0.1
+    ]
+  },
+  "imageServerSourceSame": true
+}

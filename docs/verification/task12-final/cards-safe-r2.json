@@ -1,0 +1,10 @@
+{
+  "formalExitCode": 0,
+  "identicalInputRetry": true,
+  "firstFailurePreserved": true,
+  "realStoreAndDealCards": true,
+  "noAutomaticNavigation": true,
+  "explicitReadOnlyNavigation": true,
+  "noPaymentOrRefundConfirmation": true,
+  "orderUnchanged": true
+}

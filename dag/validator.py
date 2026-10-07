@@ -14,6 +14,7 @@ from typing import Any
 
 from dag.models import DAGPlan, DAGTask, ToolSpec
 from dag.tool_registry import ToolRegistry
+from intent.models import INTENT_NAMES
 
 
 @dataclass(frozen=True)
@@ -111,6 +112,12 @@ class DAGPlanValidator:
         # 第三步只允许注册表白名单中的工具；未知工具不进入参数和风险校验。
         specs: dict[str, ToolSpec] = {}
         for task in tasks:
+            # 独立检查团购标签，防止直接构造对象或恢复旧状态绕过 Planner 的 JSON 校验。
+            # 发现旧标签时记录稳定错误码，最终整体拒绝计划，不把菜品任务机械转换为套餐。
+            if task.intent not in INTENT_NAMES:
+                errors.append(
+                    PlanValidationError("unknown_intent", f"未知任务意图：{task.intent}", task.task_id)
+                )
             try:
                 specs[task.task_id] = registry.require(task.tool)
             except KeyError:
@@ -220,6 +227,9 @@ class DAGPlanValidator:
             if definition is None:
                 continue
             expected_type = definition.get("type")
+            # 完整依赖引用的真实类型只有前置节点执行后才可知；执行边界再做全量 Schema 校验。
+            if isinstance(value, str) and re.fullmatch(r"\$\{[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*\}", value):
+                continue
             if not DAGPlanValidator._matches_type(value, expected_type):
                 errors.append(
                     PlanValidationError(
@@ -240,9 +250,12 @@ class DAGPlanValidator:
         return errors
 
     @staticmethod
-    def _matches_type(value: Any, expected_type: str | None) -> bool:
+    def _matches_type(value: Any, expected_type: str | list[str] | None) -> bool:
         """判断值是否满足 Schema 基础类型，避免 Python 中 bool 被当成整数。"""
+        if isinstance(expected_type, list):
+            return any(DAGPlanValidator._matches_type(value, item) for item in expected_type)
         type_checks = {
+            "null": lambda item: item is None,
             "object": lambda item: isinstance(item, Mapping),
             "string": lambda item: isinstance(item, str),
             "array": lambda item: isinstance(item, list),

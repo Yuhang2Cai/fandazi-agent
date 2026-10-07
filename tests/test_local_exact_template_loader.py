@@ -10,7 +10,8 @@ from intent.local_exact_template_loader import load_local_exact_template
 from intent.models import INTENT_NAMES
 
 
-SUPPORTED_INTENTS = ("greeting", "chitchat", "restaurant_recommendation")
+# 最小测试白名单用于验证加载器机制；当前项目完整标签由 INTENT_NAMES 提供。
+SUPPORTED_INTENTS = ("greeting", "chitchat", "store_recommendation")
 
 
 def write_template(tmp_path: Path, payload: dict) -> Path:
@@ -72,9 +73,21 @@ def test_project_local_exact_config_loads_with_all_intent_names():
         INTENT_NAMES,
     )
 
-    assert template.version == "local-exact-v1"
-    assert len(template.index) == 1760
+    assert template.version == "group-buying-local-exact-v3"
+    # 只统计当前团购配置；旧餐饮基线文件不进入这 1120 条交付规模。
+    assert len(template.index) == 1120
     assert "out_of_scope" not in template.index.values()
+
+
+@pytest.mark.parametrize("version", ["group-buying-local-exact-v1", "group-buying-local-exact-v2", "group-buying-local-exact-v3"])
+def test_loader_supports_original_and_short_greeting_extension_versions(tmp_path, version):
+    """原版本可供离线复核，新版本可供当前加载；两者必须共用原有规范化与冲突检查。"""
+    payload = {**valid_payload(), "version": version}
+    template = load_local_exact_template(write_template(tmp_path, payload), SUPPORTED_INTENTS)
+
+    assert template.version == version
+    assert template.normalization_version == "local-exact-normalization-v1"
+    assert template.index["你好"] == "greeting"
 
 
 @pytest.mark.parametrize(

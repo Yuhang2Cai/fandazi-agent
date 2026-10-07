@@ -531,3 +531,766 @@ EXP-010 只回答一个局部问题：**第二层决策模型应该用一次多�
 python 命令
 ```
 ````
+
+### EXP-012：Task3 最小团购意图迁移离线验证
+
+**目的**
+
+按手机项目设计第 9 节，将新 Agent 当前分类、映射和 DAG 标签统一为团购 12 类。
+验证最小新版整句规则不会激活旧菜品或配送语料，也不会因业务关键词拦截未审核请求。
+
+**测试内容与控制变量**
+
+- 模板版本：`group-buying-intent-v1`；规则版本：`group-buying-local-exact-v1`；Planner 版本：`group-buying-dag-planner-v1`。
+- 12 类包含门店、固定套餐、团购购买/订单/券、优惠券只读、具体售后、投诉及通用帮助；每类至少 6 个正例、3 个反例、2 个边界例。
+- 保持一次 `decision-model-preview` 请求返回 `is_composite + intent`、背景 `state`、0.80 意图/复杂度阈值与 0.10 分差；将背景内容及边界改成到店团购。
+- 保持 `local-exact-normalization-v1` 和完整文本哈希查询；旧 1760 条语料原样移动到非激活基线 `config/baselines/local_exact_intents.restaurant-v1.yaml`，当前仅启用逐句检查的 25 条最小团购规则。
+- 影子数据独立保存到 `tests/data/group_buying_local_exact_shadow_cases.yaml`，共 37 条合成输入，覆盖审核命中、安全展示清洗、近似、否定、复合、有损、旧配送/菜品和范围边界。
+- 模型协议、回退、审计与 DAG 测试使用网络和数据库替身；这部分不测真实模型语义准确率。
+
+**运行命令**
+
+```powershell
+python -X utf8 tests/evaluate_local_exact_shadow.py --cases D:/project/-Demo-master/tests/data/group_buying_local_exact_shadow_cases.yaml --output D:/project/-Demo-master/tests/results/group_buying_local_exact_shadow_20261001.json
+```
+
+现行关键回归共 20 个测试文件，实际完整命令和文件清单记录在手机项目的
+`docs/verification/2026-10-01-task3-intent-migration-development.md`。
+
+**实际离线结果**
+
+- 影子样例：37/37 符合预期；本地命中 17/37（45.95%）；命中正确率 100%；未命中 20 条按预期留给模型。
+- 复合误终结 0；有损输入误终结 0；规范化冲突 0；规则加载异常无。
+- 本地清洗与查询耗时：p50 0.0092 ms、p95 0.0418 ms，仅为本机 37 条合成样例的单次观察，不能外推线上并发性能。
+- 测试先出现预期红灯 55 失败、9 通过；首轮迁移集 64 通过；加入复合两节点图与迁移现行回归后，最终 217 通过（1.42 秒）。
+- 旧完整规则基线 SHA-256 为 `C769B2DB0C4EE7DDD2320574752A19147FAB884B4693E89F1AED7F6A400636A5`，与迁移前文件完全一致。
+- 本次只新增结果 `tests/results/group_buying_local_exact_shadow_20261001.json`，没有改写历史实验脚本、历史数据集或历史结果。
+
+**结论与对当前方案的影响**
+
+开发离线自测证明当前团购标签、两模型输出解析、规则拒绝边界、路由入口及 DAG 标签校验一致。
+旧规则保持非激活；不能将旧千级语料规模或历史外卖准确率视为团购迁移结果。
+Task9 的完整模板扩充、千级审核语料和在线测量仍未实施。**未完成在线测量**，没有真实模型准确率、真实模型耗时或业务服务端到端结论。
+状态为开发自测通过、待独立验收，不勾选实施计划。
+
+#### EXP-012 追加版本：v2 明确短问候入口（2026-10-01）
+
+**目的与来源**
+
+用户/父侧真实 smoke 反馈：`你好` 未在原 25 条整句规则中，快模型置信度 0.64 后进入重型，观察到约 20 秒耗时。
+该反馈不是本会话的在线测量；本次仅复现本地未命中和低置信度回退，并在授权范围内补充两条明确问候。
+
+**版本与控制变量**
+
+- 原 EXP-012 的 v1 记录、25 条版本的 37/37 结果及 217 项回归结果全部保留为历史，不抹除、不替换成 v2 的数字。
+- 当前规则版本为 `group-buying-local-exact-v2`：原 25 条逐句保留，仅追加 `你好`、`hello` 两条 `greeting` 整句，共 27 条。
+- `local-exact-normalization-v1`、整句哈希查询、一次双问题调用、背景 `state`、0.80 阈值、0.10 分差及重型模型兜底均不变；没有子串、前缀或关键词分类。
+- 加载器支持 v2，同时保留 v1 供显式离线复核；旧 1760 条餐饮基线仍非激活，未做 Task9 千级扩充。
+- 影子版本为 `group-buying-local-exact-shadow-v2`：原 37 条样例不变，追加两条纯问候、两条安全规范化及六条近似/业务追加/否定/有损拒绝样例，共 47 条。
+- 路由测试让快模型替身预设为 0.64，确认审核问候仍由真实编排器在本地返回 `greeting`，不调用快模型或重型模型；不把替身结果当作在线语义或性能测量。
+
+**实际命令与离线结果**
+
+```powershell
+python -X utf8 -m pytest tests/test_local_exact_corpus.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_group_buying_intent_migration.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-red-20261001
+python -X utf8 -m pytest tests/test_local_exact_corpus.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_group_buying_intent_migration.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-green-20261001
+python -X utf8 -m pytest tests/test_group_buying_intent_migration.py tests/test_intent_template_loader.py tests/test_decision_model_adapter.py tests/test_router_fallback_adapter.py tests/test_intent_orchestrator.py tests/test_intent_policy.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py tests/test_local_text_cleaner.py tests/test_intent_router_node.py tests/test_mysql_audit_repository.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-greeting-v2-intent-regression-20261001
+python -X utf8 tests/evaluate_local_exact_shadow.py --cases D:/project/-Demo-master/tests/data/group_buying_local_exact_shadow_cases.yaml --output D:/project/-Demo-master/tests/results/group_buying_local_exact_shadow_v2_20261001.json
+```
+
+- 修改配置前的预期红灯：28 失败、88 通过，退出码 1；短问候未命中、25 不等于 27、v2 未支持均被实际捕获。
+- 配置与加载器最小修复后：116 通过（0.89 秒），退出码 0；扩大到意图与审计现行回归：187 通过（1.29 秒），退出码 0。
+- v2 影子结果：47/47 符合预期；本地命中 21/47（44.68%），命中正确率 100%；剩余 26 条按预期留给模型。
+- 复合误终结 0、有损误终结 0、规范化冲突 0、规则加载异常无；本地查询 p50 0.0100 ms、p95 0.0436 ms，仅为本机合成输入的单次观察。
+- 新结果只写入 `tests/results/group_buying_local_exact_shadow_v2_20261001.json`；旧 v1 结果 SHA-256 仍为 `35259E071C5AEE53AE30FBA6B2F26C2DFFAD61D632BBE121BFF82170DB898F5E`，扩充前后完全一致。
+- 旧非激活基线 SHA-256 仍为 `C769B2DB0C4EE7DDD2320574752A19147FAB884B4693E89F1AED7F6A400636A5`；未编辑历史实验脚本或历史结果。
+
+**结论与限制**
+
+两条明确短问候现在具备本地高精度入口，业务追加、近似、否定与有损输入仍不被第一层误终结。
+v1 与 v2 的影子样例数量和内容不同，17/37 与 21/47 不能直接作为线上覆盖率或准确率提升的对比。
+**未完成在线测量**：未复跑真实模型或在线服务，不能声称已实测消除 20 秒延迟；未运行独立验收，不勾选计划、不提交、不启动 Maven 或服务。
+
+**最终交付离线复验（父侧修复融合后）**
+
+收尾阶段仅重跑现有测试并更新报告，没有继续增加规则、样例或实现范围。
+父侧已将 Spring 业务输出校验异常包装为 `ToolFailure`，本侧未修改服务代码；此前三个失败保留在手机报告第 7 节作为历史，修复后用同一批测试重新运行。
+
+```powershell
+python -X utf8 -m pytest tests/test_agent_service_reads.py tests/test_spring_tool_client.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-v2-handoff-read-client-20261001
+python -X utf8 -m pytest tests/test_group_buying_intent_migration.py tests/test_intent_template_loader.py tests/test_decision_model_adapter.py tests/test_router_fallback_adapter.py tests/test_intent_orchestrator.py tests/test_intent_policy.py tests/test_intent_local_rules.py tests/test_local_exact_template_loader.py tests/test_local_exact_corpus.py tests/test_local_text_cleaner.py tests/test_intent_router_node.py tests/test_mysql_audit_repository.py -q --tb=short -p no:cacheprovider --basetemp=.scratch/task3-v2-handoff-intent-20261001
+```
+
+- 工具/服务补充回归：65 通过（6.59 秒），退出码 0；其中只读流程 7 项、Spring 客户端 50 项、原基础/DAG 8 项均通过。
+- 意图与审计回归：187 通过（1.32 秒），退出码 0；两组不同测试共 252/252 通过，不替代父侧的统一回归或独立验收。
+- 工具回归仅有一条 Starlette/AnyIO 弃用警告，无失败；非法业务数据的三项测试现已通过，写结果不确定标记得到保留。
+- 已核对保存的 v2 影子仍为 47/47、命中 21/47、复合/有损误终结均为 0，没有重写任何影子结果；v1 结果和旧基线摘要保持不变。
+
+最终状态为 **本范围离线开发自测通过**。在线 smoke 由父侧重启服务执行，独立验收由父侧另行交付；本侧未执行两者、不勾选计划、不提交、不启动 Maven/服务。
+
+### EXP-013：新 Agent 双服务真实闭环（2026-10-01）
+
+**目的**：验证团购三层分类、复合 Planner/DAG、暂停恢复及确认写操作在新项目入口和真实 Spring/MySQL 中接通，不将旧 Agent 的 200 响应或工具替身当成集成成功。
+
+**内容与控制变量**：新服务 `service.app:create_app`，协议 1.1、当前 12 类、背景 state + 0.80、规则 v2 共 27 条；真实 Spring 8080、新 Agent 8091、独立 `dianping_intent` 与业务数据库。每个场景注册随机隔离账号；实际目录、订单、团购券、投诉均来自后端，不打印密码或凭证。没有更改模型、阈值或历史数据集。
+
+**规模与运行命令**：1 个服务来源/JWT/NDJSON 冒烟与 4 个公开网关场景，共 5 项。加载手机启动脚本共享环境、设置 `RUN_AGENT_LIVE=1` 后运行：
+
+```powershell
+C:/Users/caid0/anaconda3/envs/pinnT/python.exe -X utf8 -m pytest tests/test_agent_service_live.py tests/test_agent_service_e2e_live.py -q --tb=short --basetemp=.scratch/task3-live-d
+```
+
+**实际结果**：首次公开链路 2 PASS、2 FAIL，发现九位小数时间解析及暂停元数据丢失；修复并重启后最新 5/5 PASS，26.26 秒，退出码 0。覆盖真实问候/空订单、投诉补槽与确认、真实报价创建支付后退款选券/原因/确认、复合订单+FAQ 重型 Planner 与 DAG。公共结果无凭证；退款为已申请等待处理、不是到账。当前相关离线聚合 283/283 PASS，12.84 秒。
+
+**结论与影响**：本轮证明所列集成场景开发自测接通；不是均衡分类准确率实验，不能计算或宣称 12 类线上准确率、并发吞吐或 p95 延迟。5 项耗时是测试总时长，不是单请求性能。购买创建与支付准备在退款夹具中执行，Agent 独立双确认购买仍需独立验收亲自验证。Task3 目前待独立验收，不代表 Task2/Task8 或最新 APK 通过。
+
+### EXP-014：Task8 售后状态机与独立 DAG 分支回归（2026-10-02）
+
+**目的**：检查新服务售后补充输入、可信确认、检查点恢复和部分失败的公开结果，防止业务已接通但可纠正输入被当成失败、成功只读答案丢失或不确定写入被重复提交。
+
+**内容与控制变量**：沿用协议1.1、12类、规则v2、背景 state + 0.80、一次请求双命名问题。未修改意图模型、提示词、阈值、历史实验或语义评测数据集。离线测试运行真实 RunEngine/DAG，仅隔离外部模型和工具网络；实际集成仍为 Spring8080、D 新Agent8091、真实MySQL、随机隔离账号。退款状态只能为 REQUESTED（待处理）。
+
+**规模与命令**：新增售后测试10项，公开服务/DAG既有8项，真实目录/权限/503恢复1项，共19项联合验证；最终适用离线全量362项。加载共享启动环境、设置 `MOBILE_PROJECT_ROOT=C:/fdz-build`；在线支持额外设置 `RUN_TASK8_LIVE=1`。
+
+```powershell
+python -X utf8 -m pytest tests/test_after_sale_workflow.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_task8_support_live.py -q --basetemp .scratch/task8-service-final
+python -X utf8 -m pytest tests --ignore=tests/test_agent_service_live.py --ignore=tests/test_agent_service_e2e_live.py --ignore=tests/test_task2_page_data_live.py --ignore=tests/test_task2_fixtures_live.py --ignore=tests/test_task8_support_live.py -q -rs --basetemp .scratch/task8-offline-final
+```
+
+**实际结果**：最初9项4 PASS、5 FAIL，定位空白/超长补充输入污染任务及独立 DAG 答案未发布；修复后联合17/17。重复不确定写入断言首轮8 PASS、1 FAIL；修复后仍保留核查状态。明确拒绝写入新增断言首轮1 FAIL，修复后只保存失败终态、不误报未知结果。最终联合19/19 PASS（5.16秒），离线362/362 PASS（17.21秒），均退出0。真实支持首轮503被ERROR分发覆盖成401，修复后原测试通过，并实际证明其他账号正常、未认证/直接error拒绝。后端全量200/200 PASS。
+
+原双服务5项复验首次启动竞争1连接失败、4通过，确认健康后原样5/5 PASS（27.30秒）。这些首次失败保留在手机 `docs/verification/2026-10-02-task8-service-development.md`；测试总时长不等于单请求延迟。最终源码已重启，独立验收尚在进行。
+
+**结论与影响**：开发证据支持上述状态机和公开结果边界，没有 12 类准确率、并发或模型耗时的新测量，不能把362项代码回归写成分类准确率。没有继续扩展旧手机 Agent。最新Android、Maestro与Figma整体验收未完成，Task8不能据此勾选完成。
+
+**同轮范围扩展与失败保留**：Android 实测发现首次回执之外缺少进度重进入口，新增页面专用本人按券读取，不修改工具契约。退款资格产品套件新增1项后8/8 PASS；支持真实在线套件由1项扩到2项、2/2 PASS（1.28秒）。旧19项联合结果不是新增读取后的完整计数。
+
+独立验收已实际复跑新Agent离线362/362、真实双服务与支持7/7，以及生产MySqlRunStore隔离十项10/10。后端首次200项因验收子进程共享内部令牌覆盖测试配置产生16FAIL，去掉该测试进程覆盖后新增读取版本201/201；两次结果均保留。独立优惠券九项6PASS、3FAIL，证明已过期/未生效/停用仍被标成AVAILABLE；产品八项同样先3FAIL，再按上海业务日做只读投影修复后8PASS，与原四项归属/投诉工具合计12/12。
+
+最终优惠券修复版本已独立复验：最新Maven209/209、定向42/42，原优惠券九项断言不变、重新编译运行9/9；实际PID6740服务环境的售后/支持/真实写边界9项与真实优惠券10项合计19/19。这些不是分类准确率或延时的新对照实验；服务阶段PASS，最新APK、Maestro与Figma整体仍待独立验收，未写成Task8完成。详细独立命令与证据在手机 `docs/verification/task8-acceptance.md`。
+
+**EXP-014 第二次迭代与用户暂停（2026-10-02）**
+
+目的：根据实际 Android 复合请求安全拒绝和优惠券超时，验证缺可信城市时的等待输入/恢复，以及 coupon/faq 跳过没有消费方的槽位提取；不改变三层意图模型、背景 state、0.80阈值或双问题请求方案。规模：新增四项城市回归、两项无槽位读取回归，相关开发联合31项；新增一项真实城市复合测试，使支持在线套件由2项扩为3项。旧362项与新368项是不同版本，不直接作为准确率改善对比。
+
+实际命令如下；共享环境来自手机启动脚本，不输出密钥：
+
+```powershell
+python -X utf8 -m pytest tests/test_agent_service_reads.py tests/test_after_sale_workflow.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --tb=short -p no:cacheprovider
+. C:/fdz-build/scripts/Initialize-FandaziEnvironment.ps1
+$env:MOBILE_PROJECT_ROOT='C:/fdz-build'
+$env:RUN_TASK8_LIVE='1'; $env:RUN_AGENT_LIVE='1'
+python -X utf8 -m pytest tests/test_task8_support_live.py -q --tb=short -p no:cacheprovider --junitxml=C:/fdz-build/.runtime/task8-city-live.xml
+```
+
+实际结果：城市四项最初4FAIL，修后与公开服务/DAG联合22/22；无用提取新增两项最初2FAIL，修后相关联合31/31（11.11秒）。真实支持在线三项为2PASS、1FAIL（20.772秒），退出1；补城市后真实工具已执行，但 query_faq 的 question“退款规则”与页面 keyword 整句包含检索不匹配，返回空 FAQ，答案可见断言失败。该问题尚未修复，不能把流程终态成功或工具已调用算作答案正确。
+
+独立 Agent 亲自复跑最新离线368/368、真实 MySqlRunStore 隔离10/10；首轮367通过/1跳过因缺跨仓路径，补齐后重跑，原证据保留。命令、源指纹及XML位于手机 `docs/verification/task8-acceptance.md`，并非最新运行环境在线验收。Android开发全量143/143、最新八券查询Maestro退出0也不代表独立UI通过。
+
+结论：本轮离线证据支持城市补充状态机和省去无用提取的代码路径；真实复合FAQ能力仍有检索契约问题。**未完成在线准确率/延时对照测量**，没有新的12类准确率、并发或p95结论。用户于01:50明确暂停Task8，代码、数据夹具与失败证据留存，停止新实验和验收；最新在线独立复验及Android整体验收未完成，不能勾选Task8。恢复检查点为 `docs/verification/2026-10-02-task8-paused.md`。
+
+## EXP-015 Task4 简单套餐发现与真实城市恢复（2026-10-02，开发自测）
+
+目的：在既有三层分类与公开 Spring 网关中实现城市级只读套餐推荐，验证单目标可依次查询门店/套餐而不进入 DAG；缺范围追问城市，非法补充不污染短期任务槽位。
+
+控制变量：现行本地规范化整句→decision-model-preview→原重型细粒度→out_of_scope 不改；背景 state、0.80阈值、17工具 Schema、真实 MySQL/共享密钥不改。不重启旧 Agent，不执行购买、支付、退款、评价、核销，不初始化或消费 Task8 夹具。查询仅通过公开 Spring 注册的随机隔离账号发出，凭据不写结果。
+
+实验版本变化：新增 `service/recommendation.py` 简单只读流程与 engine._read 分派。首次在线确认模型将“火锅”放进 keyword（而非 category），城市级推荐未筛品类。只修改 `service/providers.py` 槽位提示：keyword限明确店/品牌专名、品类放category、显式目录城市代码原样保留；不新增关键词分类。该版本不能与旧提示/流程当作准确率横向对照。
+
+实际命令（执行器 Python 为 C:/Users/caid0/anaconda3/envs/pinnT/python.exe）：
+
+```powershell
+$env:PYTHONUTF8='1'
+python -m pytest tests/test_group_buying_read_tools.py tests/test_agent_service_reads.py -q
+$env:RUN_TASK4_LIVE='1'
+python -m pytest tests/test_task4_browse_live.py -q
+```
+
+数据规模及实测：离线最终15/15 PASS（7.34秒），包含单目标双工具、提示边界、4种非法补充、跨引擎恢复、显式门店读取以及既有9项只读回归。首次在线2项均FAIL：浏览评价懒加载500（手机端已按只读事务修复）；推荐品类丢失返回12张其他店卡片。修复后3/3 PASS（15.72秒）：真实29家营业店目录/排序/位置/菜单/不同套餐详情；明确城市demo+火锅推荐；缺城市→NEEDS_INPUT/cityCode→补实际demo→COMPLETED。两条推荐均实际 search_stores→list_deal_packages，来自唯一真实火锅店的4个可售套餐，与GET详情逐个核对，isComposite=false，无写工具。
+
+适用服务回归：`python -m pytest tests/test_agent_service*.py tests/test_group_buying_read_tools.py tests/test_after_sale_workflow.py -q`（PowerShell实际展开文件列表后调用）37PASS、5SKIP（16.84秒）。SKIP为默认不开在线旧套件；Task4真实套件单独实跑，不冒称旧售后在线通过。
+
+证据：手机 `docs/verification/task4-evidence/browse-api.json`、`recommendation-online.json`、`recommendation-city-resume.json`、`agent-regression.xml`；具体命令/失败/必要重启/Android验证在 `docs/verification/2026-10-02-task4-development.md`。
+
+结论与影响：本轮开发证据支持真实简单只读推荐与城市恢复，未做12类准确率、消融、并发、p95或模型单请求耗时对照，不能据15项回归或套件总时长宣称分类精度/延迟改善。目录城市目前只有demo，显示其实际代码，不推测所在城市。首次全城市搜索另暴露网关 agent_events.payload 容量错误（审计失败未阻塞读取），已通知控制端，未跨Task4修改审计列。Task4仍待控制端另起独立验收，Task8暂停和原FAQ空结果问题保持不变。
+
+最终同版本复验：在最新APK主浏览、关键词命中/返回、Spring真实不可达→原页重试的4条Maestro退出0之后，运行 `RUN_TASK4_LIVE=1; python -m pytest tests/test_task4_browse_live.py -q --junitxml=C:/fdz-build/docs/verification/task4-evidence/task4-live-final.xml`。实际3/3 PASS（19.33秒），增加中文真实店名+分类AND正向断言，两条公开推荐链路仍为实际search_stores/list_deal_packages。公开JSON证据已刷新；没有购买、支付、退款、评价、核销或夹具初始化。此为开发复验而非独立验收，审计容量关注没有被该小范围成功消除。
+
+**EXP-015 独立复验与Task4收尾**
+
+独立Agent Goodall在同冻结源上亲自运行服务回归37PASS/5SKIP（15.49秒）、真实公开Spring→新Agent→Spring只读推荐3/3（16.83秒），命令同本节实际测试入口，JUnit分别为手机 `docs/verification/task4-independent-evidence/agent.xml` 和 `live.xml`。另跑现行意图基础/边界回归136/136；这些是代码回归，不是新的均衡语料分类准确率实验。真实29店、116套餐、261菜品、296条最新评价逐公开UUID读取核对，宽范围单目标推荐实际一查店加三次查套餐，12张卡真实且isComposite=false。额外Maven213、Android147、最新APK四条规定Maestro及六页当前Figma对照通过；范围误判导致的历史H2守卫失败已明确更正，同源隔离原测试1/1，原真实清单与34张库表不变，未修改原测试或伪造恢复。
+
+独立结论为Task4需求、质量及运行整体PASS（非阻塞关注），手机产品8d1870d、公开证据3aef898，新Agent产品88c386e。完整审计8000容量缺陷和额外图片流程瞬态失败仍保留，不宣称修复。27次运行台账21次退出0、6次历史非0均保留，不能表述全部首次全绿。独立证据支持本轮真实推荐与状态恢复交付；没有新增准确率、消融、并发或P95对照结论，Task8仍待前置完成再恢复。详细报告为手机 `docs/verification/2026-10-02-task4-independent-acceptance.md`。
+
+## EXP-016 Task5 公共聊天、身份桥接与失败恢复（2026-10-02，开发自测）
+
+目的：验证 Android 正式文字聊天的问候、只读卡片、缺城市补充、真实复合进度、公共准备摘要及取消，并核对 HTTP/SSE 原始事件身份；不验收购买、支付、退款、投诉、评价或核销写闭环。
+
+控制变量与版本：D 新 Agent 使用当前既存工作区 `service.app:create_app`，BASE ee04c2c，Task5 未修改 service/tests/config/contracts。仍为现行本地审核整句→decision-model-preview→原重型兜底→out_of_scope；不改提示、阈值、背景 state、17工具 Schema、数据库游标、服务端脱敏与归属规则。手机 BASE c614bd5，Task5 最小桥接保留原 eventId/sequence/runId/traceId/status，Spring 兼容记录不伪造原事件身份。仅随机隔离账号，秘密在忽略 .runtime；目录城市从真实 GET 动态取得。本任务订单展示夹具为本人待支付订单，不扣库存、不付款、不消费 Task8 八券。
+
+规模与命令：11 次公开请求的完整响应与单请求墙钟耗时分别在手机 `readonly-chat-api.json`（6次）和 `public-states-api.json`（5次），由 `scripts/Test-Task5ReadOnly.ps1`、`scripts/Test-Task5PublicStates.ps1` 及同会话只读复合补城市请求产生。设备恢复由 `scripts/Run-Task5Failure.ps1 -Kind unreachable` / `-Kind interrupted` 运行真实 Maestro，不使用网络替身；后者等待新 Agent POST/NDJSON 建立后停该已核验进程，再启动同入口服务。自测仅通过公开 Spring8080，新 Agent8091 从服务内部调用真实 Spring 工具。
+
+实际结果：问候 COMPLETED 781ms；缺城市 NEEDS_INPUT 5099ms，补城市 COMPLETED 1988ms/12张真套餐；多轮2625ms；门店缺城市4509ms，补城市1537ms/29张真门店；本人订单2159ms/1张；真实复合先9289ms NEEDS_INPUT，补城市8292ms COMPLETED/34卡/45事件，实际 list_user_orders/search_stores/list_deal_packages；准备6358ms AWAITING_CONFIRMATION，取消212ms COMPLETED/cancelled，没有调用禁止写工具。首轮6次冷启动连接拒绝保留在 `readonly-chat-api-startup-failure.json`，健康等待后复跑才得到上述结果。
+
+身份与恢复：本轮新订单 run 的 HTTP9条原事件和 SSE 对应9条 eventId/sequence/runId/traceId/status 完全一致，数据库游标2022–2031不等于原sequence0–8。另有3条 Spring parsed/tool_result/completed 兼容记录，只有真实runId/traceId，不能将全量 SSE 视作每条都有原eventId；原 `sse-identity-check.json` false 保留，新结果 `sse-identity-check-r2.json` 限定为原始事件配对。真实不可达及已建立连接中断，两次错误/恢复 Maestro 均退出0，用户问题数前后均1；证据 `unreachable-recovery.json`、`interrupted-recovery.json`。
+
+结论与影响：这些是公共聊天与版本兼容的开发自测，不是独立验收。耗时为上述真实 HTTP 单请求墙钟观测，不是均衡分类语料、模型纯推理、并发、消融或 P95 测量；没有新的12类准确率结论。既有审计 payload 容量8000关注留存，未借此扩大 Task5 改列或删审计。原 EXP-014/015、Task8 源码与真实夹具保持；Android 最新 APK/Maestro/Figma 收尾记录与冻结边界以手机 `2026-10-02-task5-development.md` 为准。
+
+**独立验收与修复R1**：Jason首次亲跑Android49/49及全量158/158、Maven215/215、适用Agent110通过/1跳过后跨仓34/34补齐、真实原事件9/9；但实测旧数量1确认卡取消了数量2新任务，整体FAIL，不能以测试计数抵消交互错误。绑定run/trace/确认事件及完整摘要后，Jason最新APK840D1154…亲跑64/64、11个Maestro执行单元、11条原事件HTTP/SSE全等；真实旧确认/取消位置实点后数量2摘要/任务不变，当前合法取消后同run cancelled，游客禁发及设备默认网络none→恢复重试均通过。独立R1整体PASS，原R0报告及97份证据未改变。此为状态/安全回归，不是准确率、消融、并发或P95实验；当前确认写入仅隔离VM守卫，真实购买/支付留Task6。命令与实际结果见手机`docs/verification/2026-10-02-task5-independent-acceptance.md`的R1章节，Task5提交手机3a3bafe、Agent文档f5a33db，原Task8实验仍保留未混入。
+
+## EXP-017 Task6 真实报价、购买确认与幂等支付（2026-10-02，独立R1通过）
+
+目的与内容：验证单目标购买的真实报价→公开摘要→暂停→明确授权→创建订单→另行授权支付，核对原run恢复、取消/过期/价格变化拒绝与金额快照；并发请求仅测后端写入幂等，不评估模型请求并发分类精度。
+
+控制与版本：手机BASE158c21b、新Agent BASEf9fcff3，运行Spring8080→D service.app:create_app8091→真实Spring工具。背景state、0.80阈值、12类与17工具不改；新Agent仅购买公开期限取报价/授权较早值。隔离随机账号，真实整数分/DECIMAL和一份一券，凭据仅忽略.runtime。开发初27BB3A7D… APK及独立同源重构5F03AF43… APK明确不同，证据不能混写同一版本。
+
+规模、命令与结果：开发`scripts/task6-live-purchase.py api/agent/agent-price/expiry/agent-expiry`、`Run-Task6Purchase.ps1`有两套餐数量1/2、各8次并发创建和8次并发支付、自然306秒HTTP过期/350秒Agent过期、401登录回原套餐数量与设备Maestro证据。开发回归Android171、Agent378通过/21跳过、后端合并217（不是最终源全量首次通过）；最后源的报价必填/脱管消费修复仅定向14及设备单券复验，其它需独立验证。实际计数、首次错误和逐版本边界在手机`docs/verification/2026-10-02-task6-development.md`。
+
+Tesla独立R0：`Invoke-IndependentChecks.ps1 -Mode Backend/Agent/Android`亲跑同源隔离全量Maven217项1 error（金额测试依赖被清空的门店）；Agent378通过21跳过、Android171通过。独立`independent-api.py api/agent`新建两隔离套餐6713/8327分、数量1/2，各8并发创建/支付同单，金额守恒与分摊一致，报价实际CONSUMED；缺quoteId/错会话/跨报价凭证/已消费换键/非法数量均拒绝。新Agent实际准备不写单、取消不写、原run分次创建与支付授权、隔离套餐变价旧确认拒绝且新摘要需新授权；真实数据库核对。设备首轮验证器价格采样与同套餐变价交叠导致断言失败，未设备下单，不归产品失败，原证据保留。
+
+结论与当前影响：Task6独立整体FAIL，B1为`PurchaseConfirmationTest.java:38`金额用例仍依赖共享门店种子，交实现者隔离后重新全量复验并继续未覆盖的自然过期/最新APK设备边界；尚不能据部分成功进入Task7。开发曾短时改非隔离原目录套餐价格/版本再恢复，独立只读确认当前原价/版本与报价事实相符，但事后哈希不能证明历史完整行或所有并发影响；偏差如实保留，独立价格实验已改用新隔离资源，结束原事实差异0。未做新的准确率、模型纯推理耗时、消融或P95实验，不能把回归通过数量当分类精度。独立完整命令、失败和未覆盖见手机`docs/verification/2026-10-02-task6-independent-acceptance.md`，本节待复验结果更新。
+
+独立R1最终结果：上段FAIL为R0历史，当前Tesla明确需求、质量、运行及整体PASS。仅金额测试改随机自建H2门店/套餐，R1用`Invoke-R1Backend.ps1`亲跑同源全量217项零失败/错误/跳过；其R0 Android171与Agent378/21跳过源不受影响，未重复全套。实际最新APK两套餐1/2份、购买/支付/成功页自然401、真实无默认网络→恢复、设备报价自然310.016秒过期拒绝和新报价取消、隔离变价重新授权、旧确认卡不能作用新run全部亲跑。30段Maestro中27段退出0、3次环境/验证器失败保留并复验；175条接口/数据库断言全通过，不冒充175个不同业务场景。11个本人新订单（9付款、2待付保留）、17券，精确金额/券分摊一致，原目录/订单/退款/评价与277保护文件无变化。UI07–09逐屏对照当前Figma通过，普通JWT/网络恢复并释放。原共享变价历史限制仍保留；结果支持购买授权与幂等闭环交付，不新增分类精度/P95结论，Task7完整只读和Task8售后另验。
+
+## EXP-018 Task7 本人订单与券真实只读（2026-10-02，独立R3通过）
+
+目的：验证新Agent在同一购买意图下明确区分订单查询与团购券查询，卡片各绑定真实公开资源，不进入购买、售后或核销写工具。
+
+控制与版本：手机BASE c386a05，Agent BASE c339237；本地审核整句→decision-model-preview→重型兜底→out_of_scope、背景state、0.80阈值、12类与17工具不改。新增Slots.queryTarget与提取提示区分orders/vouchers，不新增关键词路由；本版本不能与旧提示混作分类准确率横向对比。Spring8080→D service.app:create_app8091→真实工具，禁代理、关闭Task2夹具和Task8故障开关；两个新随机Task7账号、新UUID套餐，所有密码/JWT仅忽略.runtime。
+
+实际命令：`python -m pytest tests/test_agent_service_reads.py -q -p no:cacheprovider`；相关协议/模型/DAG/迁移回归为`python -m pytest tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_dag_models.py tests/test_group_buying_intent_migration.py -q -p no:cacheprovider`；真实请求由手机`docs/verification/task7-evidence/Verify-Task7Api.py setup/reads/agent`执行（指定pinnT Python、trust_env=False，导入批准数据库环境）。
+
+规模/实测：新券查询红测1failure/9deselected（缺槽位），修复后只读10通过0跳过；相关回归85通过0跳过。新任务真实支付两单14246/9647分，另一单待付7123分，共3订单4券。两次公开真实模型请求“查询我的团购订单/查询我的团购券”均COMPLETED，返回3张order/4张voucher卡；工具审计各只有list_user_orders/list_user_vouchers。HTTP/DB/在线Agent共35项断言通过，读前后完整业务摘要一致；他人400、游客401，无公开确认或核销令牌。
+
+结论/影响：上段35断言、3单4券为早期实测。最终开发交接为累计75断言通过（包含复验，不是75个不同场景）、本人4单5券；Android最终71、后端24、Agent95通过，实际Maestro20次中17次退出0，3次验证器失败保留并复验；显式点击、网络错误恢复及三个入口自然401登录返回已有亲跑证据。10:49冻结893源，10:50交接门禁通过，JWT/网络恢复，双服务健康保留；干净BASE范围投影独立构建未验证，产品不再修改。状态DONE_WITH_CONCERNS，仅结束开发执行，待控制端新独立Agent验收。详细计数、未覆盖和原dirty必要源见手机Task7终版开发报告及写集。本次未做均衡12类准确率、提示消融、并发、模型推理耗时或P95测量，不能用95项离线回归或两次成功宣称分类精度提升。原EXP-014及Task8实验/清单不改，不消费Task8资格。
+
+独立验收与交付补正：原Lorentz的R0发现十三项必要资源遗漏而FAIL，R1补齐并亲跑订单/券自然401返回后功能PASS。按新增交付门槛，主Agent提供精确索引快照；R2亲跑Android69项，但发现按券读取已有申请的后端GET依赖未纳入，整体FAIL。主Agent补三段只读接口链及持久化归属回归，并将可选开发故障钩子解耦为具名JDK接口。原失败、修复与暂停记录全部保留。
+
+最终R3：隔离Maven八套32项、隔离Agent五文件93项通过，Android69项因全部287个Android tree文件与R2相同复用。Agent首次92通过/1失败是快照目录名不符合既有sourceRoot断言，改用相同索引导出目录后原断言通过；没有伪造health或引入Task8两项测试凑95。恢复后亲跑4个编译路由/无可选bean场景、16项真实HTTP权限读取、两种APK共110条Maestro命令，全部通过。命令和版本见手机独立报告R3，以及task7-independent-evidence/r3中的Run-Build.ps1、CompiledReadProbe.java、Verify-ReadApi.py、Run-Route.ps1与结果文件。
+
+结论及边界：Task7需求、质量、运行、拟提交源闭合整体PASS；工作区APK54A8AAB1…、拟提交APKDD6441AD…分别记录，后者未注册售后页时明确提示并保留原券。工作区注册页导航会准备未消费退款预览凭证，没有提交退款，不能描述为全GET。真实已有退款申请200和进度页UI留Task8；该路径本轮仅H2持久化和MVC验证。895冻结源、两索引、714原业务行及438私有文件均未变化。结果证明本任务交付与读取边界，不产生新的分类准确率、提示优劣或P95结论。
+
+## EXP-019 Task8 售后与复合请求恢复（2026-10-02，开发验证进行中）
+
+目的：验证售后补槽、明确确认、等待恢复和复合只读分支；修复自然问句“退款规则”检索为空后，检查结果是否包含后端真实答案，而不是仅有成功状态。
+
+控制与版本：手机起点 f2f0803、Agent 起点 9fdc5e1；沿用背景 state、0.80 阈值、12 类及既有工具集合。本轮修改 FAQ Agent 专用检索、售后输入校验和复合城市恢复；历史实验原始结果保留，不能合并作同提示准确率比较。Spring8080、新 Agent8091 和 MySQL 为真实服务，正常启动禁用种子、旧夹具初始化与错误注入。新隔离账号清单仅存手机仓库忽略目录 `.runtime/task8-resumed/`。
+
+实际命令与结果：
+
+- `python -m pytest tests/test_after_sale_workflow.py -q --tb=short`：14 通过，4.18 秒。覆盖输入纠错、过期拒绝、写结果不确定不重放、进程重建、独立 DAG 分支及城市追问；模型和工具在此套被隔离，不属于在线准确率测量。
+- `RUN_TASK8_LIVE=1 RUN_AGENT_LIVE=1 TASK8_FIXTURE_MANIFEST=.runtime/task8-resumed/fixtures-ui.json python -m pytest tests/test_task8_support_live.py -k 'owned_refund or live_composite' -q --tb=short`：2 通过、1 未选择，22.07 秒。真实已有退款按券重入一致；复合请求先追问城市，补充真实目录城市后调用 search_stores/query_faq，回复包含后端 FAQ 原答案，不调用写工具。
+- 手机 `docs/verification/task8-service-evidence/test_live_coupon_projection.py`：10 通过，5.97 秒；8 个新隔离优惠券状态的本人查询与真实 Agent 卡片通过，未修改旧券日期。完整流程总耗时不是模型纯推理耗时。
+- FAQ 首次定向红测 6 项中 1 失败；修改后 FAQ 7 + 优惠/投诉 4 共 11 通过。Android 售后历史动作与共享确认定向 14/14；另发现兼容售后摘要丢失 ruleVersion，单项红测失败后补真实字段透传。完整 Maestro 仍在继续，独立验收尚未启动。
+
+结论与影响：已验证真实复合 FAQ 不再只返回成功空结果；售后旧卡和新摘要需要完整事件身份及后端规则版本共同约束。尚未做均衡分类、消融、请求并发或 P95 实验，不据这些回归条数宣称分类准确率或模型性能提升。Task8 当前不能标为验收通过，后续实际流程与独立结论继续追加。
+
+开发后续实测：售后与DAG16项通过（3.98秒），进度标签不再泄露模型工具说明。真实一次故障目录检查1/1，原两条live结果保留；完整退款、投诉、复合Maestro均最终exit0，首次历史卡选择器、规则版本丢失及未滚动正文失败保留。最终索引APK八券状态查询与帮助投诉完整exit0，真实持久化核对5项通过。Agent索引快照离线361通过/21跳过/18环境错误，换新私有临时目录仅重跑失败18项全部通过，合计379离线通过；21项门控跳过不算在线测量。手机索引Android全量177通过，后端220中一项缺Python解释器环境，配置后定向1/1，未删测试。以上均主Agent开发自测，独立综合验收待运行；不产生新的准确率或延迟比较结论。
+
+独立后续实测（10月2–3日）：Kant从两仓最终索引亲构建，Android177、后端220全通过，Agent380通过/20跳过；实际MySQL10通过，真实HTTP去重16测试通过。20段Maestro中19成功，1次独立选择器失败保留并定向恢复，13条主要用户流程完成。10月3日八券使用当日新批次，未延长旧日期。**综合FAIL（T8-IND-01）**：独立边界脚本误购旧套餐使库存71→70，事实保护未通过；这是测试隔离失误，不改正常业务扣库存来迎合测试。原数据/订单/失败证据不回滚，用户审计处置待确认。主Agent修复独占套餐准备器，离线隔离守卫由3失败转3通过，待原验收者定向线上复验；不能用功能通过替代综合验收。完整证据在手机 `docs/verification/2026-10-02-task8-independent-acceptance.md`。本次仍不是分类准确率、阈值或P95对比实验。
+
+独立R1（10月3日00:42）：原验收者亲跑隔离守卫3/3（0.50秒）、真实退款/投诉2/2（2.71秒）；两库36表7412既有行修改0/删除0，产品blob未变所以复用未受影响构建/UI。技术修复通过，原库存事故未处置，综合仍FAIL且未提交；报告手机`docs/verification/2026-10-03-task8-independent-r1.md`。这些时长是测试总耗时，不代表模型推理速度。
+
+独立R2（10月3日01:12）：用户明确“保留”该笔测试订单和库存71→70，原验收者只读确认同一已披露差异、R1后两库7424行无新增变化、源版本不变；最终整体PASS，剩余阻塞0，包含1项用户接受的审计例外。原guard仍FAIL、R0/R1历史不改。复用未受影响构建/UI，不新增实验样本、不重算准确率；最终报告手机`docs/verification/2026-10-03-task8-independent-final.md`，实际Git提交由主Agent后续精确完成。
+
+交付回写：手机`5476e4a`、新Agent`d3cabc3`已精确提交，Task8计划在提交后勾选，本轮结束。实验记录中的首次FAIL、跳过与用户接受的事故例外继续保留；Task9–12、ASR、核销未实施。
+
+## EXP-020 团购千级整句与均衡意图/复杂度实测（2026-10-03）
+
+目的：补齐 Task9 团购语义配置，检验固定整句终结安全性和单次 `is_composite + intent` 三层分类的真实表现；不改变 state、阈值或历史基线。
+
+内容与控制：`group-buying-local-exact-v3` 1,120 条合成单目标文案，原 27 条保留、无 out_of_scope；`group-buying-intent-v2` 每类 12 正例/6 反例/4 边界例。唯一配置变化是整句语料与模板示例扩充，背景 state、0.80 置信度、0.10 分差、decision-model-preview 与重型模型不变。串行执行、无业务工具、审计使用内存计数；模型真实网络调用，没有 mock 答案。生成器只展开离线固定配置，不进入运行分类路径。AI 语义复核不冒称真人审批。
+
+数据：独立合成意图集 12 类×10=120 条，各类等量；109 条未命中本地规则的留出句单列。复杂度另用 24 简单/24 复合=48 条；复合子集不任意指定唯一主标签，避免为了均衡而制造问候复合类别。影子 v3 为 91 条，包含原 v2 全集与新增安全边界。
+
+运行命令：`python tests/evaluate_group_buying_intents.py`；`python tests/evaluate_local_exact_shadow.py --cases D:/project/-Demo-master/tests/data/group_buying_local_exact_shadow_v3.yaml --output D:/project/-Demo-master/tests/results/task9-shadow-v3.json`；`MOBILE_PROJECT_ROOT=C:/fdz-build python -m pytest tests -q -p no:cacheprovider --basetemp=.runtime/task9-all-temp`。
+
+| 指标 | 实际结果 |
+|---|---:|
+| 意图正确 | 116/120，96.67% |
+| 不含本地命中的意图正确 | 105/109，96.33% |
+| 复杂度正确 | 46/48，95.83% |
+| 第一层尝试 / 第二层调用 / 第三层调用 | 168 / 157 / 139 |
+| 第一层尝试 / 第二层调用 / 第三层调用率 | 100% / 93.45% / 82.74% |
+| 最终本地 / 快模型 / 重型终结 | 11 / 18 / 139 |
+| 正确 / 错误分类平均最终置信度 | 0.9780 / 0.8775 |
+| 完整路由 P50 / P95 | 2,662.43 / 4,928.977 ms |
+| 影子正确 / 复合误终结 / 有损误终结 / 冲突 | 91/91 / 0 / 0 / 0 |
+| 影子命中 / 查询 P50 / P95 | 44/91 / 0.0113 / 0.0253 ms |
+| 开发全量回归 | 386 passed / 20 skipped |
+
+每类 10 条，门店推荐、问候、闲聊、门店信息、评价、订单、投诉、范围外各 10/10；套餐、优惠券、退款、FAQ 各 9/10。
+
+错误明细：找门店再选双人套餐→store_recommendation（预期 deal_recommendation，快模型 0.85）；先选套餐再匹配优惠券→deal_recommendation（预期 coupon，重型 0.92）；本人售后等待审核→out_of_scope（预期 refund_after_sale，快模型 0.84）；通用退款流程→refund_after_sale（预期 faq，快模型 0.90）。复杂度把“选套餐后匹配优惠券”和“查看店评价后推荐其套餐”误判多目标，均由重型给出。保留原合成标签与逐条预测，不临时改测试答案。
+
+结论：本地整句在本影子集未泄漏复合/有损请求；高置信度仍会错，不能替代事实工具与确认。本均衡留出集的本地终结仅 6.55%，快模型接受率亦低，重型调用 82.74%，尚未呈现理想倒三角，不据千级规模宣称线上流量命中率高或延迟大幅下降。语义边界与复杂度仍有改进空间，单次有限样本不是生产统计保证；本轮保留当前 state + 0.80，不追加未控制的提示词调参。
+
+版本与证据：公开逐条结果 `docs/experiments/results/task9-group-buying-online.json`、`task9-local-shadow-v3.json` 含配置/数据哈希、state 哈希、来源、置信度和延迟。旧 v2 影子在当前配置 46/47，差异仅新收录“你好呀”，旧数据与结果保留，新 v3 明示预期变化。首次测试路径/临时目录失败与修复记录见开发文档，20 项在线 opt-in 跳过不计通过。独立验收待运行，以上不是独立 PASS。
+
+独立验收（Bacon，2026-10-03）：需求、质量、运行和拟提交源闭合 PASS，阻塞 0。隔离完整 ZIP 源全量 386 passed/20 skipped，手机 HEAD 契约 34 passed，影子91/91；全部168条指标独立复算差异0。首次目录名断言失败、tar中文路径异常与 ZIP 定向复验均保留。12条意图样例与提示词原句重叠，其中11条是本地命中；109条指标严格表示“排除规则命中”，不是完全提示词留出。再排除提示词原句后为104/108（96.30%）。在线结果 JSON 含配置/数据/state哈希与置信度；影子原始JSON只有本地测量，独立 SHA256 另存报告，不混称含在线字段。
+
+T9-IND-ONLINE-01：独立验收者另设30条合成输入，实际三层构造器、原模型/state/0.80/0.10、串行和内存审计不变；亲跑28次单次双问题决策和21次重型，本地2/快模型7/重型21终结。意图24/27、复杂度27/30；多目标不强制主意图，错误与一条缺少“套餐”词的歧义均原样保留。该抽样检验真实协议和重点边界，不与主集不同分布的96.67%直接比较。公开逐条证据见 `docs/verification/task9-independent-evidence/independent-online.json`；独立报告 `docs/verification/2026-10-03-task9-independent-acceptance.md`。
+
+交付边界：上述为开发/测量 PASS；真人文案审批未完成，生产启用千级规则仍需业务审核签字。真实流量命中率、全新环境安装、并发及线上业务/UI不属于本实验实测，不据跳过项宣称通过。
+
+## EXP-021 长期记忆政策、真实索引与认证恢复（2026-10-03）
+
+目的：验证Agent长期偏好仅在授权后保存、跨用户隔离、删除不可召回及真实界面管理；不是分类阈值或准确率比较实验。
+
+内容与控制变量：普通明确保存、重复pending、敏感pending_sensitive、否定保存、秘密与实时事实拒绝、冲突纠正、TTL、512字节注入预算、MySQL主记录、持久outbox和Chroma1536维索引。沿用背景state和0.80/0.10；新建合成用户及隔离表/集合，不修改旧订单库存。单测使用显式隔离索引/临时数据库；在线与生产模型结果分开，不能把模拟故障称为生产实际宕机。
+
+命令：`python -m pytest tests/test_memory_policy.py tests/test_memory_routes.py -q`；`python -m tests.evaluate_memory_live --states --output .runtime/task10/live.json`；独立运行器与完整参数见`docs/verification/2026-10-03-task10-independent-acceptance.md`。私有输入、口令、令牌和原始用户记录不提交。
+
+| 实测项目 | 实际结果 |
+|---|---:|
+| 最终主Agent隔离全量 | 413通过 / 20在线条件跳过 |
+| 最终政策与路由 | 27/27 |
+| 主Agent真实模型→MySQL→Chroma→Spring | 12断言通过 |
+| 独立R0隔离全量 | Agent402/20跳过、后端221、Android177 |
+| 独立R1原失败负例 / 政策路由 / 服务回归 / 额外边界 | 14/14、27/27、19/19、8/8 |
+| 独立R1实际API与索引 | 22/22，真实向量1536维、owner正确 |
+| 独立R2强制重构建单测 | Android177，失败/错误/跳过0 |
+| 独立R2正常返回、自然401及购买来源回归 | 最终5个设备阶段全部exit0 |
+| 独立R2既有套餐/订单与克隆库存核对 | 既有事实不变，克隆库存50未减少 |
+
+首次失败：旧嵌入凭据401；R0发现5组政策绕过；R1发现401恢复后返回旧登录页；导航中间版本返回首页仍失败。修复后原验收者复验关闭B01–B06，最终PASS阻塞0。完整首次失败、原因、修复、复验、源码树与APK哈希保存在独立报告；未覆盖历史失败。
+
+结论：记忆必须以确定性政策补充模型抽取，不能只相信模型标签；原文敏感背景、否定授权、事实/秘密及冲突编辑均需要再次校验。SQL资格过滤在向量失败/陈旧时仍保护删除，索引可重建不是权威源。真实认证恢复不仅要读取成功，还需验证返回栈与来源参数。20项跳过、全局lint5项、ASR、核销、极端压力未计通过。本实验未测分类提升、用户留存或模型P95，不编造这些结论。
+
+## EXP-022 公开网关端到端评测与目标成功口径（2026-10-03）
+
+目的：验证可替换评分契约能通过公开Spring网关观察真实意图、DAG、工具、卡片、确认、记忆和耗时；区分协议终结与用户目标完成，不以HTTP200代替成功。
+
+内容与控制：10条合成场景，覆盖问候、闲聊、FAQ、优惠券、订单、复合、范围外、记忆、投诉确认、真实门店卡片。背景state、0.80/0.10、模型与原有事实/确认政策不变；生产本地1120条规则未获真人审批，故本次全部保持影子。串行真实网络请求，独立13307/13308库、Chroma18000、Spring18080、Agent18091；登录账号和密钥仅在忽略目录。DAG通过按owner/session受限SQL布尔投影核对，首事件来自并发订阅公开SSE，不猜测完整响应等于首事件。
+
+命令：`EVALUATION_LOGIN_FILE=<私有账号文件> EVALUATION_AGENT_DB_URL=<私有只读连接> python -m evaluation.runner --backend http://127.0.0.1:18080 --cases evaluation/scenarios.json --output tests/results/task12-evaluation-gateway-r3.json`。Windows环境变量由私有运行器注入，不能在命令历史公开真实连接串。评分器`evaluation.scorers:StrictScorer`，口径`gateway-goal-v2`；配置样例与逐条结果见`docs/experiments/results/task12-gateway-goal-v2-main.json`。
+
+| 维度 | 正确 / 实测 | 未测 | 结果 |
+|---|---:|---:|---:|
+| 意图 | 7/8 | 2 | 87.5% |
+| 简单/复合 | 10/10 | 0 | 100% |
+| DAG存在 | 1/1 | 9 | 100% |
+| 工具集合 | 3/5 | 5 | 60% |
+| 确认 / 记忆 | 1/1、1/1 | 各9 | 各100% |
+| 卡片类型 | 2/2 | 8 | 100% |
+| 用户目标成功 | 8/10 | 0 | 80% |
+| 完整响应P50 / P95 | 6550.879 / 8229.838 ms | — | 10条 |
+| 首事件P50 / P95 | 102.954 / 226.655 ms | — | 10条 |
+| 简单请求P50 / P95 | 6445.701 / 8153.828 ms | — | 9条 |
+| 复合请求耗时 | 7872.733 ms | — | 仅1条，不作总体P95估计 |
+
+错误原样保留：通用“团购套餐过期了还能申请退款吗”被判refund_after_sale并调用list_user_vouchers，而预期faq/query_faq；“查询退款规则，再查看我的优惠券”虽真实生成DAG，但工具为query_faq/list_user_vouchers，而非query_faq/query_coupon。没有为了提高准确率更改标签或偷偷调整提示词；确认任务仅完成待确认阶段，不宣称投诉已提交。
+
+结论：本次说明网关观测、目标评分及替换入口可运行，不说明模型全对。首事件实测满足1秒观察目标；简单请求P95仍超过8秒参考目标，未宣称达标。样本小且非均衡，不能与EXP020的96.67%直接比较，也不据1条DAG推断复合总体成功率。语义边界、优惠券与团购券区分、模型尾延迟是后续优化项；未测并发/压力/线上流量。
+
+版本和失败：初版直接伪造run导致工具被合法拒绝，不能作为完整工具测量；gateway-r1的9/9仅为协议终结，不能称目标成功。gateway-r2已改目标评分但错误读取公开cardType导致卡片漏测与KeyError，6/10不是最终产品表现。修复公开type兼容及确认摘要解析后实际重跑r3，以上为最终主Agent结果。首次失败和原JSON仍保留私有证据；当时独立验收尚未运行，该主Agent数据不冒称独立PASS；后续独立实测单列如下。
+
+### EXP-022 独立在线复测与最终交付
+
+Archimedes在R6亲跑相同10场景、公开网关与gateway-goal-v2，R7核对源/契约/模型配置及镜像blob不变后复用；来源是独立实测，不是主Agent数据。命令同上，输出本机私有`task12-independent-r6/evaluation-private-r6.json`；安全逐案例、分母与分位数为[独立指标](../verification/task12-final/evaluation-safe-metrics.json)。控制仍为背景state、0.80/0.10、生产本地影子；身份为新的合成reviewable，网络与模型实时波动未控制，耗时差距不能推断为代码改变的因果效果。
+
+| 指标 | 主R3实测 | 独立R6实测 |
+|---|---:|---:|
+| 意图 | 7/8 | 7/8 |
+| composite | 10/10 | 10/10 |
+| DAG / 确认 / 记忆 | 各1/1 | 各1/1 |
+| 工具 / 卡片 | 3/5、2/2 | 3/5、2/2 |
+| 目标成功 | 8/10 | 8/10 |
+| 完整P50 / P95 ms | 6550.879 / 8229.838 | 9126.954 / 11659.727 |
+| 首事件P50 / P95 ms | 102.954 / 226.655 | 94.079 / 1892.310 |
+| 简单9条P95 ms | 8153.828 | 11081.952 |
+| 复合1条耗时 ms | 7872.733 | 11885.122 |
+
+所有维度缺失观测0；未声明维度分别不适用：intent2、DAG9、tools5、confirmation9、memory9、cards8。独立工作流终结10/10不等于目标成功8/10。同样的通用退款FAQ误分类和复合优惠券工具选择错误保留；独立简单P95和首事件P95均超过观察目标，不能将本期源码交付PASS解释为性能达标。
+
+结论与方案影响：评测口径和可替换入口被独立真实复核，可用于后续策略替换；提示词语义边界与远程模型尾延迟仍需另立优化实验，本期不改答案/阈值调绿。十条非均衡样本不能代替EXP020分类集、压力实验或线上SLA。R7额外卡片首次双模型连接异常、同输入重试exit0独立另列，不混入固定十条统计。Task12最终R7四轴PASS、阻塞0，产品精确提交Agent d3e2db6、手机10abc6c；ASR/核销、真人规则审批和未测容量仍单列。
+
+
+## EXP-ADV-O1-20261005：Android四类聊天定向展示测量
+
+目的：观察Task15.6可见行回收、正文差量和滚动/重建可靠性，不调整意图规则、模型、提示词或阈值。源码手机`8f4b65487c7576e6bd589e789768e1f6d4c71c9b`、树`66a824f700835d11a04c29ecfcae1fafdc1bce78`、APK SHA256=`370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193`；完整条件与失败版本见[Task15.6报告](../verification/advanced-performance/task15-6-step-acceptance.md)。
+
+测试内容和规模：真实后端200条完整历史；固定回放300个text_delta，30批每批10个、批间20ms、完整2100字；同一正式Fragment/Adapter实际触控进入DRAGGING，终态保持锚点，程序定位第60行写入薄状态后Activity真实重建。另3项同Holder设备测试及真实只读门店/套餐详情往返、九恢复阶段提供功能证据。
+
+控制变量：专用emulator-5560/API36.1/x86_64、60Hz、1080×2400/420dpi、debug编译、Java17、相同实际200历史夹具、Spring18080与隔离13307/13308；单批定向观察，没有arm64三批/冷热缓存全指标对比，PSS为该点采样而非全程峰值。
+
+运行命令：`.runtime/advanced/task15-6-stage/run-rendering.py submit-r2`安装精确导出树新APK，instrument仅AgentChatRenderingDeviceTest；`run-recycling.py submit-r2`仅AgentChatRecyclingTest。隔离`build.py submit-r2`20套110非ASR、lint及应用/测试入口编译退出0；ASR测试/音频/推理均未运行。
+
+关键结果：首次200历史Holder创建`[0, 6, 0, 0]`（合计6），300增量完整2100字、正文payload 3次、展示帧35次；主线程投影/提交总34.135ms、最大2.887ms，固定回放1400.97ms、PSS 171673KB。4项设备断言通过，实际拖动、程序定位薄锚点和重建草稿保持；最终同APK九阶段/四真实进程死亡与卡片只读流程通过，订单不变。原始安全指标在`.runtime/advanced/task15-6-stage/render-submit-r2/`及[安全摘要](../verification/advanced-performance/task15-6-implementation-summary.json)。
+
+结论与影响：可见行回收和正文局部更新实际生效，不能按四类数量推断性能收益。帧数据只测主线程投影/提交，不含后台Diff/GPU/模型/网络；真实端到端功能已运行，但没有精确首token延迟/P95或正式≥20%收益结论。正式真机及ASR人工仍未完成在线测量，计划性能项保持未勾选，按授权继续Task15.7。首次代理/构建/旧APK/手势速度/锚点保存等失败保留在报告，不把不同版本结果直接横比。
+
+## EXP-ADV-O4-20261005：六类业务长列表定向观察
+
+目的：验证公开稳定身份/有界回收/单行差量及实际滚动恢复，不修改意图、提示词、阈值或模型。版本：手机`87ec869f156597b1002c1ca8cbb58e3c9fb0342f`、树`283cd24058755fd50e62a0d0b0b475d2c242abf0`、APK SHA256=`9ce05d0fb1fa3391350d90b795a7ef355622364d4867191d7a5c6440b8c55535`；完整首次失败和修复见[Task15.7报告](../verification/advanced-performance/task15-7-step-acceptance.md)。
+
+内容与规模：六类各30/100/500完整HTTP合成快照，共18场景，30条时各类改变首条内容/同Holder释放重绑；正式Fragment三规模及真实Spring15个Maestro阶段另验，包括分类/排序/空态/重试/详情返回/真实进程死亡/订单资格与换账号。真实Spring评价仍最近20条，500评价仅测试边界，不冒称服务器分页。
+
+控制变量：专用emulator-5560/API36.1/x86_64、60Hz、1080×2400/420dpi、四核心2GB/SwiftShader、debug/Java17、Spring18080/隔离13307/13308，r2冻结APK（未变错误/交易阶段显式复用r1）。设备覆盖层使生产Adapter/原XML处于实际Window，FrameMetrics.TOTAL_DURATION按短滚动定位采样、PSS取末端点；修改前局部运行基线未采集，不具备arm64三批/持续触控/冷暖固定全指标比较。不同规模和缓存顺序不能横比为收益。
+
+命令：`.runtime/advanced/task15-7-stage/build.py submit-r2`九套42非ASR、lint/应用及测试APK，退出0；Maven四套18项退出0。`run-business-device.py submit-r2`两个明确非ASR类的方法，通过18规模场景与实际Glide计数；`run-business-ui.py real/scales/restore-submit-r2`及未变`negative/transaction-submit-r1`15阶段退出0。新演示模拟付款和售后仅本Task订单，原历史账号摘要未变。
+
+关键结果：各规模首屏5–10 Holder、实际附着5–11；500条滚动总创建见本轮报告。30条六类各单行change=1、插入/删除/整表刷新=0，释放后监听清理并重新绑定正确；公开锚点像素恢复、真实进程死亡后关键词/页签/菜单和搜索锚点保持。窗口帧P95各类范围和点采样PSS完整见报告表与安全摘要；500场景各类P95及PSS范围见本轮安全摘要，非合并P95/非峰值。实际Glide冷/内存/磁盘合计1请求28117字节、版本及失败重试各2请求，旧图片/元数据被拒且旧任务取消。
+
+结论与影响：六类有界回收、差量和身份/资格/恢复可靠性符合实现要求。真实端到端功能运行，但未完成正式在线性能测量；不确认≥20%收益及其他≤5%退化，不因数据规模变大时P95降低就宣称优化收益。Task15整体/正式性能保持未通过，ASR按用户要求未运行，顺序进入15.8。缺种子/迁移编号/命令/夹具连接/测试索引/运行器退出码等失败保留，最终实际验收对应冻结树新APK。
+
+## EXP-ADV-O8-20261005：四Tab返回栈与公开模型定向观察
+
+目的：验证四个正式菜单/实际Navigation栈复用、必要订单实时读取和认证清栈；未改意图、提示词、阈值或模型。版本手机`9fd242b9a6a32ff4033feb9b123422138cf3787d`、树`8e2b3d0b73334bc2cad409de5ab09b72375bfd06`、APK SHA256=`324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668`，基线APK=`9ab58836f23f58ff0567c3b92009a00f726238c2b241879d259c9f22c0ce2aab`。
+
+内容/规模：合成认证Session及空目录/空订单网络边界，真实MainActivity/Fragment/菜单20轮、21个PSS点；真实Spring/Maestro另跑20轮及独占新演示订单模拟付款、500行公开HTTP查询/锚点、明确HTTP401注入、登录目标、退出和新账号、支付成功返回。订单来源真实Spring；规模夹具在切订单前关闭。
+
+控制变量：同专用emulator-5560/API36.1/x86_64、1080×2400/420dpi/60Hz、四核心2GB/SwiftShader、Java17/debug、明确相同测试方法及边界、每步等待实际生命周期。仓库调用次数不是真实HTTP请求次数；PSS为21次点样本而非全程峰值，未控制正式arm64三批/冷暖启动全矩阵，不能从单次范围差推断收益。旧游客误入登录的基线明确作废。
+
+命令：`build.py submit-r1`九套48非ASR及lint/应用/设备APK退出0；`run-navigation-device.py baseline-auth`指定栈断言失败，`run-navigation-device.py submit-r1`实际方法OK。`run-ui.py submit-r1`九阶段和`submit-r1-purchase`实际报价/模拟支付返回均退出0。证据`.runtime/advanced/task15-8-stage/`和[报告](../verification/advanced-performance/task15-8-step-acceptance.md)。
+
+关键结果：正常认证20轮最大活动栈81→1、首页条目21→1、公开仓库调用21→1、订单必要调用20→20、活跃Fragment均1；PSS点范围[118618, 142371]→[121247, 148790]KB，完整样本见安全摘要。48测试及实际查询/锚点、订单段、付款/资格返回和账号清栈通过。原订单401全局广播竞态单方法指定失败并在旧APK复现，修复后最新APK实际登录回原订单根，不能恢复旧私人栈/查询或支付页。
+
+结论/影响：实例/栈有界及公开浏览复用成立，订单规定新读保留；正式性能测量未完成，≥20%收益及≤5%其他退化无法确认。依据规格6.12继续O9，不勾15.10性能/Task15整体，ASR按用户要求未运行。首轮环境/脚本失误、旧游客工作负载、模型作用域失败和401失败均保留，不能当作当前通过证据。
+
+## EXP-ADV-O9-20261005：可信详情首屏与门店查询调度
+
+目的：验证O9套餐详情先显、选项独立/禁购、局部重试与迟到隔离，门店摘要/页签并行去重及业务返回新读。未改意图/提示词/阈值/模型或后端聚合接口。版本手机`7fa7478c41472c863b4faf9ddcdaae5f5723bc10`、树`ebf2a13a7ee203ba98e8be2a2f09926dc7baa8f1`，应用APK=`49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b`。
+
+内容/规模：原实际Main/Fragment9测试7指定失败；最新11套58非ASR、7项详情状态/4项门店调度；最新实际HTTP设备2方法共3详情+3选项、0POST，Maestro12阶段覆盖正常/切换/返回/失败/局部重试/错归属/错ID/缺价。实际Spring另以单个新演示账户取消/重报价/双击提交/模拟支付，0→1PAID、整数分金额符合实际目录；15截图亲核。
+
+控制变量：专用emulator-5560/API36.1/x86_64、1080×2400/420dpi/60Hz、四核心2GB/SwiftShader、Java17/debug/同冻结源码。设备时序固定详情100ms、列表3000ms；UI截图列表延迟10000ms单独记，不和性能方法混算。仓库与页面正式实现，HTTP公开DTO为明确合成；认证/交易透传隔离Spring。取消非合作成功/错误由真实模型单测验证，实际设备切换/退出另验。仅单次模拟器局部观察，未控制正式arm64三批/启动/冷暖/GC/帧耗时全矩阵。
+
+命令：`build.py submit-r2`58非ASR/lint/应用/设备APK退出0；`run-device.py submit-r2`实际OK(2 tests)，`run-ui.py submit-r1`12阶段实际退出0，`run-purchase.py submit-r1`实际购买退出0。r2仅移除未使用私人合成夹具分支，Android/后端/数据/契约/Maestro完整树和APK相同、公开分支逐字不变，新进程七边界复验后明确复用未受影响UI/购买。证据`.runtime/advanced/task15-9-stage/`及[逐步报告](../verification/advanced-performance/task15-9-step-acceptance.md)。
+
+关键结果：首个可信内容171ms、完整可操作3243ms；只读内容先显且选项通过前禁购。局部重试详情请求数3→3（没有重复详情读取），只读UI0POST。摘要晚到不重读评价，同条件在途合并，显式重试与业务返回当前两读取均1→2；query变化保留完整身份。真实采购只在明确提交后创建恰一单。原7个指定失败和开发旧不完整DTO夹具首次失败保留，补完整DTO后原30/100/500顺序/金额/线程预期保持。
+
+结论/影响：分阶段与安全门槛、取消/代次、局部恢复及必要刷新实现符合；不把HTTP注入延迟、模型等待或单次模拟器时序当正式≥20%收益。正式真机三批性能测量未完成，≥20%/≤5%无法确认，按规格6.12继续15.10及后续，不勾Task15整体，ASR未运行。
+
+## EXP-ADV-COMBINATION-20261005：九项组合与三批参考测量
+
+目的：验证O1–O9同时工作时的可靠性、可构建性与固定条件性能参考，按规格6.12区分实现/可靠性/性能，不改意图规则、模型、阈值或生产交易。
+
+版本：手机`027c1e94e497d7c5c1e0d093f7916fafc71ec133`、树`fc30129e7c19e9b164ed9d7a374780493622faed`，debug APK `49c9ccab3243cc3f3f49d7d0a153e03438ecda4a31a6fc33bc3795744841c75b`，benchmark `accc02ce4fcdd636217f80dc0d3c5d7d5d681bb3d3041a10652aaf8680878479`，同原始驱动`dea05c56eb9fa79105c14671f84646764be06913714522834ea26f802fc636e0`及固定回放`a9d2ecf9705da44912e752d1f3f12c35b21cbb14832154d061cb20301195ef49`。测量专用直连18094、真实debug Spring18080，Perfetto localhost直连；与初始端口不同是已说明的环境传输差异，未改变驱动/样本/缓存/编译策略。
+
+内容/规模：62套296非ASR；六段同APK组合1000压力事件、200真实Spring消息/实际进程死亡、20轮四Tab、筛选取消/实际照片/局部失败重试；三批每批五Macrobenchmark方法，启动每批10次，冷/暖各5次，Tab/聊天各3次。另三批六类设备方法共27测试，记录历史50/200、事件4000→2000、解析30/100/500、图片/四类Holder/导航20轮的现有真实指标。
+
+控制变量：专用API36.1/x86_64模拟器1080×2400/420dpi/60Hz、4核心2GB/SwiftShader，Java17、Macrobenchmark1.3.4、CompilationMode.None、固定目录100行、startupProfiles=false；源、设备、服务在冻结测量阶段一致。初始启动三批/其他仅单批，不补造重复基线；局部真实长正文与初始字数不同，不能跨payload制造恢复改善率。debug局部与非debuggable测量变体分列，模型/后端等待不算Android收益。
+
+命令：`build.py submit-r2`退出0；精确源码的`Run-AdvancedPerformanceBatches.py`三批均OK(5 tests)，`Run-AdvancedLocalMetricBatches.py`每类精确OK数量共27通过；`Run-AdvancedPerformanceRegression.py`六段组合退出0，r2普通应用/测试APK逐字相同且组合源码/夹具/Maestro不变，未受影响证据按版本理由复用。源树新目录编译及实际pm path/sha核对。证据`.runtime/advanced/task15-10-stage/`及[六步报告](../verification/advanced-performance/task15-10-step-acceptance.md)。
+
+关键结果：实际完整三批P50/P95/P99、frameOverrun正值比例和全部逐帧/逐次样本见[纯数值参考](../verification/advanced-performance/final/emulator-reference-summary.json)，局部PSS/分配/GC/Holder/图片/解析/薄状态/恢复/导航见[局部参考](../verification/advanced-performance/final/local-device-reference.json)。薄恢复200消息未重发，订单0→0，详情局部重试读1→1。首次组合token/进程查询运行器失败与首次Perfetto13469次误转均保留；修复退出冻结、冷启动pilot10次误转0及完整r2三批复验，失败未计为有效帧样本。lint0错误/657警告保留。
+
+导出失败/恢复：第三批仪表实际输出OK(5 tests)，但D盘耗尽导致随后adb pull失败，原宏入口最终退出1；第三批adb进程退出码未单独保存，保留null。只恢复设备原批次26个trace与JSON，27文件逐一核对设备/本地SHA一致，恢复退出0；没有重新采样。第三批请求前后快照未保存，独立请求差分明确缺失，不以累计数填补。首次磁盘失败和截断文件保留，详见六步报告。
+
+追加启动诊断：旧版与新版在当前环境各10次冷启动，旧版中位2292.11495ms、新版2074.77865ms；原始旧版三批参考中位984.4222ms。历史环境变化显著，这个顺序单批A/B不能证明因果，也不替代原始三批或正式性能门槛；全部样本和trace保留在[诊断参考](../verification/advanced-performance/final/startup-drift-diagnostic.json)，结束实际装回当前debug并恢复代理。
+
+结论/影响：九项组合实现、可靠性及源码适用验收符合；帧参考保留全部批次，不选最好值，第三批独立请求差分缺失。没有arm64真机、正式全指标与充分初始重复样本，≥20%改善/其他≤5%退化无法确认，未完成正式性能测量，Task15整体及相关步骤保持未勾。ASR未验证，按原6.12继续Task16/17，待人工ASR和正式性能后补相应验收，不声明整份计划完成。
+
+## EXP-ADV-COMPARE-20261005：可信比较与普通消费者回复
+
+目的：验证用户显式选择2–3套餐时，原三层分类仍执行，Spring重查公开事实进入只读比较；未知人数不从“双人”标题推算，改价/下架不沿用缓存，不签发确认或执行交易。另核验生成回复的工程括注问题。
+
+内容/规模：本Task一个独占合成身份、四项公开验收套餐（两店），实际比较使用2项；顺序五轮Spring→Agent→分类→生成请求，每轮五项非法选择（1项、重复、4项、短写UUID、资源不存在）在模型前拒绝。86项离线分类/引擎/消费者/API/DAG/记忆回归，Android315非ASR、后端192全量适用回归。没有运行标准意图准确率数据集或ASR。
+
+控制变量：独立13307业务库/13308意图库，已有私有模型设置与原分类规则/提示词/阈值不变；比较两项为88元及改价99元/下架，第二项peopleCount/contents/usageRules均NULL。合成套餐事实仅是验收输入，未写回原目录。五轮使用新会话，不能称相同会话或严格单变量耗时实验；未测模型准确率、正式延时/性能收益。生成提示词与出口实现按下述版本明确分列。
+
+版本变化：首次直接列可信JSON生成正常比较，但含Spring/字段注释；加入普通中文提示后仍出现active=false；再次明确禁止字段注释后仍出现。最后在只读比较出口精确删除单独括起的已知协议字段注释，并保持金额、门店名、普通括号说明与下架文字原样；真实引擎红测1失败/6通过，修复后86项通过，最终在线回复不含工程字段。过滤不是意图规则，不参与关键词分类，也不据此改变业务资格。
+
+命令：`run-tests.py`定向红绿；`run-android-full.py`；`run-backend-full.py core-final-r1`；pytest `test_compare_context.py/test_cross_repo_contracts.py/test_agent_service_api.py/test_agent_service_reads.py/test_agent_service_dag.py/test_memory_routes.py/test_memory_policy.py -q -p no:cacheprovider`；`rebuild-services.ps1 -Phase core-final-r1`；`inspect-runtime.py`、`verify-runtime.py core-final-r1`，最后运行均退出0。完整安全计数及候选源码SHA见[开发检查点](../verification/task16-development-checkpoint.json)，步骤状态见[Task16记录](../verification/2026-10-03-task16-step-acceptance.md)；原始回包/凭据仅在忽略目录。
+
+关键结果：V19真实MySQL成功、三字段可空、双仓协议SHA一致；五类非法选择各HTTP400，未创建会话/报价/订单；下架详情200、实际报价400。五轮在线比较均返回COMPLETED，第一轮只因验收断言误要求NULL而流程退出失败（持久化实际为空对象{}），不冒称该轮验收通过；修正后逐轮状态复验。最终模型回复明确88元、99元、人数/规则未提供、下架，无卡片/确认/自动导航；本Task报价0、订单0。阶段记录保留工程括注首次结果、测试编译失误、前置旧种子测试问题及首次全量原始日志覆盖的证据缺口。
+
+结论/影响：只读可信上下文与开发非UI行为有实际证据；仅靠生成提示词不足以稳定约束工程注释，精确出口处理及真实终态测试补足此边界。样本不支持意图准确率或模型收益结论。UI16/17设计仍待确认，Task16整体、正式APK/UI、Task17产品及Task18未完成，不能将开发回归写成整份计划已通过。
+
+## EXP-ADV-COMPARE-CONSUMER-20261005：消费者中文事实投影与正式问AI入口
+
+目的：正式UI接通后，验证选择ID仍由Spring复核、用户原问题不改写，同时避免模型把接口字段名带入消费者回复。
+
+版本/控制：原本地整句→decision-model-preview→重型模型分类及配置不变；仅比较生成资料投影更新为消费者中文字段，金额由整数分精确转两位元，未知标为“未提供”。公开ID仍在协议/Spring/执行边界验证，模型资料不需要展示ID。此提示词版本SHA256为 `3a5c69f6477c3474a3e9b7bd1ed3af7eb9970c84117ffd6418ad1df0fdb4300b`；与前条工程括注精确移除版本不同，不能把回复长度直接横向解释为模型收益。
+
+数据规模/内容：本Task独占合成账号及跨两店三个公开套餐，含明确两人、未知人数/内容/规则；一个完整中文问题经真实Android→Spring→Agent链路发送。没有使用真实用户录音或敏感数据。
+
+命令/关键结果：消费者提示词指定红测1失败/7通过，断言确实发现peopleCount泄漏；一次误指定不存在的测试文件退出4、不算红测；纠正后61项消费者/协议/API/DAG/读取/数据库配置通过，最终加入记忆边界后 `python -m pytest tests/test_compare_context.py tests/test_cross_repo_contracts.py tests/test_agent_service_api.py tests/test_agent_service_reads.py tests/test_agent_service_dag.py tests/test_memory_routes.py tests/test_memory_policy.py tests/test_service_mysql_settings.py -q -p no:cacheprovider` 实测88通过、0跳过、1条既有Starlette弃用警告。Maestro `question-r4` 实际4张截图、退出0，发送正文逐字匹配19个字符；真实回复675字符、包含未知说明，10类接口标识均未出现；会话succeeded，无确认/自动导航，本身份报价及订单保持0。原始凭据/回包/命令仅在忽略目录，安全计数见后续Task16正式报告。
+
+首次问题/修复：旧710字符回复出现peopleCount，宽松的等号检查曾漏报，已改成逐项禁止接口标识；真实完整复验通过。Maestro点击中段后默认退格会留下后文，已按实际Select all菜单清空并断言完整正文；无条件hideKeyboard会触发系统返回，改为显式可达发送和有条件返回。修正MainActivity聊天业务来源返回后，已发草稿不再复活，清除对比上下文后普通聊天不隐式携带旧选择。
+
+结论/影响：消费者投影、真实原文发送、只读回复及返回边界已有实际证据；单样本不能支持意图准确率或长期模型稳定性结论。UI16/17现已获用户确认，Task16整体仍需购买/冻结精确树闭合。Task17产品和Task18尚未执行；ASR未运行，正式真机性能仍待测。
+
+## EXP-ADV-COMPARE-FORMAL-20261005：冻结树只读比较与显式购买
+
+目的：验证已确认UI进入真实Spring可信对比、原分类与中文事实生成，保持人工编辑/发送且没有自动交易；显式购买重新报价并保持幂等。版本：手机`17d9ce7ee0f24edcc2a7ecbcb8bb7c86764ffda1`、Agent`cfefe2d8f68d298e7a1612fc4cb78ff4bed7a007`，协议LF摘要61b0fc9f…，APK0dad5555…。控制变量：同emulator-5560/API36.1、同隔离18080/18091与13307/13308、四项本Task合成套餐和同身份；分类规则/提示词/阈值/意图基线未改，比较生成改为中文消费字段且明确未知，不能与旧直接JSON提示混做同版本性能比较。
+
+规模/命令：`build-root-submit.py r2`真实88项回归，318项非ASR/192后端隔离构建；`run-maestro.py question-r5`人工19字原问题，3项有序ID、实际未知事实；完整19设备阶段/30截图，定向负面/加载/进程/购买控制命令见[报告](../verification/2026-10-03-task16-step-acceptance.md)。全部正式出口0；Agent首归档86通过2失败（LF摘要、目录名健康断言），修正后88通过；旧错误态YAML断言正式失败及r2复验保留。
+
+关键结果：提问会话7→8，报价3/订单1均不变，最新问题19字一致、734字回复明确未知且10项内部工程字段均未出现，确认false；取消报价不建单；人工双击提交仅1新单9200分，双击模拟支付同单PAID/对应1券，支付返回报价5/订单2不变。所有状态是实际后端事实，不代表模型准确率或性能改善。结论：可信只读比较/显式最新报价交付通过；未完成标准意图准确率或正式耗时在线测量，ASR及arm64性能仍未测，继续Task17。
+
+## EXP-EDGE-MNN-20261007 意图识别云端与 MNN 端侧对照实验设计
+
+设计版本：1.0，日期：2026-10-07。状态：**方案设计完成，未完成在线测量；全部 E01 至 E10 实验步骤未运行**。本节的样本规模、性能目标与通过条件均是预先提出的实验设计，不能作为实测结果引用。
+
+目的：判断当前中文团购意图识别是否值得增加 Android 本地模型，以及哪个模型在识别质量、完整链路耗时、安装体积、内存、能耗与实现成本之间更合适。采用阿里 MNN，先在模拟器验证本地加载和分类，再在真机测移动性能；没有真机时仍可交付模拟器功能结果，但不能宣布手机性能达标。
+
+### 1 当前基线和实验边界
+
+依据 `intent/decision_model_adapter.py`、`intent/policy.py`、`intent/models.py`、`node/base_node/intentRouterNode.py` 与两份 YAML，冻结以下事实：
+
+- 正式顺序是人工审核整句规则 → `decision-model-preview` → 原重型 Qwen 兼容模型 → `out_of_scope`。整句规则由 `config/local_exact_intents.yaml` 管理，当前版本 `group-buying-local-exact-v3`；当前规则已经覆盖问候、闲聊和业务整句，不能沿用本文早期章节中“只处理问候”的历史描述。
+- 意图配置为 `group-buying-intent-v2`，12 类依次是 `greeting`、`chitchat`、`store_recommendation`、`deal_recommendation`、`store_info`、`review_query`、`group_buy_order`、`coupon`、`refund_after_sale`、`complaint`、`faq`、`out_of_scope`。
+- 当前快模型一次请求同时回答 `intent` 与 `is_composite`；只测标签而遗漏复杂度，不能称为完整路由替代。独立目标数决定复杂度，购买或退款中的多个工具步骤不自动算复合。
+- 当前策略分别要求意图置信度和复杂度置信度达到 0.80，并要求最高与次高意图分差至少 0.10。复杂度的原始 Noul 概率以 0.50 判真假，置信度取 `max(p, 1-p)`。
+- 第三层实际模型名来自 `QWEN_NAME`，E01 只记录其解析后的模型名、版本与区域，不输出密钥或完整环境文件。不把变量名推断成某个固定 Qwen 型号。
+
+阿里官方提供 `decision-model-preview` 的 System One 决策 API，支持 Choice、Noul、Score 和概率结果；它应列入千问平台的云端决策组。已核对的发布入口是托管 API，尚无本方案可引用的公开可下载权重入口，因此目前不能把它列作可直接转换的 MNN 端侧模型。TypeSafe 官方 Jev 单独列作云端组，接口相似不证明两个服务使用相同权重或同一版本。[阿里决策模型](https://help.aliyun.com/zh/model-studio/decision-model)、[阿里 API](https://help.aliyun.com/zh/model-studio/decision-model-api)、[TypeSafe 官方介绍](https://docs.typesafe.ai/introduction)
+
+本次仅设计实验，不修改正式路由、审核规则、阈值或历史基线文件。未来实验在隔离评测入口和专用 Android 实验 APK 中运行，分类不触发购买、退款、投诉、支付、核销等工具，也不运行 ASR。后续是否进入产品另按实测证据决定。
+
+### 2 对照矩阵
+
+#### 2.1 模型本身的能力对照
+
+该部分关闭规则和重型兜底，测候选模型实际分类能力，避免由共同兜底制造相似的最终准确率。每个模型分别报告意图、复杂度和两者同时正确的比例。
+
+| 编号 | 模型或服务 | 类型与规模 | 部署及实验用途 | 初始状态 |
+|---|---|---|---|---|
+| C1 | `decision-model-preview` | 千问平台专用决策 API；参数规模未公开于已核对资料 | 当前云端快模型核心基线 | 未运行 |
+| C2 | 当前 `QWEN_NAME` 实际解析型号 | 当前重型生成式模型 | 云端质量及耗时基线，沿用现有兜底提示词 | 未运行 |
+| C3 | TypeSafe 官方 Jev | 专用决策 API；型号由实际可用固定版本决定 | 与 C1 分开评测；没有访问条件就记录受阻，不用第三方冒充 | 未运行 |
+| Q1 | Qwen3-0.6B | 千问通用生成式模型，标称 0.6B | MNN-LLM，首批小模型基线 | 未转换及运行 |
+| Q2 | Qwen3-1.7B | 千问通用生成式模型，标称 1.7B | MNN-LLM，观察规模增大后的质量与资源变化 | 未转换及运行 |
+| Q3 | Qwen2.5-1.5B-Instruct | 千问通用生成式模型，标称 1.5B | MNN-LLM，非思考指令模型对照 | 未转换及运行 |
+| J1 | Laya Multilingual | Jev 类编码器决策模型，约 322M | 自定义决策图导出至 MNN；多语言候选，单独验证中文 | 未转换及运行 |
+| J2 | Kev-0.8B | Qwen3.5-0.8B-Base 加 LoRA 和 pointer head | 完整保留适配器、选项编码、决策头及温度；MNN 转换资格待验证 | 未转换及运行 |
+| J3 | decider-0.8b | 基于 Qwen3.5-0.8B-Base 的单次前向决策模型 | 保留答案位置候选字母 logits 读取和概率后处理；MNN 资格待验证 | 未转换及运行 |
+| J4 | NanoJev | Qwen3-0.6B 骨干加专用决策头 | 完整转换候选路径与决策头；公开游戏版本先做跨域诊断 | 未转换及运行 |
+
+千问生成式模型、千问平台决策 API、千问骨干上的第三方决策模型属于不同实验对象。J1 至 J4 都是第三方项目，不是 TypeSafe 官方 Jev 权重；本轮必须保留全部候选的适配结果，无法通过 MNN 转换的模型标记“转换受阻”，不能改用电脑 HTTP 推理后继续算端侧成功。
+
+模型身份和结构依据：[Qwen3-0.6B 官方模型卡](https://huggingface.co/Qwen/Qwen3-0.6B)、[Qwen3-1.7B MNN 包](https://huggingface.co/taobao-mnn/Qwen3-1.7B-MNN)、[Qwen2.5-1.5B MNN 包](https://huggingface.co/taobao-mnn/Qwen2.5-1.5B-Instruct-MNN)、[Laya 多语言模型卡](https://huggingface.co/convaiinnovations/laya-multilingual)、[Kev 模型卡](https://huggingface.co/jaredpalmer/kev-0.8b)、[decider 模型卡](https://huggingface.co/Mapika/decider-0.8b)、[NanoJev 作者仓库](https://github.com/TianyuCodings/NanoJev)。NanoJev 公开训练任务包含 Maze、Snake 和 ViZDoom，相关游戏指标不能替代中文团购实验结果。
+
+#### 2.2 完整路由对照
+
+“无端侧部署”指 Android 不加载神经网络模型。现有后端精确规则仍属于基线的一部分；另设纯规则组才能判断模型的增量价值。
+
+| 编号 | 路由 | 回答的问题 |
+|---|---|---|
+| R0 | Android → 后端当前正式完整路由 | 无端侧神经模型时的当前用户体验、质量和云调用量 |
+| R1 | Android 精确整句规则 → 未命中即返回需进一步识别 | 纯规则的覆盖、误接、包体及耗时；不把全部未命中算正确 OOS |
+| R2 | Android 经 MNN 只执行候选模型，不调用云端 | 单独测本地模型的离线能力、技术失败及误接 |
+| R3 | Android 同版本精确规则 → MNN 候选 → 原后端完整路由 | 增加端侧层后的完整体验；低置信度、异常、超时及上下文不足回退到原链路 |
+| R4 | 与 R3 相同，但无网络 | 本地覆盖和不可识别状态；业务服务不可达不算分类失败，也不宣称离线能执行交易 |
+| R5 | 无端侧模型，后端快层换为 C3，其他保持一致 | Jev 官方云服务的完整链路对照，单独报告凭证及服务资格 |
+
+R3 保留现有后端规则 → 决策模型 → 重型 → OOS 的完整顺序。端侧结果仅在实验分类入口评分，不在正式接口中作为客户端可信授权；即使分类准确，实际产品的身份、金额、资格、报价与提交仍由后端确认。端侧业务规则只有与审核 YAML 的正常化、冲突校验、有损清洗回退行为逐项等价后，才能纳入 R1/R3；不得自行加入关键词分类。
+
+另为每个能运行的开放模型建立同权重的桌面参考组：作者原生实现用于核对导出语义，桌面 MNN 用于核对引擎结果。资源允许时，把同一 MNN 包放在固定远端实验服务器供 Android 调用，与 Android MNN 比较。该组固定权重和语义，可拆出网络开销；服务器与手机硬件不同，仍不能把速度差全部归因于部署位置。
+
+### 3 MNN 接入与转换资格
+
+MNN-LLM 提供 PyTorch → ONNX → MNN 的生成式导出和推理流程；MNN 通用转换工具另提供图转换入口。有 ONNX、GGUF 或 Python 推理实现，不等于已支持 MNN Android；自定义决策结构必须验证算子、掩码、动态形状与输出读取。[MNN-LLM 文档](https://mnn-docs.readthedocs.io/en/stable/transformers/llm.html)、[MNN 转换文档](https://mnn-docs.readthedocs.io/en/stable/tools/convert.html)
+
+| 路线 | 必须保留的部分 | 精度对照 |
+|---|---|---|
+| Q1 至 Q3 | tokenizer、chat template、完整语义提示词、停止条件、JSON 解析、12 类和复杂度输出 | 同源 FP16 或受支持的未量化参考、Q8、Q4；Q4/Q8 指权重量化，激活精度另记 |
+| J1 | mmBERT 编码器、mask 及选项标记、决策头、复杂度问题、温度与后处理 | 原生 FP32 参考 → MNN FP32/FP16 → 受支持的 INT8 路线；不能套 LLM Q4 命令 |
+| J2 | 与模型匹配的 Qwen3.5 基座、合并 LoRA、pointer head、attention/DeltaNet、温度 | 未量化图先通过一致性，后做受支持的 Q8/Q4；不能只量化或部署基座 |
+| J3 | 完整微调权重、答案位置、候选字母映射及 logits、softmax/温度 | 未量化图先通过，再探索 Q8/Q4；不得将生成一个字母替代原决策读出 |
+| J4 | Qwen3 骨干、每个候选路径编码、EOS 表征、Choice/Boolean 决策头、候选集合掩码 | 未量化参考 → 受支持的 Q8/Q4；报告候选批量与总前向计算量 |
+
+先选 200 条开发样本，含 12 类、复杂度、中文标点、长输入、候选顺序扰动和阈值附近样本。分阶段比较原生 → 未量化 MNN → 量化 MNN → Android，固定每个阶段的 tokenizer 结果、输入掩码、输出张量及业务映射。技术资格门槛如下，实际结果必须逐模型保留：
+
+1. 输出类型、候选集合和复杂度字段完整；不允许漏掉决策头或跳过复杂度任务。
+2. 原生与未量化 MNN 的意图、复杂度标签一致率均至少 99%；真实概率向量最大绝对误差不大于 0.02。每个不一致项检查是否跨越接受阈值；未解释差异不能进入正式性能排名。该门槛是转换完整性要求，不是业务准确率要求。
+3. 生成模型做 tokenizer 精确一致检查，比较确定性解码及原生/MNN 分类结果；JSON 中自述的概率差异单独记录，不能用它证明底层概率数值一致。
+4. 量化后的标签差异、业务准确率下降与门槛翻转另报告；量化失败不删除模型的未量化组。内存装不下、算子缺失、平台无法导出分别记录原因、最小重现和退出码。
+5. 使用不同候选排列验证“标签 ↔ 分数 ↔ 选项索引”，防止索引错位制造高准确率。动态长度取实测支持范围，溢出时显式回退，不偷偷截掉问题或候选。
+
+首轮以 Q1 的受核对 MNN 包做工程烟测，再推进 J1、J2、J3、J4 的原生与转换资格；Q2/Q3 随同进入正式对比。已有预转换包用于快速烟测；正式量化消融应从同一源 revision 导出，不能混用不同上传版本解释 Q4/Q8 差异。第一轮不使用任一作者跨数据、跨硬件的宣传速度作为本项目结论。
+
+### 4 数据集和标注
+
+现有 `tests/data/group_buying_intent_evaluation.yaml` 包含 120 条意图样本、24 条单目标和 24 条多目标，总计 168 条。它已参与历史开发，且部分文本与模板、规则重合，因此仅做回归和管线烟测，不能作为此次唯一盲测集。
+
+拟新建 **4,200 条合成主样本**，不使用真实用户信息：
+
+| 子集 | 规模和划分 | 内容及评分方式 |
+|---|---|---|
+| 均衡意图集 | 12 类各 250 条，共 3,000；每类开发 100、盲测 150 | 单目标，含 250 条 OOS；主要指标为 1,800 条盲测的准确率、Macro-F1 和每类召回 |
+| 困难集 | 6 组各 200 条，共 1,200；每组开发 80、盲测 120 | 720 条困难盲测，按下述主题分别出结果；独立多目标不强行规定唯一主意图 |
+| 合计 | 开发 1,680，盲测 2,520 | 开发集内部再按家族分为提示词/工程调试 840 与校准/选阈值 840；盲测封存后不参与调参 |
+
+六组困难样本分别覆盖：①业务与问候、团购券与优惠券、售后与通用 FAQ 的边界；②独立多目标和单目标多步骤；③错字、口语、emoji、重复标点和有损清洗；④否定、引用、转述、诱导模型改标签与伪造高置信度；⑤短句歧义、省略对象、候选实体相似；⑥多轮指代和长上下文。困难集同时保存 `gold_intent`（可为空）、`gold_is_composite`（可为空）、`expected_action`、`gold_label_set` 与合法评分掩码；无法确定的真值不用于准确率分母，但计入拒识和技术失败分析。
+
+按“语义/生成模板家族”先划分，再生成改写，禁止同句轻微改写跨集合。执行整句规范化去重、相似家族复核，以及与审核规则、提示词正反例/边界例的污染检查；近重复家族整体移动或删除后补齐数量。主 Agent 按已确认意图边界两轮标注和复核，记录冲突裁决理由；无法裁决的样本单独报告，不让待评模型或云端教师答案直接成为人工真值。
+
+零样本评测与领域训练分开。只有零样本/校准不能满足目标时，另建最多 2,400 条训练样本（每类 200，独立家族）；所有参与训练比较的候选使用同一训练预算，并独立命名 `模型+领域训练版本`。训练数据、训练耗时和最终全量权重大小都计入成本。NanoJev 游戏原版与团购训练版保留两行，不把训练收益归因于端侧部署。
+
+主实验先评当前单条 query 能力；多轮扩展另建上下文输入版本，并给所有候选完全相同的脱敏上下文。当前只接收 query 的生产适配器在多轮组按真实输入限制报告能力，不能偷偷给一个候选额外历史或正确实体。
+
+多轮样本分别保存 `query_only` 与 `shared_context` 的预期决定和评分掩码。脱离上下文无法唯一确定的输入，在 query-only 组只评分合理拒识/回退，不用依赖隐藏历史的标签判错；有共享上下文的扩展组才评分消解后的意图。两组支持数单列，不能拼接成相同输入条件的准确率。
+
+### 5 提示词和推理控制变量
+
+设两个明确的语义输入版本：
+
+- **V0 当前输入**：原样复用 `build_decision_state`、YAML 全量定义、正反例和边界例、复杂度问题，以及 C2 的实际兜底提示词。用于 R0 真实基线和当前部署兼容性；无法容纳完整输入的候选记上下文受阻。
+- **V1 共同紧凑输入**：由同一 YAML 定义提取 12 类简短职责、必要边界和独立目标规则，删除所有示例但不更改标签含义；C1/C3、全部端模型和重型模型均使用相同语义资料。用于公平能力比较。生成式与 typed 接口只做格式所需包装，序列化差异及 token 数全部记录。
+
+V1 在封存前用每个实际 tokenizer 核对长度，目标不超过 1,024 总 token，并满足模型自己的候选/问题预算；Laya 的公开约束包括每问题 1,024、问题及选项 256 token，必须分别检查。不够时在调试集上统一缩短共同文本、重新审查边界，再冻结 V1。封存后长输入的溢出按真实失败和回退记分，禁止逐模型偷偷截断；V0/V1 结果不合并成同一次实验。[Laya 输入与校准限制](https://huggingface.co/convaiinnovations/laya-multilingual#limits)
+
+其余控制变量：
+
+| 项目 | 固定办法 |
+|---|---|
+| 版本 | 冻结两仓源码 commit/拟提交树、规则/模板 SHA256、MNN commit、导出工具、NDK、编译器、APK SHA256、源权重 revision 与完整部署包哈希 |
+| 解码与结果 | Qwen3 主组关闭 thinking，采用受当前 MNN 版本支持的确定性 greedy，输出最小纯 JSON，`max_new_tokens=256`；超限失败计入，不能单独给某型号更多 token 后混入主组 |
+| 复杂度 | 每条完成 12 选 1 及真假复杂度两项；不支持 Noul 时用 true/false 两候选 Choice，并记录协议适配版本和概率映射 |
+| 重型兜底 | R0/R3/R5 复用同一实际模型、相同原提示词及配置（当前构造温度 0.1）；V1 重型能力对照另设确定性配置，不能与真实基线混称 |
+| 后端和线程 | Android 主组 CPU、4 线程、batch=1；低核设备如不支持则另建配置行。线程 1/2/4/8、OpenCL 或可用 Hexagon 只做后续独立消融 |
+| 缓存 | 主组关闭回答缓存、用户 KV 复用和重复 state/候选编码缓存；无法关闭的缓存明确单列。引擎编译/调度缓存与模型常驻状态单独记录 |
+| 运行顺序 | 固定样本乱序种子 20261007；模型顺序按三轮轮换，云端交错成小块测试；记录日期、时间、区域、连接复用和服务实际返回版本 |
+| 正文 | 分类阶段不执行工具、不检索目录、不调用 RAG、不加入模型独有的用户记忆；统一合成数据和待识别文本 |
+| 错误与重试 | 单次尝试主表不隐式重试，SDK 内置重试必须关闭或明确计数；恢复实验单列。审计主比较使用内存计数，MySQL 审计开销另列消融 |
+
+模型不能提供固定服务版本时，记录“版本不可固定”、请求时间及返回型号并保留该限制；无法把相隔多天的 alias 响应解释为严格同一模型。多候选路径、跨问题是否共享骨干和前向次数属于被测模型机制，记录真实计算量，不用“只有一个 HTTP 请求”代替“只有一次计算”。
+
+### 6 观测指标和计算口径
+
+#### 6.1 识别质量与拒识
+
+| 指标 | 计算及用途 |
+|---|---|
+| 总体准确率、Macro-F1、每类 Precision/Recall/F1、混淆矩阵 | 在有唯一标签的盲测子集评分；OOS 同样是第 12 类，不能删除难样本 |
+| 全任务成功率 | 标签和复杂度均正确且按期返回的次数 / 有双真值样本总数；与各自正确率并列 |
+| 复杂度准确率、二分类 Macro-F1、复合漏判率/误判率 | 特别关注“购买多步骤误判复合”和“退款同时投诉漏判复合” |
+| OOS 召回与误接率 | OOS 真值被判业务的比例，及被本地直接接受为业务的比例；分别报告，不能用总准确率掩盖 |
+| 覆盖率与接受错误率 | 本地直接接受数 / 全样本数；直接接受但意图或复杂度错误数 / 具有相应真值的接受数；另报拒识的正确业务比例 |
+| 规则命中/规则未命中子集 | 全体、精确命中和模型实际承担的未命中子集分别出结果；所有模型使用同一子集划分 |
+| 格式成功率与技术失败率 | 非法枚举、JSON 解析失败、缺字段、NaN、概率异常、模型缺失、OOM、超时、取消、服务错误逐项计数 |
+| 概率校准 | 真概率向量计算多类 Brier（不除以类数）、NLL（下限裁剪 1e-12）、15 个等宽桶的概率 ECE；接口独立 confidence 另画可靠性图 |
+| 稳定性 | 三轮预测一致率、候选位置扰动后的标签翻转率、重启前后结果差异 |
+
+置信度不具有跨模型天然可比性。决策 API 的 confidence、概率最大值、pointer 分数、Qwen 自述 confidence 必须保存各自来源；不能把它们直接当作同一校准概率。Qwen JSON 自述分布可研究其可靠性，但必须标为“自述分数”；若底层无法取得可靠的候选概率，不填概率 Brier/NLL，记“不适用”，也不伪造 logits。候选序列对数似然评分可以另作 Qwen 判别消融，计入全部 12 类及复杂度评分计算量，不能称为现成专用决策模型。
+
+纯规则未命中和模型拒识是 `needs_fallback`，不是业务标签 `out_of_scope`。技术失败导致的最终兜底必须另标 `technical_failure`；对 OOS 样本恰好返回兜底文字也不算模型识别正确。多目标样本只评分有真值的复杂度/集合，不能人为挑一个主标签提高分数。
+
+#### 6.2 耗时与完整链路
+
+用 Android 单调时钟测客户端时间，用同进程单调时钟测各本地阶段；不同设备时钟不直接相减。云端公开的 `latency_ms` 单列为服务自报模型时间，不能与端侧从分词到解析的总时间直接比较。[阿里响应耗时字段](https://help.aliyun.com/zh/model-studio/decision-model-api)
+
+| 指标 | 起止与统计 |
+|---|---|
+| 部署准备时间 | 下载、校验、转换、首安装分别记录；下载耗时随网络变化，单独于每请求延时 |
+| 加载时间及首次识别 | 进程启动/模型初始化、首条请求分开；10 次进程冷启。系统文件缓存未清除必须注明，不能称存储完全冷启动 |
+| 本地单条延时 | 规范化/模板构造 → 分词 → 张量准备/JNI → prefill 或决策前向 → decode（如有）→ 后处理/校准/解析 → 完整合法决定 |
+| 云端调用延时 | 后端从发起至收齐合法决定的墙钟时间，含排队、连接和传输；同时记录服务自报耗时和重试数 |
+| 用户分类端到端延时 | Android 送出识别任务至得到完整合法意图及复杂度决定；R3 必须包括失败的本地尝试、排队、远端兜底及解析 |
+| 分位数 | 各自均值、P50/P90/P95/P99、最大值与支持数；小样本 P99 明确标记不稳定；成功延时与全部尝试截止时间分别报告 |
+| 本地生成辅助指标 | 首 token、prefill token/s、decode token/s、输出 token 数；专用决策模型无 decode，记不适用，不填 0 后排名 |
+| 超时与负载 | 主服务预算 5 秒：同时报告成功率和耗时截尾；不只保留成功快样本。单设备并发 1/2/4，队列等待、吞吐和取消率单独测 |
+
+R3 的真实平均延时等于逐请求总时间的均值。可用 `T规则 + T端模型 + I回退×T原后端链路 + T传输/解析` 对逐请求阶段解释，但不把独立组平均数或 P95 相加当作端到端实测；共同兜底变慢同样必须进入结果。
+
+#### 6.3 模型体积和设备资源
+
+| 指标 | 记录方法与边界 |
+|---|---|
+| 参数量 | 模型卡标称及实际参数统计分别记录；LoRA 只报适配器参数不能当总量 |
+| 完整部署包大小 | MNN 图、权重、tokenizer、embedding、决策头、校准/配置逐项实际字节及总量；记录精度/量化方法、block、对称性和未量化部分 |
+| 下载与安装体积 | 压缩传输字节、解压后模型字节、APK 增量、MNN/JNI 各 ABI 库增量、设备安装后数据增量、首次缓存增量分别测 |
+| 峰值及常驻内存 | 用 `dumpsys meminfo`/受支持的进程采样报告进程 PSS、RSS、native heap、加载峰值、推理峰值和卸载后的恢复；注明采样间隔及短峰值可能漏采 |
+| CPU/GPU 和界面影响 | Perfetto 或适用工具记录 CPU 时间/利用率、可用 GPU 指标、主线程阻塞、卡顿、ANR、崩溃；不同工具定义不混用 |
+| 真机能耗 | 固定请求数测 J/请求、持续功率和电量变化；优先设备支持的电源轨或校准外部仪表，扣同条件空闲基线。只有电池百分比时作为低分辨率辅助观察 |
+| 真机温升与降频 | 相同环境、初始温度与电量，记录电池/可读 SoC 温度和 thermal status；30 分钟负载按 5 分钟窗口报告 P95 变化及降频 |
+| 工程成本 | 转换/编译耗时、适配代码范围、缺算子、单模型回滚及更新、许可条件和构建产物复现性 |
+
+云 API 的远端权重体积和远端内存若不可知，填“不可观测”；Android 模型文件增量可以为 0，但客户端/通信依赖仍有大小。标称 `参数量×位宽÷8` 只作为权重理论估算，不能替代完整模型包实测。Kev 必须包含基座、LoRA 合并后权重和 head；NanoJev/Laya 必须包含完整决策部分，不能只报小 head 的体积。
+
+#### 6.4 网络、成本和回退
+
+记录每条云快层/重型实际调用次数、每千次输入云请求数、请求/响应字节、input/output token、重试与区域。按实验当天实际计费单价和账单算每千次成本；免费期记录“当前实际 0”及收费后的敏感性，不把临时免费写为永久成本优势。端模型仅报告端侧计算/分发成本，不把模型文件下载成本遗漏。
+
+网络主组为固定 Wi-Fi 及受控正常网络；消融设基础环境外额外 RTT 100 ms、上下行 5 Mbps、丢包 1%，并另设完全断网。记录整形工具、作用范围、实测 RTT/带宽；不得直接改用户全机网络。C1/C3/C2 从 Android 经同一后端调用，密钥不进 APK。桌面参考推理与同机回环不能冒充真实云网络结果。
+
+### 7 模拟器和真机分工
+
+| 环境 | 可以验收 | 不能据此下结论 |
+|---|---|---|
+| 桌面原生及桌面 MNN | 模型输出、导出一致性、包体、数据管线 | Android 已本地部署或手机耗时/能耗 |
+| Android 模拟器 | 在 App 内加载 MNN、完整推理、JNI/枚举/复杂度、断网分类、回退、取消、崩溃及自身进程内存 | 手机芯片速度、手机发热、耗电、真实 NPU 收益 |
+| arm64 真机 | 同 APK 源码版本对应产物的质量、冷暖启动、完整延时、内存、能耗、持续负载 | 只测一款手机就宣称全部设备兼容 |
+
+模拟器记录宿主 CPU/RAM、虚拟核心/RAM、系统镜像/API、ABI 和加速方式。若为 `x86_64`，使用相应 MNN/JNI 原生库；真机按实际 ABI 编译。模型是否能共用由格式和算子能力验证，不能依赖 ARM 转译作为默认性能路径。[Android ABI](https://developer.android.com/ndk/guides/abis)、[模拟器硬件加速](https://developer.android.com/studio/run/emulator-acceleration)
+
+先跑模拟器 CPU，真机至少覆盖一台中端和一台高端 arm64 设备，并在报告写清具体型号、SoC、Android 版本、RAM、可读 thermal 信息。缺少某档设备，保留未测标记，不阻塞模拟器功能实验。真机 OpenCL/Hexagon 只有设备、驱动、MNN 固定版本和模型图实际支持时才加入；明确记录混合 CPU 回退。不得因模拟器显示有 GPU 就假定移动计算后端可用。
+
+真机主组固定室温 24±2℃、起始电量 60±5%、亮度 50%、屏幕开启及相同网络/后台应用条件；冷却至电池温度不高于 35℃且热状态稳定后开始下一轮。实际条件无法满足时记录偏差、分开结果，不强行并入主组。能耗测量时固定充电状态和仪表方案，USB 充电不能当作正常电池放电条件。主 Agent 独占实验设备与服务窗口，避免其他构建或任务改变负载。
+
+### 8 执行顺序和冻结验收
+
+所有步骤由同一主 Agent 顺序执行。表中的通过条件必须在对应实验运行前冻结；遇到修复退出冻结阶段，更新版本，再重跑受影响步骤。完成一次构建或脚本自测不等于完成模型在线/设备测量。
+
+| 步骤 | 实验编号与动作 | 通过条件 | 必留证据 | 当前状态 |
+|---|---|---|---|---|
+| E01 | `EDGE-01` 固定模型注册表、源码和环境 | 每组有来源、基座/权重/代码匹配版本、许可、预期完整结构及可用性；正式基线未变 | manifests、源码/配置哈希、设备规格、命令和退出码 | 未运行 |
+| E02 | `EDGE-02` 标注、去污染、冻结 V0/V1 与数据 | 4,200 条划分可复算，家族不跨集合；双任务掩码完整，所有 tokenizer 预算检查完成 | 数据 SHA、家族/去重报告、标注复核、各模型 token 分布 | 未运行 |
+| E03 | `EDGE-03` 原生和 MNN 转换资格 | 每个 Q/J 候选完成或明确受阻，200 条一致性满足第 3 节；无法完整迁移不冒称原模型 | 导出日志、图/权重哈希、张量/标签差异、缺算子或资源证据 | 未运行 |
+| E04 | `EDGE-04` 模拟器本地与故障链路 | 每个合格候选真实 App 本地推理；断网仍本地完成；低置信度/异常转原基线；无 ASR/业务写操作 | 对应 APK 哈希、ADB ABI、脱敏分类 trace、联网调用计数、异常和取消结果 | 未运行 |
+| E05 | `EDGE-05` 开发集校准与门槛选择 | 只在开发集调参；记录原始与校准分数，冻结模型各自接受门槛；没有满足风险目标的解也如实保留 | 校准模型、阈值曲线、选择依据、冻结 manifest | 未运行 |
+| E06 | `EDGE-06` 模型与完整路由盲测 | C/Q/J 资格状态完整；2,520 条三轮，每轮先 20 次预热且不进质量分母；可复算全部失败与子集指标 | 三轮逐条 JSONL、统一指标、混淆矩阵、成对统计；不可用组记录受阻 | 未运行 |
+| E07 | `EDGE-07` 真机资源与网络 | 每可用档/模型 10 次冷启、固定 300 条暖测三轮；正常/弱网/断网各自列；指标无跨设备混排 | 设备/网络 manifest、PSS/RSS/Perfetto、体积清单及分类阶段耗时 | 未运行 |
+| E08 | `EDGE-08` 持续负载及并发 | 真机 30 分钟固定到达率 0.2 请求/秒（360 次）三轮；另 10 分钟饱和测试；并发 1/2/4 队列及超时完整 | 5 分钟窗口质量/延时/温度/功率、排队/取消/失败原始指标 | 未运行 |
+| E09 | `EDGE-09` 量化、提示词、缓存等消融 | 每次只改变指定因素，其他冻结；主效应与因素交互分开解释；原结果保留 | 消融配置 diff、逐项结果、失败/修复及复验 | 未运行 |
+| E10 | `EDGE-10` 汇总和按步骤验收 | 结果可重算、源码/导出/APK 隔离快照可构建；结论区分质量、运行、构建及性能，未测项明确 | 单独验收报告、精确提交号、构建日志、模型选择与遗留清单 | 未运行 |
+
+模型筛选可以通过资格和开发集决定后续资源投入，但盲测公布前不能删除质量差、OOM 或无法转换的候选行。真机资源阶段至少复测 Q1 与合格的各专用决策路线；其余候选先根据开发集与设备内存资格确定，记录预先固定的筛选规则。
+
+主实验优先回答“是否值得部署”，消融再回答“为什么”：规则开/关、V0/V1、Q4/Q8/未量化、CPU 线程、可用 GPU/Hexagon、缓存开/关、思考开/关、复杂度同请求/分请求、校准前/后、冷启/常驻，以及零样本/领域训练。全量笛卡尔积成本过高，先完成主矩阵，再对合格候选逐因素测量；不同输入版本、训练数据或硬件结果不得混在一个排名。
+
+### 9 校准、统计和模型选型条件
+
+先报告统一原始阈值 0.80/0.10 的诊断结果，再做共同风险目标下的比较。对于具有真实向量的模型，在校准集拟合温度；对独立 confidence/自述分数可拟合“决定正确”的校准映射，必须标明它与 12 类概率分布的区别。开发校准子集内部按家族拆成拟合 420、选阈值 420；少样本时只做低参数温度/逻辑映射，避免过拟合。
+
+在选阈值子集预先网格扫描意图及复杂度置信度 0.50 至 0.99（步长 0.01）、分差 0 至 0.30（步长 0.05），可先固定分差再一维扫描以控制比较量。以意图和复杂度共同接受为准，选满足“接受错误率 95% Wilson 上界 ≤1%”时覆盖率最高的配置，并固定平局优先较高门槛。样本不足以证明该上界时标为“风险证据不足”，不能把 0 错误当作 0 风险；没有可行点则保留低覆盖或全部回退结果。对 5% 风险另画辅助曲线，不替代 1% 主目标。
+
+盲测在固定样本上成对比较，三轮同样本不当作三倍独立质量样本。主表质量按首轮，后两轮展示稳定性及逐样本投票的辅助结果；若云服务随机性明显，报告三轮范围。按语义家族成对 bootstrap 10,000 次给准确率、Macro-F1、覆盖率和完整延时差的 95% 区间；二元预测差异用 McNemar 作为辅助，并对同族候选的多重比较做 Holm 校正。时延重复运行以运行块/家族分层重采样，不把同一请求的三次计时当独立业务用户。
+
+以下是**拟定选型门槛**，执行前冻结，不能实验后按照某模型表现降低标准：
+
+| 维度 | 拟定门槛 | 不满足时的解释 |
+|---|---|---|
+| 转换及功能 | 第 3 节一致性通过，完整双任务；无泄密、业务写操作、未解释标签错位或端模型故障阻断兜底 | 暂不进入端侧排名，保留原因和参考质量 |
+| 完整链路质量 | R3 相对 R0 的意图准确率和 Macro-F1 差值 95% 区间下界均 ≥−1 个百分点；复杂度 Macro-F1 同样 ≥−1 点 | 不证明质量非劣，继续研究或保留纯云基线 |
+| 接受安全 | 盲测本地接受错误率 95% Wilson 上界 ≤1%；OOS 直接误接率不高于基线，单独列分子/分母和区间 | 高置信度错误不可由总体准确率掩盖 |
+| 覆盖和耗时 | 规则未命中样本的端模型接受覆盖率 ≥50%；同设备同网络下 R3 完整 P95 至少下降 20%，且端模型常驻 P95 ≤500 ms | 仅能跑或仅部分样本快，不足以支持优先部署 |
+| 存储和内存 | 完整模型包 ≤1 GiB、运行库/APK 增量 ≤50 MiB、相对无模型 App 峰值 PSS 增量 ≤1.5 GiB | 记录适用设备档；超过门槛可留作高资源质量对照 |
+| 持续负载 | 30 分钟无崩溃/ANR/OOM；末 5 分钟相对首个稳定 5 分钟 P95 增长 ≤25%；报告功耗、温度和实际 thermal 限制 | 若没有能耗/温度可读证据，只能判稳定性，不能判省电或不发热 |
+| 云成本 | 正常网络下每千次云调用量至少减少 50%，同时满足以上质量门槛；精确报告重型调用是否反而增加 | 本地错误先花时间再触发兜底可能抵消收益 |
+
+质量差值区间宽于 1 点时，结果为“不确定”，不是通过；可预先另立扩样版本，不能看完失败样本后只补容易样本。罕见误接的样本量也需匹配 1% 风险目标，关键业务/OOS 子集证据不足要单列。模型有不同成本和风险优势时呈现质量、P95、覆盖、内存、大小的 Pareto 图，不凭未经约定的加权总分宣布唯一最优。
+
+### 10 结果文件、运行命令及资源预算
+
+所有模型、构建、下载和导出缓存放在 D 盘实验目录，例如 `D:/ai-edge/intent-mnn/`；配置实验进程的下载缓存和临时目录到该路径。执行前测 D 盘余量，按“源权重＋参考精度产物＋量化产物＋导出中间文件＋编译缓存”的实际峰值制定预算，首轮逐模型下载/转换，保留哈希与转换证据后再按保留策略处理可再生成文件。不要仅按 Q4 文件大小估算磁盘需求，也不删除既有模型或清空用户缓存。
+
+安全逐条结果建议位于 `tests/results/intent-edge-mnn/实验编号/`，私有环境和原始服务回包仅进入忽略目录 `.runtime/intent-edge-mnn/`。公共汇总只使用合成输入，字段至少包括：
+
+| 层级 | 必需字段 |
+|---|---|
+| manifest | 实验/输入/数据/模型版本、source revision、MNN commit、完整包 SHA、导出参数、硬件/ABI、线程/后端、缓存、网络、源码及 APK SHA |
+| 样本结果 | sample_id、family_id、split、评分掩码、gold/predicted intent/composite、raw/calibrated score 来源、accepted、source、fallback_reason、技术失败和取消状态 |
+| 性能 | load/tokenize/prepare/prefill/forward/decode/postprocess/queue/fallback/client_total_ms、实际尝试次数、候选数和 token 数；不适用阶段用 null |
+| 汇总 | 支持数、失败与技术成功数、全体/未命中/困难子集指标、统计区间、体积、PSS/RSS、功耗/温度来源及受阻项 |
+
+可复用的现有基线命令如下；它仅跑历史 168 条完整后端路由，不包含本节新矩阵，**本次未执行**：
+
+```powershell
+& 'C:/Users/caid0/anaconda3/envs/pinnT/python.exe' tests/evaluate_group_buying_intents.py --output tests/results/intent-edge-mnn/EDGE-00-legacy/baseline.json
+```
+
+后续必须新增的能力为模型注册/完整转换、数据去污染和分层抽样、Android MNN 测量入口、统一矩阵运行及结果重算；目前没有声称这些脚本已经存在。实施时每个 EDGE 记录实际可复现命令、工作目录、环境版本、退出码和安全结果路径。MNN 官方 `llm_bench` 仅作为生成式引擎辅助压测，不能替代真实意图请求及双任务测量。
+
+质量主矩阵每个合格模型至少 2,520×3＝7,560 次双任务识别；每个模型/设备资源暖测 300×3＝900 次，持续固定到达负载 360×3＝1,080 次，另有冷启和饱和组。云调用预算包含直接模型比较、完整路由、失败重试和重型回退；R3 每条可能包含多个云调用，不能把输入条数当收费请求数。先用 168 条烟测与开发集定位工程问题，再冻结运行盲测，避免不合格转换耗掉全部资源。
+
+交付三份可读主表：①模型自身识别质量和 MNN 转换状态；②R0/R3 在相同环境下完整延时、质量、回退与云成本；③每设备的完整包体、内存、能耗及持续负载。图表至少包含混淆矩阵、接受风险与覆盖曲线、完整延时分布、体积/质量/延时 Pareto 图和真机持续温度/延时曲线。无法取得的指标注明不可观测，所有不适用阶段保留 null。
+
+### 11 本次设计交付记录
+
+前置提交：`2f38c10637dd3c10060174474244d3547427c16e`。文件范围仅为本节及对应文档验收报告；已有 AGENTS、UI 规格、Chroma 数据库和未跟踪文件均保留。本次只读取项目源码、配置、已有模型来源资料和官方公开文档，没有运行任何分类服务请求、下载权重、转换模型、安装 APK 或改变设备。
+
+设计的关键结论是：必须同时比较云端专用决策、端侧生成式千问、千问骨干专用决策及非千问多语言决策；MNN 转换完整性、完整双任务、固定风险下覆盖与完整链路延时是进入选型的必要证据。此结论是实验方法选择，不代表任何候选已经优于当前方案。E01 至 E10 全部未运行，准确率、耗时、体积、内存和能耗均尚无本实验实测值。

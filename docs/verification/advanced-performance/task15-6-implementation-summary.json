@@ -1,0 +1,349 @@
+{
+  "task": "15.6",
+  "commit": "8f4b65487c7576e6bd589e789768e1f6d4c71c9b",
+  "tree": "66a824f700835d11a04c29ecfcae1fafdc1bce78",
+  "files": [
+    "android-app/app/build.gradle.kts",
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRecyclingTest.kt",
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRenderingDeviceTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardViewHolder.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentGuideViewHolder.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageAdapter.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageViewHolder.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentProgressViewHolder.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRenderRows.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSendFocus.kt",
+    "android-app/app/src/main/res/layout/fragment_agent_chat.xml",
+    "android-app/app/src/main/res/layout/item_agent_reusable_card.xml",
+    "android-app/app/src/main/res/layout/item_agent_reusable_guide.xml",
+    "android-app/app/src/main/res/layout/item_agent_reusable_message.xml",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentMessageIdentityTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentRenderRowsTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSendFocusTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ChatStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ConfirmationActionTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task8AfterSaleActionTest.kt",
+    "maestro/advanced-15-chat-history.yaml",
+    "maestro/advanced-15-chat-recyclerview.yaml",
+    "scripts/Run-AdvancedChatRecycling.py"
+  ],
+  "sources": {
+    "android-app/app/build.gradle.kts": "8ac205db0f37c1c11decdba0c2de89585908673912ccd32248ef453aaa1ef264",
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRecyclingTest.kt": "1fcf3c7950c9ef45491d6a0c4e2d1efcc955b042a0c945eca0ab4557083db783",
+    "android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRenderingDeviceTest.kt": "f86e8c8bdf12c031449ef1efd833c1ac0ccbeeee8dec2fff701ff02e092564b7",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentCardViewHolder.kt": "b761d4871c829264f25de0eab496bacba1cf493436b484c43b393f404f7ec41f",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt": "419927221404590febe8fb1fe96d67039f43d635ee5fc8063b1f050ea5233e99",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentGuideViewHolder.kt": "1f5639141f25e0a0e6697535e8357b4faf3a638b556b77fc8528c91b1c220d22",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageAdapter.kt": "b63e867a10071a720250cd8bec4cc3478c30ede10cdde2916a676e17ecf55216",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentMessageViewHolder.kt": "96e67e5d28784518beacbffed5f1484b4339aaecec0ea0280207d32814015ec5",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt": "aeb57784a0c0e319ed9915e6dece78a5585948436a29f3802c58fbad090d39d3",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentProgressViewHolder.kt": "f5513b0da2b2d5f4f82437c7e3c6f02b6712d7d5782466c93e604bd65649415f",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRenderRows.kt": "bef85e75be34be90f1114040737cc1c698edc62695647108486e95716ce65a47",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSendFocus.kt": "ba85025a90fd33a2124589b5d975387b0f412513d0f4d6c467d71799b6ff9b4f",
+    "android-app/app/src/main/res/layout/fragment_agent_chat.xml": "437ad267c0c1f1866edd5ca09d084bca646c5805e128e70ca20feba30344bc02",
+    "android-app/app/src/main/res/layout/item_agent_reusable_card.xml": "8d5754fdc2de80eaa7d625c7ebae9d0f3a095421cf5c491f87094f89c400e123",
+    "android-app/app/src/main/res/layout/item_agent_reusable_guide.xml": "723affaceaa946cfd7bfa4bb5c9f5a9d5fa5b9398ee229b5639b759961bccc21",
+    "android-app/app/src/main/res/layout/item_agent_reusable_message.xml": "bfc496497a73f23d5ea9625cdb582383c28fc500af4360e3e84b489e5ccedc01",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentMessageIdentityTest.kt": "a7390e4e0528648354586a2dbc2d663d324d53ea7bb4395fd8b3ff9b8e396fe1",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt": "fb86dc134a3f47aad819a3bb41396a54aaefb1d39088bf7fd138e21a6a125f98",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentRenderRowsTest.kt": "4185b3c509613e92479d06e65a19e5c61fdffc3b53c32952c0509e70e83025f0",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentSendFocusTest.kt": "79f74103934147232659edac8a49b66bb603c98a7ccb319d2aaf9b80b2e57cfa",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ChatStateTest.kt": "1758d1f1261658f3c2ae5775f9900a548bbd63a94a532a6cd3e589d12a17c45f",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task5ConfirmationActionTest.kt": "83a28758514f33c19c068eeffa10c3bc4853956a6dc9d3ad0e6b6cf1da7814d3",
+    "android-app/app/src/test/java/com/fandazi/app/feature/agent/Task8AfterSaleActionTest.kt": "52238258f89f8d6434c318cf1e7610fb251d8942067b1ab33d9f394ae65efdb5",
+    "maestro/advanced-15-chat-history.yaml": "dfb74bee93747cd4fe13112067de2e6fb9100eb5cd12ba65a375738199064821",
+    "maestro/advanced-15-chat-recyclerview.yaml": "a41c85a8a5038ecd127920dce6c037d0f031808aa37770aa1f7c24843288af11",
+    "scripts/Run-AdvancedChatRecycling.py": "284cf41bdff4380dcae66b98846d7c5cfd4464f25da6fc2e51c790af70feb858"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "0982e378d80b9850ebd5132d588d039d640f8e960fff0e3fad524ef7cfe79d30",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "ff42f342054245caaf9e63782b7e5fe51a44bd78ef1011a135ab93a72bc9a5f4"
+  },
+  "tests": [
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+      "tests": 7,
+      "reportSha256": "a229b883b252678a68d0a26f9d135934e7aee7d3198bb5955a7deb513ff64c26"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentAfterSaleCardTest",
+      "tests": 2,
+      "reportSha256": "54f66dece8ec2c17d4fcf203c6b1af0c3864cb0a7c6e1bafb4b961c1b2cd8552"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentCardRendererTest",
+      "tests": 1,
+      "reportSha256": "dea393e36dbcc930ce1db33ff236677bb3d1f403a4962c3f711c7537420ffcd1"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentEventIdentityIndexTest",
+      "tests": 2,
+      "reportSha256": "0de98c5530c2fa9d06fabe0e1346c2be81bde3509acbf7f7fc39fad5954c1683"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentHistoryHttpRepositoryTest",
+      "tests": 2,
+      "reportSha256": "2964ae7085a99c837f217a74bf278a0ed3d3237977ffdfa6a7db153e18a509fc"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentHistoryRecoveryTest",
+      "tests": 9,
+      "reportSha256": "5735d887e1088e956eb6291413041b1e7215559fa9378ea581b4aa84925051fe"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentLoginGateTest",
+      "tests": 3,
+      "reportSha256": "f0b9b61474352f06bda7e1e9e64c34ce8538dcc51e201ca1af2317a3f97abaac"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentMessageIdentityTest",
+      "tests": 2,
+      "reportSha256": "32dc3707a07329d3dcf6eed2df74fde517e94eaa06a9ee1ae97300dc9525b414"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentPageCancellationTest",
+      "tests": 1,
+      "reportSha256": "518719ba82725b29f172bb05af5b24142643179fe3eabd3e8408ef5dde34132a"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentRenderRowsTest",
+      "tests": 5,
+      "reportSha256": "0c6feb88c85ec83fdd01790176f714b47548489f77dcdcdb56599207571f56fe"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentSendFocusTest",
+      "tests": 3,
+      "reportSha256": "2a7839dd1fdbd44bc0640a81c93980448539995ef63b737b5edde800b9ea98f5"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentSessionExpiryTest",
+      "tests": 4,
+      "reportSha256": "f1219c8755549c2ea41a09e951502381ee47f82b1bae4193450fcb7ecfbc426b"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentStateCheckpointTest",
+      "tests": 2,
+      "reportSha256": "4d71acbf6e72cf539e318ee019ad9d785325bfa970d5d40c020350793dd82d73"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentStreamBackpressureTest",
+      "tests": 6,
+      "reportSha256": "81fd851e34ba98265acfe553ca30d584ae1417130f89f3b31b3b2b1b10a033be"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.AgentViewModelTest",
+      "tests": 25,
+      "reportSha256": "cb376e76969b38c5705fcd815fdd85d6f7dda5a2b7e44e0ea5c7e39b88673c86"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.HttpAgentRepositoryTest",
+      "tests": 11,
+      "reportSha256": "3d800e730b58f351b071575d9926ca197cdb37eafe685f1d5847c12138a19fd2"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.PerformanceReplayInputTest",
+      "tests": 1,
+      "reportSha256": "3e8264b7c4a302c66b6fd3be61bf34d56946adfebf2841816e3b3f21fb164185"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ChatStateTest",
+      "tests": 10,
+      "reportSha256": "48d7431b90dbcc39033f3343876f64687889327f25013e4de48ce8d1528e3c24"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task5ConfirmationActionTest",
+      "tests": 9,
+      "reportSha256": "5fca84eaac2e1028ab878b79af13a637b61ad8c7fe7a27355ef8da78a76c7dcb"
+    },
+    {
+      "suite": "com.fandazi.app.feature.agent.Task8AfterSaleActionTest",
+      "tests": 5,
+      "reportSha256": "872cb83a11c79688c7174c302b8b76225b41141083dedb7a0f3f7323ad3bbbe2"
+    }
+  ],
+  "androidTests": 110,
+  "failures": 0,
+  "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+  "lint": {
+    "errors": 0,
+    "warnings": 670
+  },
+  "device": {
+    "instrumentExit": 0,
+    "tests": 3,
+    "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+    "metrics": {
+      "progressHoldersCreated": 1,
+      "progressBinds": 21,
+      "stepSlotsCreated": 2,
+      "wholeSubtreesInflatedDuringBind": 0,
+      "asr": "未运行"
+    },
+    "asr": "未运行"
+  },
+  "rendering": {
+    "instrumentExit": 0,
+    "tests": 1,
+    "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+    "metrics": {
+      "historyMessages": 200,
+      "fixedReplayDeltas": 300,
+      "fullCharacters": 2100,
+      "holderCreates": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "holderBinds": [
+        0,
+        6,
+        0,
+        0
+      ],
+      "textPayloads": 3,
+      "stepSlots": 0,
+      "renderedFrames": 35,
+      "renderTotalNanos": 34135400,
+      "renderMaxNanos": 2887200,
+      "eventBatchNanos": [
+        1379400,
+        1689900,
+        4217100,
+        2750100,
+        3979400,
+        2036200,
+        3011800,
+        1744100,
+        4570700,
+        4548100,
+        1582900,
+        1515800,
+        1802000,
+        1695400,
+        1944200,
+        1883500,
+        2416900,
+        1580100,
+        1999800,
+        1981200,
+        2811600,
+        2140100,
+        1903200,
+        1326700,
+        1918500,
+        3114100,
+        2222000,
+        1331000,
+        1713100,
+        1989100
+      ],
+      "totalReplayMillis": 1400.9651,
+      "pssKb": 171673,
+      "draggedAnchorPreserved": true,
+      "scope": "固定事件回放及x86_64调试单批观察，非模型端到端/正式arm64三批性能验收",
+      "asr": "未运行",
+      "activityRecreatedAnchorPreserved": true,
+      "activityRecreatedDraftPreserved": true,
+      "programmaticAnchorCheckpointed": true,
+      "anchorOffset": -20,
+      "bottomFollowingCheckpointed": true,
+      "bottomRecreatedFollowsTail": true
+    },
+    "asr": "未运行"
+  },
+  "ui": {
+    "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+    "phases": {
+      "prepare": {
+        "exitCode": 0,
+        "phase": "prepare"
+      },
+      "restored-50": {
+        "exitCode": 0,
+        "phase": "restored"
+      },
+      "restored-200": {
+        "exitCode": 0,
+        "phase": "restored"
+      },
+      "offline": {
+        "exitCode": 0,
+        "phase": "offline"
+      },
+      "network-restored": {
+        "exitCode": 0,
+        "phase": "retry-restored"
+      },
+      "unfinished-send": {
+        "exitCode": 0,
+        "phase": "unfinished"
+      },
+      "unfinished-restored": {
+        "exitCode": 0,
+        "phase": "unfinished-restored"
+      },
+      "unfinished-completed": {
+        "exitCode": 0,
+        "phase": "unfinished-completed"
+      },
+      "logout": {
+        "exitCode": 0,
+        "phase": "logout"
+      }
+    },
+    "processRebuilds": [
+      {
+        "beforePid": "20145",
+        "afterPid": "20368",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "20368",
+        "afterPid": "20740",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "20740",
+        "afterPid": "21348",
+        "oldProcessTerminated": true
+      },
+      {
+        "beforePid": "21348",
+        "afterPid": "22248",
+        "oldProcessTerminated": true
+      }
+    ],
+    "persistedMessageCounts": [
+      50,
+      200,
+      201,
+      202
+    ],
+    "ordersUnchanged": true,
+    "orderFactsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "serverRunStatus": "succeeded",
+    "lastRoundSingleTrace": true,
+    "asr": "未运行"
+  },
+  "cards": {
+    "exitCode": 0,
+    "ordersUnchanged": true,
+    "publicStoreId": "0800c094-346f-44ad-b880-9949f5311631",
+    "publicDealId": "2dcdf771-ff4e-4aa8-ab82-f0e004cb14e1",
+    "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+    "asr": "未运行"
+  },
+  "originalStagedPreserved": 5,
+  "originalApiLogPreserved": true,
+  "formalPerformance": "arm64真机/三批全指标未测，x86_64固定回放及实际只读端到端观察不替代正式性能",
+  "asr": "未运行",
+  "emptyStability": {
+    "exitCode": 0,
+    "apkSha256": "370b170f8b3b3fb62581b3b421aa1da00c793d421a6fbb15bd63afc9c8127193",
+    "asr": "未运行"
+  }
+}

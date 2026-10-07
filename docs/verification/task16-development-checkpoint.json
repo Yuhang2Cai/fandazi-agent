@@ -1,0 +1,164 @@
+{
+  "status": "开发自测检查点；未进入最终冻结验收，不勾Task16",
+  "originalPlan": "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md",
+  "phoneHead": "027c1e94e497d7c5c1e0d093f7916fafc71ec133",
+  "rootHead": "cb23081d578d303bf80f4406167491bdcb2a28e9",
+  "candidate": "C:\\fdz-build\\.runtime\\task16-candidate",
+  "ownPhoneSource": {
+    "backend/src/main/java/com/fandazi/feature/catalog/DealContent.java": "f3b7786298179bb6390b796ad26d97c8a7e85f659abac7e5d64ce295e5ed9bee",
+    "backend/src/main/java/com/fandazi/feature/catalog/DealContentsConverter.java": "f105a2087ba28a18b44245ce490a61bff9a806facc11d5c6319bd1c69fd5463e",
+    "backend/src/main/java/com/fandazi/feature/catalog/DealPackageEntity.java": "375fe15d4745515f253a040a1093fe3b30bea98db692e8e890b2b82228294bce",
+    "backend/src/main/java/com/fandazi/feature/catalog/DealPackageResponse.java": "d7858b31c70920d2d9dcf7a4c96ab8166dee8a4ee4d017d970e9ad9d1adfe708",
+    "backend/src/main/java/com/fandazi/feature/catalog/DealPackageService.java": "8265658568219d1cb4f6848c083b08e8b9a4adc8544d242793ed88aedc965dac",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentCompareContextService.java": "1f84e227b81063aaa1b558b2bdbb4911c10f2a3a42817b6c32cb53362549c8f8",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java": "6e1d15fc83ff257f982c30fa8f511c700e7d98ee49d03ec2209dce3ef31face2",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java": "896cfd82c3da0b8288fe0f32a20874d0b92933c58ee6199e2a59def1675d0021",
+    "backend/src/main/resources/db/migration/V19__nullable_deal_compare_facts.sql": "fe977b9016f0b8fc7d55bef25e495a88a18c328512b4ff30a0e17dade674fde0",
+    "contracts/agent-protocol-v1.yaml": "41928e9a7bbde478701d7c0d0226b6114df931ced2122a8839ad32268395d357",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt": "9e7efc779fc8a19f4a4418df2ec4cf953c23c6e375e1a7cce467500c9a86f9cf",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt": "2487f8f8e56f89eefda8614d33b30cf748ea60e5228f651b4bf80371ad49980f",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt": "2e7e2228e950e25220edf6a68f682b726f6692d7483748e6b824c6553d0401e9",
+    "android-app/app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt": "6028d8fb66b5c39a7938d66b69853785f66892c6a3367d6aecbde2c1bce9f204",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt": "cc039481607c60cd519f99bfbf6af8f8dfe40abe1eeef67dfbea3eca845cb3dd",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt": "c353016aaf181be00a05b9e1a86d4ac46ed891ecec31d47cf39421af400e6141",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt": "ac9197e8ef20784c00b5f1978c5dde5c3af5b97e2835a12186df90c89f99134d",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt": "46a32ce4a6c717fd446ab3a327a88d8e4cf3a2ef91813da56a8f7b75cb73621f",
+    "android-app/app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt": "5fb6edecd5f44a79b1bc7c445df789ae03b2251ae0e564bb8d68d8103a55c6c2",
+    "android-app/app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt": "16bb524d96a478202c8fd85c2c92c3dfe8a8f951b55c71a197d0b44cc12c083c",
+    "android-app/app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt": "60211ae2768aa53bb8865dfe4f4549a1d2021a2f8b2d14ce5e0197f2dce87ad3",
+    "backend/src/test/java/com/fandazi/feature/catalog/CatalogCompareFactsTest.java": "58b5512c7bd4d9103e8d26595522e44ee3cad4844bfe78708631f4640e3ffb55",
+    "backend/src/test/java/com/fandazi/feature/agent/AgentCompareContextTest.java": "39f150d4a621380d08899e213045844e399cffd248edf6551b9fe9bab8705b47",
+    "backend/src/test/java/com/fandazi/seed/SeedDataLoaderTest.java": "9725802d2d5b8a016e8980ce3afced3669486e52fb6061482d7367b4e76efeec",
+    "backend/src/test/java/com/fandazi/seed/Task2DevelopmentFixtureTest.java": "4d25f866be6f30bd1a9de85ecf0b1597169385048115036357d5e8019bc6a40a"
+  },
+  "ownRootSource": {
+    "config/contracts/agent-protocol-v1.yaml": "41928e9a7bbde478701d7c0d0226b6114df931ced2122a8839ad32268395d357",
+    "config/contracts/manifest.yaml": "7707c36947e22bad465f6b7519f6b4120a5c2eda3510a9a09b8d76940b0e1bf6",
+    "service/engine.py": "b929bfb498cf90b4205c6adc4e8674df806c1d7baf1329088344f8c57f740ad5",
+    "service/compare.py": "49c3a769d6f036a8c65d6dc7fa66b0ef75aff89a4b7d2bf80991588836bb5e0b",
+    "tests/test_compare_context.py": "1869bfc4257c178be3b76e2c52edc013548791f3f99f297f25c3f96e192ed07c"
+  },
+  "preservedStaged": {
+    "docs/verification/2026-10-03-agent-auth-expiry-fix.md": "0d4eec2bfa1a3925e1d9bcd03f91c32de4b8ea4c",
+    "maestro/agent-auth-expiry-prepare.yaml": "99b845b12ad12caaf666de9cd0cdd0272bddcff0",
+    "maestro/agent-auth-expiry-return.yaml": "a7d59cd7313ab8fc70e37aa176c47eeb550fb4a0"
+  },
+  "preservedRaw": {
+    "android-app/app/src/main/java/com/fandazi/app/core/network/ApiClient.kt": "1d6d4b5335b6d8b8f2cd19e7c1de142cd0a1cc0bddc955ccc947b640a6193530",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSheetFragment.kt": "323a32457753fe4e5558d45e315bc0976ba887adbb4c45e72cb06ad2a9006a94"
+  },
+  "protocolCopiesEqual": true,
+  "task16XmlAdded": false,
+  "task17ProductCodeAdded": false,
+  "asrRun": false,
+  "ui16Confirmation": "待用户确认224:38",
+  "ui17Confirmation": "待用户确认229:6",
+  "latestPublicReply": {
+    "price88Present": true,
+    "changedPrice99Present": true,
+    "unknownPresent": true,
+    "inactivePresent": true,
+    "engineeringAnnotationsAbsent": true
+  },
+  "developmentEvidence": {
+    "android": {
+      "exitCode": 0,
+      "suites": 65,
+      "tests": 315,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "asrRun": false,
+      "lintErrors": 0,
+      "lintWarnings": 657
+    },
+    "backend": {
+      "exitCode": 0,
+      "suites": 47,
+      "tests": 192,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "backendFocused": {
+      "exitCode": 0,
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "assertions": []
+    },
+    "actualHttp": {
+      "databasePort": 13307,
+      "source": "本Task独占合成身份及四项公开验收套餐，未修改原资源",
+      "dtoProjection": {
+        "structuredContent": true,
+        "unknownFieldsRemainNull": true,
+        "storeOwnership": true
+      },
+      "invalidCases": [
+        {
+          "case": 0,
+          "status": 400
+        },
+        {
+          "case": 1,
+          "status": 400
+        },
+        {
+          "case": 2,
+          "status": 400
+        },
+        {
+          "case": 3,
+          "status": 400
+        },
+        {
+          "case": 4,
+          "status": 400
+        }
+      ],
+      "invalidCreatesNoSessionQuoteOrder": true,
+      "changedPriceCents": 9900,
+      "inactivePublicReadStatus": 200,
+      "inactiveQuoteStatus": 400,
+      "onlineComparison": {
+        "httpStatus": 200,
+        "status": "COMPLETED",
+        "messageLength": 420,
+        "cards": 0,
+        "confirmation": false,
+        "autoNavigation": false
+      },
+      "before": {
+        "sessions": 4,
+        "quotes": 0,
+        "orders": 0
+      },
+      "after": {
+        "sessions": 5,
+        "quotes": 0,
+        "orders": 0
+      },
+      "ordersUnchanged": true,
+      "quotesUnchanged": true,
+      "asrRun": false
+    }
+  },
+  "agentRegression": {
+    "tests": 86,
+    "failures": 0,
+    "errors": 0,
+    "exitCode": 0,
+    "warnings": 1,
+    "log": "agent-green-public-reply-r1.log"
+  },
+  "runningArtifactSha256": {
+    "springJar": "139757c991bf87de46e0014cdf382ecc8c887704b6731caeec0960279c06217a",
+    "agentCompare": "49c3a769d6f036a8c65d6dc7fa66b0ef75aff89a4b7d2bf80991588836bb5e0b",
+    "agentEngine": "b929bfb498cf90b4205c6adc4e8674df806c1d7baf1329088344f8c57f740ad5",
+    "agentProtocol": "41928e9a7bbde478701d7c0d0226b6114df931ced2122a8839ad32268395d357"
+  },
+  "currentPlanSha256": "ae6cb52d251fea7e913a244e5d72a94a1316e815eeae937407ceb622616c9d33",
+  "acceptanceCriteriaChanged": false
+}

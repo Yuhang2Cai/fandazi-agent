@@ -1,0 +1,28 @@
+{
+  "result": "PASS",
+  "axes": {
+    "requirements": "PASS",
+    "quality": "PASS",
+    "actualRuntime": "PASS",
+    "deliverySourceClosure": "PASS"
+  },
+  "openBlockers": [],
+  "closedBlockers": [
+    "T12-IND-01",
+    "T12-IND-02",
+    "T12-IND-03",
+    "T12-IND-04",
+    "T12-IND-05",
+    "T12-IND-06"
+  ],
+  "uiCounts": {
+    "PASS": 41,
+    "SUPERSEDED": 1,
+    "DEFERRED": 4,
+    "PARTIAL": 82
+  },
+  "sourceFiles": 2028,
+  "apkSha256": "f0353c70c9c82e524068fc70f8551a09f7afe8561ccef95d544809dd2dd50884",
+  "evaluationGoal": "8/10，非100%语义/SLA承诺",
+  "environmentReleased": true
+}

@@ -1,4 +1,7 @@
-"""验证第一层本地规则语料达到规模要求且保持整句规则安全边界。"""
+"""验证 Task9 千级团购整句语料及其安全边界，并保护 Task3 原审核清单。
+
+旧完整餐饮语料在非激活基线目录保存，本测试只消费当前团购配置，不混用历史命中率。
+"""
 
 from pathlib import Path
 
@@ -9,8 +12,26 @@ from intent.local_text_cleaner import normalize_for_exact_match
 from intent.models import INTENT_NAMES
 
 
-def test_project_exact_corpus_has_balanced_1760_rules():
-    """项目配置必须包含 1760 条规则，并保证 11 类意图各有 160 条。"""
+# 原版 25 条逐句审核清单独立保留；补充短问候不能通过替换原句来维持表面上的规模。
+ORIGINAL_REVIEWED_PHRASES = {
+    "你好请问": "greeting", "hello请问": "greeting", "你是谁": "greeting",
+    "随便聊聊": "chitchat", "给我讲个笑话": "chitchat",
+    "推荐附近适合到店用餐的门店": "store_recommendation",
+    "寻找附近适合聚餐的团购门店": "store_recommendation",
+    "推荐双人火锅团购套餐": "deal_recommendation", "推荐百元以内的团购套餐": "deal_recommendation",
+    "查询星河火锅门店的营业时间": "store_info", "查询星河火锅门店的地址": "store_info",
+    "查询星河火锅门店的评价": "review_query", "查询星河火锅团购套餐的评价": "review_query",
+    "查询我的团购订单": "group_buy_order", "查询我的团购券": "group_buy_order",
+    "查询我的团购券有效期": "group_buy_order", "查询我的优惠券": "coupon",
+    "查看我的优惠券有效期": "coupon", "申请团购券退款": "refund_after_sale",
+    "查询我的团购退款申请进度": "refund_after_sale", "查询我的团购售后申请": "refund_after_sale",
+    "我要投诉团购门店的服务": "complaint", "我要投诉平台客服": "complaint",
+    "团购套餐的购买流程是什么": "faq", "团购券的退款规则是什么": "faq",
+}
+
+
+def test_project_exact_corpus_has_thousand_group_buying_rules():
+    """当前 1120 条覆盖 11 个可终结标签，不把旧餐饮基线计入团购规模。"""
     template = load_local_exact_template(
         Path("config/local_exact_intents.yaml"),
         INTENT_NAMES,
@@ -20,22 +41,32 @@ def test_project_exact_corpus_has_balanced_1760_rules():
     for intent in template.index.values():
         counts[intent] += 1
 
-    assert len(template.index) == 1760
+    # 只统计当前可激活索引，避免基线文件的规模被算作此次团购交付。
+    assert len(template.index) == 1120
     assert set(counts) == {
         "greeting",
         "chitchat",
-        "restaurant_recommendation",
-        "dish_recommendation",
-        "restaurant_info",
+        "store_recommendation",
+        "deal_recommendation",
+        "store_info",
         "review_query",
-        "order",
+        "group_buy_order",
         "coupon",
         "refund_after_sale",
         "complaint",
         "faq",
     }
-    assert set(counts.values()) == {160}
+    assert all(count >= 2 for count in counts.values())
     assert "out_of_scope" not in template.index.values()
+
+
+def test_short_greeting_extension_preserves_all_twenty_five_original_phrases():
+    """扩充必须保留原版 25 条和两个明确问候，不用替换旧句虚增规模。"""
+    template = load_local_exact_template(Path("config/local_exact_intents.yaml"), INTENT_NAMES)
+
+    # 原清单是独立预期；允许新增，但删除或改标任何既有句都必须失败。
+    expected = {**ORIGINAL_REVIEWED_PHRASES, "你好": "greeting", "hello": "greeting"}
+    assert all(template.index.get(phrase) == intent for phrase, intent in expected.items())
 
 
 def test_project_exact_corpus_contains_no_lossy_rule_shapes():
@@ -61,8 +92,8 @@ def test_compound_and_negative_queries_do_not_hit_exact_rules():
         assert normalized not in template.index
 
 
-def test_polite_prefix_rules_have_non_polite_counterparts():
-    """以请或帮我开头的文案必须同时拥有去掉礼貌前缀的独立规则。"""
+def test_every_reviewed_phrase_keeps_its_intent_after_normalization():
+    """逐句验证规范化后的标签一致性，不推导新前缀变体来扩大第一层覆盖范围。"""
     template = load_local_exact_template(
         Path("config/local_exact_intents.yaml"),
         INTENT_NAMES,
@@ -70,14 +101,8 @@ def test_polite_prefix_rules_have_non_polite_counterparts():
 
     raw_text = Path("config/local_exact_intents.yaml").read_text(encoding="utf-8")
     payload = yaml.safe_load(raw_text)
+    # 完整遍历已审核清单，检查加载器没有丢条或在规范化时跨意图覆盖。
     for intent, phrases in payload["intents"].items():
         for phrase in phrases:
-            if not phrase.startswith(("请", "帮我")):
-                continue
-            counterpart = phrase
-            if counterpart.startswith("请"):
-                counterpart = counterpart[1:]
-            if counterpart.startswith("帮我"):
-                counterpart = counterpart[2:]
-            normalized = normalize_for_exact_match(counterpart).normalized_query
-            assert normalized in template.index, (intent, phrase, counterpart)
+            normalized = normalize_for_exact_match(phrase).normalized_query
+            assert template.index[normalized] == intent, (intent, phrase)

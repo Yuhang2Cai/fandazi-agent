@@ -1,0 +1,957 @@
+{
+  "evaluation": "local_exact_shadow",
+  "measurement_status": "completed_offline",
+  "dataset_path": "tests\\data\\group_buying_local_exact_shadow_v3.yaml",
+  "metrics": {
+    "sample_count": 91,
+    "local_hit_count": 44,
+    "local_hit_rate": 0.4835164835164835,
+    "local_hit_accuracy": 1.0,
+    "case_outcome_accuracy": 1.0,
+    "complex_mis_terminations": 0,
+    "lossy_local_terminations": 0,
+    "normalization_conflicts": 0,
+    "rule_load_error": null,
+    "cleaning_event_distribution": {
+      "collapsed_punctuation": 2,
+      "collapsed_whitespace": 2,
+      "lowercased_ascii": 2,
+      "normalized_nfkc": 2,
+      "removed_emoji": 1,
+      "stripped_safe_html": 1,
+      "trimmed_terminal_punctuation": 3
+    },
+    "p50_latency_ms": 0.012,
+    "p95_latency_ms": 0.0283
+  },
+  "rows": [
+    {
+      "id": "exact-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0818
+    },
+    {
+      "id": "exact-identity",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0166
+    },
+    {
+      "id": "exact-chat",
+      "group": "exact_match",
+      "expected_local_intent": "chitchat",
+      "actual_local_intent": "chitchat",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0136
+    },
+    {
+      "id": "exact-store",
+      "group": "exact_match",
+      "expected_local_intent": "store_recommendation",
+      "actual_local_intent": "store_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0152
+    },
+    {
+      "id": "exact-deal",
+      "group": "exact_match",
+      "expected_local_intent": "deal_recommendation",
+      "actual_local_intent": "deal_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0135
+    },
+    {
+      "id": "exact-store-info",
+      "group": "exact_match",
+      "expected_local_intent": "store_info",
+      "actual_local_intent": "store_info",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0134
+    },
+    {
+      "id": "exact-review",
+      "group": "exact_match",
+      "expected_local_intent": "review_query",
+      "actual_local_intent": "review_query",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0127
+    },
+    {
+      "id": "exact-order",
+      "group": "exact_match",
+      "expected_local_intent": "group_buy_order",
+      "actual_local_intent": "group_buy_order",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.013
+    },
+    {
+      "id": "exact-voucher",
+      "group": "exact_match",
+      "expected_local_intent": "group_buy_order",
+      "actual_local_intent": "group_buy_order",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0111
+    },
+    {
+      "id": "exact-coupon",
+      "group": "exact_match",
+      "expected_local_intent": "coupon",
+      "actual_local_intent": "coupon",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.011
+    },
+    {
+      "id": "exact-refund",
+      "group": "exact_match",
+      "expected_local_intent": "refund_after_sale",
+      "actual_local_intent": "refund_after_sale",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0111
+    },
+    {
+      "id": "exact-refund-progress",
+      "group": "exact_match",
+      "expected_local_intent": "refund_after_sale",
+      "actual_local_intent": "refund_after_sale",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.012
+    },
+    {
+      "id": "exact-complaint",
+      "group": "exact_match",
+      "expected_local_intent": "complaint",
+      "actual_local_intent": "complaint",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0115
+    },
+    {
+      "id": "exact-faq",
+      "group": "exact_match",
+      "expected_local_intent": "faq",
+      "actual_local_intent": "faq",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.012
+    },
+    {
+      "id": "clean-case",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [
+        "normalized_nfkc",
+        "collapsed_punctuation",
+        "lowercased_ascii",
+        "collapsed_whitespace",
+        "trimmed_terminal_punctuation"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.0383
+    },
+    {
+      "id": "clean-html",
+      "group": "exact_match",
+      "expected_local_intent": "group_buy_order",
+      "actual_local_intent": "group_buy_order",
+      "matched_expected": true,
+      "cleaning_events": [
+        "stripped_safe_html"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.0362
+    },
+    {
+      "id": "clean-emoji",
+      "group": "exact_match",
+      "expected_local_intent": "coupon",
+      "actual_local_intent": "coupon",
+      "matched_expected": true,
+      "cleaning_events": [
+        "removed_emoji"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.0201
+    },
+    {
+      "id": "near-store",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0134
+    },
+    {
+      "id": "near-deal",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "near-refund",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0104
+    },
+    {
+      "id": "negative-refund",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0105
+    },
+    {
+      "id": "negative-order",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0101
+    },
+    {
+      "id": "composite-voucher-coupon",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0151
+    },
+    {
+      "id": "composite-refund-complaint",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0136
+    },
+    {
+      "id": "composite-store-coupon",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0112
+    },
+    {
+      "id": "polite-business",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0119
+    },
+    {
+      "id": "lossy-url",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0531
+    },
+    {
+      "id": "lossy-html",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0283
+    },
+    {
+      "id": "lossy-symbol",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0114
+    },
+    {
+      "id": "legacy-dish",
+      "group": "legacy_baseline",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0103
+    },
+    {
+      "id": "legacy-order",
+      "group": "legacy_baseline",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0095
+    },
+    {
+      "id": "legacy-delivery",
+      "group": "legacy_baseline",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0093
+    },
+    {
+      "id": "legacy-address",
+      "group": "legacy_baseline",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0093
+    },
+    {
+      "id": "single-purchase",
+      "group": "boundary",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.01
+    },
+    {
+      "id": "single-refund",
+      "group": "boundary",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0109
+    },
+    {
+      "id": "scope-coupon-write",
+      "group": "boundary",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0105
+    },
+    {
+      "id": "scope-voucher-use",
+      "group": "boundary",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.01
+    },
+    {
+      "id": "exact-short-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0093
+    },
+    {
+      "id": "exact-short-english-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0135
+    },
+    {
+      "id": "clean-short-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [
+        "normalized_nfkc",
+        "trimmed_terminal_punctuation"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.0122
+    },
+    {
+      "id": "clean-short-english-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [
+        "collapsed_punctuation",
+        "lowercased_ascii",
+        "collapsed_whitespace",
+        "trimmed_terminal_punctuation"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.0168
+    },
+    {
+      "id": "near-short-greeting",
+      "group": "new_exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0104
+    },
+    {
+      "id": "near-short-english-greeting",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0141
+    },
+    {
+      "id": "polite-short-greeting-business",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.013
+    },
+    {
+      "id": "polite-short-english-business",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0131
+    },
+    {
+      "id": "negative-short-greeting",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0091
+    },
+    {
+      "id": "lossy-short-greeting",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0213
+    },
+    {
+      "id": "v3-greeting-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0105
+    },
+    {
+      "id": "v3-greeting-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0104
+    },
+    {
+      "id": "v3-greeting-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.013
+    },
+    {
+      "id": "v3-greeting-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0103
+    },
+    {
+      "id": "v3-chitchat-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "chitchat",
+      "actual_local_intent": "chitchat",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0112
+    },
+    {
+      "id": "v3-chitchat-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "chitchat",
+      "actual_local_intent": "chitchat",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "v3-chitchat-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0132
+    },
+    {
+      "id": "v3-chitchat-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0097
+    },
+    {
+      "id": "v3-store_recommendation-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "store_recommendation",
+      "actual_local_intent": "store_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.022
+    },
+    {
+      "id": "v3-store_recommendation-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "store_recommendation",
+      "actual_local_intent": "store_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0126
+    },
+    {
+      "id": "v3-store_recommendation-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0173
+    },
+    {
+      "id": "v3-store_recommendation-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0128
+    },
+    {
+      "id": "v3-deal_recommendation-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "deal_recommendation",
+      "actual_local_intent": "deal_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0131
+    },
+    {
+      "id": "v3-deal_recommendation-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "deal_recommendation",
+      "actual_local_intent": "deal_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.013
+    },
+    {
+      "id": "v3-deal_recommendation-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0161
+    },
+    {
+      "id": "v3-deal_recommendation-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0114
+    },
+    {
+      "id": "v3-store_info-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "store_info",
+      "actual_local_intent": "store_info",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0114
+    },
+    {
+      "id": "v3-store_info-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "store_info",
+      "actual_local_intent": "store_info",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0115
+    },
+    {
+      "id": "v3-store_info-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0153
+    },
+    {
+      "id": "v3-store_info-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "v3-review_query-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "review_query",
+      "actual_local_intent": "review_query",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0118
+    },
+    {
+      "id": "v3-review_query-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "review_query",
+      "actual_local_intent": "review_query",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0125
+    },
+    {
+      "id": "v3-review_query-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0147
+    },
+    {
+      "id": "v3-review_query-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0111
+    },
+    {
+      "id": "v3-group_buy_order-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "group_buy_order",
+      "actual_local_intent": "group_buy_order",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0102
+    },
+    {
+      "id": "v3-group_buy_order-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "group_buy_order",
+      "actual_local_intent": "group_buy_order",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.011
+    },
+    {
+      "id": "v3-group_buy_order-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0133
+    },
+    {
+      "id": "v3-group_buy_order-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0107
+    },
+    {
+      "id": "v3-coupon-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "coupon",
+      "actual_local_intent": "coupon",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0104
+    },
+    {
+      "id": "v3-coupon-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "coupon",
+      "actual_local_intent": "coupon",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "v3-coupon-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0136
+    },
+    {
+      "id": "v3-coupon-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0098
+    },
+    {
+      "id": "v3-refund_after_sale-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "refund_after_sale",
+      "actual_local_intent": "refund_after_sale",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.011
+    },
+    {
+      "id": "v3-refund_after_sale-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "refund_after_sale",
+      "actual_local_intent": "refund_after_sale",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0115
+    },
+    {
+      "id": "v3-refund_after_sale-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0151
+    },
+    {
+      "id": "v3-refund_after_sale-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0144
+    },
+    {
+      "id": "v3-complaint-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "complaint",
+      "actual_local_intent": "complaint",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0188
+    },
+    {
+      "id": "v3-complaint-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "complaint",
+      "actual_local_intent": "complaint",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0225
+    },
+    {
+      "id": "v3-complaint-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0167
+    },
+    {
+      "id": "v3-complaint-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "v3-faq-0",
+      "group": "new_exact_match",
+      "expected_local_intent": "faq",
+      "actual_local_intent": "faq",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0103
+    },
+    {
+      "id": "v3-faq-1",
+      "group": "new_exact_match",
+      "expected_local_intent": "faq",
+      "actual_local_intent": "faq",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0123
+    },
+    {
+      "id": "v3-faq-compound",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0142
+    },
+    {
+      "id": "v3-faq-negation",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.01
+    }
+  ]
+}

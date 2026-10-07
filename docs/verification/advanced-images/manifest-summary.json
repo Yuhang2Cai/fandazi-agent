@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "step": "13-S01",
+  "environment": "127.0.0.1:18080 / fandazi_groupbuy_integration:13307",
+  "phoneHead": "99025248fa9247b74b643db26ad47932681835c4",
+  "uniqueEntities": {
+    "dishes": 120,
+    "deals": 137,
+    "stores": 39
+  },
+  "publicProjections": {
+    "dishes": 342,
+    "deals": 125,
+    "stores": 38
+  },
+  "entityProblems": {
+    "missing": 121,
+    "brokenOrUnusable": 1,
+    "possibleContentMismatch": 120,
+    "unknownLicense": 136
+  },
+  "databaseApiProjectionMismatches": 0,
+  "auditScriptSha256": "76E743EAA8B80A200FB82067DABC4FD479EA8991D0F378921695F19EB24C5156",
+  "privateAuditSha256": "6795E9887DCE806FB54B22AEC01E96C034B107E5DC26271524F4FE5038678668",
+  "reviewStatus": "图片内容与许可尚待逐项核对；错配数字是自动候选数，不是人工确认的错图数"
+}

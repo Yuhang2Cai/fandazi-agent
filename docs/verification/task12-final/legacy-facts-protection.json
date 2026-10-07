@@ -1,0 +1,16 @@
+{
+  "r1": {
+    "rows": 7837,
+    "modified": 0,
+    "deleted": 0,
+    "oldUserCount": 204,
+    "newNicknameAllNull": true
+  },
+  "r5": {
+    "rows": 8336,
+    "modified": 0,
+    "deleted": 0,
+    "oldUserCount": 213,
+    "newNicknameAllNull": true
+  }
+}

@@ -1,0 +1,12 @@
+# 私有数据、旧入口和开发产物永不进入镜像上下文。
+.git
+.env*
+.runtime
+.scratch
+tests/results
+docs
+**/__pycache__
+**/*.sqlite3
+**/*.db
+rag
+logs

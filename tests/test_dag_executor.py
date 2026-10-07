@@ -41,7 +41,7 @@ def _task(
     """构造带有统一意图的测试任务。"""
     return DAGTask(
         task_id=task_id,
-        intent="restaurant_recommendation",
+        intent="store_recommendation",
         tool=tool,
         arguments=arguments or {},
         depends_on=depends_on,

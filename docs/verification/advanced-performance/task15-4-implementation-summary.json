@@ -1,0 +1,223 @@
+{
+  "task": "15.4",
+  "commit": "40a2e53faab73fa4b7893db40f5e2b0a03daaf79",
+  "tree": "3924227c0c087af262ab661f601669622fc9f610",
+  "files": [
+    "android-app/app/src/androidTest/assets/catalog-cache/tomato-egg-noodles-aaec774a72d9.jpg",
+    "android-app/app/src/androidTest/assets/catalog-cache/vegetable-rice-de2d10fae70e.jpg",
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/image/CatalogImageCacheTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/DealCheckoutBottomSheetFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/GroupBuyPaymentFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundProgressFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundRequestFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/review/ReviewFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/GroupOrderDetailFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherDetailFragment.kt",
+    "android-app/app/src/main/res/values/catalog_image_ids.xml",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageRequestPolicyTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageThumbnailUrlTest.kt",
+    "maestro/advanced-15-images-cache.yaml",
+    "scripts/AdvancedImageCacheProxy.py",
+    "scripts/Run-AdvancedImageCache.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/assets/catalog-cache/tomato-egg-noodles-aaec774a72d9.jpg": "32521b4243e9cae1b087c325d8c19fe900363879bc0608c89940ab45e4794406",
+    "android-app/app/src/androidTest/assets/catalog-cache/vegetable-rice-de2d10fae70e.jpg": "b182b10400e6d31cd0202590f1b951801e731bda179f028ca42b9d98905e0f5f",
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/image/CatalogImageCacheTest.kt": "cb4ea4ce40e79ba59dbe1d13f08eb2e4d18030b439221806943c51327a2f5f80",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt": "b58f41bc56ce7cbd07c71f43ca8ca15f1e70866738e9d2e33ed12f7781c42680",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt": "3d386451f9dee4ebe4d3f0bae18e4801f3ef573cd6b5a8519b90e169278154bf",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt": "3b41d664ee20eee0d644c12502ad604c55b480be3cd70d171fbf40abe48de583",
+    "android-app/app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt": "b71f770f511ff692951282d09ff44791903c3b758412f7f739dac0587b6719e9",
+    "android-app/app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt": "9ba05de0d458bd0afe198bd1945cfe8aefce3803f583f171eb08c98694675db5",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/DealCheckoutBottomSheetFragment.kt": "cacbe010a1f09d37edeaf4b28d91c0669d96629ed15bcaf8fe30d0e0de123c4e",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/GroupBuyPaymentFragment.kt": "2d22dc66c2b251e6c4b56a0b1bc461f58ebf0a880642fef0123be2ba4c7d449a",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt": "90a2a0a10f545d61a43c76e6ac060218680d1240029dd7b66713cb6752701fc5",
+    "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundProgressFragment.kt": "57ec044078901eff5e639a878667188b1f3b94b52930b39f87b8886e1d34c27b",
+    "android-app/app/src/main/java/com/fandazi/app/feature/refund/RefundRequestFragment.kt": "fe9ffdd2069955037527c94d4e39115824e3ad2ca188b81714bb9168ec8e5421",
+    "android-app/app/src/main/java/com/fandazi/app/feature/review/ReviewFragment.kt": "c5e76c8344d72182c445a1db1fb65ef2f9a676aa1ca70d550c09f88b98045ba0",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt": "52212467e092b723131ca7f08b0329cec587bf7e3221e5823c1b97ee28bbe706",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt": "20d94e3a01d9ac1a523eec588c1a1a5559baf5cd0a482317991fe9fe311c86e5",
+    "android-app/app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt": "61dc2b7519d86d252fbfd5521bdbe6741f10d2713e1dd13d47fe99eaf9621b1c",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/GroupOrderDetailFragment.kt": "10a5981d2d3951e4190737495de53a048b1d35b735141c9a1a03a0329dc1bccc",
+    "android-app/app/src/main/java/com/fandazi/app/feature/voucher/VoucherDetailFragment.kt": "eb7ea800dcded7f6d11f24a678a092848203dc9b04d55e80ff961a096efe4ebc",
+    "android-app/app/src/main/res/values/catalog_image_ids.xml": "1f83d3a8c222affd73357cd9f413797feb976db6042004ba1772d178501f6ac5",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageRequestPolicyTest.kt": "7a9a9fe1c480e9ff36958217e60069e3e165e8058659a848d155bee9c577cb17",
+    "android-app/app/src/test/java/com/fandazi/app/core/image/CatalogImageThumbnailUrlTest.kt": "2201f6b0b466be74e45ba69c5f904be7ff4133c852ea44c07940aa212b21e29c",
+    "maestro/advanced-15-images-cache.yaml": "2cbd212e3a14c900db449a3d6c04b61e48da2483bcf972d275340622a84498cf",
+    "scripts/AdvancedImageCacheProxy.py": "e21012acb0d41e8610206bfc331abf5a67ea6c60a0da855bc93d4543558a901e",
+    "scripts/Run-AdvancedImageCache.py": "4bf969e1808a495ab482467df8ce1114f57719ea2d41f4d79074597128b10518"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "e804491e72cc2d13accfd81d82873b313d6e011cf66523670b4839aa815ae9a9",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "cc73f1ed6b397c68bbc56fc1208a5b548130aa76ca3c5b5321bdcd4d3dc10e63"
+  },
+  "tests": [
+    {
+      "suite": "com.fandazi.app.core.image.AfterSaleImageLoaderTest",
+      "tests": 2
+    },
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageRequestPolicyTest",
+      "tests": 4
+    },
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageThumbnailUrlTest",
+      "tests": 5
+    },
+    {
+      "suite": "com.fandazi.app.core.image.CatalogImageUrlsTest",
+      "tests": 3
+    },
+    {
+      "suite": "com.fandazi.app.core.image.ImageFallbackTest",
+      "tests": 1
+    },
+    {
+      "suite": "com.fandazi.app.core.network.ApiClientCancellationTest",
+      "tests": 7
+    },
+    {
+      "suite": "com.fandazi.app.feature.purchase.PurchaseStateTest",
+      "tests": 4
+    },
+    {
+      "suite": "com.fandazi.app.feature.store.CatalogRepositoryTest",
+      "tests": 5
+    },
+    {
+      "suite": "com.fandazi.app.feature.voucher.VoucherRepositoryTest",
+      "tests": 6
+    }
+  ],
+  "totalTests": 37,
+  "failures": 0,
+  "apkSha256": "514cd5a9ebf1ccef3b11cf44a1a04b3fb99058dc8e0054ea858aad224daee8d2",
+  "lint": {
+    "errors": 0,
+    "warnings": 646
+  },
+  "device": {
+    "instrumentExit": 0,
+    "apkSha256": "514cd5a9ebf1ccef3b11cf44a1a04b3fb99058dc8e0054ea858aad224daee8d2",
+    "metrics": {
+      "scenario": "public-cold-memory-disk",
+      "requests": 1,
+      "responseBytes": 28117,
+      "photoBytes": 28117,
+      "versionRequests": 2,
+      "versionContentChanged": true,
+      "failureThenRetryRequests": 2,
+      "privateAccountRequests": 2,
+      "lateOldImageIgnored": true,
+      "metadataRefreshes": 1,
+      "staleMetadataRefreshes": 0,
+      "lateOldMetadataIgnored": true,
+      "oldMetadataRequestCancelled": true,
+      "thumbnailAdditionalRequests": 0,
+      "decodedWidth": 100,
+      "decodedHeight": 75,
+      "decodedBytes": 30000,
+      "totalRequests": 10,
+      "totalResponseBytes": 279748
+    }
+  },
+  "ui": {
+    "apkSha256": "514cd5a9ebf1ccef3b11cf44a1a04b3fb99058dc8e0054ea858aad224daee8d2",
+    "phases": {
+      "missing": {
+        "exitCode": 0,
+        "targetRequests": 1,
+        "targetResponseBytes": 119995,
+        "metadataRequests": 1,
+        "catalogRequests": 1
+      },
+      "failure": {
+        "exitCode": 0,
+        "targetRequests": 2,
+        "targetResponseBytes": 119995,
+        "metadataRequests": 0,
+        "catalogRequests": 1
+      },
+      "warm": {
+        "exitCode": 0,
+        "targetRequests": 1,
+        "targetResponseBytes": 119995,
+        "metadataRequests": 0,
+        "catalogRequests": 4
+      },
+      "checkout": {
+        "exitCode": 0,
+        "targetRequests": 1,
+        "targetResponseBytes": 119995,
+        "metadataRequests": 1,
+        "catalogRequests": 1
+      },
+      "orders": {
+        "exitCode": 0,
+        "targetRequests": 1,
+        "targetResponseBytes": 119995,
+        "metadataRequests": 0,
+        "catalogRequests": 1
+      }
+    },
+    "catalogFacts": {
+      "stores": 38,
+      "beforeSha256": "956c371b37eda8c10403cdd775b2fa643312877bf7687a1031999b36ffbf2fa4",
+      "afterSha256": "956c371b37eda8c10403cdd775b2fa643312877bf7687a1031999b36ffbf2fa4"
+    },
+    "orderFacts": {
+      "orders": 1,
+      "beforeSha256": "aa22bb2595d210f13c13e4705f149bdc6ed16035566f279718243c671c11bddb",
+      "afterSha256": "aa22bb2595d210f13c13e4705f149bdc6ed16035566f279718243c671c11bddb"
+    },
+    "asr": "未运行",
+    "evidenceReuse": {
+      "missingFailureWarm": "maestro-submit-r1；同APK/源码/环境，登录阶段输入故障不影响已通过场景",
+      "checkout": "maestro-submit-checkout-r2",
+      "orders": "maestro-submit-orders-r1"
+    },
+    "firstFailure": "maestro-submit-r1/checkout/all；模拟器输入账号与夹具不一致，HTTP400；同版本定向重跑通过"
+  },
+  "httpCounts": {
+    "missing": {
+      "requests": 30,
+      "thumbnailRequests": 14,
+      "thumbnailResponseBytes": 419256
+    },
+    "failure": {
+      "requests": 30,
+      "thumbnailRequests": 14,
+      "thumbnailResponseBytes": 419256
+    },
+    "warm": {
+      "requests": 32,
+      "thumbnailRequests": 14,
+      "thumbnailResponseBytes": 419256
+    },
+    "checkout": {
+      "requests": 36,
+      "thumbnailRequests": 14,
+      "thumbnailResponseBytes": 419256
+    },
+    "orders": {
+      "requests": 36,
+      "thumbnailRequests": 14,
+      "thumbnailResponseBytes": 419256,
+      "orders": 1
+    }
+  },
+  "metricScope": "固定x86_64模拟器debug单批受控JPEG正文计数；不是HTTP协议总字节，也不是正式arm64三批性能验收",
+  "originalStagedPreserved": 5,
+  "originalApiLogPreserved": true,
+  "formalPerformance": "受阻，15.4-S05保持未勾",
+  "asr": "未运行"
+}

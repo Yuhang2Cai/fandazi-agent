@@ -1,3 +1,5 @@
+"""验证团购重型分类解析与非法响应回退，所有模型响应均为离线合成数据。"""
+
 from pathlib import Path
 
 import pytest
@@ -41,7 +43,8 @@ def test_fallback_parses_fine_grained_json(fallback_template):
         '"scores":{"refund_after_sale":0.86,"complaint":0.10}}'
     )
 
-    result = RouterFallbackAdapter(llm, fallback_template).classify("餐洒了怎么退款")
+    # 具体团购券退款与独立投诉构成复合目标，不依赖旧外卖餐损语义。
+    result = RouterFallbackAdapter(llm, fallback_template).classify("申请团购券退款并投诉门店")
 
     assert result.intent == "refund_after_sale"
     assert result.confidence == 0.86
@@ -49,7 +52,7 @@ def test_fallback_parses_fine_grained_json(fallback_template):
     assert result.complexity_confidence == 0.91
     assert result.scores["complaint"] == 0.10
     assert "refund_after_sale" in llm.prompts[0]
-    assert "餐洒了怎么退款" in llm.prompts[0]
+    assert "申请团购券退款并投诉门店" in llm.prompts[0]
 
 
 @pytest.mark.parametrize(
@@ -72,8 +75,8 @@ def test_fallback_rejects_out_of_range_score(fallback_template):
     """候选分数超出概率范围时，不能生成可用的意图结果。"""
     content = (
         '{"is_composite":false,"complexity_confidence":0.95,'
-        '"intent":"order","confidence":0.90,'
-        '"scores":{"order":1.20,"faq":0.05}}'
+        '"intent":"group_buy_order","confidence":0.90,'
+        '"scores":{"group_buy_order":1.20,"faq":0.05}}'
     )
 
     with pytest.raises(InvalidFallbackOutput, match="分数"):
@@ -83,8 +86,8 @@ def test_fallback_rejects_out_of_range_score(fallback_template):
 def test_fallback_rejects_missing_complexity_fields(fallback_template):
     """第三层缺少复合状态时不能只返回单意图结果。"""
     content = (
-        '{"intent":"order","confidence":0.90,'
-        '"scores":{"order":0.90,"faq":0.05}}'
+        '{"intent":"group_buy_order","confidence":0.90,'
+        '"scores":{"group_buy_order":0.90,"faq":0.05}}'
     )
 
     with pytest.raises(InvalidFallbackOutput, match="is_composite"):

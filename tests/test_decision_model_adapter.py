@@ -1,3 +1,8 @@
+"""验证当前团购意图契约的离线回归，依赖真实模块与受控外部替身。
+
+本次将现行测试输入迁移到团购标签；历史实验脚本和结果保持原版本，不能横向混比。
+"""
+
 from pathlib import Path
 
 import pytest
@@ -54,7 +59,7 @@ def test_adapter_reads_choice_answer_attributes(intent_template):
             FakeChoiceAnswer(
                 choice="coupon",
                 confidence=0.88,
-                probabilities={"coupon": 0.88, "faq": 0.07, "order": 0.05},
+                probabilities={"coupon": 0.88, "faq": 0.07, "group_buy_order": 0.05},
             )
         )
     )
@@ -77,9 +82,9 @@ def test_adapter_returns_composite_flag_from_named_noul(intent_template):
     client = FakeTypeSafeClient(
         FakeTypeSafeResult(
             FakeChoiceAnswer(
-                choice="restaurant_recommendation",
+                choice="store_recommendation",
                 confidence=0.91,
-                probabilities={"restaurant_recommendation": 0.91, "review_query": 0.05},
+                probabilities={"store_recommendation": 0.91, "review_query": 0.05},
             ),
             complexity=0.87,
         )
@@ -118,7 +123,7 @@ def test_adapter_rejects_unknown_intent(intent_template):
 def test_adapter_rejects_missing_probability_map(intent_template):
     """缺少候选分数时无法计算分差，必须作为非法模型输出处理。"""
     client = FakeTypeSafeClient(
-        FakeTypeSafeResult(FakeChoiceAnswer("order", 0.90, None))
+        FakeTypeSafeResult(FakeChoiceAnswer("group_buy_order", 0.90, None))
     )
 
     with pytest.raises(InvalidModelOutput, match="probabilities"):
@@ -129,7 +134,7 @@ def test_adapter_rejects_missing_complexity_result(intent_template):
     """缺少复杂度命名结果时必须回退，避免复合请求被错误当成单意图。"""
     client = FakeTypeSafeClient(
         FakeTypeSafeResult(
-            FakeChoiceAnswer("order", 0.90, {"order": 0.90}),
+            FakeChoiceAnswer("group_buy_order", 0.90, {"group_buy_order": 0.90}),
         )
     )
     del client.result.nouls["is_composite"]

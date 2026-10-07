@@ -1,0 +1,172 @@
+{
+  "tree": "8e2b3d0b73334bc2cad409de5ab09b72375bfd06",
+  "files": [
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt",
+    "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt",
+    "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt",
+    "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/auth/SessionTokenInvalidationTest.kt",
+    "android-app/app/src/test/java/com/fandazi/app/feature/search/MerchantNavigationPagesTest.kt",
+    "maestro/advanced-15-tab-navigation.yaml",
+    "maestro/advanced-15-tab-purchase-return.yaml",
+    "scripts/Serve-AdvancedNavigationFixtures.py"
+  ],
+  "sources": {
+    "android-app/app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt": "8364112f239406eb60ce9915ae6cfc30758bc226a1e29c978faa231195900112",
+    "android-app/app/src/main/java/com/fandazi/app/MainActivity.kt": "9d08631e6c951483efd71a1ccc866707592143f44ae545629c1885d468e16a61",
+    "android-app/app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt": "9fd1adcbc37a6a394709a37f640812c76c44247a9b5506fc10d79438752397c1",
+    "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt": "68b68fc5aea47f56008ddfbb4438c8596cad4adf37f951c796aedbcb22f5a093",
+    "android-app/app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt": "7efb3baef4223cbedd4dc20c50288f2fcd0895be1ca2e3207757207158e1b93d",
+    "android-app/app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt": "8cc71b2d46fc0ceb3767dc97be8a689718066c483efc859795a7ba7c1e8bfd99",
+    "android-app/app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt": "4cba877871d686a9c3cd5d225f55118c0c12ebe7e26bd87140b61b06842417c6",
+    "android-app/app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt": "ae45a63ea53441925219be4149ac28a7cfa7bda8bfb1a99efc21f9005963f914",
+    "android-app/app/src/test/java/com/fandazi/app/feature/auth/SessionTokenInvalidationTest.kt": "f894400c0af825a14bb9519ae59a41cc0f6e1f0ebc424e96efc2368cbb8e42f0",
+    "android-app/app/src/test/java/com/fandazi/app/feature/search/MerchantNavigationPagesTest.kt": "db9e73a4403be863cc3ff92b1973167d3ed80b1164bec903adde9130aa10dbce",
+    "maestro/advanced-15-tab-navigation.yaml": "44ab47434bccd98412adf7901b37000595d3e673b29da760de57daf60b3ee46e",
+    "maestro/advanced-15-tab-purchase-return.yaml": "957ffd0054e3dfb91ff300f760ff22e3886db8523057b6a34f98398d71fad377",
+    "scripts/Serve-AdvancedNavigationFixtures.py": "55f5e126fbc9092edccab3069cdb0485d45108504fc015b78c0ae0e8920850d4"
+  },
+  "basis": {
+    "docs/superpowers/plans/2026-10-03-fandazi-advanced-features-implementation.md": "e463986c13364e23361c180f6d39d13e36f93ff426b4f4504c20b5db18c61ca0",
+    "docs/superpowers/specs/2026-10-03-fandazi-advanced-features-design.md": "abe74025daf393e63d9e3428d5ebe4b3cb469fa49e7ea767f1c6a3132f2d182c"
+  },
+  "androidTests": 48,
+  "androidSuites": 9,
+  "lintErrors": 0,
+  "lintWarnings": 657,
+  "apkSha256": "324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668",
+  "baseline": {
+    "exitCode": 0,
+    "passed": false,
+    "expectedFailure": true,
+    "apkSha256": "9ab58836f23f58ff0567c3b92009a00f726238c2b241879d259c9f22c0ce2aab",
+    "testApkSha256": "060e9fabbd3d5f008c5ca7a43ceebe3678ddb7527be22de955aa2b6ce1d86b97",
+    "rounds": 20,
+    "maxDepth": 81,
+    "maxLiveFragments": 1,
+    "uniqueHomeEntries": 21,
+    "publicRepositoryReads": 21,
+    "orderRepositoryReads": 20,
+    "pssPointRangeKb": [
+      118618,
+      142371
+    ],
+    "asr": "未运行"
+  },
+  "device": {
+    "exitCode": 0,
+    "passed": true,
+    "expectedFailure": false,
+    "apkSha256": "324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668",
+    "testApkSha256": "060e9fabbd3d5f008c5ca7a43ceebe3678ddb7527be22de955aa2b6ce1d86b97",
+    "rounds": 20,
+    "maxDepth": 1,
+    "maxLiveFragments": 1,
+    "uniqueHomeEntries": 1,
+    "publicRepositoryReads": 1,
+    "orderRepositoryReads": 20,
+    "pssPointRangeKb": [
+      121247,
+      148790
+    ],
+    "asr": "未运行"
+  },
+  "ui": {
+    "submit-r1": {
+      "apkSha256": "324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668",
+      "stages": {
+        "guest": {
+          "exitCode": 0
+        },
+        "guest-return": {
+          "exitCode": 0
+        },
+        "rounds": {
+          "exitCode": 0
+        },
+        "public-prepare": {
+          "exitCode": 0
+        },
+        "public-return": {
+          "exitCode": 0
+        },
+        "qualification": {
+          "exitCode": 0
+        },
+        "inject-401": {
+          "exitCode": 0
+        },
+        "401-return": {
+          "exitCode": 0
+        },
+        "account-change": {
+          "exitCode": 0
+        }
+      },
+      "asr": "未运行",
+      "scope": "同一精确树APK七阶段通过及ADB启动超时后的两阶段实际复验",
+      "reuseProof": "旧阶段仅ADB连接启动失败，未执行第八UI动作；源码/配置/设备/服务不变，复验保持原应用PID；首次失败仍在ui-submit-r1/401-return",
+      "origin": {
+        "guest": "ui-submit-r1/guest",
+        "guest-return": "ui-submit-r1/guest-return",
+        "rounds": "ui-submit-r1/rounds",
+        "public-prepare": "ui-submit-r1/public-prepare",
+        "public-return": "ui-submit-r1/public-return",
+        "qualification": "ui-submit-r1/qualification",
+        "inject-401": "ui-submit-r1/inject-401",
+        "401-return": "ui-submit-r1-tail/401-return",
+        "account-change": "ui-submit-r1-tail/account-change"
+      }
+    },
+    "submit-r1-purchase": {
+      "apkSha256": "324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668",
+      "stages": {
+        "purchase": {
+          "exitCode": 0
+        }
+      },
+      "asr": "未运行",
+      "scope": "实际隔离Spring与明确公开规模/401夹具分别记录"
+    }
+  },
+  "visualReview": "主Agent实际逐屏核对",
+  "visualEvidence": {
+    "reviewedByMainAgent": true,
+    "apkSha256": "324bea8276283a88f9faf35abd41d830f1348cd0c158bd7a5f47bba6e0a96668",
+    "screenshots": 20,
+    "sheets": [
+      "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-8-stage\\visual-final\\sheet-01.png",
+      "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-8-stage\\visual-final\\sheet-02.png",
+      "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-8-stage\\visual-final\\sheet-03.png",
+      "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-8-stage\\visual-final\\sheet-04.png",
+      "D:\\project\\-Demo-master\\.runtime\\advanced\\task15-8-stage\\visual-final\\sheet-05.png"
+    ],
+    "manifestSha256": "92981a3246c35739c4e476e011f0ac3552a9c7dad2442c94dbad093cc273d241",
+    "figmaFile": "FxsWKGs10z7BL1MhFAOqFN",
+    "references": [
+      "63:2",
+      "63:88",
+      "31:2",
+      "29:82",
+      "56:2",
+      "56:318"
+    ],
+    "observations": [
+      "主Agent实际查看全部五张合成表中的20屏，首页/搜索/订单/认证/聊天/购买返回的根页面与底栏选中一致，无新增遮挡/不可点击结构。",
+      "公开500行故意为HTTP合成测试而缺图，真实目录/订单/模拟付款使用实际Spring事实及Task13真实照片；不把规模夹具当演示数据交付。",
+      "搜索查询与第20行相同位置恢复；旧订单401/退出页面无旧私人内容，重新登录/新账号返回新根。",
+      "确认/付款/结果58元与实际整数分5800一致，1张实际券，订单返回为已付款；系统返回无旧支付确认。",
+      "既有动态数据与Figma样例不同，UI15H沿登录引导骨架，游客未发消息不制造样例聊天；Task14输入仅保留外观，本轮不验语音。"
+    ],
+    "result": "本Task导航受影响结构/返回/账号/点击通过，既有细微尺寸观察不改变原标准"
+  },
+  "backend": "完整树/backend/data/contracts/compose未变，复用15.7冻结部署及18项测试，当前实际API另验",
+  "originalStaged": "两项认证依赖明确吸收，其他三项保持",
+  "performance": "x86_64单批点样本；正式arm64三批/≥20%/≤5%未运行，无法确认",
+  "asr": "本轮所有运行验收未运行",
+  "commit": "9fd242b9a6a32ff4033feb9b123422138cf3787d"
+}

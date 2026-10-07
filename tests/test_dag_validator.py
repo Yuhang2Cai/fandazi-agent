@@ -25,7 +25,7 @@ def _task(
     """构造测试任务，集中保持所有测试计划使用同一默认值。"""
     return DAGTask(
         task_id=task_id,
-        intent="restaurant_recommendation",
+        intent="store_recommendation",
         tool=tool,
         arguments=arguments or {},
         depends_on=depends_on,

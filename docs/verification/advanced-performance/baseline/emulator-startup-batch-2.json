@@ -1,0 +1,243 @@
+{
+  "referenceOnly": true,
+  "batch": 2,
+  "sourceTree": "a1c1e50ce69e28b360ea986bbf1ddf2079517f36",
+  "targetApkSha256": "1755248de86ff7ec58bade240e98c0c828e8abf39bedd1645cba93677aa618cb",
+  "context": {
+    "build": {
+      "brand": "google",
+      "device": "emu64xa",
+      "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:16/BP41.250916.009.A1/14246511:user/release-keys",
+      "id": "BP41.250916.009.A1",
+      "model": "sdk_gphone64_x86_64",
+      "type": "user",
+      "version": {
+        "codename": "REL",
+        "sdk": 36
+      }
+    },
+    "cpuCoreCount": 4,
+    "cpuLocked": false,
+    "cpuMaxFreqHz": 2000,
+    "memTotalBytes": 2061959168,
+    "sustainedPerformanceModeEnabled": false,
+    "artMainlineVersion": 361153120,
+    "osCodenameAbbreviated": "B",
+    "compilationMode": "run-from-apk"
+  },
+  "benchmark": {
+    "name": "coldStartup",
+    "params": {},
+    "className": "com.fandazi.app.benchmark.FandaziJourneyBenchmark",
+    "totalRunTimeNs": 44081504000,
+    "metrics": {
+      "frameCount": {
+        "minimum": 3.0,
+        "maximum": 3.0,
+        "median": 3.0,
+        "runs": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ]
+      },
+      "timeToInitialDisplayMs": {
+        "minimum": 903.3603,
+        "maximum": 1090.8903,
+        "median": 967.1246,
+        "runs": [
+          1074.6201,
+          932.8217,
+          915.5027,
+          1090.8903,
+          903.3603,
+          981.5554,
+          952.6938,
+          986.1961,
+          983.2644,
+          924.3556
+        ]
+      }
+    },
+    "sampledMetrics": {
+      "frameDurationCpuMs": {
+        "P50": 28.94815,
+        "P90": 233.93504,
+        "P95": 242.41874499999994,
+        "P99": 260.65384900000004,
+        "runs": [
+          [
+            265.2799,
+            14.5182,
+            43.1717
+          ],
+          [
+            223.0306,
+            9.1489,
+            25.9449
+          ],
+          [
+            223.2547,
+            10.5346,
+            29.4405
+          ],
+          [
+            233.9307,
+            8.4179,
+            28.4558
+          ],
+          [
+            223.8681,
+            10.0558,
+            35.6355
+          ],
+          [
+            229.3487,
+            10.0411,
+            28.3039
+          ],
+          [
+            233.9741,
+            9.4715,
+            39.1688
+          ],
+          [
+            249.328,
+            7.9661,
+            28.2981
+          ],
+          [
+            199.0618,
+            8.1646,
+            25.5354
+          ],
+          [
+            230.2697,
+            8.1069,
+            32.0126
+          ]
+        ]
+      },
+      "frameOverrunMs": {
+        "P50": 211.250495,
+        "P90": 237.34247400000004,
+        "P95": 244.128177,
+        "P99": 271.06717658,
+        "runs": [
+          [
+            280.947244,
+            246.878046,
+            28.552424
+          ],
+          [
+            217.331285,
+            210.693952,
+            15.622808
+          ],
+          [
+            232.99371,
+            211.807038,
+            16.804748
+          ],
+          [
+            220.139283,
+            212.888471,
+            27.52826
+          ],
+          [
+            226.06309,
+            203.859258,
+            21.772002
+          ],
+          [
+            214.05507,
+            208.248104,
+            28.636848
+          ],
+          [
+            226.910872,
+            220.410706,
+            24.791784
+          ],
+          [
+            236.961946,
+            229.11208,
+            26.685158
+          ],
+          [
+            201.042428,
+            177.221396,
+            20.174772
+          ],
+          [
+            240.767226,
+            216.715248,
+            19.112138
+          ]
+        ]
+      }
+    },
+    "warmupIterations": 0,
+    "repeatIterations": 10,
+    "thermalThrottleSleepSeconds": 0,
+    "profilerOutputs": [
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 0",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter000_2026-10-04-08-06-20.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 1",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter001_2026-10-04-08-06-24.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 2",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter002_2026-10-04-08-06-28.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 3",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter003_2026-10-04-08-06-33.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 4",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter004_2026-10-04-08-06-37.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 5",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter005_2026-10-04-08-06-42.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 6",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter006_2026-10-04-08-06-46.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 7",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter007_2026-10-04-08-06-50.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 8",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter008_2026-10-04-08-06-55.perfetto-trace"
+      },
+      {
+        "type": "PerfettoTrace",
+        "label": "Trace Iteration 9",
+        "filename": "FandaziJourneyBenchmark_coldStartup_iter009_2026-10-04-08-06-59.perfetto-trace"
+      }
+    ]
+  }
+}
