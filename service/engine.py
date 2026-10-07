@@ -88,6 +88,9 @@ class RunEngine:
                 if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
                     await self._finish(state, emit, "已取消本次操作", "cancelled")
                     return
+                # 暂停的退款先辨别新自由文本；问候结束旧任务，不能被补成原因或继续确认。
+                if await self._interrupt_refund_with_greeting(state, request, emit):
+                    return
                 # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
                 # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
                 if request.context.get("comparisonDeals"):
@@ -133,6 +136,35 @@ class RunEngine:
                 state.update(status="failed", uncertain=error.uncertain)
                 await self.save(state)
                 await emit("error", dict(code=error.code, message=str(error), retryable=error.retryable and not error.uncertain), "failed")
+
+    async def _interrupt_refund_with_greeting(self, state, request, emit):
+        """识别退款暂停期间的问候并取消旧任务；非问候保留原阶段，不填槽、不调用业务工具。"""
+        # 只覆盖单目标退款的三个等待点；已写入、终态和复合任务仍由各自原有约束处理。
+        if (state.get("intent") != "refund_after_sale" or state.get("isComposite")
+                or state.get("status") not in {"waiting_input", "waiting_confirmation"}
+                or state.get("phase") not in {"voucherId", "reason", "confirmation"}):
+            return False
+        # 精确候选选择与Spring已核验的确认是受控动作，不交分类器改变资源或授权语义。
+        if request.context.get("confirmationAccepted"):
+            return False
+        if state["phase"] == "voucherId" and self._selected_refund_voucher(state, request.query):
+            return False
+        await emit("progress", dict(stepId="resume_classify", label="正在理解补充信息", stepStatus="running"))
+        # 复用既有整句规则→分类模型→重型兜底，不另加子串或前缀问候识别。
+        decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id)
+        await emit("progress", dict(stepId="resume_classify", label="已理解补充信息", stepStatus="succeeded"))
+        if decision.intent != "greeting" or decision.is_composite:
+            return False
+        await emit("intent_decided", dict(intent=decision.intent, isComposite=False))
+        # cancelled让Spring结束activeRun，Android同时撤销旧候选/确认资格；旧run不能再恢复退款。
+        await self._finish(state, emit, "你好，我是饭搭子助手。\n已结束本次退款流程。", "cancelled")
+        return True
+
+    @staticmethod
+    def _selected_refund_voucher(state, query):
+        """只识别已保存候选的精确公开ID/按钮文案，供恢复分流和退款选券共用。"""
+        return next((row for row in state.get("choices", []) if query.strip() in {
+            row["publicId"], "选择团购券 " + row["publicId"], "选择团购券：" + row["publicId"]}), None)
 
     async def _call(self, state, request, emit, name, payload, label, task_id=None):
         """调用前后分别发送真实步骤状态，内部凭证只返回状态机，不穿透公开 tool_result。"""
@@ -226,8 +258,7 @@ class RunEngine:
         slots = state["slots"]
         if state["phase"] == "voucherId":
             choices = state["choices"]
-            selected = next((row for row in choices if request.query.strip() in {
-                row["publicId"], "选择团购券 " + row["publicId"], "选择团购券：" + row["publicId"]}), None)
+            selected = self._selected_refund_voucher(state, request.query)
             if selected:
                 slots["voucherId"] = selected["publicId"]
             else:

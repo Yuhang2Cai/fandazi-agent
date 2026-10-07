@@ -35,7 +35,7 @@ class Classifier:
         self.calls = []
 
     def decide(self, query, trace_id):
-        """提供三层编排器同样的输出属性；暂停恢复不应再次调用它。"""
+        """提供三层编排器同样的输出属性；退款自由文本恢复需再次辨别问候。"""
         self.calls.append(query)
         return ModelDecision(self.intent, 1.0, {self.intent: 1.0})
 
@@ -150,7 +150,7 @@ def test_refund_selection_reason_and_confirmation_are_separate_rounds():
     fourth = events(send(client, secret, "确认退款", confirmed=True))
     assert fourth[-1]["status"] == "succeeded"
     assert sum(call[0] == "request_refund" for call in tools.calls) == 1
-    assert classifier.calls == ["申请退款"]
+    assert classifier.calls == ["申请退款", "行程调整"]
     assert {event["runId"] for group in (first, second, third, fourth) for event in group} == {"fixture-run"}
     assert len({group[0]["traceId"] for group in (first, second, third, fourth)}) == 4
 

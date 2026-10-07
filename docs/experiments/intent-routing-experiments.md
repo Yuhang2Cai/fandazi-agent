@@ -1294,3 +1294,16 @@ R3 的真实平均延时等于逐请求总时间的均值。可用 `T规则 + T�
 前置提交：`2f38c10637dd3c10060174474244d3547427c16e`。文件范围仅为本节及对应文档验收报告；已有 AGENTS、UI 规格、Chroma 数据库和未跟踪文件均保留。本次只读取项目源码、配置、已有模型来源资料和官方公开文档，没有运行任何分类服务请求、下载权重、转换模型、安装 APK 或改变设备。
 
 设计的关键结论是：必须同时比较云端专用决策、端侧生成式千问、千问骨干专用决策及非千问多语言决策；MNN 转换完整性、完整双任务、固定风险下覆盖与完整链路延时是进入选型的必要证据。此结论是实验方法选择，不代表任何候选已经优于当前方案。E01 至 E10 全部未运行，准确率、耗时、体积、内存和能耗均尚无本实验实测值。
+
+## 退款恢复轮次问候分流回归（REFUND-GREETING-20261008）
+
+- 目的：修复退款等待选券、原因或确认时，新的问候被旧任务吞掉或写成退款原因。用户确认的规则为：结束旧退款流程，正常回应问候，后续消息不恢复旧退款。
+- 前置：Agent提交c55e5a3；Android进度展示修复fbe6baf。本轮只改RunEngine恢复分流及测试，不改意图分类规则、模型阈值、复合任务、Spring协议或Android业务逻辑。
+- 方法：暂停中的单目标退款自由文本重新经过原三层分类器；只有非复合greeting取消原run。精确候选和Spring可信确认绕过此分类；已有写入不确定、终态和显式取消约束优先。没有新增关键词、子串或前缀分类规则。
+- 输出：原协议run_completed/status=cancelled，文案为“你好，我是饭搭子助手。已结束本次退款流程。”；旧Android DTO维持COMPLETED并以nextAction=cancelled区分取消。真实网关验证下一次消息分配不同runId。
+- 失败基线：pytest tests/test_refund_greeting.py -q，修复前5失败、2通过；三个等待点及重建引擎均未重新识别问候，保留原失败记录。
+- 运行命令：python -m pytest tests/test_refund_greeting.py tests/test_agent_service_api.py tests/test_agent_service_reads.py tests/test_agent_service_dag.py tests/test_after_sale_workflow.py tests/test_purchase_workflow.py tests/test_compare_context.py tests/test_group_buying_read_tools.py -q。
+- 开发自测结果：58通过，退出0。新用例覆盖三个等待点、进程重建、含问候字样的真实退款原因、精确选券与可信确认、写入结果不确定；不是分类准确率评测或耗时对比。
+- 在线控制：本轮新建随机开发账号，经真实报价和模拟支付取得一张券；真实Spring18081及新Agent8091。三个阶段各验证问候取消、无工具调用、后续新run，券事实前后相同，未确认退款。API脚本及脱敏结果位于Android工作区.scratch/refund-greeting-ending/，凭据仅放私有忽略文件。
+- Android路径：maestro/refund-greeting-ending.yaml覆盖三个等待阶段及取消后的普通问候；共用flows/refund-greeting-send.yaml和flows/refund-greeting-phase.yaml。模拟器为独立emulator-5570，既有实验模拟器不变。实际执行和独立验收另行记录，不将本段开发自测替代独立验收结论。
+- 结论范围：普通退款补充信息多一次意图判别，以换取新问候不再被补槽消费；不宣称任意闲聊、其他业务意图切换或复合退款的中断设计已经完成。未改动千级规则人工审批状态。
