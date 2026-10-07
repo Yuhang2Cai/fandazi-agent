@@ -1,0 +1,2482 @@
+[
+  {
+    "path": "build.gradle.kts",
+    "sha256": "808052d985308fa8af1c006124b2d7fd06ecc599cc455dc542a916db03b4114f",
+    "bytes": 414
+  },
+  {
+    "path": "gradle.properties",
+    "sha256": "93e1660009205d8c22e7b7bb1a74455134331481ee14c92d4b2e30a23093cf54",
+    "bytes": 134
+  },
+  {
+    "path": "gradlew",
+    "sha256": "734b3879d3501dce471cf0522d3bcbafe76873d9fc5129345b67fb43bd15e933",
+    "bytes": 8752
+  },
+  {
+    "path": "gradlew.bat",
+    "sha256": "57931b17dd228e5c24dac90e815d0bf82477e831a4618dfab4136f5446b42a9f",
+    "bytes": 2966
+  },
+  {
+    "path": "local.properties",
+    "sha256": "7ccf06ecc55372b2dac72c448a1c7a331b0e51c98daa936f371682a381270aa9",
+    "bytes": 159
+  },
+  {
+    "path": "README.md",
+    "sha256": "b77cea8c076dd3287c97cc0b8f1edfebaf88cf69a17a3897b414b96d1cb5c304",
+    "bytes": 6073
+  },
+  {
+    "path": "settings.gradle.kts",
+    "sha256": "eb2a3fcba5109146064b7eb179231dbb3bf606b17d5efbf428da4353b516cb98",
+    "bytes": 1137
+  },
+  {
+    "path": "task-11-report.md",
+    "sha256": "67d0ad984fb16d7f4834d143811a3cec357d89e6d8b11d0d901ec1628e2b4f5d",
+    "bytes": 4769
+  },
+  {
+    "path": "app/build.gradle.kts",
+    "sha256": "06e4b572880734cb10bbda1ca6b65889010e66bb52f424d550e7460a16b71841",
+    "bytes": 7160
+  },
+  {
+    "path": "app/proguard-rules.pro",
+    "sha256": "83565f3ba517522c6593ccdef5b630b2a83c78652485b3d44d611e58cdca15e8",
+    "bytes": 67
+  },
+  {
+    "path": "benchmark/build.gradle.kts",
+    "sha256": "61ff8806f457db42f4dbd532318dac12f175e493229c8f0839e8d94bf45f9e60",
+    "bytes": 1395
+  },
+  {
+    "path": "app/libs/sherpa-onnx-1.12.39.aar",
+    "sha256": "d228a731ec3125170c962e2d52ad3fe012f3616e5047a87e2743d851d69c176d",
+    "bytes": 56469869
+  },
+  {
+    "path": "app/schemas/com.fandazi.app.core.cache.CatalogDatabase/1.json",
+    "sha256": "6b8c501cc42c7077986d3e014ab91f77f4f3f9b1b95410979fddf9d0f94a4eb9",
+    "bytes": 3998
+  },
+  {
+    "path": "app/src/benchmark/AndroidManifest.xml",
+    "sha256": "15df2deb6536b649f48422c8db8911ec57c0b8f9a2a840c4f5166a28a9b45f82",
+    "bytes": 824
+  },
+  {
+    "path": "app/src/debug/AndroidManifest.xml",
+    "sha256": "50d3952ade7ead0dbe802c48634e63b533705c10026cddb718c07f99948df697",
+    "bytes": 177
+  },
+  {
+    "path": "app/src/main/AndroidManifest.xml",
+    "sha256": "936a60ec0fa46fecb4ed08871df07bcc40cdff1693ae6743cf2d57bb886ee17b",
+    "bytes": 1555
+  },
+  {
+    "path": "app/src/androidTest/assets/catalog-cache/tomato-egg-noodles-aaec774a72d9.jpg",
+    "sha256": "32521b4243e9cae1b087c325d8c19fe900363879bc0608c89940ab45e4794406",
+    "bytes": 33456
+  },
+  {
+    "path": "app/src/androidTest/assets/catalog-cache/vegetable-rice-de2d10fae70e.jpg",
+    "sha256": "b182b10400e6d31cd0202590f1b951801e731bda179f028ca42b9d98905e0f5f",
+    "bytes": 28117
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheDatabaseTest.kt",
+    "sha256": "ff8937e963dac01c2b0ece8132040bdf0ebbde9a8b88e5f3c2c0117b04050e95",
+    "bytes": 4243
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/core/cache/CatalogCacheScenarioTest.kt",
+    "sha256": "f34064b82ec7b7980a846204f67367ba0f050f5b8e3eaad16621ae48561dc1ac",
+    "bytes": 9674
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/core/image/CatalogImageCacheTest.kt",
+    "sha256": "7699aa0b1fe042f13c1b22d383edf6b684a2faf8ec3e7b63e488049c7ff2b1c9",
+    "bytes": 14378
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt",
+    "sha256": "8364112f239406eb60ce9915ae6cfc30758bc226a1e29c978faa231195900112",
+    "bytes": 6882
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/core/speech/SherpaOfflineRecognitionTest.kt",
+    "sha256": "d67fc7e2c6f5a607d0700e6ef9ef4c73d4e0f6e905d9ebf1d5279f6d93045010",
+    "bytes": 2361
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRecyclingTest.kt",
+    "sha256": "7ca78b5ed221ea1c2b3a958976762bf6dc7515bec6564711040cd9cf45fdb794",
+    "bytes": 10520
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/agent/AgentChatRenderingDeviceTest.kt",
+    "sha256": "cd5ccdc1912cf05a1a74f221a823529447c9dbbebef1ff98373d933cddc3a999",
+    "bytes": 15612
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt",
+    "sha256": "f3c8be42fd1be1665fc22f515730e008b57910ebb9ff60843c0ed9d86cacb037",
+    "bytes": 9777
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/agent/AgentSavedStateBaselineTest.kt",
+    "sha256": "5b04f2bfb364028867c5f839ecbb16fa768735b4cf61fc92f6a2e72fffabfc64",
+    "bytes": 6918
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/deal/DealDetailLoadingDeviceTest.kt",
+    "sha256": "7a04b4e1a54090b088c3a61ea3f596d43c6828c4c042ef47aa35c430167023d8",
+    "bytes": 6330
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/store/BusinessListRecyclingTest.kt",
+    "sha256": "420aa5bb04c9a98a37c10ca2d1aa60cf2bef9a0c859d912cabed10aab8fceb5e",
+    "bytes": 17826
+  },
+  {
+    "path": "app/src/androidTest/java/com/fandazi/app/feature/store/RepositoryParsingDeviceTest.kt",
+    "sha256": "d7c0dc8d1f3143da01f8d04deaf6baa76db9d853456dd6601782c08cbe54119d",
+    "bytes": 5532
+  },
+  {
+    "path": "app/src/main/assets/sherpa-onnx/sherpa-onnx-paraformer-zh-small-2024-03-09/sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx",
+    "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+    "bytes": 81828675
+  },
+  {
+    "path": "app/src/main/assets/sherpa-onnx/sherpa-onnx-paraformer-zh-small-2024-03-09/sherpa-onnx-paraformer-zh-small-2024-03-09/tokens.txt",
+    "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa",
+    "bytes": 75352
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/FandaziApplication.kt",
+    "sha256": "9923a9763f47a4ea314f9aa4f69ba81c07f1ec9fd68a8a51092a58a5ecc1c4b4",
+    "bytes": 6294
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/MainActivity.kt",
+    "sha256": "99456d5ee33e92e025a557ad600c4e8866c2986c417f91a03ecd26303575f73c",
+    "bytes": 20345
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogCacheBanner.kt",
+    "sha256": "3b19509e1bd29273cf9ef783cfc85be15525388a369a17170b45577c80086331",
+    "bytes": 5373
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogCacheDao.kt",
+    "sha256": "e0ec4b37ff337c6b67fd9cd936857cee1ac57eedd2ae41869d356699600ca12d",
+    "bytes": 1999
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogCacheEngine.kt",
+    "sha256": "7f2183c3139b631a71103a6ba87e4d44e734a3b356b71860e95d51f873969c91",
+    "bytes": 4964
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogCachePolicy.kt",
+    "sha256": "d2fb56633fdac0925eb653cc86dcf6bc44746274ca8f5e3c677deca4d8acb8ed",
+    "bytes": 2300
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogCacheStore.kt",
+    "sha256": "0f4123decb3330d7430d016a0ae63d649659c6f3acc82c64df969f9b6d2555e6",
+    "bytes": 1949
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogDatabase.kt",
+    "sha256": "0a1d655f466514748dd6d1e38b9db7fabee9a4706326762f6b7e55191b84b9ad",
+    "bytes": 2591
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt",
+    "sha256": "dbb824b0e1186bb697ad9036270a1e2d329b81cf278bb31d784c80fb0bd52118",
+    "bytes": 1545
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogRead.kt",
+    "sha256": "b2de66b66ba81a5e1e94c70a25d1c7aef05a2744dfaa8bd0f740355915383733",
+    "bytes": 2102
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogRecoveryRefresh.kt",
+    "sha256": "cb440115403ca1d5573abc2bf31562b1c83e73b6a07dcdbc93ad40636bb8ad1c",
+    "bytes": 4195
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogSources.kt",
+    "sha256": "1a09e7e6b4419041150a070fcd78d46aff4812494fc1fc7ee55e6ce48b1e2f3b",
+    "bytes": 2154
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecs.kt",
+    "sha256": "f6c37cd56f3e24050047c9b4a7da5298e4e5585867b0988ab42e0873627d019b",
+    "bytes": 5243
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+    "sha256": "f243b1f3407856d135f247d19783f4fdd0a21bb88d95ab8be8bd6030ffc6bbc5",
+    "bytes": 7668
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/CatalogImageMetadataRefresh.kt",
+    "sha256": "2f00ce72c4c5efea531fedd665430c390e148f4e2724d3c789433f57bc4a6797",
+    "bytes": 5218
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/CatalogImageRequestPolicy.kt",
+    "sha256": "45f9a6ca09de54764565329363b40b6a6dc369c17c5d8758c215d65ef186a3b9",
+    "bytes": 2961
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/CatalogImageUrls.kt",
+    "sha256": "b71f770f511ff692951282d09ff44791903c3b758412f7f739dac0587b6719e9",
+    "bytes": 3488
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/ImageLoader.kt",
+    "sha256": "db696e82ce50ce5cf742ef3c4d1be48a621f3fff85fe3ddb9ff651a12d4bed5d",
+    "bytes": 1775
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/navigation/RegisteredBusinessRoute.kt",
+    "sha256": "1e539041fe08bc51edede11bcc154d0d55e6a4ec29303e9f964837379c6eede8",
+    "bytes": 1474
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/navigation/SessionRouteCoordinator.kt",
+    "sha256": "a8dbb11bfc4f225741c0411519c6a367288cb7ff1843c09e37201096c45d31e0",
+    "bytes": 649
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/navigation/TopLevelNavigator.kt",
+    "sha256": "ce8c61659e78706ca87256ab583ab2b6791ebd38b343f182c775e67dcc97571e",
+    "bytes": 5628
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/network/ApiClient.kt",
+    "sha256": "1d6d4b5335b6d8b8f2cd19e7c1de142cd0a1cc0bddc955ccc947b640a6193530",
+    "bytes": 5526
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/network/CoroutineCallExecutor.kt",
+    "sha256": "44ed482573d7575266968dbaf47479509612a8f13adf013a3af5277d1f06179d",
+    "bytes": 5347
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/network/OfflineWriteInterceptor.kt",
+    "sha256": "6e5237bf5616a44a9e5e1f0864e43658b2d53f74c9307b67561f846c3d78d769",
+    "bytes": 1149
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/network/SessionRenewalInterceptor.kt",
+    "sha256": "b643a884664360db3cb7a497bd41de300d3cfb75b16984a04158e8c4fd2fdc4b",
+    "bytes": 2966
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/speech/AsrInputPolicy.kt",
+    "sha256": "8faa96c085e62ce752d3225af43c877639283a1aaf66f7c368c9378d196723fa",
+    "bytes": 5592
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/speech/LocalAudioRecorder.kt",
+    "sha256": "a93ee8caceeecac7a5391eec7550a2ff2de61a4f29afe84f1d70f3257bc371ba",
+    "bytes": 5235
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/speech/SherpaOnnxSpeechRecognizer.kt",
+    "sha256": "cc13ee6d49e27695a244dfc4312d8922f71c92e96b3abd9ec5e8fb92ec4ea921",
+    "bytes": 13738
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/time/BusinessDisplay.kt",
+    "sha256": "e82e12864f34fdbab0542518118ced512f4a31ed857ac8ba34593a2dea1f91aa",
+    "bytes": 1209
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentCardRenderer.kt",
+    "sha256": "bda63612d936c4550897b3b5a709b3ec6ed3835ed3dd627b8f5522f413d57d85",
+    "bytes": 21904
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentCardViewHolder.kt",
+    "sha256": "66b056a02c9533f7786adab510dba8272c7395b5c3b43bffc26d8b1c0cb90339",
+    "bytes": 14586
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentChatFragment.kt",
+    "sha256": "7618843b8de8523b15c8a0d3defec7857297cd9c0689b907202e9bfec6f572a2",
+    "bytes": 16363
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentEntryPoint.kt",
+    "sha256": "9e35f041be2290760dae21c13713d4901ba6380a072fa1c1956021716b941195",
+    "bytes": 740
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentEventIdentityIndex.kt",
+    "sha256": "0f2b2986161ae7e2167164f7112f4a22cd40a003e27a3b242ae5a7229b2985ac",
+    "bytes": 1897
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentFloatingButtonPolicy.kt",
+    "sha256": "54f4c8ac99e3e614a926af86fc2ee5eca8d74888694e7bb8dbda043b80146a01",
+    "bytes": 504
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentGuideViewHolder.kt",
+    "sha256": "29b20479539cfe7683da910d102e24dea5443d85d6088cff634051360932f976",
+    "bytes": 3832
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentHistoryRecovery.kt",
+    "sha256": "236d689898a91d17f3a55387f0064b963520368ca49720409c9e12e2c28a6b0d",
+    "bytes": 5910
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentMessageAdapter.kt",
+    "sha256": "567d425f4cb64463ecd379c90cd7bfffe183d908e178dfabae8a9e12f7fee039",
+    "bytes": 5761
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentMessageViewHolder.kt",
+    "sha256": "31ebb76c7c6a4bdf527ec4174355d40e451eae65eec0fc7e6e12334c798bce4e",
+    "bytes": 4521
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentModels.kt",
+    "sha256": "aeb57784a0c0e319ed9915e6dece78a5585948436a29f3802c58fbad090d39d3",
+    "bytes": 8400
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentNavigationPolicy.kt",
+    "sha256": "7e75852429ddfeaed1b2f03b4c53f562480d9f9382eabcd890c38111bac4296d",
+    "bytes": 1022
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentProgressPresentation.kt",
+    "sha256": "2683895ceb3481ce8cf509bab0108160ca4c048a42638659281ac5caaed27cce",
+    "bytes": 1337
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentProgressViewHolder.kt",
+    "sha256": "5be772ba38396a6d94debcd1caad19cb86bf7ab435f522933150fca6e8afaec8",
+    "bytes": 3128
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentPublicCards.kt",
+    "sha256": "9c7a6cfa1cd65ca1eecd0dcbb637ba76e476a221f01f03b382795e71a149d363",
+    "bytes": 4015
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentRenderRows.kt",
+    "sha256": "cb05e642b99aab4009abf071d49d748a4f316e4e44bf446f9556cc6c9c55d68d",
+    "bytes": 7764
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentRepository.kt",
+    "sha256": "ac9197e8ef20784c00b5f1978c5dde5c3af5b97e2835a12186df90c89f99134d",
+    "bytes": 23114
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentSendFocus.kt",
+    "sha256": "17f5e59084cab6411036ba5ebdd285ae195b9c3d404f63945b6f1d6a3c2294a6",
+    "bytes": 1223
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentSheetFragment.kt",
+    "sha256": "323a32457753fe4e5558d45e315bc0976ba887adbb4c45e72cb06ad2a9006a94",
+    "bytes": 17994
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentStateCheckpoint.kt",
+    "sha256": "f8fad21de6869bf415aed783a58a9ef84b99ccdef94af6501f2dd74d41ebd774",
+    "bytes": 2242
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentViewModel.kt",
+    "sha256": "46a32ce4a6c717fd446ab3a327a88d8e4cf3a2ef91813da56a8f7b75cb73621f",
+    "bytes": 39630
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputController.kt",
+    "sha256": "5d08cfda8fe7a967286c2d8b64b98ff4033b81c6edd3ce0bab16fd34477bfbb4",
+    "bytes": 16871
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModel.kt",
+    "sha256": "cfe8710e17239768e7e6fe119ad0c133d80e0e5e2f0fc8cf77195fdb7bb2dd82",
+    "bytes": 13210
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelFactory.kt",
+    "sha256": "358399c28d31a70007c3df8de36e2deebd94ec238751a2ebcd3dab5db9d584b6",
+    "bytes": 1418
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/AuthFormProcessor.kt",
+    "sha256": "323039ed96384f31367a4e1033c70b2516f1e6fa49b517e7526a8f1b3c96a458",
+    "bytes": 7168
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/AuthFragment.kt",
+    "sha256": "4cdb5b69f8be6d4da9cfbf72a59ea5284964be0fbf24bd200cd04d01a99f2ed4",
+    "bytes": 8288
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/AuthGatewayImpl.kt",
+    "sha256": "cfb66ede62afaa190fc31771c9b458ab45a8a63b857ca154974136d72b3d9978",
+    "bytes": 2909
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/AuthModels.kt",
+    "sha256": "e07ad065945e187e8345969b273331c0487c5ffce0b4d1419f13ce7b97474c01",
+    "bytes": 4739
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/AuthViewModel.kt",
+    "sha256": "3c82ed888450fcb0d2bb18c126254737815c5760a38cc2c253d549c0417ad851",
+    "bytes": 1891
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/EncryptedSessionStorage.kt",
+    "sha256": "875704db117fef3c7a1ae611e5c21da939fa561eb453a0ba5927d8f2d430c1fc",
+    "bytes": 4756
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/auth/SessionRepository.kt",
+    "sha256": "f8642aab5e17c691135991008a31a7f62f1604ff1eef0224648544b2ae8e1e12",
+    "bytes": 12939
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt",
+    "sha256": "c8792fa3e105b37f95eb501e892ec9963df2df00b911e6499b53a48b1a70aebf",
+    "bytes": 3748
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareChoiceAdapter.kt",
+    "sha256": "df9adec9514c765091409b14493164cb1d346199cc836af2b5899dece4c1a1a1",
+    "bytes": 3907
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/ComparePurchaseFragment.kt",
+    "sha256": "451972c7c314d9024d9ea3ef95cb06bc35263a6e57653e725107e5a013b9fb6a",
+    "bytes": 2763
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareQuestionFragment.kt",
+    "sha256": "237a1ed7c164610077205d368448ef01a59a1358ef672a000ec7b50589f8945c",
+    "bytes": 4779
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareSelection.kt",
+    "sha256": "9e7efc779fc8a19f4a4418df2ec4cf953c23c6e375e1a7cce467500c9a86f9cf",
+    "bytes": 2035
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareSelectionFragment.kt",
+    "sha256": "950adb446cdb2665e1932c5b5799e8fe1fd647348e88d206073e804ccb444f01",
+    "bytes": 3689
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/CompareUi.kt",
+    "sha256": "c331168e38d9538f8bc06a09fd700c164c636d066b2f6806076bb8a0665fa20e",
+    "bytes": 1458
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/DealCompareFragment.kt",
+    "sha256": "b7be1fca87afa2ebdaa04e151a5d6d68277087ef5ce88e249e08e1287c36d95f",
+    "bytes": 10440
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/DealComparePresentation.kt",
+    "sha256": "b160bbb705165dca192933e5547b14eaea9cd98b36b7fecb99bccb7a0b017c2c",
+    "bytes": 1600
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/DealCompareRepository.kt",
+    "sha256": "1e620da13b45243110086ffeaf4446e4b47416a67f997905cc8beda50aca430d",
+    "bytes": 3168
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/compare/DealCompareViewModel.kt",
+    "sha256": "cd0107f44f9a6ff1f54442d8c616b58626f136be1d95c5535ce78389182d3d07",
+    "bytes": 5962
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/CachedGroupBuyingRepository.kt",
+    "sha256": "0915cc86027923ba39c24396ca742169801241d0c48f6593dc24489f7ca8ec4b",
+    "bytes": 1391
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/DealDetailFragment.kt",
+    "sha256": "4fa0078fd6c76e799a5fb9f892fecd58aebf65ee526755b6bc99b25df30af906",
+    "bytes": 17301
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/DealDetailLoadState.kt",
+    "sha256": "3b631af998a61af272756faa1d0edff226be894d0964bd763d6ea00b5adc0639",
+    "bytes": 2990
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/DealDetailViewModel.kt",
+    "sha256": "04ed359e47e5fdee5cb9d594fda80d13e2be4d2807e321fa5bbffe8166e1deb9",
+    "bytes": 7454
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingModels.kt",
+    "sha256": "cc039481607c60cd519f99bfbf6af8f8dfe40abe1eeef67dfbea3eca845cb3dd",
+    "bytes": 1738
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/deal/GroupBuyingRepository.kt",
+    "sha256": "76fc0ad47c58e65bdfd2ddb53996ad7a6e94b1c4ae50e271839cb1a4fdfb9610",
+    "bytes": 9270
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/home/CatalogControls.kt",
+    "sha256": "c956b69766dc0945223597a855349d02aea86db06a25aadadc2bd0284eaab48f",
+    "bytes": 6901
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/home/CatalogViewModel.kt",
+    "sha256": "a1cc4c57b5e1aba0a135527a9c56798692ec1e5c029f6f929b5581a6b63cd2b7",
+    "bytes": 5216
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/home/HomeFragment.kt",
+    "sha256": "1a490dafb81d6ad8a8d6a2c205f353065f51c9d3ba03d600dc4d1d3cde722f00",
+    "bytes": 7193
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/home/HomePresentationState.kt",
+    "sha256": "99c5fdec2b3db666209e8965fc72cbbd0edc69f4438fbe771c3b39737bdad2b9",
+    "bytes": 1210
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/home/HomeSortPolicy.kt",
+    "sha256": "8ccd3210de33462bb87b57013f4aa8c94c7674670d5cbaf6cd3f6ffcb705a81a",
+    "bytes": 517
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/memory/MemoryFragment.kt",
+    "sha256": "869f721445759d4fb9a747e2641fae375ff8f9b8c7170b0fc2e74b0745623515",
+    "bytes": 8699
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/memory/MemoryRepository.kt",
+    "sha256": "1909d4fce79ce81e7ea731f8aab6f289b75a751f8be6355692430669c8114495",
+    "bytes": 2163
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/merchant/DishOptionsBottomSheet.kt",
+    "sha256": "06471e7ad106de05f2871923bda8f274a86c163ae44830192295cf3b51438594",
+    "bytes": 5662
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/merchant/MerchantFeedViewModel.kt",
+    "sha256": "d5417d935fbb07eea32d822de8be56c3a3d74a7cfb583bc81c07487635022a2d",
+    "bytes": 4705
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/merchant/MerchantFragment.kt",
+    "sha256": "9a30b18b1af2df5d008256a235ea687993dc34d0325cdf718d4977666d84c687",
+    "bytes": 7631
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/merchant/MerchantMenuPresentation.kt",
+    "sha256": "5cd13b9fa0eb1967cbf71d7a53d70867a5999653461f5a35cdde450dcc69a4df",
+    "bytes": 1088
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/CartFragment.kt",
+    "sha256": "45b5709cc5e40356ee945dea44517c183611d7913fd08326d393c0604cb20dae",
+    "bytes": 5528
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/GroupOrderListAdapter.kt",
+    "sha256": "37eb5b8a5718f8662e7abd0c42e63f40e1bbf6b8c99d37024f330cd49d7ce4bc",
+    "bytes": 3608
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/OrderPresentation.kt",
+    "sha256": "647eaa15a813930ba1dead0b82b6c4e1d281d54937fd97edb86c27d38ac617ab",
+    "bytes": 2029
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/OrdersFragment.kt",
+    "sha256": "8cc71b2d46fc0ceb3767dc97be8a689718066c483efc859795a7ba7c1e8bfd99",
+    "bytes": 6880
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/OrdersViewModel.kt",
+    "sha256": "dd4e305b76bc728f9f241d9c94a5ed6e13c7f58092281dbdab9778d999cda978",
+    "bytes": 4823
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/order/PaymentFragment.kt",
+    "sha256": "bec840b0c8229bc8637181a904ab0d401567bee355708985f96b0941c5ffba7d",
+    "bytes": 6283
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/CartStateStore.kt",
+    "sha256": "c579f8089af9212c1bb68077325ea364969fdc75d4177a70a7bef06ace1e0fbc",
+    "bytes": 2021
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/CheckoutPresentation.kt",
+    "sha256": "86a7b28c2d1c8765555ce77452a31414060e3ce5009ab84aba3660fc608ce33a",
+    "bytes": 1014
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/MerchantNavigationBinding.kt",
+    "sha256": "01cce74260983fb1e8fa54f083b1d681ec9423c991c3bccdb5f8dc9f2407ad8d",
+    "bytes": 3380
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/OrderingModels.kt",
+    "sha256": "85680e133e80b7baddc0e5f27c4de45f8ad413deb36dde85e49ac030c37f14b8",
+    "bytes": 2391
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/OrderingRepository.kt",
+    "sha256": "9e103968b84e65b027faba626204314dc97eb3878b9a00152c8faffdd28305ad",
+    "bytes": 11396
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/ordering/OrderingViewModel.kt",
+    "sha256": "c22007991058e7fed5a98bf18606638b965dafbef3dcfeb87e2c676b992baf68",
+    "bytes": 24276
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/AddressEditFragment.kt",
+    "sha256": "8eb4fead1bcb1355915df475e18a9845bec83e7248bfc12fefb864898e30945d",
+    "bytes": 4476
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/AddressEditViewModel.kt",
+    "sha256": "81963791184f75db6810a06db2a76a0ecd8a275628d3e1abd4270ef35fee6346",
+    "bytes": 2140
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/AddressFragment.kt",
+    "sha256": "79b676f35138efaa82886f1c3e1a8148a0965dcdfa495ad427fe9d063186f3f2",
+    "bytes": 6130
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/AutomationSettingsFragment.kt",
+    "sha256": "27832c453882ebb8abb61601c0f0c6ddfd994218830d660a7fbe61b74201bde4",
+    "bytes": 6487
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/AutomationSettingsRepository.kt",
+    "sha256": "df9dc93fdca4f686dad49ac4560383488e68280c0179f9fee9f1fc5f8e473820",
+    "bytes": 2068
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/ProfileFragment.kt",
+    "sha256": "8b0140eed193469eb7a919e230a84b403c9862d17f1ecc2bca23eddd0378bce3",
+    "bytes": 3969
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/ProfilePresentation.kt",
+    "sha256": "54d97b2e08bb3562485413668241e518bec49e6888b461dab6adc06abddd075d",
+    "bytes": 1854
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/profile/TaskAutomationPreference.kt",
+    "sha256": "e22986f270db56199941d936c1f6d935f953ac6c28c39d86b1da2bd13f1337cf",
+    "bytes": 1144
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/purchase/DealCheckoutBottomSheetFragment.kt",
+    "sha256": "cacbe010a1f09d37edeaf4b28d91c0669d96629ed15bcaf8fe30d0e0de123c4e",
+    "bytes": 7490
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/purchase/GroupBuyPaymentFragment.kt",
+    "sha256": "2d22dc66c2b251e6c4b56a0b1bc461f58ebf0a880642fef0123be2ba4c7d449a",
+    "bytes": 5528
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/purchase/PaymentSuccessFragment.kt",
+    "sha256": "4cba877871d686a9c3cd5d225f55118c0c12ebe7e26bd87140b61b06842417c6",
+    "bytes": 5161
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/purchase/PurchaseRepository.kt",
+    "sha256": "982816fab5174ea0c4934f67fd4f303dc206be0fcae372d9ef804b56f12d47a7",
+    "bytes": 7133
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/purchase/PurchaseViewModel.kt",
+    "sha256": "cba4c96f06bfb398244790953361e93fb07f113d673ed917860a40d483493c11",
+    "bytes": 4928
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/refund/RefundProgressFragment.kt",
+    "sha256": "57ec044078901eff5e639a878667188b1f3b94b52930b39f87b8886e1d34c27b",
+    "bytes": 5295
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/refund/RefundRequestFragment.kt",
+    "sha256": "fe9ffdd2069955037527c94d4e39115824e3ad2ca188b81714bb9168ec8e5421",
+    "bytes": 10397
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/review/ReviewFragment.kt",
+    "sha256": "c5e76c8344d72182c445a1db1fb65ef2f9a676aa1ca70d550c09f88b98045ba0",
+    "bytes": 9481
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/search/SearchFragment.kt",
+    "sha256": "4a48ec4844765be221fa3f1d6cc06a4192369c34a7ebea1d9fe4578d4e316783",
+    "bytes": 8354
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/search/SearchUiCopy.kt",
+    "sha256": "556604c5eb6c4e39d4e743279e73a0fa77132f9a929cf92458d011bf6dff3521",
+    "bytes": 1073
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CachedCatalogRepository.kt",
+    "sha256": "cefe0b0117e9f6ff0fc862274b2dfc3c9c56854db39b621463ec3a8e755f5c74",
+    "bytes": 2418
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+    "sha256": "657013124431fc56a5ac34ba33a7e243b10c5eadcf9251fdc459baea571d0bdb",
+    "bytes": 4934
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+    "sha256": "e92c241c5a3cb84ce36f9765a6c1b33c6051441764326af42706561762baef1a",
+    "bytes": 5363
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogRepository.kt",
+    "sha256": "ae85a0a7773bc3021af67d573549cebc68d32787450265d470fab1e1a6ba42e0",
+    "bytes": 9440
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogRowIdentity.kt",
+    "sha256": "759970d861684ebcb78178ecd805f63df4b0d5e1382cffc156c8ea4a729306d3",
+    "bytes": 3034
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/ListAnchor.kt",
+    "sha256": "ab6e23695c7c1e39fcb8219a3a8e523c31e1e1b3a25e7570892a388fda87f92b",
+    "bytes": 1479
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/StoreBrowseViewModel.kt",
+    "sha256": "69c99fb3689d3bf67b5ed2bcb3ebafb1073fa8fcb9ae40623017c0b6c9478473",
+    "bytes": 7730
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/StoreDetailListAdapter.kt",
+    "sha256": "0245badeeffd2a4a06881c0c3c13224698be5f44b0135ff1f6361bb946067dcb",
+    "bytes": 13860
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/StoreFragment.kt",
+    "sha256": "6bfbfdf1caa11d20dae889f747958d833e48d2eb11a4303b976dcc38cf16fae9",
+    "bytes": 6127
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/StoreListAdapter.kt",
+    "sha256": "611d2870ef54ab7cbbfbcad4c0c997c4f3b662c4e9e0f00734098ca79bd8191d",
+    "bytes": 6610
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/StoreModels.kt",
+    "sha256": "0b5fb9854e729c91c2c22b26aad3efcf2126c9172e4673bdfa453e30d65fad0c",
+    "bytes": 480
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/support/AfterSaleRepository.kt",
+    "sha256": "875c8f3a6bd0d468bbb7e91a0971995f0609bab45a98d9088580ded65002b802",
+    "bytes": 10512
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/support/AfterSaleSuccessContent.kt",
+    "sha256": "0f4f1874904712f4ba5be1cbaa1ef0f72241a9e6cbc2e39e1cb89d37c76d4eb4",
+    "bytes": 1497
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/support/ComplaintFragment.kt",
+    "sha256": "149d152ab57b6c3161f182f92e866e49960739244294dfa1a3097028b547a8c1",
+    "bytes": 14922
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/support/HelpFaqFragment.kt",
+    "sha256": "fa7c37180a1ff83fd775b00c958af7f3cad691bc462c66167d05123a3d31a3ab",
+    "bytes": 8105
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/GroupOrderDetailFragment.kt",
+    "sha256": "10a5981d2d3951e4190737495de53a048b1d35b735141c9a1a03a0329dc1bccc",
+    "bytes": 8350
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/RedemptionResultFragment.kt",
+    "sha256": "7c2bec0f2c849b974f2841242dfaed76b0a79ea1a8423e7e481e60f17d9ed568",
+    "bytes": 855
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/VoucherDetailFragment.kt",
+    "sha256": "eb7ea800dcded7f6d11f24a678a092848203dc9b04d55e80ff961a096efe4ebc",
+    "bytes": 8410
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/VoucherModels.kt",
+    "sha256": "03920c1aae163856dba5b2e49b036b1bb23b07dab3a81c354a47e0cf80e9239b",
+    "bytes": 2565
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/VoucherPresentation.kt",
+    "sha256": "03ed6c1fc4db6f9d2e80359d952c723bbb34dbdf6db8791896db33ea2326d80d",
+    "bytes": 2238
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/VoucherQrFragment.kt",
+    "sha256": "fb064df31bae9349e6b88681d1164c175c89e372c87cb8c4caafab0b9dd63b11",
+    "bytes": 1850
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/voucher/VoucherRepository.kt",
+    "sha256": "6ea0cb4487340624c550a39bc9ddd371e9e23c5f742764de6a794087f3388d80",
+    "bytes": 11039
+  },
+  {
+    "path": "app/src/main/res/color/after_sale_chip_background.xml",
+    "sha256": "801f970ed0358e96bba0cbc8f6daded61807f7b19e32ac5ca4b0eca38b1d20a0",
+    "bytes": 298
+  },
+  {
+    "path": "app/src/main/res/color/after_sale_chip_stroke.xml",
+    "sha256": "65b70998c49018dc2e8cec820d68d513537f3580e22c13844c560274831dfcf7",
+    "bytes": 297
+  },
+  {
+    "path": "app/src/main/res/color/after_sale_chip_text.xml",
+    "sha256": "22931f17f54b968a7ad5ca4e619b649a782fd64f301570a77fd820b52ac525f1",
+    "bytes": 321
+  },
+  {
+    "path": "app/src/main/res/color/automation_switch_thumb.xml",
+    "sha256": "c1f18b7f98c62b936a4725fbd16cc61db6628ef1aac18f10e99660f721660af6",
+    "bytes": 228
+  },
+  {
+    "path": "app/src/main/res/color/automation_switch_track.xml",
+    "sha256": "b472d0ae036aa1c7e4aaa5afd89996098c4a9d65a586abb9689f2fd4864c5593",
+    "bytes": 228
+  },
+  {
+    "path": "app/src/main/res/color/bottom_nav_tint.xml",
+    "sha256": "1567830030987b8cd00311346a6e028847b4fa7da8e755a73dc95d0d8d20ffb1",
+    "bytes": 257
+  },
+  {
+    "path": "app/src/main/res/drawable/address_banner_background.xml",
+    "sha256": "28783a83c1c52157c1b41dd8c90e1dc648bee9167101ed01e6f418defa9d9638",
+    "bytes": 230
+  },
+  {
+    "path": "app/src/main/res/drawable/address_card_background.xml",
+    "sha256": "f22fb78ff5cc2d413347c4733a36b768530259ca167ad576b3742a7612c95e40",
+    "bytes": 234
+  },
+  {
+    "path": "app/src/main/res/drawable/address_card_default_background.xml",
+    "sha256": "531fc7a7f8a5db8f7a872da04c9a684281e5647b5d90a808f731eb493083b4dc",
+    "bytes": 234
+  },
+  {
+    "path": "app/src/main/res/drawable/address_default_badge_background.xml",
+    "sha256": "dc8d62616b00df211e21632fbdfc68a968a6f6737a7adce435e10578565eea9c",
+    "bytes": 177
+  },
+  {
+    "path": "app/src/main/res/drawable/address_delete_background.xml",
+    "sha256": "47319501c9d1928e29880351ee6f2be6f368c8dfae57d3887ed0ff7b91ab686e",
+    "bytes": 234
+  },
+  {
+    "path": "app/src/main/res/drawable/address_pin_circle.xml",
+    "sha256": "6e63afd349b92cd1b8403f9e5bd939bb9225cd1334df6818db682741f0b715e1",
+    "bytes": 221
+  },
+  {
+    "path": "app/src/main/res/drawable/address_radio_selected.xml",
+    "sha256": "50c326841b81ef3d5b2df8357a0fb7021a34d476a2bad33b387aa04679055625",
+    "bytes": 219
+  },
+  {
+    "path": "app/src/main/res/drawable/address_radio_unselected.xml",
+    "sha256": "30db4c21bc10e95877245af2e9a014c1331d4ba98e7ddd83fa53231a81eed2b7",
+    "bytes": 221
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_card.xml",
+    "sha256": "1d5f2148744637addb9fdc10b32c4604d52ede67821b9b07880971d6686cc9f5",
+    "bytes": 301
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_empty_shadow.png",
+    "sha256": "250d0d3f0c9a4e6dab8ed1e31657c0edd76a6c3bd5fed6c563bb380de2f14415",
+    "bytes": 628
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_error_badge.png",
+    "sha256": "df9a45ea52a0425704a589d60d736987486af065daa19dede630082cd70de96f",
+    "bytes": 731
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_error_eye.png",
+    "sha256": "79eeddb1e225a16ada11cee07f9b2bac1fed2a4be2e59f5d9ae263cdfa0994c0",
+    "bytes": 268
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_error_fold.xml",
+    "sha256": "4558bcc98d41d5603b5b01c61354dcbf072eb2ade462534a75bf33d19ee371a2",
+    "bytes": 278
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_error_page.xml",
+    "sha256": "853fccef245379f6e0736d00f8475b6437e9d265ce814daca6c1d75a4f4673c5",
+    "bytes": 307
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_error_shadow.png",
+    "sha256": "5de13963183ed0ed7a845e0d12add443d876d2442d502ee292547689e6613cbf",
+    "bytes": 542
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_image_placeholder.xml",
+    "sha256": "d2ba308b9f51588e07a7cd49bc7a2ca873e6e1ee9c550c2f25f0390dfd82c2cc",
+    "bytes": 311
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_input.xml",
+    "sha256": "1ca80ae5cde689f37ae8d05640933e5e8f5d1ad086839db3d9136b2a4aa27995",
+    "bytes": 308
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_network_backdrop.png",
+    "sha256": "4acbf4d52f685870ae6fc56766b0b06dd8d3fa01182be6961ef5c9eb33123649",
+    "bytes": 2296
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_network_off.png",
+    "sha256": "35fa799d900f3066dec7faef731e3a75c1dc81b4a582430553564020860f39ec",
+    "bytes": 7932
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_order_empty.png",
+    "sha256": "25fa94287b1300e14869f82d0aace8148e13aca10b8d8a143f44bb7a34dc6e2e",
+    "bytes": 19328
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_outline.xml",
+    "sha256": "675d9cc248bc5125ff79bdfdb4a1109818414cfb269b56b837768798011c9f34",
+    "bytes": 359
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_primary.xml",
+    "sha256": "3ffdab4b3d4c35d83d426273af965b72fc4a4ef3d3bb459717e9972c82c70bc9",
+    "bytes": 316
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_step_active.xml",
+    "sha256": "22a3aa0970ea742e039a5f5da92f52995f8f0291520ad92029559b41d813c489",
+    "bytes": 332
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_step_pending.xml",
+    "sha256": "03d5bd1e91fb2bf80ce723ca08e3f8696d1a3375608771776d0a61f8201bafe0",
+    "bytes": 314
+  },
+  {
+    "path": "app/src/main/res/drawable/after_sale_success.png",
+    "sha256": "6b53eb08e4cbe191494427e3cde20eb9b3b91eac753e91b8d14edfee1bee3bc0",
+    "bytes": 8390
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_avatar_bot.xml",
+    "sha256": "ece042851f26a594ae764e16dff3e1ddb53dec223efafd9bcb27838eef6a98cc",
+    "bytes": 300
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_avatar_user.xml",
+    "sha256": "0fcb6fbadad24d89d3147aee57cf088db950310907c7dae3d68ad04d41a21ba9",
+    "bytes": 282
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_bot_bubble.xml",
+    "sha256": "f18de2769e5e1897851e6496b155323f838323c1a5529ed4cfc6c3b263572022",
+    "bytes": 139
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_chat_bot_bubble.xml",
+    "sha256": "8a29f1d179592a5538d61f33a2267406985d9b5ef1faaef04cd0799b80d6c8ec",
+    "bytes": 294
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_chat_empty_avatar.xml",
+    "sha256": "6ba64940341c207386dcfa9d8990a5a505a1c98e9d1e52a44fe89511d6011da3",
+    "bytes": 249
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_chat_input_background.xml",
+    "sha256": "9bcf570bdc378b64f90a9121e78a6d1ff66dbc381e65d45cf4319fbc33f436a6",
+    "bytes": 300
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_chat_user_bubble.xml",
+    "sha256": "4a94ee80b7a095f3be4909e6717836e6ba4b8883d2a8a1c11c6473780ab4aad8",
+    "bytes": 273
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_composer_background.xml",
+    "sha256": "ab1c7cad7081e66776d27a674368c4c6ab789b03a7a2dd8e3713260d689a0680",
+    "bytes": 152
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_confirmation_card.xml",
+    "sha256": "e36a5d24d4fff119ec2ecee5a95506a3ee42cdc01bcadf56df293e1fabaecc47",
+    "bytes": 192
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_drag_handle.xml",
+    "sha256": "cf60c549b46423549c387df9c7a6b56d6847a80869c12dd692374ddb3267e988",
+    "bytes": 151
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_error_background.xml",
+    "sha256": "bc0116217257daef8615e179c6fef517ba9dabb97047711f1b72abdcc68c1f64",
+    "bytes": 152
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_event_card.xml",
+    "sha256": "8e8b5638e6687b2d29f53901c1307d3d35161a37ef1dabd302e6d896524fadf5",
+    "bytes": 139
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_mic_background.xml",
+    "sha256": "1fa3322f9bf6d6d4e89e6f74db327de73ed840ab81e853aba28ea7027e30ac2e",
+    "bytes": 152
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_modify_button.xml",
+    "sha256": "e1495e7dbd02092c32d7520fa5e8f3e524b56e3a6f544e6a7c192169453f844e",
+    "bytes": 223
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_quick_chip_background.xml",
+    "sha256": "78326d82a101c2fad40588cbb6fb582cc3c90b9824175a6f3134d5235bd5e771",
+    "bytes": 264
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_send_background.xml",
+    "sha256": "88cbfdf4006c81156e3aebfc4e9b27a3b62f19d2ff4a09cc1b7a571cb8c44c08",
+    "bytes": 289
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_sheet_background.xml",
+    "sha256": "f6b64624e64d467e92a8bfc979aac6e33bf60ae37e5b9e72e077106208080c18",
+    "bytes": 189
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_tag_background.xml",
+    "sha256": "7eefc747da6eaeaa1af27b20e7878379eaa618570eff2482d5d5e0380a0dc2af",
+    "bytes": 152
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_user_bubble.xml",
+    "sha256": "13ed92a8b4ef1498723f5b0327ef8271350eb496c1c8de8e8eeaa2d525808f41",
+    "bytes": 151
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_voice_panel_background.xml",
+    "sha256": "17055e9b9bf2a5152423f9d5fedb540ac0237c3b82f5808d4646cca08f44e4fe",
+    "bytes": 298
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_voice_primary_background.xml",
+    "sha256": "e0697dee4356dc5b29f7542485b0b5dbacc41bb138698b7138829c5c16ef605b",
+    "bytes": 297
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_voice_secondary_background.xml",
+    "sha256": "c1ecca9b9117a41747751854e1b2b3f25c2b1a198a0b50042f2ef23974ae0ec5",
+    "bytes": 301
+  },
+  {
+    "path": "app/src/main/res/drawable/agent_voice_send_background.xml",
+    "sha256": "7c4682936b9c6ef642af0891c4bca5a8ca7af70e490ddb68713c7709765ce742",
+    "bytes": 481
+  },
+  {
+    "path": "app/src/main/res/drawable/auth_card_background.xml",
+    "sha256": "b76634b46d2ae9814583b011d1fe7f7849d3b2d3356795c13c58511c91bce34f",
+    "bytes": 259
+  },
+  {
+    "path": "app/src/main/res/drawable/auth_exact_field.xml",
+    "sha256": "77e3f19318601f08944f4cc8b74726f7066db3a7c557a8fec484ae7c69936b6d",
+    "bytes": 299
+  },
+  {
+    "path": "app/src/main/res/drawable/auth_mascot_glow.xml",
+    "sha256": "a097fe4a250bf1769262843a88a62502d6353a1f767ccef682da8a1c1fea2e3f",
+    "bytes": 296
+  },
+  {
+    "path": "app/src/main/res/drawable/auth_prompt_background.xml",
+    "sha256": "f803bc7641677468fdd2f4f2a50b6645f509798467df34e1b3249829b87998e5",
+    "bytes": 205
+  },
+  {
+    "path": "app/src/main/res/drawable/auth_screen_background.xml",
+    "sha256": "85ed44285ec5668dbbd6862117175b334f763c9f2da6243361c2e9c8444266d1",
+    "bytes": 257
+  },
+  {
+    "path": "app/src/main/res/drawable/automation_icon_background.xml",
+    "sha256": "d748f778fc7a7f98b4b5f8910f55bfc1838e784544fdd8ec8c9b05a043ed0df8",
+    "bytes": 166
+  },
+  {
+    "path": "app/src/main/res/drawable/bg_primary_pill.xml",
+    "sha256": "29a4967c6c99d2978c50892a2493d2d5f002fbb9144a6364fade684397f4d16a",
+    "bytes": 190
+  },
+  {
+    "path": "app/src/main/res/drawable/bg_profile_banner.xml",
+    "sha256": "0d6787da25e03129d6f07f1bae6ac20a8789ef08ac649ae85204c27b485f1e8b",
+    "bytes": 323
+  },
+  {
+    "path": "app/src/main/res/drawable/bg_profile_card.xml",
+    "sha256": "824d8b10997de52a4097181337d4f794a876a4b0de404261c0d6ebbed6d35e28",
+    "bytes": 282
+  },
+  {
+    "path": "app/src/main/res/drawable/brand_mark.xml",
+    "sha256": "0e6b33d1b3b87293ef0da81a8e8f3212f71035d34d8c59b866237f9c62e13b66",
+    "bytes": 445
+  },
+  {
+    "path": "app/src/main/res/drawable/brand_mascot_rounded.xml",
+    "sha256": "986243804e6ea3efd9b32ceac22ee223710a0fc449e828e0812ebeb2162b802b",
+    "bytes": 3478
+  },
+  {
+    "path": "app/src/main/res/drawable/cart_address_background.xml",
+    "sha256": "cb742fe6d3c87dfa32a84b41075bb43419585e80686a2236ed8c5b6f3b13cb76",
+    "bytes": 266
+  },
+  {
+    "path": "app/src/main/res/drawable/cart_banner_background.xml",
+    "sha256": "c376ebcbd6de55470e8855933b0306faeea2561bb45daeae66209dcc6a46c795",
+    "bytes": 270
+  },
+  {
+    "path": "app/src/main/res/drawable/catalog_cache_banner.xml",
+    "sha256": "222eaf8b17943d48a3abe1d1969731b404d713dc615f5cf1bdce1e9aabc87e25",
+    "bytes": 296
+  },
+  {
+    "path": "app/src/main/res/drawable/compare_column.xml",
+    "sha256": "12bb66c1aff0ed99802a27fe7a89cdd862629532272b6feca9f3a4071343cdf2",
+    "bytes": 273
+  },
+  {
+    "path": "app/src/main/res/drawable/compare_photo.xml",
+    "sha256": "461afead5135e0c9128c8f8611949f8964e3c730acf1bab281f27c9b9f9b6e79",
+    "bytes": 286
+  },
+  {
+    "path": "app/src/main/res/drawable/compare_primary.xml",
+    "sha256": "73045467b6a6dc1f522b820c724704c6a4d5e8dd5dbb88a03d7316b1272f0852",
+    "bytes": 275
+  },
+  {
+    "path": "app/src/main/res/drawable/compare_secondary.xml",
+    "sha256": "c2c27663b553aba71c9bd795f1dcf458b00ec394a5d2f11d7e0b87e975990910",
+    "bytes": 274
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_account_icon.png",
+    "sha256": "27df80644e65c3afeffd0444cd9a9564dfe1e9524060098843a6b4c26d2c3cf9",
+    "bytes": 431
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_merchant_icon.png",
+    "sha256": "a672d3139783d898208597a17c22a46fc06fb8b0a51f3d5fb32a9737fb24d9e7",
+    "bytes": 384
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_order_icon.png",
+    "sha256": "d8136658a895e3dac41bbd28176ff79807de120eec869fb6b8cdfdee429adff5",
+    "bytes": 349
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_other_icon.png",
+    "sha256": "724e45418af063e26d30a208f7a59a84861b0150237de4906660ff0802094bf9",
+    "bytes": 531
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_payment_icon.png",
+    "sha256": "bf5009e12fdf5dea9982ff87122f275da67e2cf19b07e22d17f9910bc7d47d6e",
+    "bytes": 338
+  },
+  {
+    "path": "app/src/main/res/drawable/complaint_product_icon.png",
+    "sha256": "efe3595d005648ec1a28ed8faac75407f68122869db06e8a935cbb0b3fcf9c14",
+    "bytes": 333
+  },
+  {
+    "path": "app/src/main/res/drawable/deal_option_default.xml",
+    "sha256": "273609a8b237abcca185b6ce6dbcb01964dced879856b398c56ea485e21d5039",
+    "bytes": 377
+  },
+  {
+    "path": "app/src/main/res/drawable/deal_option_selected.xml",
+    "sha256": "3a5e201e99879c957785a1a7213160bfeb1fb2b9345b00990fdcac233234f835",
+    "bytes": 388
+  },
+  {
+    "path": "app/src/main/res/drawable/dish_option_disabled.xml",
+    "sha256": "67f885bcc732aba46f652ef0c958dab67c5798b99cf9fe9727b5eed226c87778",
+    "bytes": 266
+  },
+  {
+    "path": "app/src/main/res/drawable/dish_option_selected.xml",
+    "sha256": "1d0464a8ae96bfe934957dda248c06c78f9c3fd5ffe60e13c056f5ddf5fe8d70",
+    "bytes": 266
+  },
+  {
+    "path": "app/src/main/res/drawable/dish_option_unselected.xml",
+    "sha256": "b89ae0323477ea2074cbc713af4ab0efc049d3cceebbbd7d3c73e6a61b63c988",
+    "bytes": 212
+  },
+  {
+    "path": "app/src/main/res/drawable/dish_sheet_background.xml",
+    "sha256": "135fc348f367e64a32ff275aaf2f74a9026ee97b104617ea7d0938028143f33d",
+    "bytes": 254
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_account.png",
+    "sha256": "57b9696f2077c16ce4b693f747fc4b81fccdeae70c6ab0687540dfbc0006aadd",
+    "bytes": 909
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_complaint.png",
+    "sha256": "1b594690d9436c8f85ea8a4fc34025bf136cceef0354478711e0b88da2b2e438",
+    "bytes": 634
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_contact.png",
+    "sha256": "48f3c59f33356f7874f0cfeb31731006871220a010c8905bee7ac25dd33e8f26",
+    "bytes": 969
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_purchase.png",
+    "sha256": "0bd970f6933d7a84c52d7c70d78ff5cee57f54fa49781dc8f238d5728c3ab1e0",
+    "bytes": 669
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_refund.png",
+    "sha256": "302d554ca55d70b7aaf28ca00578e391d1e60f1bde731a73d1b5f2843b62286c",
+    "bytes": 1043
+  },
+  {
+    "path": "app/src/main/res/drawable/faq_voucher.png",
+    "sha256": "d3c3f31127529b51aa6f2109ce232e9c13652cd98ff0a59f0363708ad32f664c",
+    "bytes": 731
+  },
+  {
+    "path": "app/src/main/res/drawable/group_buy_card_background.xml",
+    "sha256": "e0445035cde3e67255ac60a433d706e4607210a36e0fb3fc20df6d0c105d741c",
+    "bytes": 340
+  },
+  {
+    "path": "app/src/main/res/drawable/group_buy_discount_background.xml",
+    "sha256": "e0f89e00d1d2389f0e95bb8192230a8b00bbd092401b3d60845bcd3dea0b6eb1",
+    "bytes": 313
+  },
+  {
+    "path": "app/src/main/res/drawable/group_buy_primary_button.xml",
+    "sha256": "d17055871afae448f362392de07913ed169060fa1a87dad08e6f326196c2b512",
+    "bytes": 306
+  },
+  {
+    "path": "app/src/main/res/drawable/group_buy_search_background.xml",
+    "sha256": "4b0dfc34d7599611bd399f3592bd5d09d4f90b2dca3fec3884e13f14fb5a106e",
+    "bytes": 296
+  },
+  {
+    "path": "app/src/main/res/drawable/home_ai_arrow_background.xml",
+    "sha256": "1f22b1b81a890cc1c2f765f3fdb7e51e4be78c091b65d55eba912b3952f40753",
+    "bytes": 228
+  },
+  {
+    "path": "app/src/main/res/drawable/home_ai_background.xml",
+    "sha256": "4fd2d800a6963b925ba3c817440f049c8c5ddad88ba81aa631ca5238b6dd51fd",
+    "bytes": 294
+  },
+  {
+    "path": "app/src/main/res/drawable/home_ai_card_background.xml",
+    "sha256": "da65c94f5820dc0299d55dfafabd4cfc150e5a4927b8b4059434ff4c80959509",
+    "bytes": 359
+  },
+  {
+    "path": "app/src/main/res/drawable/home_card_background.xml",
+    "sha256": "0b270ab2c135b5f97270e1de162ad0ca14af0124f656b49a4adf33c5f47ab5ad",
+    "bytes": 211
+  },
+  {
+    "path": "app/src/main/res/drawable/home_chip_background.xml",
+    "sha256": "94cfc42c1cbeb2785a9723426a59944580ee10db622c847db6a97c1b54741513",
+    "bytes": 192
+  },
+  {
+    "path": "app/src/main/res/drawable/home_distance_background.xml",
+    "sha256": "df89acd56d7672b87250f3e937ace407456e5ba67f570d0abe5b80d3282f645a",
+    "bytes": 218
+  },
+  {
+    "path": "app/src/main/res/drawable/home_floating_eye.xml",
+    "sha256": "ab3af3f2345a87a2948db292be4bfeaace22d722215ffb7d0c069a3c6025fb82",
+    "bytes": 218
+  },
+  {
+    "path": "app/src/main/res/drawable/home_floating_orb_background.xml",
+    "sha256": "c1f7ce2c77613f6c540f491c357b3138dbbb83ad3ded7e4d4a013a9044403391",
+    "bytes": 679
+  },
+  {
+    "path": "app/src/main/res/drawable/home_floating_prompt_background.xml",
+    "sha256": "65232a1777267f9e59b6288d4606eeffd36205d16dd87a8d1bcd477392f055e0",
+    "bytes": 276
+  },
+  {
+    "path": "app/src/main/res/drawable/home_hero_background.xml",
+    "sha256": "ccf18ba12015f94271e7fa4aa576881342709d252c67ceadc08697773549fd66",
+    "bytes": 199
+  },
+  {
+    "path": "app/src/main/res/drawable/home_hero_scrim.xml",
+    "sha256": "da8e08b709e2a3fd8d9811ef61ec38c1a4c213a791135f2bb6226f11979cc831",
+    "bytes": 270
+  },
+  {
+    "path": "app/src/main/res/drawable/home_icon_button_background.xml",
+    "sha256": "4303d3516d7efe499d09fff465754a4995fff01eddbaa1ad081c1a3b907e6e78",
+    "bytes": 141
+  },
+  {
+    "path": "app/src/main/res/drawable/home_merchant_image_fade.xml",
+    "sha256": "e6732d5828aaa88bf44005ece112b3ff594e195e0ca9a8515b02520bd5038452",
+    "bytes": 298
+  },
+  {
+    "path": "app/src/main/res/drawable/home_search_background.xml",
+    "sha256": "cb1df6b197518c8398c2a548fa06d9aae28a2ba78c49b62b3f0b084e73b357f9",
+    "bytes": 194
+  },
+  {
+    "path": "app/src/main/res/drawable/home_star_mascot.xml",
+    "sha256": "3a2ccf2d87fb4a2c4e1a65be236a05a5d2e5ecc6535fdeaecd8e5abbc8000ab2",
+    "bytes": 680
+  },
+  {
+    "path": "app/src/main/res/drawable/home_voice_background.xml",
+    "sha256": "d68dc81763c4a2ddee19cfc3aa85eff4a2fe872fc491909ea7826493c956a6dd",
+    "bytes": 139
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_agent_voice.xml",
+    "sha256": "e6ffe21b7f3a5c27b456230721d38713d86f1ee63f8bf8f2849ee205ffbf1731",
+    "bytes": 686
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_back.xml",
+    "sha256": "c6c0d826fc3950a1d30ddd70f8533b662f00c2237636a17c6406b9d456474642",
+    "bytes": 373
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_filter.xml",
+    "sha256": "ebe7e9ff562d255de1c5427516444caab1846ec9c0741faa4546108eb36a67f1",
+    "bytes": 471
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_home_bell.xml",
+    "sha256": "ebec25f23251d80694f3db79b8fc6e1b14380cfe257a1a1ca887a008090b298c",
+    "bytes": 555
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_home_location.xml",
+    "sha256": "ff1693ed7e50938cd63651d93858a1b731c29edc8cd1c38692bd6b69d404624c",
+    "bytes": 385
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_home_mic.xml",
+    "sha256": "55971aafda0d610b08975c430b0f63ad3aacd8934c4701b335431ed338d41afc",
+    "bytes": 475
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_home_search.xml",
+    "sha256": "eaed44b6f1246e0058cd0dc80404a0131cf03a130dacd8336f4cd117eb815798",
+    "bytes": 449
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_location_orange.xml",
+    "sha256": "cb89fc80ca9961abd13b82350126c3cfefc95fd0f12ec0f6a74e210c8b360cbc",
+    "bytes": 511
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_tab_ai.xml",
+    "sha256": "f1e3b847b5ac50e76568486ad9e06775e8d916532642d23d9015de262ef90a2a",
+    "bytes": 727
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_tab_home.xml",
+    "sha256": "b7ae9f4f4a8ad97cd6b7e4798ab954a91d4b76a9726dbccb606c155bcbf3c70d",
+    "bytes": 422
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_tab_orders.xml",
+    "sha256": "51885afe712a36148f96c3b3f1110b7181d02588b6c5336a44e9689d420dfb27",
+    "bytes": 420
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_tab_profile.xml",
+    "sha256": "32ad673fabd3db745cac0406c8ef0e332173a978e4eb9744872f4da9cd62bd08",
+    "bytes": 476
+  },
+  {
+    "path": "app/src/main/res/drawable/ic_tab_store.xml",
+    "sha256": "bcbe1a37ac388e323dac2a7f9cba44afef8e16d9cbb50627ab754ff5226adf02",
+    "bytes": 543
+  },
+  {
+    "path": "app/src/main/res/drawable/memory_profile_avatar.xml",
+    "sha256": "d70f68318d1244ddd5e42afa405ecb76de8d0c62e96b6e4dd17815bbe1f93252",
+    "bytes": 318
+  },
+  {
+    "path": "app/src/main/res/drawable/memory_profile_icon_bg.xml",
+    "sha256": "d7f07e3d58ef5c422e2763d00b6a08987e49cb27dcbfac9fbd848ce316695326",
+    "bytes": 318
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_avatar_background.xml",
+    "sha256": "959cab49ac2e7648341ed7207cd0d105c86b2fa1c9b2115c74ec536885a849bb",
+    "bytes": 206
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_cart_bar_background.xml",
+    "sha256": "e753d174021c053a6d0c829cb5b1254b86f7a3b5d1b59fac8feff4ca0c9c4954",
+    "bytes": 259
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_category_selected.xml",
+    "sha256": "09e3f308ad2f9512321d9c8954e8e028e78b45ff004e18d91ca31344a028fd33",
+    "bytes": 303
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_cover_placeholder.xml",
+    "sha256": "d125f0639cb26b9aa522396be4543946b7c20411f1711f53f8b19d2a487c7c73",
+    "bytes": 268
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_favorite_background.xml",
+    "sha256": "b5f2445b88b78921fe8723eb8b54cf2ca1415514a87c5a6af95621448dea12ff",
+    "bytes": 224
+  },
+  {
+    "path": "app/src/main/res/drawable/merchant_hero_scrim.xml",
+    "sha256": "fde8913aaabeea32a41c1cfc70dd5067d75f45df67eccd65a72175ce92883dba",
+    "bytes": 264
+  },
+  {
+    "path": "app/src/main/res/drawable/purchase_method.png",
+    "sha256": "2199bdfd156c6d45ba58643a2f1cbd7283daa50595352125692572daeb2ea12d",
+    "bytes": 909
+  },
+  {
+    "path": "app/src/main/res/drawable/purchase_selected.png",
+    "sha256": "3eb3f67928259b51197d00ae4c495857a3ebf92686684d9c1320aa80548e42f5",
+    "bytes": 674
+  },
+  {
+    "path": "app/src/main/res/drawable/purchase_sheet.xml",
+    "sha256": "12b2ffb4ff9a07049d334ccac3bcd6d46ab569a7e890faba99892646ad96a008",
+    "bytes": 310
+  },
+  {
+    "path": "app/src/main/res/drawable/purchase_success.png",
+    "sha256": "13483dac69dd20bb00a95852981f45500f85906eaa40b46aa12b731b83bb095a",
+    "bytes": 1468
+  },
+  {
+    "path": "app/src/main/res/drawable/search_ai_banner_background.xml",
+    "sha256": "bf4e0d60f7c661e82de6ce7de7a6560007b7bc938a6b5952c66ede3bd887e042",
+    "bytes": 336
+  },
+  {
+    "path": "app/src/main/res/drawable/search_ai_image_fade.xml",
+    "sha256": "42c4aad213dde6bd1c6c66f35c8dac2c0454a3b55cf0e969b2cdbf1688a7a8de",
+    "bytes": 228
+  },
+  {
+    "path": "app/src/main/res/drawable/search_button_background.xml",
+    "sha256": "ae0f86d844b611bc082115daaa3d928a4df88cdcfd7d68bc1e302a8820a70d44",
+    "bytes": 153
+  },
+  {
+    "path": "app/src/main/res/drawable/search_filter_selected.xml",
+    "sha256": "e0e8d380055dcb137f7163de1007871c44db88750d4b503d5a895a1956fe3adb",
+    "bytes": 248
+  },
+  {
+    "path": "app/src/main/res/drawable/search_filter_unselected.xml",
+    "sha256": "31a9a3308ce48facfaab6a1cfb809cd6f678947184f0f3991ecd007a2dfed478",
+    "bytes": 259
+  },
+  {
+    "path": "app/src/main/res/drawable/search_input_background.xml",
+    "sha256": "35ec3c42e25c1617b9b23ce69046cca90ff10c8dedd8d07815b981673e3fd850",
+    "bytes": 370
+  },
+  {
+    "path": "app/src/main/res/drawable/search_merchant_card.xml",
+    "sha256": "2219c26ee5ad859b6ece7e7f59d7c956ae5a1790934b8fd650a216968525bb99",
+    "bytes": 285
+  },
+  {
+    "path": "app/src/main/res/drawable-nodpi/home_hero_food_v2.png",
+    "sha256": "ad6635ccb1a6773bb30aea62e5dff38bdafe6b142a7f682ec99c761957393100",
+    "bytes": 2191359
+  },
+  {
+    "path": "app/src/main/res/drawable-nodpi/home_hero_reference.png",
+    "sha256": "24aa928267dbb9be0644a24ba20a6c9444a126c96574d571897faf8005e92cc7",
+    "bytes": 681052
+  },
+  {
+    "path": "app/src/main/res/drawable-nodpi/home_merchant_1.png",
+    "sha256": "8b033d5007b39e67161e80afd9717e3817eebe9f1013ed0664cd07713cecadff",
+    "bytes": 187088
+  },
+  {
+    "path": "app/src/main/res/drawable-nodpi/home_merchant_2.png",
+    "sha256": "dcda53c4f62d6917ab9707038518ba2c72472049a882b434396ac8fbedc143a7",
+    "bytes": 205846
+  },
+  {
+    "path": "app/src/main/res/drawable-nodpi/home_merchant_3.png",
+    "sha256": "6e5d606e1304cc145362d2f79a658f38359a00e061a316d61c8cc59a6d6e213f",
+    "bytes": 163786
+  },
+  {
+    "path": "app/src/main/res/layout/activity_main.xml",
+    "sha256": "a925e67e7fa6bfa3878da284fb303162b7de402c6c1f37ccb6c2ac986b9fe426",
+    "bytes": 2104
+  },
+  {
+    "path": "app/src/main/res/layout/after_sale_success_content.xml",
+    "sha256": "7aef464e30673bd67d78e5258007dbfcec4c7f4a9c3378ceb0f5d81e43ec1fd2",
+    "bytes": 3664
+  },
+  {
+    "path": "app/src/main/res/layout/dialog_agent_voice_input.xml",
+    "sha256": "85abf4d94a82a6ce0366f71458e5fa1fd89f27db36cc24dc9305f77dbe142aa5",
+    "bytes": 2134
+  },
+  {
+    "path": "app/src/main/res/layout/dialog_memory.xml",
+    "sha256": "db262ed5fe8559c7bb2496abe6af858025a0ed0699c65078fe795b327bc8b144",
+    "bytes": 1953
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_address.xml",
+    "sha256": "cd5910963c304af9cb8dc8e7b8de187662c1a5157b81d0b0f07c82962562560f",
+    "bytes": 3513
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_address_edit.xml",
+    "sha256": "b2a8ac6e1e886cadd14467a00e897e3efeb125c5bf58b24aa642373de1bac919",
+    "bytes": 2907
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_agent_chat.xml",
+    "sha256": "88aac6717ca7a9dcc70bc2751fc638acc5bda2cce2eee4be728fe6f1120f72fe",
+    "bytes": 7313
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_agent_sheet.xml",
+    "sha256": "f73da31e38b3218c4451dd3c522e1510d8755f8062d0d64c3789fe830213d7c2",
+    "bytes": 8137
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_auth.xml",
+    "sha256": "3ecc126eeb381d16df6fe1ef92faffc84e71f0faeed2278af236e145fb20e0db",
+    "bytes": 13639
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_auth_exact.xml",
+    "sha256": "38d085249b13217da45945805dd59acf029c36f71e0d1dd9a9b896897e1e55f1",
+    "bytes": 7634
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_automation_settings.xml",
+    "sha256": "66e92bf9ecb07a007d732f826a4ea513bf0fcb528a160b202c15e71b2b3ba6c3",
+    "bytes": 8466
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_cart.xml",
+    "sha256": "8cfc1e3719b9013550200738978dcde7c8af6c9089722d2c94d08b4ac14a653a",
+    "bytes": 5540
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_compare_purchase.xml",
+    "sha256": "93e8dfd87630cd06778eda45bdf53f987692594860402e0901b9a32364dc0aa5",
+    "bytes": 1538
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_compare_question.xml",
+    "sha256": "6841af1e740ad11496037a6df5ccbb20cac6de3373ec636fdf5aadb71cb3da66",
+    "bytes": 2184
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_compare_selection.xml",
+    "sha256": "6e77dbb5c4d90196548cc32031b8d3442c00d28aad9c7a19d784302cb68493e7",
+    "bytes": 1536
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_complaint.xml",
+    "sha256": "d0974fd71d345228c1262e44cd9a4342e5b1b961084320d1fefac7d08bc877c3",
+    "bytes": 7128
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_deal_compare.xml",
+    "sha256": "14d18bff56aac104462ea81fa47704d92d791a4b4b084535fd6e2987e2370b9a",
+    "bytes": 3281
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_deal_detail.xml",
+    "sha256": "b5a7693e1f09eb1260d40f8b0bf2cfaeb0d705ffeca1c4b46d57f60ee00e4c72",
+    "bytes": 8160
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_dish_options.xml",
+    "sha256": "c3f43e8fb4cd4bef7b4c3daf9b6149dc4c5fec4dfd7e9d5bc9b054848b29bdfa",
+    "bytes": 4214
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_group_buy_payment.xml",
+    "sha256": "99a6e16f4343945bfdf67526d19a534bbd2af8d85b55422648d05165eec94d06",
+    "bytes": 5415
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_group_order_detail.xml",
+    "sha256": "a2c0e1f36793200b45f5965344bc51efb80b1d81aa323e4a39483d3cabdce8e4",
+    "bytes": 6793
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_help_faq.xml",
+    "sha256": "3182d575e0184e72ad2cd428b39d142b64d784c0c12651f4008214cd0941a7eb",
+    "bytes": 5137
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_home.xml",
+    "sha256": "54080be0d1ff018e501a9605f8a035a0786cb099c619c160944147d74d28aa15",
+    "bytes": 4994
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_memory.xml",
+    "sha256": "cea03c08c47eb80a7dfb8252ec02ddc26eb4297d99b44b9cb35ff0dbcca5ebc8",
+    "bytes": 1849
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_merchant.xml",
+    "sha256": "0452d3dbdd68613597357e28e1f014c75db39f76d679d2d65345759c337a5d18",
+    "bytes": 7563
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_orders.xml",
+    "sha256": "621b807cf44db3f7c7ce0b57d3e260bdf162a2b8dbe1abc4cbcdb3e7e63bb343",
+    "bytes": 2359
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_payment.xml",
+    "sha256": "432f5b0bc971d5ec73da820c4d3bbab517b1c1e4901e3eec828f2955f88aeda2",
+    "bytes": 7585
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_payment_success.xml",
+    "sha256": "148383651b072762e8a0c907682b0a6699c1f09984025b38f75aece2ef949608",
+    "bytes": 3818
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_profile.xml",
+    "sha256": "d3631d0701bea4dc3ea842829e9f4b8a8bec91b0ba34238df04edad8a74b5875",
+    "bytes": 6736
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_redemption_result.xml",
+    "sha256": "101ca246ae33cef61bd5d9d3d4b33efa22cb218e9731d51847e55ce86a02a6cc",
+    "bytes": 1219
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_refund_progress.xml",
+    "sha256": "2e03d25f71e3e624c52a6e25a60ec7f1ea0449d18f27fc81a876de11d8e74789",
+    "bytes": 9598
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_refund_request.xml",
+    "sha256": "f425866706c368a26c9c3e719ae3dbba1ae24def4d40f581d1a992ec8fd73a75",
+    "bytes": 8260
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_review.xml",
+    "sha256": "a14e09ad592769d0cc15f7efdd98c0df4ed514ae115a8df01ca19356ce63b8f2",
+    "bytes": 8762
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_search.xml",
+    "sha256": "138e54a34ac6ed4bead7a3cfca96752efd3b2a6541008426a27c6ecc87bd06e6",
+    "bytes": 4471
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_store.xml",
+    "sha256": "71d14bd74d116263dff6fb3cfca2c7714b4d928c2281629b3ecb0b2b531fb127",
+    "bytes": 1652
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_voucher_detail.xml",
+    "sha256": "a3dc5f2ed1d63db8f8db9b960be3a29cfc3d8b0f31b46b7324f71694936ff0b9",
+    "bytes": 5345
+  },
+  {
+    "path": "app/src/main/res/layout/fragment_voucher_qr.xml",
+    "sha256": "8a0873b90a4c4fa6e8e1746c431207db242eaa77c24d9deb74101889ca075a0e",
+    "bytes": 1563
+  },
+  {
+    "path": "app/src/main/res/layout/include_catalog_cache_banner.xml",
+    "sha256": "093d33968d9ebc5a95b2cbc255194acdcf514d9da96b1a23fb455a09e5bf04e6",
+    "bytes": 1102
+  },
+  {
+    "path": "app/src/main/res/layout/item_address_card.xml",
+    "sha256": "7fe5c9e6be068ed8af09c274801698df79208abc8919d84d91f8052759ade376",
+    "bytes": 2843
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_context.xml",
+    "sha256": "e397f292a78d41bb714d0f31a85bb94a4bcc4d49eeebfca34e3a567cd6275f08",
+    "bytes": 1004
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_deal_card.xml",
+    "sha256": "b491362d5afc09ac18223071b41ccad172032b35cf89b20056c106e7bad5fd02",
+    "bytes": 3018
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_empty.xml",
+    "sha256": "196b1e5cad0555bfb8d953d6768343ece97940a26a2da4aab770ab1301f45398",
+    "bytes": 2516
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_error.xml",
+    "sha256": "a57d39e6ae2d078a1a8c0e980948737b0e4b8333a9e06bb9021d6eb6ff75e8d3",
+    "bytes": 1556
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_event.xml",
+    "sha256": "8a3fec81b547b610d62a35eaceeb4e2451ff2548ddcfda1530c30554375bcf15",
+    "bytes": 728
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_login_gate.xml",
+    "sha256": "0704a83dab987fc7d9b7ec6af8c3d08695150d85fb3ef1f280e43ae6f35c8293",
+    "bytes": 1846
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_message.xml",
+    "sha256": "dce4ca342b45cd31c1438e47bd59f03d0e2be128af9846329bf368e7851a490d",
+    "bytes": 1278
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_order_card.xml",
+    "sha256": "a735d883e9a3c69935afa30634cd406e508c9179f078bec0beab80d9c7387261",
+    "bytes": 2349
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_progress.xml",
+    "sha256": "9823acdb33ebae525defca3d7df892cad3276bb070c9bc4837c8bfbf21570623",
+    "bytes": 1059
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_reusable_card.xml",
+    "sha256": "9dec9b446de3934aa4902bebaa0c6e042acfaf9ecc82b4673e7ceb0ca284dd18",
+    "bytes": 3136
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_reusable_guide.xml",
+    "sha256": "817551298618acf64ad6509bcb665f1d9d9eb7ebd5f4f69758dd2a19aedc9644",
+    "bytes": 2465
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_reusable_message.xml",
+    "sha256": "d3c25867462d7fd7e2c574bf3241c760f1c8642f89e028bc9de5116f3b59f19e",
+    "bytes": 1607
+  },
+  {
+    "path": "app/src/main/res/layout/item_agent_store_card.xml",
+    "sha256": "09764d2953e05f83024da969d4f7eb25670583176625c903b1acc83e9ef6b26d",
+    "bytes": 2421
+  },
+  {
+    "path": "app/src/main/res/layout/item_cart_line.xml",
+    "sha256": "95dc650ede9ee2d3cb4c8aefd7ae999af14b8040c5aa939d4a7574d6049b7e0c",
+    "bytes": 2478
+  },
+  {
+    "path": "app/src/main/res/layout/item_catalog_list_status.xml",
+    "sha256": "ff2cc561a06e1adaa6fd9e044627816abbfb910f395c4267d4e327a2a6a81a66",
+    "bytes": 445
+  },
+  {
+    "path": "app/src/main/res/layout/item_compare_column.xml",
+    "sha256": "cd65d9cea0c650394c47eda9a9bd2fe3062b13be028012a5bdb191fe01ab622e",
+    "bytes": 2582
+  },
+  {
+    "path": "app/src/main/res/layout/item_compare_loading_footer.xml",
+    "sha256": "ffc05da276c799d33fc0d7a9afa48f30063a37564f5f2ffce6739eab0fc3440d",
+    "bytes": 712
+  },
+  {
+    "path": "app/src/main/res/layout/item_compare_selection.xml",
+    "sha256": "904d0f462f392cc83b4a4e051259f4f906617e7666169bacab2fab0c45bd1105",
+    "bytes": 1655
+  },
+  {
+    "path": "app/src/main/res/layout/item_faq_row.xml",
+    "sha256": "d8f82d8be24780d9d16b0a3d2b75cb371546d5ae4516f266f25160c47b7a3906",
+    "bytes": 2219
+  },
+  {
+    "path": "app/src/main/res/layout/item_group_buy_store_card.xml",
+    "sha256": "6c7df71b3f698f2bf96bc67f2cac01c50f5d8ce541fb2ca9e3ce03fedcb25f01",
+    "bytes": 4068
+  },
+  {
+    "path": "app/src/main/res/layout/item_group_order_card.xml",
+    "sha256": "839089c5065e5147dcd3b4287c7171bbf055d5ccbeb0de1b3babe240bdaab566",
+    "bytes": 2244
+  },
+  {
+    "path": "app/src/main/res/layout/item_home_merchant.xml",
+    "sha256": "ebd63e7bca1c8b88611c8886361c9d15495f4346ceae66e48dc43ddf9112fb99",
+    "bytes": 3803
+  },
+  {
+    "path": "app/src/main/res/layout/item_home_quick_category.xml",
+    "sha256": "e1849321ee2c3eef2a1ca747269e19e1d4c85354205b67051398f1bf7e0351d0",
+    "bytes": 1389
+  },
+  {
+    "path": "app/src/main/res/layout/item_memory.xml",
+    "sha256": "176cc7591882b75ac50afb7a31e4a5eb2fb79ee069ef42b488570a8984e16ae1",
+    "bytes": 2161
+  },
+  {
+    "path": "app/src/main/res/layout/item_merchant_dish.xml",
+    "sha256": "26f79d76833ad29f70f75fa77ab0d63240b8ca4c58173b0da1991f8c10fe84b7",
+    "bytes": 2206
+  },
+  {
+    "path": "app/src/main/res/layout/item_order_card.xml",
+    "sha256": "854d59c58f86bc955e82245af3959faf16a1ee03467a7dbeecc0710d2419e248",
+    "bytes": 3595
+  },
+  {
+    "path": "app/src/main/res/layout/item_order_confirmation.xml",
+    "sha256": "b9fa5d4932619cf534106ffc28bd71bc274dc2ed9884ed8e7045bd36a56201f4",
+    "bytes": 5364
+  },
+  {
+    "path": "app/src/main/res/layout/item_search_merchant.xml",
+    "sha256": "3c271b45f38108232e0db0c7e76a4a49ef5fd9a2749766a36be2037bdbbb10aa",
+    "bytes": 3042
+  },
+  {
+    "path": "app/src/main/res/layout/item_store_deal.xml",
+    "sha256": "4630f37411ec6de69d4b105083b465379905b64a9bbb607cd68b1ea805eac11b",
+    "bytes": 2505
+  },
+  {
+    "path": "app/src/main/res/layout/item_store_dish.xml",
+    "sha256": "beeea5eb428837fc606bb52c33853ea93f4d245f1dc99686c2be8fd0cf9da1df",
+    "bytes": 1772
+  },
+  {
+    "path": "app/src/main/res/layout/item_store_header.xml",
+    "sha256": "d8d02d8e2151b221c53033360ccac31998fd8e6a4cdbe5a63c1de54a47b8cdef",
+    "bytes": 1896
+  },
+  {
+    "path": "app/src/main/res/layout/item_store_review.xml",
+    "sha256": "2d189875a72f005cfd793f42d3340fc127ce4e26f92b0c2424038eb79eac1774",
+    "bytes": 2010
+  },
+  {
+    "path": "app/src/main/res/layout/item_store_tabs.xml",
+    "sha256": "bf8acbe0b026775fdf337fb3ded7e919e2878098004af93beea52a3c70b9dfac",
+    "bytes": 786
+  },
+  {
+    "path": "app/src/main/res/layout/item_voucher_row.xml",
+    "sha256": "a401fe4a3571261e42bebc1d57e157e572194c52016a8e3112f2a897d42b9028",
+    "bytes": 830
+  },
+  {
+    "path": "app/src/main/res/layout/sheet_deal_checkout.xml",
+    "sha256": "48ef7370c02f2d01eb8cb11abbc775906f6d7a198518f742680c84645ae6ad06",
+    "bytes": 4637
+  },
+  {
+    "path": "app/src/main/res/layout/view_error_retry.xml",
+    "sha256": "cf3499d2178e90bddf556f08774b68900337022c71dd80ce00fee379bb409b41",
+    "bytes": 3167
+  },
+  {
+    "path": "app/src/main/res/layout/view_network_error.xml",
+    "sha256": "255b3d55ad8bcb3afda234962c18774963ce8b7e4ab85310f5992e08bdd7b287",
+    "bytes": 1854
+  },
+  {
+    "path": "app/src/main/res/layout/view_orders_empty.xml",
+    "sha256": "2edf2ba9e17e6ea0b90f5267e8182fcfc48bb7d9425fece3dfa9d91e9ec6f3a3",
+    "bytes": 1749
+  },
+  {
+    "path": "app/src/main/res/menu/bottom_navigation_menu.xml",
+    "sha256": "18bc3aef99fbc78d3966a632ccd4e74970745ac107f2b40801784866fd7c5b59",
+    "bytes": 691
+  },
+  {
+    "path": "app/src/main/res/navigation/nav_graph.xml",
+    "sha256": "3867d9b6ffdbf98b1d6c3574a74d6a24cb022998a190d06d51c7f6111a8c96c7",
+    "bytes": 6009
+  },
+  {
+    "path": "app/src/main/res/values/agent_styles.xml",
+    "sha256": "14979db325f6c0829b1b3a9c648f354141e502b257b69158e5159b93ae8a6fbf",
+    "bytes": 593
+  },
+  {
+    "path": "app/src/main/res/values/auth_exact_strings.xml",
+    "sha256": "2b6bbc564a15572872d79983dcfb01c3e0a486d019a046572a41e9ddd81c985c",
+    "bytes": 1648
+  },
+  {
+    "path": "app/src/main/res/values/auth_exact_styles.xml",
+    "sha256": "9cb368b1ca1722a4ba7207f0ac6e21f6faab996f2a782248906c1b01c882eed0",
+    "bytes": 2483
+  },
+  {
+    "path": "app/src/main/res/values/catalog_image_ids.xml",
+    "sha256": "eb540ac625338cf6c81c00e5c6fad570a93041fa6e6d8881ead962e6dfcc8346",
+    "bytes": 242
+  },
+  {
+    "path": "app/src/main/res/values/colors.xml",
+    "sha256": "28c5ae393c58b7617892616e1dac87ba646aabafefb39e435c0baeb096f824c3",
+    "bytes": 1802
+  },
+  {
+    "path": "app/src/main/res/values/compare_styles.xml",
+    "sha256": "a6ad15da668e3998ff1d5a19d6877a32bc9f8bd18c5a52afeac8c4ed502dea55",
+    "bytes": 1057
+  },
+  {
+    "path": "app/src/main/res/values/home_styles.xml",
+    "sha256": "19bc29c3b5ff33c8f907cf348d1b6050e16ffc5d1113ac68aaebf12aa4c9fb17",
+    "bytes": 2143
+  },
+  {
+    "path": "app/src/main/res/values/profile_styles.xml",
+    "sha256": "a860af53f11f6244a0eae5be5e1a44452b6514f34ec111fedd8eaad3874d818a",
+    "bytes": 500
+  },
+  {
+    "path": "app/src/main/res/values/purchase_styles.xml",
+    "sha256": "c9e0bc95aaaa80802c075bc4faefa6408115e102f0cf610592d20d21b99755e7",
+    "bytes": 1443
+  },
+  {
+    "path": "app/src/main/res/values/retired_navigation_ids.xml",
+    "sha256": "42a3f4b987d3694727c9a2950aceb58cb206020bc17a55cedd493e41eb46d6be",
+    "bytes": 485
+  },
+  {
+    "path": "app/src/main/res/values/strings.xml",
+    "sha256": "9370b2e5f160f6e1d03d6678a76ef3808527d9fc17d7c43814fc21b1a71f2926",
+    "bytes": 9063
+  },
+  {
+    "path": "app/src/main/res/values/strings_asr.xml",
+    "sha256": "5968a71c385668fe3fd804abddd6a87f699cf8dadeb76eadcb1a3f53b64b73bc",
+    "bytes": 2114
+  },
+  {
+    "path": "app/src/main/res/values/themes.xml",
+    "sha256": "42eb2b6ef86eb11307fe1e017db5937c9f062883b42bff9842cd813f9463adf6",
+    "bytes": 1080
+  },
+  {
+    "path": "app/src/main/res/values-v27/themes.xml",
+    "sha256": "ea001691e1a0040fd5adc94c2aeda5b8a8dfd1505bcff96d06aaf80c61e1c422",
+    "bytes": 315
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/cache/CatalogCachePolicyTest.kt",
+    "sha256": "4f13503a1902e2d309ea8f8e246228ac947675ddd44cffc736316810e84bb795",
+    "bytes": 2810
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/cache/CatalogOfflineStateTest.kt",
+    "sha256": "0ee37548967cdc96939fe3f65b1aa4abab252506eadcb89aacd9f0bc2a2af6cb",
+    "bytes": 6347
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/cache/CatalogOnlineTestEnvironment.kt",
+    "sha256": "af95dbdd567d6da28b028be6504635cedaeca3816e94525e75cfd682a156924b",
+    "bytes": 1387
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/cache/CatalogRecoveryRefreshTest.kt",
+    "sha256": "af3d333e7810c152f7daa0735760bc2d7ec26e72842a423488d4382064573e83",
+    "bytes": 6454
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/cache/PublicCatalogCacheCodecsTest.kt",
+    "sha256": "83f08f6fab97534027ea7d4c2997c9c582c5ca5d69efdf72194e6cf110214eaa",
+    "bytes": 1928
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/config/ApiBaseUrlBuildTypeTest.kt",
+    "sha256": "c470d70e7ae3706a125fbe058ebd37c51def28b49752a15ebfbadc72fc88c81a",
+    "bytes": 2203
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/config/DebugNetworkPolicyTest.kt",
+    "sha256": "0b88aba320c1a99eb7c76a29e6ad2808dac47756ef39115539fccc48e08a72bd",
+    "bytes": 1377
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/AfterSaleImageLoaderTest.kt",
+    "sha256": "7fb8c1254affeae39bc198571d57d33f61b82811be5111e6c368289ec2692110",
+    "bytes": 4199
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/CatalogImageRequestPolicyTest.kt",
+    "sha256": "3366a22ae3cccc51f4cedb5a303472705eb5b9a97a32e7f36863ff700d0f2be8",
+    "bytes": 2576
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/CatalogImageThumbnailUrlTest.kt",
+    "sha256": "93eb758e197f4415af5bd3dbeeecf707d691e1612fa619aca54e6021db83787b",
+    "bytes": 2428
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/CatalogImageUrlsTest.kt",
+    "sha256": "cb2ef9fc628ee9f2cd6a4eba2de599d3f01759dfe731099ece5c19cf2e6157ea",
+    "bytes": 1498
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/DestroyedCatalogImageReleaseTest.kt",
+    "sha256": "559f306eafa19de69e0759bd71720a4ea123c4ecad88d9cf897f5e5636e67f57",
+    "bytes": 1867
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/image/ImageFallbackTest.kt",
+    "sha256": "69327da36c9a2979f662c669f5c04dec533a2c79e1fd26f1fc9ade0fd012f008",
+    "bytes": 596
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/navigation/NoTakeawayNavigationTest.kt",
+    "sha256": "de349db94898033261f0c9bfecf71765aa4d7268ce4764549008a0b6cfcf99b1",
+    "bytes": 2217
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/navigation/RegisteredBusinessRouteTest.kt",
+    "sha256": "658855e7023d5578474aea60db3394db2b515bdc4918595d8f874520dac5295c",
+    "bytes": 1289
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/navigation/SessionRouteCoordinatorTest.kt",
+    "sha256": "6c3455bb4e1f7d601f504a6e262bed87de1a6c29a5456939e5a6e35b91bf0ed5",
+    "bytes": 2278
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/navigation/TopLevelNavigationStateTest.kt",
+    "sha256": "308ccfc0697ad97fc06ccebab01ce39ec99d96b0df45e9b288c009eef037719e",
+    "bytes": 15936
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/ApiClientCancellationTest.kt",
+    "sha256": "2e56914ef6a3530f5558cbc030d61ee9b86ea55e3a4570b8c34aec0cd53c8514",
+    "bytes": 6250
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/ApiClientIdentityTest.kt",
+    "sha256": "8b36c994f7b5baecb8d057cf2ab8fcfe63981b782a1107b0fdb386bb430ff9ca",
+    "bytes": 4099
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/ApiClientTest.kt",
+    "sha256": "8835f7856665e21e0fb98d457a8f16cd463a0bd53adfdde74a6fa990f82d27ec",
+    "bytes": 3299
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/CoroutineCallExecutorTest.kt",
+    "sha256": "c24d0a50747db2f92aad662241e217dbd134e286bfdee87c18f1543fba1a1c8a",
+    "bytes": 4811
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/OfflineWriteInterceptorTest.kt",
+    "sha256": "b1134b3b38629c503c6711f2c2e41445f1d5ef003590b0324a9cf231e80473be",
+    "bytes": 2535
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/network/SessionRenewalInterceptorTest.kt",
+    "sha256": "c5b29d242ef7380404cdeeef84023bdb76827b3f8a72c4db69ac442831503a3f",
+    "bytes": 5896
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/core/speech/AsrInputPolicyTest.kt",
+    "sha256": "43ec660d5b9658bb4ce61c396c8f7162de81323d6cf582e74f2a384dcccf0ec3",
+    "bytes": 2714
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentAfterSaleCardTest.kt",
+    "sha256": "368e5a69574c43db0739dbb4d22270d419bf07d7dffd9c2c1be403bfef9b56ec",
+    "bytes": 5492
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentCardRendererTest.kt",
+    "sha256": "95f1807e1b124c68136db686de1ca178e738e8da5ce9bfdfc2cd2034bf6b9768",
+    "bytes": 1224
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentChatStateTest.kt",
+    "sha256": "fce58a3e427e26f6c4baf4c9990bf68707a05abef8959625347070a6b4b62da9",
+    "bytes": 3530
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentEventIdentityIndexTest.kt",
+    "sha256": "cdb26133096491f3ddbb636899c534d0d48c64945619232310dfb2101e36230f",
+    "bytes": 1794
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryHttpRepositoryTest.kt",
+    "sha256": "fcb3b81dedef0d0adea5fae7247f0445affb08662ce38a22b300ec8f9f45e3ed",
+    "bytes": 3569
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentHistoryRecoveryTest.kt",
+    "sha256": "a3718e9b8ea70b881a334a3db2cb3f2e4d82c6dabb0836b5dcaed192a15092ad",
+    "bytes": 13002
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentLoginGateTest.kt",
+    "sha256": "eb5677a181e0fe18df4f5a959afde69cfd90638017884e76a0abe4d70ac78d3d",
+    "bytes": 2598
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentMessageIdentityTest.kt",
+    "sha256": "f39b4d9503fd2a9ef89a7b332a30b7f4426b3086a059356a89bb3532b312a14d",
+    "bytes": 1571
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentPageCancellationTest.kt",
+    "sha256": "fb86dc134a3f47aad819a3bb41396a54aaefb1d39088bf7fd138e21a6a125f98",
+    "bytes": 3036
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentRenderRowsTest.kt",
+    "sha256": "aae4d33660c0270cd4a01a61b31fdb0e638b1da6d32e8a79bf7587ceab3f9c98",
+    "bytes": 4601
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentSendFocusTest.kt",
+    "sha256": "7d732047e58e2b66aed54421fa9b22af3631320040568987368fd3b069ae1db4",
+    "bytes": 1577
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentSessionExpiryTest.kt",
+    "sha256": "db7593849f1990e72eb6014041063b4c291adc1666f96955c52ca037c40c402c",
+    "bytes": 5766
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentStateCheckpointTest.kt",
+    "sha256": "b7728687da8382f671da89593dd9e79863ea2764f4a1b6e8d99d4e477f5a31e0",
+    "bytes": 3316
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentStreamBackpressureTest.kt",
+    "sha256": "c043c1ffe7eb0bb17df96b59fd8ddd13cfdda26fe4f589fda2b3272a2599b2dc",
+    "bytes": 8713
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentViewModelTest.kt",
+    "sha256": "384adda1091bd0997fb9ef16d375318ba9cdfe62fa4a65cb782e41f3a6cb1a9c",
+    "bytes": 27336
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/AgentVoiceInputViewModelTest.kt",
+    "sha256": "54141d4c1a036a3c11a0a3f4d2e32771d20ae74db1f7a00a7240ab0a72696eff",
+    "bytes": 8539
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/HttpAgentRepositoryTest.kt",
+    "sha256": "d2f38a96c8b8fdf8281c7069503b960314761764a80b61bcfa6579e6d569504e",
+    "bytes": 12598
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/PerformanceReplayInputTest.kt",
+    "sha256": "00809c95ab4601e9cb4da909cabfcedba84d82c2e475e618cc3bbbc925ba4d9a",
+    "bytes": 2688
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/Task5ChatStateTest.kt",
+    "sha256": "1758d1f1261658f3c2ae5775f9900a548bbd63a94a532a6cd3e589d12a17c45f",
+    "bytes": 13172
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/Task5ConfirmationActionTest.kt",
+    "sha256": "83a28758514f33c19c068eeffa10c3bc4853956a6dc9d3ad0e6b6cf1da7814d3",
+    "bytes": 13074
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/agent/Task8AfterSaleActionTest.kt",
+    "sha256": "52238258f89f8d6434c318cf1e7610fb251d8942067b1ab33d9f394ae65efdb5",
+    "bytes": 9315
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/AuthFormProcessorTest.kt",
+    "sha256": "37f004986980a4ab8d6b36853a747cbf3b018cffed9439e10f9f91951eaf8b5a",
+    "bytes": 8212
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/AuthNicknameContractTest.kt",
+    "sha256": "d3c6c78ae8cfdffb5bf22ac671bda1b14548a0471883ac2832e7adbe9f69120a",
+    "bytes": 1003
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/SessionRenewalPackageTest.kt",
+    "sha256": "4c443bd5a58d2a307e9fc312697e231ddaff7d733938303c293de46787b1e3ba",
+    "bytes": 1958
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/SessionRenewalTest.kt",
+    "sha256": "31802b79daee4579c177841520b398083b28b17e4c8bafc87489c5fde4c0d22e",
+    "bytes": 8937
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/SessionRepositoryTest.kt",
+    "sha256": "d986a3c91be236e669b3a8031586387469f91e384b98562b61bc24497d1b8739",
+    "bytes": 7989
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/auth/SessionTokenInvalidationTest.kt",
+    "sha256": "43b273ca7c67f99aabbdd2da99def115aa091ec8cab8716e39071819eb2715cd",
+    "bytes": 3525
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/compare/AgentCompareInputTest.kt",
+    "sha256": "60211ae2768aa53bb8865dfe4f4549a1d2021a2f8b2d14ce5e0197f2dce87ad3",
+    "bytes": 6153
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/compare/CompareCatalogViewModelTest.kt",
+    "sha256": "0a165e9b8e4f17c3a83dc670632ed417e85fb205d7c0971fd89e52e8efdd53e6",
+    "bytes": 5716
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/compare/CompareSelectionTest.kt",
+    "sha256": "5fb6edecd5f44a79b1bc7c445df789ae03b2251ae0e564bb8d68d8103a55c6c2",
+    "bytes": 1984
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/compare/DealCompareViewModelTest.kt",
+    "sha256": "16bb524d96a478202c8fd85c2c92c3dfe8a8f951b55c71a197d0b44cc12c083c",
+    "bytes": 7112
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/deal/DealDetailLoadStateTest.kt",
+    "sha256": "b866ad20edf40fbfa1872cd16cccb2dc9b7ef07a0c94a29b5e9cdeb1d92fafca",
+    "bytes": 9611
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/deal/DealDetailPayloadContractTest.kt",
+    "sha256": "7a8153317182708b38d20d8fa050052d861baa4840eae5d0258cbd99357d4a92",
+    "bytes": 2137
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/deal/DealDetailSchedulingTest.kt",
+    "sha256": "3151daabcbcc8cbb7befe50639d195e4de58a179a2293827b6c0cc26a6ea4de4",
+    "bytes": 9001
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/deal/GroupBuyingRepositoryTest.kt",
+    "sha256": "ffb5b2ec06d1e3c9367a1d130fc8e22c850e5cf284c8705146d46bcdfb84f0e9",
+    "bytes": 2309
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/home/HomePresentationTest.kt",
+    "sha256": "38c02c15d030c103a52153fef5defe345306e2cb7d3f34b86d17ebc4b23f0d2f",
+    "bytes": 1368
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/home/HomeSortTest.kt",
+    "sha256": "ea12b63e86826dcb8aef528bd21d913257c8154832ca2705e1041165a40bea84",
+    "bytes": 734
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/merchant/MerchantFeedViewModelTest.kt",
+    "sha256": "694be73840d4a0b6c21920e1bf3f51348912dfe7617ff48ff8a79a6c2e637f13",
+    "bytes": 13592
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/merchant/MerchantMenuPresentationTest.kt",
+    "sha256": "db1603e9d086cf50b6f5689c9b88fd5a85f79b969bd30d173a2dd52c5e4400e8",
+    "bytes": 1933
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/order/FakeApiOrderingFlowTest.kt",
+    "sha256": "303681790e4811feb6999782db05992d7a2835c2a48aac732f3d46ae1f594021",
+    "bytes": 7697
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/order/OrderPresentationTest.kt",
+    "sha256": "67c785afa8a24258190c117098ffa26bb0a8fd9224a3269b62243c082011fa8f",
+    "bytes": 2126
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/ordering/CheckoutPresentationTest.kt",
+    "sha256": "9f735da93db7e5b7ab711a8f771ba3f1833aea0bd72c438bb1ac4e60bf24b004",
+    "bytes": 2149
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/ordering/OrderingRepositoryTest.kt",
+    "sha256": "af6554c8259ff2384799b2a37bbf6708046bcfc0eae14f24aa83bcd4b8a7d453",
+    "bytes": 8044
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/ordering/OrderingViewModelTest.kt",
+    "sha256": "dd3891be773928880ced79c205444c6052bc68e14045ff217b3f39175d9b0c8e",
+    "bytes": 43684
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/profile/ProfileSettingsBehaviorTest.kt",
+    "sha256": "3486a7b71288ce2859c5efe007b706e19b3a3cc83e39c0f5ae11cc84593ccd32",
+    "bytes": 2972
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/purchase/PurchaseStateTest.kt",
+    "sha256": "998fce284f455bd20d707d439e0ab7363fbae07f4bb99d702bfba8c4e17ea10b",
+    "bytes": 5462
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/search/MerchantNavigationPagesTest.kt",
+    "sha256": "db9e73a4403be863cc3ff92b1973167d3ed80b1164bec903adde9130aa10dbce",
+    "bytes": 10675
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/search/SearchUiPresentationTest.kt",
+    "sha256": "3a0a61479c153ffa454cccc999b539005886abbaec9c03648979a3591fe0838d",
+    "bytes": 1418
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/BusinessListStateTest.kt",
+    "sha256": "b7b1b23f03226414efb45836d215a6e16a83f2a13e4a703930efe69a7a64e5a9",
+    "bytes": 11051
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/CachedCatalogRepositoryTest.kt",
+    "sha256": "07dda05399e5933f7c2ede9fd8d4e4873989112edb6312d02daa5ef460f18629",
+    "bytes": 7369
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/CatalogRepositoryTest.kt",
+    "sha256": "fa5043f412b8470a4c8efe4cf41d8278a3c12e03516b1fc9141e21e03131a7fc",
+    "bytes": 5001
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/CatalogRowIdentityTest.kt",
+    "sha256": "7f75ab562039edc0ab373da5cf97a2afaa450ade54943e700cc38c5842df9bde",
+    "bytes": 5504
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/RepositoryParsingDispatcherTest.kt",
+    "sha256": "64626d18084380f1c992d9ddb462dcada0e4b05ca6254d93fd5febb8096dca07",
+    "bytes": 8175
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/store/StoreQuerySchedulingTest.kt",
+    "sha256": "ebb994eeeeb1f745e66443b8a212f200830bf2c432ca4b82a8b816556f1b8639",
+    "bytes": 5215
+  },
+  {
+    "path": "app/src/test/java/com/fandazi/app/feature/voucher/VoucherRepositoryTest.kt",
+    "sha256": "9e7be51e4795a933b1db0c53b7c1fe9619fd4c40ab1f3f8ee40f1f26e8496632",
+    "bytes": 7665
+  },
+  {
+    "path": "benchmark/src/main/AndroidManifest.xml",
+    "sha256": "3af40bfa05233ea262b3b394ababb00cc722314a378567dd8615bca11b260c11",
+    "bytes": 347
+  },
+  {
+    "path": "benchmark/src/main/java/com/fandazi/app/benchmark/FandaziJourneyBenchmark.kt",
+    "sha256": "f4cef2807ed064cab1ff56af1fac6d918f6b3c83c9ec56120e89dd7de260047e",
+    "bytes": 9437
+  },
+  {
+    "path": "benchmark/src/main/res/xml/network_security_config.xml",
+    "sha256": "cd47c64486763ada8b7742ebab15974c67adcd724d0aadcd76de6d60cf7bcde6",
+    "bytes": 451
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.jar",
+    "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+    "bytes": 43705
+  },
+  {
+    "path": "gradle/wrapper/gradle-wrapper.properties",
+    "sha256": "cdab1ffb439219b1db125e3c99a86cf2424f8762b9b3faa404ed061e3635ecde",
+    "bytes": 251
+  }
+]
