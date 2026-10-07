@@ -1,0 +1,54 @@
+{
+  "apks": [
+    {
+      "path": ".runtime\\home-ablation-20261007\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "2737248446ca7d6b77edca7cf83b458f7d1d3ab2c24b00db67816693c7e9e18f",
+      "bytes": 238400795
+    },
+    {
+      "path": ".runtime\\home-ablation-20261007\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "sha256": "5a9a684432bbd4500dae2f6d95913d780d7479fe4ba3ba8800a06ccbce3233f7",
+      "bytes": 594657
+    }
+  ],
+  "sourceManifestSha256": "954ddf1b3ae938fcb28cff0c06c0a9e7809462b91278be6d72cbdf800ef12dc7",
+  "batches": [
+    {
+      "batch": 1,
+      "passed": true,
+      "instrumentExit": 0,
+      "pullExit": 0,
+      "elapsedSeconds": 65.59037494659424
+    },
+    {
+      "batch": 2,
+      "passed": true,
+      "instrumentExit": 0,
+      "pullExit": 0,
+      "elapsedSeconds": 67.21606302261353
+    },
+    {
+      "batch": 3,
+      "passed": true,
+      "instrumentExit": 0,
+      "pullExit": 0,
+      "elapsedSeconds": 67.80187654495239
+    },
+    {
+      "batch": 4,
+      "passed": true,
+      "instrumentExit": 0,
+      "pullExit": 0,
+      "elapsedSeconds": 66.35568904876709
+    },
+    {
+      "batch": 5,
+      "passed": true,
+      "instrumentExit": 0,
+      "pullExit": 0,
+      "elapsedSeconds": 61.798779249191284
+    }
+  ],
+  "adbPort": 5041,
+  "serial": "emulator-5580"
+}

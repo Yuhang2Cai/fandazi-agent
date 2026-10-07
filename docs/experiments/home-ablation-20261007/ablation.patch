@@ -1,0 +1,85 @@
+--- a/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt
++++ b/app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt
+@@ -7,7 +7,7 @@
+ object CatalogNetworkAccess {
+     @Volatile private var publicReadUnavailable=false
+     /** 平台仅报告网络存在；实际后端不可达仍由来源流标记，不能凭WiFi图标宣称请求成功。 */
+-    fun connected(context:Context):Boolean {val manager=context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager;val network=manager.activeNetwork ?: return false;return manager.getNetworkCapabilities(network)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)==true}
++    fun connected(context:Context):Boolean = com.fandazi.app.core.perf.HomeAblationProbe.connected {val manager=context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager;val network=manager.activeNetwork;network!=null && manager.getNetworkCapabilities(network)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)==true}
+     /** 图片/业务写入保守同时要求连接存在和目录服务未出现当前失败。 */
+     fun available(context:Context):Boolean=connected(context) && !publicReadUnavailable
+     /** 实际目录在线成功才能清失败；刷新阶段不自行假定网络已恢复。 */
+--- a/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt
++++ b/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt
+@@ -29,6 +29,8 @@
+ 
+     /** options传递稳定版本、访问归属及重试模式；只改图片请求，不执行交易或元数据写入。 */
+     fun load(image:ImageView,url:String?,alt:String?,options:CatalogImageRequestOptions,refreshMetadata:()->Unit) {
++        // 仅隔离消融APK：用暖态真实显示快照替代本次加载入口，返回后不执行请求重建。
++        if(com.fandazi.app.core.perf.HomeAblationProbe.replay(image,false))return
+         // 复用前先取消旧请求并清理旧点击与滤镜，避免旧条目的监听或占位影响新图片。
+         Glide.with(image).clear(image)
+         image.setOnClickListener(null)
+--- a/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt
++++ b/app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt
+@@ -27,6 +27,8 @@
+ 
+     /** 小图同样支持稳定版本与归属；普通请求保留已有默认缓存，不增加无依据尺寸覆盖。 */
+     fun thumbnail(image:ImageView,url:String?,alt:String?,options:CatalogImageRequestOptions,refresh:()->Unit) {
++        // 仅隔离消融APK：用暖态真实显示快照替代本次加载入口，返回后不执行请求重建。
++        if(com.fandazi.app.core.perf.HomeAblationProbe.replay(image,true))return
+         // 取消旧请求和点击监听，后续缺图/失败分支只绑定当前条目的局部刷新。
+         Glide.with(image).clear(image)
+         image.setOnClickListener(null)
+--- a/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt
++++ b/app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt
+@@ -17,10 +17,15 @@
+ object CatalogRenderer {
+     /** 重绑单个已创建骨架；事实和图片均属于当前公开资源，点击由当前生命周期Fragment接收。 */
+     fun bindStore(card:android.view.View,store:CatalogStore,query:CatalogQuery,open:()->Unit) {
++            // 消融保持距离网络读取次数，文字冻结只用于合成场景成本定位。
++            val renderedDistance=if(!com.fandazi.app.core.cache.CatalogNetworkAccess.available(card.context))"距离未知"else distance(store.distanceMeters)
++            if(!com.fandazi.app.core.perf.HomeAblationProbe.skipText) {
++            if(com.fandazi.app.core.perf.HomeAblationProbe.active)com.fandazi.app.core.perf.HomeAblationProbe.textGroups++
+             card.findViewById<TextView>(R.id.store_name).text = store.name
+             card.findViewById<TextView>(R.id.store_rating).text = store.rating?.let { "★ $it" } ?: "暂无评分"
+             card.findViewById<TextView>(R.id.store_reviews).text = "${store.reviewCount}条评价"
+-            card.findViewById<TextView>(R.id.store_distance).text = if(!com.fandazi.app.core.cache.CatalogNetworkAccess.available(card.context))"距离未知"else distance(store.distanceMeters)
++            card.findViewById<TextView>(R.id.store_distance).text = renderedDistance
++            }
+             // 缺图仅读取这一门店的图片字段，保留原列表、筛选条件与其他卡片文本。
+             val application=card.context.applicationContext as FandaziApplication
+             CatalogImageMetadataRefresh.bind(card.findViewById(R.id.store_image),store.imageUrl,store.imageAlt) {
+@@ -30,6 +35,8 @@
+                 }
+             }
+             val deal = store.featuredDeal
++            // 套餐文字与门店文字共同冻结，图片绑定及身份更新继续执行。
++            if(!com.fandazi.app.core.perf.HomeAblationProbe.skipText) {
+             card.findViewById<TextView>(R.id.deal_name).text = deal?.title ?: "暂无可售套餐"
+             card.findViewById<TextView>(R.id.deal_price).text = deal?.priceText().orEmpty()
+             card.findViewById<TextView>(R.id.deal_original_price).apply {
+@@ -37,6 +44,7 @@
+                 paintFlags = paintFlags or Paint.STRIKE_THRU_TEXT_FLAG
+             }
+             card.findViewById<TextView>(R.id.deal_discount).text = deal?.let { discount(it.priceCents, it.originalPriceCents) }.orEmpty()
++            }
+             // 套餐不存在时没有可刷新对象，不能用全页刷新或其他套餐照片伪装本图。
+             CatalogImageMetadataRefresh.bind(card.findViewById(R.id.deal_image),deal?.imageUrl,deal?.imageAlt,thumbnail=true) {
+                 if(deal==null) null else when(val result=application.groupBuyingRepository.loadDeal(deal.publicId)) {
+--- a/app/src/main/res/layout/item_group_buy_store_card.xml
++++ b/app/src/main/res/layout/item_group_buy_store_card.xml
+@@ -1,6 +1,6 @@
+ <?xml version="1.0" encoding="utf-8"?>
+ <!-- 首页和搜索结果共用的门店卡片，不包含配送、起送价或购物车字段。 -->
+-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="124dp" android:layout_marginBottom="8dp" android:background="@drawable/group_buy_card_background" android:clickable="true" android:elevation="2dp" android:focusable="true" android:orientation="horizontal">
++<com.fandazi.app.core.perf.AblationCardLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="124dp" android:layout_marginBottom="8dp" android:background="@drawable/group_buy_card_background" android:clickable="true" android:elevation="2dp" android:focusable="true" android:orientation="horizontal">
+     <ImageView android:id="@+id/store_image" android:layout_width="130dp" android:layout_height="match_parent" android:contentDescription="门店图片" android:scaleType="centerCrop" />
+     <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:paddingStart="10dp" android:paddingTop="9dp" android:paddingEnd="9dp" android:paddingBottom="8dp">
+         <TextView android:id="@+id/store_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:textColor="@color/group_buy_text" android:textSize="17sp" android:textStyle="bold" />
+@@ -21,4 +21,4 @@
+             </LinearLayout>
+         </LinearLayout>
+     </LinearLayout>
+-</LinearLayout>
++</com.fandazi.app.core.perf.AblationCardLayout>
