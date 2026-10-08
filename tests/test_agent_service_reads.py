@@ -199,32 +199,6 @@ def test_deal_discovery_requires_scope_even_if_extractor_returns_deal_id():
     assert output[-1]["status"] == "waiting_input"
 
 
-def test_city_code_question_restores_category_in_the_correct_spring_field():
-    """无城市时先追问，恢复后把原品类放到 category，不能误用 keyword 或默认城市。"""
-    client, secret, repository, first_calls, classifier, _ = build_read_app(
-        "store_recommendation", {"category": "火锅"}, "search_stores", {"stores": [store_row()]},
-    )
-    first = events(send(client, secret, "推荐附近的团购火锅门店"))
-    paused = repository.load("fixture-run")
-    restored, next_secret, _, calls, next_classifier, next_extractor = build_read_app(
-        "store_recommendation", {}, "search_stores", {"stores": [store_row()]}, store=repository,
-    )
-    second = events(send(restored, next_secret, CITY_CODE))
-
-    # 输入补充必须恢复原条件且仅调用一次搜索，不在缺定位时构造经纬度或距离筛选。
-    assert first_calls == []
-    assert paused["slots"] == {"category": "火锅"}
-    assert paused["phase"] == "cityCode"
-    assert_successful_read(second, "search_stores")
-    assert calls[0]["body"]["payload"] == {"cityCode": CITY_CODE, "category": "火锅"}
-    assert next_classifier.calls == next_extractor.calls == []
-    assert classifier.calls == ["推荐附近的团购火锅门店"]
-    assert first[-1]["eventType"] == "input_required", first
-    assert first[-1]["payload"]["inputKey"] == "cityCode"
-    assert first[-1]["status"] == "waiting_input"
-    assert repository.load("fixture-run")["slots"] == {"cityCode": CITY_CODE, "category": "火锅"}
-
-
 @pytest.mark.parametrize(("intent", "tool", "query", "result", "payload"), [
     ("coupon", "query_coupon", "查询我的优惠券", {"coupons": []}, {}),
     ("faq", "query_faq", "团购券退款规则是什么", {"faqs": []}, {"question": "团购券退款规则是什么"}),

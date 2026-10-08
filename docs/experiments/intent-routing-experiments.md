@@ -1307,3 +1307,18 @@ R3 的真实平均延时等于逐请求总时间的均值。可用 `T规则 + T�
 - 在线控制：本轮新建随机开发账号，经真实报价和模拟支付取得一张券；真实Spring18081及新Agent8091。三个阶段各验证问候取消、无工具调用、后续新run，券事实前后相同，未确认退款。API脚本及脱敏结果位于Android工作区.scratch/refund-greeting-ending/，凭据仅放私有忽略文件。
 - Android路径：maestro/refund-greeting-ending.yaml覆盖三个等待阶段及取消后的普通问候；共用flows/refund-greeting-send.yaml和flows/refund-greeting-phase.yaml。模拟器为独立emulator-5570，既有实验模拟器不变。实际执行和独立验收另行记录，不将本段开发自测替代独立验收结论。
 - 结论范围：普通退款补充信息多一次意图判别，以换取新问候不再被补槽消费；不宣称任意闲聊、其他业务意图切换或复合退款的中断设计已经完成。未改动千级规则人工审批状态。
+
+## 无定位推荐与退款资格说明回归（CHAT-LOCATION-20261008）
+
+- 目的：用户要求无定位仍推荐真实餐厅，并核查有团购券却没有可退候选的回复。
+- 前置：Agent 37cab31；手机仓库8c666d2。真机核查发现已有退款申请时canRefund=false，券详情实际提供查看进度；未改变业务资格、删除申请或产生新交易。
+- 根因：单目标门店推荐强制追问城市，旧恢复轮将整句补充直接存入cityCode；工具契约也要求cityCode，尽管Spring目录已支持城市缺省。
+- 修复：权威契约及受控副本令城市可选，同步摘要；单目标无城市搜索使用后端RECOMMENDED排序并展示首家真实门店，文案明确未定位、不按距离排序。已知城市保持原筛选，空目录保持真实空态；旧城市等待轮重新抽取明确条件。复合任务及套餐范围追问不在本轮扩展范围。
+- 退款提示：有券但canRefund均为false时说明有券、引导进入券详情核对资格或已有申请；不能仅凭canRefund=false猜测已退款、已核销或具体拒绝原因。可退券仍正常列出。
+- 红灯：tests/test_store_without_location.py初次6失败、1通过。状态机及相关流程37项通过；扩大工具边界和契约检查147通过、1失败（摘要遗漏），同步manifest/source.sha256后契约34项复验通过，失败日志保留。
+- Java验证：隔离HEAD加本轮契约/测试执行AgentContractSchemaTest，6项失败/错误/跳过均0，mvn test package退出0。没有将脏工作区其他后端改动带入。
+- 真实API：已有测试账号无定位得到1张真实目录门店卡；该账号的可退款券仍进入选券，随后显式取消；前后券事实不变。未使用静态门店或创建退款申请。
+- 命令：python -m pytest tests/test_store_without_location.py tests/test_agent_service_reads.py tests/test_refund_greeting.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_group_buying_read_tools.py tests/test_cross_repo_contracts.py tests/test_spring_tool_client.py tests/test_after_sale_workflow.py tests/test_purchase_workflow.py tests/test_compare_context.py -q；MOBILE_PROJECT_ROOT指向手机契约权威仓库。
+- Android无生产代码变化；新增maestro/chat-store-without-location.yaml及flows/store-without-location.yaml，覆盖登录→无定位推荐→真实详情→返回→退款选券→取消。实际执行和独立验收见Android工作区.scratch/chat-voucher-recommendation，不以本文开发自测代替独立结论。
+- 真机当前界面已只读核查；自动审批拒绝真机Maestro操作（引用此前模拟器限制），未绕过，改在独立5570执行验收。原真机、5560及所有失败证据保留。
+- 最终开发复验：规范契约为仓库要求的LF并刷新摘要后，完整上述命令148项通过（29.16秒），双仓比对未跳过。Java契约6项通过；Windows运行中JAR重命名失败后，仅停止本任务进程，用独立运行副本重新打包并恢复服务，打包退出0。Android assembleDebug退出0，APK保持此前已验收摘要。

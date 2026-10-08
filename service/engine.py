@@ -279,7 +279,10 @@ class RunEngine:
             result = await self._call(state, request, emit, "list_user_vouchers", {}, "正在查询可退款团购券")
             choices = [row for row in result["vouchers"] if row["canRefund"]]
             if not choices:
-                await self._finish(state, emit, "当前没有可申请退款的团购券")
+                # 无可退资格不等于没有券；具体原因和已存在申请仍以券详情的后端事实为准。
+                message = ("已查到你的团购券，但当前没有可申请退款的券。请进入券详情查看退款资格或已有申请进度。"
+                           if result["vouchers"] else "当前没有可申请退款的团购券")
+                await self._finish(state, emit, message)
                 return
             state["choices"] = choices
             await self._pause(state, emit, "voucherId", "请选择要退款的团购券", [self._card("voucher", row, "select_voucher") for row in choices])
@@ -373,7 +376,13 @@ class RunEngine:
             from service.recommendation import recommend_deals
             await recommend_deals(self, state, request, emit)
             return
-        if state["phase"] in {"storeId", "cityCode"}:
+        if state["phase"] == "cityCode" and intent == "store_recommendation":
+            # 兼容升级前的城市追问：重新抽取明确条件，不能把重复推荐句整句写成城市代码。
+            extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
+            slots.pop("cityCode", None)
+            slots.update({key: value for key, value in extracted.model_dump(exclude_none=True).items()
+                          if key in {"cityCode", "category"}})
+        elif state["phase"] in {"storeId", "cityCode"}:
             slots[state["phase"]] = request.query.strip()
             Slots.model_validate(slots)
         if intent in {"store_info", "review_query"} and not slots.get("storeId"):
@@ -381,17 +390,22 @@ class RunEngine:
             return
         if intent == "store_recommendation":
             city = request.context.get("cityCode") or slots.get("cityCode")
-            if not city:
-                await self._pause(state, emit, "cityCode", "请提供所在城市代码；尚未取得位置，不能判断附近门店")
-                return
-            payload = {"cityCode": city, **({"category": slots["category"]} if slots.get("category") else {})}
+            # 城市只是可选范围；没有定位也查询真实目录，不编造默认城市或让用户填写内部代码。
+            payload = {"cityCode": city} if city else {"sort": "RECOMMENDED"}
+            if slots.get("category"):
+                payload["category"] = slots["category"]
             # 仅可信页面坐标可用于距离查询；没有定位时不捏造距离或默认所在城市。
             if request.context.get("latitude") is not None and request.context.get("longitude") is not None:
                 payload.update(latitude=request.context["latitude"], longitude=request.context["longitude"])
             result = await self._call(state, request, emit, "search_stores", payload, "正在查找门店")
-            for row in result["stores"]:
+            # 未指定城市的通用推荐只取后端稳定排序的首家；不能伪造门店或把无位置结果称为附近。
+            recommended = result["stores"] if city else result["stores"][:1]
+            for row in recommended:
                 await emit("card", {"card": self._card("store", row, "open_store")})
-            message = f"找到 {len(result['stores'])} 家符合条件的门店" if result["stores"] else "没有找到符合条件的门店"
+            message = f"找到 {len(recommended)} 家符合条件的门店" if recommended else "没有找到符合条件的门店"
+            if recommended and not city:
+                located = request.context.get("latitude") is not None and request.context.get("longitude") is not None
+                message = "为你推荐一家餐厅。" if located else "未获取定位，先为你推荐一家餐厅，不按距离排序。"
         elif intent == "store_info":
             result = await self._call(state, request, emit, "get_store_detail", {"storeId": slots["storeId"]}, "正在查询门店信息")
             await emit("card", {"card": self._card("store", result["store"], "open_store")})
