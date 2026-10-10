@@ -1,11 +1,11 @@
 # B2 十三类意图双仓集成验收报告
 
-日期：2026-10-10。阶段：双仓分支精确提交、隔离构建与真实模拟器验收完成，等待本次 master 合并许可；**未合入 master，未切换共享部署**。本报告由同一主 Agent 按步骤记录，结论以本轮实际运行证据为准。
+日期：2026-10-10。阶段：用户本轮明确回复“同意合入”后，双仓已合入各自 master，合并后回归通过；**本地 Git 合并完成，共享部署未切换**。本报告由同一主 Agent 按步骤记录，结论以本轮实际运行证据为准。
 
 ## 基线与来源
 
-- Agent 仓分支 `codex/refactor-intent13-b2-integration`，目录 `D:/project/intent13-b2-agent`，起点与当前 `master` 均为 `2904033a364f7d3ead1cc223285b711647cf8801`。
-- 手机/Spring 仓同名分支，目录 `D:/project/phone-agent/.worktrees/codex/intent13-b2-integration`，起点与当前 `master` 均为 `11e7c83bad711394e38da82cf03e77149209dfd9`。原主工作区和其他实验工作区未覆盖。
+- Agent 仓分支 `codex/refactor-intent13-b2-integration`，目录 `D:/project/intent13-b2-agent`，创建时的 `master` 起点为 `2904033a364f7d3ead1cc223285b711647cf8801`。
+- 手机/Spring 仓同名分支，目录 `D:/project/phone-agent/.worktrees/codex/intent13-b2-integration`，创建时的 `master` 起点为 `11e7c83bad711394e38da82cf03e77149209dfd9`。原主工作区和其他实验工作区未覆盖。
 - B2 来源为旧验收快照的 243 文件清单；筛选与移植依据分别见两仓 `docs/verification/intent13-b2-master/*-source-selection.json`。未扩样模板版本 `group-buying-intent13-goals-v3`，SHA256 `EA2A2C0E00F2D7A41893A889D94BDE27A860A9175F843B42143F423D19299178`。
 - 两仓精确提交树的内部协议 v2 文件 SHA256 均为 `C68BF77967199B088C632C8F6595E66730E5272A4DEAC5DD465898D1CC4162B0`；原实验工作区的 CRLF 来源字节 SHA 为 `52FCDDF9EE1C9B31A7D0E730E10C4D2CFFC9EA29A30D1DD792F4321E1221EB7A`。最新 master 的工具契约、退款中途问候和无定位推荐未回退。
 
@@ -57,7 +57,7 @@ B2 历史 337/360（93.61%）与本轮 `refund_after_sale → out_of_scope` 冒�
 | MI-05 Android | 通过 | 精确快照 387 单测、lint、两 APK；最终包实际安装。 |
 | MI-06 真实 UI | 通过，保留 B2 分类限制 | 单/复合、双写确认取消、恢复、错误和 master 回归均跑；原十二类逐类 Android 截图、runId/traceId 和状态见 `android-label-matrix-summary.json`；实际断开本任务 Agent 后 UI 显示可重试错误、进度清除、无确认卡，恢复服务健康。 |
 | MI-07 冻结与综合 | 通过本轮适用范围；性能结论有限 | 双仓精确树构建和最终 APK 主路径通过，12 条同设备耗时已实测；无预设 P95 门槛且样本小，不宣称性能达标或 arm64 真机结果。 |
-| MI-08 精确提交/合并 | 两仓已提交；未合并 | Agent `19e51d43892d804891ac685ab6429d95066fb665`，手机 `73886120d076080586c30049ad57813f44b0c5e3`；最终测试脚本与报告另作补充提交，master 合并必须取得本次明确许可。 |
+| MI-08 精确提交/合并 | 双仓已合入；合并后回归通过 | 用户本轮明确同意；Agent 合并 `73ce5c6`，手机合并 `c4c3b16`。批准源为 Agent `81a0874`、手机 `55ea95a`，合并树逐字节一致；详情见本报告末尾。共享部署未切换。 |
 
 ## 十二类 Android 与故障补充验收
 
@@ -67,7 +67,7 @@ B2 历史 337/360（93.61%）与本轮 `refund_after_sale → out_of_scope` 冒�
 
 额外在模拟器发送本人订单查询前仅停止本任务端口 8091 的 Agent 进程，Android 显示“Agent 服务暂不可用”和“暂时无法完成请求”，进度结束、无退款确认按钮；Maestro `intent13-b2-network-error.yaml` 退出码 0，截图 `C:/Users/caid0/.maestro/tests/2026-10-10_205326/intent13-b2-network-error/takeScreenshot/intent13-b2-network-error.png`。随后在 `finally` 恢复同一 Agent 源码与独立数据库，Agent `/internal/v2/health` 和 Spring `/api/stores` 均返回 200。半截流、旧版本、跨用户与过期确认的受控机制测试仍以 Python/Java 定向测试和隔离 API 演练为证据；不把自然网络故障计为发生过。
 
-两仓产品提交相对已通过快照仅增加报告、计划和实验记录；新增五个 Maestro 验收脚本只驱动已经验证的 APK，不改变 Android/Spring 产品源码。Agent 基线 `master` 仍为 `2904033a`，手机基线仍为 `11e7c83`。可合入代码的工程阻塞为零；已接受的分类误差、旧共享任务未收尾导致的实际部署切换延期，以及小样本性能边界在本报告中保留。
+两仓产品提交相对已通过快照仅增加报告、计划和实验记录；新增五个 Maestro 验收脚本只驱动已经验证的 APK，不改变 Android/Spring 产品源码。本次合并前复核 Agent `master` 为 `2904033a`，手机为 `11e7c83`；合并后指针见下。可合入代码的工程阻塞为零；已接受的分类误差、旧共享任务未收尾导致的实际部署切换延期，以及小样本性能边界在本报告中保留。
 
 ## 五项验收结论
 
@@ -78,3 +78,24 @@ B2 历史 337/360（93.61%）与本轮 `refund_after_sale → out_of_scope` 冒�
 | 实际运行 | 双服务 2.0、本地 MySQL、模拟器 5560 真链路通过；十二类各有真实标签/终态/截图，复合双写各入库一次；断连时明确错误、清除进度，服务恢复 200。 |
 | 源码可构建性 | Agent 快照树 `fc24ff8e` 测试及编译通过；手机快照树 `d4207bef` Maven package、Gradle lint 和双 APK 构建通过。最终分支相对快照仅增补文档和已运行 Maestro 脚本。 |
 | 适用性能 | Android 十二条首次进度平均 93.9 ms、终态平均 10032.4 ms，P95 分别 162.7/14587.3 ms；样本和缓存条件有限，无预设达标阈值，不判定总体性能或 arm64 真机。 |
+
+## 本次明确许可后的双仓 master 合并
+
+用户在本会话明确回复“同意合入”。合并前再次检查，两仓 master 均未前进，Agent 主工作树无改动；手机主工作树无已跟踪改动，原有未跟踪文件 9585 项与本轮新增跟踪路径无冲突。没有切换或重置 `D:/project/-Demo-master` 的旧工作区，也没有暂存手机原有材料。
+
+| 仓库 | 合并前 master | 批准的集成来源 | 本轮合并提交 | 合并树 |
+|---|---|---|---|---|
+| Agent | `2904033a364f7d3ead1cc223285b711647cf8801` | `81a08744310351cbbb09ef194c3add37e6cab9c6` | `73ce5c64427e2ef2811400db1bc14df65d6489c4` | `187a1af0d5b5257061ec7194ebfcafb0f9531981` |
+| Android/Spring | `11e7c83bad711394e38da82cf03e77149209dfd9` | `55ea95a681307fbfaf480f8e4501188895e86fe6` | `c4c3b16a09fd3d1a873e6df5d1c3340e2b4d83d7` | `b9ea8ada441b98aafcbcf6503c369c88d8b21b03` |
+
+分别在各自 master 工作树执行 `git merge --no-ff <批准来源>`，退出码均为 0、无冲突；`git diff --exit-code <批准来源> HEAD` 均为 0，且树 SHA 完全相同。手机合并后原 9585 项未跟踪文件清单相同。安全前置记录位于手机集成工作树 `.runtime/intent13-b2-master-merge/preflight.json`。
+
+合并后由同一主 Agent 亲跑以下回归，均退出码 0：
+
+- Agent master：设置 `MOBILE_PROJECT_ROOT=D:/project/phone-agent`，执行 `python -m pytest tests -q --disable-warnings --tb=short --basetemp .runtime/intent13-b2-master-merge/pytest-temp`，实际 **610 通过、20 跳过，59.80 秒**；`python -m compileall -q intent dag service node/base_node states persistence` 通过。日志在 Agent master `.runtime/intent13-b2-master-merge/pytest.log`、`compileall.log`。跳过项仍未作为通过计数。
+- 手机 master 的 backend：固定项目 Maven/JDK 执行 `mvn test`，实际 **202 项、0 失败、0 错误、0 跳过，48.856 秒**；`mvn -DskipTests package` 成功，4.018 秒。日志在手机集成工作树 `.runtime/intent13-b2-master-merge/mvn-test.log`、`mvn-package.log`。
+- 两仓 v2 契约 SHA256 仍均为 `C68BF77967199B088C632C8F6595E66730E5272A4DEAC5DD465898D1CC4162B0`；本任务 Agent `/internal/v2/health` 与 Spring `/api/stores` 复查均为 HTTP 200。
+
+隔离可构建性与 Android 真实运行证据复用有明确树依据：Agent master 对快照 `18a3ad7` 排除文档后无差异；手机 master 对快照 `7a67cc7` 排除文档与已运行 Maestro 脚本后无差异。Android 产品源码、配置、依赖均未再改变，因此复用该精确快照的 **387 单测、lint、双 APK 构建和最终 APK Maestro** 通过证据，本次 Git 合并没有再次构建或安装 APK。最终主包 SHA256 `F591241599C608E06FEC8BE05FA405D63D5A5FCC4B5D12774750281E6FE72DB3`、测试包 SHA256 `45281CC58E2A31A0605246201967CBC1B11BED47F38C8C1D3C3ADACCEA0547C5` 再次核验一致；隔离快照保留两包，开发工作树已替代旧包余数仍为 0，本次没有新增待清理 APK。前轮删除数量、大小和磁盘空间证据继续保留。
+
+退出验收冻结后，仅回写计划状态、统一实验记录、手机台账与两仓报告；不改变产品源码、冻结标准或实测准确率。两集成分支及证据工作树暂保留用于追溯，未推送远端。共享旧环境仍有 6 个未完成任务，未由本次 Git 合并自动切换部署，也未自动续跑或取消旧任务。B2 已接受的退款误判、复杂类准确率后续优化、有限样本性能结论和延期功能保持原结论。
