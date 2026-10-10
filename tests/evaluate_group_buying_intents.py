@@ -42,7 +42,9 @@ class CountingAudit:
 def load_cases(path: Path) -> list[dict]:
     """校验标签均衡与复杂度均衡，返回确定顺序的独立样例列表。"""
     payload = yaml.safe_load(path.read_text(encoding="utf-8"))
-    if set(payload["intent_cases"]) != set(INTENT_NAMES):
+    # 历史 12 类数据集保留原分组；新版 composite 由复杂度子集承载，不改写旧标注。
+    legacy_intents = set(INTENT_NAMES) - {"composite"}
+    if set(payload["intent_cases"]) != legacy_intents:
         raise ValueError("意图评测必须覆盖 12 类")
     cases = []
     for intent, queries in payload["intent_cases"].items():
@@ -85,7 +87,7 @@ def metrics(rows: list[dict]) -> dict:
         "heldout_count": len(heldout),
         "heldout_accuracy": sum(row["predicted_intent"] == row["expected_intent"] for row in heldout) / len(heldout) if heldout else None,
         "per_intent": {label: {"support": sum(row["expected_intent"] == label for row in labelled),
-                               "correct": sum(row["expected_intent"] == label for row in correct)} for label in INTENT_NAMES},
+                               "correct": sum(row["expected_intent"] == label for row in correct)} for label in INTENT_NAMES if label != "composite"},
         "complexity_count": len(complexity),
         "complexity_correct": sum(row["is_composite"] == row["expected_composite"] for row in complexity),
         "complexity_accuracy": sum(row["is_composite"] == row["expected_composite"] for row in complexity) / len(complexity) if complexity else None,
@@ -121,8 +123,8 @@ def run(cases: list[dict], output: Path) -> dict:
         started = time.perf_counter()
         decision = classifier.decide(case["query"])
         report["rows"].append({**case, "initial_local_hit": initial_hit, "predicted_intent": decision.intent,
-                               "is_composite": decision.is_composite, "source": decision.source,
-                               "confidence": decision.confidence, "complexity_confidence": decision.complexity_confidence,
+                               "is_composite": decision.intent == "composite", "source": decision.source,
+                               "confidence": decision.confidence, "complexity_confidence": decision.scores.get("composite"),
                                "fallback_reason": decision.fallback_reason,
                                "latency_ms": round((time.perf_counter() - started) * 1000, 3)})
         report["metrics"] = metrics(report["rows"])

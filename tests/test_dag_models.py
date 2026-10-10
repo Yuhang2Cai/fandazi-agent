@@ -23,7 +23,6 @@ def test_dag_contracts_live_in_dag_module():
     )
     request = DAGPlanningRequest(
         query="推荐餐厅并查询评价",
-        primary_intent="store_recommendation",
         trace_id="trace-dag-001",
         allowed_tools=(tool,),
     )
@@ -40,5 +39,7 @@ def test_dag_contracts_live_in_dag_module():
         tasks=(task,),
     )
 
-    assert request.primary_intent == plan.tasks[0].intent
+    # 规划请求不再带主意图；业务任务仍保留自己的细粒度标签。
+    assert "primary_intent" not in {field.name for field in fields(request)}
+    assert plan.tasks[0].intent == "store_recommendation"
     assert plan.tasks[0].tool == tool.name

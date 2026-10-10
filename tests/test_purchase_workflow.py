@@ -43,7 +43,7 @@ class PurchaseTools:
 def run_round(store, tools, query="购买套餐", confirmed=False):
     """每轮重建引擎并恢复同一任务，防止共享内存替代持久化暂停。"""
     engine = RunEngine(Classifier("group_buy_order"), SlotExtractor({"operation": "purchase", "dealId": DEAL_ID, "quantity": 2}), tools, store)
-    request = RunRequest(schemaVersion="1.1", userId="test-owner", sessionId="test-session", runId="test-run",
+    request = RunRequest(schemaVersion="2.0", userId="test-owner", sessionId="test-session", runId="test-run",
                          traceId="test-trace", query=query, context={"confirmationAccepted": confirmed})
     events = []
 

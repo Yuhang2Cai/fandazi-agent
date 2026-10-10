@@ -38,11 +38,11 @@ def test_empty_catalog_does_not_fabricate_recommendation():
     ("目录城市代码310100", {"cityCode": CITY_CODE}, {"cityCode": CITY_CODE, "category": "火锅"}),
 ])
 def test_old_city_question_reextracts_answer_instead_of_using_whole_sentence(answer, extracted, expected):
-    """升级前保存的城市追问经正常槽位抽取恢复，重复推荐句不能成为城市过滤条件。"""
+    """本版本保存的城市追问经正常槽位抽取恢复，重复推荐句不能成为城市过滤条件。"""
     client, secret, repository, calls, classifier, extractor = build_read_app(
         "store_recommendation", extracted, "search_stores", {"stores": [store_row()]})
     repository.save(dict(runId="fixture-run", userId="42", sessionId="fixture-session",
-                         intent="store_recommendation", isComposite=False, phase="cityCode",
+                         intent="store_recommendation", intentSchemaVersion="2.0", phase="cityCode",
                          slots={"category": "火锅"}, status="waiting_input"))
     output = events(send(client, secret, answer))
     assert_successful_read(output, "search_stores")

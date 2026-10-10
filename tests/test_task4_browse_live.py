@@ -88,7 +88,7 @@ def test_real_directory_sort_filter_null_location_and_distinct_packages(backend)
 def test_public_gateway_real_single_goal_recommendation(backend):
     """模型保持现行分类，单推荐目标调用门店与套餐两个只读工具；卡片逐个对照真实 API。"""
     with httpx.Client(base_url="http://127.0.0.1:8091", trust_env=False, timeout=10) as health:
-        probe = health.get("/internal/v1/health").json()
+        probe = health.get("/internal/v2/health").json()
         assert probe["entryPoint"] == "service.app:create_app"
     cities = read(backend, "/api/stores/cities")
     registration = backend.post("/api/auth/register", json={"username": "task4_" + uuid.uuid4().hex[:16], "password": uuid.uuid4().hex})

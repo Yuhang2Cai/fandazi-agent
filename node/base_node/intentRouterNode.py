@@ -65,17 +65,15 @@ def command_from_decision(
         legacy_intent = 0
         route_target = "ChatNode"
 
-    # 复合请求优先进入 DAG Planner；主意图保留在状态中，供 Planner 作为只读上下文使用。
+    # 第十三类直接进入 DAG Planner；没有另一个主意图，目标由原文规划。
     # 意图节点只决定入口，不生成计划，避免把分类职责和工具编排职责混在一起。
-    execution_mode = "dag" if decision.is_composite else "single_intent"
-    if decision.is_composite:
+    execution_mode = decision.execution_mode
+    if decision.intent == "composite":
         route_target = "dag_planner_node"
     update: dict[str, Any] = {
         "current_intent": legacy_intent,
         "fine_intent": decision.intent,
         "intent_confidence": decision.confidence,
-        "is_composite": decision.is_composite,
-        "complexity_confidence": decision.complexity_confidence,
         "execution_mode": execution_mode,
         "intent_source": decision.source,
         "intent_template_version": decision.template_version,
@@ -105,13 +103,11 @@ def router_node(query_state: QueryState) -> Command:
     )
     command = command_from_decision(decision, query)
     logger.info(
-        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f is_composite=%s complexity_confidence=%.2f fallback_reason=%s audit_error=%s",
+        "意图路由完成 intent=%s source=%s goto=%s confidence=%.2f fallback_reason=%s audit_error=%s",
         decision.intent,
         decision.source,
         command.goto,
         decision.confidence,
-        decision.is_composite,
-        decision.complexity_confidence,
         decision.fallback_reason,
         decision.audit_error,
     )

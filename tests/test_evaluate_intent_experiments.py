@@ -8,7 +8,7 @@ import asyncio
 import importlib.util
 from pathlib import Path
 
-from dag.models import DAGPlan, DAGTask
+from dag.models import DAGGoal, DAGPlan, DAGTask
 from dag.tool_registry import ToolRegistry
 
 
@@ -79,7 +79,9 @@ def test_dag_evaluation_retries_with_validator_error_code():
                 plan_id=f"plan-{len(self.feedback)}",
                 planner_model="fake",
                 planner_version="fake-v1",
-                tasks=(DAGTask("task", "store_recommendation", tool, {}),),
+                # 新版校验器要求每个任务绑定从用户原文拆出的目标；首轮只因未知工具失败。
+                goals=(DAGGoal("goal-1", "查询合成团购门店数据", "查询合成团购门店数据", "planned"),),
+                tasks=(DAGTask("task", "store_recommendation", tool, {}, goal_ids=("goal-1",)),),
             )
 
     planner = FakePlanner()

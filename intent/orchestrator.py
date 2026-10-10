@@ -37,9 +37,9 @@ class IntentDecisionOrchestrator:
         self._template_version = template_version
 
     def decide(self, query: str, trace_id: str | None = None) -> IntentDecision:
-        """接收原始 query 和可选 trace_id，返回团购标签、复杂度及路由审计元数据。
+        """接收原始 query 和可选 trace_id，返回唯一团购标签及路由审计元数据。
 
-        规则未命中、有损清洗或配置不可用均进入快模型；低置信度、复杂度不可靠、
+        规则未命中、有损清洗或配置不可用均进入快模型；低置信度、候选不足、
         候选分差不足或非法输出进入重型。重型也失败时返回 out_of_scope，审计故障不阻塞。
         """
         started_at = time.perf_counter()
@@ -215,13 +215,10 @@ class IntentDecisionOrchestrator:
             template_version=self._template_version,
             latency_ms=max(0, int((time.perf_counter() - started_at) * 1000)),
             trace_id=trace_id,
-            is_composite=result.is_composite,
-            complexity_confidence=result.complexity_confidence,
             rule_version=result.rule_version,
             normalized_query=result.normalized_query,
             cleaning_events=result.cleaning_events,
             lossy_cleanup=result.lossy_cleanup,
-            execution_mode="dag" if result.is_composite else "single_intent",
         )
 
         try:

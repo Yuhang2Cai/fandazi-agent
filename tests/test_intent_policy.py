@@ -25,18 +25,10 @@ def test_policy_rejects_low_confidence():
     assert policy.evaluate(result) == (False, "low_confidence")
 
 
-def test_policy_rejects_low_complexity_confidence():
-    """复杂度置信度不足时，不能冒险把请求送入错误的单意图或 DAG 流程。"""
-    policy = DecisionPolicy(0.80, 0.10)
-    result = ModelDecision(
-        "store_recommendation",
-        0.92,
-        {"store_recommendation": 0.92, "review_query": 0.10},
-        is_composite=True,
-        complexity_confidence=0.65,
-    )
-
-    assert policy.evaluate(result) == (False, "low_complexity_confidence")
+def test_policy_rejects_low_composite_confidence():
+    """第十三类仍使用相同置信度门槛，低于 0.80 必须转重型兜底。"""
+    result = ModelDecision("composite", .65, {"composite": .65, "faq": .35})
+    assert DecisionPolicy(.80, .10).evaluate(result) == (False, "low_confidence")
 
 
 def test_policy_rejects_close_candidates():
@@ -53,5 +45,5 @@ def test_policy_rejects_invalid_confidence():
     policy = DecisionPolicy(0.80, 0.10)
     result = ModelDecision("group_buy_order", 1.10, {"group_buy_order": 1.10, "refund_after_sale": 0.0})
 
-    with pytest.raises(ValueError, match="confidence"):
+    with pytest.raises(ValueError, match="置信度"):
         policy.evaluate(result)

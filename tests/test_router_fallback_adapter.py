@@ -29,30 +29,19 @@ class FakeChatModel:
 
 @pytest.fixture
 def fallback_template():
-    """加载包含 12 类意图和兜底提示词的真实模板。"""
+    """加载包含十三类意图和兜底提示词的真实模板。"""
     return load_intent_template(
         Path(__file__).resolve().parents[1] / "config" / "intent_templates.yaml"
     )
 
 
 def test_fallback_parses_fine_grained_json(fallback_template):
-    """第三层应将合法 JSON 转换为统一的细粒度模型结果。"""
-    llm = FakeChatModel(
-        '{"is_composite":true,"complexity_confidence":0.91,'
-        '"intent":"refund_after_sale","confidence":0.86,'
-        '"scores":{"refund_after_sale":0.86,"complaint":0.10}}'
-    )
-
-    # 具体团购券退款与独立投诉构成复合目标，不依赖旧外卖餐损语义。
-    result = RouterFallbackAdapter(llm, fallback_template).classify("申请团购券退款并投诉门店")
-
-    assert result.intent == "refund_after_sale"
-    assert result.confidence == 0.86
-    assert result.is_composite is True
-    assert result.complexity_confidence == 0.91
-    assert result.scores["complaint"] == 0.10
-    assert "refund_after_sale" in llm.prompts[0]
-    assert "申请团购券退款并投诉门店" in llm.prompts[0]
+    """第三层独立复核复合目标并返回唯一标签，不保留另一个主意图。"""
+    llm = FakeChatModel('{"intent":"composite","confidence":0.86,"scores":{"composite":0.86,"complaint":0.1}}')
+    result = RouterFallbackAdapter(llm, fallback_template).classify("申请退款并投诉门店")
+    assert result.intent == "composite" and result.confidence == .86
+    assert not hasattr(result, "is_composite")
+    assert "composite" in llm.prompts[0]
 
 
 @pytest.mark.parametrize(
@@ -74,21 +63,17 @@ def test_fallback_rejects_old_or_invalid_output(content, fallback_template):
 def test_fallback_rejects_out_of_range_score(fallback_template):
     """候选分数超出概率范围时，不能生成可用的意图结果。"""
     content = (
-        '{"is_composite":false,"complexity_confidence":0.95,'
+        '{'
         '"intent":"group_buy_order","confidence":0.90,'
         '"scores":{"group_buy_order":1.20,"faq":0.05}}'
     )
 
-    with pytest.raises(InvalidFallbackOutput, match="分数"):
+    with pytest.raises(InvalidFallbackOutput, match="候选"):
         RouterFallbackAdapter(FakeChatModel(content), fallback_template).classify("查询")
 
 
-def test_fallback_rejects_missing_complexity_fields(fallback_template):
-    """第三层缺少复合状态时不能只返回单意图结果。"""
-    content = (
-        '{"intent":"group_buy_order","confidence":0.90,'
-        '"scores":{"group_buy_order":0.90,"faq":0.05}}'
-    )
-
-    with pytest.raises(InvalidFallbackOutput, match="is_composite"):
-        RouterFallbackAdapter(FakeChatModel(content), fallback_template).classify("查询")
+def test_fallback_rejects_obsolete_complexity_fields(fallback_template):
+    """新版字段集必须精确；旧布尔出现时拒绝，不能悄悄退回双标签协议。"""
+    content = '{"intent":"coupon","confidence":.9,"scores":{"coupon":.9},"is_composite":false}'
+    with pytest.raises(InvalidFallbackOutput):
+        RouterFallbackAdapter(FakeChatModel(content), fallback_template).classify("查优惠券")

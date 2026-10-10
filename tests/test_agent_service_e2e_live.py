@@ -15,7 +15,7 @@ def backend():
     """每个场景使用真实注册的隔离账号，密码动态生成且不写入结果或源码。"""
     # 新进程重启必须确认可用后才注册场景，不能把启动竞争误报成模型或业务失败。
     with httpx.Client(base_url="http://127.0.0.1:8091", trust_env=False, timeout=5) as probe:
-        assert probe.get("/internal/v1/health").status_code == 200
+        assert probe.get("/internal/v2/health").status_code == 200
     with httpx.Client(base_url="http://127.0.0.1:8080", trust_env=False, timeout=120) as client:
         name = "task3_" + uuid.uuid4().hex[:16]
         response = client.post("/api/auth/register", json=dict(username=name, password=uuid.uuid4().hex))
@@ -74,7 +74,7 @@ def test_spring_refund_uses_owned_voucher_and_waits_for_confirmation(backend):
     quote = backend.post("/api/purchases/quotes", json=dict(dealId=deals[0]["publicId"], quantity=1, sessionId=setup))
     assert quote.status_code == 200
     prepared = quote.json()
-    order = backend.post("/api/group-orders", json=dict(dealId=prepared["dealId"], quantity=1, sessionId=setup,
+    order = backend.post("/api/group-orders", json=dict(quoteId=prepared["quoteId"], dealId=prepared["dealId"], quantity=1, sessionId=setup,
                          confirmationGrant=prepared["confirmationGrant"], idempotencyKey=str(uuid.uuid4())))
     assert order.status_code == 200
     paid = backend.post(f"/api/group-orders/{order.json()['orderId']}/mock-pay", json=dict(idempotencyKey=str(uuid.uuid4())))
@@ -100,6 +100,6 @@ def test_spring_composite_read_request_uses_real_planner_and_dag(backend):
     result = message(backend, str(uuid.uuid4()), "查询我的团购订单，另外告诉我团购券退款规则。")
     assert result["status"] == "COMPLETED"
     decided = next(item for item in result["events"] if item["type"] == "intent_decided")
-    assert decided["payload"]["isComposite"] is True
+    assert decided["payload"]["intent"] == "composite" and "isComposite" not in decided["payload"]
     tools = {item["toolName"] for item in result["events"] if item["type"] == "tool_result"}
     assert {"list_user_orders", "query_faq"} <= tools

@@ -88,7 +88,7 @@ async def evaluate_cases(
     for case in cases:
         request = DAGPlanningRequest(
             query=case["query"],
-            primary_intent=case["primary_intent"],
+            # v2 仅传原文与工具白名单；具体目标由 Planner 产出后再做覆盖校验。
             trace_id=f"dag-eval-{case['id']}",
             allowed_tools=registry.specs(),
         )

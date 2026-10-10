@@ -6,7 +6,7 @@ import re
 from dataclasses import asdict
 
 from dag.executor import DAGExecutor
-from dag.models import DAGPlan, DAGPlanningRequest, DAGTask, DAGTaskResult, ToolSpec
+from dag.models import DAGGoal, DAGPlan, DAGPlanningRequest, DAGTask, DAGTaskResult, ToolSpec
 from dag.tool_adapters import ToolExecutionError
 from dag.tool_registry import ToolRegistry
 from dag.validator import DAGPlanValidator
@@ -100,7 +100,8 @@ def _validate_authorizations(plan, registry):
 def _restore_plan(snapshot):
     """只恢复服务器保存的计划，不从本轮用户 context 读取节点或检查点。"""
     return DAGPlan(snapshot["plan_id"], snapshot["planner_model"], snapshot["planner_version"],
-                   tuple(DAGTask(**{**item, "depends_on": tuple(item["depends_on"])}) for item in snapshot["tasks"]))
+                   tuple(DAGTask(**{**item, "depends_on": tuple(item["depends_on"]), "goal_ids": tuple(item["goal_ids"])}) for item in snapshot["tasks"]),
+                   tuple(DAGGoal(**item) for item in snapshot["goals"]))
 
 
 def _summary(task, state, plan):
@@ -150,21 +151,44 @@ async def execute_composite(engine, state, request, emit):
         # 后端页面上下文优先，其次才是本任务经过追问保存的用户城市；没有值时不设置默认城市。
         if not context.get("cityCode") and state["slots"].get("cityCode"):
             context["cityCode"] = state["slots"]["cityCode"]
+        # 目标澄清只补充原复合请求；不把补充文本重新分类，也不让未解决目标静默消失。
+        if state.get("phase") == "goal_clarification":
+            state["goalClarification"] = request.query
+            state["phase"] = "initial"
         query = state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
+        if state.get("goalClarification"):
+            query += "\n用户补充目标说明：" + state["goalClarification"]
         feedback = ()
         for _ in range(2):
-            plan = await engine.planner.plan(DAGPlanningRequest(query, state["intent"], request.trace_id, registry.specs()), feedback)
-            # 工具白名单明确门店搜索需要城市。模型猜出的缩写不是定位事实，即使 Schema 合法也不执行。
-            # 先补缺失输入，再重规划并全图校验；不放宽 Shell/授权扫描，也不提前运行独立支路。
-            if any(task.tool == "search_stores" for task in plan.tasks) and not context.get("cityCode"):
-                await engine._pause(state, emit, "cityCode", "请提供所在城市代码；未取得位置，不能判断附近门店")
-                return
+            plan = await engine.planner.plan(DAGPlanningRequest(query, request.trace_id, registry.specs()), feedback)
+            # 与单意图保持一致：城市是可选筛选，无定位时允许查询真实目录，但不能伪称附近或让模型编造城市。
+            # 模型在无可信城市时猜出城市就追问用户；已有城市被改写或无坐标要求距离排序时重规划，仍违规便整体拒绝。
             errors = _validate_authorizations(plan, registry)
+            for task in plan.tasks:
+                if task.tool != "search_stores":
+                    continue
+                if task.arguments.get("cityCode") and task.arguments["cityCode"] != context.get("cityCode"):
+                    # 没有可信城市而模型自行填值时先追问；已给城市却被模型改写则重规划，绝不执行猜测。
+                    if not context.get("cityCode"):
+                        await engine._pause(state, emit, "cityCode", "请提供所在城市代码；未取得位置，不能判断附近门店")
+                        return
+                    errors.append("untrusted_city_code")
+                if task.arguments.get("sort") == "DISTANCE" and not (context.get("latitude") is not None and context.get("longitude") is not None):
+                    errors.append("distance_without_location")
             if not errors:
                 break
             feedback = tuple(errors)
         else:
             raise ToolFailure("VALIDATION_ERROR", "暂时无法生成安全执行计划，请将目标拆开说明")
+        unresolved = [goal for goal in plan.goals if goal.disposition != "planned"]
+        if unresolved:
+            # 整张图先暂停，保证需要澄清或不支持的目标不会被其他读取/写入结果掩盖。
+            message = "以下目标尚未解决，请补充或明确取消：" + "；".join(
+                goal.description + ("（暂不支持）" if goal.disposition == "unsupported" else "（需要澄清）") for goal in unresolved)
+            await engine._pause(state, emit, "query", message)
+            state["phase"] = "goal_clarification"
+            await engine.save(state)
+            return
         state.update(plan=asdict(plan), completedTasks={}, confirmedTasks=[])
         await engine.save(state)
     else:
@@ -210,6 +234,9 @@ async def execute_composite(engine, state, request, emit):
         await engine._confirm(state, emit, waiting.tool, summary)
         return
     messages = await _publish_read_results(engine, state, plan, emit)
+    # 无定位的复合查询只说明后端真实目录结果；不能把全局推荐写成“附近”门店。
+    if any(task.tool == "search_stores" for task in plan.tasks) and not (request.context.get("cityCode") or state["slots"].get("cityCode")) and not (request.context.get("latitude") is not None and request.context.get("longitude") is not None):
+        messages.insert(0, "未获取定位，门店结果不按距离排序。")
     for task in plan.tasks:
         # 仅成功完成的写节点才能报告实际提交；等待、跳过和失败节点不生成成功文案。
         if task.task_id not in state["completedTasks"]:

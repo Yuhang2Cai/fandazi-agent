@@ -17,5 +17,5 @@ COPY evaluation ./evaluation
 RUN useradd --create-home agent && mkdir .runtime logs && chown -R agent:agent .runtime logs
 USER agent
 EXPOSE 8091
-HEALTHCHECK --interval=15s --timeout=5s --start-period=90s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/internal/v1/health', timeout=4)"
+HEALTHCHECK --interval=15s --timeout=5s --start-period=90s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8091/internal/v2/health', timeout=4)"
 CMD ["python", "-m", "uvicorn", "service.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8091"]

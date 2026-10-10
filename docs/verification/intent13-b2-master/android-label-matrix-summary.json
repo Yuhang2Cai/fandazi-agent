@@ -1,0 +1,139 @@
+{
+  "sourceAgentCommit": "19e51d43892d804891ac685ab6429d95066fb665",
+  "sourcePhoneCommit": "73886120d076080586c30049ad57813f44b0c5e3",
+  "installedApkSha256": "F591241599C608E06FEC8BE05FA405D63D5A5FCC4B5D12774750281E6FE72DB3",
+  "cases": [
+    {
+      "expected": "greeting",
+      "actual": "greeting",
+      "sessionId": "bc5e2b49-75be-4266-b9db-b1e16780d80d",
+      "runId": "d46dceaa-7470-471c-921d-ac7a7265feb1",
+      "traceId": "b1abd839-1f42-45d8-a123-e3c319d50693",
+      "firstProgressMs": 155.1,
+      "terminalMs": 7215.0,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_203918/intent13-b2-label-matrix-1/takeScreenshot/intent13-b2-label-greeting.png"
+    },
+    {
+      "expected": "chitchat",
+      "actual": "chitchat",
+      "sessionId": "3e801ecb-31ee-42b4-8d6b-d511886c0a23",
+      "runId": "0c6fab2c-984a-4de2-8841-20b24498e252",
+      "traceId": "f8fed82a-2326-4e44-b164-ae8f9451f0fa",
+      "firstProgressMs": 53.5,
+      "terminalMs": 14587.3,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_203918/intent13-b2-label-matrix-1/takeScreenshot/intent13-b2-label-chitchat.png"
+    },
+    {
+      "expected": "store_recommendation",
+      "actual": "store_recommendation",
+      "sessionId": "dfafafdc-9089-4a93-8369-2dc5a322d953",
+      "runId": "df666b86-65e5-4bc8-8267-a488a918ade4",
+      "traceId": "55f32048-e4b1-4726-b0e3-504b95bdbe9f",
+      "firstProgressMs": 53.7,
+      "terminalMs": 12363.2,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_203918/intent13-b2-label-matrix-1/takeScreenshot/intent13-b2-label-store_recommendation.png"
+    },
+    {
+      "expected": "deal_recommendation",
+      "actual": "deal_recommendation",
+      "sessionId": "970cfa5c-ffa8-41ae-99e6-d91eeb57c497",
+      "runId": "0b4e3dbd-6044-4931-a3ec-7dacc5b93c34",
+      "traceId": "05aa88a3-f909-4c16-a4c9-c003bdd15deb",
+      "firstProgressMs": 162.7,
+      "terminalMs": 10552.9,
+      "terminalEvent": "input_required",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204232/intent13-b2-label-matrix-2/takeScreenshot/intent13-b2-label-deal_recommendation.png"
+    },
+    {
+      "expected": "store_info",
+      "actual": "store_info",
+      "sessionId": "1e823916-6fd5-4e1e-b48c-964dd5ee08b5",
+      "runId": "3e6f04d0-b9e7-460d-93f3-9c9780dfafb7",
+      "traceId": "af956ac7-649e-4c97-b15b-9d26a7f6a45f",
+      "firstProgressMs": 150.8,
+      "terminalMs": 11709.9,
+      "terminalEvent": "input_required",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204232/intent13-b2-label-matrix-2/takeScreenshot/intent13-b2-label-store_info.png"
+    },
+    {
+      "expected": "review_query",
+      "actual": "review_query",
+      "sessionId": "0b058540-cedc-412a-9342-ecfeb97cf887",
+      "runId": "ebbdc08a-1eaa-4d6f-b3f4-8fd355e64625",
+      "traceId": "5031a748-9a2b-48df-a67e-bc6265b65301",
+      "firstProgressMs": 57.6,
+      "terminalMs": 8649.8,
+      "terminalEvent": "input_required",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204232/intent13-b2-label-matrix-2/takeScreenshot/intent13-b2-label-review_query.png"
+    },
+    {
+      "expected": "group_buy_order",
+      "actual": "group_buy_order",
+      "sessionId": "42650aad-e83d-4410-a99c-9dc851c8ae96",
+      "runId": "b730af81-207e-43be-ac5c-bacebc990d19",
+      "traceId": "45278f74-d7c0-4f3e-8a5c-d37822c5dba2",
+      "firstProgressMs": 112.9,
+      "terminalMs": 10626.1,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204606/intent13-b2-label-matrix-3/takeScreenshot/intent13-b2-label-group_buy_order.png"
+    },
+    {
+      "expected": "coupon",
+      "actual": "coupon",
+      "sessionId": "466a591f-f659-4742-b9c6-db60ef478eca",
+      "runId": "53578238-924c-49dc-80b0-2b2b035fa761",
+      "traceId": "bcbd8796-b4c3-4970-ba9b-d463ba12972d",
+      "firstProgressMs": 57.2,
+      "terminalMs": 11574.8,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204606/intent13-b2-label-matrix-3/takeScreenshot/intent13-b2-label-coupon.png"
+    },
+    {
+      "expected": "refund_after_sale",
+      "actual": "out_of_scope",
+      "sessionId": "b510c07c-5c5a-45ff-b2b7-f14c038ec594",
+      "runId": "ce895a00-dbc3-4353-9d15-bf711a6343e0",
+      "traceId": "6c674704-1018-478a-9df5-3e66f4c5fbfe",
+      "firstProgressMs": 61.2,
+      "terminalMs": 1687.4,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204606/intent13-b2-label-matrix-3/takeScreenshot/intent13-b2-label-refund_after_sale.png"
+    },
+    {
+      "expected": "complaint",
+      "actual": "complaint",
+      "sessionId": "b329ee61-47c8-4c4d-b20b-3192f5e22432",
+      "runId": "155553cb-00cc-4ebd-8620-3c2aeec64f70",
+      "traceId": "df61f6d9-7b02-4c5a-80b0-960ca4fc59e0",
+      "firstProgressMs": 130.4,
+      "terminalMs": 9522.0,
+      "terminalEvent": "input_required",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204917/intent13-b2-label-matrix-4/takeScreenshot/intent13-b2-label-complaint.png"
+    },
+    {
+      "expected": "faq",
+      "actual": "faq",
+      "sessionId": "99878a70-ac2f-4a8c-8a56-89f767741f56",
+      "runId": "3ae9f5ed-dc44-44d2-8a8c-8939b246d3bc",
+      "traceId": "0fb34d40-3202-4ed8-a290-58b49c77c499",
+      "firstProgressMs": 71.1,
+      "terminalMs": 7628.2,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204917/intent13-b2-label-matrix-4/takeScreenshot/intent13-b2-label-faq.png"
+    },
+    {
+      "expected": "out_of_scope",
+      "actual": "out_of_scope",
+      "sessionId": "6c77ffb8-3e22-4b14-9ea3-aa82df1a20a3",
+      "runId": "4da7bd36-f948-4ddd-83fa-f5eb99d6911c",
+      "traceId": "389480ed-6cfc-469b-82cf-50324445907e",
+      "firstProgressMs": 60.4,
+      "terminalMs": 14272.0,
+      "terminalEvent": "completed",
+      "screenshot": "C:/Users/caid0/.maestro/tests/2026-10-10_204917/intent13-b2-label-matrix-4/takeScreenshot/intent13-b2-label-out_of_scope.png"
+    }
+  ]
+}

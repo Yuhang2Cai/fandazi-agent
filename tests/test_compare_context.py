@@ -20,7 +20,7 @@ def facts():
 
 def request(rows=None):
     """构造可信Spring的新增兼容上下文，用户原问题保持原文。"""
-    return RunRequest(schemaVersion="1.1",userId="fixture-owner",sessionId="fixture-session",
+    return RunRequest(schemaVersion="2.0",userId="fixture-owner",sessionId="fixture-session",
                       traceId="fixture-trace",runId="fixture-compare",query="帮我比较这两个套餐",
                       context={"comparisonDeals":facts() if rows is None else rows,"confirmationAccepted":False})
 

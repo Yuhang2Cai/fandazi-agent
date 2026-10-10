@@ -14,7 +14,7 @@ from typing import Any
 
 from dag.models import DAGPlan, DAGTask, ToolSpec
 from dag.tool_registry import ToolRegistry
-from intent.models import INTENT_NAMES
+from intent.models import BUSINESS_TASK_INTENTS
 
 
 @dataclass(frozen=True)
@@ -82,6 +82,25 @@ class DAGPlanValidator:
         """
         errors: list[PlanValidationError] = []
         tasks = plan.tasks
+        # 目标覆盖先于执行：缺关联、未知目标及未解决目标对应的任务均使全图无效。
+        goals = getattr(plan, "goals", ())
+        ids = [goal.goal_id for goal in goals]
+        if not goals or len(ids) != len(set(ids)):
+            errors.append(PlanValidationError("invalid_goals", "计划目标缺失或编号重复"))
+        goal_map = {goal.goal_id: goal for goal in goals}
+        covered = set()
+        for task in tasks:
+            references = getattr(task, "goal_ids", ())
+            if not references:
+                errors.append(PlanValidationError("missing_goal_reference", "节点缺少目标关联", task.task_id))
+            for reference in references:
+                if reference not in goal_map or goal_map[reference].disposition != "planned":
+                    errors.append(PlanValidationError("invalid_goal_reference", "节点引用未知或不可执行目标", task.task_id))
+                covered.add(reference)
+        for goal in goals:
+            if goal.disposition == "planned" and goal.goal_id not in covered:
+                errors.append(PlanValidationError("uncovered_goal", "已规划目标没有任务覆盖"))
+
 
         # 第一步先限制整体规模，防止异常大计划在后续校验或执行阶段放大成本。
         if len(tasks) > self.MAX_TASKS:
@@ -114,7 +133,7 @@ class DAGPlanValidator:
         for task in tasks:
             # 独立检查团购标签，防止直接构造对象或恢复旧状态绕过 Planner 的 JSON 校验。
             # 发现旧标签时记录稳定错误码，最终整体拒绝计划，不把菜品任务机械转换为套餐。
-            if task.intent not in INTENT_NAMES:
+            if task.intent not in BUSINESS_TASK_INTENTS:
                 errors.append(
                     PlanValidationError("unknown_intent", f"未知任务意图：{task.intent}", task.task_id)
                 )
@@ -163,18 +182,29 @@ class DAGPlanValidator:
         for task in tasks:
             errors.extend(self._find_dangerous_content(task))
 
-        # 第八步高风险写操作必须带有显式确认标记，避免模型直接提交退款或投诉。
+        # 第八步确认标记只属于真实高风险写工具；准备与读取节点误标确认会使摘要构造失效。
         for task in tasks:
             spec = specs.get(task.task_id)
-            if spec is not None and spec.risk_level == "high_risk":
-                if not task.requires_confirmation:
-                    errors.append(
-                        PlanValidationError(
-                            "high_risk_confirmation_required",
-                            f"高风险工具需要用户确认：{task.tool}",
-                            task.task_id,
-                        )
+            if spec is None:
+                continue
+            if spec.risk_level == "high_risk" and not task.requires_confirmation:
+                # 缺确认的写入必须整图拒绝，不能让执行器直接调用退款或投诉接口。
+                errors.append(
+                    PlanValidationError(
+                        "high_risk_confirmation_required",
+                        f"高风险工具需要用户确认：{task.tool}",
+                        task.task_id,
                     )
+                )
+            elif spec.risk_level != "high_risk" and task.requires_confirmation:
+                # 预览、准备和查询不能等待用户确认；要求 Planner 纠正计划后才执行。
+                errors.append(
+                    PlanValidationError(
+                        "unexpected_confirmation",
+                        f"非高风险工具不能请求用户确认：{task.tool}",
+                        task.task_id,
+                    )
+                )
 
         # 只返回是否有效和诊断信息，不返回部分任务，确保执行器无法误用残缺计划。
         return PlanValidationResult(valid=not errors, errors=tuple(errors))

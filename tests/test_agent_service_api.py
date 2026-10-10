@@ -89,8 +89,8 @@ def build(intent="refund_after_sale", store=None, tools=None):
 def send(client, secret, query, *, user="42", run="fixture-run", confirmed=False, token_user=None):
     """每轮新 traceId，同一任务沿用 runId；签名身份由测试调用方明确设置。"""
     token = jwt.encode({"sub": token_user or user, "exp": int(time.time()) + 60}, secret, algorithm="HS256")
-    return client.post("/internal/v1/agent/runs", headers={"Authorization": f"Bearer {token}"},
-                       json=dict(schemaVersion="1.1", userId=user, sessionId="fixture-session", runId=run,
+    return client.post("/internal/v2/agent/runs", headers={"Authorization": f"Bearer {token}"},
+                       json=dict(schemaVersion="2.0", userId=user, sessionId="fixture-session", runId=run,
                                  traceId=str(uuid.uuid4()), query=query,
                                  context={"mode": "confirm", "confirmationAccepted": confirmed}))
 
@@ -106,8 +106,8 @@ def test_health_identifies_new_source_and_protocol():
     """健康响应必须指向本次交付源码根目录；隔离构建目录也必须准确，不能依赖检出目录名称。"""
     from pathlib import Path
     client, *_ = build()
-    health = client.get("/internal/v1/health").json()
-    assert health["schemaVersion"] == "1.1"
+    health = client.get("/internal/v2/health").json()
+    assert health["schemaVersion"] == "2.0"
     assert health["service"] == "group-buying-agent"
     # 依据当前测试文件所在交付树计算预期；错误服务即使目录名称相同也不能通过。
     assert Path(health["sourceRoot"]).resolve() == Path(__file__).resolve().parents[1]
@@ -117,7 +117,7 @@ def test_health_identifies_new_source_and_protocol():
 def test_missing_jwt_and_wrong_subject_are_rejected():
     """内部 JWT 必须绑定请求用户，不能拿另一用户的短时令牌调用其任务。"""
     client, secret, *_ = build()
-    assert client.post("/internal/v1/agent/runs", json={}).status_code == 401
+    assert client.post("/internal/v2/agent/runs", json={}).status_code == 401
     assert send(client, secret, "申请退款", token_user="43").status_code == 403
 
 
@@ -129,7 +129,7 @@ def test_greeting_uses_classifier_and_does_not_call_business_tools():
     assert not tools.calls
     assert result[-1]["eventType"] == "run_completed"
     assert result[-1]["status"] == "succeeded"
-    assert all(item["schemaVersion"] == "1.1" for item in result)
+    assert all(item["schemaVersion"] == "2.0" for item in result)
     assert [item["sequence"] for item in result] == list(range(len(result)))
 
 

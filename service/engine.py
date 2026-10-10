@@ -38,6 +38,9 @@ class RunEngine:
         state = await asyncio.to_thread(self.store.load, request.run_id)
         if state and (state["userId"] != request.user_id or state["sessionId"] != request.session_id):
             raise HTTPException(403, "任务不属于当前会话")
+        # 旧检查点的复合布尔和主意图不能等同新版目标清单；跨版恢复须显式迁移，本实验直接拒绝。
+        if state and state.get("intentSchemaVersion") != "2.0":
+            raise HTTPException(409, "任务版本不兼容，请在原版本继续或新建会话")
 
     async def execute(self, request, emit):
         """执行一轮并保存暂停或终态；同一任务串行处理，不能重复提交等待中的写操作。"""
@@ -48,13 +51,13 @@ class RunEngine:
             await emit("run_started", {})
             try:
                 if state is None:
-                    # 三层入口仍同时给出复杂度与主意图，服务没有自己的关键词分类快捷方式。
+                    # 入口仅输出十三类唯一标签；复合任务不再附带另一个主意图或复杂度布尔。
                     await emit("progress", dict(stepId="classify", label="正在理解请求", stepStatus="running"))
                     decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id)
-                    await emit("intent_decided", dict(intent=decision.intent, isComposite=decision.is_composite))
+                    await emit("intent_decided", dict(intent=decision.intent))
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
-                                 intent=decision.intent, isComposite=decision.is_composite, phase="initial", slots={}, status="running")
+                                 intent=decision.intent, intentSchemaVersion="2.0", phase="initial", slots={}, status="running")
                     # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
                     # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
                     if self.memory is not None and not request.context.get("comparisonDeals"):
@@ -64,7 +67,7 @@ class RunEngine:
                         if saved:
                             memory_message = "偏好已保存。" if all(r["status"] == "confirmed" for r in saved) else "偏好已列为待确认，请在我的→AI记忆中确认后使用。"
                             # 单纯记忆授权没有业务工具执行目标，不能保存成功后又返回无法处理。
-                            if request.query.strip().startswith(("记住", "请记住", "帮我记住", "记下")) and not decision.is_composite:
+                            if request.query.strip().startswith(("记住", "请记住", "帮我记住", "记下")) and decision.intent != "composite":
                                 await self._finish(state, emit, memory_message)
                                 return
                             await emit("text_delta", {"delta": memory_message})
@@ -74,7 +77,7 @@ class RunEngine:
                     # 只省略多余推断，三层意图分类与普通业务的原槽位流程保持原职责。
                     if (not request.context.get("comparisonDeals")
                             and decision.intent not in {"greeting", "chitchat", "out_of_scope", "coupon", "faq"}
-                            and not decision.is_composite):
+                            and decision.intent != "composite"):
                         extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
                         state["slots"] = extracted.model_dump(exclude_none=True)
                     state["query"] = request.query
@@ -96,7 +99,7 @@ class RunEngine:
                 if request.context.get("comparisonDeals"):
                     from service.compare import compare_selected
                     await compare_selected(self, state, request, emit)
-                elif state["isComposite"]:
+                elif state["intent"] == "composite":
                     await self._dag(state, request, emit)
                 elif state["intent"] == "refund_after_sale":
                     await self._refund(state, request, emit)
@@ -140,7 +143,7 @@ class RunEngine:
     async def _interrupt_refund_with_greeting(self, state, request, emit):
         """识别退款暂停期间的问候并取消旧任务；非问候保留原阶段，不填槽、不调用业务工具。"""
         # 只覆盖单目标退款的三个等待点；已写入、终态和复合任务仍由各自原有约束处理。
-        if (state.get("intent") != "refund_after_sale" or state.get("isComposite")
+        if (state.get("intent") != "refund_after_sale"
                 or state.get("status") not in {"waiting_input", "waiting_confirmation"}
                 or state.get("phase") not in {"voucherId", "reason", "confirmation"}):
             return False
@@ -153,9 +156,9 @@ class RunEngine:
         # 复用既有整句规则→分类模型→重型兜底，不另加子串或前缀问候识别。
         decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id)
         await emit("progress", dict(stepId="resume_classify", label="已理解补充信息", stepStatus="succeeded"))
-        if decision.intent != "greeting" or decision.is_composite:
+        if decision.intent != "greeting":
             return False
-        await emit("intent_decided", dict(intent=decision.intent, isComposite=False))
+        await emit("intent_decided", dict(intent=decision.intent))
         # cancelled让Spring结束activeRun，Android同时撤销旧候选/确认资格；旧run不能再恢复退款。
         await self._finish(state, emit, "你好，我是饭搭子助手。\n已结束本次退款流程。", "cancelled")
         return True

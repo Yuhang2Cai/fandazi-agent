@@ -1,4 +1,4 @@
-"""加载团购 12 类意图配置，作为两个分类模型与阈值策略的唯一模板来源。
+"""加载团购 十三类意图配置，作为两个分类模型与阈值策略的唯一模板来源。
 
 依赖 PyYAML 和共享 INTENT_NAMES；加载时检查标签完整性、正反边界例及提示词。
 旧外卖标签属于非法配置，不自动改名，也不拼接历史模板到当前模型输入。
@@ -81,7 +81,7 @@ def _load_intents(raw: Any) -> tuple[IntentDefinition, ...]:
         names.append(name)
 
     if set(names) != set(INTENT_NAMES):
-        raise ValueError("intents 必须完整覆盖 12 个意图")
+        raise ValueError("intents 必须完整覆盖十三个意图")
     if len(names) != len(INTENT_NAMES):
         raise ValueError(f"intents 必须包含 {len(INTENT_NAMES)} 个意图")
 
@@ -118,7 +118,14 @@ def _load_models(raw: Any) -> dict[str, ModelPrompt]:
         raise ValueError("decision 模型缺少 instructions")
     if not isinstance(fallback, dict) or not isinstance(fallback.get("system_prompt"), str):
         raise ValueError("fallback 模型缺少 system_prompt")
+    # 输出说明缺省表示旧模板；显式提供却为空或类型错误时必须拒绝，不能静默降级。
+    output_instructions = None
+    if "output_instructions" in fallback:
+        value = fallback["output_instructions"]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("fallback 的 output_instructions 必须为非空文本")
+        output_instructions = value.strip()
     return {
         "decision": ModelPrompt(instructions=decision["instructions"].strip()),
-        "fallback": ModelPrompt(system_prompt=fallback["system_prompt"].strip()),
+        "fallback": ModelPrompt(system_prompt=fallback["system_prompt"].strip(), output_instructions=output_instructions),
     }

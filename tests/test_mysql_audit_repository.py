@@ -44,25 +44,22 @@ def sample_intent_decision() -> IntentDecision:
 
 
 def rich_intent_decision(source: str, is_composite: bool) -> IntentDecision:
-    """构造包含本地清洗审计和复合任务字段的完整决策结果。"""
+    """构造包含本地清洗审计和唯一意图标签的完整决策结果。"""
     return IntentDecision(
-        intent="store_recommendation",
+        intent="composite" if is_composite else "store_recommendation",
         confidence=0.93,
-        scores={"store_recommendation": 0.93, "faq": 0.02},
+        scores={("composite" if is_composite else "store_recommendation"): 0.93, "faq": 0.02},
         source=source,
         fallback_reason="low_confidence" if source == "router_fallback" else None,
         template_version="group-buying-intent-v1",
         latency_ms=240,
         trace_id=f"trace-{source}",
-        is_composite=is_composite,
-        complexity_confidence=0.97 if is_composite else 0.99,
         rule_version="group-buying-local-exact-v1" if source == "local_rule" else None,
         normalized_query="推荐附近适合到店用餐的门店" if source == "local_rule" else None,
         cleaning_events=("normalized_nfkc", "trimmed_terminal_punctuation")
         if source == "local_rule"
         else (),
         lossy_cleanup=False,
-        execution_mode="dag" if is_composite else "single_intent",
     )
 
 
@@ -135,8 +132,8 @@ def test_repository_serializes_extended_decision_fields(source, is_composite):
     )
 
     params = session.last_params
-    assert params["is_composite"] is is_composite
-    assert params["complexity_confidence"] == (0.97 if is_composite else 0.99)
+    assert params["is_composite"] is None
+    assert params["complexity_confidence"] is None
     assert params["execution_mode"] == ("dag" if is_composite else "single_intent")
     assert params["rule_version"] == ("group-buying-local-exact-v1" if source == "local_rule" else None)
     assert json.loads(params["cleaning_events_json"]) == list(

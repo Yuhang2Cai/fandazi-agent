@@ -83,19 +83,13 @@ def model_result(intent: str, confidence: float) -> ModelDecision:
     return ModelDecision(
         intent=intent,
         confidence=confidence,
-        scores={intent: confidence, "faq": max(0.0, confidence - 0.30)},
+        scores={intent: confidence, ("chitchat" if intent == "faq" else "faq"): max(0.0, confidence - 0.30)},
     )
 
 
 def composite_model_result(intent: str, confidence: float) -> ModelDecision:
-    """构造复合请求结果，验证复杂状态能从模型层传到统一结果。"""
-    return ModelDecision(
-        intent=intent,
-        confidence=confidence,
-        scores={intent: confidence, "faq": max(0.0, confidence - 0.30)},
-        is_composite=True,
-        complexity_confidence=0.92,
-    )
+    """复合夹具只产生第十三类，传入旧 intent 不再用作另一个主意图。"""
+    return ModelDecision("composite", confidence, {"composite":confidence,"faq":max(0.,confidence-.3)})
 
 
 def test_local_hit_skips_both_models(orchestrator_fakes):
@@ -165,8 +159,8 @@ def test_accepted_decision_preserves_composite_state(orchestrator_fakes):
 
     decision = orchestrator_fakes.orchestrator.decide("推荐餐厅，再查一下评价")
 
-    assert decision.is_composite is True
-    assert decision.complexity_confidence == 0.92
+    assert decision.intent == "composite"
+    assert not hasattr(decision, "complexity_confidence")
 
 
 def test_local_failure_reason_is_preserved_for_second_layer(orchestrator_fakes):
