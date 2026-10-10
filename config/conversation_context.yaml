@@ -14,6 +14,11 @@ retention:
 budget:
   # 未核对部署模型窗口及计量器时不设置伪造默认值；启用调用必须显式提供配置。
   profiles: {}
+  # profiles 按 fast_classify/heavy_classify/slot_extract/plan/reply/fact_extract/coreference/summary
+  # 等实际调用入口独立配置，不自动借用另一模型额度。每项必须提供 model、window_tokens、
+  # output_tokens、wrapper_tokens、transient_tokens、safety_tokens、estimator_version、
+  # window_verified=true、verification_ref、recent_turns、middle_tool_result_max_tokens、facts_max_tokens。
+  # verification_ref 指向部署窗口/模板核查证据；合成测试配置不作为生产核查证据。
   estimator_version: utf8-bytes-upper-bound-r1
   # 此阈值为首轮合成测试的冻结参数，不声称来自原文或已完成在线校准。
   middle_tool_result_max_tokens: 256

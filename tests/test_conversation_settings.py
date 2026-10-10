@@ -37,3 +37,10 @@ def test_synthetic_collection_requires_explicit_environment_and_deployment_marke
     source=tmp_path/"settings.yaml";source.write_text(yaml.safe_dump(settings),encoding="utf-8")
     monkeypatch.setenv("CONVERSATION_SYNTHETIC_ONLY","1")
     assert load_settings(source)["features"]==dict(collect_events=True,inject_context=False,deterministic_binding=False,model_binding=False)
+
+
+def test_invalid_budget_profile_rejected_during_settings_load(tmp_path):
+    """配置中出现预算时启动即校验，避免非法窗口一直潜伏到第一次在线请求。"""
+    settings=load_settings();settings['budget']['profiles']={'fast_classify':{'model':'未核实模型'}}
+    source=tmp_path/'invalid-budget.yaml';source.write_text(yaml.safe_dump(settings),encoding='utf-8')
+    with pytest.raises(ValueError):load_settings(source)

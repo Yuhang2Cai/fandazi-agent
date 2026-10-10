@@ -118,3 +118,22 @@ APK 清理实际复查本任务工作树及系统临时目录，先核对绝对�
 清理补记：最后一份本轮临时应用最初被占用，确认本任务 Maestro 已退出后复试删除成功；未停止其他 Maestro 进程。清理最终总数以上文 120 份为准。
 
 CC-04 手机仓精确提交 `cf772fb`，19 文件，不含 ASR 外部资源。CC-05 前置为本轮 Agent 精确提交及手机该提交；仅新增 Agent 预算/视图与定向测试，依赖既有快照类型和公开事实，本阶段不改变 Android 或共享服务。
+
+## CC-05 预算与近期、中期视图
+
+前置 Agent `774b88c`、手机 `cf772fb`，仅七个 Agent 文件增量。开发后冻结 `cc05-freeze.json`，精确快照 `.runtime/cc05`；验收后七文件源码与快照 SHA256 全部一致。没有 Android 改动或新 APK，复用 CC-04 仍在验收用途的最新包。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-05.1 | 通过 | 每个 callsite 单独核实配置；缺窗口证据/非法数值/未知估算器/最小请求不可容纳均拒绝。完整 JSON 的模型、消息、工具定义和 max_tokens 全计量，另扣包装、输出、工具瞬时与安全预留。UTF-8 字节上界版本明确，不按字符除四。 |
+| CC-05.2 | 通过 | L1 保留近期及未闭合原文，L2 用户原文及助手明确事实；关键限制/纠正/停点独立有界，当前原句单独保留。十一用途同快照确定性渲染，各模型配置独立；问候等不通过历史正文重新注入旧交易。 |
+| CC-05.3 | 通过 | 阈值 40 与冻结合成阈值 256 的以下/相等/以上六例实际通过。小结果原样，大结果仅工具/来源/已有状态/明确计数的一行；不附详情，不调用模型，不修改原账本。当前步骤与近期大结果仍保持原文。 |
+| CC-05.4 | 通过 | 先删旧摘要/可选取证/无关对象，再删可裁剪闭合轮；保护指定来源、对象限制和真实停点。必要事实或极长原句仍超限返回 context_too_large、request=None。按需证据实际进入计量，未闭合工具组不拆分。 |
+
+首次红测 23 个缺模块指定断言失败。初版 23 passed；补测发现类内投影误丢 unresolved 纠正和旧摘要仍引用被替换来源，两条指定业务断言失败，修复类内未解析事实保留及旧来源失效检查后通过。再补按需证据来源清单与启动预算校验，两条红测失败，修复后通过。扩展开发组合 91 passed/2 skipped，跳过是未设置 MySQL 环境，未计作数据库通过；随后在冻结快照显式配置独占 MySQL 全部复验。
+
+冻结隔离验收实际命令：`python -m pytest tests/test_context_budget.py tests/test_context_layers.py tests/test_conversation_settings.py tests/test_conversation_facts.py tests/test_conversation_presentation.py tests/test_conversation_store.py tests/test_service_mysql_settings.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py tests/test_context_protocol.py -q --basetemp .runtime/cc05-acceptance-tmp`，退出 0，136 passed/1 warning/15.53 秒、无 skip；随后 `python -m compileall -q conversation service` 退出 0。证据 `.runtime/context-coreference/cc05-isolated-agent.log`。实际 MySQL 仍为本任务 13315；未升级共享服务。
+
+冻结合成窗口 20,000 额度的边界探针实际输出：正文 255/256/257 字节对应完整请求加预留 2643/2644/2505 额度；前两项原样、第三项一行省略、模型调用均 0，见 `cc05-budget-probe.json`。这只校准合成字节上界和规则边界；目标模型真实 tokenizer、线上窗口和最优阈值未完成在线测量，profiles 保持空，相关调用路径不能借合成配置启用。真实模型预算装配及质量继续在 CC-08/09/10 验证。
+
+需求符合性：四步通过。代码质量：公开接口和核心条件有中文说明；历史工具作为带来源数据封装，避免伪造原生工具调用或孤立 tool 消息。实际运行：本地完整请求核算、真实 MySQL 与既有状态机回归通过。源码可构建性：精确快照 compileall 通过。性能：没有用单次 pytest 时间冒充 P95，CC-10 仍待测。验收结束退出冻结，仅回写步骤/实验记录，继续 CC-06。

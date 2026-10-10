@@ -20,6 +20,11 @@ def load_settings(path=None):
         raise ValueError("上下文开关配置不完整或类型错误")
     if any(features[key] for key in required-{"collect_events"}) and not features["collect_events"]:
         raise ValueError("上下文注入及绑定必须有可信事件采集")
+    # 已填写的模型入口启动即核验，空配置保持离线开发可用，但不能启用相应模型路径。
+    profiles=settings.get('budget',{}).get('profiles',{})
+    if not isinstance(profiles,dict):raise ValueError('模型预算 profiles 必须是映射')
+    from conversation.budget import load_profile
+    for callsite in profiles:load_profile(settings,callsite)
     if features["collect_events"]:
         # 草案期限尚非生产授权；只能在明确的合成部署窗口启用，不从业务文本猜环境。
         if settings.get("environment")!="synthetic" or settings.get("retention",{}).get("synthetic_only") is not True:
