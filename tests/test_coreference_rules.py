@@ -48,6 +48,13 @@ def test_ordinal_uses_only_current_associated_order(api):
     assert result['bindings'][0]['mention']=='第二个'
 
 
+@pytest.mark.parametrize('query',['查看第1页评价','第十二页','第三天可用吗','第二次查询'])
+def test_nonresource_number_units_are_not_list_references(api,query):
+    """页码、日期及次数不是列表对象序数，防止正常筛选被误当成选第几个门店。"""
+    result=api.resolve(query,snapshot([entity()],[presentation()]),source_id='current-source')
+    assert result['status']=='not_needed' and result['bindings']==[]
+
+
 def test_ordinal_keeps_resource_noun_instead_of_truncating_to_wrong_list(api):
     """序数带套餐名词时不能截断成无类型的第二而误选门店列表，缺套餐列表应澄清。"""
     snap=snapshot([entity('deal','deal-a'),entity('deal','deal-b')],[presentation()])

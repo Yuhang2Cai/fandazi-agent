@@ -131,7 +131,66 @@ def _summary(task, state, plan):
     return summary
 
 
-async def execute_composite(engine, state, request, emit):
+def context_plan_evidence(plan,session,policy,query):
+    """整图执行前逐目标核验来源和允许工具；不执行、不签授权、不复用全局页面ID。
+
+    占位引用仍由原DAG依赖/Schema验证器检查，真实解析后的对象及确认在_call再次
+    核验。这里的通过仅表示计划结构可进入执行，绝不声称任何工具已经成功。
+    """
+    from conversation.resolver import resolve
+    from conversation.intent_policy import OBJECT_FIELDS,PURPOSES
+    from conversation.facts import INTENT_RESOURCE_TYPES
+    objects=[];errors=[];by_goal={goal.goal_id:goal for goal in plan.goals}
+    # 目标原文只从本次复合输入取，历史模型摘要或页面字段不能伪造目标来源。
+    for goal in plan.goals:
+        if not goal.source or goal.source not in query:errors.append('goal_source_not_grounded');continue
+        if goal.intent not in PURPOSES or goal.intent=='composite' or goal.purpose not in PURPOSES[goal.intent]:
+            errors.append('goal_purpose_required');continue
+        resolution=resolve(goal.source,session.snapshot,source_id=session.current_source_id,
+            expected_types=INTENT_RESOURCE_TYPES.get(goal.intent,()),goal_ref=goal.goal_id)
+        if resolution['status'] in {'ambiguous','missing','conflict'}:errors.append('goal_reference_unresolved')
+        objects.extend({**row,'goal_ref':goal.goal_id,'provenance':'backend_verified'} for row in resolution['bindings'] if not row.get('excluded'))
+    for task in plan.tasks:
+        if task.tool in PREPARATIONS:
+            # 工具链正确仍不足以证明用户目标相同；写节点不能借另一个目标的合法准备凭证。
+            field=PREPARATIONS[task.tool][1];value=task.arguments.get('confirmationGrantId')
+            match=re.fullmatch(r'\$\{([A-Za-z0-9_-]+)\.'+field+r'\}',value) if isinstance(value,str) else None
+            preparation=next((row for row in plan.tasks if match and row.task_id==match[1]),None)
+            if preparation is None or set(preparation.goal_ids)!=set(task.goal_ids):errors.append('goal_authorization_mismatch')
+        for goal_id in task.goal_ids:
+            goal=by_goal.get(goal_id)
+            if goal is None or goal.intent!=task.intent:errors.append('goal_task_intent_mismatch');continue
+            allowed=policy.rules.get(goal.intent,{}).get('purposes',{}).get(goal.purpose,[])
+            # 写节点需要原准备链及用户确认；仅目标原目的允许准备时才可在确认阶段升级目的。
+            if task.tool=='request_refund' and goal.purpose=='prepare_refund' and task.requires_confirmation:
+                allowed=policy.rules[goal.intent]['purposes'].get('apply_refund',[]) if goal.intent=='refund_after_sale' else []
+            if task.tool=='submit_complaint' and goal.purpose=='prepare_complaint' and task.requires_confirmation:
+                allowed=policy.rules[goal.intent]['purposes'].get('submit_complaint',[]) if goal.intent=='complaint' else []
+            if task.tool=='pay_mock_order' and goal.intent=='group_buy_order' and goal.purpose=='purchase' and task.requires_confirmation:
+                # 这里只允许图结构进入等待，支付授权仍必须直接来自真实建单节点且再次确认。
+                allowed=policy.rules[goal.intent]['purposes']['pay']
+            if task.tool not in allowed:errors.append('goal_tool_not_allowed')
+            # 写入正文逐字来自所属目标，模型不能补原因、投诉正文或借另一目标的文本。
+            if any(task.arguments.get(field) and (not isinstance(task.arguments[field],str) or task.arguments[field] not in goal.source)
+                    for field in ('reason','subject','description')):
+                errors.append('goal_text_not_grounded')
+            if task.arguments.get('quantity') is not None:
+                from conversation.facts import _explicit_number
+                # 用餐人数或工具库存都不是用户购买份数，不能借占位引用绕过原文校验。
+                quantity=task.arguments['quantity']
+                if type(quantity) is not int or not _explicit_number(goal.source,'quantity',quantity):errors.append('goal_quantity_not_grounded')
+            for field,resource_type in OBJECT_FIELDS.items():
+                value=task.arguments.get(field)
+                if not isinstance(value,str) or value.startswith('${'):continue
+                matching=any(row['resource_type']==resource_type and row['resource_id']==value and row['goal_ref']==goal_id for row in objects)
+                if not matching and value in goal.source:
+                    objects.append(dict(resource_type=resource_type,resource_id=value,goal_ref=goal_id,
+                        provenance='user_explicit',source_refs=[str(session.current_source_id or 'current')+':0']))
+                elif not matching:errors.append('goal_object_mismatch')
+    return dict(errors=sorted(set(errors)),objects=objects)
+
+
+async def execute_composite(engine, state, request, emit,context_session=None):
     """一次重型规划后按拓扑执行；每轮最多确认一个写节点，失败后禁止扩大写入。"""
     registry = SpringDagRegistry(engine, state, request, emit)
     if not state.get("plan"):
@@ -155,15 +214,18 @@ async def execute_composite(engine, state, request, emit):
         if state.get("phase") == "goal_clarification":
             state["goalClarification"] = request.query
             state["phase"] = "initial"
-        query = state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
+        query = state["query"] if context_session is not None else state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
         if state.get("goalClarification"):
             query += "\n用户补充目标说明：" + state["goalClarification"]
         feedback = ()
         for _ in range(2):
-            plan = await engine.planner.plan(DAGPlanningRequest(query, request.trace_id, registry.specs()), feedback)
+            plan = await engine.planner.plan(DAGPlanningRequest(query, request.trace_id, registry.specs(),context_session=context_session,binding_context=context), feedback)
             # 与单意图保持一致：城市是可选筛选，无定位时允许查询真实目录，但不能伪称附近或让模型编造城市。
             # 模型在无可信城市时猜出城市就追问用户；已有城市被改写或无坐标要求距离排序时重规划，仍违规便整体拒绝。
             errors = _validate_authorizations(plan, registry)
+            if context_session is not None:
+                evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'])
+                errors.extend(evidence['errors'])
             for task in plan.tasks:
                 if task.tool != "search_stores":
                     continue
@@ -190,11 +252,16 @@ async def execute_composite(engine, state, request, emit):
             await engine.save(state)
             return
         state.update(plan=asdict(plan), completedTasks={}, confirmedTasks=[])
+        if context_session is not None:state['contextObjects']=evidence['objects']
         await engine.save(state)
     else:
         plan = _restore_plan(state["plan"])
         if _validate_authorizations(plan, registry):
             raise ToolFailure("VALIDATION_ERROR", "保存的执行计划不再符合当前工具约束")
+        if context_session is not None:
+            evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'])
+            if evidence['errors']:raise ToolFailure('VALIDATION_ERROR','原计划目标或对象来源已失效，请重新明确目标')
+            state['contextObjects']=evidence['objects']
 
     confirmed = set(state.get("confirmedTasks", []))
     original_emit = emit
@@ -222,10 +289,20 @@ async def execute_composite(engine, state, request, emit):
         raise ToolFailure("DEPENDENCY_UNAVAILABLE", "部分步骤未完成，请先查看已有操作状态，不要重复提交", uncertain=state.get("uncertain", False))
     waiting = next((task for task in plan.tasks if result.task_results[task.task_id].status == "waiting_confirmation"), None)
     if waiting:
+        # 用户逐个确认写节点，切换到新节点时冻结新动作版本，不能复用上一节点确认。
+        if state.get('waitingTaskId') and state['waitingTaskId']!=waiting.task_id:
+            state['actionVersion']=state.get('actionVersion',1)+1
+            state.pop('contextConfirmedVersion',None)
         if waiting.tool == "create_group_buy_order":
             source = next(task for task in plan.tasks if task.task_id in waiting.depends_on and task.tool == "create_purchase_quote")
-            detail = await engine._call(state, request, emit, "get_deal_detail",
-                                       {"dealId": state["completedTasks"][source.task_id]["dealId"]}, "正在核对套餐名称", "confirmation-detail")
+            deal_id=state['completedTasks'][source.task_id]['dealId']
+            # 名称优先来自本图已成功的对应详情节点，不重执已完成节点；报价负责现价/资格。
+            detail=next((value for value in state['completedTasks'].values() if isinstance(value,dict)
+                and isinstance(value.get('deal'),dict) and value['deal'].get('publicId')==deal_id),None)
+            if detail is None:
+                # 辅助读取仍关联真实待确认节点的目标，不给全局composite伪造权限。
+                detail = await engine._call(state, request, emit, "get_deal_detail",
+                    {"dealId":deal_id}, "正在核对套餐名称", "confirmation-detail",context_task_id=waiting.task_id)
             state["confirmationDealTitle"] = detail["deal"]["title"]
         summary = _summary(waiting, state, plan)
         state["waitingTaskId"] = waiting.task_id

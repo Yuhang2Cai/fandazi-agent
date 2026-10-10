@@ -47,3 +47,8 @@ class Slots(BaseModel):
     reason: str | None = Field(default=None, min_length=1, max_length=500)
     subject: str | None = Field(default=None, min_length=1, max_length=255)
     description: str | None = Field(default=None, min_length=1, max_length=2000)
+    # 只对应已有读取工具字段，不能把未支持的日期/设施条件包装成工具筛选。
+    rating: float | None = Field(default=None,ge=1,le=5)
+    page: int | None = Field(default=None,ge=0)
+    sort: Literal['RECOMMENDED','PRICE_ASC','PRICE_DESC','DISTANCE'] | None = None
+    status: Literal['PENDING_PAYMENT','PAID','PARTIALLY_USED','USED','REFUNDED','EXPIRED','CANCELLED','UNUSED','REDEEMED'] | None = None

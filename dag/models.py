@@ -28,6 +28,10 @@ class DAGPlanningRequest:
     query: str
     trace_id: str
     allowed_tools: tuple[ToolSpec, ...]
+    # 固定本轮模型视图，仅调用期间传递，不写入业务检查点或用户context。
+    context_session: Any = None
+    # 可信页面作为有来源的数据提示，不能无条件覆盖每个目标的独立对象。
+    binding_context: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -38,6 +42,9 @@ class DAGGoal:
     description: str
     source: str
     disposition: Literal["planned", "needs_clarification", "unsupported"]
+    # 2.1新规划必须有目标级意图和目的；None仅兼容未启用新路径的历史计划。
+    intent: IntentName | None = None
+    purpose: str | None = None
 
 
 @dataclass(frozen=True)

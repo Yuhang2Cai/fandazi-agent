@@ -42,6 +42,32 @@ def test_closed_range_hash_and_persistent_idempotent_enqueue(api,repository):
     assert job['source_hash']==source['source_hash'] and job['expected_version']==1
 
 
+def test_frontend_enqueue_only_closed_remote_turns_without_model_call(api,repository):
+    """前台只登记近期之外的闭合原始轮次，不同步调用模型；重复检查幂等。"""
+    from conversation import budget as module
+    assert hasattr(api,'enqueue_remote_turns'),'CC-09 尚未接入远期摘要触发'
+    store,scope,_=seed(repository,4);deployment=profile(module,window_tokens=200000,recent_turns=3)
+    first=api.enqueue_remote_turns(store,scope,deployment,'context-intent13-r1')
+    second=api.enqueue_remote_turns(store,scope,deployment,'context-intent13-r1')
+    assert first['status']=='queued' and first['job']['from_seq']==first['job']['through_seq']==1
+    assert first['job']['job_id']==second['job']['job_id'] and store.load_snapshot(scope).summary_through_seq==0
+
+
+def test_summary_actual_parameters_are_budgeted_before_callback(api,repository):
+    """摘要客户端额外参数也计入完整请求，不允许预算后追加未核算模型包装。"""
+    from conversation import budget as module
+    import inspect,json
+    assert 'model_parameters' in inspect.signature(api.SummaryWorker).parameters,'CC-09 摘要实际包装尚未核算'
+    store,scope,_=seed(repository);store.enqueue_summary(scope,1,1,'policy-r1');calls=[]
+    async def invoke(request):
+        """只替代模型边界，按真实原始片段回传引用用于完整事务校验。"""
+        calls.append(request);source=json.loads(request['messages'][-1]['content']);return response(source)
+    worker=api.SummaryWorker(store,profile(module,window_tokens=200000),invoke,scope=scope,
+        model_parameters={'model':'synthetic-test','temperature':0,'stream':False})
+    result=asyncio.run(worker.run_once())
+    assert result['status']=='committed' and calls[0]['temperature']==0 and calls[0]['stream'] is False
+
+
 def test_unclosed_or_gapped_range_not_queued(api,repository):
     """摘要不能覆盖开放轮或跳过输入，拒绝后边界仍为零。"""
     store,scope,m=repository

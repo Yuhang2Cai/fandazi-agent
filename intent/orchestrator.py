@@ -1,6 +1,6 @@
 """编排团购整句规则、快模型、重型模型与最终范围外兜底。
 
-公开接口为 IntentDecisionOrchestrator.decide(query, trace_id=None)，返回 IntentDecision。
+公开接口为 IntentDecisionOrchestrator.decide(query, trace_id=None, context_supplier=None)，返回 IntentDecision。
 本模块依赖注入的分类器、DecisionPolicy 和审计仓库；不初始化工具或生成业务执行计划。
 """
 
@@ -36,11 +36,13 @@ class IntentDecisionOrchestrator:
         self._audit_repository = audit_repository
         self._template_version = template_version
 
-    def decide(self, query: str, trace_id: str | None = None) -> IntentDecision:
+    def decide(self, query: str, trace_id: str | None = None, context_supplier=None) -> IntentDecision:
         """接收原始 query 和可选 trace_id，返回唯一团购标签及路由审计元数据。
 
         规则未命中、有损清洗或配置不可用均进入快模型；低置信度、候选不足、
         候选分差不足或非法输出进入重型。重型也失败时返回 out_of_scope，审计故障不阻塞。
+        context_supplier 可选，仅规则未命中后调用一次；所需来源失败抛稳定异常，
+        由业务引擎澄清，不能把不完整上下文当普通模型异常再猜意图。
         """
         started_at = time.perf_counter()
         resolved_trace_id = trace_id or str(uuid.uuid4())
@@ -89,10 +91,19 @@ class IntentDecisionOrchestrator:
             self._local_failure_detail(fallback_reason),
         )
 
+        # 本地整句未命中后才读取上下文。同一次快/重判断共享该对象，不能在兜底换快照。
+        context=None
+        if context_supplier is not None:
+            try:context=context_supplier()
+            except Exception as error:
+                from conversation.session import ContextUnavailable
+                raise ContextUnavailable('所需上下文暂不可用，请重新选择对象') from error
+
         # 第二层负责快速细粒度判断；模型异常和非法结果都转成稳定回退原因。
         try:
             logger.info("第二层决策模型开始匹配 trace_id=%s", resolved_trace_id)
-            decision_result = self._decision_model.classify(query)
+            decision_result = (self._decision_model.classify(query) if context is None
+                               else self._decision_model.classify(query,context=context))
             if decision_result is None:
                 raise ValueError("决策模型返回空结果")
             accepted, policy_reason = self._policy.evaluate(decision_result)
@@ -111,6 +122,7 @@ class IntentDecisionOrchestrator:
                     fallback_reason=fallback_reason,
                     trace_id=resolved_trace_id,
                     started_at=started_at,
+                    context=context,
                 )
             fallback_reason = policy_reason or "invalid_output"
             logger.warning(
@@ -122,6 +134,8 @@ class IntentDecisionOrchestrator:
                 self._score_summary(decision_result),
             )
         except Exception as exc:
+            from conversation.session import ContextUnavailable
+            if isinstance(exc,ContextUnavailable):raise
             # 模型服务异常不能冒泡到图执行器，具体错误只用于审计和排障。
             fallback_reason = self._decision_error_reason(exc)
             logger.warning(
@@ -129,7 +143,7 @@ class IntentDecisionOrchestrator:
                 resolved_trace_id,
                 fallback_reason,
                 type(exc).__name__,
-                str(exc),
+                '模型调用或结构校验失败',
             )
 
         # 第三层复用原重型模型；它是最后一次业务意图判断机会。
@@ -139,7 +153,8 @@ class IntentDecisionOrchestrator:
                 resolved_trace_id,
                 fallback_reason,
             )
-            fallback_result = self._fallback_model.classify(query)
+            fallback_result = (self._fallback_model.classify(query) if context is None
+                               else self._fallback_model.classify(query,context=context))
             if fallback_result is None:
                 raise ValueError("重型模型返回空结果")
             logger.info(
@@ -163,14 +178,17 @@ class IntentDecisionOrchestrator:
                 fallback_reason=fallback_reason,
                 trace_id=resolved_trace_id,
                 started_at=started_at,
+                context=context,
             )
         except Exception as exc:
+            from conversation.session import ContextUnavailable
+            if isinstance(exc,ContextUnavailable):raise
             # 第三层也失败时，返回明确的范围外意图，防止错误结果继续路由。
             logger.error(
                 "第三层重型模型匹配失败 trace_id=%s reason=router_fallback_error error_type=%s error=%s，进入最终兜底",
                 resolved_trace_id,
                 type(exc).__name__,
-                str(exc),
+                '模型调用或结构校验失败',
             )
             return self._finish(
                 query=query,
@@ -183,6 +201,7 @@ class IntentDecisionOrchestrator:
                 fallback_reason="router_fallback_error",
                 trace_id=resolved_trace_id,
                 started_at=started_at,
+                context=context,
             )
 
     @staticmethod
@@ -203,6 +222,7 @@ class IntentDecisionOrchestrator:
         fallback_reason: str | None,
         trace_id: str,
         started_at: float,
+        context=None,
     ) -> IntentDecision:
         """构造统一结果、写入审计，并将审计异常降级为结果字段。"""
         # 在审计前固定本次调用总耗时，使各层结果可以直接横向比较。
@@ -222,14 +242,15 @@ class IntentDecisionOrchestrator:
         )
 
         try:
+            # 原句仍写原字段；固定版本与解析来源只作为可追溯引用，不把补全句冒充用户输入。
+            metadata={"confidence_threshold":self._policy.confidence_threshold,"margin_threshold":self._policy.margin_threshold}
+            if context is not None and hasattr(context,'audit_reference'):
+                metadata['context_reference']=context.audit_reference()
             # 审计使用独立存储，失败时只影响可观测性，不影响已经得到的路由结果。
             self._audit_repository.record(
                 decision,
                 query,
-                {
-                    "confidence_threshold": self._policy.confidence_threshold,
-                    "margin_threshold": self._policy.margin_threshold,
-                },
+                metadata,
             )
         except Exception as exc:
             logger.error(

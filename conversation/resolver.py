@@ -9,13 +9,14 @@ from conversation.presentation import SelectionRef,PresentationEvidence,select,a
 
 
 # 版本与输出一起记录，供影子评测和检查点核对；修改解析策略必须更新版本。
-RESOLVER_VERSION='deterministic-context-r2'
+RESOLVER_VERSION='deterministic-context-r3'
 # 这些词只定位引用及对象类型，不给原句分类或选择业务工具。
 _TYPED={'这家店':('store',),'那家店':('store',),'这家':('store',),'那家':('store',),
     '刚才那家':('store',),'另一家':('store',),'这份套餐':('deal',),'那个套餐':('deal',),'这个套餐':('deal',),
     '这张团购券':('voucher',),'那张团购券':('voucher',),'这张优惠券':('coupon',),'那张优惠券':('coupon',),
     '这个订单':('order',),'那笔订单':('order',),'这笔订单':('order',),'这张券':('voucher','coupon')}
-_REFERENCE=re.compile(r'第[0-9一二两三四五六七八九十百]+(?:个|家|项|份|张|笔|款)?(?:团购券|优惠券|门店|分店|餐厅|套餐|订单)?|'+
+# 页码/日期/次数等后缀阻止整个序数匹配，并禁止回退截成更短数字；仅影响引用语法，不判断意图。
+_REFERENCE=re.compile(r'第[0-9一二两三四五六七八九十百]+(?:个|家|项|份|张|笔|款)?(?:团购券|优惠券|门店|分店|餐厅|套餐|订单)?(?![0-9一二两三四五六七八九十百页天年月日轮次])|'+
     '|'.join(re.escape(word) for word in sorted(_TYPED,key=len,reverse=True))+r'|刚才那个|它们|这个|那个|它')
 
 

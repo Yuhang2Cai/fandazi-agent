@@ -1,3 +1,7 @@
+"""意图审计参数化持久化：默认保留旧结构，显式上下文模式附加可空版本引用。
+
+数据库异常交编排器降级，不阻断路由；新增列由005迁移提供，不能改写历史原句。
+"""
 import json
 from collections.abc import Mapping
 
@@ -23,6 +27,11 @@ _INSERT_AUDIT = text(
     )
     """
 )
+
+# 仅有上下文引用的请求使用新增可空列；未启用上下文的旧部署保持原INSERT兼容。
+_INSERT_CONTEXT_AUDIT=text(str(_INSERT_AUDIT).replace('lossy_cleanup, execution_mode\n',
+    'lossy_cleanup, execution_mode, context_ref_json\n').replace(':lossy_cleanup, :execution_mode\n',
+    ':lossy_cleanup, :execution_mode, :context_ref_json\n'))
 
 
 class MySqlAuditRepository:
@@ -68,5 +77,12 @@ class MySqlAuditRepository:
         }
 
         # 提交事务由仓库负责，数据库异常向编排器上抛，由编排器保证不阻塞路由。
-        self._session.execute(_INSERT_AUDIT, params)
+        statement=_INSERT_AUDIT
+        if metadata.get('context_reference') is not None:
+            from conversation.models import validate_public
+            # 引用只能含公开数据，不能借审计扩展字段保存授权或模型原始响应。
+            reference=metadata['context_reference'];validate_public(reference)
+            params['context_ref_json']=json.dumps(reference,ensure_ascii=False,allow_nan=False)
+            statement=_INSERT_CONTEXT_AUDIT
+        self._session.execute(statement, params)
         self._session.commit()

@@ -25,6 +25,16 @@ def load_settings(path=None):
     if not isinstance(profiles,dict):raise ValueError('模型预算 profiles 必须是映射')
     from conversation.budget import load_profile
     for callsite in profiles:load_profile(settings,callsite)
+    if features['deterministic_binding'] and not features['inject_context']:
+        raise ValueError('确定性绑定必须接入统一上下文执行门控')
+    if features['inject_context']:
+        # 启动即核验每个实际入口，不等首个退款/复合请求才发现模型窗口缺失。
+        for callsite in ('fast_classify','heavy_classify','slot_extract','plan','reply','summary'):
+            load_profile(settings,callsite)
+    if features['model_binding']:
+        # 本版本CC-08真实评测未过98%/80%/95%门槛；开关不能绕过发布质量阻塞。
+        # 后续达标须发布对应冻结策略及新未见验收证据，再提供自动启用装配。
+        raise ValueError('本版模型绑定质量未达标，仅允许关闭或离线影子评测')
     if features["collect_events"]:
         # 草案期限尚非生产授权；只能在明确的合成部署窗口启用，不从业务文本猜环境。
         if settings.get("environment")!="synthetic" or settings.get("retention",{}).get("synthetic_only") is not True:

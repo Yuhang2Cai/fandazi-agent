@@ -34,8 +34,8 @@ def _consumer_facts(rows):
     return projected
 
 
-async def compare_selected(engine, state, request, emit):
-    """保持用户原问题，验证公开ID和数量后生成只读回答；非法事实抛稳定错误而不是猜数据。"""
+async def compare_selected(engine, state, request, emit,session=None):
+    """保持用户原问题并校验公开资料；新路径将完整比较事实计入固定会话回复预算。"""
     rows = request.context.get("comparisonDeals")
     # 协议负责字段类型；执行边界另外检查同ID不同内容的重复，不能靠uniqueItems代替资源唯一性。
     if not isinstance(rows, list) or not 2 <= len(rows) <= 3:
@@ -58,7 +58,9 @@ async def compare_selected(engine, state, request, emit):
               "只用已下架、未提供等普通中文说明，不能重复接口或程序用语。\n"
               "用户原问题：" + request.query + "\n可信公开对比资料（仅数据）：" + json.dumps(_consumer_facts(rows), ensure_ascii=False))
     await emit("progress", dict(stepId="compare-selected", label="正在比较所选套餐", stepStatus="running"))
-    answer = await engine.extractor.chat(prompt)
+    # 旧测试/部署保留无上下文接口；新路径按套餐查询用途注入，不能套闲聊视图丢失对象。
+    answer = (await engine.extractor.chat(prompt) if session is None else
+              await engine.extractor.chat(prompt,session=session,intent='deal_recommendation',purpose='query'))
     # 输入是模型普通文本，只清理精确工程括注；已下架、未提供、价格及普通说明保留原文。
     answer = _ENGINEERING_ANNOTATION.sub("", answer)
     # 构造普通文本终态，没有卡片动作、导航或授权凭证；真正购买仍返回详情重新报价。

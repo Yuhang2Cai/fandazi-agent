@@ -44,3 +44,18 @@ def test_invalid_budget_profile_rejected_during_settings_load(tmp_path):
     settings=load_settings();settings['budget']['profiles']={'fast_classify':{'model':'未核实模型'}}
     source=tmp_path/'invalid-budget.yaml';source.write_text(yaml.safe_dump(settings),encoding='utf-8')
     with pytest.raises(ValueError):load_settings(source)
+
+
+@pytest.mark.parametrize('case',['missing_profiles','binding_without_injection','failed_model_quality'])
+def test_injection_cannot_start_with_partial_budget_or_failed_quality(tmp_path,monkeypatch,case):
+    """生产装配前拒绝缺预算、半开启解析和未达门槛的模型自动绑定，不偷偷沿旧工作流执行。"""
+    from tests.test_context_session import settings as profiles
+    settings=load_settings();settings['features'].update(collect_events=True,inject_context=True)
+    monkeypatch.setenv('CONVERSATION_SYNTHETIC_ONLY','1')
+    if case=='binding_without_injection':settings['features'].update(inject_context=False,deterministic_binding=True)
+    if case=='failed_model_quality':
+        settings['budget'].update(profiles(window_tokens=200000)['budget'])
+        settings['budget']['profiles']['summary']=copy.deepcopy(settings['budget']['profiles']['reply'])
+        settings['features'].update(deterministic_binding=True,model_binding=True)
+    source=tmp_path/'incomplete-injection.yaml';source.write_text(yaml.safe_dump(settings),encoding='utf-8')
+    with pytest.raises(ValueError):load_settings(source)

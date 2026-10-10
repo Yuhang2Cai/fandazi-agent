@@ -1,0 +1,64 @@
+# 十三类上下文执行规则；与意图分类阈值分离，配置异常拒绝业务工具。
+version: context-intent13-r1
+intents:
+  greeting:
+    purposes: {chat: []}
+  chitchat:
+    purposes: {chat: []}
+  out_of_scope:
+    purposes: {unsupported: []}
+  store_recommendation:
+    purposes:
+      query: [search_stores, get_store_detail, list_deal_packages]
+    # 套餐只是选店条件的必要证据，不能自动把选店扩成套餐推荐。
+    conditional_tools: {list_deal_packages: specified_deal_condition}
+  deal_recommendation:
+    purposes:
+      query: [get_deal_detail, list_deal_packages, search_stores, get_store_detail]
+  store_info:
+    purposes:
+      query: [get_store_detail, search_stores]
+  review_query:
+    purposes:
+      query: [search_reviews, get_store_detail, get_deal_detail]
+      # 发布评价及本人评价专用检索缺能力，不能用投诉提交代替。
+      unsupported: []
+  group_buy_order:
+    purposes:
+      query: [list_user_orders, get_order_detail, list_user_vouchers]
+      # 购买准备和提交分阶段，支付仍需订单产生的另一份可信凭证及再次确认。
+      purchase: [get_deal_detail, create_purchase_quote, create_group_buy_order]
+      pay: [get_order_detail, pay_mock_order]
+      unsupported: []
+  coupon:
+    purposes:
+      query: [query_coupon, get_deal_detail, get_store_detail]
+      unsupported: []
+  refund_after_sale:
+    purposes:
+      # 资格咨询/状态查询不能签发动作授权；无申请进度专用读取工具。
+      query: [list_user_vouchers, get_order_detail]
+      prepare_refund: [list_user_vouchers, get_order_detail, prepare_refund]
+      apply_refund: [request_refund]
+      unsupported: []
+  complaint:
+    purposes:
+      query: [list_user_orders, get_order_detail]
+      prepare_complaint: [list_user_orders, get_order_detail, prepare_complaint]
+      submit_complaint: [submit_complaint]
+      unsupported: []
+  faq:
+    purposes:
+      explain: [query_faq]
+  composite:
+    # 这里故意没有全局工具并集，每个 DAG 节点必须携带真实目标的 intent/purpose。
+    purposes: {}
+tool_phases:
+  # 准备动作允许明确输入阶段，确认内容修订必须先退出旧确认阶段再准备。
+  create_purchase_quote: [initial, dealId, quantity, operation]
+  prepare_refund: [initial, voucherId, reason]
+  prepare_complaint: [initial, subject, description, orderId]
+  create_group_buy_order: [confirmation]
+  pay_mock_order: [confirmation]
+  request_refund: [confirmation]
+  submit_complaint: [confirmation]

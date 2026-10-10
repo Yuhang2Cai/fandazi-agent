@@ -52,7 +52,13 @@ class DAGPlanner:
                 不包含订单、地址或工具原始返回。
         """
         prompt = self._build_prompt(request, retry_feedback)
-        response = await self._invoke_model(prompt)
+        if request.context_session is None:
+            response=await self._invoke_model(prompt)
+        else:
+            # 固定模板、十七工具Schema、反馈和真实客户端参数全部在同一预算内核算。
+            wire=request.context_session.render('plan',request.query,
+                {'messages':[{'role':'system','content':prompt}],**self._model._default_params},intent='composite',purpose='mixed')
+            messages=wire.pop('messages');response=await self._model.ainvoke(messages,**wire)
         payload = self._parse_response(response)
         tasks = self._parse_tasks(payload["tasks"])
 
@@ -60,9 +66,9 @@ class DAGPlanner:
         return DAGPlan(
             plan_id=str(uuid.uuid4()),
             planner_model=self._config["model"],
-            planner_version=self._config["version"],
+            planner_version=self._config["version"]+('-context-intent13-r1' if request.context_session is not None else ''),
             tasks=tasks,
-            goals=self._parse_goals(payload["goals"]),
+            goals=self._parse_goals(payload["goals"],context_enabled=request.context_session is not None),
         )
 
     @staticmethod
@@ -125,12 +131,21 @@ class DAGPlanner:
             "query": request.query,
             "allowed_tools": tools,
         }
+        if request.context_session is not None:
+            from conversation.intent_policy import PURPOSES
+            request_context['purpose_catalog']={key:sorted(PURPOSES[key]) for key in BUSINESS_TASK_INTENTS}
+            request_context['page_data']=request.binding_context or {}
         feedback_context = (
             "\n\n上一次计划校验失败，请仅根据以下稳定错误码修复 JSON："
             f"{json.dumps(retry_feedback, ensure_ascii=False)}"
             if retry_feedback
             else ""
         )
+        context_rules=("\n本轮使用context-intent13-r1：goals每项额外必填intent和purpose，intent属于allowed_intents，purpose属于该类purpose_catalog。"
+            "source逐字引用用户原句，不能引用页面元数据。每个目标分别决定对象，页面storeId不能覆盖多个目标。"
+            "query目标不得准备或提交；申请必须原文明确，写动作仍需原确认；不支持目标标unsupported。"
+            "不同目标不能复用身份或凭证，只能引用各自真实读取/准备依赖。退款查询不进入申请，投诉查询不进入提交。"
+            if request.context_session is not None else '')
         return (
             f"{self._config['system_prompt']}\n\n"
             "输出格式：{\"goals\":[{\"goal_id\":\"g1\",\"description\":\"目标\",\"source\":\"原文\",\"disposition\":\"planned\"}],\"tasks\":[{\"task_id\":\"...\",\"intent\":\"...\","
@@ -138,6 +153,7 @@ class DAGPlanner:
             "\"requires_confirmation\":false,\"goal_ids\":[\"g1\"]}]}\n\n"
             f"本次请求上下文：\n{json.dumps(request_context, ensure_ascii=False)}"
             f"{feedback_context}"
+            f"{context_rules}"
         )
 
     def _parse_response(self, response: Any) -> dict[str, Any]:
@@ -231,7 +247,7 @@ class DAGPlanner:
         return tuple(value)
 
     @staticmethod
-    def _parse_goals(value):
+    def _parse_goals(value,context_enabled=False):
         """校验两个以上独立目标的来源与处置，不猜测或补齐模型遗漏。"""
         if not isinstance(value, list) or not 2 <= len(value) <= 8:
             raise DAGPlannerError("planner_invalid_output", "复合计划必须包含 2 至 8 个真实目标")
@@ -239,8 +255,16 @@ class DAGPlanner:
         seen = set()
         # 输入校验后逐条构造不可变目标；未解决目标由服务暂停，不当作成功节点。
         for item in value:
-            if not isinstance(item, dict) or set(item) != {"goal_id", "description", "source", "disposition"}:
+            required={"goal_id", "description", "source", "disposition"}
+            extra={'intent','purpose'}
+            if not isinstance(item, dict) or not required<=set(item) or set(item)-required-extra:
                 raise DAGPlannerError("planner_invalid_output", "目标结构不合法")
+            if context_enabled:
+                from conversation.intent_policy import PURPOSES
+                if item.get('intent') not in BUSINESS_TASK_INTENTS or item.get('purpose') not in PURPOSES.get(item.get('intent'),set()):
+                    raise DAGPlannerError('planner_invalid_output','目标缺少合法类内目的')
+            elif any(item.get(key) is not None for key in extra):
+                raise DAGPlannerError('planner_invalid_output','历史规划不接受新目标语义')
             if any(not isinstance(item[key], str) or not item[key].strip() for key in ("goal_id", "description", "source")):
                 raise DAGPlannerError("planner_invalid_output", "目标编号、描述和原文不能为空")
             if item["goal_id"] in seen or item["disposition"] not in {"planned", "needs_clarification", "unsupported"}:
