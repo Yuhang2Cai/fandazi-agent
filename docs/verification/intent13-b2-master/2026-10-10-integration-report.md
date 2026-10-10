@@ -68,3 +68,13 @@ B2 历史 337/360（93.61%）与本轮 `refund_after_sale → out_of_scope` 冒�
 额外在模拟器发送本人订单查询前仅停止本任务端口 8091 的 Agent 进程，Android 显示“Agent 服务暂不可用”和“暂时无法完成请求”，进度结束、无退款确认按钮；Maestro `intent13-b2-network-error.yaml` 退出码 0，截图 `C:/Users/caid0/.maestro/tests/2026-10-10_205326/intent13-b2-network-error/takeScreenshot/intent13-b2-network-error.png`。随后在 `finally` 恢复同一 Agent 源码与独立数据库，Agent `/internal/v2/health` 和 Spring `/api/stores` 均返回 200。半截流、旧版本、跨用户与过期确认的受控机制测试仍以 Python/Java 定向测试和隔离 API 演练为证据；不把自然网络故障计为发生过。
 
 两仓产品提交相对已通过快照仅增加报告、计划和实验记录；新增五个 Maestro 验收脚本只驱动已经验证的 APK，不改变 Android/Spring 产品源码。Agent 基线 `master` 仍为 `2904033a`，手机基线仍为 `11e7c83`。可合入代码的工程阻塞为零；已接受的分类误差、旧共享任务未收尾导致的实际部署切换延期，以及小样本性能边界在本报告中保留。
+
+## 五项验收结论
+
+| 维度 | 本轮结论 |
+|---|---|
+| 需求符合性 | 十三类单标签、低置信度重型兜底、`composite` DAG、两次独立确认、旧历史只读和 Android 恢复符合本次范围；退款状态误分类按用户选定 B2 的已知限制记录。 |
+| 代码质量 | Agent 精确树 610 通过/20 环境跳过，Spring 202 通过，Android 387 通过；`git diff --check` 无错误，跨仓契约原始字节一致，新增回归先失败后通过。未跟踪 ASR 模型资产、密钥和 APK 未入提交。 |
+| 实际运行 | 双服务 2.0、本地 MySQL、模拟器 5560 真链路通过；十二类各有真实标签/终态/截图，复合双写各入库一次；断连时明确错误、清除进度，服务恢复 200。 |
+| 源码可构建性 | Agent 快照树 `fc24ff8e` 测试及编译通过；手机快照树 `d4207bef` Maven package、Gradle lint 和双 APK 构建通过。最终分支相对快照仅增补文档和已运行 Maestro 脚本。 |
+| 适用性能 | Android 十二条首次进度平均 93.9 ms、终态平均 10032.4 ms，P95 分别 162.7/14587.3 ms；样本和缓存条件有限，无预设达标阈值，不判定总体性能或 arm64 真机。 |
