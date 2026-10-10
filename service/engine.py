@@ -41,6 +41,9 @@ class RunEngine:
         # 旧检查点的复合布尔和主意图不能等同新版目标清单；跨版恢复须显式迁移，本实验直接拒绝。
         if state and state.get("intentSchemaVersion") != "2.0":
             raise HTTPException(409, "任务版本不兼容，请在原版本继续或新建会话")
+        # B2 历史检查点缺此字段时明确按 2.0 处理，活动任务不能因部署配置改变而升级。
+        if state and state.get("contextProtocolVersion", "2.0") != request.schema_version:
+            raise HTTPException(409, "上下文协议不兼容，请先在原版本结束当前任务")
 
     async def execute(self, request, emit):
         """执行一轮并保存暂停或终态；同一任务串行处理，不能重复提交等待中的写操作。"""
@@ -57,7 +60,8 @@ class RunEngine:
                     await emit("intent_decided", dict(intent=decision.intent))
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
-                                 intent=decision.intent, intentSchemaVersion="2.0", phase="initial", slots={}, status="running")
+                                 intent=decision.intent, intentSchemaVersion="2.0", contextProtocolVersion=request.schema_version,
+                                 phase="initial", slots={}, status="running")
                     # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
                     # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
                     if self.memory is not None and not request.context.get("comparisonDeals"):

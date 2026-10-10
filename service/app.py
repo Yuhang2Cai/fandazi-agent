@@ -1,4 +1,4 @@
-"""独立服务 HTTP 入口：短期内部 JWT、权威 2.0 NDJSON 与可核对的运行来源。"""
+"""独立服务 HTTP 入口：短期内部 JWT、严格版本分派 NDJSON 与可核对的运行来源。"""
 
 import asyncio
 import logging
@@ -85,7 +85,7 @@ def create_app(engine=None, internal_secret=None):
             contracts.request(raw)
             request = RunRequest.model_validate(raw)
         except (ValueError, ValidationError) as error:
-            raise HTTPException(422, "请求结构不符合 2.0 契约") from error
+            raise HTTPException(422, "请求结构不符合所选版本契约") from error
         if claims["sub"] != request.user_id:
             raise HTTPException(403, "内部身份与请求不一致")
         active_engine = await ensure_engine()

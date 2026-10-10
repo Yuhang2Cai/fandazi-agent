@@ -8,7 +8,7 @@
 
 **技术栈：** 现有 Python/FastAPI、Pydantic、SQLAlchemy/MySQL、版本化 YAML 契约、Spring Boot/Java、Android/Kotlin、pytest/JUnit/Maestro；首期不增加向量数据库。
 
-**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 按步骤验收通过，CC-01 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
+**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 按步骤验收通过，CC-01 已验收，CC-02 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
 
 2026-10-10 补充：规格 6.4 至 6.6 已按 `context-intent13-r1` 定义十三类各自的对象、限制、纠正、未完成事项、澄清与工具规则。下列任务引用同一规则源，并增加逐类事实、澄清、工具门控与验收步骤；不新增意图标签或业务工具。
 
@@ -116,10 +116,10 @@ CC-08 的候选模型不得改变上述意图或权限，CC-10/CC-11 验证全�
 
 **Spring 文件：** 权威 `contracts/agent-protocol-v2.1.yaml`；修改 `AgentGatewayService.java`、`AgentRunRequest.java`、`HttpAgentServiceClient.java`、`AgentProtocolValidator.java`、`AgentSession.java`、`AgentSessionService.java`；新增同包 `AgentConversationSourceService.java` 和迁移 `backend/src/main/resources/db/migration/V2026101001__conversation_context_sources.sql`。上述 Java 位于 `backend/src/main/java/com/fandazi/feature/agent/`；新增 `AgentConversationSourceTest.java` 和 `AgentContextProtocolTest.java` 到对应测试包。CC-00 核对迁移号没有被其他工作占用。
 
-- [ ] CC-01.1：先以契约测试固定 2.0 拒绝新增字段、2.1 接受合法来源并拒绝伪造身份/授权、双方契约原始字节一致。
-- [ ] CC-01.2：Spring 在归属校验后事务性签发 sourceMessageId、conversationEpoch、turnSequence；同一展示重试键和正文复用来源，不同正文冲突；无展示键时按真实输入签发，不猜重试身份。
-- [ ] CC-01.3：签发顺序独立于模型完成顺序；来源与历史记录关联，历史故障标记继续保留。记录幂等与业务请求幂等分别处理，不因来源复用自动重执或取消业务。
-- [ ] CC-01.4：在现有 `/internal/v2/agent/runs` 按 schemaVersion 严格分派 2.0/2.1 校验，事件回传请求对应版本；Spring 显式配置发送版本。2.1 定义 conversationSource、presentationEvidence、selectionRef、clarificationRef 的严格结构及 `inputKey=context_reference`；上下文结构只接收 Spring 核验后的公开引用。保持 1.1 卡片/工具独立，不把它们改成内部入口版本。
+- [x] CC-01.1：先以契约测试固定 2.0 拒绝新增字段、2.1 接受合法来源并拒绝伪造身份/授权、双方契约原始字节一致。
+- [x] CC-01.2：Spring 在归属校验后事务性签发 sourceMessageId、conversationEpoch、turnSequence；同一展示重试键和正文复用来源，不同正文冲突；无展示键时按真实输入签发，不猜重试身份。
+- [x] CC-01.3：签发顺序独立于模型完成顺序；来源与历史记录关联，历史故障标记继续保留。记录幂等与业务请求幂等分别处理，不因来源复用自动重执或取消业务。
+- [x] CC-01.4：在现有 `/internal/v2/agent/runs` 按 schemaVersion 严格分派 2.0/2.1 校验，事件回传请求对应版本；Spring 显式配置发送版本。2.1 定义 conversationSource、presentationEvidence、selectionRef、clarificationRef 的严格结构及 `inputKey=context_reference`；上下文结构只接收 Spring 核验后的公开引用。保持 1.1 卡片/工具独立，不把它们改成内部入口版本。
 
 **通过条件：** 实际 HTTP 请求和 NDJSON 均与选定契约一致；并发输入顺序可复核；2.0 的调用结构及已验收正确链路兼容，缺可信顺序时不启用序数自动绑定。纯查询禁提交等工具门控同样覆盖兼容路径，不能以兼容名义保留已识别错误副作用。同一 run 的上下文协议不能中途静默切换，旧活动 run 先按原版本结束。运行检查点保留 `intentSchemaVersion=2.0` 并单独保存上下文策略版本。
 

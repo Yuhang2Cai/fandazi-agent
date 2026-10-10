@@ -31,3 +31,26 @@ Agent 基线首次运行 573 passed/20 skipped/37 errors；37 个错误均来自
 CC-01 至 CC-11 尚未验收，不据以上基线勾选。实时结果在对应任务冻结后追加。生产留存、模型绑定、在线质量和性能均未验证；只有全计划必需步骤通过后才询问合入 master。
 
 CC-00 最终验收：`python -m pytest tests/test_context_fixture_contract.py -q --basetemp .runtime/context-coreference/cc00-final-tmp`，退出码 0，2 passed/1.51 秒。精确隔离快照同测退出码 0，2 passed/1.54 秒；`py_compile` 两个新增 Python 文件退出码 0，证据 `cc00-isolated-build.log`。冻结 9 个输入文件，清单 `cc00-freeze.json`。Spring 基线 `mvn -B test` 退出码 0，202 tests/0 failures/0 errors/0 skipped，43.378 秒，证据 phone 工作树 `.runtime/context-coreference/baseline-spring.log`。本阶段不修改 Android，未构建新 APK。退出冻结后回写 CC-00 五个状态；在线结果不据此通过。
+
+## CC-01 可信来源与协议验收
+
+冻结清单 `cc01-freeze.json`：Agent 9 个实现/配置/测试文件，手机 16 个文件。隔离快照均为本任务工作树 `.runtime/cc01-r3`。源码和快照逐文件 SHA256 相等；构建完成后再次核对，未变化。来源签发只在显式 2.1 配置后调用，现有共享服务未切换。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-01.1 | 通过 | 2.1 合法来源正例通过；2.0 新字段、来源授权、布尔序号、空来源、非法选择均拒绝；权威副本原始字节一致。 |
+| CC-01.2 | 通过 | Spring/JPA 事务内核对归属、来源查重及顺序递增；8 个相同重试仅一来源，8 个不同输入顺序 2 至 9；同键改正文冲突，整个任务/来源事务回滚。 |
+| CC-01.3 | 通过 | 来源先于 HTTP；历史 ID 成功关联后才 historyRecorded=true，失败为 false；同来源不同 trace 不冒用业务幂等；跨用户及跨会话关联拒绝。 |
+| CC-01.4 | 通过 | 实际 FastAPI NDJSON 返回请求版本；实际 Java HTTP 捕获 2.1 使用 v2 路由。旧等待任务保持 2.0，完成后的新任务才切 2.1；Agent 交叉版本恢复 409。卡片/工具仍 1.1。 |
+
+首次红测：Agent 4 failed/6 passed；新协议及 HTTP 正例触发预期失败，旧检查点用例当时先被 Pydantic 版本拒绝，不能单独当作恢复断言红测。Spring 新协议正例指定断言失败，2 tests/1 failure，证据 `cc01-spring-red.log`。负例只有结合合法正例通过后才具有验证意义。
+
+首次实现复验失败：Maven 资源白名单漏新契约，启动时报缺权威协议。定位后仅补 pom.xml 的 2.1 include，第二次中断未得完整结果，不计通过；第三次 37 tests 全通过，新增实际 HTTP 与冲突回滚场景后第四次 39 tests 全通过。日志保留 `cc01-spring-green*.log`。这是 H2 的 Spring/JPA 行为测试，不声称证明生产 MySQL 的锁和迁移；真实 MySQL 专项在 CC-02/10。
+
+冻结后的实际命令与结果：Agent `python -m pytest tests/test_context_protocol.py tests/test_intent13_protocol.py tests/test_cross_repo_contracts.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py -q --basetemp ...`，退出码 0，64 passed/1 warning/11.21 秒；`python -m compileall -q service intent` 退出码 0。Spring `mvn -B -Dtest=AgentConversationSourceTest,AgentContextProtocolTest,AgentProtocolBoundaryTest,AgentHistoryRecoveryTest,AgentGatewayV1ContractTest,AgentCompareContextTest test package`，退出码 0，39 tests/0 failures/0 errors/0 skipped，构建 22.495 秒。证据均在各工作树 `.runtime/context-coreference/cc01-isolated-*.log`。
+
+JAR 内 `BOOT-INF/classes/contracts/agent-protocol-v2.1.yaml` SHA256 与权威文件一致，为 `b5729dda29d2c79a81bbd476f718a705815bd98d1e1bcd20d2d484f90948bb88`。首次快照遇 Windows 长路径限制，改用规范分隔符和长路径逐文件解包后成功；首次部分快照仅作故障记录，不是验收版本。
+
+此阶段没有 Android 源码/API 变更和新 APK；真实模型质量、业务工具执行关联及性能仍未验收。退出冻结后回写 CC-01 状态，进入 CC-02。
+
+CC-01 phone commit: `a4a40b9403e368e7732fa1eadfdf2b292ecbaa84`.

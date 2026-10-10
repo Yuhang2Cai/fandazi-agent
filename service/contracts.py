@@ -25,6 +25,8 @@ class Contracts:
     def __init__(self):
         """一次性读取两份 YAML；运行期间不随用户输入动态修改白名单。"""
         self.protocol = self._load("agent-protocol-v2.yaml", "2.0")
+        # 两份完整 Schema 分别固定版本，禁止通过拓宽旧 context 获得新来源权限。
+        self.protocols = {"2.0": self.protocol, "2.1": self._load("agent-protocol-v2.1.yaml", "2.1")}
         self.tools = self._load("agent-tools-v1.yaml")
         self.by_name = {item["name"]: item for item in self.tools["tools"]}
 
@@ -47,11 +49,18 @@ class Contracts:
 
     def request(self, value):
         """验证可信请求的版本与上下文字段。"""
-        self.validate(self.protocol, {"$ref": "#/agentRunRequest"}, value)
+        self.validate(self._protocol_for(value), {"$ref": "#/agentRunRequest"}, value)
 
     def event(self, value):
         """每条事件在发送前验证，防止私有准备结果被当作公开载荷输出。"""
-        self.validate(self.protocol, {"$ref": "#/agentEvent"}, value)
+        self.validate(self._protocol_for(value), {"$ref": "#/agentEvent"}, value)
+
+    def _protocol_for(self, value):
+        """先按信封版本选受控根；未知版本只报告字段路径，不暴露请求内容。"""
+        version = value.get("schemaVersion") if isinstance(value, dict) else None
+        if not isinstance(version, str) or version not in self.protocols:
+            raise ContractViolation(["schemaVersion"])
+        return self.protocols[version]
 
     def tool_input(self, name, value):
         """白名单与具体输入同时校验；未知工具不能进入 HTTP 边界。"""
