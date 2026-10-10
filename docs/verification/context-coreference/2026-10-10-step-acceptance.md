@@ -137,3 +137,24 @@ CC-04 手机仓精确提交 `cf772fb`，19 文件，不含 ASR 外部资源。CC
 冻结合成窗口 20,000 额度的边界探针实际输出：正文 255/256/257 字节对应完整请求加预留 2643/2644/2505 额度；前两项原样、第三项一行省略、模型调用均 0，见 `cc05-budget-probe.json`。这只校准合成字节上界和规则边界；目标模型真实 tokenizer、线上窗口和最优阈值未完成在线测量，profiles 保持空，相关调用路径不能借合成配置启用。真实模型预算装配及质量继续在 CC-08/09/10 验证。
 
 需求符合性：四步通过。代码质量：公开接口和核心条件有中文说明；历史工具作为带来源数据封装，避免伪造原生工具调用或孤立 tool 消息。实际运行：本地完整请求核算、真实 MySQL 与既有状态机回归通过。源码可构建性：精确快照 compileall 通过。性能：没有用单次 pytest 时间冒充 P95，CC-10 仍待测。验收结束退出冻结，仅回写步骤/实验记录，继续 CC-06。
+
+## CC-06 原始分段摘要与租约
+
+前置 Agent `f8e16de`、手机 `cf772fb`；写集五文件，依赖 CC-02 原有任务/段表及 CC-05 预算，无新增业务表或 Android 变更。冻结清单 `cc06-freeze.json`，精确快照 `.runtime/cc06`，验收后五文件源码/快照摘要一致。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-06.1 | 通过 | 连续闭合原始范围才可入队；来源 hash 含 scope/范围/策略/精确事件指纹。四路并发入队唯一任务，跨仓库实例恢复，不从旧摘要生成新摘要。 |
+| CC-06.2 | 通过 | 持久任务按租约领取；双 worker 只一胜者，每次领取随机令牌防旧回调。进程重建和过期租约累计最多三次，错误只存稳定码；原始输入超预算不调用模型。FastAPI 显式 worker 启停及取消实际通过。 |
+| CC-06.3 | 通过 | 模型只可返回 text/source_refs，拒绝候选外来源、授权/额外 facts、空文和超长文本。实体/否定/未完成状态由代码投影；段、覆盖边界、实体索引工作版本和快照同事务提交，注入段写入后异常实际全回滚。 |
+| CC-06.4 | 通过 | 新输入使旧版本拒绝；迟到旧范围事件使 hash 拒绝，已发布段在新快照失效，旧版本仍可核查。用户纠正保留不可变旧段，但前台屏蔽旧数量，保留当前事实和硬预算。失活 epoch 不能提交。 |
+
+首次红测 13 个缺模块指定断言失败。初版数据库测试遇环境等待，中止两个本任务 pytest 进程，退出 -1，不能算通过。只读诊断显示独占 Docker MySQL 的 handler commit 等待、pending fsync=1，Docker stats 返回 500，WSL 连接超时；没有发现 InnoDB 行锁等待。主机同时有内存压力，不能据此断言唯一根因。仅关闭已完成验收的本任务模拟器 76472、Spring 78428、展示探针 77720，其他进程和共享部署未停止，也未重启全局 Docker/WSL。
+
+为继续真实数据库验收，按 MySQL 官方 ZIP 方式在忽略运行目录准备任务专用 Windows MySQL 8.0.45，127.0.0.1:13316、独立 dianping_intent、随机凭据、仅本机监听，不注册系统服务。官方归档 `https://cdn.mysql.com/archives/mysql-8.0/mysql-8.0.45-winx64.zip` SHA256 `3de8effe49cd427942ade672d5f8b3517751e1df52a915b038790a9e093cb150`，mysqld.exe SHA256 `4a96393527bf101563548aa741b3b59b219776fe9a0997859516ea668f512a00`；启动父 PID 60832/实际服务子 PID 71208，记录 `mysql-native/server-proof.json`。此后测试显式切换私有 env，不迁移或修改原 Docker 数据。夹具仅允许本机 13315/13316，不能误连其他数据库。
+
+纯来源重放补测触发指定断言失败：已发布摘要未重新核对迟到事件 hash。修复后通过；原生 MySQL 首轮 18 passed。扩展 21 项时实体索引工作版本未随摘要提交推进触发指定断言失败；另一条是测试 helper 重复 operation 参数的夹具错误，不当功能红测。修复后组合 84 passed。模型为明确替身；不宣称任意自然语言摘要无幻觉或在线摘要质量已通过。
+
+最终冻结快照实际命令：`python -m pytest tests/test_conversation_summary.py tests/test_context_budget.py tests/test_context_layers.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_conversation_facts.py tests/test_conversation_presentation.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py tests/test_context_protocol.py tests/test_service_mysql_settings.py -q --basetemp .runtime/cc06-acceptance-tmp`，退出 0，157 passed/1 warning/20.52 秒，无 skip；compileall conversation/service 退出 0。日志 `.runtime/context-coreference/cc06-isolated-agent.log`。真实 MySQL 迁移、事务及竞争在新实例实际复验，不用替身替代锁结论。
+
+需求符合性：四步通过。代码质量：中文说明覆盖租约、重试、来源与事务分支，模型调用不持锁。实际运行：真实 MySQL、原始来源 worker 与 FastAPI 生命周期已测；默认没有装配线上摘要模型，自动入队/真实模型回调随 CC-09 统一接入，不偷偷增加采集模式的模型调用。源码可构建性：精确快照编译通过。性能与在线质量：未测，仍待 CC-08/10。无新 APK，CC-04 包继续保留作后续集成基线。退出冻结回写步骤，进入 CC-07。

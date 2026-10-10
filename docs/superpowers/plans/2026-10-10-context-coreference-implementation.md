@@ -8,7 +8,7 @@
 
 **技术栈：** 现有 Python/FastAPI、Pydantic、SQLAlchemy/MySQL、版本化 YAML 契约、Spring Boot/Java、Android/Kotlin、pytest/JUnit/Maestro；首期不增加向量数据库。
 
-**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 至 CC-05 已按步骤验收，CC-06 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
+**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 至 CC-06 已按步骤验收，CC-07 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
 
 2026-10-10 补充：规格 6.4 至 6.6 已按 `context-intent13-r1` 定义十三类各自的对象、限制、纠正、未完成事项、澄清与工具规则。下列任务引用同一规则源，并增加逐类事实、澄清、工具门控与验收步骤；不新增意图标签或业务工具。
 
@@ -201,10 +201,10 @@ def test_large_middle_result_uses_one_line_without_model(fixture_context):
 
 **文件：** 新增 `conversation/summary.py`、`tests/test_conversation_summary.py`；修改 `conversation/store.py`、`service/app.py` 的生命周期装配。
 
-- [ ] CC-06.1：冻结完整已关闭轮次的摘要范围、sourceHash、policyVersion；队列持久化，不仅使用临时协程。
-- [ ] CC-06.2：worker 以租约领取任务，设置有限重试并在进程重启后恢复；只从原始受控事件生成摘要，不从旧摘要再次生成。
-- [ ] CC-06.3：验证结构、引用、长度及结构化关键事实；摘要段和 summary_through_seq 在同一事务按版本提交；失败、过期租约、源哈希变化和 epoch 变化均不推进边界。
-- [ ] CC-06.4：测摘要生成期间新轮追加、用户纠正、两 worker 竞争、提交前崩溃；前台继续遵守硬预算，下一轮才能使用已提交摘要。
+- [x] CC-06.1：冻结完整已关闭轮次的摘要范围、sourceHash、policyVersion；队列持久化，不仅使用临时协程。
+- [x] CC-06.2：worker 以租约领取任务，设置有限重试并在进程重启后恢复；只从原始受控事件生成摘要，不从旧摘要再次生成。
+- [x] CC-06.3：验证结构、引用、长度及结构化关键事实；摘要段和 summary_through_seq 在同一事务按版本提交；失败、过期租约、源哈希变化和 epoch 变化均不推进边界。
+- [x] CC-06.4：测摘要生成期间新轮追加、用户纠正、两 worker 竞争、提交前崩溃；前台继续遵守硬预算，下一轮才能使用已提交摘要。
 
 **通过条件：** 相同范围幂等提交，失败不丢原始事件；旧 epoch 摘要不回灌；引用被纠正时旧摘要不提供失效事实。摘要生成不承担实时大工具结果压缩。
 

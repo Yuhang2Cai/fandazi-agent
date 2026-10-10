@@ -59,11 +59,18 @@ def create_app(engine=None, internal_secret=None):
                         log.warning("记忆补偿周期受阻 type=%s", type(error).__name__)
                 await asyncio.sleep(30)
         retry = asyncio.create_task(compensate())
+        # 摘要 worker 仅在可信装配显式提供时运行；默认采集不偷偷增加模型调用。
+        summary_worker=getattr(application.state.engine,'summary_worker',None)
+        summary_task=asyncio.create_task(summary_worker.run()) if summary_worker is not None else None
         try:
             yield
         finally:
             retry.cancel()
-            await asyncio.gather(retry, return_exceptions=True)
+            tasks=[retry]
+            if summary_task is not None:
+                # 租约保留在数据库；取消不会推进覆盖边界，下一进程到期后接续。
+                summary_task.cancel();tasks.append(summary_task)
+            await asyncio.gather(*tasks, return_exceptions=True)
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.engine = engine

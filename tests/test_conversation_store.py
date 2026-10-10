@@ -24,8 +24,9 @@ def repository():
     if not configured:
         pytest.skip("未提供隔离 MySQL 配置，此例未完成在线数据库测量")
     values=dotenv_values(configured)
-    assert "13315" in values["DB_URL"], "本验收仅允许本任务隔离端口"
     engine=create_engine(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),pool_pre_ping=True)
+    # Docker 后端磁盘同步故障时允许同任务 Windows 原生实例；仍禁止连接其他主机/端口。
+    assert engine.url.host=='127.0.0.1' and engine.url.port in {13315,13316}, "本验收仅允许本任务两个隔离端口"
     assert engine.dialect.name=="mysql"
     with engine.connect() as connection:
         assert str(connection.execute(text("SELECT VERSION()")).scalar()).startswith("8.")

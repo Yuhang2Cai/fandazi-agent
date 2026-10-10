@@ -5,10 +5,12 @@
 """
 from datetime import datetime, timedelta, timezone
 import copy
+import hashlib
+import uuid
 from sqlalchemy import (Boolean,Column,DateTime,Index,Integer,JSON,MetaData,String,Table,UniqueConstraint,
                         delete,select,update)
 from sqlalchemy.dialects.mysql import insert
-from conversation.models import AppendResult,ContextSnapshot,ConversationEvent,ConversationScope
+from conversation.models import AppendResult,ContextSnapshot,ConversationEvent,ConversationScope,canonical
 
 
 def utc_naive(value=None):
@@ -43,7 +45,7 @@ class ConversationStore:
         self.presentations=Table("conversation_presentations",metadata,Column("scope_key",String(64),primary_key=True),
             Column("presentation_id",String(100),primary_key=True),Column("presentation_version",Integer,primary_key=True),
             Column("fact",JSON,nullable=False))
-        # 摘要任务和结果先冻结持久结构，领取/租约/原子边界提交在 CC-06 实现。
+        # 摘要任务独立持久化；租约和结果提交与业务运行表隔离，不靠进程协程保存队列。
         self.summary_jobs=Table("conversation_summary_jobs",metadata,Column("job_id",String(64),primary_key=True),
             Column("scope_key",String(64),nullable=False),Column("source_hash",String(64),nullable=False),
             Column("from_seq",Integer,nullable=False),Column("through_seq",Integer,nullable=False),
@@ -98,7 +100,7 @@ class ConversationStore:
                 turn_seq=event.turn_seq,accepted_version=version+1,fingerprint=event.fingerprint,event=event.model_dump(mode="json")) for event in new])
             # 投影只依赖可信输入顺序；晚到的旧轮事实不能覆盖较新纠正。
             all_events=[ConversationEvent.model_validate(row["event"]) for row in existing]+new
-            snapshot=self._project(scope,version+1,all_events)
+            snapshot=self._with_summaries(connection,self._project(scope,version+1,all_events))
             connection.execute(insert(self.snapshots).values(scope_key=scope.key,version=version+1,snapshot=snapshot.model_dump(mode="json")))
             # 版本快照与当前实体索引一起提交，列表大正文后续省略仍能定位公开对象出处。
             connection.execute(delete(self.entities).where(self.entities.c.scope_key==scope.key))
@@ -152,7 +154,122 @@ class ConversationStore:
         with self.engine.connect() as connection:
             events=connection.execute(select(self.events.c.event).where(self.events.c.scope_key==scope.key,
                 self.events.c.accepted_version<=current.version)).scalars().all()
-        return self._project(scope,current.version,[ConversationEvent.model_validate(row) for row in events]).model_copy(update={"active":current.active})
+            rebuilt=self._with_summaries(connection,self._project(scope,current.version,[ConversationEvent.model_validate(row) for row in events]))
+        return rebuilt.model_copy(update={"active":current.active})
+
+    def _with_summaries(self,connection,snapshot):
+        """重放当前版本可见的不可变段；追加新事件不能把已提交的摘要边界重置为零。"""
+        from conversation.summary import closed_source
+        segments=connection.execute(select(self.summary_segments.c.segment).where(self.summary_segments.c.scope_key==snapshot.scope.key)).scalars().all()
+        visible=[]
+        for row in segments:
+            if row.get('committed_version',0)>snapshot.version:continue
+            try:source=closed_source(snapshot,row['from_seq'],row['through_seq'],row['policy_version'])
+            except ValueError:continue
+            # 迟到原始事件使旧片段不再覆盖该范围；不可变旧段保留供旧版本核查。
+            if source['source_hash']==row['source_hash']:visible.append(copy.deepcopy(row))
+        visible.sort(key=lambda row:(row['from_seq'],-row['committed_version']))
+        through=0;contiguous=[]
+        for segment in visible:
+            if segment['from_seq']<=through:continue
+            if segment['from_seq']!=through+1:break
+            contiguous.append(segment);through=segment['through_seq']
+        return snapshot.model_copy(update=dict(summaries=tuple(contiguous),summary_through_seq=through))
+
+    def summary_scope(self,key):
+        """从内部任务范围键还原可信身份；该接口不接受客户端引用或扩大数据归属。"""
+        with self.engine.connect() as db:
+            row=db.execute(select(self.scopes).where(self.scopes.c.scope_key==key)).mappings().one()
+        return ConversationScope(user_id=row['user_id'],session_id=row['session_id'],epoch=row['epoch'])
+
+    def enqueue_summary(self,scope,from_seq,through_seq,policy_version):
+        """锁定范围后幂等登记连续闭合原始范围；不持锁生成摘要，不重置失败次数。"""
+        from conversation.summary import closed_source
+        scope=ConversationScope.model_validate(scope)
+        with self.engine.begin() as db:
+            current=db.execute(select(self.scopes).where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
+            if current is None or not current['active']:raise ValueError('摘要范围已失活或不存在')
+            payload=db.execute(select(self.snapshots.c.snapshot).where(self.snapshots.c.scope_key==scope.key,self.snapshots.c.version==current['version'])).scalar_one()
+            snapshot=ContextSnapshot.model_validate(payload)
+            source=closed_source(snapshot,from_seq,through_seq,policy_version)
+            identity=hashlib.sha256(canonical([scope.key,from_seq,through_seq,source['source_hash'],policy_version]).encode()).hexdigest()
+            previous=db.execute(select(self.summary_jobs).where(self.summary_jobs.c.job_id==identity)).mappings().one_or_none()
+            if previous is not None:return dict(previous)
+            if from_seq!=snapshot.summary_through_seq+1:raise ValueError('摘要范围必须连续且不覆盖旧段')
+            row=dict(job_id=identity,scope_key=scope.key,source_hash=source['source_hash'],from_seq=from_seq,
+                through_seq=through_seq,expected_version=current['version'],policy_version=policy_version,status='pending',attempts=0,
+                lease_owner=None,lease_until=None,error_code=None)
+            db.execute(insert(self.summary_jobs).values(**row))
+            return row
+
+    def claim_summary(self,owner,*,scope=None,now=None,lease_seconds=60,max_attempts=3):
+        """短事务跳过其他 worker 已锁任务；过期租约再次领取递增次数，三次后永久失败。"""
+        if not isinstance(owner,str) or not owner or len(owner)>60:raise ValueError('摘要领取者无效')
+        if type(max_attempts) is not int or not 1<=max_attempts<=3 or type(lease_seconds) is not int or lease_seconds<=0:raise ValueError('摘要租约/次数非法')
+        clock=utc_naive(now)
+        with self.engine.begin() as db:
+            query=select(self.summary_jobs).where((self.summary_jobs.c.status=='pending')|
+                ((self.summary_jobs.c.status=='running')&(self.summary_jobs.c.lease_until<=clock)))
+            if scope is not None:query=query.where(self.summary_jobs.c.scope_key==ConversationScope.model_validate(scope).key)
+            rows=db.execute(query.order_by(self.summary_jobs.c.job_id).with_for_update(skip_locked=True)).mappings().all()
+            for row in rows:
+                current=db.execute(select(self.scopes).where(self.scopes.c.scope_key==row['scope_key'])).mappings().one_or_none()
+                if row['attempts']>=max_attempts or current is None or not current['active']:
+                    db.execute(update(self.summary_jobs).where(self.summary_jobs.c.job_id==row['job_id']).values(status='failed',error_code='attempts_exhausted_or_inactive',lease_owner=None,lease_until=None));continue
+                # 每次领取都用新随机令牌，防止同一进程名重用后旧回调越过新租约。
+                claimed={**row,'status':'running','attempts':row['attempts']+1,'lease_owner':owner+':'+uuid.uuid4().hex,
+                    'lease_until':clock+timedelta(seconds=lease_seconds),'error_code':None}
+                db.execute(update(self.summary_jobs).where(self.summary_jobs.c.job_id==row['job_id']).values(**{key:claimed[key] for key in ('status','attempts','lease_owner','lease_until','error_code')}))
+                return claimed
+        return None
+
+    def fail_summary(self,job_id,lease_owner,error_code,*,max_attempts=3):
+        """只由当前租约标记失败；保存稳定错误码，有限重试刷新工作版本但不更改来源哈希。"""
+        allowed={'stale_version','source_changed','epoch_inactive','invalid_summary','range_changed','lease_expired','context_too_large','model_or_worker_error'}
+        if error_code not in allowed:error_code='model_or_worker_error'
+        if type(max_attempts) is not int or not 1<=max_attempts<=3:raise ValueError('摘要次数非法')
+        with self.engine.begin() as db:
+            row=db.execute(select(self.summary_jobs).where(self.summary_jobs.c.job_id==job_id).with_for_update()).mappings().one_or_none()
+            if row is None or row['status']!='running' or row['lease_owner']!=lease_owner:return False
+            current=db.execute(select(self.scopes).where(self.scopes.c.scope_key==row['scope_key'])).mappings().one_or_none()
+            retry=row['attempts']<max_attempts and current is not None and current['active'] and error_code not in {'source_changed','epoch_inactive','range_changed'}
+            db.execute(update(self.summary_jobs).where(self.summary_jobs.c.job_id==job_id).values(status='pending' if retry else 'failed',
+                error_code=error_code,lease_owner=None,lease_until=None,expected_version=current['version'] if retry else row['expected_version']))
+            return True
+
+    def commit_summary(self,job_id,lease_owner,response,*,now=None):
+        """同一事务核对租约/epoch/来源/工作版本，并提交不可变段、边界与新版本快照。"""
+        from conversation.summary import closed_source,validate_response
+        clock=utc_naive(now)
+        with self.engine.begin() as db:
+            initial=db.execute(select(self.summary_jobs).where(self.summary_jobs.c.job_id==job_id)).mappings().one_or_none()
+            if initial is None:return dict(status='rejected',reason='lease_expired')
+            # 所有写路径先锁 scope 再锁任务，避免与事件追加/入队反向持锁造成死锁。
+            current=db.execute(select(self.scopes).where(self.scopes.c.scope_key==initial['scope_key']).with_for_update()).mappings().one()
+            job=db.execute(select(self.summary_jobs).where(self.summary_jobs.c.job_id==job_id).with_for_update()).mappings().one()
+            if job['status']=='succeeded':
+                return dict(status='duplicate',version=current['version'])
+            if job['status']!='running' or job['lease_owner']!=lease_owner or job['lease_until']<=clock:return dict(status='rejected',reason='lease_expired')
+            if not current['active']:return dict(status='rejected',reason='epoch_inactive')
+            payload=db.execute(select(self.snapshots.c.snapshot).where(self.snapshots.c.scope_key==job['scope_key'],self.snapshots.c.version==current['version'])).scalar_one()
+            snapshot=ContextSnapshot.model_validate(payload)
+            try:source=closed_source(snapshot,job['from_seq'],job['through_seq'],job['policy_version'])
+            except ValueError:return dict(status='rejected',reason='source_changed')
+            if source['source_hash']!=job['source_hash']:return dict(status='rejected',reason='source_changed')
+            if current['version']!=job['expected_version']:return dict(status='rejected',reason='stale_version')
+            if snapshot.summary_through_seq+1!=job['from_seq']:return dict(status='rejected',reason='range_changed')
+            try:segment=validate_response(response,source)
+            except (ValueError,TypeError):return dict(status='rejected',reason='invalid_summary')
+            version=current['version']+1;segment['committed_version']=version
+            db.execute(insert(self.summary_segments).values(scope_key=job['scope_key'],job_id=job_id,segment=segment))
+            next_snapshot=snapshot.model_copy(update=dict(version=version,summaries=snapshot.summaries+(segment,),summary_through_seq=job['through_seq']))
+            db.execute(insert(self.snapshots).values(scope_key=job['scope_key'],version=version,snapshot=next_snapshot.model_dump(mode='json')))
+            changed=db.execute(update(self.scopes).where(self.scopes.c.scope_key==job['scope_key'],self.scopes.c.version==current['version']).values(version=version))
+            if changed.rowcount!=1:raise RuntimeError('摘要工作版本 CAS 失败')
+            # 内容虽未改变，实体索引仍须标记同一工作版本，防止下游误判快照/索引分裂。
+            db.execute(update(self.entities).where(self.entities.c.scope_key==job['scope_key']).values(version=version))
+            db.execute(update(self.summary_jobs).where(self.summary_jobs.c.job_id==job_id).values(status='succeeded',error_code=None))
+            return dict(status='committed',version=version)
 
     def cleanup(self,now=None,idle_hours=24,derived_days=30,synthetic_only=False):
         """仅清理显式合成环境的派生数据；保留待确认/写入不明事实，不访问业务检查点表。"""
