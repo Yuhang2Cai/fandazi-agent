@@ -9,7 +9,7 @@ class RunRequest(BaseModel):
     """一轮内部请求，runId 由 Spring 分配；恢复轮次只更新 traceId。"""
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
-    schema_version: Literal["1.1"] = Field(alias="schemaVersion")
+    schema_version: Literal["2.0"] = Field(alias="schemaVersion")
     user_id: str = Field(alias="userId", min_length=1)
     session_id: str = Field(alias="sessionId", min_length=1)
     trace_id: str = Field(alias="traceId", min_length=1)

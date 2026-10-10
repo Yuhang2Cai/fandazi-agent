@@ -1,6 +1,6 @@
 """定义 DAG 规划和执行阶段共享的数据契约。
 
-意图识别层只返回是否为复合请求以及主意图；进入 DAG 流程后，Planner、Validator
+意图识别层只返回 composite 入口标签；进入 DAG 流程后，Planner、Validator
 和 Executor 通过本模块的数据类传递计划，防止模型分类结果和执行计划相互污染。
 """
 
@@ -26,9 +26,18 @@ class DAGPlanningRequest:
     """向独立重模型 Planner 提供的规划输入。"""
 
     query: str
-    primary_intent: IntentName
     trace_id: str
     allowed_tools: tuple[ToolSpec, ...]
+
+
+@dataclass(frozen=True)
+class DAGGoal:
+    """用户原文中的独立目标；未解决目标在执行前统一澄清，不生成假工具任务。"""
+
+    goal_id: str
+    description: str
+    source: str
+    disposition: Literal["planned", "needs_clarification", "unsupported"]
 
 
 @dataclass(frozen=True)
@@ -41,6 +50,8 @@ class DAGTask:
     arguments: Mapping[str, Any]
     depends_on: tuple[str, ...] = ()
     requires_confirmation: bool = False
+    # 节点可服务多个目标，目标也可需要多个节点；该关联用于覆盖校验和结果审计。
+    goal_ids: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -51,6 +62,7 @@ class DAGPlan:
     planner_model: str
     planner_version: str
     tasks: tuple[DAGTask, ...]
+    goals: tuple[DAGGoal, ...] = ()
 
 
 @dataclass(frozen=True)

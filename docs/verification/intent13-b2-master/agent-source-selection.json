@@ -1,0 +1,409 @@
+{
+  "agentMaster": "2904033a364f7d3ead1cc223285b711647cf8801",
+  "phoneMaster": "11e7c83bad711394e38da82cf03e77149209dfd9",
+  "sourceManifestFiles": 243,
+  "sourceManifestMismatch": 0,
+  "branch": "codex/refactor-intent13-b2-integration",
+  "entries": [
+    {
+      "path": "config/contracts/agent-protocol-v2.yaml",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "52fcddf9ee1c9b31a7d0e730e10c4d2cffc9ea29a30d1dd792f4321e1221eb7a",
+      "masterPriorSha256": null,
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "config/dag_planner.yaml",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "02bb3c87ccc2023efd1bce666ae8d5bdd7c9e774cbaa001fd6161afb9dee18a1",
+      "masterPriorSha256": "4394a253d2950e2ce9d0077a2f1afd45d83ac68af1bcd4d3ec324147725f17bf",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "config/intent_templates.yaml",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "ea2a2c0e00f2d7a41893a889d94bde27a860a9175f843b42143f423d19299178",
+      "masterPriorSha256": "ecbf7faabebc885a632d789d6597a93703ec507e426ebd00769af5b628bfa3cc",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "dag/models.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "3b24bb9161f255d1a318d8bb3f35e7ce048debf82974687908731318c96777db",
+      "masterPriorSha256": "d0c71ffc0b1584b443569ea4b122a94a95f0ebbefa87bfbfd97985a8f02da8c7",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "dag/planner.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "e7be514cf7e4d9959e9f563db961f795e5dbf527d400e257d61f101b67dc91da",
+      "masterPriorSha256": "a5a8039d2a071e0d2f1b6d858a4c644641d323b7a43113a252cbdd4d870a9447",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "dag/validator.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "6a9fbe05ce5fb0627321064f705872410281dae46965b3b605f5eb1e0c3b46ab",
+      "masterPriorSha256": "65a97bf34e22cfc692ab5f4b85f6ebacd4247ca17b8d8761da57a79f55552bb4",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "database/schema/003_single_label_audit.sql",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "ae6d09a063d8db89ab410f9c5298715cdbc670c686e5d44f99ef10b4e7715716",
+      "masterPriorSha256": null,
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/decision_model_adapter.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "9c870f8f9ea79328169c1992618b3887cc948b12886df847d90576f52266397a",
+      "masterPriorSha256": "539cd73b1d34e35dc31d141d2439cccd11d484406dadba503e1cdb05e771dd46",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/models.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "1b225ab9701189d92b0567f9c1dc06b98fec6f2b0f5747cc5bff0e57ff1f552a",
+      "masterPriorSha256": "9366dbceab16b3f8cd7de9248d566130afb1a5f10167703f3b08d84cf4e62f23",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/orchestrator.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "45a3e3cb7f03409f90b891b18f3b94cdc39a132429c206913112259154b1ee1f",
+      "masterPriorSha256": "c75a132ab29b06e3dbe2ff0171371a1e321951da2430ebc092612105b1ddc231",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/policy.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "03af1e2cce7acdf68ca0ba6d1640ccbc79122b369b9b874f76cdb69170d7d1db",
+      "masterPriorSha256": "b63b04e9d04d7cd3a42f321f11c1f192c0949452b157a6f31f4fbf0991e80895",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/router_fallback_adapter.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "0e96bb8689e095a58d24273ae40af8527084916db79773a2d85726ff75b972a3",
+      "masterPriorSha256": "cecc3847d316e7517bf7789153bd8dd6f0788f7a47ef8a928d9df34de1101e7f",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "intent/template_loader.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "1c3d8106763d785dd585f359e1fb02e92a5568ef4b7a4c3cb9f8b88a1f642fee",
+      "masterPriorSha256": "974f9256fddbf9ce3abef44d5929439e453958bfe94e68da6f16ac3990022626",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "node/base_node/dagPlannerNode.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "cfc721bfc490401c6e388bf972cfb75fed94e410565e29b41f2b14501c24196a",
+      "masterPriorSha256": "f3216aea0878f2ceabd46e958a11fb4c9b0b1075d5a8fb83ced228d27a0c09ed",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "node/base_node/intentRouterNode.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "91c794763cee36c56351b28b4831ee3f462464ed9efb54607c85ca65bc945649",
+      "masterPriorSha256": "d83d7b51766989d265069d5e038ce1f80ac39507df624e5c89cc98f56298bb16",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "persistence/mysql_audit_repository.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "9952cc30a12196050ad28a31f70346bd1111fc61560b18eae27dd296b04454f5",
+      "masterPriorSha256": "c8b5ac614270a1fe0715c41efd5203f35c347e6db1f25f496735ab63ed096b8b",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/app.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "2d2dd45cc12e089e985161baa875b8b866c05a2f4a39c87fe97cf10b82d53477",
+      "masterPriorSha256": "b4b006fd2f05854036b784e2fcd2827d212e0e0fe393b76d6bbad1c6331e99b1",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/contracts.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "afc32544adadea1dbc8041cedf5691690d688ce258163f7e8adef179f59f4c5e",
+      "masterPriorSha256": "37779a6c1d182643dad8168a3adc4af936f07d1903419caf6a10a3a356a11257",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/dag_runtime.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "80f7dee6612dd58ed0e2e9ae9e1c0904908f1787ca0359ea6df2136b2571e64d",
+      "masterPriorSha256": "5a0dd53544b2f85b8486cee93c2f717d1a7c361836c3abd3f2978dca5620a08c",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/models.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "8da53b07b018215fbc8000e6353e592ff659e4b6d2eb0a98ee36518b9c196090",
+      "masterPriorSha256": "efe7ce18714206ffcdba3ac3db9a942dba9d77f13fda00a82bf68814866af2dd",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/streaming.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "87e1c497cdff03185d44a64806d4fa3223b18f1c5744409e9377a011d04b08aa",
+      "masterPriorSha256": "daf9233c858423d821643a21230999e4f5aa10871be1ea950a53b173d2e43676",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "states/QueryState.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "99f4dfed5d1ba409ff221eca6613795f859c3f7d9fd6864c0fb67818d979450d",
+      "masterPriorSha256": "b24980094e2a2bcb700e2998656a047c28ffbe6e99425d47b0cfcdc3d750abb9",
+      "mode": "frozen-copy"
+    },
+    {
+      "path": "service/engine.py",
+      "source": "B2 acceptance-r2 plus latest master",
+      "sourceSha256": "1418e3416523bff880180c0666ca364f53db65cc128295c77601733e2b53637e",
+      "masterPriorSha256": "eb21f8f04b2e73d29b9e3dc556fd52172abc3a2c2ecd7c165bb610d0cece52bb",
+      "mode": "three-way semantic merge against latest master"
+    },
+    {
+      "path": "config/contracts/agent-tools-v1.yaml",
+      "source": "B2 acceptance-r2 plus latest master",
+      "sourceSha256": "f9f2a4a852d08fc335872b2a132db970e8501c34f03544dcd89c668fc2248eee",
+      "masterPriorSha256": "9f23c1eac3b7e7ebc52810e5e5063e32a07b2a278e5edb572ea3f2ca245656c3",
+      "mode": "retain latest master"
+    },
+    {
+      "path": "config/contracts/manifest.yaml",
+      "source": "B2 acceptance-r2 plus latest master",
+      "sourceSha256": "964fe5978cfc4e7b905a17a979cf00d2e1d4dab07a3ac4325b6a1cc81d239f03",
+      "masterPriorSha256": "ab94d3d76204076d753934fc2664b0c0b72540d06de1efbf62c77bc9cb15ff9b",
+      "mode": "regenerate against latest master and v2"
+    },
+    {
+      "path": "config/contracts/source.sha256",
+      "source": "B2 acceptance-r2 plus latest master",
+      "sourceSha256": "e7d046834af2e6c70730827c1802cb78ffad061facc63db23ae291fb82b396e8",
+      "masterPriorSha256": "5ee434cf32f107237777064bae8b6ee2d3ff7eaabaa81ce1238168ce05f492e2",
+      "mode": "regenerate after contract agreement"
+    },
+    {
+      "path": "tests/fixtures/intent13-heldout.yaml",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "caf2323bc04392fa89c4f77b68b06202c9ca3a78af102fedc635ce2fa12036e2",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/fixtures/intent13-r2-heldout.yaml",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "60822ee1824e82feea480bf890e6477ff60289e7e651d22b3231089a1b8a199c",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_after_sale_workflow.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "f3026c89ac9137f7f9d16252936479e5aa125ec3d6e9e0d298260e8f7763e004",
+      "masterPriorSha256": "c80ef00fb66f94204313fd76613e1a21f98500ad0f85b188cbf26f6a0262e9e3",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_agent_service_dag.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "d97c7580dc45df1ba3f90e7eb5e07058eafeab74b336b3a3533d0a868a5c432c",
+      "masterPriorSha256": "0ce16a76ae72c46dc622becc38f715263548fad807677e0bb7e88d550b22f657",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_agent_service_live.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "a88f95b314a944c9f28f0e77396b2bb8b0c14ce9dc759ad510aba0be96820bf2",
+      "masterPriorSha256": "02ca1327905c1b4515aef1f027afc8c952f784138483d679969f532e0a544cf7",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_compare_context.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "8ec55d04e42717570aee0a198dd901a62c10941ebd9d42e5217f7ff260f169fa",
+      "masterPriorSha256": "0c1dd060bbdc76adc1423b38e4ed37144e8e6b8a6f6fde2679107e1e4cd4368f",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_composite_goal_coverage.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "a8d253dd27d4407c9018ab7ad804447ec60a1cb57537c3a3312a3f678ac81d9a",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_confirmation_time_precision.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "441e3612c848b6be3657c8392e1f7b622290453268f5cca8198e8974497b6f05",
+      "masterPriorSha256": "2d59f86446255978b73e34ff57f119275d25e87ff05f70f3b8539bfdd4e90e93",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_dag_executor.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "baf3b2ee99e0f4416041986c1ea340d098250c7f0507ac402ee9b4656a5f57ed",
+      "masterPriorSha256": "cda3f0c77a3b7a950a19822723f9c18ca2b7aaf9c1a38fc4bbe37e57f18d84ea",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_dag_models.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "f48350727fbdd9da9bef5dab89f1d001d2d2e7029da7396b571d1e9e444eb3df",
+      "masterPriorSha256": "a491f0d3c132665512ce24046099a37a9579d57fd4901f54d8e5ac608c7979c4",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_dag_nodes.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "7c5127137ed812b63b355859d16b8c9b891bbc7247f5592c229f684f500ce7de",
+      "masterPriorSha256": "fa8e569592502d7c51aeb324bd7b16e3d6f1d71e686cf5a35ee93d4b4b397f8b",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_dag_planner.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "13a2f9618615017725c2d5537b0622dc55cd09871c45eddcec825d2dd5b3385c",
+      "masterPriorSha256": "9e905874778c0e17f422075034d26a1103dac3c812b38b59ca830a8d9dd3b261",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_dag_validator.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "1f4bf55ccaa175ee8c191714dbb3f3302006b0b0f063cb0ad3921de44bb48e5f",
+      "masterPriorSha256": "38a4ce27543c24c0e48f54391d114cf554c8b485f114796da0ff39f603ec90a2",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_decision_model_adapter.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "0d0dcdda728be577e9e94b0c00ab9ef1e69c91ba8eb9fd67ed44ceac0f343a1d",
+      "masterPriorSha256": "778fb9b304174d5805d26e6ee7477c7ba5cc42f0c0fb64d6ae7480ecb1f5022f",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_group_buying_intent_migration.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "48ea3d89ff1b144659f24862f4bbf6ba9eb88d2f888a3b7e44f6b00c88987778",
+      "masterPriorSha256": "029338f838383678e1238163b86846e7a2c23b1ef90b66f347a7dd95c99e888e",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_group_buying_read_tools.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "2bca00862d88ac2eeedd7a74bfc1aae8f63acb34cee3598a5cb362e3caabd02d",
+      "masterPriorSha256": "27c433fc109bb8efd250893cf7c1350566554be2bbe6fd447edb6a6237a98dc7",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent13_fault_paths.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "d7f07ab48b943a1f2a90d2159ed8f18b95900c341cf881af01b8cb0a065174d3",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent13_output_contract.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "9a6515779b0dd0c2755593d3c85795f8354b93f969dbf42dfe0e583c7a28e4d4",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent13_prompt_variants.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "fb7f8e5745add8390a9ae4c83e3b0e3bc4f3c095f6abdf4b15199983d5971fee",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent13_protocol.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "988ca92c4eafe45c439cddad43e0532dd8464cad4ccfe474c48bbc4b29770735",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent_orchestrator.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "e0e7a91f4522ccde27c7458f79f4ff77642becf8ab5a281f56478a978b2efcec",
+      "masterPriorSha256": "cef319077aad1e9943f634b801c1fbddf3b03e3c2d34529be565535b58ab4b91",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent_policy.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "16f2866e8c11b9c8623f71406b3270daaee04424a54da00daf4e3c568474246a",
+      "masterPriorSha256": "0eaf253958f3a86e3f4e224073a770e7b19e76a1ce10d58e7c591dccd613353d",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent_router_node.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "1aa75c11591db8fbb4e097f3b42f1de98cd55b133c6065ef6157f452ad8f96ad",
+      "masterPriorSha256": "839de16db234eed9e1fccfe400c8ae0fa6e1c0291ee9dac58b5aaee9f17624da",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_intent_template_loader.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "8e8d145925013183a057d3546d6b57af00da9f3904af5eba3b50c2760aded13f",
+      "masterPriorSha256": "e279e7e631348053f1770c0592c086db0216d9199df99197be9bedaa21c38cc1",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_local_exact_corpus.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "d61a6ae970c00ce77ee7037d031e93e008ce1e0a975dc0df20156b862f3ff687",
+      "masterPriorSha256": "652d54ac0fe8e62c451ac38d3265bde7116587d94a1bf4b02c99ccfeedd4a368",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_main_graph_routing.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "f6a3838dcbb75f8a1f39cdcbd3eda5d571ff4fa39ac6ec93a7149f30360490f7",
+      "masterPriorSha256": "1310008ae906f156776c2aa737554cfa15f6b6b5a65939c08179de303ed96338",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_mysql_audit_repository.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "eebfc8650889cdb2ae8742d5d1eff8014ca690d37a876f24d59d009f95fd3f74",
+      "masterPriorSha256": "930332ad936af4984ff2b9b2dd02fe636a1e665c7adffb66fff7ea4b4dc479fd",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_purchase_workflow.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "5b568c71d3260a7bb919ac6d8d70cb50b1e1934e8b8523126c01c493b4dc1bed",
+      "masterPriorSha256": "846ad1ab942046281755e63dbe96183211ccc6dfaa2273ba25a7477b921bffb4",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_router_fallback_adapter.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "ca600b02db8ef7645591a8d087175292d110208259474825964c35d56d3f8c82",
+      "masterPriorSha256": "04c83e69106944526a004591b490508b69d250ace6f142b1a35dcf621025c356",
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_single_label_intent.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "b4eb9e9c7934ccded20854ea7c08028786f7e333ae7ea2d9e5b000c284bec617",
+      "masterPriorSha256": null,
+      "mode": "frozen-test-or-fixture-copy"
+    },
+    {
+      "path": "tests/test_task4_browse_live.py",
+      "source": "B2 acceptance-r2",
+      "sourceSha256": "78b475e1c837b44a2cb4cfd076abfa8b0b1a6cacef1dc58c121f023cdc8f3e78",
+      "masterPriorSha256": "78e6d1aad1405cdd7daa3799f732267c31380010ab3673a9ca66c2c293b00a02",
+      "mode": "frozen-test-or-fixture-copy"
+    }
+  ],
+  "notes": "保留最新master的服务引擎业务修复与工具契约；当前扩样模板不入选。"
+}

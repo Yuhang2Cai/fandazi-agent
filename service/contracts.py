@@ -24,15 +24,15 @@ class Contracts:
 
     def __init__(self):
         """一次性读取两份 YAML；运行期间不随用户输入动态修改白名单。"""
-        self.protocol = self._load("agent-protocol-v1.yaml")
+        self.protocol = self._load("agent-protocol-v2.yaml", "2.0")
         self.tools = self._load("agent-tools-v1.yaml")
         self.by_name = {item["name"]: item for item in self.tools["tools"]}
 
     @staticmethod
-    def _load(name):
+    def _load(name, version="1.1"):
         """解析受控普通数据；加载错误向上抛出，供服务启动输出可定位原因。"""
         data = yaml.safe_load((ROOT / "config" / "contracts" / name).read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or data.get("schemaVersion") != "1.1":
+        if not isinstance(data, dict) or data.get("schemaVersion") != version:
             raise RuntimeError("服务契约缺失或版本不受支持")
         return data
 

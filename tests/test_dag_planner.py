@@ -34,7 +34,6 @@ def planning_request() -> DAGPlanningRequest:
     """构造团购复合请求和合成工具目录；这里仅测规划协议，不调用真实 Spring。"""
     return DAGPlanningRequest(
         query="推荐附近的团购火锅门店，然后查询第一家门店的评价",
-        primary_intent="store_recommendation",
         trace_id="trace-planner-001",
         allowed_tools=(
             ToolSpec(
@@ -56,15 +55,20 @@ def planning_request() -> DAGPlanningRequest:
 def valid_payload() -> dict:
     """构造 Planner 应接受的最小任务图响应。"""
     return {
+        "goals": [
+            {"goal_id":"g1","description":"推荐门店","source":"推荐门店","disposition":"planned"},
+            {"goal_id":"g2","description":"查评价","source":"查询门店评价","disposition":"planned"}],
         "tasks": [
             {
                 "task_id": "search_stores",
+                "goal_ids": ["g1"],
                 "intent": "store_recommendation",
                 "tool": "search_stores",
                 "arguments": {"keyword": "火锅"},
             },
             {
                 "task_id": "query_reviews",
+                "goal_ids": ["g2"],
                 "intent": "review_query",
                 "tool": "search_reviews",
                 # 使用当前引用协议，不让旧外卖式下标语法出现在有效计划样例中。
@@ -85,7 +89,7 @@ def test_planner_parses_valid_plan_and_generates_server_plan_id():
 
     UUID(plan.plan_id)
     assert plan.planner_model == "heavy-planner-model"
-    assert plan.planner_version == "group-buying-dag-planner-v1"
+    assert plan.planner_version == "group-buying-dag-goals-v2"
     assert len(plan.tasks) == 2
     assert plan.tasks[1].depends_on == ("search_stores",)
     assert "大众点评类美食 APP" in model.prompts[0]
@@ -106,8 +110,8 @@ def test_planner_rejects_invalid_json():
     "payload",
     [
         {"tasks": [], "plan_id": "model-controlled"},
-        {"tasks": [{**valid_payload()["tasks"][0], "unexpected": True}]},
-        {"tasks": [{**valid_payload()["tasks"][0], "primary_intent": "group_buy_order"}]},
+        {**valid_payload(), "tasks": [{**valid_payload()["tasks"][0], "unexpected": True}]},
+        {**valid_payload(), "tasks": [{**valid_payload()["tasks"][0], "primary_intent": "group_buy_order"}]},
     ],
 )
 def test_planner_rejects_extra_top_level_or_task_fields(payload):
@@ -120,9 +124,10 @@ def test_planner_rejects_extra_top_level_or_task_fields(payload):
 
 def test_planner_rejects_more_than_eight_tasks():
     """计划节点超过上限时必须拒绝，避免模型制造不可控的执行图。"""
-    payload = {"tasks": [
+    payload = {**valid_payload(), "tasks": [
         {
             "task_id": f"task_{index}",
+            "goal_ids": ["g1"],
             "intent": "store_recommendation",
             "tool": "search_stores",
             "arguments": {},
@@ -135,12 +140,15 @@ def test_planner_rejects_more_than_eight_tasks():
         asyncio.run(planner.plan(planning_request()))
 
 
-def test_planner_rejects_empty_tasks():
-    """空任务计划没有可执行意义，必须在 Planner 阶段拒绝。"""
-    planner = DAGPlanner(FakePlannerModel(payload={"tasks": []}))
-
-    with pytest.raises(DAGPlannerError, match="tasks 不能为空"):
-        asyncio.run(planner.plan(planning_request()))
+def test_planned_goals_without_tasks_are_rejected_before_execution():
+    """空节点允许表示待澄清目标，但宣称已规划的目标无任务覆盖必须被校验器拒绝。"""
+    from dag.validator import DAGPlanValidator
+    from dag.tool_registry import ToolRegistry
+    payload = {**valid_payload(), "tasks": []}
+    plan = asyncio.run(DAGPlanner(FakePlannerModel(payload=payload)).plan(planning_request()))
+    registry = ToolRegistry(specs=planning_request().allowed_tools)
+    result = DAGPlanValidator().validate(plan,registry)
+    assert not result.valid and "uncovered_goal" in {item.code for item in result.errors}
 
 
 def test_planner_converts_model_exception_to_stable_error():

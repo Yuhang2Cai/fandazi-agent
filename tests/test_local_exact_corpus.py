@@ -37,7 +37,8 @@ def test_project_exact_corpus_has_thousand_group_buying_rules():
         INTENT_NAMES,
     )
 
-    counts = {intent: 0 for intent in INTENT_NAMES if intent != "out_of_scope"}
+    # 首版十三类不新增 composite 本地规则，原审核语料及生产审批状态保持不变。
+    counts = {intent: 0 for intent in INTENT_NAMES if intent not in {"out_of_scope", "composite"}}
     for intent in template.index.values():
         counts[intent] += 1
 
@@ -58,6 +59,7 @@ def test_project_exact_corpus_has_thousand_group_buying_rules():
     }
     assert all(count >= 2 for count in counts.values())
     assert "out_of_scope" not in template.index.values()
+    assert "composite" not in template.index.values()
 
 
 def test_short_greeting_extension_preserves_all_twenty_five_original_phrases():

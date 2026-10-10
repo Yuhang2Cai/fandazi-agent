@@ -11,11 +11,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_project_template_contains_all_intents():
-    """当前团购模板保留完整 12 类与既有阈值，防止迁移时丢失边界样例。"""
+    """当前团购模板保留完整十三类与既有阈值，防止迁移时丢失边界样例。"""
     template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
 
-    assert template.version == "group-buying-intent-v2"
-    assert len(template.intents) == 12
+    assert template.version == "group-buying-intent13-goals-v3"
+    assert len(template.intents) == 13
     assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10
     assert template.models["decision"].instructions
@@ -38,7 +38,7 @@ def test_loader_rejects_missing_intent(tmp_path):
         encoding="utf-8",
     )
 
-    with pytest.raises(ValueError, match="12"):
+    with pytest.raises(ValueError, match="十三"):
         load_intent_template(path)
 
 

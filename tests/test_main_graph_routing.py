@@ -20,18 +20,16 @@ from node.base_node.intentRouterNode import command_from_decision
 
 
 def _decision(is_composite: bool) -> IntentDecision:
-    """构造业务主意图，用于比较简单和复合请求的路由差异。"""
+    """构造唯一标签，用于比较简单和复合请求的路由差异。"""
     return IntentDecision(
-        intent="store_recommendation",
+        intent="composite" if is_composite else "store_recommendation",
         confidence=0.92,
-        scores={"store_recommendation": 0.92},
+        scores={("composite" if is_composite else "store_recommendation"): 0.92},
         source="decision_model",
         fallback_reason=None,
         template_version="group-buying-intent-v1",
         latency_ms=5,
         trace_id="trace-main-route-001",
-        is_composite=is_composite,
-        complexity_confidence=0.91,
     )
 
 

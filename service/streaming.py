@@ -14,7 +14,8 @@ class EventStream:
 
     async def emit(self, kind, payload, status="running", plan_id=None):
         """验证后发送一行事件；确认凭证只能留在私有状态，不能出现在公开载荷。"""
-        event = dict(schemaVersion="1.1", eventId=str(uuid.uuid4()), eventType=kind,
+        # 事件版本来自已验证的内部请求，卡片和工具仍使用各自独立的 1.1 契约。
+        event = dict(schemaVersion=self.request.schema_version, eventId=str(uuid.uuid4()), eventType=kind,
                      runId=self.request.run_id, traceId=self.request.trace_id, sequence=self.sequence,
                      status=status, payload=payload)
         if plan_id is not None:

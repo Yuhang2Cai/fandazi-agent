@@ -10,7 +10,7 @@ from dataclasses import replace
 
 import pytest
 
-from dag.models import DAGPlan, DAGTask
+from dag.models import DAGGoal, DAGPlan, DAGTask, ToolSpec
 from dag.tool_registry import ToolRegistry
 from dag.validator import DAGPlanValidator
 
@@ -25,6 +25,7 @@ def _task(
     """构造测试任务，集中保持所有测试计划使用同一默认值。"""
     return DAGTask(
         task_id=task_id,
+        goal_ids=("synthetic-goal",),
         intent="store_recommendation",
         tool=tool,
         arguments=arguments or {},
@@ -35,7 +36,9 @@ def _task(
 
 def _plan(*tasks: DAGTask) -> DAGPlan:
     """构造测试计划，避免测试重点被无关元数据分散。"""
+    # 结构测试使用明确的合成目标关联，保留原调度、异常与确认验收条件。
     return DAGPlan(
+        goals=(DAGGoal("synthetic-goal", "合成调度目标", "合成测试输入", "planned"),),
         plan_id="test-plan",
         tasks=tuple(tasks),
         planner_model="test-model",
@@ -203,6 +206,30 @@ def test高风险工具必须显式确认(validator, registry):
 
     assert "high_risk_confirmation_required" in _codes(rejected)
     assert accepted.valid is True
+
+
+
+@pytest.mark.parametrize(
+    ("tool", "risk_level"),
+    [("prepare_refund", "write"), ("prepare_complaint", "write"), ("top_menu", "read")],
+)
+def test非高风险节点不能请求用户确认(validator, registry, tool, risk_level):
+    """准备与读取节点只能为实际写入提供数据，误标确认必须在执行前被拒绝。"""
+    # 旧默认注册表不含团购准备工具；用同名最小定义覆盖真实的风险级别判断。
+    if tool != "top_menu":
+        registry.register(ToolSpec(
+            name=tool,
+            description="合成准备工具",
+            input_schema={"type": "object", "properties": {}, "additionalProperties": False},
+            output_schema={"type": "object"},
+            risk_level=risk_level,
+        ))
+    result = validator.validate(_plan(_task("preview", tool, requires_confirmation=True)), registry)
+
+    # 校验器必须给 Planner 稳定错误码，以便重规划而非执行器抛出 KeyError。
+    assert result.valid is False
+    assert "unexpected_confirmation" in _codes(result)
+
 
 
 def test校验失败时不修改计划也不调用工具(validator, registry, monkeypatch):

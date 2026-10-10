@@ -39,7 +39,7 @@ PREPARE_TOOLS = {"create_purchase_quote", "prepare_refund", "prepare_complaint"}
 # 事件、错误码和两个受控文件名固定来自规格，不能从 YAML 的当前值派生期望。
 EVENT_TYPES = {"run_started", "intent_decided", "progress", "text_delta", "card", "input_required", "confirmation_required", "tool_result", "run_completed", "error"}
 ERROR_CODES = {"VALIDATION_ERROR", "NOT_FOUND", "FORBIDDEN", "CONFLICT", "EXPIRED", "RATE_LIMITED", "DEPENDENCY_UNAVAILABLE", "INTERNAL_ERROR"}
-CONTRACT_NAMES = ("agent-protocol-v1.yaml", "agent-tools-v1.yaml")
+CONTRACT_NAMES = ("agent-protocol-v1.yaml", "agent-tools-v1.yaml", "agent-protocol-v2.yaml")
 
 
 def contract_root() -> Path:
@@ -293,7 +293,7 @@ def test_each_card_type_selects_checkable_public_data():
 
 
 def test_both_copies_have_separate_sha256_and_legacy_digest_is_preserved():
-    """分别验证协议和工具摘要，同时保留原 source.sha256 作为工具摘要入口。"""
+    """分别验证新旧协议和工具摘要，同时保留原 source.sha256 作为工具摘要入口。"""
     root = contract_root()
     assert (root / "manifest.yaml").is_file(), "缺少双契约摘要清单"
     manifest = load_yaml(root / "manifest.yaml")
@@ -305,7 +305,7 @@ def test_both_copies_have_separate_sha256_and_legacy_digest_is_preserved():
 
 
 def test_local_copies_match_mobile_authority_when_configured():
-    """真实双仓字节核对；未配置显式跳过，配置错误必须失败而不是假装成功。"""
+    """真实双仓新旧协议与工具的字节核对；未配置显式跳过，配置错误必须失败。"""
     configured = os.environ.get("MOBILE_PROJECT_ROOT")
     if not configured:
         pytest.skip("未配置 MOBILE_PROJECT_ROOT，仅执行本地结构与摘要自测")

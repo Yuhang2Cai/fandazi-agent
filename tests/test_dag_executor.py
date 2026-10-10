@@ -14,7 +14,7 @@ from collections.abc import Mapping
 import pytest
 
 from dag.executor import DAGExecutor
-from dag.models import DAGPlan, DAGTask
+from dag.models import DAGGoal, DAGPlan, DAGTask
 from dag.tool_registry import ToolRegistry
 
 
@@ -41,6 +41,7 @@ def _task(
     """构造带有统一意图的测试任务。"""
     return DAGTask(
         task_id=task_id,
+        goal_ids=("synthetic-goal",),
         intent="store_recommendation",
         tool=tool,
         arguments=arguments or {},
@@ -51,7 +52,9 @@ def _task(
 
 def _plan(*tasks: DAGTask) -> DAGPlan:
     """构造测试计划，固定 Planner 元数据以突出执行行为。"""
+    # 结构测试使用明确的合成目标关联，保留原调度、异常与确认验收条件。
     return DAGPlan(
+        goals=(DAGGoal("synthetic-goal", "合成调度目标", "合成测试输入", "planned"),),
         plan_id="executor-test-plan",
         planner_model="test-model",
         planner_version="test-v1",

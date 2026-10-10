@@ -193,7 +193,9 @@ class CityContextPlanner(Planner):
         city = context.get("cityCode", "sh")
         tasks = (DAGTask("stores", "store_recommendation", "search_stores", {"cityCode": city}),
                  DAGTask("faq", "faq", "query_faq", {"question": "退款规则"}))
-        return DAGPlan("fixture-city-plan", "isolated-model", "1", tasks)
+        # 使用活动新版测试夹具的显式目标关联；保留本测试原有城市追问与重启验收条件。
+        isolated = await Planner(tasks).plan(request, retry_feedback)
+        return isolated
 
 
 class CityContextTools(AfterSaleTools):

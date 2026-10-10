@@ -53,8 +53,9 @@ class MySqlAuditRepository:
             "margin_threshold": metadata.get("margin_threshold", 0.10),
             "latency_ms": decision.latency_ms,
             "error_message": metadata.get("error_message"),
-            "is_composite": decision.is_composite,
-            "complexity_confidence": decision.complexity_confidence,
+            # 新版仅保存唯一标签；旧列保留历史事实，新写入明确为空，不能伪造复杂度概率。
+            "is_composite": None,
+            "complexity_confidence": None,
             "rule_version": decision.rule_version,
             "normalized_query": decision.normalized_query,
             # 审计事件是内部固定枚举，使用 UTF-8 JSON 保留中文事件名并保持顺序。

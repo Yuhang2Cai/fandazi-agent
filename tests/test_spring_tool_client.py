@@ -31,9 +31,9 @@ WRITE_TOOLS = ("create_group_buy_order", "pay_mock_order", "request_refund", "su
 
 
 def run_request(trace_id="client-trace"):
-    """返回隔离用户的一轮真实请求模型，幂等身份只取运行、任务和动作版本。"""
+    """返回 v2 运行请求；工具调用仍使用独立的 v1 工具信封与可信身份。"""
     return RunRequest(
-        schemaVersion="1.1", userId="isolated-user", sessionId="isolated-session",
+        schemaVersion="2.0", userId="isolated-user", sessionId="isolated-session",
         traceId=trace_id, runId="isolated-run", query="合成工具测试", context={},
     )
 

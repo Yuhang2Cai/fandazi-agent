@@ -21,8 +21,6 @@ class QueryState(TypedDict):
     intent_normalized_query: NotRequired[str]
     intent_cleaning_events: NotRequired[tuple[str, ...]]
     intent_lossy_cleanup: NotRequired[bool]
-    is_composite: NotRequired[bool]
-    complexity_confidence: NotRequired[float]
     execution_mode: NotRequired[str]
     # 下面的计划字段只供后续 DAG 节点使用，意图路由节点不得提前创建计划。
     dag_plan: NotRequired[dict]

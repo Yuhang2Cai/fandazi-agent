@@ -69,41 +69,27 @@ def test_adapter_reads_choice_answer_attributes(intent_template):
     assert result.intent == "coupon"
     assert result.confidence == 0.88
     assert result.scores["coupon"] == 0.88
-    assert result.is_composite is False
-    assert result.complexity_confidence == 0.90
+    assert not hasattr(result, "is_composite")
     assert client.calls[0]["model"] == "decision-model-preview"
     assert "大众点评类美食 APP" in client.calls[0]["state"]
     assert "有什么优惠券" in client.calls[0]["state"]
-    assert set(client.calls[0]["questions"]) == {"is_composite", "intent"}
+    assert set(client.calls[0]["questions"]) == {"intent"}
 
 
-def test_adapter_returns_composite_flag_from_named_noul(intent_template):
-    """复合请求必须从命名 noul 问题读取 is_composite，而不是猜测主意图。"""
-    client = FakeTypeSafeClient(
-        FakeTypeSafeResult(
-            FakeChoiceAnswer(
-                choice="store_recommendation",
-                confidence=0.91,
-                probabilities={"store_recommendation": 0.91, "review_query": 0.05},
-            ),
-            complexity=0.87,
-        )
-    )
-
-    result = DecisionModelAdapter(client, intent_template).classify(
-        "推荐一家餐厅，再帮我看看评价"
-    )
-
-    assert result.is_composite is True
-    assert result.complexity_confidence == 0.87
+def test_adapter_returns_composite_as_single_choice(intent_template):
+    """复合业务只能由唯一选择标签表达，额外 noul 不参与路由。"""
+    client = FakeTypeSafeClient(FakeTypeSafeResult(FakeChoiceAnswer("composite", .9, {"composite": .9, "faq": .1})))
+    result = DecisionModelAdapter(client, intent_template).classify("退款并投诉")
+    assert result.intent == "composite"
+    assert not hasattr(result, "complexity_confidence")
 
 
 def test_decision_state_prioritizes_business_request_after_greeting():
     """结构化 state 必须明确礼貌开场不能覆盖后续业务请求。"""
     state = build_decision_state("你好，帮我推荐一家川菜馆")
 
-    assert "礼貌性开场" in state
-    assert "必须按后面的真实业务请求分类" in state
+    assert "礼貌问候不增加目标" in state
+    assert "两个以上独立业务目标选择 composite" in state
     assert "分类示例" not in state
     assert state.endswith("你好，帮我推荐一家川菜馆")
 
@@ -130,14 +116,8 @@ def test_adapter_rejects_missing_probability_map(intent_template):
         DecisionModelAdapter(client, intent_template).classify("查询订单")
 
 
-def test_adapter_rejects_missing_complexity_result(intent_template):
-    """缺少复杂度命名结果时必须回退，避免复合请求被错误当成单意图。"""
-    client = FakeTypeSafeClient(
-        FakeTypeSafeResult(
-            FakeChoiceAnswer("group_buy_order", 0.90, {"group_buy_order": 0.90}),
-        )
-    )
-    del client.result.nouls["is_composite"]
-
-    with pytest.raises(InvalidModelOutput, match="is_composite"):
-        DecisionModelAdapter(client, intent_template).classify("查询订单")
+def test_adapter_does_not_require_complexity_result(intent_template):
+    """SDK 没有复合布尔仍合法，防止旧字段要求重新进入生产请求。"""
+    client = FakeTypeSafeClient(FakeTypeSafeResult(FakeChoiceAnswer("coupon", .9, {"coupon": .9, "faq": .1})))
+    client.result.nouls.clear()
+    assert DecisionModelAdapter(client, intent_template).classify("查优惠券").intent == "coupon"

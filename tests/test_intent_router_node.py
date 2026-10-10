@@ -68,16 +68,14 @@ def test_chat_route_adds_human_message():
 def test_composite_route_only_marks_dag_mode_without_creating_plan():
     """复合请求只写入 DAG 模式标记，防止意图节点越权生成执行计划。"""
     decision = IntentDecision(
-        intent="store_recommendation",
+        intent="composite",
         confidence=0.88,
-        scores={"store_recommendation": 0.88},
+        scores={"composite": 0.88},
         source="decision_model",
         fallback_reason=None,
         template_version="group-buying-intent-v1",
         latency_ms=12,
         trace_id="trace-router-composite-001",
-        is_composite=True,
-        complexity_confidence=0.92,
     )
 
     command = command_from_decision(decision, "推荐餐厅，再查一下评价")

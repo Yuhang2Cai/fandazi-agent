@@ -1,4 +1,4 @@
-"""独立服务 HTTP 入口：短期内部 JWT、权威 1.1 NDJSON 与可核对的运行来源。"""
+"""独立服务 HTTP 入口：短期内部 JWT、权威 2.0 NDJSON 与可核对的运行来源。"""
 
 import asyncio
 import logging
@@ -70,13 +70,13 @@ def create_app(engine=None, internal_secret=None):
     from memory.routes import memory_router
     app.include_router(memory_router(ensure_engine, internal_secret))
 
-    @app.get("/internal/v1/health")
+    @app.get("/internal/v2/health")
     async def health():
         """公开运行来源与协议，不输出连接密码、模型密钥或用户数据。"""
-        return dict(status="ok", schemaVersion="1.1", service="group-buying-agent",
+        return dict(status="ok", schemaVersion="2.0", service="group-buying-agent",
                     sourceRoot=str(ROOT), entryPoint="service.app:create_app", buildVersion=os.getenv("AGENT_BUILD_VERSION", "local"))
 
-    @app.post("/internal/v1/agent/runs")
+    @app.post("/internal/v2/agent/runs")
     async def runs(raw: dict, authorization: str | None = Header(default=None)):
         """先鉴权、再结构与归属校验；流中只发送验证过的公开事件。"""
         secret = internal_secret if internal_secret is not None else os.getenv("AGENT_INTERNAL_TOKEN", "")
@@ -85,7 +85,7 @@ def create_app(engine=None, internal_secret=None):
             contracts.request(raw)
             request = RunRequest.model_validate(raw)
         except (ValueError, ValidationError) as error:
-            raise HTTPException(422, "请求结构不符合 1.1 契约") from error
+            raise HTTPException(422, "请求结构不符合 2.0 契约") from error
         if claims["sub"] != request.user_id:
             raise HTTPException(403, "内部身份与请求不一致")
         active_engine = await ensure_engine()

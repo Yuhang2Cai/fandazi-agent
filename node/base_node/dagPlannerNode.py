@@ -11,11 +11,11 @@ import time
 from collections.abc import Mapping
 from typing import Any
 
-from dag.models import DAGPlan, DAGPlanningRequest, DAGTask
+from dag.models import DAGGoal, DAGPlan, DAGPlanningRequest, DAGTask
 from dag.planner import DAGPlanner, DAGPlannerError
 from dag.tool_registry import ToolRegistry, build_project_tool_bindings
 from dag.validator import DAGPlanValidator
-from intent.models import INTENT_NAMES
+from intent.models import BUSINESS_TASK_INTENTS
 from states.QueryState import QueryState
 from utils.logger_handler import logger
 
@@ -30,6 +30,9 @@ def serialize_plan(plan: DAGPlan) -> dict[str, Any]:
         "plan_id": plan.plan_id,
         "planner_model": plan.planner_model,
         "planner_version": plan.planner_version,
+        # 显式保存目标及其状态；恢复时不能只凭节点列表猜测目标覆盖。
+        "goals": [{"goal_id": goal.goal_id, "description": goal.description,
+                   "source": goal.source, "disposition": goal.disposition} for goal in plan.goals],
         "tasks": [
             {
                 "task_id": task.task_id,
@@ -38,6 +41,7 @@ def serialize_plan(plan: DAGPlan) -> dict[str, Any]:
                 "arguments": dict(task.arguments),
                 "depends_on": list(task.depends_on),
                 "requires_confirmation": task.requires_confirmation,
+                "goal_ids": list(task.goal_ids),
             }
             for task in plan.tasks
         ],
@@ -53,7 +57,7 @@ def deserialize_plan(payload: Mapping[str, Any]) -> DAGPlan:
         # 恢复边界也采用当前团购白名单；旧检查点不能绕过新版标签解析进入执行阶段。
         # 只校验任务标签，完整图结构和工具参数仍由独立 Validator 负责。
         for raw_task in raw_tasks:
-            if not isinstance(raw_task, Mapping) or raw_task.get("intent") not in INTENT_NAMES:
+            if not isinstance(raw_task, Mapping) or raw_task.get("intent") not in BUSINESS_TASK_INTENTS:
                 raise ValueError("任务意图不属于当前团购目录")
         tasks = tuple(
             DAGTask(
@@ -63,6 +67,7 @@ def deserialize_plan(payload: Mapping[str, Any]) -> DAGPlan:
                 arguments=dict(raw_task["arguments"]),
                 depends_on=tuple(raw_task.get("depends_on", [])),
                 requires_confirmation=raw_task.get("requires_confirmation", False),
+                goal_ids=tuple(raw_task["goal_ids"]),
             )
             for raw_task in raw_tasks
         )
@@ -71,6 +76,7 @@ def deserialize_plan(payload: Mapping[str, Any]) -> DAGPlan:
             planner_model=payload["planner_model"],
             planner_version=payload["planner_version"],
             tasks=tasks,
+            goals=tuple(DAGGoal(**goal) for goal in payload["goals"]),
         )
     except (KeyError, TypeError, ValueError) as exc:
         raise ValueError("DAG 计划状态格式或意图非法") from exc
@@ -82,7 +88,7 @@ def dag_planner_node(state: QueryState) -> dict[str, Any]:
     trace_id = state.get("intent_trace_id", "")
     intent = state.get("fine_intent")
     query = state.get("query", "")
-    if intent not in INTENT_NAMES or not isinstance(query, str) or not query.strip():
+    if intent != "composite" or not isinstance(query, str) or not query.strip():
         # 上游状态不完整时禁止调用模型，避免无上下文规划产生不可审计副作用。
         logger.warning("DAG 规划状态非法 trace_id=%s", trace_id)
         return {
@@ -100,7 +106,6 @@ def dag_planner_node(state: QueryState) -> dict[str, Any]:
     for attempt in (1, 2):
         request = DAGPlanningRequest(
             query=query,
-            primary_intent=intent,
             trace_id=trace_id,
             allowed_tools=registry.specs(),
         )

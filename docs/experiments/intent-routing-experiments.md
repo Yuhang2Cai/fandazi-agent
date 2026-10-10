@@ -1322,3 +1322,14 @@ R3 的真实平均延时等于逐请求总时间的均值。可用 `T规则 + T�
 - Android无生产代码变化；新增maestro/chat-store-without-location.yaml及flows/store-without-location.yaml，覆盖登录→无定位推荐→真实详情→返回→退款选券→取消。实际执行和独立验收见Android工作区.scratch/chat-voucher-recommendation，不以本文开发自测代替独立结论。
 - 真机当前界面已只读核查；自动审批拒绝真机Maestro操作（引用此前模拟器限制），未绕过，改在独立5570执行验收。原真机、5560及所有失败证据保留。
 - 最终开发复验：规范契约为仓库要求的LF并刷新摘要后，完整上述命令148项通过（29.16秒），双仓比对未跳过。Java契约6项通过；Windows运行中JAR重命名失败后，仅停止本任务进程，用独立运行副本重新打包并恢复服务，打包退出0。Android assembleDebug退出0，APK保持此前已验收摘要。
+
+
+## IR13-B2-MERGE：master 集成在线冒烟（2026-10-10）
+
+- 目的：确认未扩样 B2 的十三类单标签配置在本次基于两仓 master 的集成分支仍可真实调用两层模型，记录本轮分类耗时和实际误判；此项不重新选择 A/B，也不替代历史 IR13R2 的 360 条盲测。
+- 前置与控制变量：Agent 分支 `codex/refactor-intent13-b2-integration` 从 master `2904033a364f7d3ead1cc223285b711647cf8801` 派生；模板版本 `group-buying-intent13-goals-v3`，SHA256 `ea2a2c0e00f2d7a41893a889d94bde27a860a9175f843b42143f423d19299178`；阈值仍为置信度 0.80、分差 0.10。使用真实 `decision-model-preview` 与原重型模型、正式本地规则审批门槛，单进程单并发、固定类别顺序；本次分类样本不写 MySQL 审计，审计和 Spring 链路另行验收。
+- 数据与规模：从 `tests/fixtures/intent13-r2-heldout.yaml` 每类固定取首条，共 13 条合成留出原文（12 个普通标签各 1 条，`composite` 1 条）；数据 SHA256 `60822ee1824e82feea480bf890e6477ff60289e7e651d22b3231089a1b8a199c`。该子集仅用于在线冒烟，不按结果重新抽样，也不足以估计十三类总体准确率。
+- 运行：在 Agent 集成工作树用项目 Python 执行 `.runtime/intent13-b2-master/online_smoke_13.py`，模型凭据仅从既有私有环境文件读取；安全逐条结果保存在忽略目录 `tests/results/intent13-b2-master/online-smoke-13.json`，原始日志留在 `.runtime/intent13-b2-master/online-smoke-13.log`。运行退出码 0，未提交原文、密钥或完整模型回包。
+- 关键结果：12/13 标签与冻结预期一致，技术失败 0；`SMOKE13-09` 的 `refund_after_sale` 被快模型高置信度判为 `out_of_scope`，属于已接受但需后续优化的 B2 分类限制，不作为正确结果。11/13 请求进入重型兜底，2/13 由快模型接受；本轮没有审批通过的本地规则命中。分类外置耗时平均 5852.6 ms、P50 5503.6 ms、P95 15001.4 ms（13 条、最近秩分位数，包含模型网络等待）。
+- 追加端到端链路测量：同一冻结留出集的 12 个普通标签各取首条，经 Spring 公共接口、隔离空订单账号、每条新 session 串行运行 `.runtime/intent13-b2-master/spring_thirteen_matrix.py`；`composite` 另由真实双写与只读 DAG 验证。控制变量为同一双服务、同一业务库和测试账号；本次包含网关、路由、补槽或工具耗时，不与上述纯分类 13 条横向比较。退出码 0，11/12 预期标签一致，退款状态 `refund_after_sale` 再次被判 `out_of_scope`，0 技术异常、0 未确认写入。整轮平均 10748.3 ms、P50 10112.9 ms、P95 19753.3 ms（12 条）。安全逐条结果保留 `.runtime/intent13-b2-master/spring-thirteen-matrix.json`。
+- 结论与当前方案影响：单标签输出、低置信度重型兜底在集成分支可在线运行；本轮小样本暴露退款误判与重型调用比例高，维持用户决定的 B2 架构，并把准确率和时延优化留到独立实验。历史 B2 的 337/360（93.61%）、平均分类 4.488 秒来自另一批输入与运行环境，不能与本轮 12/13 和 5.853 秒直接相减或宣称性能改善。Android 实际界面、Spring 网关和 DAG 验收结果以本轮独立报告为准。

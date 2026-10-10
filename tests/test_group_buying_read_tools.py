@@ -42,7 +42,8 @@ def test_single_deal_goal_can_search_store_then_list_packages_without_dag():
     # 核对工具序列、套餐身份、简单任务与终态，不将 HTTP 200 当作完成。
     assert [path.rsplit("/", 1)[1] for path, _ in calls] == ["search_stores", "list_deal_packages"]
     decided = next(item for item in output if item["eventType"] == "intent_decided")
-    assert decided["payload"]["isComposite"] is False
+    # 多工具完成一个套餐推荐目标仍为单标签，内部 2.0 不发送额外布尔。
+    assert decided["payload"] == {"intent": "deal_recommendation"}
     cards = [item["payload"]["card"] for item in output if item["eventType"] == "card"]
     assert cards[0]["data"]["storeId"] == STORE_ID
     assert output[-1]["status"] == "succeeded"

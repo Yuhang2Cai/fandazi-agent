@@ -34,8 +34,9 @@ from node.base_node.intentRouterNode import command_from_decision
 EXPECTED_INTENTS = (
     "greeting", "chitchat", "store_recommendation", "deal_recommendation",
     "store_info", "review_query", "group_buy_order", "coupon",
-    "refund_after_sale", "complaint", "faq", "out_of_scope",
+    "refund_after_sale", "complaint", "faq", "out_of_scope", "composite",
 )
+DAG_INTENTS = tuple(x for x in EXPECTED_INTENTS if x not in {"greeting", "chitchat", "out_of_scope", "composite"})
 LEGACY_INTENTS = ("restaurant_recommendation", "dish_recommendation", "restaurant_info", "order")
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,8 +46,8 @@ class DecisionClient:
 
     def __init__(self, intent, confidence=0.92, complexity=0.08, error=None):
         """接收可控模型输出或异常；调用记录仅用于验证外部请求协议。"""
-        self.intent = intent
-        self.confidence = confidence
+        self.intent = "composite" if complexity >= .5 else intent
+        self.confidence = complexity if .5 <= complexity < .8 else confidence
         self.complexity = complexity
         self.error = error
         self.calls = []
@@ -59,7 +60,9 @@ class DecisionClient:
         return SimpleNamespace(
             choices={"intent": SimpleNamespace(
                 choice=self.intent, confidence=self.confidence,
-                probabilities={self.intent: self.confidence},
+                # 明确提供第二候选，才能验收标签路径；单候选另由专门测试验证必定兜底。
+                probabilities={self.intent: self.confidence,
+                               ("chitchat" if self.intent == "faq" else "faq"): .02},
             )},
             nouls={"is_composite": SimpleNamespace(noul=self.complexity)},
         )
@@ -108,11 +111,9 @@ def template():
 
 
 def fallback_payload(intent, composite=False):
-    """构造含完整复杂度与分数字段的重型响应，触发真实 JSON 校验路径。"""
-    return {
-        "is_composite": composite, "complexity_confidence": 0.95,
-        "intent": intent, "confidence": 0.93, "scores": {intent: 0.93},
-    }
+    """第三层夹具只保留唯一标签，复合场景不再提供独立复杂度字段。"""
+    label = "composite" if composite else intent
+    return {"intent":label,"confidence":.93,"scores":{label:.93}}
 
 
 def orchestrator(template, client, heavy, local=None, audit=None):
@@ -134,15 +135,15 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
     fast = DecisionModelAdapter(client, template).classify("未审核的团购测试输入")
     slow = RouterFallbackAdapter(heavy, template).classify("未审核的团购测试输入")
 
-    # 在外部边界检查单次双问题调用与背景信息，避免复杂度被拆成第二次付费请求。
+    # 在外部边界检查单次单问题调用与背景信息，避免复杂度被拆成第二次付费请求。
     assert fast.intent == slow.intent == intent
     assert tuple(INTENT_NAMES) == EXPECTED_INTENTS
     assert get_args(IntentName) == EXPECTED_INTENTS
-    assert template.version == "group-buying-intent-v2"
+    assert template.version == "group-buying-intent13-goals-v3"
     assert len(client.calls) == 1
     request = client.calls[0]
     assert request["model"] == "decision-model-preview"
-    assert set(request["questions"]) == {"is_composite", "intent"}
+    assert set(request["questions"]) == {"intent"}
     assert tuple(request["questions"]["intent"]["criteria"]) == EXPECTED_INTENTS
     assert "团购" in request["state"]
     assert request["state"].endswith("未审核的团购测试输入")
@@ -153,9 +154,9 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
 @pytest.mark.parametrize("intent", LEGACY_INTENTS)
 def test_old_labels_are_rejected_by_both_model_adapters(template, intent):
     """旧四标签必须判非法并触发后续回退，不能机械转换菜品为团购套餐。"""
-    with pytest.raises(InvalidModelOutput, match="未知意图"):
+    with pytest.raises(InvalidModelOutput, match="意图"):
         DecisionModelAdapter(DecisionClient(intent), template).classify("查询")
-    with pytest.raises(InvalidFallbackOutput, match="未知意图"):
+    with pytest.raises(InvalidFallbackOutput, match="分类结构或候选非法"):
         RouterFallbackAdapter(HeavyModel(fallback_payload(intent)), template).classify("查询")
 
 
@@ -182,7 +183,7 @@ def test_minimum_audited_group_buying_phrases_end_locally(template, query, inten
     assert result.intent == intent
     assert result.source == "local_rule"
     assert result.rule_version == "group-buying-local-exact-v3"
-    assert result.is_composite is False
+    assert result.intent != "composite"
     assert client.calls == heavy.prompts == []
 
 
@@ -236,19 +237,19 @@ def test_model_goal_count_controls_dag_not_tool_count(template, query, composite
     result = orchestrator(template, client, HeavyModel(fallback_payload("faq"))).decide(query)
     command = command_from_decision(result, query)
 
-    assert result.is_composite is composite
+    assert (result.intent == "composite") is composite
     assert command.goto == ("dag_planner_node" if composite else "sub_graph")
-    assert command.update["fine_intent"] == "group_buy_order"
+    assert command.update["fine_intent"] == ("composite" if composite else "group_buy_order")
 
 
 def test_uncertain_complexity_reenters_heavy_model(template):
-    """复杂度置信度不足同样回退重型，避免复合售后请求走错误入口。"""
+    """唯一 composite 标签置信度不足同样回退重型，避免复合售后请求走错误入口。"""
     client = DecisionClient("refund_after_sale", complexity=0.55)
     heavy = HeavyModel(fallback_payload("refund_after_sale", composite=True))
     result = orchestrator(template, client, heavy).decide("退款并投诉测试门店")
-    assert result.fallback_reason == "low_complexity_confidence"
+    assert result.fallback_reason == "low_confidence"
     assert result.source == "router_fallback"
-    assert result.is_composite is True
+    assert result.intent == "composite"
 
 
 def test_invalid_outputs_fall_back_to_out_of_scope(template):
@@ -298,9 +299,9 @@ def test_complete_old_corpus_is_preserved_but_not_activatable():
 
 
 def planner_context():
-    """用只读合成工具构造团购规划上下文，不依赖父任务尚在接入的 17 工具。"""
-    spec = ToolSpec("migration_read", "离线读取合成结果", {"type": "object"}, {"type": "object"})
-    return DAGPlanningRequest("推荐团购门店和套餐", "store_recommendation", "migration-trace", (spec,))
+    """构造不含旧主意图的复合规划上下文，工具仅用于离线结构验证。"""
+    return DAGPlanningRequest("查门店与平台帮助", "migration-planner-trace", (
+        ToolSpec("migration_read", "合成只读工具", {"type":"object"}, {"type":"object"}),))
 
 
 def task_payload(intent):
@@ -308,17 +309,21 @@ def task_payload(intent):
     return {"task_id": "read", "intent": intent, "tool": "migration_read", "arguments": {}}
 
 
-@pytest.mark.parametrize("intent", EXPECTED_INTENTS)
+@pytest.mark.parametrize("intent", DAG_INTENTS)
 def test_planner_validator_and_state_parser_share_new_labels(intent):
     """新版标签贯穿 Planner、Validator 与状态恢复，防止只迁移分类入口。"""
-    model = HeavyModel({"tasks": [task_payload(intent)]})
+    other = "faq" if intent != "faq" else "coupon"
+    model = HeavyModel({"goals":[{"goal_id":"g1","description":"第一项业务","source":"合成原文目标一","disposition":"planned"},
+                                {"goal_id":"g2","description":"第二项业务","source":"合成原文目标二","disposition":"planned"}],
+                        "tasks":[{**task_payload(intent),"goal_ids":["g1"]},
+                                 {**task_payload(other),"task_id":"other","goal_ids":["g2"]}]})
     request = planner_context()
     plan = asyncio.run(DAGPlanner(model).plan(request))
     registry = ToolRegistry()
     registry.register(request.allowed_tools[0])
     assert DAGPlanValidator().validate(plan, registry).valid
     assert deserialize_plan(serialize_plan(plan)).tasks[0].intent == intent
-    assert all(label in model.prompts[0] for label in EXPECTED_INTENTS)
+    assert all(label in model.prompts[0] for label in DAG_INTENTS)
 
 
 @pytest.mark.parametrize("intent", LEGACY_INTENTS)
@@ -326,7 +331,7 @@ def test_old_dag_labels_are_rejected_in_all_entry_points(intent):
     """模型 JSON、直接计划对象与恢复状态均拒绝旧标签，不能靠旁路进入执行阶段。"""
     request = planner_context()
     with pytest.raises(DAGPlannerError, match="未知任务意图"):
-        asyncio.run(DAGPlanner(HeavyModel({"tasks": [task_payload(intent)]})).plan(request))
+        asyncio.run(DAGPlanner(HeavyModel({"goals":[{"goal_id":"g1","description":"旧标签负例","source":"合成原文","disposition":"planned"},{"goal_id":"g2","description":"待澄清目标","source":"合成补充目标","disposition":"needs_clarification"}],"tasks":[{**task_payload(intent),"goal_ids":["g1"]}]})).plan(request))
 
     # 模拟未经 Planner 解析的计划，证明 Validator 自己也检查意图白名单。
     plan = DAGPlan("offline-plan", "offline-model", "offline-version", (
@@ -341,12 +346,10 @@ def test_old_dag_labels_are_rejected_in_all_entry_points(intent):
         deserialize_plan(serialize_plan(plan))
 
 
-def test_planner_rejects_legacy_primary_intent_before_model_call():
-    """旧主意图不得成为团购 Planner 上下文，输入错误时不消耗模型请求。"""
-    model = HeavyModel({"tasks": [task_payload("store_recommendation")]})
-    with pytest.raises(DAGPlannerError, match="主意图"):
-        asyncio.run(DAGPlanner(model).plan(replace(planner_context(), primary_intent="order")))
-    assert model.prompts == []
+def test_planning_request_rejects_obsolete_primary_field():
+    """删除的主意图不能再注入规划请求，接口错误在模型调用前拒绝。"""
+    with pytest.raises(TypeError):
+        replace(planner_context(), primary_intent="order")
 
 
 def test_composite_store_and_deal_plan_preserves_dependency_and_labels():
@@ -362,13 +365,13 @@ def test_composite_store_and_deal_plan_preserves_dependency_and_labels():
         {"type": "object"},
     )
     request = DAGPlanningRequest(
-        "推荐门店，再比较这家门店的团购套餐", "store_recommendation", "composite-trace",
+        "推荐门店，再比较这家门店的团购套餐", "composite-trace",
         (store_spec, deal_spec),
     )
     # 引用必须声明依赖；两个任务分别保留新版目标名称，避免旧标签在子任务中复活。
-    model = HeavyModel({"tasks": [
-        {"task_id": "store", "intent": "store_recommendation", "tool": "migration_store", "arguments": {}},
-        {"task_id": "deal", "intent": "deal_recommendation", "tool": "migration_deal",
+    model = HeavyModel({"goals":[{"goal_id":"g1","description":"查门店","source":"推荐门店","disposition":"planned"},{"goal_id":"g2","description":"查套餐","source":"比较套餐","disposition":"planned"}], "tasks": [
+        {"goal_ids":["g1"], "task_id": "store", "intent": "store_recommendation", "tool": "migration_store", "arguments": {}},
+        {"goal_ids":["g2"], "task_id": "deal", "intent": "deal_recommendation", "tool": "migration_deal",
          "arguments": {"storeId": "${store.storeId}"}, "depends_on": ["store"]},
     ]})
     plan = asyncio.run(DAGPlanner(model).plan(request))

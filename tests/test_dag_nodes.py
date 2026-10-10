@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import asyncio
 
-from dag.models import DAGExecutionResult, DAGPlan, DAGTask, DAGTaskResult
+from dag.models import DAGGoal, DAGExecutionResult, DAGPlan, DAGTask, DAGTaskResult
 from dag.tool_registry import ToolRegistry
 from node.base_node import dagExecutorNode, dagPlannerNode
 
@@ -17,6 +17,7 @@ def _task(task_id: str, tool: str = "top_menu") -> DAGTask:
     """构造满足默认工具注册表约束的最小 DAG 任务。"""
     return DAGTask(
         task_id=task_id,
+        goal_ids=("synthetic-goal",),
         intent="store_recommendation",
         tool=tool,
         arguments={},
@@ -25,7 +26,9 @@ def _task(task_id: str, tool: str = "top_menu") -> DAGTask:
 
 def _plan(task: DAGTask | None = None) -> DAGPlan:
     """构造由服务端持有 Planner 元数据的测试计划。"""
+    # 结构测试使用明确的合成目标关联，保留原调度、异常与确认验收条件。
     return DAGPlan(
+        goals=(DAGGoal("synthetic-goal", "合成调度目标", "合成测试输入", "planned"),),
         plan_id="plan-node-001",
         planner_model="test-planner",
         planner_version="test-v1",
@@ -70,7 +73,7 @@ def test_planner_node_first_invalid_plan_retries_once_then_serializes(monkeypatc
     update = dagPlannerNode.dag_planner_node(
         {
             "query": "先看热门菜，再给我推荐",
-            "fine_intent": "store_recommendation",
+            "fine_intent": "composite",
             "intent_trace_id": "trace-dag-node-001",
         }
     )
@@ -91,7 +94,7 @@ def test_planner_node_second_invalid_plan_returns_controlled_error(monkeypatch):
     update = dagPlannerNode.dag_planner_node(
         {
             "query": "先查订单，再申请退款",
-            "fine_intent": "group_buy_order",
+            "fine_intent": "composite",
             "intent_trace_id": "trace-dag-node-002",
         }
     )
