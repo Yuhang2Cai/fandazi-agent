@@ -1,0 +1,32 @@
+# 会话上下文首期配置：生产留存未经确定，所有新增采集和注入默认关闭。
+version: context-intent13-r1
+environment: synthetic
+features:
+  collect_events: false
+  inject_context: false
+  deterministic_binding: false
+  model_binding: false
+retention:
+  # 仅用于合成验收；不得把此参数视为真实用户新增历史的留存授权。
+  synthetic_only: true
+  idle_hours: 24
+  derived_days: 30
+budget:
+  # 未核对部署模型窗口及计量器时不设置伪造默认值；启用调用必须显式提供配置。
+  profiles: {}
+  estimator_version: utf8-bytes-upper-bound-r1
+  # 此阈值为首轮合成测试的冻结参数，不声称来自原文或已完成在线校准。
+  middle_tool_result_max_tokens: 256
+  recent_turns: 3
+  safety_margin_tokens: 512
+summary:
+  max_attempts: 3
+  lease_seconds: 60
+  source: closed_raw_turns_only
+quality:
+  # 分母、拒绝率和安全阻塞项分别报告，不允许只报绑定准确率。
+  binding_accuracy_min: 0.98
+  resolvable_coverage_min: 0.80
+  ambiguity_recall_min: 0.95
+  unsafe_binding_max: 0
+  deterministic_p95_regression_max: 0.10

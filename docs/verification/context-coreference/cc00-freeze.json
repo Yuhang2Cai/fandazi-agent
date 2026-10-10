@@ -1,0 +1,14 @@
+{
+  "baseline": "7487751815a1c8166271f3892ad10f8a35f69c1a",
+  "files": {
+    "tests/context_fixture_builder.py": "75ee9a6415e45b126d556c6ec986df1f84feb25b041705e93d769231785291fe",
+    "tests/test_context_fixture_contract.py": "e2b309d3aae903eca2ac47664be57868e5e9354e551b33b2b186f34aa5179fd0",
+    "config/conversation_context.yaml": "b6720f2ded12da322d42012ff607f6e1a4ebc7950e8669898874fca04df4ce21",
+    "docs/verification/context-coreference/2026-10-10-frozen-contracts.md": "cb3e3336d958c9a69fd84fb8d9647e6e20c6dede3103aee5f70e80e3aad24e4f",
+    "docs/superpowers/specs/2026-10-10-context-coreference-design.md": "4fa821d8dcbc721146e5faca514da27096eea4f906359884837b5c2a9863b8d0",
+    "tests/fixtures/context-coreference/calibration.yaml": "341b4dfd88b08afa458e9659e12a740b32a2961ee9e80169388ebffa4b69087f",
+    "tests/fixtures/context-coreference/development.yaml": "51b50c8b7e0399aa2900ef5ceb3044b5e220ed0e28d9928b84d7bfc73ee21e5b",
+    "tests/fixtures/context-coreference/heldout.yaml": "0f88e68a3c08294fdbd8b5bae4c6c5aaaebd0c7f7ceac9bee1dab9da6746842d",
+    "tests/fixtures/context-coreference/manifest.yaml": "9e56d6ec3bd61a2c7f0e845a48a0affe852a6ca88e46e7109ddefb9a84831ddc"
+  }
+}
