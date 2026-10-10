@@ -19,11 +19,13 @@ _CONFIRMATION_TIME = TypeAdapter(datetime)
 class RunEngine:
     """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
 
-    def __init__(self, classifier, extractor, tools, store, planner=None, memory=None):
+    def __init__(self, classifier, extractor, tools, store, planner=None, memory=None, conversation_store=None):
         """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
         self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
         # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
         self.memory = memory
+        # 会话采集默认不装配；独立于必须保存的业务 run 检查点，生产留存不开启隐式降级。
+        self.conversation_store = conversation_store
         self.contracts = Contracts()
         # 正在执行/等待锁的协程持有强引用；任务离开后可回收锁，避免按历史 runId 永久增长。
         self.locks = WeakValueDictionary()

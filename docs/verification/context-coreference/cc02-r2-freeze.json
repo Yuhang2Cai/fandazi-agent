@@ -1,0 +1,16 @@
+{
+  "baseline": "e2b5e45645ada6d9bae801cc16ece7e789b01f66",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc02-r2",
+  "files": {
+    "conversation/__init__.py": "70ac3fd6e44352e92bf9e59d5df124abe9c6315986bb0b864b35d0e1e3ad9b80",
+    "conversation/models.py": "dc50928a5beb5ae1e266b8b741104a5613c9bc8a1b4ec6efa1ab0ad16ebf319d",
+    "conversation/settings.py": "cab11a4fbdad85ffa2e54940a4291cb30a1b0e4ab6532910d6c8518c729b8d1b",
+    "conversation/store.py": "6c0e30f2be36b017dcfdb041d5c3329c2a77a766d656b5a0be923ecea90addb3",
+    "database/schema/004_conversation_context.sql": "89f9310fdfd981338a5cdc46006b63d57cde4c1f128c7b8371878eab2750acff",
+    "docs/verification/context-coreference/cc02-freeze.json": "32922aad5ee05592f3b85090a4b76c088666b46ff4bffec73be3824d517071e3",
+    "service/engine.py": "a09a2db7690e5ea4ae17e7e2cfdc3b78cb41f21d7c662b0ba52c49eb8fd785c2",
+    "service/providers.py": "b9a8f32763969d41922f73f1dfb589e34ccd0ab87003c12f848feb59720f4040",
+    "tests/test_conversation_settings.py": "cc997d30ec8d83e5a56143a2f191c0d461119515e712af18d8d9bc99ab016de6",
+    "tests/test_conversation_store.py": "5bcd086338130f6c711cd4e919c7978a37b69be6e051de37e8014950ef2f6425"
+  }
+}

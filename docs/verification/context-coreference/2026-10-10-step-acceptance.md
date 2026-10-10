@@ -53,4 +53,25 @@ JAR 内 `BOOT-INF/classes/contracts/agent-protocol-v2.1.yaml` SHA256 与权威�
 
 此阶段没有 Android 源码/API 变更和新 APK；真实模型质量、业务工具执行关联及性能仍未验收。退出冻结后回写 CC-01 状态，进入 CC-02。
 
-CC-01 phone commit: `a4a40b9403e368e7732fa1eadfdf2b292ecbaa84`.
+## CC-02 事件账本与真实 MySQL 验收
+
+本任务独占 `fandazi-context-20261010-mysql`，MySQL 8、127.0.0.1:13315、独立库 `dianping_intent`。随机账户凭据仅存忽略目录，连接测试不读取生产 .env。初次前置检查缺 PyMySQL；依据原 requirements 声明，仅在 `.runtime/context-coreference/python-deps` 安装 PyMySQL 1.2.3，未改共享 Python 环境。驱动安装日志不含密码。
+
+| 步骤 | 状态 | 实际证据 |
+|---|---|---|
+| CC-02.1 | 通过 | 首次 9 例均在夹具指定断言“尚未实现事件账本”处报错，属于缺实现红测，非连接错误；之后在实际 MySQL 上运行隔离/冲突/CAS/迟到场景。 |
+| CC-02.2 | 通过 | 事件、范围版本、精确快照、实体/展示和摘要表创建；事件追加与版本推进同事务，两个版本 0 竞争恰好一个 accepted，一个 conflict；混合重复与新事件只进一版。 |
+| CC-02.3 | 通过 | 版本 1 不含版本 2 事件；迟到第一轮按 turn_seq 重放在第二轮之前；重复初始化及重建一致，缺口保持显式标记。 |
+| CC-02.4 | 通过 | 受控 25 小时使旧 epoch 失活，迟到提交拒绝，新 epoch 空白；31 天清理保留待确认/写入不明事实，实际原 MySqlRunStore 检查点仍完整。终态解除停点后可清理派生事件，墓碑仍阻止旧 epoch 复活。非合成清理拒绝。 |
+
+迁移 `004_conversation_context.sql` 在真实 MySQL 使用随机测试表前缀实际建 7 表并连续执行两次，核对事件列和索引后只删除本例表；没有用既有 create_all 表掩盖建表错误。事件账本不保存准备/支付凭证及 confirmationAccepted。装配默认不创建上下文表；启用采集须同时有明确合成环境和部署标记，生产新增留存继续关闭。
+
+初版开发测试 9 passed，扩展迁移/批次/终态清理/配置后 28 passed。首次冻结验收 35 passed；代码引用复核发现支付使用独立 paymentConfirmationGrantId，退出冻结补齐该字段及授权布尔拒绝用例，再重新冻结。最终清单 `cc02-r2-freeze.json`，首次清单保留为版本变化证据，不沿用受影响的旧通过结论。
+
+最终精确隔离快照 `.runtime/cc02-r2` 执行 `python -m pytest tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_context_protocol.py tests/test_service_mysql_settings.py tests/test_agent_service_api.py -q --basetemp ...`，退出码 0，37 passed/1 warning/8.21 秒；真实 MySQL 用例没有 skip。`python -m compileall -q conversation service` 退出码 0。源码和快照全部摘要相等。证据 `.runtime/context-coreference/cc02-isolated-agent-r2.log`，首次测试和环境错误均保留。
+
+CC-02 尚未注入模型或自动绑定；四类事实内容、展示和摘要 worker 由后续任务实现，不将空投影表称为功能完成。本阶段不构建 Android。退出冻结后回写四个步骤并精确提交，进入 CC-03。
+
+提交闭合补记：首次 `git diff --cached --check` 因 SQLAlchemy 生成 DDL 的尾部空白退出 2，已只移除尾部空白。首次重建快照辅助脚本仅采集未暂存差异，漏已暂存新文件，测试退出 4（文件缺失），该快照无效、不计通过。脚本改为相对 HEAD 采集完整暂存及未暂存增量后重新冻结 `cc02-r4-freeze.json`，精确快照 `.runtime/cc02-r4` 同 37 项测试再次全通过，退出码 0、9.07 秒，compileall 退出码 0，所有源码/快照摘要相等，证据 `cc02-isolated-agent-r4.log`。最终提交以 r4 清单为准，r2 功能证据保留，r3 仅记录环境失败。
+
+CC-01 手机仓提交： `a4a40b9403e368e7732fa1eadfdf2b292ecbaa84`.

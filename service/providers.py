@@ -110,7 +110,13 @@ def build_engine():
     memory = MemoryService(MemoryStore(engine), ChromaMemoryIndex(embedding,
         os.getenv("MEMORY_CHROMA_PATH", str(Path(__file__).resolve().parents[1] / ".runtime" / "memory-chroma"))),
         extractor.memory_candidates)
-    return RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory)
+    from conversation.settings import load_settings
+    from conversation.store import ConversationStore
+    settings=load_settings()
+    # 只有显式合成采集配置才创建新表；默认关闭时原部署不增加真实用户会话历史。
+    conversation_store=ConversationStore(engine) if settings["features"]["collect_events"] else None
+    return RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
+                     conversation_store=conversation_store)
 
 
 def service_database_url(db_url, username, password):
