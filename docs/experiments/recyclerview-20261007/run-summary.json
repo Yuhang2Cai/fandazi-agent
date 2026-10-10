@@ -1,0 +1,76 @@
+{
+  "apks": [
+    {
+      "path": ".runtime\\recyclerview-20261007\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "133021fab2e80008c0e26b7df330212cf51e797f3ea0fe954b935feda6a3c19a",
+      "bytes": 238384371
+    },
+    {
+      "path": ".runtime\\recyclerview-20261007\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "sha256": "e2ad2ad5a74aa945ef80a5dff7330a003f84770276e739a9296e7cbd93d68b62",
+      "bytes": 597816
+    }
+  ],
+  "adbPort": 5041,
+  "serial": "emulator-5580",
+  "batches": [
+    {
+      "batch": 1,
+      "exit": 0,
+      "passed": true,
+      "elapsedSeconds": 117.78199434280396,
+      "imageBefore": {
+        "requests": 0,
+        "bytes": 0,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      },
+      "imageAfter": {
+        "requests": 20,
+        "bytes": 515060,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      }
+    },
+    {
+      "batch": 2,
+      "exit": 0,
+      "passed": true,
+      "elapsedSeconds": 57.056694746017456,
+      "imageBefore": {
+        "requests": 20,
+        "bytes": 515060,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      },
+      "imageAfter": {
+        "requests": 40,
+        "bytes": 1030120,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      }
+    },
+    {
+      "batch": 3,
+      "exit": 0,
+      "passed": true,
+      "elapsedSeconds": 56.719752073287964,
+      "imageBefore": {
+        "requests": 40,
+        "bytes": 1030120,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      },
+      "imageAfter": {
+        "requests": 60,
+        "bytes": 1545180,
+        "startedEpoch": 1791355788.9184868,
+        "imageBytes": 25753
+      }
+    }
+  ],
+  "ro.build.version.release": "16",
+  "ro.build.version.sdk": "36",
+  "ro.product.cpu.abi": "x86_64",
+  "testSha256": "2b4165c5f09ead7f1b1a55ea384d7fb2cf584d2d4e6713a42836ac3c9ac84745"
+}

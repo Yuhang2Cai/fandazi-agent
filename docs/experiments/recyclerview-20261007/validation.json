@@ -1,0 +1,13 @@
+{
+  "buildExit": 0,
+  "batches": 3,
+  "scenarios": 18,
+  "windowFrames": 3208,
+  "projectionSamples": 3600,
+  "sourceManifestFiles": 496,
+  "apkHashesVerified": true,
+  "pythonSyntaxVerified": true,
+  "installedAppSha256": "133021fab2e80008c0e26b7df330212cf51e797f3ea0fe954b935feda6a3c19a",
+  "physicalDevicePerformance": "未运行",
+  "applicationSourceChanges": 0
+}

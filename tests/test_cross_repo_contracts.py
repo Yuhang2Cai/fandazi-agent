@@ -14,7 +14,8 @@ import yaml
 
 # 需求中的工具集合独立于被测配置；同时列出最低必需输入和输出，防止空壳工具过关。
 TOOL_FIELDS = {
-    "search_stores": ({"cityCode"}, {"stores"}),
+    # 城市可省略以支持无定位推荐，返回仍必须包含真实门店数组。
+    "search_stores": (set(), {"stores"}),
     "get_store_detail": ({"storeId"}, {"store"}),
     "list_deal_packages": ({"storeId"}, {"deals"}),
     "get_deal_detail": ({"dealId"}, {"deal"}),

@@ -1,0 +1,1283 @@
+[
+  {
+    "kind": "chat",
+    "size": 50,
+    "frames": {
+      "median": 179,
+      "min": 178,
+      "max": 179,
+      "values": [
+        178,
+        179,
+        179
+      ]
+    },
+    "frameP50Ms": {
+      "median": 10.27186,
+      "min": 9.309692,
+      "max": 181.353208,
+      "values": [
+        181.353208,
+        10.27186,
+        9.309692
+      ]
+    },
+    "frameP95Ms": {
+      "median": 14.09391,
+      "min": 13.041932,
+      "max": 337.95382,
+      "values": [
+        337.95382,
+        14.09391,
+        13.041932
+      ]
+    },
+    "frameP99Ms": {
+      "median": 21.533378,
+      "min": 20.756056,
+      "max": 359.665283,
+      "values": [
+        359.665283,
+        20.756056,
+        21.533378
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.00558659217877095,
+      "min": 0.00558659217877095,
+      "max": 1,
+      "values": [
+        1,
+        0.00558659217877095,
+        0.00558659217877095
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.0446927374301676,
+      "min": 0.0335195530726257,
+      "max": 1,
+      "values": [
+        1,
+        0.0335195530726257,
+        0.0446927374301676
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 14,
+      "min": 14,
+      "max": 14,
+      "values": [
+        14,
+        14,
+        14
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "values": [
+        61,
+        61,
+        61
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 83603,
+      "min": 82860,
+      "max": 90151,
+      "values": [
+        90151,
+        82860,
+        83603
+      ]
+    },
+    "pssAfterKb": {
+      "median": 80497,
+      "min": 79878,
+      "max": 89671,
+      "values": [
+        89671,
+        79878,
+        80497
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 1,
+      "min": 0,
+      "max": 1,
+      "values": [
+        0,
+        1,
+        1
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 360448,
+      "min": 131072,
+      "max": 360448,
+      "values": [
+        131072,
+        360448,
+        360448
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 27,
+      "min": 0,
+      "max": 45,
+      "values": [
+        0,
+        45,
+        27
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "plainProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        50,
+        50,
+        50
+      ],
+      "p50Ms": [
+        1.9687,
+        0.1086,
+        0.1025
+      ],
+      "p95Ms": [
+        6.9202,
+        0.2342,
+        0.3045
+      ],
+      "p99Ms": [
+        11.0973,
+        0.4389,
+        0.4033
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mixedProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        100,
+        100,
+        100
+      ],
+      "p50Ms": [
+        10.1712,
+        0.5566,
+        0.5224
+      ],
+      "p95Ms": [
+        36.1473,
+        1.5719,
+        1.3971
+      ],
+      "p99Ms": [
+        55.8176,
+        2.8066,
+        2.1566
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "kind": "chat",
+    "size": 200,
+    "frames": {
+      "median": 178,
+      "min": 178,
+      "max": 179,
+      "values": [
+        178,
+        178,
+        179
+      ]
+    },
+    "frameP50Ms": {
+      "median": 11.074502,
+      "min": 9.10141,
+      "max": 11.725264,
+      "values": [
+        11.074502,
+        11.725264,
+        9.10141
+      ]
+    },
+    "frameP95Ms": {
+      "median": 23.649794,
+      "min": 11.144632,
+      "max": 24.498736,
+      "values": [
+        24.498736,
+        23.649794,
+        11.144632
+      ]
+    },
+    "frameP99Ms": {
+      "median": 28.45955,
+      "min": 20.335356,
+      "max": 29.742354,
+      "values": [
+        29.742354,
+        28.45955,
+        20.335356
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.011235955056179775,
+      "min": 0.0111731843575419,
+      "max": 0.011235955056179775,
+      "values": [
+        0.011235955056179775,
+        0.011235955056179775,
+        0.0111731843575419
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.28651685393258425,
+      "min": 0.0223463687150838,
+      "max": 0.3595505617977528,
+      "values": [
+        0.3595505617977528,
+        0.28651685393258425,
+        0.0223463687150838
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 14,
+      "min": 14,
+      "max": 14,
+      "values": [
+        14,
+        14,
+        14
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "values": [
+        61,
+        61,
+        61
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 83419,
+      "min": 82402,
+      "max": 85626,
+      "values": [
+        85626,
+        83419,
+        82402
+      ]
+    },
+    "pssAfterKb": {
+      "median": 83663,
+      "min": 82587,
+      "max": 85878,
+      "values": [
+        85878,
+        83663,
+        82587
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 131072,
+      "min": 131072,
+      "max": 131072,
+      "values": [
+        131072,
+        131072,
+        131072
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "plainProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        200,
+        200,
+        200
+      ],
+      "p50Ms": [
+        0.1327,
+        0.173,
+        0.1236
+      ],
+      "p95Ms": [
+        0.5136,
+        0.4901,
+        1.3688
+      ],
+      "p99Ms": [
+        1.0567,
+        2.5888,
+        2.6219
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mixedProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        400,
+        400,
+        400
+      ],
+      "p50Ms": [
+        1.3155,
+        1.9925,
+        1.2951
+      ],
+      "p95Ms": [
+        3.3568,
+        5.3477,
+        2.9224
+      ],
+      "p99Ms": [
+        4.6489,
+        9.1405,
+        4.6814
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "kind": "chat",
+    "size": 1000,
+    "frames": {
+      "median": 178,
+      "min": 178,
+      "max": 179,
+      "values": [
+        179,
+        178,
+        178
+      ]
+    },
+    "frameP50Ms": {
+      "median": 11.705506,
+      "min": 10.659294,
+      "max": 17.616622,
+      "values": [
+        10.659294,
+        17.616622,
+        11.705506
+      ]
+    },
+    "frameP95Ms": {
+      "median": 23.439204,
+      "min": 15.368056,
+      "max": 28.891842,
+      "values": [
+        15.368056,
+        23.439204,
+        28.891842
+      ]
+    },
+    "frameP99Ms": {
+      "median": 26.689728,
+      "min": 18.526228,
+      "max": 40.736278,
+      "values": [
+        18.526228,
+        26.689728,
+        40.736278
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.011235955056179775,
+      "min": 0.00558659217877095,
+      "max": 0.011235955056179775,
+      "values": [
+        0.00558659217877095,
+        0.011235955056179775,
+        0.011235955056179775
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.33146067415730335,
+      "min": 0.0446927374301676,
+      "max": 0.5056179775280899,
+      "values": [
+        0.0446927374301676,
+        0.5056179775280899,
+        0.33146067415730335
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 14,
+      "min": 14,
+      "max": 14,
+      "values": [
+        14,
+        14,
+        14
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 61,
+      "min": 61,
+      "max": 61,
+      "values": [
+        61,
+        61,
+        61
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 9,
+      "min": 9,
+      "max": 9,
+      "values": [
+        9,
+        9,
+        9
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 85463,
+      "min": 82279,
+      "max": 87047,
+      "values": [
+        87047,
+        82279,
+        85463
+      ]
+    },
+    "pssAfterKb": {
+      "median": 87187,
+      "min": 82408,
+      "max": 89620,
+      "values": [
+        87187,
+        82408,
+        89620
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 131072,
+      "min": 98304,
+      "max": 139264,
+      "values": [
+        139264,
+        131072,
+        98304
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "plainProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        1000,
+        1000,
+        1000
+      ],
+      "p50Ms": [
+        0.5468,
+        0.4615,
+        0.6473
+      ],
+      "p95Ms": [
+        1.5822,
+        1.1709,
+        3.2593
+      ],
+      "p99Ms": [
+        3.6856,
+        2.4372,
+        7.4529
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mixedProjection": {
+      "samples": [
+        200,
+        200,
+        200
+      ],
+      "rows": [
+        2000,
+        2000,
+        2000
+      ],
+      "p50Ms": [
+        8.9187,
+        6.3186,
+        9.5893
+      ],
+      "p95Ms": [
+        14.2162,
+        10.9029,
+        16.9242
+      ],
+      "p99Ms": [
+        17.2308,
+        11.8366,
+        21.3568
+      ],
+      "draftReusedRows": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "kind": "home",
+    "size": 30,
+    "frames": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "values": [
+        178,
+        178,
+        178
+      ]
+    },
+    "frameP50Ms": {
+      "median": 22.21914,
+      "min": 21.496318,
+      "max": 22.596652,
+      "values": [
+        22.596652,
+        21.496318,
+        22.21914
+      ]
+    },
+    "frameP95Ms": {
+      "median": 33.480914,
+      "min": 29.864924,
+      "max": 34.583924,
+      "values": [
+        33.480914,
+        29.864924,
+        34.583924
+      ]
+    },
+    "frameP99Ms": {
+      "median": 35.409166,
+      "min": 32.735252,
+      "max": 51.548932,
+      "values": [
+        35.409166,
+        32.735252,
+        51.548932
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.016853932584269662,
+      "min": 0.016853932584269662,
+      "max": 0.02247191011235955,
+      "values": [
+        0.016853932584269662,
+        0.016853932584269662,
+        0.02247191011235955
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.9044943820224719,
+      "min": 0.8539325842696629,
+      "max": 0.9438202247191011,
+      "values": [
+        0.9044943820224719,
+        0.8539325842696629,
+        0.9438202247191011
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 10,
+      "min": 10,
+      "max": 10,
+      "values": [
+        10,
+        10,
+        10
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 53,
+      "min": 53,
+      "max": 53,
+      "values": [
+        53,
+        53,
+        53
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 99761,
+      "min": 97194,
+      "max": 105610,
+      "values": [
+        105610,
+        97194,
+        99761
+      ]
+    },
+    "pssAfterKb": {
+      "median": 99829,
+      "min": 97606,
+      "max": 105932,
+      "values": [
+        105932,
+        97606,
+        99829
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 327680,
+      "min": 327680,
+      "max": 360448,
+      "values": [
+        327680,
+        327680,
+        360448
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sourceOnlyChangedRows": [
+      60,
+      60,
+      60
+    ],
+    "sourceOnlyFullNotifications": [
+      0,
+      0,
+      0
+    ],
+    "sourceOnlyExtraBinds": [
+      28,
+      28,
+      28
+    ]
+  },
+  {
+    "kind": "home",
+    "size": 100,
+    "frames": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "values": [
+        178,
+        178,
+        178
+      ]
+    },
+    "frameP50Ms": {
+      "median": 23.796454,
+      "min": 22.12168,
+      "max": 30.240406,
+      "values": [
+        23.796454,
+        30.240406,
+        22.12168
+      ]
+    },
+    "frameP95Ms": {
+      "median": 51.387408,
+      "min": 34.859572,
+      "max": 69.902568,
+      "values": [
+        51.387408,
+        69.902568,
+        34.859572
+      ]
+    },
+    "frameP99Ms": {
+      "median": 68.532294,
+      "min": 36.347144,
+      "max": 110.402892,
+      "values": [
+        68.532294,
+        110.402892,
+        36.347144
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.06179775280898876,
+      "min": 0.016853932584269662,
+      "max": 0.12359550561797752,
+      "values": [
+        0.06179775280898876,
+        0.12359550561797752,
+        0.016853932584269662
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.9438202247191011,
+      "min": 0.9325842696629213,
+      "max": 1,
+      "values": [
+        0.9325842696629213,
+        1,
+        0.9438202247191011
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 10,
+      "min": 10,
+      "max": 10,
+      "values": [
+        10,
+        10,
+        10
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 53,
+      "min": 53,
+      "max": 53,
+      "values": [
+        53,
+        53,
+        53
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 106900,
+      "min": 104693,
+      "max": 113106,
+      "values": [
+        113106,
+        104693,
+        106900
+      ]
+    },
+    "pssAfterKb": {
+      "median": 107316,
+      "min": 105173,
+      "max": 113530,
+      "values": [
+        113530,
+        105173,
+        107316
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 335872,
+      "min": 327680,
+      "max": 335872,
+      "values": [
+        327680,
+        335872,
+        335872
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sourceOnlyChangedRows": [
+      200,
+      200,
+      200
+    ],
+    "sourceOnlyFullNotifications": [
+      0,
+      0,
+      0
+    ],
+    "sourceOnlyExtraBinds": [
+      28,
+      28,
+      28
+    ]
+  },
+  {
+    "kind": "home",
+    "size": 500,
+    "frames": {
+      "median": 178,
+      "min": 178,
+      "max": 178,
+      "values": [
+        178,
+        178,
+        178
+      ]
+    },
+    "frameP50Ms": {
+      "median": 24.734372,
+      "min": 20.23624,
+      "max": 30.51542,
+      "values": [
+        24.734372,
+        20.23624,
+        30.51542
+      ]
+    },
+    "frameP95Ms": {
+      "median": 41.614736,
+      "min": 28.7256,
+      "max": 51.0872,
+      "values": [
+        41.614736,
+        28.7256,
+        51.0872
+      ]
+    },
+    "frameP99Ms": {
+      "median": 52.101504,
+      "min": 31.425802,
+      "max": 52.121298,
+      "values": [
+        52.101504,
+        31.425802,
+        52.121298
+      ]
+    },
+    "deadlineExceededRatio": {
+      "median": 0.02247191011235955,
+      "min": 0.016853932584269662,
+      "max": 0.02247191011235955,
+      "values": [
+        0.02247191011235955,
+        0.016853932584269662,
+        0.02247191011235955
+      ]
+    },
+    "over16_67Ratio": {
+      "median": 0.9044943820224719,
+      "min": 0.6573033707865169,
+      "max": 0.9887640449438202,
+      "values": [
+        0.9044943820224719,
+        0.6573033707865169,
+        0.9887640449438202
+      ]
+    },
+    "callbackDrops": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "initialCreates": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "createsAfterScroll": {
+      "median": 10,
+      "min": 10,
+      "max": 10,
+      "values": [
+        10,
+        10,
+        10
+      ]
+    },
+    "bindsAfterScroll": {
+      "median": 53,
+      "min": 53,
+      "max": 53,
+      "values": [
+        53,
+        53,
+        53
+      ]
+    },
+    "attachedAfterScroll": {
+      "median": 7,
+      "min": 7,
+      "max": 7,
+      "values": [
+        7,
+        7,
+        7
+      ]
+    },
+    "pssBeforeKb": {
+      "median": 105213,
+      "min": 102572,
+      "max": 120570,
+      "values": [
+        120570,
+        105213,
+        102572
+      ]
+    },
+    "pssAfterKb": {
+      "median": 105517,
+      "min": 102897,
+      "max": 107830,
+      "values": [
+        107830,
+        105517,
+        102897
+      ]
+    },
+    "art.gc.gc-count": {
+      "median": 0,
+      "min": 0,
+      "max": 1,
+      "values": [
+        1,
+        0,
+        0
+      ]
+    },
+    "art.gc.bytes-allocated": {
+      "median": 327680,
+      "min": 327680,
+      "max": 524288,
+      "values": [
+        524288,
+        327680,
+        327680
+      ]
+    },
+    "art.gc.gc-time": {
+      "median": 0,
+      "min": 0,
+      "max": 46,
+      "values": [
+        46,
+        0,
+        0
+      ]
+    },
+    "measuredImageRequests": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "sourceOnlyChangedRows": [
+      1000,
+      1000,
+      1000
+    ],
+    "sourceOnlyFullNotifications": [
+      0,
+      0,
+      0
+    ],
+    "sourceOnlyExtraBinds": [
+      28,
+      28,
+      28
+    ]
+  }
+]

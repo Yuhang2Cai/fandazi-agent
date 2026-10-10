@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{9611767 u0 Application Not Responding: com.google.android.apps.wellbeing}
+  mFocusedApp=ActivityRecord{129849480 u0 com.android.settings/.homepage.SettingsHomepageActivity t15}

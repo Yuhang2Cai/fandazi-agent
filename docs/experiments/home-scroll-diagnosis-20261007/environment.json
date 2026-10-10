@@ -1,0 +1,7 @@
+{
+  "adbPort": 5041,
+  "emulatorPid": 22696,
+  "fixturePid": 20764,
+  "serial": "emulator-5580",
+  "avd": "RecyclerView_Perf_20261007"
+}

@@ -88,6 +88,9 @@ class RunEngine:
                 if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
                     await self._finish(state, emit, "已取消本次操作", "cancelled")
                     return
+                # 暂停的退款先辨别新自由文本；问候结束旧任务，不能被补成原因或继续确认。
+                if await self._interrupt_refund_with_greeting(state, request, emit):
+                    return
                 # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
                 # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
                 if request.context.get("comparisonDeals"):
@@ -133,6 +136,35 @@ class RunEngine:
                 state.update(status="failed", uncertain=error.uncertain)
                 await self.save(state)
                 await emit("error", dict(code=error.code, message=str(error), retryable=error.retryable and not error.uncertain), "failed")
+
+    async def _interrupt_refund_with_greeting(self, state, request, emit):
+        """识别退款暂停期间的问候并取消旧任务；非问候保留原阶段，不填槽、不调用业务工具。"""
+        # 只覆盖单目标退款的三个等待点；已写入、终态和复合任务仍由各自原有约束处理。
+        if (state.get("intent") != "refund_after_sale" or state.get("isComposite")
+                or state.get("status") not in {"waiting_input", "waiting_confirmation"}
+                or state.get("phase") not in {"voucherId", "reason", "confirmation"}):
+            return False
+        # 精确候选选择与Spring已核验的确认是受控动作，不交分类器改变资源或授权语义。
+        if request.context.get("confirmationAccepted"):
+            return False
+        if state["phase"] == "voucherId" and self._selected_refund_voucher(state, request.query):
+            return False
+        await emit("progress", dict(stepId="resume_classify", label="正在理解补充信息", stepStatus="running"))
+        # 复用既有整句规则→分类模型→重型兜底，不另加子串或前缀问候识别。
+        decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id)
+        await emit("progress", dict(stepId="resume_classify", label="已理解补充信息", stepStatus="succeeded"))
+        if decision.intent != "greeting" or decision.is_composite:
+            return False
+        await emit("intent_decided", dict(intent=decision.intent, isComposite=False))
+        # cancelled让Spring结束activeRun，Android同时撤销旧候选/确认资格；旧run不能再恢复退款。
+        await self._finish(state, emit, "你好，我是饭搭子助手。\n已结束本次退款流程。", "cancelled")
+        return True
+
+    @staticmethod
+    def _selected_refund_voucher(state, query):
+        """只识别已保存候选的精确公开ID/按钮文案，供恢复分流和退款选券共用。"""
+        return next((row for row in state.get("choices", []) if query.strip() in {
+            row["publicId"], "选择团购券 " + row["publicId"], "选择团购券：" + row["publicId"]}), None)
 
     async def _call(self, state, request, emit, name, payload, label, task_id=None):
         """调用前后分别发送真实步骤状态，内部凭证只返回状态机，不穿透公开 tool_result。"""
@@ -226,8 +258,7 @@ class RunEngine:
         slots = state["slots"]
         if state["phase"] == "voucherId":
             choices = state["choices"]
-            selected = next((row for row in choices if request.query.strip() in {
-                row["publicId"], "选择团购券 " + row["publicId"], "选择团购券：" + row["publicId"]}), None)
+            selected = self._selected_refund_voucher(state, request.query)
             if selected:
                 slots["voucherId"] = selected["publicId"]
             else:
@@ -248,7 +279,10 @@ class RunEngine:
             result = await self._call(state, request, emit, "list_user_vouchers", {}, "正在查询可退款团购券")
             choices = [row for row in result["vouchers"] if row["canRefund"]]
             if not choices:
-                await self._finish(state, emit, "当前没有可申请退款的团购券")
+                # 无可退资格不等于没有券；具体原因和已存在申请仍以券详情的后端事实为准。
+                message = ("已查到你的团购券，但当前没有可申请退款的券。请进入券详情查看退款资格或已有申请进度。"
+                           if result["vouchers"] else "当前没有可申请退款的团购券")
+                await self._finish(state, emit, message)
                 return
             state["choices"] = choices
             await self._pause(state, emit, "voucherId", "请选择要退款的团购券", [self._card("voucher", row, "select_voucher") for row in choices])
@@ -342,7 +376,13 @@ class RunEngine:
             from service.recommendation import recommend_deals
             await recommend_deals(self, state, request, emit)
             return
-        if state["phase"] in {"storeId", "cityCode"}:
+        if state["phase"] == "cityCode" and intent == "store_recommendation":
+            # 兼容升级前的城市追问：重新抽取明确条件，不能把重复推荐句整句写成城市代码。
+            extracted = Slots.model_validate(await self.extractor.extract(request.query, request.context))
+            slots.pop("cityCode", None)
+            slots.update({key: value for key, value in extracted.model_dump(exclude_none=True).items()
+                          if key in {"cityCode", "category"}})
+        elif state["phase"] in {"storeId", "cityCode"}:
             slots[state["phase"]] = request.query.strip()
             Slots.model_validate(slots)
         if intent in {"store_info", "review_query"} and not slots.get("storeId"):
@@ -350,17 +390,22 @@ class RunEngine:
             return
         if intent == "store_recommendation":
             city = request.context.get("cityCode") or slots.get("cityCode")
-            if not city:
-                await self._pause(state, emit, "cityCode", "请提供所在城市代码；尚未取得位置，不能判断附近门店")
-                return
-            payload = {"cityCode": city, **({"category": slots["category"]} if slots.get("category") else {})}
+            # 城市只是可选范围；没有定位也查询真实目录，不编造默认城市或让用户填写内部代码。
+            payload = {"cityCode": city} if city else {"sort": "RECOMMENDED"}
+            if slots.get("category"):
+                payload["category"] = slots["category"]
             # 仅可信页面坐标可用于距离查询；没有定位时不捏造距离或默认所在城市。
             if request.context.get("latitude") is not None and request.context.get("longitude") is not None:
                 payload.update(latitude=request.context["latitude"], longitude=request.context["longitude"])
             result = await self._call(state, request, emit, "search_stores", payload, "正在查找门店")
-            for row in result["stores"]:
+            # 未指定城市的通用推荐只取后端稳定排序的首家；不能伪造门店或把无位置结果称为附近。
+            recommended = result["stores"] if city else result["stores"][:1]
+            for row in recommended:
                 await emit("card", {"card": self._card("store", row, "open_store")})
-            message = f"找到 {len(result['stores'])} 家符合条件的门店" if result["stores"] else "没有找到符合条件的门店"
+            message = f"找到 {len(recommended)} 家符合条件的门店" if recommended else "没有找到符合条件的门店"
+            if recommended and not city:
+                located = request.context.get("latitude") is not None and request.context.get("longitude") is not None
+                message = "为你推荐一家餐厅。" if located else "未获取定位，先为你推荐一家餐厅，不按距离排序。"
         elif intent == "store_info":
             result = await self._call(state, request, emit, "get_store_detail", {"storeId": slots["storeId"]}, "正在查询门店信息")
             await emit("card", {"card": self._card("store", result["store"], "open_store")})

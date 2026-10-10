@@ -1,0 +1,16 @@
+{
+  "oldFrozenFiles": 496,
+  "oldSnapshotChanged": [],
+  "newFrozenFiles": 500,
+  "newSnapshotChanged": [],
+  "branch": "codex/recyclerview-performance-20261007",
+  "mainRefsUnchanged": "refs/heads/master 878c109e90e7b0490198d0f84c569b7cd1a30368",
+  "batches": 5,
+  "scenarios": 35,
+  "frames": 6230,
+  "callbackDrops": 0,
+  "imageRequests": 0,
+  "buildExit": 0,
+  "modeCountersValid": true,
+  "sourceAndApkHashesValid": true
+}

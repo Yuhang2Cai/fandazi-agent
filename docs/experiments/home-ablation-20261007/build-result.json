@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "revision": "r1",
+  "command": ":app:assembleDebug :app:assembleDebugAndroidTest --offline --no-daemon --max-workers=1 -PdebugApiBaseUrl=http://127.0.0.1:9/api/"
+}

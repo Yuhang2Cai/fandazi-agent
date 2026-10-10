@@ -161,14 +161,14 @@ def test_unknown_or_model_supplied_tool_names_are_blocked_before_http(name):
 
 
 @pytest.mark.parametrize(("name", "payload"), [
-    ("search_stores", {"category": "火锅"}),
+    ("search_stores", {"latitude": 100}),
     ("list_deal_packages", {}),
     ("query_coupon", {"userId": "another-user"}),
     ("query_coupon", {"idempotencyKey": "model-controlled"}),
     ("query_coupon", {"url": "https://example.invalid"}),
 ])
 def test_invalid_inputs_cannot_override_required_scope_or_trusted_identity(name, payload):
-    """缺城市/门店与私有身份、幂等键、地址字段均在发请求前被实际契约校验拒绝。"""
+    """非法坐标/缺门店与私有身份、幂等键、地址字段均在发请求前被实际契约校验拒绝。"""
     client, _, calls = build_client(lambda request: success({}))
     with pytest.raises(ValueError, match="协议结构"):
         asyncio.run(client.invoke(name, payload, run_request(), "invalid-task"))

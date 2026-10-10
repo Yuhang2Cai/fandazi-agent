@@ -1,0 +1,5661 @@
+{
+  "samples": [
+    {
+      "batch": 1,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3070.2582,
+      "pssBeforeKb": 107988,
+      "pssAfterKb": 102511,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 655360,
+      "art.gc.gc-time": 123,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 4353.379948,
+          "p50Ms": 21.845392,
+          "p95Ms": 35.157764,
+          "p99Ms": 48.091972
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8333.333,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 435.008348,
+          "p50Ms": 1.680936,
+          "p95Ms": 5.174216,
+          "p99Ms": 25.435034
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.3238,
+          "p50Ms": 0.0179,
+          "p95Ms": 0.0492,
+          "p99Ms": 0.1023
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 365.8916,
+          "p50Ms": 0.6672,
+          "p95Ms": 9.6275,
+          "p99Ms": 17.0823
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 31.4987,
+          "p50Ms": 0.1347,
+          "p95Ms": 0.4607,
+          "p99Ms": 0.8913
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 30.4577,
+          "p50Ms": 0.1142,
+          "p95Ms": 0.5216,
+          "p99Ms": 0.914
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 47.6274,
+          "p50Ms": 0.2234,
+          "p95Ms": 0.5034,
+          "p99Ms": 1.3405
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 233.3214,
+          "p50Ms": 1.2434,
+          "p95Ms": 1.9453,
+          "p99Ms": 2.8126
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2451.4531,
+          "p50Ms": 14.3032,
+          "p95Ms": 17.7814,
+          "p99Ms": 33.0633
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1691.4754,
+          "p50Ms": 5.9211,
+          "p95Ms": 26.5537,
+          "p99Ms": 29.4269
+        }
+      },
+      "deadlineExceededPercent": 2.808988764044944,
+      "over16_67Percent": 98.87640449438203,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 170.5938,
+        "p50Ms": 7.1677,
+        "p95Ms": 11.8076,
+        "p99Ms": 14.0677
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 98.870441,
+        "p50Ms": 4.198398,
+        "p95Ms": 7.184188,
+        "p99Ms": 7.960854
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 113.4706,
+        "p50Ms": 1.3768,
+        "p95Ms": 4.1061,
+        "p99Ms": 8.1344
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 9.7947,
+        "p50Ms": 0.3467,
+        "p95Ms": 0.7407,
+        "p99Ms": 1.0421
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.4829,
+        "p50Ms": 0.0283,
+        "p95Ms": 0.2283,
+        "p99Ms": 0.4277
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 349.886,
+        "p50Ms": 0.5809,
+        "p95Ms": 9.1766,
+        "p99Ms": 16.9574
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "NET",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3086.3208,
+      "pssBeforeKb": 106094,
+      "pssAfterKb": 106838,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3076.133086,
+          "p50Ms": 14.625686,
+          "p95Ms": 35.775774,
+          "p99Ms": 50.183912
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 6766.666396,
+          "p50Ms": 33.333332,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 406.480986,
+          "p50Ms": 1.544712,
+          "p95Ms": 4.36352,
+          "p99Ms": 25.581856
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.3573,
+          "p50Ms": 0.0173,
+          "p95Ms": 0.0518,
+          "p99Ms": 0.1207
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 262.337,
+          "p50Ms": 0.5788,
+          "p95Ms": 5.846,
+          "p99Ms": 9.4923
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 27.2711,
+          "p50Ms": 0.1255,
+          "p95Ms": 0.3419,
+          "p99Ms": 0.5556
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 27.8956,
+          "p50Ms": 0.102,
+          "p95Ms": 0.4314,
+          "p99Ms": 1.0701
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 129.4835,
+          "p50Ms": 0.2384,
+          "p95Ms": 0.4938,
+          "p99Ms": 20.521
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 264.3098,
+          "p50Ms": 1.3162,
+          "p95Ms": 2.1037,
+          "p99Ms": 8.8766
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1609.2978,
+          "p50Ms": 6.2125,
+          "p95Ms": 15.948,
+          "p99Ms": 16.9643
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1202.4219,
+          "p50Ms": 5.5811,
+          "p95Ms": 14.2009,
+          "p99Ms": 22.9033
+        }
+      },
+      "deadlineExceededPercent": 3.3707865168539324,
+      "over16_67Percent": 47.19101123595506,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 82.262,
+        "p50Ms": 3.3667,
+        "p95Ms": 5.1126,
+        "p99Ms": 12.7732
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 64.427483,
+        "p50Ms": 2.870376,
+        "p95Ms": 4.065759,
+        "p99Ms": 4.083894
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 11.9327,
+        "p50Ms": 0.3856,
+        "p95Ms": 1.0398,
+        "p99Ms": 1.8354
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.2389999999999999,
+        "p50Ms": 0.0264,
+        "p95Ms": 0.0622,
+        "p99Ms": 0.5426
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 249.7066,
+        "p50Ms": 0.4838,
+        "p95Ms": 5.6802,
+        "p99Ms": 9.4229
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3015.3376,
+      "pssBeforeKb": 103159,
+      "pssAfterKb": 103968,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 360448,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3938.759542,
+          "p50Ms": 21.513606,
+          "p95Ms": 30.353428,
+          "p99Ms": 34.39615
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8249.99967,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 339.681542,
+          "p50Ms": 1.77623,
+          "p95Ms": 2.873516,
+          "p99Ms": 6.348542
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 5.911099999999999,
+          "p50Ms": 0.0173,
+          "p95Ms": 0.0409,
+          "p99Ms": 0.155
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 300.6645,
+          "p50Ms": 0.6282,
+          "p95Ms": 8.4304,
+          "p99Ms": 11.4163
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 29.3142,
+          "p50Ms": 0.1314,
+          "p95Ms": 0.3845,
+          "p99Ms": 0.6681
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 35.0724,
+          "p50Ms": 0.1144,
+          "p95Ms": 0.5193,
+          "p99Ms": 1.8092
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 41.7275,
+          "p50Ms": 0.2177,
+          "p95Ms": 0.4171,
+          "p99Ms": 0.6253
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 253.8608,
+          "p50Ms": 1.3577,
+          "p95Ms": 2.1754,
+          "p99Ms": 4.2166
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2379.9924,
+          "p50Ms": 14.366,
+          "p95Ms": 16.5189,
+          "p99Ms": 16.9587
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1448.5181,
+          "p50Ms": 5.7213,
+          "p95Ms": 23.3795,
+          "p99Ms": 28.1603
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 94.38202247191012,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 147.8581,
+        "p50Ms": 6.1416,
+        "p95Ms": 9.638,
+        "p99Ms": 9.6538
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 64.632887,
+        "p50Ms": 2.844845,
+        "p95Ms": 3.988239,
+        "p99Ms": 4.94242
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 112.14869999999999,
+        "p50Ms": 1.4802,
+        "p95Ms": 3.4709,
+        "p99Ms": 4.7867
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 10.4788,
+        "p50Ms": 0.303,
+        "p95Ms": 0.8444,
+        "p99Ms": 2.6454
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.7755,
+        "p50Ms": 0.0259,
+        "p95Ms": 0.0546,
+        "p99Ms": 0.0673
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 287.328,
+        "p50Ms": 0.5335,
+        "p95Ms": 8.3737,
+        "p99Ms": 11.3676
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "TEXT",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3017.3072,
+      "pssBeforeKb": 108096,
+      "pssAfterKb": 108804,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 0,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3879.93338,
+          "p50Ms": 21.633088,
+          "p95Ms": 29.131166,
+          "p99Ms": 34.263266
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8183.333006,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 342.08068,
+          "p50Ms": 1.85947,
+          "p95Ms": 3.377582,
+          "p99Ms": 4.45693
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.9566,
+          "p50Ms": 0.018,
+          "p95Ms": 0.0395,
+          "p99Ms": 0.0845
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 273.3611,
+          "p50Ms": 0.5865,
+          "p95Ms": 8.0011,
+          "p99Ms": 9.0684
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 27.8751,
+          "p50Ms": 0.1267,
+          "p95Ms": 0.3124,
+          "p99Ms": 0.5055
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 31.5722,
+          "p50Ms": 0.1061,
+          "p95Ms": 0.595,
+          "p99Ms": 1.0867
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 49.8706,
+          "p50Ms": 0.2499,
+          "p95Ms": 0.4932,
+          "p99Ms": 0.6728
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 259.9358,
+          "p50Ms": 1.2974,
+          "p95Ms": 2.5679,
+          "p99Ms": 3.7482
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2377.7435,
+          "p50Ms": 14.2156,
+          "p95Ms": 16.2157,
+          "p99Ms": 17.3937
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1360.5921,
+          "p50Ms": 5.965,
+          "p95Ms": 22.6235,
+          "p99Ms": 27.1662
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 92.69662921348315,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 140.5461,
+        "p50Ms": 6.2962,
+        "p95Ms": 8.0166,
+        "p99Ms": 8.5476
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 67.69777,
+        "p50Ms": 2.877702,
+        "p95Ms": 4.169641,
+        "p99Ms": 4.761439
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 105.1975,
+        "p50Ms": 1.3102,
+        "p95Ms": 3.0276,
+        "p99Ms": 4.1166
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 1.2228,
+        "p50Ms": 0.035,
+        "p95Ms": 0.0442,
+        "p99Ms": 0.3617
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.9731,
+        "p50Ms": 0.0355,
+        "p95Ms": 0.0587,
+        "p99Ms": 0.0992
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 261.9318,
+        "p50Ms": 0.5109,
+        "p95Ms": 7.8433,
+        "p99Ms": 9.0107
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "MEASURE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3017.8531,
+      "pssBeforeKb": 104015,
+      "pssAfterKb": 104887,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 25,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3136.7102840000002,
+          "p50Ms": 20.520532,
+          "p95Ms": 27.37765,
+          "p99Ms": 29.456838
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7149.999714,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 285.296284,
+          "p50Ms": 1.572668,
+          "p95Ms": 2.545788,
+          "p99Ms": 3.165276
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0234,
+          "p50Ms": 0.016,
+          "p95Ms": 0.0367,
+          "p99Ms": 0.1535
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 241.8194,
+          "p50Ms": 0.4575,
+          "p95Ms": 7.406,
+          "p99Ms": 8.622
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 23.4983,
+          "p50Ms": 0.1043,
+          "p95Ms": 0.2449,
+          "p99Ms": 0.5595
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 25.756,
+          "p50Ms": 0.0855,
+          "p95Ms": 0.4585,
+          "p99Ms": 0.8394
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 44.9678,
+          "p50Ms": 0.231,
+          "p95Ms": 0.4135,
+          "p99Ms": 0.618
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 246.2607,
+          "p50Ms": 1.2583,
+          "p95Ms": 2.1123,
+          "p99Ms": 2.8006
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1919.6509,
+          "p50Ms": 13.1042,
+          "p95Ms": 15.7939,
+          "p99Ms": 16.9684
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1145.6998,
+          "p50Ms": 5.361,
+          "p95Ms": 20.9169,
+          "p99Ms": 22.7715
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 63.48314606741573,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 133.6927,
+        "p50Ms": 6.096,
+        "p95Ms": 7.2556,
+        "p99Ms": 7.6534
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 70.895618,
+        "p50Ms": 3.18898,
+        "p95Ms": 3.827514,
+        "p99Ms": 4.026467
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 90.77420000000001,
+        "p50Ms": 1.1678,
+        "p95Ms": 2.6433,
+        "p99Ms": 3.0109
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 0.33140000000000003,
+        "p50Ms": 0.0119,
+        "p95Ms": 0.0202,
+        "p99Ms": 0.0284
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.3596,
+        "p50Ms": 0.0132,
+        "p95Ms": 0.0194,
+        "p99Ms": 0.0309
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 232.5208,
+        "p50Ms": 0.3951,
+        "p95Ms": 7.3344,
+        "p99Ms": 8.5768
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "NET_IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 2997.2723,
+      "pssBeforeKb": 103954,
+      "pssAfterKb": 104464,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 294912,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2018.876538,
+          "p50Ms": 10.943492,
+          "p95Ms": 16.196664,
+          "p99Ms": 18.762602
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5716.666438,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 297.504238,
+          "p50Ms": 1.457628,
+          "p95Ms": 2.959582,
+          "p99Ms": 4.506116
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.1311,
+          "p50Ms": 0.017,
+          "p95Ms": 0.0413,
+          "p99Ms": 0.0985
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 153.7454,
+          "p50Ms": 0.4744,
+          "p95Ms": 3.1798,
+          "p99Ms": 4.3037
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.425,
+          "p50Ms": 0.1235,
+          "p95Ms": 0.2673,
+          "p99Ms": 0.591
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 25.9715,
+          "p50Ms": 0.0931,
+          "p95Ms": 0.4662,
+          "p99Ms": 0.7793
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 48.0342,
+          "p50Ms": 0.244,
+          "p95Ms": 0.4333,
+          "p99Ms": 0.9984
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 324.3226,
+          "p50Ms": 1.7494,
+          "p95Ms": 2.7334,
+          "p99Ms": 4.032
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1035.0653,
+          "p50Ms": 5.7779,
+          "p95Ms": 6.8415,
+          "p99Ms": 7.8072
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1067.1781,
+          "p50Ms": 5.6333,
+          "p95Ms": 8.0696,
+          "p99Ms": 14.0517
+        }
+      },
+      "deadlineExceededPercent": 0.5617977528089888,
+      "over16_67Percent": 4.49438202247191,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 24.9051,
+        "p50Ms": 1.0112,
+        "p95Ms": 1.9263,
+        "p99Ms": 2.258
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 22.673696,
+        "p50Ms": 0.875244,
+        "p95Ms": 1.861985,
+        "p99Ms": 1.888123
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 13.6591,
+        "p50Ms": 0.4463,
+        "p95Ms": 1.0411,
+        "p99Ms": 1.2121
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.1479,
+        "p50Ms": 0.0347,
+        "p95Ms": 0.0703,
+        "p99Ms": 0.1906
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 142.7087,
+        "p50Ms": 0.4184,
+        "p95Ms": 3.106,
+        "p99Ms": 4.2391
+      }
+    },
+    {
+      "batch": 1,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3011.9684,
+      "pssBeforeKb": 108926,
+      "pssAfterKb": 102435,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3889.38398,
+          "p50Ms": 21.650852,
+          "p95Ms": 31.020766,
+          "p99Ms": 34.579706
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8183.333006,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 324.23758,
+          "p50Ms": 1.662888,
+          "p95Ms": 2.970644,
+          "p99Ms": 4.944034
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.6704,
+          "p50Ms": 0.0187,
+          "p95Ms": 0.0595,
+          "p99Ms": 0.1202
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 328.0953,
+          "p50Ms": 0.6253,
+          "p95Ms": 10.4347,
+          "p99Ms": 12.397
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 31.0319,
+          "p50Ms": 0.1444,
+          "p95Ms": 0.3096,
+          "p99Ms": 0.6458
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 31.7269,
+          "p50Ms": 0.1129,
+          "p95Ms": 0.6147,
+          "p99Ms": 1.2985
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 52.1777,
+          "p50Ms": 0.2542,
+          "p95Ms": 0.4745,
+          "p99Ms": 1.4278
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 273.517,
+          "p50Ms": 1.3898,
+          "p95Ms": 2.7348,
+          "p99Ms": 3.5971
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2307.6068,
+          "p50Ms": 13.9111,
+          "p95Ms": 16.2038,
+          "p99Ms": 17.0412
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1345.4635,
+          "p50Ms": 6.33,
+          "p95Ms": 18.8883,
+          "p99Ms": 27.9409
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 89.88764044943821,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 176.8603,
+        "p50Ms": 8.0969,
+        "p95Ms": 10.2635,
+        "p99Ms": 10.4455
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 89.936736,
+        "p50Ms": 3.806069,
+        "p95Ms": 4.757921,
+        "p99Ms": 7.203837
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 122.6574,
+        "p50Ms": 1.5577,
+        "p95Ms": 3.5757,
+        "p99Ms": 4.9386
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 12.3435,
+        "p50Ms": 0.4151,
+        "p95Ms": 1.0293,
+        "p99Ms": 1.306
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.0606,
+        "p50Ms": 0.0367,
+        "p95Ms": 0.0929,
+        "p99Ms": 0.1121
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 314.1974,
+        "p50Ms": 0.5291,
+        "p95Ms": 10.1082,
+        "p99Ms": 12.3313
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3205.9729,
+      "pssBeforeKb": 95479,
+      "pssAfterKb": 96170,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 176,
+      "stages": {
+        "TOTAL": {
+          "count": 176,
+          "totalMs": 4594.672846,
+          "p50Ms": 21.457838,
+          "p95Ms": 57.542752,
+          "p99Ms": 78.088222
+        },
+        "DEADLINE": {
+          "count": 176,
+          "totalMs": 7466.666368,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 83.33333
+        },
+        "UNKNOWN_DELAY": {
+          "count": 176,
+          "totalMs": 633.892146,
+          "p50Ms": 1.748528,
+          "p95Ms": 10.337366,
+          "p99Ms": 45.84885
+        },
+        "INPUT": {
+          "count": 176,
+          "totalMs": 5.5821000000000005,
+          "p50Ms": 0.0186,
+          "p95Ms": 0.0533,
+          "p99Ms": 0.1773
+        },
+        "ANIMATION": {
+          "count": 176,
+          "totalMs": 499.4402,
+          "p50Ms": 0.8205,
+          "p95Ms": 11.6071,
+          "p99Ms": 33.3839
+        },
+        "LAYOUT_MEASURE": {
+          "count": 176,
+          "totalMs": 35.4354,
+          "p50Ms": 0.1535,
+          "p95Ms": 0.51,
+          "p99Ms": 1.0184
+        },
+        "DRAW": {
+          "count": 176,
+          "totalMs": 32.8319,
+          "p50Ms": 0.1235,
+          "p95Ms": 0.659,
+          "p99Ms": 1.0104
+        },
+        "SYNC": {
+          "count": 176,
+          "totalMs": 63.6617,
+          "p50Ms": 0.2274,
+          "p95Ms": 1.3956,
+          "p99Ms": 3.5831
+        },
+        "COMMAND_ISSUE": {
+          "count": 176,
+          "totalMs": 303.0045,
+          "p50Ms": 1.2854,
+          "p95Ms": 3.157,
+          "p99Ms": 6.7232
+        },
+        "SWAP_BUFFERS": {
+          "count": 176,
+          "totalMs": 2243.9474,
+          "p50Ms": 13.5399,
+          "p95Ms": 16.6055,
+          "p99Ms": 44.7186
+        },
+        "GPU": {
+          "count": 176,
+          "totalMs": 1475.1104,
+          "p50Ms": 5.7719,
+          "p95Ms": 22.3027,
+          "p99Ms": 32.0058
+        }
+      },
+      "deadlineExceededPercent": 9.090909090909092,
+      "over16_67Percent": 89.20454545454545,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 255.5623,
+        "p50Ms": 8.1072,
+        "p95Ms": 18.2076,
+        "p99Ms": 53.2453
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 99.301003,
+        "p50Ms": 4.326077,
+        "p95Ms": 5.99375,
+        "p99Ms": 6.51194
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 175.6211,
+        "p50Ms": 1.6837,
+        "p95Ms": 4.9757,
+        "p99Ms": 35.2533
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 9.100999999999999,
+        "p50Ms": 0.3818,
+        "p95Ms": 0.5478,
+        "p99Ms": 0.6364
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.1715,
+        "p50Ms": 0.0269,
+        "p95Ms": 0.101,
+        "p99Ms": 0.2956
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 487.5252,
+        "p50Ms": 0.7232,
+        "p95Ms": 11.2847,
+        "p99Ms": 33.2793
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3125.93,
+      "pssBeforeKb": 99633,
+      "pssAfterKb": 100193,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 5138.849666,
+          "p50Ms": 24.458838,
+          "p95Ms": 51.592528,
+          "p99Ms": 62.92446
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8133.333008,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 636.388266,
+          "p50Ms": 1.992346,
+          "p95Ms": 10.784388,
+          "p99Ms": 21.73966
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 5.2897,
+          "p50Ms": 0.0214,
+          "p95Ms": 0.0744,
+          "p99Ms": 0.2056
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 439.8808,
+          "p50Ms": 0.7743,
+          "p95Ms": 12.9127,
+          "p99Ms": 22.5449
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 36.346,
+          "p50Ms": 0.1837,
+          "p95Ms": 0.3821,
+          "p99Ms": 0.6582
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 44.3365,
+          "p50Ms": 0.1348,
+          "p95Ms": 0.7833,
+          "p99Ms": 2.697
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 63.7829,
+          "p50Ms": 0.296,
+          "p95Ms": 0.6344,
+          "p99Ms": 2.5999
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 385.1761,
+          "p50Ms": 1.7392,
+          "p95Ms": 4.4483,
+          "p99Ms": 12.1897
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2319.4853,
+          "p50Ms": 13.4995,
+          "p95Ms": 18.9721,
+          "p99Ms": 21.3995
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1805.4072,
+          "p50Ms": 7.793,
+          "p95Ms": 23.13,
+          "p99Ms": 26.2852
+        }
+      },
+      "deadlineExceededPercent": 5.617977528089888,
+      "over16_67Percent": 90.4494382022472,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 223.6282,
+        "p50Ms": 8.5592,
+        "p95Ms": 19.5037,
+        "p99Ms": 19.8159
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 95.318152,
+        "p50Ms": 3.879402,
+        "p95Ms": 7.913639,
+        "p99Ms": 8.680462
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 170.5853,
+        "p50Ms": 2.1152,
+        "p95Ms": 4.7814,
+        "p99Ms": 9.7279
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 14.8358,
+        "p50Ms": 0.5403,
+        "p95Ms": 1.0731,
+        "p99Ms": 1.376
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.4445,
+        "p50Ms": 0.0444,
+        "p95Ms": 0.111,
+        "p99Ms": 0.1861
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 421.8112,
+        "p50Ms": 0.6848,
+        "p95Ms": 12.2967,
+        "p99Ms": 22.4695
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "TEXT",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3013.9691,
+      "pssBeforeKb": 96896,
+      "pssAfterKb": 97576,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 0,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 4012.954458,
+          "p50Ms": 21.774162,
+          "p95Ms": 34.686572,
+          "p99Ms": 35.461274
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7349.999706,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 343.296958,
+          "p50Ms": 1.821048,
+          "p95Ms": 3.021712,
+          "p99Ms": 4.222306
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.743,
+          "p50Ms": 0.0202,
+          "p95Ms": 0.073,
+          "p99Ms": 0.1001
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 301.5459,
+          "p50Ms": 0.6581,
+          "p95Ms": 9.0058,
+          "p99Ms": 10.5902
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 32.1863,
+          "p50Ms": 0.1489,
+          "p95Ms": 0.3642,
+          "p99Ms": 0.9317
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 33.9039,
+          "p50Ms": 0.111,
+          "p95Ms": 0.6599,
+          "p99Ms": 1.2977
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 50.0951,
+          "p50Ms": 0.2538,
+          "p95Ms": 0.4608,
+          "p99Ms": 0.5647
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 287.8358,
+          "p50Ms": 1.4496,
+          "p95Ms": 2.9999,
+          "p99Ms": 4.1391
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2326.8622,
+          "p50Ms": 13.9604,
+          "p95Ms": 16.6138,
+          "p99Ms": 18.1079
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1604.7446,
+          "p50Ms": 6.7181,
+          "p95Ms": 25.1786,
+          "p99Ms": 27.0631
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 90.4494382022472,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 157.3068,
+        "p50Ms": 6.9326,
+        "p95Ms": 9.3383,
+        "p99Ms": 10.111
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 75.116686,
+        "p50Ms": 3.369465,
+        "p95Ms": 4.457279,
+        "p99Ms": 4.555193
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 117.9248,
+        "p50Ms": 1.6778,
+        "p95Ms": 3.1005,
+        "p99Ms": 5.9711
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 1.1468,
+        "p50Ms": 0.0432,
+        "p95Ms": 0.0717,
+        "p99Ms": 0.0794
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.0856,
+        "p50Ms": 0.0405,
+        "p95Ms": 0.0628,
+        "p99Ms": 0.0997
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 288.1185,
+        "p50Ms": 0.5777,
+        "p95Ms": 8.4626,
+        "p99Ms": 10.5233
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "MEASURE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3016.2361,
+      "pssBeforeKb": 101688,
+      "pssAfterKb": 102208,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 25,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3502.06035,
+          "p50Ms": 20.733682,
+          "p95Ms": 27.456024,
+          "p99Ms": 34.541644
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7633.333028,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 294.02325,
+          "p50Ms": 1.534104,
+          "p95Ms": 3.23404,
+          "p99Ms": 4.314278
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0682,
+          "p50Ms": 0.0164,
+          "p95Ms": 0.0368,
+          "p99Ms": 0.0612
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 274.6655,
+          "p50Ms": 0.481,
+          "p95Ms": 8.6018,
+          "p99Ms": 11.8797
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 24.5693,
+          "p50Ms": 0.1072,
+          "p95Ms": 0.2957,
+          "p99Ms": 0.4744
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 26.7977,
+          "p50Ms": 0.0829,
+          "p95Ms": 0.473,
+          "p99Ms": 1.4033
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 45.9112,
+          "p50Ms": 0.2193,
+          "p95Ms": 0.4913,
+          "p99Ms": 0.9752
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 234.8194,
+          "p50Ms": 1.2484,
+          "p95Ms": 1.9593,
+          "p99Ms": 3.7029
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2162.5456,
+          "p50Ms": 14.0155,
+          "p95Ms": 16.5242,
+          "p99Ms": 17.4553
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1220.1735,
+          "p50Ms": 5.2307,
+          "p95Ms": 21.1537,
+          "p99Ms": 28.6121
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 81.46067415730337,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 156.4005,
+        "p50Ms": 6.4739,
+        "p95Ms": 10.4355,
+        "p99Ms": 14.3413
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 76.788316,
+        "p50Ms": 3.392474,
+        "p95Ms": 4.65457,
+        "p99Ms": 4.727037
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 103.5791,
+        "p50Ms": 1.3989,
+        "p95Ms": 3.18,
+        "p99Ms": 5.8523
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 0.4118,
+        "p50Ms": 0.014,
+        "p95Ms": 0.0289,
+        "p99Ms": 0.046
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.5392,
+        "p50Ms": 0.0147,
+        "p95Ms": 0.0344,
+        "p99Ms": 0.1173
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 262.9178,
+        "p50Ms": 0.4106,
+        "p95Ms": 7.5038,
+        "p99Ms": 11.833
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "NET_IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3008.7508,
+      "pssBeforeKb": 97375,
+      "pssAfterKb": 98444,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 327680,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2024.832594,
+          "p50Ms": 10.616918,
+          "p95Ms": 18.048248,
+          "p99Ms": 20.115296
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5683.333106,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 293.199594,
+          "p50Ms": 1.555214,
+          "p95Ms": 2.901568,
+          "p99Ms": 3.55142
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.7015000000000002,
+          "p50Ms": 0.0166,
+          "p95Ms": 0.0371,
+          "p99Ms": 0.0772
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 174.6993,
+          "p50Ms": 0.5144,
+          "p95Ms": 3.8899,
+          "p99Ms": 4.8192
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.7373,
+          "p50Ms": 0.121,
+          "p95Ms": 0.3937,
+          "p99Ms": 0.5416
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 25.3551,
+          "p50Ms": 0.0886,
+          "p95Ms": 0.4207,
+          "p99Ms": 0.8251
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 50.3218,
+          "p50Ms": 0.2688,
+          "p95Ms": 0.4256,
+          "p99Ms": 0.6066
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 320.7234,
+          "p50Ms": 1.7272,
+          "p95Ms": 2.5168,
+          "p99Ms": 3.5284
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 996.2873,
+          "p50Ms": 5.4499,
+          "p95Ms": 6.3774,
+          "p99Ms": 15.5758
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1029.0108,
+          "p50Ms": 5.3251,
+          "p95Ms": 11.0315,
+          "p99Ms": 14.5164
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 8.426966292134832,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 31.8768,
+        "p50Ms": 1.393,
+        "p95Ms": 2.2164,
+        "p99Ms": 2.2364
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 29.561334,
+        "p50Ms": 1.330468,
+        "p95Ms": 2.070418,
+        "p99Ms": 2.180129
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 15.0216,
+        "p50Ms": 0.6117,
+        "p95Ms": 0.9863,
+        "p99Ms": 1.0293
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.0524,
+        "p50Ms": 0.0384,
+        "p95Ms": 0.0967,
+        "p99Ms": 0.1145
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 163.8583,
+        "p50Ms": 0.4413,
+        "p95Ms": 3.7106,
+        "p99Ms": 4.7643
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "NET",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3006.7727,
+      "pssBeforeKb": 100464,
+      "pssAfterKb": 101168,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2846.885082,
+          "p50Ms": 12.685318,
+          "p95Ms": 23.454292,
+          "p99Ms": 30.350554
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 4983.3331339999995,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 315.315582,
+          "p50Ms": 1.597464,
+          "p95Ms": 3.389438,
+          "p99Ms": 4.504208
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0777,
+          "p50Ms": 0.017,
+          "p95Ms": 0.0502,
+          "p99Ms": 0.143
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 199.1591,
+          "p50Ms": 0.5351,
+          "p95Ms": 4.6227,
+          "p99Ms": 6.2631
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.3832,
+          "p50Ms": 0.131,
+          "p95Ms": 0.2968,
+          "p99Ms": 0.3684
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 26.8962,
+          "p50Ms": 0.1,
+          "p95Ms": 0.4505,
+          "p99Ms": 0.8869
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 50.9804,
+          "p50Ms": 0.2669,
+          "p95Ms": 0.4843,
+          "p99Ms": 0.6176
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 275.5862,
+          "p50Ms": 1.4721,
+          "p95Ms": 2.4139,
+          "p99Ms": 2.6946
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1688.425,
+          "p50Ms": 6.4354,
+          "p95Ms": 16.111,
+          "p99Ms": 17.0206
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1175.2308,
+          "p50Ms": 5.7948,
+          "p95Ms": 8.5654,
+          "p99Ms": 23.0538
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 42.13483146067416,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 58.7436,
+        "p50Ms": 2.4639,
+        "p95Ms": 3.7062,
+        "p99Ms": 4.7121
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 54.846312,
+        "p50Ms": 2.306461,
+        "p95Ms": 3.504674,
+        "p99Ms": 3.521178
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 12.1599,
+        "p50Ms": 0.4735,
+        "p95Ms": 0.8583,
+        "p99Ms": 1.7063
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.9494,
+        "p50Ms": 0.0331,
+        "p95Ms": 0.0829,
+        "p99Ms": 0.09
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 189.1646,
+        "p50Ms": 0.4697,
+        "p95Ms": 4.5337,
+        "p99Ms": 6.2087
+      }
+    },
+    {
+      "batch": 2,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3007.3746,
+      "pssBeforeKb": 97904,
+      "pssAfterKb": 98648,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3422.902958,
+          "p50Ms": 20.755794,
+          "p95Ms": 27.760158,
+          "p99Ms": 30.084042
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5666.66644,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 301.104258,
+          "p50Ms": 1.582436,
+          "p95Ms": 2.827404,
+          "p99Ms": 3.555228
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.8824,
+          "p50Ms": 0.0166,
+          "p95Ms": 0.0598,
+          "p99Ms": 0.2992
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 255.7286,
+          "p50Ms": 0.5234,
+          "p95Ms": 7.6655,
+          "p99Ms": 9.0918
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.1256,
+          "p50Ms": 0.117,
+          "p95Ms": 0.2942,
+          "p99Ms": 0.6015
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 25.0881,
+          "p50Ms": 0.096,
+          "p95Ms": 0.4259,
+          "p99Ms": 0.8125
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 45.9494,
+          "p50Ms": 0.2314,
+          "p95Ms": 0.4578,
+          "p99Ms": 0.5501
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 248.9657,
+          "p50Ms": 1.2529,
+          "p95Ms": 2.2937,
+          "p99Ms": 2.6029
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2116.1256,
+          "p50Ms": 13.9311,
+          "p95Ms": 16.355,
+          "p99Ms": 17.4091
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1204.4622,
+          "p50Ms": 5.4623,
+          "p95Ms": 21.5882,
+          "p99Ms": 23.4037
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 75.84269662921348,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 133.2081,
+        "p50Ms": 5.9066,
+        "p95Ms": 7.1385,
+        "p99Ms": 7.7977
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 72.231554,
+        "p50Ms": 3.256516,
+        "p95Ms": 3.986938,
+        "p99Ms": 4.083256
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 89.2336,
+        "p50Ms": 1.2037,
+        "p95Ms": 2.49,
+        "p99Ms": 3.7112
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 7.7379,
+        "p50Ms": 0.2832,
+        "p95Ms": 0.7139,
+        "p99Ms": 0.8405
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.7036,
+        "p50Ms": 0.0262,
+        "p95Ms": 0.0352,
+        "p99Ms": 0.0658
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 244.1996,
+        "p50Ms": 0.4503,
+        "p95Ms": 7.5276,
+        "p99Ms": 9.0385
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3107.1677,
+      "pssBeforeKb": 100235,
+      "pssAfterKb": 94809,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 655360,
+      "art.gc.gc-time": 68,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3817.10746,
+          "p50Ms": 21.060454,
+          "p95Ms": 34.253062,
+          "p99Ms": 51.50402
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 6549.9997379999995,
+          "p50Ms": 33.333332,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 393.48196,
+          "p50Ms": 1.689086,
+          "p95Ms": 4.577248,
+          "p99Ms": 23.210154
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0801,
+          "p50Ms": 0.0168,
+          "p95Ms": 0.047,
+          "p99Ms": 0.1179
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 415.2904,
+          "p50Ms": 0.6642,
+          "p95Ms": 8.9823,
+          "p99Ms": 37.6109
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 30.5827,
+          "p50Ms": 0.1345,
+          "p95Ms": 0.4448,
+          "p99Ms": 0.5829
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 27.5961,
+          "p50Ms": 0.1119,
+          "p95Ms": 0.395,
+          "p99Ms": 0.7895
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 41.4946,
+          "p50Ms": 0.2119,
+          "p95Ms": 0.3925,
+          "p99Ms": 0.7209
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 212.0512,
+          "p50Ms": 1.1245,
+          "p95Ms": 1.6147,
+          "p99Ms": 2.4929
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2229.7004,
+          "p50Ms": 14.0733,
+          "p95Ms": 16.7305,
+          "p99Ms": 32.4893
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1280.0738,
+          "p50Ms": 5.2761,
+          "p95Ms": 21.9217,
+          "p99Ms": 28.6653
+        }
+      },
+      "deadlineExceededPercent": 13.48314606741573,
+      "over16_67Percent": 84.26966292134831,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 251.1463,
+        "p50Ms": 6.088,
+        "p95Ms": 36.0209,
+        "p99Ms": 45.6385
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 83.192133,
+        "p50Ms": 3.221424,
+        "p95Ms": 5.647138,
+        "p99Ms": 7.508062
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 197.4543,
+        "p50Ms": 1.3033,
+        "p95Ms": 16.5549,
+        "p99Ms": 31.3342
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 8.4944,
+        "p50Ms": 0.294,
+        "p95Ms": 0.7226,
+        "p99Ms": 0.8115
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.8194,
+        "p50Ms": 0.0254,
+        "p95Ms": 0.0623,
+        "p99Ms": 0.137
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 402.3925,
+        "p50Ms": 0.5941,
+        "p95Ms": 8.441,
+        "p99Ms": 37.5566
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "TEXT",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3016.6858,
+      "pssBeforeKb": 98366,
+      "pssAfterKb": 99122,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 0,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 393216,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3745.67135,
+          "p50Ms": 21.229866,
+          "p95Ms": 29.512638,
+          "p99Ms": 32.828972
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5649.999774,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 302.05635,
+          "p50Ms": 1.54786,
+          "p95Ms": 2.80313,
+          "p99Ms": 4.831858
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.1298,
+          "p50Ms": 0.0169,
+          "p95Ms": 0.0643,
+          "p99Ms": 0.0774
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 270.0678,
+          "p50Ms": 0.5941,
+          "p95Ms": 7.7198,
+          "p99Ms": 9.9099
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.483,
+          "p50Ms": 0.1195,
+          "p95Ms": 0.3277,
+          "p99Ms": 0.6842
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 26.7303,
+          "p50Ms": 0.1001,
+          "p95Ms": 0.4357,
+          "p99Ms": 0.8426
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 45.2542,
+          "p50Ms": 0.2253,
+          "p95Ms": 0.4502,
+          "p99Ms": 0.7566
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 240.4912,
+          "p50Ms": 1.2517,
+          "p95Ms": 2.2697,
+          "p99Ms": 2.9959
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2361.297,
+          "p50Ms": 14.352,
+          "p95Ms": 16.3744,
+          "p99Ms": 16.8552
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1279.2388,
+          "p50Ms": 5.653,
+          "p95Ms": 21.9838,
+          "p99Ms": 25.9572
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 89.88764044943821,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 132.5208,
+        "p50Ms": 6.1893,
+        "p95Ms": 8.4754,
+        "p99Ms": 8.7936
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 64.599644,
+        "p50Ms": 2.692015,
+        "p95Ms": 3.678797,
+        "p99Ms": 5.036747
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 97.6125,
+        "p50Ms": 1.4027,
+        "p95Ms": 2.6944,
+        "p99Ms": 4.1405
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 1.6157,
+        "p50Ms": 0.0381,
+        "p95Ms": 0.2859,
+        "p99Ms": 0.4318
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.2517,
+        "p50Ms": 0.0338,
+        "p95Ms": 0.1413,
+        "p99Ms": 0.1956
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 258.9417,
+        "p50Ms": 0.5296,
+        "p95Ms": 7.4846,
+        "p99Ms": 9.7949
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "MEASURE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3017.7452,
+      "pssBeforeKb": 95921,
+      "pssAfterKb": 96721,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 25,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2817.996714,
+          "p50Ms": 15.914664,
+          "p95Ms": 22.135708,
+          "p99Ms": 29.597102
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5433.333116,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 309.846314,
+          "p50Ms": 1.575598,
+          "p95Ms": 3.614264,
+          "p99Ms": 4.458782
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0791,
+          "p50Ms": 0.0163,
+          "p95Ms": 0.0577,
+          "p99Ms": 0.1133
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 274.7025,
+          "p50Ms": 0.5149,
+          "p95Ms": 8.3265,
+          "p99Ms": 10.7339
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 25.9644,
+          "p50Ms": 0.114,
+          "p95Ms": 0.321,
+          "p99Ms": 0.5606
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 28.3587,
+          "p50Ms": 0.0914,
+          "p95Ms": 0.5326,
+          "p99Ms": 1.2981
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 41.3162,
+          "p50Ms": 0.2199,
+          "p95Ms": 0.401,
+          "p99Ms": 0.4716
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 236.783,
+          "p50Ms": 1.2515,
+          "p95Ms": 2.0354,
+          "p99Ms": 2.3878
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1662.3391,
+          "p50Ms": 6.1068,
+          "p95Ms": 15.8907,
+          "p99Ms": 16.8376
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1016.321,
+          "p50Ms": 5.312,
+          "p95Ms": 7.6609,
+          "p99Ms": 15.0843
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 48.31460674157304,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 151.8571,
+        "p50Ms": 6.6898,
+        "p95Ms": 9.2088,
+        "p99Ms": 9.6969
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 76.494548,
+        "p50Ms": 3.331694,
+        "p95Ms": 4.821368,
+        "p99Ms": 4.891401
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 104.4802,
+        "p50Ms": 1.352,
+        "p95Ms": 3.0706,
+        "p99Ms": 4.4462
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 1.425,
+        "p50Ms": 0.0118,
+        "p95Ms": 0.0306,
+        "p99Ms": 1.0923
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.4493,
+        "p50Ms": 0.0138,
+        "p95Ms": 0.0421,
+        "p99Ms": 0.0622
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 263.4837,
+        "p50Ms": 0.4371,
+        "p95Ms": 8.1124,
+        "p99Ms": 10.6881
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "NET_IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 2988.1152,
+      "pssBeforeKb": 100829,
+      "pssAfterKb": 101429,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 360448,
+      "art.gc.gc-time": 0,
+      "frames": 179,
+      "stages": {
+        "TOTAL": {
+          "count": 179,
+          "totalMs": 2202.465614,
+          "p50Ms": 11.657454,
+          "p95Ms": 17.958056,
+          "p99Ms": 18.495716
+        },
+        "DEADLINE": {
+          "count": 179,
+          "totalMs": 5833.3331,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 179,
+          "totalMs": 306.519614,
+          "p50Ms": 1.55614,
+          "p95Ms": 2.918954,
+          "p99Ms": 3.783624
+        },
+        "INPUT": {
+          "count": 179,
+          "totalMs": 3.9452,
+          "p50Ms": 0.0176,
+          "p95Ms": 0.0481,
+          "p99Ms": 0.0692
+        },
+        "ANIMATION": {
+          "count": 179,
+          "totalMs": 176.759,
+          "p50Ms": 0.5783,
+          "p95Ms": 3.7409,
+          "p99Ms": 4.7439
+        },
+        "LAYOUT_MEASURE": {
+          "count": 179,
+          "totalMs": 27.855,
+          "p50Ms": 0.1325,
+          "p95Ms": 0.3294,
+          "p99Ms": 0.4717
+        },
+        "DRAW": {
+          "count": 179,
+          "totalMs": 26.0685,
+          "p50Ms": 0.095,
+          "p95Ms": 0.486,
+          "p99Ms": 0.7267
+        },
+        "SYNC": {
+          "count": 179,
+          "totalMs": 54.4238,
+          "p50Ms": 0.2934,
+          "p95Ms": 0.5429,
+          "p99Ms": 0.7128
+        },
+        "COMMAND_ISSUE": {
+          "count": 179,
+          "totalMs": 338.7679,
+          "p50Ms": 1.8625,
+          "p95Ms": 2.8683,
+          "p99Ms": 3.3446
+        },
+        "SWAP_BUFFERS": {
+          "count": 179,
+          "totalMs": 1109.2476,
+          "p50Ms": 6.1052,
+          "p95Ms": 7.7356,
+          "p99Ms": 9.0602
+        },
+        "GPU": {
+          "count": 179,
+          "totalMs": 1180.1869,
+          "p50Ms": 6.0043,
+          "p95Ms": 12.6693,
+          "p99Ms": 13.7328
+        }
+      },
+      "deadlineExceededPercent": 0.5586592178770949,
+      "over16_67Percent": 8.938547486033519,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 30.1234,
+        "p50Ms": 1.1245,
+        "p95Ms": 2.5421,
+        "p99Ms": 2.5657
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 26.659181,
+        "p50Ms": 0.999048,
+        "p95Ms": 2.15874,
+        "p99Ms": 2.506226
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 15.2188,
+        "p50Ms": 0.5557,
+        "p95Ms": 1.1677,
+        "p99Ms": 1.334
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.2004,
+        "p50Ms": 0.0374,
+        "p95Ms": 0.089,
+        "p99Ms": 0.0984
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 164.2532,
+        "p50Ms": 0.4859,
+        "p95Ms": 3.6583,
+        "p99Ms": 4.6909
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "NET",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3006.1298,
+      "pssBeforeKb": 97002,
+      "pssAfterKb": 97854,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 393216,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2520.694982,
+          "p50Ms": 12.388906,
+          "p95Ms": 22.314148,
+          "p99Ms": 30.02093
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5816.666434,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 293.820682,
+          "p50Ms": 1.569804,
+          "p95Ms": 2.740114,
+          "p99Ms": 3.357442
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.5239,
+          "p50Ms": 0.0187,
+          "p95Ms": 0.0526,
+          "p99Ms": 0.1158
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 207.5934,
+          "p50Ms": 0.5886,
+          "p95Ms": 4.8919,
+          "p99Ms": 5.7443
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 27.2591,
+          "p50Ms": 0.1284,
+          "p95Ms": 0.3241,
+          "p99Ms": 0.4128
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 27.4976,
+          "p50Ms": 0.0969,
+          "p95Ms": 0.4967,
+          "p99Ms": 0.6788
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 59.0388,
+          "p50Ms": 0.3116,
+          "p95Ms": 0.554,
+          "p99Ms": 0.9554
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 346.7031,
+          "p50Ms": 1.9764,
+          "p95Ms": 2.8404,
+          "p99Ms": 3.2127
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1347.1295,
+          "p50Ms": 6.3434,
+          "p95Ms": 15.0946,
+          "p99Ms": 16.4564
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1229.5097,
+          "p50Ms": 6.1354,
+          "p95Ms": 11.5632,
+          "p99Ms": 24.5782
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 21.348314606741575,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 61.4051,
+        "p50Ms": 2.5886,
+        "p95Ms": 4.0796,
+        "p99Ms": 4.2378
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 56.506753,
+        "p50Ms": 2.204723,
+        "p95Ms": 3.457587,
+        "p99Ms": 3.682628
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 11.6431,
+        "p50Ms": 0.4402,
+        "p95Ms": 0.9166,
+        "p99Ms": 1.0856
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.9796,
+        "p50Ms": 0.0374,
+        "p95Ms": 0.0561,
+        "p99Ms": 0.097
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 194.5896,
+        "p50Ms": 0.5145,
+        "p95Ms": 4.669,
+        "p99Ms": 5.6755
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3077.9048,
+      "pssBeforeKb": 96736,
+      "pssAfterKb": 97476,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 393216,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 5336.57461,
+          "p50Ms": 25.145756,
+          "p95Ms": 51.993592,
+          "p99Ms": 68.194448
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8749.99965,
+          "p50Ms": 49.999998,
+          "p95Ms": 66.666664,
+          "p99Ms": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 647.06141,
+          "p50Ms": 2.087662,
+          "p95Ms": 13.936502,
+          "p99Ms": 19.047656
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 6.8086,
+          "p50Ms": 0.0228,
+          "p95Ms": 0.1008,
+          "p99Ms": 0.2043
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 367.6284,
+          "p50Ms": 0.7726,
+          "p95Ms": 10.5545,
+          "p99Ms": 15.1983
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 39.0632,
+          "p50Ms": 0.172,
+          "p95Ms": 0.463,
+          "p99Ms": 1.2609
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 42.9917,
+          "p50Ms": 0.1236,
+          "p95Ms": 0.8286,
+          "p99Ms": 2.6112
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 61.798,
+          "p50Ms": 0.3079,
+          "p95Ms": 0.6312,
+          "p99Ms": 1.3588
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 350.7723,
+          "p50Ms": 1.8271,
+          "p95Ms": 3.1728,
+          "p99Ms": 5.1755
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2384.2518,
+          "p50Ms": 13.8693,
+          "p95Ms": 16.9358,
+          "p99Ms": 20.2181
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 2101.2389,
+          "p50Ms": 8.3824,
+          "p95Ms": 24.0656,
+          "p99Ms": 28.4454
+        }
+      },
+      "deadlineExceededPercent": 3.932584269662921,
+      "over16_67Percent": 90.4494382022472,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 179.9556,
+        "p50Ms": 7.7241,
+        "p95Ms": 11.2536,
+        "p99Ms": 14.6536
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 84.163597,
+        "p50Ms": 3.426536,
+        "p95Ms": 5.324583,
+        "p99Ms": 5.770688
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 134.2839,
+        "p50Ms": 1.7976,
+        "p95Ms": 4.039,
+        "p99Ms": 5.543
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 17.8652,
+        "p50Ms": 0.4632,
+        "p95Ms": 2.2287,
+        "p99Ms": 3.108
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.6699,
+        "p50Ms": 0.0396,
+        "p95Ms": 0.1037,
+        "p99Ms": 0.4771
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 350.2001,
+        "p50Ms": 0.6574,
+        "p95Ms": 10.472,
+        "p99Ms": 15.0393
+      }
+    },
+    {
+      "batch": 3,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3032.8506,
+      "pssBeforeKb": 102180,
+      "pssAfterKb": 102880,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 4312.518288,
+          "p50Ms": 22.264738,
+          "p95Ms": 35.349018,
+          "p99Ms": 51.594474
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7966.666348,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 406.933288,
+          "p50Ms": 1.766134,
+          "p95Ms": 3.828466,
+          "p99Ms": 16.471876
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.5731,
+          "p50Ms": 0.0197,
+          "p95Ms": 0.0609,
+          "p99Ms": 0.1256
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 327.5034,
+          "p50Ms": 0.6212,
+          "p95Ms": 9.7019,
+          "p99Ms": 12.3748
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 36.4464,
+          "p50Ms": 0.1485,
+          "p95Ms": 0.4384,
+          "p99Ms": 1.0213
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 32.4528,
+          "p50Ms": 0.1086,
+          "p95Ms": 0.4822,
+          "p99Ms": 1.5389
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 52.9574,
+          "p50Ms": 0.2624,
+          "p95Ms": 0.5672,
+          "p99Ms": 0.787
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 278.7432,
+          "p50Ms": 1.4442,
+          "p95Ms": 2.6055,
+          "p99Ms": 3.3247
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2325.6841,
+          "p50Ms": 13.7032,
+          "p95Ms": 17.6703,
+          "p99Ms": 18.5985
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1617.5217,
+          "p50Ms": 6.6223,
+          "p95Ms": 21.5931,
+          "p99Ms": 26.6482
+        }
+      },
+      "deadlineExceededPercent": 2.247191011235955,
+      "over16_67Percent": 91.01123595505618,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 170.9817,
+        "p50Ms": 7.3408,
+        "p95Ms": 10.7621,
+        "p99Ms": 13.4781
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 87.80018,
+        "p50Ms": 3.909107,
+        "p95Ms": 5.201527,
+        "p99Ms": 5.606105
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 116.9571,
+        "p50Ms": 1.4998,
+        "p95Ms": 3.1235,
+        "p99Ms": 9.4302
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 9.03,
+        "p50Ms": 0.2992,
+        "p95Ms": 0.8485,
+        "p99Ms": 0.8834
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.162,
+        "p50Ms": 0.0346,
+        "p95Ms": 0.1438,
+        "p99Ms": 0.1459
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 311.7397,
+        "p50Ms": 0.5456,
+        "p95Ms": 9.5493,
+        "p99Ms": 12.308
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3101.6119,
+      "pssBeforeKb": 100275,
+      "pssAfterKb": 94795,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 688128,
+      "art.gc.gc-time": 86,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 4259.42096,
+          "p50Ms": 22.160718,
+          "p95Ms": 35.096264,
+          "p99Ms": 83.443562
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 8199.954987,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 438.01156,
+          "p50Ms": 1.751948,
+          "p95Ms": 4.355084,
+          "p99Ms": 28.178594
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.1366,
+          "p50Ms": 0.0179,
+          "p95Ms": 0.0513,
+          "p99Ms": 0.1338
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 347.5483,
+          "p50Ms": 0.8105,
+          "p95Ms": 10.0511,
+          "p99Ms": 11.9164
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 34.2543,
+          "p50Ms": 0.1631,
+          "p95Ms": 0.4136,
+          "p99Ms": 0.7293
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 35.0471,
+          "p50Ms": 0.1454,
+          "p95Ms": 0.5951,
+          "p99Ms": 1.0499
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 52.6261,
+          "p50Ms": 0.2545,
+          "p95Ms": 0.5828,
+          "p99Ms": 1.5098
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 259.871,
+          "p50Ms": 1.3753,
+          "p95Ms": 2.2132,
+          "p99Ms": 2.6595
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2401.3665,
+          "p50Ms": 13.813,
+          "p95Ms": 16.7877,
+          "p99Ms": 34.7709
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1523.03,
+          "p50Ms": 6.4266,
+          "p95Ms": 21.6439,
+          "p99Ms": 30.8895
+        }
+      },
+      "deadlineExceededPercent": 3.3707865168539324,
+      "over16_67Percent": 94.38202247191012,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 171.0324,
+        "p50Ms": 7.5024,
+        "p95Ms": 9.9749,
+        "p99Ms": 11.3781
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 83.895792,
+        "p50Ms": 3.753828,
+        "p95Ms": 4.787487,
+        "p99Ms": 5.085389
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 119.7672,
+        "p50Ms": 1.4181,
+        "p95Ms": 4.3337,
+        "p99Ms": 6.8677
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 9.5794,
+        "p50Ms": 0.3105,
+        "p95Ms": 1.0304,
+        "p99Ms": 1.1815
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.759,
+        "p50Ms": 0.0299,
+        "p95Ms": 0.0386,
+        "p99Ms": 0.0573
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 332.8438,
+        "p50Ms": 0.7271,
+        "p95Ms": 9.4834,
+        "p99Ms": 11.606
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "MEASURE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3005.3955,
+      "pssBeforeKb": 98365,
+      "pssAfterKb": 99323,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 25,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3931.422486,
+          "p50Ms": 21.624934,
+          "p95Ms": 31.116638,
+          "p99Ms": 33.391284
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7749.99969,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 315.597186,
+          "p50Ms": 1.584022,
+          "p95Ms": 2.953672,
+          "p99Ms": 7.662586
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.835,
+          "p50Ms": 0.0181,
+          "p95Ms": 0.0641,
+          "p99Ms": 0.1776
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 307.0241,
+          "p50Ms": 0.602,
+          "p95Ms": 9.7065,
+          "p99Ms": 11.3317
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 28.5209,
+          "p50Ms": 0.1324,
+          "p95Ms": 0.3238,
+          "p99Ms": 0.7239
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 32.893,
+          "p50Ms": 0.1118,
+          "p95Ms": 0.6583,
+          "p99Ms": 1.0877
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 56.257,
+          "p50Ms": 0.255,
+          "p95Ms": 0.5025,
+          "p99Ms": 1.5394
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 254.1331,
+          "p50Ms": 1.3232,
+          "p95Ms": 2.291,
+          "p99Ms": 2.9529
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2290.7566,
+          "p50Ms": 13.9502,
+          "p95Ms": 16.3521,
+          "p99Ms": 17.4343
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1581.6722,
+          "p50Ms": 6.1499,
+          "p95Ms": 23.2643,
+          "p99Ms": 24.0559
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 87.07865168539325,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 169.757,
+        "p50Ms": 7.657,
+        "p95Ms": 9.4292,
+        "p99Ms": 10.088
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 92.313851,
+        "p50Ms": 4.047022,
+        "p95Ms": 5.911638,
+        "p99Ms": 6.24302
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 109.4961,
+        "p50Ms": 1.479,
+        "p95Ms": 2.8357,
+        "p99Ms": 5.875
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 0.3771,
+        "p50Ms": 0.0146,
+        "p95Ms": 0.025,
+        "p99Ms": 0.0251
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.3888,
+        "p50Ms": 0.0142,
+        "p95Ms": 0.0225,
+        "p99Ms": 0.0256
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 295.2622,
+        "p50Ms": 0.5311,
+        "p95Ms": 9.5137,
+        "p99Ms": 11.2773
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "NET_IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3003.6465,
+      "pssBeforeKb": 95983,
+      "pssAfterKb": 96659,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 327680,
+      "art.gc.gc-time": 0,
+      "frames": 179,
+      "stages": {
+        "TOTAL": {
+          "count": 179,
+          "totalMs": 1933.184566,
+          "p50Ms": 10.42207,
+          "p95Ms": 13.611428,
+          "p99Ms": 18.834314
+        },
+        "DEADLINE": {
+          "count": 179,
+          "totalMs": 3999.99984,
+          "p50Ms": 16.666666,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 179,
+          "totalMs": 288.328566,
+          "p50Ms": 1.557224,
+          "p95Ms": 2.567912,
+          "p99Ms": 3.777936
+        },
+        "INPUT": {
+          "count": 179,
+          "totalMs": 6.5975,
+          "p50Ms": 0.0162,
+          "p95Ms": 0.0404,
+          "p99Ms": 0.2101
+        },
+        "ANIMATION": {
+          "count": 179,
+          "totalMs": 158.4159,
+          "p50Ms": 0.5315,
+          "p95Ms": 3.194,
+          "p99Ms": 3.701
+        },
+        "LAYOUT_MEASURE": {
+          "count": 179,
+          "totalMs": 27.9798,
+          "p50Ms": 0.1211,
+          "p95Ms": 0.3092,
+          "p99Ms": 0.8497
+        },
+        "DRAW": {
+          "count": 179,
+          "totalMs": 28.9351,
+          "p50Ms": 0.0926,
+          "p95Ms": 0.4904,
+          "p99Ms": 0.8722
+        },
+        "SYNC": {
+          "count": 179,
+          "totalMs": 48.8874,
+          "p50Ms": 0.2586,
+          "p95Ms": 0.4197,
+          "p99Ms": 0.6476
+        },
+        "COMMAND_ISSUE": {
+          "count": 179,
+          "totalMs": 301.0547,
+          "p50Ms": 1.6252,
+          "p95Ms": 2.457,
+          "p99Ms": 2.7439
+        },
+        "SWAP_BUFFERS": {
+          "count": 179,
+          "totalMs": 978.8269,
+          "p50Ms": 5.4229,
+          "p95Ms": 6.4173,
+          "p99Ms": 7.0569
+        },
+        "GPU": {
+          "count": 179,
+          "totalMs": 989.0552,
+          "p50Ms": 5.2783,
+          "p95Ms": 6.3168,
+          "p99Ms": 14.1895
+        }
+      },
+      "deadlineExceededPercent": 0.5586592178770949,
+      "over16_67Percent": 2.793296089385475,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 23.3475,
+        "p50Ms": 0.985,
+        "p95Ms": 1.7557,
+        "p99Ms": 1.7832
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 21.741716,
+        "p50Ms": 0.945547,
+        "p95Ms": 1.687495,
+        "p99Ms": 1.721774
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 12.7156,
+        "p50Ms": 0.4117,
+        "p95Ms": 1.3355,
+        "p99Ms": 1.5068
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.1811,
+        "p50Ms": 0.0336,
+        "p95Ms": 0.0655,
+        "p99Ms": 0.3256
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 146.1168,
+        "p50Ms": 0.4564,
+        "p95Ms": 3.078,
+        "p99Ms": 3.6475
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "NET",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3008.8753,
+      "pssBeforeKb": 100779,
+      "pssAfterKb": 101463,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3596.413808,
+          "p50Ms": 21.79586,
+          "p95Ms": 31.211292,
+          "p99Ms": 35.136822
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5766.6664359999995,
+          "p50Ms": 33.333332,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 336.646808,
+          "p50Ms": 1.704136,
+          "p95Ms": 3.130434,
+          "p99Ms": 6.229242
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0979,
+          "p50Ms": 0.0191,
+          "p95Ms": 0.0408,
+          "p99Ms": 0.0976
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 247.9928,
+          "p50Ms": 0.6687,
+          "p95Ms": 6.1972,
+          "p99Ms": 8.362
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 33.3572,
+          "p50Ms": 0.15,
+          "p95Ms": 0.3857,
+          "p99Ms": 0.9882
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 31.6719,
+          "p50Ms": 0.1203,
+          "p95Ms": 0.5405,
+          "p99Ms": 1.0001
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 54.4477,
+          "p50Ms": 0.2837,
+          "p95Ms": 0.4762,
+          "p99Ms": 0.8144
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 289.1277,
+          "p50Ms": 1.5122,
+          "p95Ms": 2.4129,
+          "p99Ms": 2.7214
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2095.1003,
+          "p50Ms": 13.5034,
+          "p95Ms": 16.3763,
+          "p99Ms": 17.653
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1467.7689,
+          "p50Ms": 6.8009,
+          "p95Ms": 23.1843,
+          "p99Ms": 25.5457
+        }
+      },
+      "deadlineExceededPercent": 3.3707865168539324,
+      "over16_67Percent": 70.2247191011236,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 79.8715,
+        "p50Ms": 3.5181,
+        "p95Ms": 5.3198,
+        "p99Ms": 5.5923
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 71.556743,
+        "p50Ms": 3.231821,
+        "p95Ms": 4.1001,
+        "p99Ms": 4.174255
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 14.042,
+        "p50Ms": 0.4999,
+        "p95Ms": 1.0963,
+        "p99Ms": 1.3151
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.3321,
+        "p50Ms": 0.0395,
+        "p95Ms": 0.1397,
+        "p99Ms": 0.1511
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 235.8585,
+        "p50Ms": 0.5764,
+        "p95Ms": 5.854,
+        "p99Ms": 8.2763
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3007.8333,
+      "pssBeforeKb": 96695,
+      "pssAfterKb": 97535,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 360448,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3737.504444,
+          "p50Ms": 21.671272,
+          "p95Ms": 29.78559,
+          "p99Ms": 34.445852
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 6899.999723999999,
+          "p50Ms": 33.333332,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 329.639144,
+          "p50Ms": 1.740648,
+          "p95Ms": 3.113414,
+          "p99Ms": 3.865846
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.3078,
+          "p50Ms": 0.0187,
+          "p95Ms": 0.0555,
+          "p99Ms": 0.0779
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 294.0698,
+          "p50Ms": 0.6245,
+          "p95Ms": 9.0858,
+          "p99Ms": 10.3238
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 28.68,
+          "p50Ms": 0.1439,
+          "p95Ms": 0.2958,
+          "p99Ms": 0.625
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 28.4859,
+          "p50Ms": 0.1026,
+          "p95Ms": 0.5457,
+          "p99Ms": 1.1023
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 49.079,
+          "p50Ms": 0.2574,
+          "p95Ms": 0.4592,
+          "p99Ms": 0.6927
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 268.6303,
+          "p50Ms": 1.4101,
+          "p95Ms": 2.3065,
+          "p99Ms": 2.7227
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2220.6249,
+          "p50Ms": 13.9598,
+          "p95Ms": 16.3732,
+          "p99Ms": 18.0505
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1388.3389,
+          "p50Ms": 6.0745,
+          "p95Ms": 22.0398,
+          "p99Ms": 26.8417
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 83.14606741573034,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 145.7569,
+        "p50Ms": 6.6962,
+        "p95Ms": 8.511,
+        "p99Ms": 9.0607
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 64.537843,
+        "p50Ms": 2.866327,
+        "p95Ms": 3.822662,
+        "p99Ms": 4.09579
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 110.6063,
+        "p50Ms": 1.4916,
+        "p95Ms": 3.4106,
+        "p99Ms": 4.6439
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 11.090300000000001,
+        "p50Ms": 0.3833,
+        "p95Ms": 0.9387,
+        "p99Ms": 1.1288
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.9796,
+        "p50Ms": 0.0307,
+        "p95Ms": 0.0693,
+        "p99Ms": 0.1059
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 280.2657,
+        "p50Ms": 0.5408,
+        "p95Ms": 8.995,
+        "p99Ms": 10.2697
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "TEXT",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3023.6254,
+      "pssBeforeKb": 102307,
+      "pssAfterKb": 96667,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 0,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 4128848,
+      "art.gc.gc-time": 42,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3646.584896,
+          "p50Ms": 20.945396,
+          "p95Ms": 32.920446,
+          "p99Ms": 35.375394
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7266.666376,
+          "p50Ms": 49.999998,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 335.194396,
+          "p50Ms": 1.67906,
+          "p95Ms": 3.450778,
+          "p99Ms": 5.030834
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.9298,
+          "p50Ms": 0.0171,
+          "p95Ms": 0.0421,
+          "p99Ms": 0.1018
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 282.1713,
+          "p50Ms": 0.4997,
+          "p95Ms": 8.3896,
+          "p99Ms": 16.3608
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.3947,
+          "p50Ms": 0.1195,
+          "p95Ms": 0.3218,
+          "p99Ms": 0.5732
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 26.8845,
+          "p50Ms": 0.0866,
+          "p95Ms": 0.4577,
+          "p99Ms": 1.2601
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 47.0722,
+          "p50Ms": 0.2169,
+          "p95Ms": 0.5241,
+          "p99Ms": 0.8176
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 255.8892,
+          "p50Ms": 1.3268,
+          "p95Ms": 2.3568,
+          "p99Ms": 3.394
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2232.697,
+          "p50Ms": 13.9202,
+          "p95Ms": 16.4981,
+          "p99Ms": 17.5921
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1288.8752,
+          "p50Ms": 5.8008,
+          "p95Ms": 19.86,
+          "p99Ms": 28.3437
+        }
+      },
+      "deadlineExceededPercent": 2.247191011235955,
+      "over16_67Percent": 82.58426966292134,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 158.4496,
+        "p50Ms": 5.7815,
+        "p95Ms": 13.9531,
+        "p99Ms": 17.4498
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 69.775539,
+        "p50Ms": 2.715718,
+        "p95Ms": 5.175,
+        "p99Ms": 6.859275
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 112.4905,
+        "p50Ms": 1.3649,
+        "p95Ms": 4.2733,
+        "p99Ms": 5.1846
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 1.0819,
+        "p50Ms": 0.0369,
+        "p95Ms": 0.0821,
+        "p99Ms": 0.0976
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.1089,
+        "p50Ms": 0.0356,
+        "p95Ms": 0.1156,
+        "p99Ms": 0.1198
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 270.5688,
+        "p50Ms": 0.4202,
+        "p95Ms": 7.3516,
+        "p99Ms": 16.3014
+      }
+    },
+    {
+      "batch": 4,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3016.4182,
+      "pssBeforeKb": 101401,
+      "pssAfterKb": 102157,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3849.78645,
+          "p50Ms": 21.470326,
+          "p95Ms": 30.316566,
+          "p99Ms": 35.093572
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 6533.333071999999,
+          "p50Ms": 33.333332,
+          "p95Ms": 49.999998,
+          "p99Ms": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 324.63855,
+          "p50Ms": 1.616614,
+          "p95Ms": 3.548394,
+          "p99Ms": 4.657104
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.565,
+          "p50Ms": 0.0167,
+          "p95Ms": 0.0313,
+          "p99Ms": 0.041
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 300.4439,
+          "p50Ms": 0.5543,
+          "p95Ms": 9.6044,
+          "p99Ms": 11.7234
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 29.428,
+          "p50Ms": 0.1293,
+          "p95Ms": 0.3756,
+          "p99Ms": 1.0212
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 26.6794,
+          "p50Ms": 0.1012,
+          "p95Ms": 0.4207,
+          "p99Ms": 0.7638
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 44.3006,
+          "p50Ms": 0.2318,
+          "p95Ms": 0.3905,
+          "p99Ms": 0.5947
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 235.8561,
+          "p50Ms": 1.2382,
+          "p95Ms": 2.0851,
+          "p99Ms": 2.3448
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2316.9654,
+          "p50Ms": 14.2754,
+          "p95Ms": 16.8105,
+          "p99Ms": 17.5705
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1429.1367,
+          "p50Ms": 5.7661,
+          "p95Ms": 23.0803,
+          "p99Ms": 28.3475
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 89.88764044943821,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 164.4108,
+        "p50Ms": 7.6838,
+        "p95Ms": 9.5055,
+        "p99Ms": 10.0387
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 85.570842,
+        "p50Ms": 3.818827,
+        "p95Ms": 5.096633,
+        "p99Ms": 5.218469
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 113.3223,
+        "p50Ms": 1.6755,
+        "p95Ms": 2.6892,
+        "p99Ms": 3.1896
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 9.9802,
+        "p50Ms": 0.3461,
+        "p95Ms": 0.858,
+        "p99Ms": 0.9072
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.8186,
+        "p50Ms": 0.0279,
+        "p95Ms": 0.0591,
+        "p99Ms": 0.0686
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 289.6769,
+        "p50Ms": 0.4779,
+        "p95Ms": 9.4911,
+        "p99Ms": 11.6662
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3007.3901,
+      "pssBeforeKb": 99648,
+      "pssAfterKb": 94102,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 688128,
+      "art.gc.gc-time": 35,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3562.896006,
+          "p50Ms": 20.769568,
+          "p95Ms": 28.308616,
+          "p99Ms": 29.700136
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5349.999785999999,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 326.389806,
+          "p50Ms": 1.627034,
+          "p95Ms": 3.444278,
+          "p99Ms": 4.42596
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 8.2839,
+          "p50Ms": 0.0167,
+          "p95Ms": 0.0472,
+          "p99Ms": 1.7811
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 265.4417,
+          "p50Ms": 0.6068,
+          "p95Ms": 8.1974,
+          "p99Ms": 10.0289
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 22.8569,
+          "p50Ms": 0.1057,
+          "p95Ms": 0.2262,
+          "p99Ms": 0.545
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 23.2079,
+          "p50Ms": 0.0917,
+          "p95Ms": 0.3443,
+          "p99Ms": 0.7558
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 36.9339,
+          "p50Ms": 0.1941,
+          "p95Ms": 0.3354,
+          "p99Ms": 0.4899
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 211.8458,
+          "p50Ms": 1.1112,
+          "p95Ms": 1.8282,
+          "p99Ms": 2.6739
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2235.329,
+          "p50Ms": 14.315,
+          "p95Ms": 16.4929,
+          "p99Ms": 17.3979
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1275.7361,
+          "p50Ms": 4.9693,
+          "p95Ms": 22.3564,
+          "p99Ms": 25.0533
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 81.46067415730337,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 125.0727,
+        "p50Ms": 5.9449,
+        "p95Ms": 7.5466,
+        "p99Ms": 8.3194
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 68.467258,
+        "p50Ms": 3.18302,
+        "p95Ms": 4.07951,
+        "p99Ms": 4.153583
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 81.7876,
+        "p50Ms": 1.1355,
+        "p95Ms": 2.7906,
+        "p99Ms": 3.7165
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 7.2893,
+        "p50Ms": 0.272,
+        "p95Ms": 0.5722,
+        "p99Ms": 0.5978
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.6405,
+        "p50Ms": 0.0226,
+        "p95Ms": 0.0518,
+        "p99Ms": 0.0615
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 252.6431,
+        "p50Ms": 0.5129,
+        "p95Ms": 7.8865,
+        "p99Ms": 9.9665
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "NET_IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3014.6375,
+      "pssBeforeKb": 97595,
+      "pssAfterKb": 98186,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 393216,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2259.30136,
+          "p50Ms": 11.259274,
+          "p95Ms": 22.72734,
+          "p99Ms": 25.763372
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5783.333102,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 323.52936,
+          "p50Ms": 1.761196,
+          "p95Ms": 3.28762,
+          "p99Ms": 5.227692
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.391,
+          "p50Ms": 0.017,
+          "p95Ms": 0.0672,
+          "p99Ms": 0.2253
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 191.628,
+          "p50Ms": 0.6449,
+          "p95Ms": 3.412,
+          "p99Ms": 4.4041
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 26.9627,
+          "p50Ms": 0.1347,
+          "p95Ms": 0.292,
+          "p99Ms": 0.5058
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 28.1714,
+          "p50Ms": 0.1019,
+          "p95Ms": 0.4477,
+          "p99Ms": 0.8631
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 51.778999999999996,
+          "p50Ms": 0.2658,
+          "p95Ms": 0.5223,
+          "p99Ms": 0.859
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 309.5919,
+          "p50Ms": 1.6993,
+          "p95Ms": 2.6673,
+          "p99Ms": 3.2323
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1166.7458,
+          "p50Ms": 5.7112,
+          "p95Ms": 13.698,
+          "p99Ms": 16.5984
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1111.6505,
+          "p50Ms": 5.5783,
+          "p95Ms": 10.7533,
+          "p99Ms": 13.126
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 13.48314606741573,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 26.8139,
+        "p50Ms": 1.0487,
+        "p95Ms": 1.7839,
+        "p99Ms": 2.5964
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 25.005824,
+        "p50Ms": 1.00002,
+        "p95Ms": 1.760775,
+        "p99Ms": 2.377984
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 14.6162,
+        "p50Ms": 0.4216,
+        "p95Ms": 1.0304,
+        "p99Ms": 2.1763
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.2538,
+        "p50Ms": 0.0344,
+        "p95Ms": 0.0601,
+        "p99Ms": 0.3899
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 179.5863,
+        "p50Ms": 0.569,
+        "p95Ms": 3.2228,
+        "p99Ms": 4.3446
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "NET",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3050.7545,
+      "pssBeforeKb": 96377,
+      "pssAfterKb": 95930,
+      "networkCalls": 0,
+      "networkCacheHits": 66,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3472.691896,
+          "p50Ms": 20.760264,
+          "p95Ms": 26.860886,
+          "p99Ms": 54.850512
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5766.6664359999995,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 361.048896,
+          "p50Ms": 1.762436,
+          "p95Ms": 2.5682,
+          "p99Ms": 9.389114
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.5586,
+          "p50Ms": 0.0151,
+          "p95Ms": 0.0412,
+          "p99Ms": 0.0771
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 211.61950000000002,
+          "p50Ms": 0.413,
+          "p95Ms": 3.9978,
+          "p99Ms": 7.7506
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 21.2889,
+          "p50Ms": 0.0996,
+          "p95Ms": 0.224,
+          "p99Ms": 0.4419
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 22.7372,
+          "p50Ms": 0.0739,
+          "p95Ms": 0.3992,
+          "p99Ms": 0.7594
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 38.6719,
+          "p50Ms": 0.2067,
+          "p95Ms": 0.3274,
+          "p99Ms": 0.5486
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 212.7468,
+          "p50Ms": 1.102,
+          "p95Ms": 1.9565,
+          "p99Ms": 2.668
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2265.5974,
+          "p50Ms": 14.6673,
+          "p95Ms": 16.333,
+          "p99Ms": 17.7812
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1042.4136,
+          "p50Ms": 5.0812,
+          "p95Ms": 13.0743,
+          "p99Ms": 23.1396
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 79.21348314606742,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 50.8858,
+        "p50Ms": 2.0278,
+        "p95Ms": 3.1461,
+        "p99Ms": 5.2188
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 47.123094,
+        "p50Ms": 1.971247,
+        "p95Ms": 2.998652,
+        "p99Ms": 3.12879
+      },
+      "network": {
+        "count": 0,
+        "totalMs": 0,
+        "p50Ms": null,
+        "p95Ms": null,
+        "p99Ms": null
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 8.8016,
+        "p50Ms": 0.3327,
+        "p95Ms": 0.6246,
+        "p99Ms": 0.6892
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 1.0212,
+        "p50Ms": 0.0261,
+        "p95Ms": 0.154,
+        "p99Ms": 0.164
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 202.3009,
+        "p50Ms": 0.3547,
+        "p95Ms": 3.8798,
+        "p99Ms": 7.7072
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "IMAGE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3064.996,
+      "pssBeforeKb": 100070,
+      "pssAfterKb": 100700,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 44,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 360448,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 4747.377036,
+          "p50Ms": 22.76863,
+          "p95Ms": 48.32338,
+          "p99Ms": 51.942936
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 7833.33302,
+          "p50Ms": 49.999998,
+          "p95Ms": 66.666664,
+          "p99Ms": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 571.490736,
+          "p50Ms": 1.935526,
+          "p95Ms": 10.109766,
+          "p99Ms": 16.626806
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.4572,
+          "p50Ms": 0.0191,
+          "p95Ms": 0.0438,
+          "p99Ms": 0.2008
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 343.194,
+          "p50Ms": 0.651,
+          "p95Ms": 8.7617,
+          "p99Ms": 19.7301
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 31.7848,
+          "p50Ms": 0.146,
+          "p95Ms": 0.3755,
+          "p99Ms": 0.6243
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 37.9896,
+          "p50Ms": 0.113,
+          "p95Ms": 0.7059,
+          "p99Ms": 2.3249
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 57.2239,
+          "p50Ms": 0.2611,
+          "p95Ms": 0.648,
+          "p99Ms": 2.0595
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 294.9351,
+          "p50Ms": 1.4828,
+          "p95Ms": 2.8543,
+          "p99Ms": 4.3637
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2367.2183,
+          "p50Ms": 14.1126,
+          "p95Ms": 16.8109,
+          "p99Ms": 21.7606
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1695.6605,
+          "p50Ms": 6.6301,
+          "p95Ms": 24.0323,
+          "p99Ms": 27.3915
+        }
+      },
+      "deadlineExceededPercent": 3.3707865168539324,
+      "over16_67Percent": 89.32584269662921,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 165.4405,
+        "p50Ms": 6.6513,
+        "p95Ms": 14.91,
+        "p99Ms": 17.8952
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 69.738842,
+        "p50Ms": 2.826784,
+        "p95Ms": 5.847495,
+        "p99Ms": 6.16501
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 125.8685,
+        "p50Ms": 1.3954,
+        "p95Ms": 4.6202,
+        "p99Ms": 9.2515
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 15.5026,
+        "p50Ms": 0.4059,
+        "p95Ms": 2.1933,
+        "p99Ms": 2.6094
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.9637,
+        "p50Ms": 0.0332,
+        "p95Ms": 0.0659,
+        "p99Ms": 0.0902
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 328.8621,
+        "p50Ms": 0.5721,
+        "p95Ms": 8.6785,
+        "p99Ms": 19.6083
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "TEXT",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3008.4902,
+      "pssBeforeKb": 96008,
+      "pssAfterKb": 96700,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 0,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 393216,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3598.201566,
+          "p50Ms": 20.613706,
+          "p95Ms": 27.247304,
+          "p99Ms": 29.218342
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5583.33311,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 256.901166,
+          "p50Ms": 1.28976,
+          "p95Ms": 2.57362,
+          "p99Ms": 3.221638
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.631,
+          "p50Ms": 0.0153,
+          "p95Ms": 0.0388,
+          "p99Ms": 0.0825
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 218.755,
+          "p50Ms": 0.418,
+          "p95Ms": 6.4742,
+          "p99Ms": 8.929
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 21.3953,
+          "p50Ms": 0.0976,
+          "p95Ms": 0.2244,
+          "p99Ms": 0.3658
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 20.6492,
+          "p50Ms": 0.0719,
+          "p95Ms": 0.3632,
+          "p99Ms": 0.7223
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 37.525,
+          "p50Ms": 0.1961,
+          "p95Ms": 0.3732,
+          "p99Ms": 0.623
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 209.9026,
+          "p50Ms": 1.1058,
+          "p95Ms": 1.7756,
+          "p99Ms": 2.3906
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2417.0993,
+          "p50Ms": 14.8471,
+          "p95Ms": 16.3158,
+          "p99Ms": 17.1971
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1155.6572,
+          "p50Ms": 5.0915,
+          "p95Ms": 21.2695,
+          "p99Ms": 24.0316
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 89.32584269662921,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 119.851,
+        "p50Ms": 5.1006,
+        "p95Ms": 8.2435,
+        "p99Ms": 8.9398
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 51.428858,
+        "p50Ms": 2.342467,
+        "p95Ms": 2.871036,
+        "p99Ms": 2.940347
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 96.6322,
+        "p50Ms": 1.2913,
+        "p95Ms": 3.2908,
+        "p99Ms": 4.3638
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 0.8613,
+        "p50Ms": 0.0315,
+        "p95Ms": 0.0541,
+        "p99Ms": 0.0698
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.8201,
+        "p50Ms": 0.0304,
+        "p95Ms": 0.0523,
+        "p99Ms": 0.0579
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 206.3594,
+        "p50Ms": 0.3508,
+        "p95Ms": 6.3593,
+        "p99Ms": 8.8823
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "MEASURE",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3020.0463,
+      "pssBeforeKb": 96708,
+      "pssAfterKb": 97432,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 25,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 2304.497016,
+          "p50Ms": 10.358162,
+          "p95Ms": 21.178054,
+          "p99Ms": 26.752898
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5566.6664439999995,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 298.899016,
+          "p50Ms": 1.579078,
+          "p95Ms": 2.867908,
+          "p99Ms": 4.875328
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 4.0482,
+          "p50Ms": 0.0154,
+          "p95Ms": 0.0435,
+          "p99Ms": 0.1819
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 214.292,
+          "p50Ms": 0.4047,
+          "p95Ms": 6.6291,
+          "p99Ms": 7.697
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 21.0399,
+          "p50Ms": 0.0955,
+          "p95Ms": 0.2185,
+          "p99Ms": 0.3246
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 21.2539,
+          "p50Ms": 0.0756,
+          "p95Ms": 0.372,
+          "p99Ms": 0.6584
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 44.2684,
+          "p50Ms": 0.2346,
+          "p95Ms": 0.4284,
+          "p99Ms": 0.6744
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 250.409,
+          "p50Ms": 1.3457,
+          "p95Ms": 2.1275,
+          "p99Ms": 2.5359
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 1187.0263,
+          "p50Ms": 5.1653,
+          "p95Ms": 15.538,
+          "p99Ms": 17.0398
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1062.0634,
+          "p50Ms": 4.9601,
+          "p95Ms": 13.7094,
+          "p99Ms": 21.9817
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 26.96629213483146,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 117.2574,
+        "p50Ms": 5.3785,
+        "p95Ms": 6.5365,
+        "p99Ms": 7.2864
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 58.989337,
+        "p50Ms": 2.758487,
+        "p95Ms": 3.153527,
+        "p99Ms": 3.876251
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 80.9596,
+        "p50Ms": 1.1427,
+        "p95Ms": 2.33,
+        "p99Ms": 3.3786
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 0.4446,
+        "p50Ms": 0.0123,
+        "p95Ms": 0.0259,
+        "p99Ms": 0.1167
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.4078,
+        "p50Ms": 0.0133,
+        "p95Ms": 0.023,
+        "p99Ms": 0.0785
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 203.7903,
+        "p50Ms": 0.3513,
+        "p95Ms": 6.5397,
+        "p99Ms": 7.6509
+      }
+    },
+    {
+      "batch": 5,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "elapsedMs": 3019.1042,
+      "pssBeforeKb": 96578,
+      "pssAfterKb": 96342,
+      "networkCalls": 66,
+      "networkCacheHits": 0,
+      "imageCalls": 44,
+      "imageReplays": 0,
+      "textGroups": 22,
+      "measureCalls": 25,
+      "measureBypasses": 0,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "stages": {
+        "TOTAL": {
+          "count": 178,
+          "totalMs": 3267.64847,
+          "p50Ms": 20.74536,
+          "p95Ms": 27.075192,
+          "p99Ms": 31.47568
+        },
+        "DEADLINE": {
+          "count": 178,
+          "totalMs": 5716.666438,
+          "p50Ms": 33.333332,
+          "p95Ms": 33.333332,
+          "p99Ms": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "count": 178,
+          "totalMs": 302.04487,
+          "p50Ms": 1.644992,
+          "p95Ms": 2.552136,
+          "p99Ms": 2.787382
+        },
+        "INPUT": {
+          "count": 178,
+          "totalMs": 3.7051,
+          "p50Ms": 0.0161,
+          "p95Ms": 0.0373,
+          "p99Ms": 0.0671
+        },
+        "ANIMATION": {
+          "count": 178,
+          "totalMs": 233.4513,
+          "p50Ms": 0.4373,
+          "p95Ms": 7.2657,
+          "p99Ms": 7.9964
+        },
+        "LAYOUT_MEASURE": {
+          "count": 178,
+          "totalMs": 23.095,
+          "p50Ms": 0.1007,
+          "p95Ms": 0.2759,
+          "p99Ms": 0.4889
+        },
+        "DRAW": {
+          "count": 178,
+          "totalMs": 20.6099,
+          "p50Ms": 0.074,
+          "p95Ms": 0.3097,
+          "p99Ms": 0.5518
+        },
+        "SYNC": {
+          "count": 178,
+          "totalMs": 42.7448,
+          "p50Ms": 0.2179,
+          "p95Ms": 0.374,
+          "p99Ms": 0.6088
+        },
+        "COMMAND_ISSUE": {
+          "count": 178,
+          "totalMs": 230.2656,
+          "p50Ms": 1.1851,
+          "p95Ms": 2.0131,
+          "p99Ms": 2.4683
+        },
+        "SWAP_BUFFERS": {
+          "count": 178,
+          "totalMs": 2044.7789,
+          "p50Ms": 14.0973,
+          "p95Ms": 16.5004,
+          "p99Ms": 17.6112
+        },
+        "GPU": {
+          "count": 178,
+          "totalMs": 1123.1306,
+          "p50Ms": 5.1334,
+          "p95Ms": 16.8216,
+          "p99Ms": 25.3537
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 71.91011235955057,
+      "bindWall": {
+        "count": 22,
+        "totalMs": 129.4866,
+        "p50Ms": 5.8825,
+        "p95Ms": 6.6643,
+        "p99Ms": 6.7921
+      },
+      "bindCpu": {
+        "count": 22,
+        "totalMs": 67.987243,
+        "p50Ms": 3.116641,
+        "p95Ms": 3.623168,
+        "p99Ms": 4.133986
+      },
+      "network": {
+        "count": 66,
+        "totalMs": 89.626,
+        "p50Ms": 1.2037,
+        "p95Ms": 2.3452,
+        "p99Ms": 2.8228
+      },
+      "measure": {
+        "count": 25,
+        "totalMs": 7.3718,
+        "p50Ms": 0.2563,
+        "p95Ms": 0.6156,
+        "p99Ms": 0.6215
+      },
+      "layout": {
+        "count": 25,
+        "totalMs": 0.6565,
+        "p50Ms": 0.0242,
+        "p95Ms": 0.0451,
+        "p99Ms": 0.0492
+      },
+      "scroll": {
+        "count": 180,
+        "totalMs": 223.2134,
+        "p50Ms": 0.3758,
+        "p95Ms": 7.1896,
+        "p99Ms": 7.9362
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "batch": 1,
+      "metrics": {
+        "frameP95": {
+          "baseStart": 35.157764,
+          "baseEnd": 31.020766,
+          "reference": 33.089265,
+          "driftPercent": -12.502538209899804,
+          "deltasPercent": {
+            "NET": 8.118974537512402,
+            "IMAGE": -8.268050076059396,
+            "TEXT": -11.961882501772092,
+            "MEASURE": -17.261232608219,
+            "NET_IMAGE": -51.05160540737306
+          }
+        },
+        "bindP95": {
+          "baseStart": 11.8076,
+          "baseEnd": 10.2635,
+          "reference": 11.03555,
+          "driftPercent": -13.99205295612815,
+          "deltasPercent": {
+            "NET": -53.67154333041852,
+            "IMAGE": -12.664072021784145,
+            "TEXT": -27.356588479957956,
+            "MEASURE": -34.25248401756142,
+            "NET_IMAGE": -82.54459451499925
+          }
+        },
+        "scrollP95": {
+          "baseStart": 9.1766,
+          "baseEnd": 10.1082,
+          "reference": 9.6424,
+          "driftPercent": 9.66149506346967,
+          "deltasPercent": {
+            "NET": -41.09142951962167,
+            "IMAGE": -13.157512652451675,
+            "TEXT": -18.65821787106945,
+            "MEASURE": -23.935949556127113,
+            "NET_IMAGE": -67.78810254708372
+          }
+        },
+        "bindCpuP95": {
+          "baseStart": 7.184188,
+          "baseEnd": 4.757921,
+          "reference": 5.971054499999999,
+          "driftPercent": -40.633810996030945,
+          "deltasPercent": {
+            "NET": -31.908861324243475,
+            "IMAGE": -33.20712447022548,
+            "TEXT": -30.16910162183244,
+            "MEASURE": -35.898860075720286,
+            "NET_IMAGE": -68.81647956822367
+          }
+        }
+      }
+    },
+    {
+      "batch": 2,
+      "metrics": {
+        "frameP95": {
+          "baseStart": 57.542752,
+          "baseEnd": 27.760158,
+          "reference": 42.651455,
+          "driftPercent": -69.82784995259833,
+          "deltasPercent": {
+            "NET": -45.009397686432976,
+            "IMAGE": 20.96311368510173,
+            "TEXT": -18.67435237555202,
+            "MEASURE": -35.6269932643564,
+            "NET_IMAGE": -57.68433222266391
+          }
+        },
+        "bindP95": {
+          "baseStart": 18.2076,
+          "baseEnd": 7.1385,
+          "reference": 12.67305,
+          "driftPercent": -87.34361499402274,
+          "deltasPercent": {
+            "NET": -70.75526412347462,
+            "IMAGE": 53.89902194025904,
+            "TEXT": -26.31371295781205,
+            "MEASURE": -17.655970741060756,
+            "NET_IMAGE": -82.51091883958479
+          }
+        },
+        "scrollP95": {
+          "baseStart": 11.2847,
+          "baseEnd": 7.5276,
+          "reference": 9.40615,
+          "driftPercent": -39.94301600548579,
+          "deltasPercent": {
+            "NET": -51.800683595307326,
+            "IMAGE": 30.730426369981334,
+            "TEXT": -10.03120298953345,
+            "MEASURE": -20.224533948533676,
+            "NET_IMAGE": -60.55134140960967
+          }
+        },
+        "bindCpuP95": {
+          "baseStart": 5.99375,
+          "baseEnd": 3.986938,
+          "reference": 4.990344,
+          "driftPercent": -40.21390108577686,
+          "deltasPercent": {
+            "NET": -29.770893549623032,
+            "IMAGE": 58.57902781852311,
+            "TEXT": -10.681928941171204,
+            "MEASURE": -6.728474029044906,
+            "NET_IMAGE": -58.51151744248493
+          }
+        }
+      }
+    },
+    {
+      "batch": 3,
+      "metrics": {
+        "frameP95": {
+          "baseStart": 34.253062,
+          "baseEnd": 35.349018,
+          "reference": 34.80104,
+          "driftPercent": 3.149204736410179,
+          "deltasPercent": {
+            "NET": -35.880801263410525,
+            "IMAGE": 49.40240866364913,
+            "TEXT": -15.19610333484287,
+            "MEASURE": -36.39354456073727,
+            "NET_IMAGE": -48.39793293533757
+          }
+        },
+        "bindP95": {
+          "baseStart": 36.0209,
+          "baseEnd": 10.7621,
+          "reference": 23.3915,
+          "driftPercent": -107.98281427014085,
+          "deltasPercent": {
+            "NET": -82.5594767330013,
+            "IMAGE": -51.89021653164612,
+            "TEXT": -63.76718038603766,
+            "MEASURE": -60.63185345103991,
+            "NET_IMAGE": -89.13237714554431
+          }
+        },
+        "scrollP95": {
+          "baseStart": 8.441,
+          "baseEnd": 9.5493,
+          "reference": 8.99515,
+          "driftPercent": 12.321084139786437,
+          "deltasPercent": {
+            "NET": -48.09425079070388,
+            "IMAGE": 16.418292079620667,
+            "TEXT": -16.792938416813506,
+            "MEASURE": -9.813621785073078,
+            "NET_IMAGE": -59.33030577589034
+          }
+        },
+        "bindCpuP95": {
+          "baseStart": 5.647138,
+          "baseEnd": 5.201527,
+          "reference": 5.4243325,
+          "driftPercent": -8.215038440213618,
+          "deltasPercent": {
+            "NET": -36.257834489312735,
+            "IMAGE": -1.8389267250855434,
+            "TEXT": -32.179729026566875,
+            "MEASURE": -11.115920714668592,
+            "NET_IMAGE": -60.20266088039404
+          }
+        }
+      }
+    },
+    {
+      "batch": 4,
+      "metrics": {
+        "frameP95": {
+          "baseStart": 35.096264,
+          "baseEnd": 30.316566,
+          "reference": 32.706415,
+          "driftPercent": -14.613946530061446,
+          "deltasPercent": {
+            "NET": -4.571344795814525,
+            "IMAGE": -8.9304345951704,
+            "TEXT": 0.6544006733847141,
+            "MEASURE": -4.8607497948032545,
+            "NET_IMAGE": -58.38300223365967
+          }
+        },
+        "bindP95": {
+          "baseStart": 9.9749,
+          "baseEnd": 9.5055,
+          "reference": 9.7402,
+          "driftPercent": -4.819202891111068,
+          "deltasPercent": {
+            "NET": -45.38305168271699,
+            "IMAGE": -12.61986406849963,
+            "TEXT": 43.25270528325906,
+            "MEASURE": -3.1929529167778914,
+            "NET_IMAGE": -81.97470277817705
+          }
+        },
+        "scrollP95": {
+          "baseStart": 9.4834,
+          "baseEnd": 9.4911,
+          "reference": 9.48725,
+          "driftPercent": 0.08116155893435736,
+          "deltasPercent": {
+            "NET": -38.296134285488414,
+            "IMAGE": -5.188542517589401,
+            "TEXT": -22.510738095865502,
+            "MEASURE": 0.27879522517062494,
+            "NET_IMAGE": -67.55645735065482
+          }
+        },
+        "bindCpuP95": {
+          "baseStart": 4.787487,
+          "baseEnd": 5.096633,
+          "reference": 4.94206,
+          "driftPercent": 6.255407664010558,
+          "deltasPercent": {
+            "NET": -17.036620356693355,
+            "IMAGE": -22.650433220155154,
+            "TEXT": 4.71341910053702,
+            "MEASURE": 19.618903857905412,
+            "NET_IMAGE": -65.85442103090614
+          }
+        }
+      }
+    },
+    {
+      "batch": 5,
+      "metrics": {
+        "frameP95": {
+          "baseStart": 28.308616,
+          "baseEnd": 27.075192,
+          "reference": 27.691904,
+          "driftPercent": -4.454096041933409,
+          "deltasPercent": {
+            "NET": -3.000942080400104,
+            "IMAGE": 74.50363831970527,
+            "TEXT": -1.605523404963416,
+            "MEASURE": -23.5225790180408,
+            "NET_IMAGE": -17.927853570487606
+          }
+        },
+        "bindP95": {
+          "baseStart": 7.5466,
+          "baseEnd": 6.6643,
+          "reference": 7.105449999999999,
+          "driftPercent": -12.417229028421845,
+          "deltasPercent": {
+            "NET": -55.72271988403268,
+            "IMAGE": 109.83892645785983,
+            "TEXT": 16.01657882329761,
+            "MEASURE": -8.007233883849707,
+            "NET_IMAGE": -74.89391945619208
+          }
+        },
+        "scrollP95": {
+          "baseStart": 7.8865,
+          "baseEnd": 7.1896,
+          "reference": 7.53805,
+          "driftPercent": -9.245096543535787,
+          "deltasPercent": {
+            "NET": -48.530455489151706,
+            "IMAGE": 15.129244300581712,
+            "TEXT": -15.637333262581166,
+            "MEASURE": -13.24414138935136,
+            "NET_IMAGE": -57.246237422144986
+          }
+        },
+        "bindCpuP95": {
+          "baseStart": 4.07951,
+          "baseEnd": 3.623168,
+          "reference": 3.8513390000000003,
+          "driftPercent": -11.848917999687893,
+          "deltasPercent": {
+            "NET": -22.140014161308585,
+            "IMAGE": 51.83018165889837,
+            "TEXT": -25.453563033531978,
+            "MEASURE": -18.11868547536325,
+            "NET_IMAGE": -54.28148495886755
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "NET": {
+      "frameP95": {
+        "medianDeltaPercent": -4.571344795814525,
+        "improvedBatches": 4,
+        "allDeltasPercent": [
+          8.118974537512402,
+          -45.009397686432976,
+          -35.880801263410525,
+          -4.571344795814525,
+          -3.000942080400104
+        ]
+      },
+      "bindP95": {
+        "medianDeltaPercent": -55.72271988403268,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -53.67154333041852,
+          -70.75526412347462,
+          -82.5594767330013,
+          -45.38305168271699,
+          -55.72271988403268
+        ]
+      },
+      "scrollP95": {
+        "medianDeltaPercent": -48.09425079070388,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -41.09142951962167,
+          -51.800683595307326,
+          -48.09425079070388,
+          -38.296134285488414,
+          -48.530455489151706
+        ]
+      },
+      "bindCpuP95": {
+        "medianDeltaPercent": -29.770893549623032,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -31.908861324243475,
+          -29.770893549623032,
+          -36.257834489312735,
+          -17.036620356693355,
+          -22.140014161308585
+        ]
+      }
+    },
+    "IMAGE": {
+      "frameP95": {
+        "medianDeltaPercent": 20.96311368510173,
+        "improvedBatches": 2,
+        "allDeltasPercent": [
+          -8.268050076059396,
+          20.96311368510173,
+          49.40240866364913,
+          -8.9304345951704,
+          74.50363831970527
+        ]
+      },
+      "bindP95": {
+        "medianDeltaPercent": -12.61986406849963,
+        "improvedBatches": 3,
+        "allDeltasPercent": [
+          -12.664072021784145,
+          53.89902194025904,
+          -51.89021653164612,
+          -12.61986406849963,
+          109.83892645785983
+        ]
+      },
+      "scrollP95": {
+        "medianDeltaPercent": 15.129244300581712,
+        "improvedBatches": 2,
+        "allDeltasPercent": [
+          -13.157512652451675,
+          30.730426369981334,
+          16.418292079620667,
+          -5.188542517589401,
+          15.129244300581712
+        ]
+      },
+      "bindCpuP95": {
+        "medianDeltaPercent": -1.8389267250855434,
+        "improvedBatches": 3,
+        "allDeltasPercent": [
+          -33.20712447022548,
+          58.57902781852311,
+          -1.8389267250855434,
+          -22.650433220155154,
+          51.83018165889837
+        ]
+      }
+    },
+    "TEXT": {
+      "frameP95": {
+        "medianDeltaPercent": -11.961882501772092,
+        "improvedBatches": 4,
+        "allDeltasPercent": [
+          -11.961882501772092,
+          -18.67435237555202,
+          -15.19610333484287,
+          0.6544006733847141,
+          -1.605523404963416
+        ]
+      },
+      "bindP95": {
+        "medianDeltaPercent": -26.31371295781205,
+        "improvedBatches": 3,
+        "allDeltasPercent": [
+          -27.356588479957956,
+          -26.31371295781205,
+          -63.76718038603766,
+          43.25270528325906,
+          16.01657882329761
+        ]
+      },
+      "scrollP95": {
+        "medianDeltaPercent": -16.792938416813506,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -18.65821787106945,
+          -10.03120298953345,
+          -16.792938416813506,
+          -22.510738095865502,
+          -15.637333262581166
+        ]
+      },
+      "bindCpuP95": {
+        "medianDeltaPercent": -25.453563033531978,
+        "improvedBatches": 4,
+        "allDeltasPercent": [
+          -30.16910162183244,
+          -10.681928941171204,
+          -32.179729026566875,
+          4.71341910053702,
+          -25.453563033531978
+        ]
+      }
+    },
+    "MEASURE": {
+      "frameP95": {
+        "medianDeltaPercent": -23.5225790180408,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -17.261232608219,
+          -35.6269932643564,
+          -36.39354456073727,
+          -4.8607497948032545,
+          -23.5225790180408
+        ]
+      },
+      "bindP95": {
+        "medianDeltaPercent": -17.655970741060756,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -34.25248401756142,
+          -17.655970741060756,
+          -60.63185345103991,
+          -3.1929529167778914,
+          -8.007233883849707
+        ]
+      },
+      "scrollP95": {
+        "medianDeltaPercent": -13.24414138935136,
+        "improvedBatches": 4,
+        "allDeltasPercent": [
+          -23.935949556127113,
+          -20.224533948533676,
+          -9.813621785073078,
+          0.27879522517062494,
+          -13.24414138935136
+        ]
+      },
+      "bindCpuP95": {
+        "medianDeltaPercent": -11.115920714668592,
+        "improvedBatches": 4,
+        "allDeltasPercent": [
+          -35.898860075720286,
+          -6.728474029044906,
+          -11.115920714668592,
+          19.618903857905412,
+          -18.11868547536325
+        ]
+      }
+    },
+    "NET_IMAGE": {
+      "frameP95": {
+        "medianDeltaPercent": -51.05160540737306,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -51.05160540737306,
+          -57.68433222266391,
+          -48.39793293533757,
+          -58.38300223365967,
+          -17.927853570487606
+        ]
+      },
+      "bindP95": {
+        "medianDeltaPercent": -82.51091883958479,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -82.54459451499925,
+          -82.51091883958479,
+          -89.13237714554431,
+          -81.97470277817705,
+          -74.89391945619208
+        ]
+      },
+      "scrollP95": {
+        "medianDeltaPercent": -60.55134140960967,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -67.78810254708372,
+          -60.55134140960967,
+          -59.33030577589034,
+          -67.55645735065482,
+          -57.246237422144986
+        ]
+      },
+      "bindCpuP95": {
+        "medianDeltaPercent": -60.20266088039404,
+        "improvedBatches": 5,
+        "allDeltasPercent": [
+          -68.81647956822367,
+          -58.51151744248493,
+          -60.20266088039404,
+          -65.85442103090614,
+          -54.28148495886755
+        ]
+      }
+    }
+  },
+  "netImageVersusNet": [
+    {
+      "batch": 1,
+      "bindP95DeltaPercent": -62.32249735946485,
+      "frameP95DeltaPercent": -54.72728556480707
+    },
+    {
+      "batch": 2,
+      "bindP95DeltaPercent": -40.19750688036263,
+      "frameP95DeltaPercent": -23.049273881300692
+    },
+    {
+      "batch": 3,
+      "bindP95DeltaPercent": -37.687518384155304,
+      "frameP95DeltaPercent": -19.521659531880854
+    },
+    {
+      "batch": 4,
+      "bindP95DeltaPercent": -66.99687958193917,
+      "frameP95DeltaPercent": -56.3894118833658
+    },
+    {
+      "batch": 5,
+      "bindP95DeltaPercent": -43.2980515558946,
+      "frameP95DeltaPercent": -15.388718004313029
+    }
+  ],
+  "totalFrames": 6230
+}

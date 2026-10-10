@@ -1,0 +1,27 @@
+{
+  "avd": "RecyclerView_Perf_20261007",
+  "adbPort": 5041,
+  "serial": "emulator-5580",
+  "conditioning": "force-stop com.google.android.apps.wellbeing on dedicated AVD",
+  "apks": [
+    {
+      "path": ".runtime\\recyclerview-20261007\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "133021fab2e80008c0e26b7df330212cf51e797f3ea0fe954b935feda6a3c19a",
+      "bytes": 238384371
+    },
+    {
+      "path": ".runtime\\recyclerview-20261007\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "sha256": "93421a6401338763154d735cf7a8f188b39e88ebc836c0b4ec2abd290b66f384",
+      "bytes": 607064
+    }
+  ],
+  "testSha256": "b90f580c3846ea1da9af3f6933b8c3477cf2c1fbdc7516d4ab0ec44ecf9cfff3",
+  "batches": [
+    {
+      "batch": 1,
+      "exit": 0,
+      "passed": false,
+      "elapsedSeconds": 13.219709634780884
+    }
+  ]
+}
