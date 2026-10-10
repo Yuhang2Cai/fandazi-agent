@@ -100,6 +100,11 @@ class ConversationStore:
             all_events=[ConversationEvent.model_validate(row["event"]) for row in existing]+new
             snapshot=self._project(scope,version+1,all_events)
             connection.execute(insert(self.snapshots).values(scope_key=scope.key,version=version+1,snapshot=snapshot.model_dump(mode="json")))
+            # 版本快照与当前实体索引一起提交，列表大正文后续省略仍能定位公开对象出处。
+            connection.execute(delete(self.entities).where(self.entities.c.scope_key==scope.key))
+            if snapshot.entities:
+                connection.execute(insert(self.entities),[dict(scope_key=scope.key,entity_key=row["entity_key"],
+                    version=version+1,fact=row) for row in snapshot.entities])
             return AppendResult(status="accepted",version=version+1)
 
     def _ensure_scope(self,connection,scope):
@@ -114,7 +119,8 @@ class ConversationStore:
         ordered=tuple(sorted(events,key=lambda row:(row.turn_seq,row.event_seq,row.source_id)))
         turns={row.turn_seq for row in ordered if row.kind=="user"}
         gap=any(row.kind=="source_gap" for row in ordered) or bool(turns and turns!=set(range(1,max(turns)+1)))
-        return ContextSnapshot(scope=scope,version=version,events=ordered,source_gap=gap)
+        from conversation.projection import project_facts
+        return project_facts(ContextSnapshot(scope=scope,version=version,events=ordered,source_gap=gap))
 
     def load_snapshot(self,scope,version=None):
         """读取精确工作版本；未知版本拒绝，空会话返回版本 0，不拼入未来事件。"""

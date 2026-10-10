@@ -1,0 +1,12 @@
+{
+  "baseline": "767d9e26bbfd94ab3cce18acd7643d3908124532",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc03",
+  "files": {
+    "conversation/facts.py": "fbe4d4363a2372aa85a609172b63882adc71acc54a0e09d4bcc011eda9b4e3ce",
+    "conversation/projection.py": "0aea1ad29b187518d16a7755365ce7eef76f30dffbce71ea72e55bd49f3ad655",
+    "conversation/store.py": "31e8b5a26cab87393048c4819d91bc9feb2709488eccf9ce52ef7f4130c21887",
+    "service/engine.py": "0d6381bde598dc39ee0e8db36bad92dae5381caf039198de053491684b888225",
+    "service/providers.py": "a2e130f5be2e92779f1e5866a00909047bb76a95804abc1b2f8b9327f9f3eadc",
+    "tests/test_conversation_facts.py": "19a76534a167712cd39a7910f2a87aa3476a3438db05939346f1761e4321cb9c"
+  }
+}

@@ -1,0 +1,54 @@
+"""事件事实投影：按可信输入顺序重放，只追加纠正关系，保留原文和未解析候选。
+
+此模块是纯本地转换，可在工作版本事务内执行；不调用模型、工具或长期偏好写入。
+"""
+import copy
+from conversation.facts import validate_candidate
+
+
+def project_facts(snapshot):
+    """从原始事件重建四类必要事实；晚到旧轮不覆盖新轮，助手自由文本不能造对象或停点。"""
+    entities={};constraints=[];corrections=[];pending={};queries={};presentations=[]
+    ordered=sorted(snapshot.events,key=lambda row:(row.turn_seq,row.event_seq,row.source_id))
+    for event in ordered:
+        source_ref=event.source_id+":"+str(event.event_seq)
+        body=event.body
+        if event.kind=="user":queries[event.source_id]=body.get("text","")
+        elif event.kind=="tool_result" and body.get("validated") is True:
+            # 对象注册只接受统一工具结果转换器产生的受控公开项，不解析助手文本中的 JSON。
+            for row in body.get("objects",[]):
+                if row.get("provenance")!="backend_verified" or not row.get("resource_id"):continue
+                key=row["entity_key"]
+                previous=entities.get(key,{})
+                entities[key]={**copy.deepcopy(row),"source_refs":list(dict.fromkeys(previous.get("source_refs",[])+row["source_refs"]))}
+        elif event.kind in {"constraint","correction"}:
+            # 原句来自该来源实际用户事件；候选不能自行上传另一份“原文”绕过 span 核验。
+            query=queries.get(event.source_id,"")
+            goal_refs=tuple(goal["goal_id"] for item in pending.values() for goal in item.get("goals",[]))
+            user_ref=event.source_id+":0"
+            fact=validate_candidate(query,body.get("candidate",{}),user_ref,tuple(constraints),goal_refs,tuple(entities.values()))
+            if fact["status"]=="active" and fact.get("supersedes"):
+                for prior in constraints:
+                    if prior["fact_id"]==fact["supersedes"]:prior["status"]="superseded"
+                for prior in corrections:
+                    if prior["fact_id"]==fact["supersedes"]:prior["status"]="superseded"
+            if fact["status"]=="active" and fact.get("invalidates_confirmation"):
+                for run_id,checkpoint in pending.items():
+                    matches_goal=fact.get("goal_ref") is None or any(goal["goal_id"]==fact["goal_ref"] for goal in checkpoint.get("goals",[]))
+                    if run_id==event.run_id and matches_goal and checkpoint.get("phase")=="waiting_confirmation":
+                        # 这里只记录必须重确认，绝不生成新的确认或复制私有 prepared 凭证。
+                        checkpoint["confirmation_invalidated_by"]=source_ref
+            if event.kind=="correction":corrections.append(copy.deepcopy(fact))
+            if fact["status"]=="active" and fact.get("operation")=="remove":
+                # 撤销事件本身保留为纠正证据，但不能继续作为正向生效限制参与筛选。
+                fact["status"]="removed"
+            constraints.append(fact)
+        elif event.kind=="pending":
+            # 只有实际检查点事件可产生未完成事项，保留最后输入停点而不是最后模型完成时间。
+            incoming=copy.deepcopy(body);previous=pending.get(event.run_id,{})
+            if previous.get("confirmation_invalidated_by") and previous.get("action_version")==incoming.get("action_version"):
+                incoming["confirmation_invalidated_by"]=previous["confirmation_invalidated_by"]
+            pending[event.run_id]=incoming
+        elif event.kind=="presentation":presentations.append(copy.deepcopy(body))
+    return snapshot.model_copy(update=dict(entities=tuple(entities.values()),constraints=tuple(constraints),
+        corrections=tuple(corrections),pending=tuple(pending.values()),presentations=tuple(presentations)))

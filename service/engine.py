@@ -2,6 +2,7 @@
 
 import asyncio
 import copy
+import logging
 from weakref import WeakValueDictionary
 from datetime import datetime, timezone
 
@@ -14,6 +15,7 @@ from service.models import Slots, ToolFailure
 
 # 标准解析器支持 Java Instant 纳秒格式；Python 3.10 的 fromisoformat 仅支持部分小数精度。
 _CONFIRMATION_TIME = TypeAdapter(datetime)
+_CONTEXT_LOG = logging.getLogger(__name__)
 
 
 class RunEngine:
@@ -34,6 +36,52 @@ class RunEngine:
         """先在事件循环复制完整检查点再交线程落库，避免并行读节点在复制期间修改同一字典。"""
         snapshot = copy.deepcopy(state)
         await asyncio.to_thread(self.store.save, snapshot)
+        if self.conversation_store is not None and state.get("conversationSource"):
+            from conversation.facts import public_pending
+            # 私有检查点先成功保存，再投影公开停点；会话记录故障不抹掉已有写入不明检查点。
+            await self._record_context(state,"pending",public_pending(state,"checkpoint:"+state["runId"]))
+
+    @staticmethod
+    def _bind_conversation_source(state,request):
+        """仅绑定 2.1 已校验来源；2.0 不猜 epoch、输入顺序或自动获得列表绑定能力。"""
+        if request.schema_version=="2.1" and request.context.get("conversationSource"):
+            state["conversationSource"]=copy.deepcopy(request.context["conversationSource"])
+            state["conversationTraceId"]=request.trace_id
+            state["contextPolicyVersion"]="context-intent13-r1"
+
+    async def _record_context(self,state,kind,body):
+        """按会话 CAS 记录公开事实，有限重试不持模型锁；故障记录可定位类型，不宣称采集完整。
+
+        公开记录是派生历史，原业务检查点仍是恢复依据。本函数不发业务工具、不创建
+        身份或授权；同一轮多个 DAG 结果通过 CAS 分配轮内序号，不能最后写入覆盖。
+        """
+        source=state.get("conversationSource")
+        if self.conversation_store is None or not source:return
+        from conversation.models import ConversationScope,ConversationEvent
+        try:
+            scope=ConversationScope(user_id=state["userId"],session_id=state["sessionId"],epoch=source["conversationEpoch"])
+            for _ in range(3):
+                snapshot=await asyncio.to_thread(self.conversation_store.load_snapshot,scope)
+                # 用户原文的稳定序号固定为 0；工具/停点按已提交来源内序号分配，重试只改变 CAS 版本。
+                seq=0 if kind=="user" else 1+max((event.event_seq for event in snapshot.events
+                    if event.source_id==source["sourceMessageId"]),default=0)
+                public_body=copy.deepcopy(body)
+                if kind in {"tool_result","pending"}:
+                    # 派生事实必须能反查已保存事件；工具调用定位与账本来源分别记录，不混用占位引用。
+                    event_ref=source["sourceMessageId"]+":"+str(seq)
+                    if kind=="tool_result":public_body["tool_call_refs"]=public_body.get("source_refs",[])
+                    public_body["source_refs"]=[event_ref]
+                    for entity in public_body.get("objects",[]) if kind=="tool_result" else []:
+                        entity["source_refs"]=[event_ref]
+                event=ConversationEvent(source_id=source["sourceMessageId"],turn_seq=source["turnSequence"],event_seq=seq,
+                    run_id=state["runId"],trace_id=state["conversationTraceId"],kind=kind,body=public_body)
+                result=await asyncio.to_thread(self.conversation_store.append_events,scope,(event,),snapshot.version)
+                if result.status in {"accepted","duplicate"}:return
+                if result.reason!="stale_version":break
+            _CONTEXT_LOG.warning("会话记录未提交 runId=%s kind=%s reason=%s",state["runId"],kind,result.reason)
+        except Exception as error:
+            # 不打印正文和 prepared；后续视图不得把缺失来源伪装成完整历史或已验证对象。
+            _CONTEXT_LOG.warning("会话记录故障 runId=%s kind=%s type=%s",state["runId"],kind,type(error).__name__)
 
     async def authorize(self, request):
         """在开始输出候选前复核已存任务归属，跨用户或会话请求直接拒绝。"""
@@ -53,6 +101,12 @@ class RunEngine:
         async with lock:
             await self.authorize(request)
             state = await asyncio.to_thread(self.store.load, request.run_id)
+            context_identity=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id)
+            self._bind_conversation_source(context_identity,request)
+            await self._record_context(context_identity,"user",{"text":request.query})
+            if context_identity.get("conversationSource",{}).get("historyRecorded") is False:
+                await self._record_context(context_identity,"source_gap",{"reason":"spring_history_not_recorded"})
+            if state is not None:self._bind_conversation_source(state,request)
             await emit("run_started", {})
             try:
                 if state is None:
@@ -64,6 +118,7 @@ class RunEngine:
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
                                  intent=decision.intent, intentSchemaVersion="2.0", contextProtocolVersion=request.schema_version,
                                  phase="initial", slots={}, status="running")
+                    self._bind_conversation_source(state,request)
                     # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
                     # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
                     if self.memory is not None and not request.context.get("comparisonDeals"):
@@ -194,6 +249,15 @@ class RunEngine:
             raise
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="succeeded"))
         state.pop("inFlightWrite", None)
+        if self.conversation_store is not None and state.get("conversationSource"):
+            from conversation.facts import public_tool_result
+            try:
+                # 仍使用完整真实响应校验，再去除准备/支付凭证；只把公开投影交给会话账本。
+                body=public_tool_result(name,result,"tool:"+request.trace_id+":"+task_id,
+                                        state["conversationSource"]["turnSequence"])
+                await self._record_context(state,"tool_result",body)
+            except (ValueError,TypeError,KeyError) as error:
+                _CONTEXT_LOG.warning("工具公开事实不可登记 runId=%s tool=%s type=%s",state["runId"],name,type(error).__name__)
         # 公开摘要仅表示实际工具成功，不包含 grant、原始响应、推理或私人业务内容。
         await emit("tool_result", dict(toolName=name, ok=True, data={"completed": True}, error=None))
         return result

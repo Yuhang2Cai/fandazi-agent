@@ -75,3 +75,21 @@ CC-02 尚未注入模型或自动绑定；四类事实内容、展示和摘要 w
 提交闭合补记：首次 `git diff --cached --check` 因 SQLAlchemy 生成 DDL 的尾部空白退出 2，已只移除尾部空白。首次重建快照辅助脚本仅采集未暂存差异，漏已暂存新文件，测试退出 4（文件缺失），该快照无效、不计通过。脚本改为相对 HEAD 采集完整暂存及未暂存增量后重新冻结 `cc02-r4-freeze.json`，精确快照 `.runtime/cc02-r4` 同 37 项测试再次全通过，退出码 0、9.07 秒，compileall 退出码 0，所有源码/快照摘要相等，证据 `cc02-isolated-agent-r4.log`。最终提交以 r4 清单为准，r2 功能证据保留，r3 仅记录环境失败。
 
 CC-01 手机仓提交： `a4a40b9403e368e7732fa1eadfdf2b292ecbaa84`.
+
+## CC-03 四类事实按步骤验收
+
+前置 Agent 已提交 `767d9e2`，手机仓 `a4a40b9`；本步骤仅改 Agent 六个源码/测试文件，无既有未提交业务改动。共享依赖为工具输出契约、运行检查点和 CC-02 会话表；DAG 通过既有统一 `_call` 和 `save` 接口采集，不重复插入第二套 DAG 记录。冻结清单 `cc03-freeze.json`，精确隔离快照 `.runtime/cc03`。最终构建后六文件源码/快照 SHA256 均相等。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-03.1 | 通过 | 首次 19 个场景在缺事实模块的指定断言失败；随后补充原文数值、预算单位、否定/撤销、对象类别、作用域及真实停点场景。 |
+| CC-03.2 | 通过 | 实际工具 Schema 校验后才登记 backend_verified；名称提及保持未核验；准备凭证不进入公开账本。真实 MySQL 实体索引与同版本快照一致，source_refs 可反查实际账本事件。 |
+| CC-03.3 | 通过 | 候选模型接口要求显式预算保护，原文 span、字段、数值/单位、类型、目标和冲突由代码校验；非法或不确定候选保留 unresolved，不覆盖旧值。该接口在采集模式不自动调用，运行装配属于 CC-09。 |
+| CC-03.4 | 通过 | supersedes 保留旧限制；显式撤销不再应用旧预算；只支持当前运行/目标范围，拒绝长期偏好范围。真实检查点区分等待、写入不明、run 终态及未完成 DAG 目标，不从助手文本生成待办。 |
+| CC-03.5 | 通过 | 十三类事实字段与对象过滤齐备；人均/总价、人数/份数及优惠券/团购券分别校验。一般投诉不造订单，跨目标修订拒绝；数量变更只使对应运行旧确认失效，重新准备的新 action_version 解除旧失效标记。问候等无交易用途不注入旧私有交易停点。目的级工具门控由 CC-09 集成，历史停点不会在本步骤生成新意图或调用权限。 |
+
+开发组合测试 `cc03-green-r3.log` 60 passed；新增异常中文数字与撤销测试首次 3 failed/2 passed（指定业务断言，见 `cc03-additional-red.log`），定位为中文数字非法后缀被缺省值接受、撤销错误地要求新数值。修复后 `cc03-green-r4.log` 81 passed；再补实际来源反查、实体索引和目标隔离后冻结。
+
+首次隔离验收 77 passed/5 errors，错误为快照未创建 pytest basetemp 的父目录，不能算通过。仅创建忽略的 `.runtime` 目录，冻结源码未变，完整复验 `python -m pytest tests/test_conversation_facts.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_context_protocol.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py -q --basetemp .runtime/cc03-acceptance-r2-tmp`，退出码 0，82 passed/1 warning/13.10 秒；接续 `python -m compileall -q conversation service` 退出码 0。证据 `.runtime/context-coreference/cc03-isolated-agent-r2.log`，首次环境错误日志保留。
+
+需求符合性：以上五步通过。代码质量：有中文来源/范围/失败分支说明，修改限定六个文件。实际运行：真实引擎与 MySQL 跑四轮退款采集，工具为合成替身，只证明采集，不冒充 Spring 实际业务执行。源码可构建性：精确隔离快照编译通过。性能与真实模型质量：本步骤未测、不宣称达标，留待 CC-08/10；生产采集/自动绑定默认仍关闭。本阶段无 Android 改动和新 APK。退出冻结后回写五步并继续 CC-04。
