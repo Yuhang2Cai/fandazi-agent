@@ -88,6 +88,8 @@ class ContextSnapshot(BaseModel):
     active: bool=True
     events: tuple[ConversationEvent,...]=()
     entities: tuple[dict,...]=()
+    # 焦点仅由真实详情结果产生；按输入轮保存同轮多目标，不能用最后完成时间覆盖。
+    focus: tuple[dict,...]=()
     presentations: tuple[dict,...]=()
     constraints: tuple[dict,...]=()
     corrections: tuple[dict,...]=()

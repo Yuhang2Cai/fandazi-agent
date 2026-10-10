@@ -8,7 +8,7 @@ from conversation.facts import validate_candidate
 
 def project_facts(snapshot):
     """从原始事件重建四类必要事实；晚到旧轮不覆盖新轮，助手自由文本不能造对象或停点。"""
-    entities={};constraints=[];corrections=[];pending={};queries={};presentations=[]
+    entities={};constraints=[];corrections=[];pending={};queries={};presentations=[];focus={}
     ordered=sorted(snapshot.events,key=lambda row:(row.turn_seq,row.event_seq,row.source_id))
     for event in ordered:
         source_ref=event.source_id+":"+str(event.event_seq)
@@ -21,6 +21,18 @@ def project_facts(snapshot):
                 key=row["entity_key"]
                 previous=entities.get(key,{})
                 entities[key]={**copy.deepcopy(row),"source_refs":list(dict.fromkeys(previous.get("source_refs",[])+row["source_refs"]))}
+            # 列表不自动创建唯一焦点；仅详情工具的主资源可形成该类型话题。
+            target_type={'get_store_detail':'store','get_deal_detail':'deal','get_order_detail':'order'}.get(body.get('tool_name'))
+            if target_type:
+                current=focus.get(target_type,[])
+                if current and current[0]['turn_seq']<event.turn_seq:current=[]
+                for row in body.get('objects',[]):
+                    if row.get('resource_type')!=target_type or row.get('provenance')!='backend_verified':continue
+                    # 同一输入轮的两个目标各自保留，不能让后完成详情抢占全局焦点。
+                    if not any(item['entity_key']==row['entity_key'] for item in current):
+                        current.append(dict(entity_key=row['entity_key'],resource_type=target_type,resource_id=row['resource_id'],
+                            source_refs=[source_ref],turn_seq=event.turn_seq))
+                focus[target_type]=current
         elif event.kind in {"constraint","correction"}:
             # 原句来自该来源实际用户事件；候选不能自行上传另一份“原文”绕过 span 核验。
             query=queries.get(event.source_id,"")
@@ -55,4 +67,5 @@ def project_facts(snapshot):
             imported=import_evidence(body["evidence"],body.get("association_source_id"))
             presentations=list(merge(tuple(presentations),imported))
     return snapshot.model_copy(update=dict(entities=tuple(entities.values()),constraints=tuple(constraints),
-        corrections=tuple(corrections),pending=tuple(pending.values()),presentations=tuple(presentations)))
+        corrections=tuple(corrections),pending=tuple(pending.values()),presentations=tuple(presentations),
+        focus=tuple(row for rows in focus.values() for row in rows)))

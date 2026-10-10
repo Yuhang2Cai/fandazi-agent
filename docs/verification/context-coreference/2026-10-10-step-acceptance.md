@@ -158,3 +158,21 @@ CC-04 手机仓精确提交 `cf772fb`，19 文件，不含 ASR 外部资源。CC
 最终冻结快照实际命令：`python -m pytest tests/test_conversation_summary.py tests/test_context_budget.py tests/test_context_layers.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_conversation_facts.py tests/test_conversation_presentation.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py tests/test_context_protocol.py tests/test_service_mysql_settings.py -q --basetemp .runtime/cc06-acceptance-tmp`，退出 0，157 passed/1 warning/20.52 秒，无 skip；compileall conversation/service 退出 0。日志 `.runtime/context-coreference/cc06-isolated-agent.log`。真实 MySQL 迁移、事务及竞争在新实例实际复验，不用替身替代锁结论。
 
 需求符合性：四步通过。代码质量：中文说明覆盖租约、重试、来源与事务分支，模型调用不持锁。实际运行：真实 MySQL、原始来源 worker 与 FastAPI 生命周期已测；默认没有装配线上摘要模型，自动入队/真实模型回调随 CC-09 统一接入，不偷偷增加采集模式的模型调用。源码可构建性：精确快照编译通过。性能与在线质量：未测，仍待 CC-08/10。无新 APK，CC-04 包继续保留作后续集成基线。退出冻结回写步骤，进入 CC-07。
+
+## CC-07 确定性引用与独立澄清
+
+前置 Agent `2e02be7`、手机 `cf772fb`；七文件写集为解析器、澄清模块、两份测试，以及 models/projection/engine。原工作区、基线分类节点和其他会话改动未纳入；共享依赖为 CC-02 账本、CC-03 事实及 CC-04 可信列表。冻结 `cc07-freeze.json`，隔离快照 `.runtime/cc07`，源码/快照七文件 SHA256 全部一致。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-07.1 | 通过 | 明确 ID、当前可信选择、唯一关联列表序数和详情焦点均保留原文 span/类型/来源；旧版本、越界、多列表、来源缺口及跨范围不猜。同字符串 ID 的不同类别保持歧义；焦点按输入轮重放，同轮多目标不按完成时间抢占。 |
+| CC-07.2 | 通过 | 当前排除项过滤、明确语言与页面冲突追问、否定绑定不作正向目标；澄清候选不再包含本轮已排除对象。限制及纠正的原始依据沿用 CC-03，不新增关键词意图分类。 |
+| CC-07.3 | 通过 | 候选冻结到 scope/epoch/run/上下文版本/原业务 phase，布尔值不能冒充整数版本。答案只从冻结候选选择；答案追加期间另一来源更新也重新澄清。三轮实际状态机与真实 MySQL 验证：歧义→选第二张→另填原因，第二个不能充当退款原因。 |
+| CC-07.4 | 通过 | 未修订对象的可信确认沿原凭证路径提交一次；不同业务表达只提示继续或取消当前任务，不调度新任务。范围外/闲聊/FAQ 不因普通代词被追问业务对象，inFlightWrite 核查优先于问候和解析。 |
+| CC-07.5 | 通过 | 门店/套餐/订单/团购券/优惠券分别测试，列表查询不强制 ID，错误类别不继续旧对象操作。启用解析后的 B2 问候仍取消退款。修改已确认对象只重新 prepare_refund、提升 actionVersion，旧私有准备保留核查且不调用 request_refund。 |
+
+首次缺模块指定断言红测 30 项，后续分别发现详情焦点、同 ID 跨类别、True 版本、澄清键未删除、旧确认错误复用、错误类别选择继续旧券退款；修复并扩展后定向 100 passed。并发更新与排除项补测首次为指定断言 2 failed/16 passed（`cc07-race-red.log`），修复后组合 104 passed/15.55 秒（`cc07-engine-r4.log`）。保留首次失败，不把环境/夹具错误视作功能红测。
+
+冻结后由同一主 Agent 在精确快照运行 `python -m pytest tests/test_coreference_rules.py tests/test_coreference_clarification.py tests/test_refund_greeting.py tests/test_conversation_summary.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_conversation_presentation.py tests/test_conversation_facts.py tests/test_context_protocol.py tests/test_context_layers.py tests/test_context_fixture_contract.py tests/test_context_budget.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --basetemp <任务运行目录>/cc07-accept-tmp`：退出 0，200 passed/1 warning/28.66 秒，无 skip。`python -m compileall -q conversation service` 退出 0；日志 `.runtime/context-coreference/cc07-accept.log`。数据库为独占原生 MySQL 8.0.45/13316；业务模型/工具为明确替身，不能冒充真实 Spring 执行或线上语义质量。
+
+需求符合性：五步通过。代码质量：中文说明覆盖输入、来源、焦点、排除、版本和确认失效分支，解析无模型/业务工具副作用。实际运行：真实账本及状态机组合通过，生产自动装配仍由 CC-09 开关控制。源码可构建性：隔离精确树编译通过。性能/线上质量：未测，不宣称达标，继续 CC-08/10。无 Android 源码变更和新 APK；退出冻结后回写五步并继续 CC-08。
