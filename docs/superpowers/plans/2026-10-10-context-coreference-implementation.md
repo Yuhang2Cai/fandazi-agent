@@ -8,7 +8,7 @@
 
 **技术栈：** 现有 Python/FastAPI、Pydantic、SQLAlchemy/MySQL、版本化 YAML 契约、Spring Boot/Java、Android/Kotlin、pytest/JUnit/Maestro；首期不增加向量数据库。
 
-**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 按步骤验收通过，CC-01 已验收，CC-02 已验收，CC-03 已验收，CC-04 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
+**规格：** [上下文与指代方案](../specs/2026-10-10-context-coreference-design.md)。日期：2026-10-10。状态：已获完整执行授权，CC-00 至 CC-04 已按步骤验收，CC-05 起顺序实施；本文件中的命令是计划命令，预期不是实测结果。
 
 2026-10-10 补充：规格 6.4 至 6.6 已按 `context-intent13-r1` 定义十三类各自的对象、限制、纠正、未完成事项、澄清与工具规则。下列任务引用同一规则源，并增加逐类事实、澄清、工具门控与验收步骤；不新增意图标签或业务工具。
 
@@ -158,10 +158,10 @@ CC-08 的候选模型不得改变上述意图或权限，CC-10/CC-11 验证全�
 
 **文件：** 新增 Agent `conversation/presentation.py`、`tests/test_conversation_presentation.py`；修改 2.1 契约的公开展示元数据。Spring 新增 `AgentPresentationService.java`、`AgentPresentationTest.java`，接入 `AgentGatewayService.java`、`AgentCardEnrichmentService.java`、`AgentContractCompatibility.java`。Android 修改 `android-app/app/src/main/java/com/fandazi/app/feature/agent/` 下 `AgentModels.kt`、`AgentRepository.kt`、`HttpAgentRepository.kt`、`AgentRenderRows.kt`、`AgentViewModel.kt`；新增对应 `AgentPresentationReferenceTest.kt`。
 
-- [ ] CC-04.1：Spring 根据最终重查后可公开的卡片登记 presentationId、版本、实体类型、有序 ID、sourceMessageId/来源事件，不登记被过滤掉的卡片。
-- [ ] CC-04.2：Android 保留服务端列表顺序与展示引用，发送后续消息时携带当前关联引用；分页/重排不能沿用旧顺序。无需新增页面或按钮，若实际需要新 UI 则另纳入 Figma 验收。
-- [ ] CC-04.3：客户端只提交引用与可选 ordinal/选中资源，Spring 从已登记列表推导绑定，拒绝任意候选数组、旧 epoch、错误版本、越界序号和跨用户引用。
-- [ ] CC-04.4：区分“后端已发送”“客户端关联了该列表”和“用户实际看见”；客户端引用不证明用户视觉注意。无唯一关联列表的“第二个”澄清，不按最近完成的请求猜。
+- [x] CC-04.1：Spring 根据最终重查后可公开的卡片登记 presentationId、版本、实体类型、有序 ID、sourceMessageId/来源事件，不登记被过滤掉的卡片。
+- [x] CC-04.2：Android 保留服务端列表顺序与展示引用，发送后续消息时携带当前关联引用；分页/重排不能沿用旧顺序。无需新增页面或按钮，若实际需要新 UI 则另纳入 Figma 验收。
+- [x] CC-04.3：客户端只提交引用与可选 ordinal/选中资源，Spring 从已登记列表推导绑定，拒绝任意候选数组、旧 epoch、错误版本、越界序号和跨用户引用。
+- [x] CC-04.4：区分“后端已发送”“客户端关联了该列表”和“用户实际看见”；客户端引用不证明用户视觉注意。无唯一关联列表的“第二个”澄清，不按最近完成的请求猜。
 
 **数据交接：** 最终展示记录由 Spring 持有。下一轮 Spring 在 2.1 的 presentationEvidence 中提供本轮关联列表的已核验有序公开 ID 与来源，Agent 幂等导入自身展示投影；客户端不能直接填充该字段。历史多列表回指从已导入登记记录查找，未同步的历史列表保持缺失，不跨库直读或伪造补全。
 

@@ -12,6 +12,8 @@
 
 2.1 请求仍走 `/internal/v2/agent/runs`，沿用 2.0 身份和严格 context，新增 context 字段逐字段校验。`conversationSource` 必含 sourceMessageId/conversationEpoch/turnSequence/historyRecorded，由 Spring 事务性签发。`presentationEvidence` 为同范围已登记公开列表，含 presentationId/version/resourceType/orderedIds/sourceMessageId。`selectionRef` 只含 presentationId/version/ordinal；序数从 1 开始。`clarificationRef` 只含 clarificationId/version/presentationId/ordinal。澄清使用 `inputKey=context_reference`。
 
+CC-04 受控补充：`selectionRef.ordinal` 省略时仅关联列表，不能默认为首项；明确选择才携带一基序号。原 CC-01 草案将序号列为必填，现按计划 CC-04.2/.3 的“可选 ordinal”修正并补严格正反例，旧 2.0 不变。新增 `publicCardPresentation` 固定 Spring 最终卡片到 Android 的公开元数据五字段：presentationId/version/ordinal/resourceType/sourceMessageId；它不修改 Agent 的 1.1 卡片/工具信封，也不证明用户视觉注意。对应权威/受控副本 SHA256 为 `243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd`。
+
 2.0 仍拒绝新增 context 字段，缺可信来源不自动序数绑定；新旧版本均执行查询禁写策略。事件版本与请求一致，卡片及工具仍为 1.1。旧活动 run 按原版本完成，不升级检查点。Java 历史 `schemaVersion()` 并非 HTTP 配置来源，须以真实编码和路由测试验收。
 
 purpose 枚举：chat/query/explain/purchase/pay/prepare_refund/apply_refund/prepare_complaint/submit_complaint/mixed/unsupported。当前明确用途优先，历史停点不能将查询变写入；mixed 必须分目标门控。范围及引用缺失的候选不能自动成为生效约束。

@@ -49,6 +49,10 @@ def project_facts(snapshot):
             if previous.get("confirmation_invalidated_by") and previous.get("action_version")==incoming.get("action_version"):
                 incoming["confirmation_invalidated_by"]=previous["confirmation_invalidated_by"]
             pending[event.run_id]=incoming
-        elif event.kind=="presentation":presentations.append(copy.deepcopy(body))
+        elif event.kind=="presentation":
+            # 证据来自已校验的 Spring 信封；同 ID 同版本内容冲突拒绝，迟到旧版不覆盖新顺序。
+            from conversation.presentation import import_evidence,merge
+            imported=import_evidence(body["evidence"],body.get("association_source_id"))
+            presentations=list(merge(tuple(presentations),imported))
     return snapshot.model_copy(update=dict(entities=tuple(entities.values()),constraints=tuple(constraints),
         corrections=tuple(corrections),pending=tuple(pending.values()),presentations=tuple(presentations)))

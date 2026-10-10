@@ -106,6 +106,13 @@ class RunEngine:
             await self._record_context(context_identity,"user",{"text":request.query})
             if context_identity.get("conversationSource",{}).get("historyRecorded") is False:
                 await self._record_context(context_identity,"source_gap",{"reason":"spring_history_not_recorded"})
+            if context_identity.get("conversationSource"):
+                # 候选数组只能来自 Spring 的已校验证据；客户端只有 selectionRef，不能自行上传证据。
+                selection=request.context.get("selectionRef",{})
+                for evidence in request.context.get("presentationEvidence",[]):
+                    associated=(evidence["presentationId"]==selection.get("presentationId") and evidence["version"]==selection.get("version"))
+                    await self._record_context(context_identity,"presentation",dict(evidence=evidence,
+                        association_source_id=context_identity["conversationSource"]["sourceMessageId"] if associated else None))
             if state is not None:self._bind_conversation_source(state,request)
             await emit("run_started", {})
             try:

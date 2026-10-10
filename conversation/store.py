@@ -105,6 +105,11 @@ class ConversationStore:
             if snapshot.entities:
                 connection.execute(insert(self.entities),[dict(scope_key=scope.key,entity_key=row["entity_key"],
                     version=version+1,fact=row) for row in snapshot.entities])
+            # 展示当前版本与事件/快照原子推进，恢复读取不依赖某进程最近完成的列表。
+            connection.execute(delete(self.presentations).where(self.presentations.c.scope_key==scope.key))
+            if snapshot.presentations:
+                connection.execute(insert(self.presentations),[dict(scope_key=scope.key,presentation_id=row["presentationId"],
+                    presentation_version=row["version"],fact=row) for row in snapshot.presentations])
             return AppendResult(status="accepted",version=version+1)
 
     def _ensure_scope(self,connection,scope):

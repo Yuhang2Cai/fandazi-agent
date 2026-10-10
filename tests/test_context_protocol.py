@@ -48,6 +48,10 @@ def test_selection_contains_only_registered_reference_and_positive_ordinal():
     """选择引用不得传任意对象数组，列表版本及序数必须有下界。"""
     raw = request()
     raw["context"]["selectionRef"] = {"presentationId": "p-1", "version": 1, "ordinal": 2}
+    # 关联整份列表不代表用户已经选择某项；省略序号必须合法，明确选择仍严格使用正整数。
+    associated=copy.deepcopy(raw)
+    associated["context"]["selectionRef"].pop("ordinal")
+    Contracts().request(associated)
     Contracts().request(raw)
     for change in ({"ordinal": 0}, {"version": 0}, {"orderedIds": ["other-user-resource"]}):
         invalid = copy.deepcopy(raw)

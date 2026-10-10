@@ -93,3 +93,28 @@ CC-01 手机仓提交： `a4a40b9403e368e7732fa1eadfdf2b292ecbaa84`.
 首次隔离验收 77 passed/5 errors，错误为快照未创建 pytest basetemp 的父目录，不能算通过。仅创建忽略的 `.runtime` 目录，冻结源码未变，完整复验 `python -m pytest tests/test_conversation_facts.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_context_protocol.py tests/test_agent_service_api.py tests/test_agent_service_dag.py tests/test_refund_greeting.py -q --basetemp .runtime/cc03-acceptance-r2-tmp`，退出码 0，82 passed/1 warning/13.10 秒；接续 `python -m compileall -q conversation service` 退出码 0。证据 `.runtime/context-coreference/cc03-isolated-agent-r2.log`，首次环境错误日志保留。
 
 需求符合性：以上五步通过。代码质量：有中文来源/范围/失败分支说明，修改限定六个文件。实际运行：真实引擎与 MySQL 跑四轮退款采集，工具为合成替身，只证明采集，不冒充 Spring 实际业务执行。源码可构建性：精确隔离快照编译通过。性能与真实模型质量：本步骤未测、不宣称达标，留待 CC-08/10；生产采集/自动绑定默认仍关闭。本阶段无 Android 改动和新 APK。退出冻结后回写五步并继续 CC-04。
+
+## CC-04 展示与引用按步骤验收
+
+前置提交 Agent `01d0c16`、手机仓 `a4a40b9`；没有其他未提交业务文件混入。双仓 `cc04-freeze.json` 分别固定 10 和 17 个源码、配置、测试及规格文件，隔离快照均为 `.runtime/cc04`。构建与设备验收后再次核对双仓所有摘要一致。手机快照所需既有 ASR AAR、模型和词表另列固定摘要依赖，仅补本地缺失资源，不将它们作为本任务功能或提交文件。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-04.1 | 通过 | 最终卡片重查后登记真实顺序；已过滤项不登记。相同来源重试保持版本，成员变化/重排递增，整类过滤使旧引用失效；不同输入迟到不会覆盖另一展示。真实 MySQL Flyway/JPA 与目录 HTTP 跑通。 |
+| CC-04.2 | 通过 | Android 传输、历史恢复和渲染保留服务端顺序；分页/多列表/缺字段返回无唯一关联。发送重试冻结原引用，不随晚到响应改变。Maestro 实际停启进程后列表仍是 A/B/C，消息携带对应引用。 |
+| CC-04.3 | 通过 | 客户端只传 id/version/可选 ordinal；Spring 从登记记录生成 evidence。跨用户/会话/epoch、旧版本、非法整数和越界均拒绝；同重试键改引用也冲突。实际 HTTP 第四项返回 400，未签发新输入。人工固定第二项 B 的选择测试通过。 |
+| CC-04.4 | 通过 | Agent 记录 backend_sent 与 client_associated，不声称用户看见；只有当前输入关联才可选择。没有序号的引用只关联列表，不默选第一项。无唯一列表返回 missing，历史迟到不猜最近完成列表。自然语言指代绑定留待 CC-07。 |
+
+首次 Agent 红测缺展示模块，8 个指定断言失败；Spring 缺服务文件的指定断言失败。实现初期 Java 17 不支持测试使用的 getFirst，改为 get(0)；另有 PowerShell 参数/日志相对目录错误，均不算有效功能验收。Android 首次隔离构建缺既有 ASR 模型，仅从固定本地来源补足并核对摘要，再完整重跑。首次 Maestro 失败保留，独占新模拟器出现系统蓝牙崩溃弹窗，定位为 com.google.android.bluetooth；仅在该设备禁用该系统包，冻结产品源码不变，第二次完整验收通过。数据库核查脚本最初将实际小写消息 role 误写为大写断言，修正核查脚本后重新核对，未修改产品以迎合断言。
+
+冻结快照实际验证：Agent `python -m pytest tests/test_conversation_presentation.py tests/test_conversation_facts.py tests/test_conversation_store.py tests/test_context_protocol.py tests/test_cross_repo_contracts.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --basetemp ...`，退出 0，113 passed/1 warning/22.20 秒；compileall 退出 0。证据 `cc04-isolated-agent.log`。Spring `mvn -B -Dtest=AgentPresentationTest,AgentCardEnrichmentTest,AgentConversationSourceTest,AgentContextProtocolTest,AgentGatewayTest,AgentHistoryRecoveryTest,AgentCompareContextTest test package`，退出 0，38 tests/0 failures/0 errors，54.889 秒，手机运行证据 `cc04-isolated-spring-r2.log`。Android `gradlew.bat --offline --no-daemon -PdebugApiBaseUrl=http://10.0.2.2:8083/api/ :app:testDebugUnitTest --tests com.fandazi.app.feature.agent.* :app:assembleDebug`，退出 0，121 tests/0 failures/0 errors，构建 3 分 36 秒，证据 `cc04-isolated-android.log`。
+
+最新 APK 位于手机 `.runtime/cc04/android-app/app/build/outputs/apk/debug/app-debug.apk`，SHA256 `579BD621F94F394B87BE2DDD157A06601B99F104023890701227C87DEA6542C5`。本轮独占 emulator-5580，安装前确认本应用和 com.dirror.music 均不存在。Maestro 冻结流程 `context-presentation-reference.yaml` 第二次退出 0，JUnit 1 test/0 failure/74.536 秒，证据 `cc04-maestro-r2-report.xml`。亲自检查 cc04-registered-list、cc04-reference-returned 两张截图，并对照既有 Figma 56:134、56:404：卡片、导航和输入框结构延续现有界面，没有重叠；真实商家数据与设计示例内容不同属预期，没有新增页面。
+
+真实链路使用任务独占 Spring 8083、展示探针 8093、MySQL fandazi_context，未改共享部署。探针实际调用 Spring search_stores，后续仅验证引用传输，不运行意图/指代模型或写入工具，不能冒充完整语义质量验收。`cc04-db-proof.json` 实际核对 HTTP 和 Android 两个会话：各两条可信输入、四条历史消息，登记列表顺序等于往返信封；各有一次 search_stores 成功事件，订单、退款、投诉、团购券与确认凭证表该合成账户计数全为零。selectionRef 无 ordinal，visual_attention_proven=false。性能及真实模型质量未测，继续由 CC-08/10 验收。
+
+APK 清理实际复查本任务工作树及系统临时目录，先核对绝对路径、aapt 包名、SHA256 与独占文件打开；保留最新验证包，删除其临时副本以及同应用/测试包同摘要重复项 120 份、11,901,546,121 字节。C 盘可用空间 36,558,573,568 → 48,456,630,272 字节，D 盘 58,579,001,344 → 58,578,919,424 字节；同时有其他任务写盘，空间差额不等同文件总量。逐路径原因和剩余清单在手机 `cc04-apk-cleanup.json`；其他任务不同摘要且用途未确认的临时包保留，待所属任务确认用途后清理，不终止未知进程。以上验收后退出冻结阶段，仅回写步骤状态和报告，进入 CC-05。
+
+清理补记：最后一份本轮临时应用最初被占用，确认本任务 Maestro 已退出后复试删除成功；未停止其他 Maestro 进程。清理最终总数以上文 120 份为准。
+
+CC-04 手机仓精确提交 `cf772fb`，19 文件，不含 ASR 外部资源。CC-05 前置为本轮 Agent 精确提交及手机该提交；仅新增 Agent 预算/视图与定向测试，依赖既有快照类型和公开事实，本阶段不改变 Android 或共享服务。
