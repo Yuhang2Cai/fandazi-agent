@@ -48,6 +48,22 @@ def test_ordinal_uses_only_current_associated_order(api):
     assert result['bindings'][0]['mention']=='第二个'
 
 
+def test_ordinal_keeps_resource_noun_instead_of_truncating_to_wrong_list(api):
+    """序数带套餐名词时不能截断成无类型的第二而误选门店列表，缺套餐列表应澄清。"""
+    snap=snapshot([entity('deal','deal-a'),entity('deal','deal-b')],[presentation()])
+    result=api.resolve('第二款套餐被怎么评价',snap,source_id='current-source')
+    assert result['status']=='missing' and result['bindings']==[]
+
+
+def test_multiple_associated_lists_block_pronoun_focus_shortcut(api):
+    """当前关联两份不同顺序门店列表时，那家不能借旧详情焦点消除实际来源冲突。"""
+    snap=snapshot([entity(identifier='store-a'),entity(identifier='store-b')],
+        [presentation(),presentation('list-b',('store-b','store-a'))],
+        focus=({'entity_key':'store:store-a','resource_type':'store','resource_id':'store-a','source_refs':['detail-1'],'turn_seq':1},))
+    result=api.resolve('同名门店有两家，我说的那家是哪家',snap,source_id='current-source')
+    assert result['status']=='ambiguous' and result['bindings']==[]
+
+
 @pytest.mark.parametrize('case',['no_association','many_lists','old_version','out_of_range','source_gap'])
 def test_invalid_or_nonunique_ordinal_never_guesses(api,case):
     """没有唯一关联、旧版本、越界或来源缺口均不能默认最新项/第一项。"""

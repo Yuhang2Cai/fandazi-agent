@@ -176,3 +176,26 @@ CC-04 手机仓精确提交 `cf772fb`，19 文件，不含 ASR 外部资源。CC
 冻结后由同一主 Agent 在精确快照运行 `python -m pytest tests/test_coreference_rules.py tests/test_coreference_clarification.py tests/test_refund_greeting.py tests/test_conversation_summary.py tests/test_conversation_store.py tests/test_conversation_settings.py tests/test_conversation_presentation.py tests/test_conversation_facts.py tests/test_context_protocol.py tests/test_context_layers.py tests/test_context_fixture_contract.py tests/test_context_budget.py tests/test_agent_service_api.py tests/test_agent_service_dag.py -q --basetemp <任务运行目录>/cc07-accept-tmp`：退出 0，200 passed/1 warning/28.66 秒，无 skip。`python -m compileall -q conversation service` 退出 0；日志 `.runtime/context-coreference/cc07-accept.log`。数据库为独占原生 MySQL 8.0.45/13316；业务模型/工具为明确替身，不能冒充真实 Spring 执行或线上语义质量。
 
 需求符合性：五步通过。代码质量：中文说明覆盖输入、来源、焦点、排除、版本和确认失效分支，解析无模型/业务工具副作用。实际运行：真实账本及状态机组合通过，生产自动装配仍由 CC-09 开关控制。源码可构建性：隔离精确树编译通过。性能/线上质量：未测，不宣称达标，继续 CC-08/10。无 Android 源码变更和新 APK；退出冻结后回写五步并继续 CC-08。
+
+## CC-08 候选内模型与质量阻塞（2026-10-11）
+
+前置 Agent `b698bd3`、手机 `cf772fb`；新增模型解析、评测入口/统计测试、固定评测预算及核查文档，修复规则序数类型与多列表焦点两个安全缺陷。未改十三类标签、分类阈值、语料预期或 17 工具。首版冻结 `cc08-r1-freeze.json` 保留失败源码；修复后冻结 `cc08-r2-freeze.json`，十一文件源码/隔离快照 SHA256 全一致。测试结果目录虽默认忽略，四份合成在线逐例结果精确纳入本提交，不含凭据。
+
+| 步骤 | 状态 | 实际结果 |
+|---|---|---|
+| CC-08.1 | 开发/安全通过 | 规则先行，仅一次异步模型回调，完整请求先计量；模型只引用既有候选键/类型/原文 span/来源/目标，不输出资源 ID 或授权。自由省略句可进入候选模型，默认影子不应用建议，成功及异常均隔离。 |
+| CC-08.2 | 开发/安全通过 | JSON、额外字段、候选成员、类型、来源、span/重叠、否定方向、目标、confidence/NaN/布尔均严格校验；异常/超时/超预算/列表来源冲突不二次猜选。有效排除项不能重新入选。 |
+| CC-08.3 | 已执行，质量待验收 | 40 校准后冻结 r1，再跑 120 原留出；保留原失败。修复两处安全缺陷后重新跑校准并冻结 r2，同一留出只标 diagnostic_replay，不能当新未见样本。没有用留出选择 confidence 阈值，仍 0.98，自动绑定始终不允许。 |
+| CC-08.4 | 报告通过，启用门槛失败 | 准确率/覆盖/候选召回/必要澄清/无谓澄清/实际调用及 tokens 分开，含 Wilson 95% 区间及十三类明细；拒绝全部测试证明覆盖为 0 不能过门槛。最终质量不达标，模型保持影子，任务不标整体通过。 |
+
+首次指定缺模块红测 21 项及评测入口 2 项；预算最小值夹具错误不算功能红测。补测实际触发“排除项被选回”“影子异常改变真实规则路径”两处断言，修复后通过。首次在线缺私有环境路径；随后评测闭包名称错误与网络 TLS 故障都只算测量失败，未用零 tokens 宣称在线完成。补充完整传输替身测试，必须实际进入 HTTP 边界且 usage/成功数相符，防通用降级吞掉入口错误。
+
+真实固定模型 `qwen-plus-2025-12-01`，官方窗口与完整 HTTP 包装核查见 `2026-10-11-model-budget-evidence.md`。校准 r5（并发 3）16/16 请求成功，8/8 绑定正确，明确集覆盖 2/4，必要澄清 6/6，危险绑定 0，prompt/completion=22,916/1,419。r1 策略冻结 SHA256 `ef912cec725f068873f647c644a2234ed5407375f2e6f1450ea44942f72a108f`；原 120 留出 53 次尝试仅 5 成功、45 ConnectError、3 超时，16/20 正确、10/14 覆盖、9/11 必要澄清、1 危险绑定，不完整在线测量，不作模型质量已验证结论。失败包含规则把“第二款套餐”截断并选门店，以及多列表“那家”沿用旧详情焦点。
+
+两项安全断言首次 2 failed/24 passed（`cc08-safety-red.log`）；修复规则 r2 后 53 passed。重新校准 r6（并发 1）15/15 请求成功，8/8 正确、2/4 覆盖、6/6 必要澄清，prompt/completion=21,418/1,394，所有实际 prompt_tokens 小于完整请求字节上界加模板预留。r2 冻结 SHA256 `0cef7d569be9cdb60fa183da1f9aac7e317639b40165895af5704c3bfcdf266b`。120 例诊断回归 48/48 请求成功；16/18 正确（88.89%，区间 67.20%–96.90%），10/14 覆盖（71.43%，45.35%–88.28%），10/11 必要澄清（90.91%，62.26%–98.38%），候选召回 14/14，无谓澄清 40/109，危险绑定 0，prompt/completion=67,722/4,470。两个未被原始隐式绑定标注、且原句未含完整 ID 的输出按保守统计记非正确，不反向修改金标。FAQ 的多帮助段歧义未由业务实体解析层覆盖，缺相应列表类型的套餐序数继续安全澄清。诊断结果不能替代新未见评测或解释成普遍准确率。
+
+命令均使用同一主 Agent：`python tests/run_context_coreference_evaluation.py --split calibration --mode shadow --online --concurrency 1 --env-file <原工作区私有 .env> --config config/context_coreference_evaluation.yaml --output tests/results/cc08-calibration-r6.json`；冻结后执行同入口 `--split heldout --heldout-role diagnostic_replay --freeze docs/verification/context-coreference/cc08-policy-r2.json --output tests/results/cc08-heldout-r2-diagnostic.json`。原始逐例文件为 r5、r6、heldout-r1、heldout-r2-diagnostic；无业务工具/数据库写入。使用本客户端直连并保持 TLS 证书校验，未修改系统代理；DNS/链路波动未断言唯一原因。
+
+隔离快照 `.runtime/cc08-r2` 按 CC-07 的十四项组合再加 `tests/test_coreference_model.py tests/test_context_evaluation_metrics.py`：退出 0，229 passed/1 warning/24.55 秒，无 skip；compileall conversation/service/评测入口退出 0。日志 `.runtime/context-coreference/cc08-accept.log`，数据库仍独占原生 MySQL/13316。命令退出 0 只说明评测执行完成，JSON quality passed=false 保留。
+
+需求符合性：候选解析、影子隔离、安全及统计实现通过；质量门槛未通过，CC-08 整体仍待验收，禁止启用模型自动绑定。代码质量：中文公开接口与核心分支说明，未改基线节点或夹具金标。实际运行：真实固定模型校准/诊断已完成，首次留出网络失败和安全失败保留。源码可构建性：精确隔离树通过。性能：本轮仅记录各例评测耗时及 tokens，未作 P95 性能结论。无新 APK。退出源码冻结保存已验收增量；继续 CC-09 可用接口的关闭/影子接入，CC-10/最终交付仍必须正面报告质量阻塞，不能据此询问无阻塞合并。

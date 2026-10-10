@@ -1345,3 +1345,13 @@ R3 的真实平均延时等于逐请求总时间的均值。可用 `T规则 + T�
 - 运行命令：python -m pytest tests/test_context_budget.py tests/test_context_layers.py tests/test_conversation_settings.py -q；边界探针直接调用冻结 build_view，原始 JSON 位于 .runtime/context-coreference/cc05-budget-probe.json，精确源码见 cc05-freeze.json。
 - 实测结果：三例完整请求加预留为 2643/2644/2505 额度；255/256 不省略，257 使用一行标识；模型调用均为 0。最终精确隔离组合测试 136 passed、无 skip、15.53 秒，含真实 MySQL，不把 pytest 总时间当 P95。
 - 结论及影响：维持首轮合成阈值 256，确认等号行为及完整请求硬上限；不同目的/模型须独立配置。未完成在线测量：真实 tokenizer、部署模型窗口、线上最优阈值、模型质量及性能；此结果不能用于启用生产模型路径或声称 token 成本下降。
+
+## CC08-COREFERENCE-R1/R2：候选内影子解析（2026-10-11）
+
+- 目的：在已有候选内解析指代，验证一次调用、严格输出校验和质量启用门槛，不能选择意图或授予工具权限。
+- 版本/控制：原十三类意图/0.80 与 0.10 阈值/17 工具不变；固定 qwen-plus-2025-12-01、temperature=0、enable_thinking=false、JSON 输出、confidence 信号阈值 0.98，完整请求字节上界加模板/输出/安全/瞬时预留。合成语料 40 校准、120 留出，所有预期摘要不改。r1/r2 策略及提示摘要见 `docs/verification/context-coreference/cc08-policy-r1.json`、`cc08-policy-r2.json`。
+- 测试/命令：`python tests/run_context_coreference_evaluation.py --split calibration --mode shadow --online --concurrency 1 --env-file <私有环境路径> --config config/context_coreference_evaluation.yaml --output tests/results/cc08-calibration-r6.json`；r1 原留出使用先前 r1 freeze，r2 修复后同一集明确加 `--heldout-role diagnostic_replay --freeze docs/verification/context-coreference/cc08-policy-r2.json`。逐例结果、十三类明细、分母和 Wilson 区间保留四份结果 JSON；只发合成公开信息，不调用业务工具。
+- 校准结果：r5 并发 3，16/16 模型请求成功，准确 8/8、覆盖 2/4、必要澄清 6/6、危险 0，输入/输出 22,916/1,419 tokens。r6 规则安全修复后并发 1，15/15 成功，指标仍 8/8、2/4、6/6、危险 0，21,418/1,394 tokens，所有真实 prompt_tokens 在完整字节预估上界内。
+- 原留出 r1：120 场景，53 次调用尝试仅 5 响应成功、45 TLS ConnectError、3 超时；16/20 正确、覆盖 10/14、必要澄清 9/11、危险 1，tokens 7,065/436。未完成完整在线测量；错误和降级计入原系统结果，不冒充全量真实模型质量。另保留入口私有环境路径/闭包错误等首次失败，零 tokens 不算测量成功。
+- 修复及诊断 r2：新增两项安全断言实际失败后修复，防序数截断跨类型及多列表焦点抢占。120 场景、48/48 请求成功；正确 16/18=88.89%（95% 区间 67.20%–96.90%）、覆盖 10/14=71.43%、必要澄清 10/11=90.91%、候选召回 14/14、无谓澄清 40/109、危险 0。tokens 67,722/4,470。两项未有隐式金标且不含完整 ID 的绑定保守计非正确，FAQ 多帮助段歧义尚未覆盖。安全修复使用了原留出发现的问题，因此此轮只能作诊断回归，不能称新未见准确率或与 r1 直接宣称模型提升。
+- 结论/影响：模型自动绑定不满足 98%/80%/95% 门槛，保持影子且明确阻塞。CC-08 代码和安全隔离快照 229 passed、compileall 通过，任务不整体标质量通过；后续 CC-09 接口可在关闭/影子条件开发，CC-10 必须保留阻塞和首次失败，不用拒绝全部或重写金标换达标。适用性能未测，评测并发不当作业务吞吐结论。

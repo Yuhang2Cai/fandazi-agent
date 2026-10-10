@@ -9,19 +9,19 @@ from conversation.presentation import SelectionRef,PresentationEvidence,select,a
 
 
 # 版本与输出一起记录，供影子评测和检查点核对；修改解析策略必须更新版本。
-RESOLVER_VERSION='deterministic-context-r1'
+RESOLVER_VERSION='deterministic-context-r2'
 # 这些词只定位引用及对象类型，不给原句分类或选择业务工具。
 _TYPED={'这家店':('store',),'那家店':('store',),'这家':('store',),'那家':('store',),
     '刚才那家':('store',),'另一家':('store',),'这份套餐':('deal',),'那个套餐':('deal',),'这个套餐':('deal',),
     '这张团购券':('voucher',),'那张团购券':('voucher',),'这张优惠券':('coupon',),'那张优惠券':('coupon',),
     '这个订单':('order',),'那笔订单':('order',),'这笔订单':('order',),'这张券':('voucher','coupon')}
-_REFERENCE=re.compile(r'第[0-9一二两三四五六七八九十百]+(?:个|家|项|份|张|笔)?|'+
+_REFERENCE=re.compile(r'第[0-9一二两三四五六七八九十百]+(?:个|家|项|份|张|笔|款)?(?:团购券|优惠券|门店|分店|餐厅|套餐|订单)?|'+
     '|'.join(re.escape(word) for word in sorted(_TYPED,key=len,reverse=True))+r'|刚才那个|它们|这个|那个|它')
 
 
 def ordinal(mention):
     """只解析一基列表序数一至一百；非法中文数字不缺省成另一个序号。"""
-    match=re.fullmatch(r'第([0-9一二两三四五六七八九十百]+)(?:个|家|项|份|张|笔)?',mention)
+    match=re.fullmatch(r'第([0-9一二两三四五六七八九十百]+)(?:个|家|项|份|张|笔|款)?(?:团购券|优惠券|门店|分店|餐厅|套餐|订单)?',mention)
     if match is None:return None
     raw=match.group(1);digits={'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}
     if raw.isascii() and raw.isdigit():value=int(raw)
@@ -121,7 +121,10 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
         text=mention['text'];negative=_negative(query,mention['start'])
         types=_TYPED.get(text,())
         if text.startswith('第'):
-            types=('store',) if text.endswith('家') else ('deal',) if text.endswith('份') else ('order',) if text.endswith('笔') else ()
+            # 序数后的明确名词是类型证据，不能只取数字后在另一类列表查同一序号。
+            types=next((value for suffix,value in (('团购券',('voucher',)),('优惠券',('coupon',)),('套餐',('deal',)),
+                ('订单',('order',)),('门店',('store',)),('分店',('store',)),('餐厅',('store',)),
+                ('家',('store',)),('份',('deal',)),('款',('deal',)),('笔',('order',))) if text.endswith(suffix)),())
         types=types or tuple(expected_types)
         candidates=[row for row in catalog if (not types or row['resource_type'] in types) and row['resource_id'] not in excluded_ids]
         status='missing';reason='no_verified_candidate'
@@ -146,6 +149,9 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
             if selected is not None:candidates=[row for row in candidates if row['entity_key']!=selected['entity_key']]
         elif selected is not None:
             candidates=[selected] if (not types or selected['resource_type'] in types) and (negative or selected['resource_id'] not in excluded_ids) else []
+        elif len([row for row in linked if not types or row['resourceType'] in types])>1:
+            # 本轮关联的多份列表相互冲突时，旧详情焦点没有权限替用户选一份列表。
+            candidates=[];status='ambiguous';reason='multiple_associated_lists'
         elif len([row for row in positives if not types or row['resource_type'] in types])==1:
             candidates=[row for row in positives if not types or row['resource_type'] in types]
         elif types or len({row['resource_type'] for row in candidates})==1:

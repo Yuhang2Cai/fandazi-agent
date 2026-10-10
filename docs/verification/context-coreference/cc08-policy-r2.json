@@ -1,0 +1,70 @@
+{
+  "frozen_at": "2026-10-10T16:36:22.565784+00:00",
+  "policy": {
+    "version": "candidate-context-r2",
+    "prompt_version": "candidate-reference-zh-r1",
+    "files": {
+      "conversation/model_resolver.py": "0580476bed76b9658f5aba69845cf8304b3040c5435d0e12821b99ecf4d3c8e9",
+      "conversation/resolver.py": "aa76b9e7501b022372ae6f79aefc284c376438b2795dbaae5b7be93b4daffe55",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "c25af2df62aa496e502242201f547184a1e975acd15b6329a4f1b8d57b92b81d",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "0cef7d569be9cdb60fa183da1f9aac7e317639b40165895af5704c3bfcdf266b"
+  },
+  "calibration_file": "tests/results/cc08-calibration-r6.json",
+  "calibration_metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0,
+      "wilson95": [
+        0.6755924351161198,
+        1
+      ]
+    },
+    "coverage": {
+      "numerator": 2,
+      "denominator": 4,
+      "value": 0.5,
+      "wilson95": [
+        0.15003898915214947,
+        0.8499610108478506
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "wilson95": [
+        0.6096657120978346,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "wilson95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 10,
+      "denominator": 34,
+      "value": 0.29411764705882354,
+      "wilson95": [
+        0.1683463067042242,
+        0.4616890979471443
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 15,
+    "passed": false
+  },
+  "automatic_binding_allowed": false,
+  "heldout_role": "diagnostic_replay",
+  "reason": "首轮留出已用于发现结构安全缺陷，修复后同一集只作诊断回归；校准覆盖仍2/4低于80%，保持影子，不能据此启用模型"
+}

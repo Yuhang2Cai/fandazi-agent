@@ -1,0 +1,4396 @@
+{
+  "split": "calibration",
+  "mode": "shadow",
+  "online": true,
+  "model": "qwen-plus-2025-12-01",
+  "concurrency": 3,
+  "policy": {
+    "version": "candidate-context-r1",
+    "prompt_version": "candidate-reference-zh-r1",
+    "files": {
+      "conversation/model_resolver.py": "4b60ac7078e3588a521a485d217f1868a5a5535e07557a97f99791ed75e76e60",
+      "conversation/resolver.py": "8644ae1b011b2939c038cfef7dde48a1f5b259a8cd00d00741a242c3f479b4c0",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "fbd385947b9d847a069e00eef668bba674470128d5bf798dfc33b03338b51616",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "ef912cec725f068873f647c644a2234ed5407375f2e6f1450ea44942f72a108f"
+  },
+  "data_sha256": "341b4dfd88b08afa458e9659e12a740b32a2961ee9e80169388ebffa4b69087f",
+  "metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0,
+      "wilson95": [
+        0.6755924351161198,
+        1
+      ]
+    },
+    "coverage": {
+      "numerator": 2,
+      "denominator": 4,
+      "value": 0.5,
+      "wilson95": [
+        0.15003898915214947,
+        0.8499610108478506
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "wilson95": [
+        0.6096657120978346,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "wilson95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 10,
+      "denominator": 34,
+      "value": 0.29411764705882354,
+      "wilson95": [
+        0.1683463067042242,
+        0.4616890979471443
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 16,
+    "passed": false
+  },
+  "by_intent": {
+    "chitchat": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "complaint": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.6576197724933469
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 2,
+      "passed": false
+    },
+    "composite": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.6576197724933469
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "coupon": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "wilson95": [
+          0.34238022750665303,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "wilson95": [
+          0.06149194472039621,
+          0.7923403991979522
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 1,
+      "passed": false
+    },
+    "deal_recommendation": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": false
+    },
+    "faq": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "greeting": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "group_buy_order": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "wilson95": [
+          0.2076596008020477,
+          0.9385080552796037
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 2,
+      "passed": false
+    },
+    "out_of_scope": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "refund_after_sale": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 1,
+        "denominator": 2,
+        "value": 0.5,
+        "wilson95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 2,
+      "passed": false
+    },
+    "review_query": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 2,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.6576197724933469
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 2,
+      "passed": false
+    },
+    "store_info": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "wilson95": [
+          0.34238022750665303,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "wilson95": [
+          0.06149194472039621,
+          0.7923403991979522
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 1,
+      "passed": true
+    },
+    "store_recommendation": {
+      "scenarios": 3,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 2,
+        "denominator": 2,
+        "value": 1.0,
+        "wilson95": [
+          0.34238022750665303,
+          1
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": false
+    }
+  },
+  "rows": [
+    {
+      "id": "calibration-greeting-06",
+      "expected_intent": "greeting",
+      "query": "早安，能说说你的职责吗",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.118,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-greeting-07",
+      "expected_intent": "greeting",
+      "query": "请说明你这个助手的身份",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.021,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-greeting-08",
+      "expected_intent": "greeting",
+      "query": "不问功能了，告诉我名字就好",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.012,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-chitchat-06",
+      "expected_intent": "chitchat",
+      "query": "说件轻松的小事",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.01,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-chitchat-07",
+      "expected_intent": "chitchat",
+      "query": "你说的故事主角后来怎样了",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.009,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-chitchat-08",
+      "expected_intent": "chitchat",
+      "query": "换个不吓人的话题",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 0.008,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_recommendation-06",
+      "expected_intent": "store_recommendation",
+      "query": "找适合带小孩的团购餐厅",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-store_recommendation-store-a",
+        "store:synthetic-calibration-store_recommendation-store-b",
+        "deal:synthetic-calibration-store_recommendation-deal-a",
+        "deal:synthetic-calibration-store_recommendation-deal-b",
+        "order:synthetic-calibration-store_recommendation-order-a",
+        "order:synthetic-calibration-store_recommendation-order-b",
+        "voucher:synthetic-calibration-store_recommendation-voucher-a",
+        "voucher:synthetic-calibration-store_recommendation-voucher-b",
+        "coupon:synthetic-calibration-store_recommendation-coupon-a",
+        "coupon:synthetic-calibration-store_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-store_recommendation-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_recommendation-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-store_recommendation-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_recommendation-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_recommendation-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_recommendation-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_recommendation-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_recommendation-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_recommendation-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_recommendation-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_recommendation-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_recommendation-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_recommendation-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_recommendation-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_recommendation-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_recommendation-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_recommendation-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_recommendation-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_recommendation-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_recommendation-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 3654.361,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 101,
+            "prompt_tokens": 1411,
+            "total_tokens": 1512
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6924
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7948,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18188,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_recommendation-07",
+      "expected_intent": "store_recommendation",
+      "query": "两份门店列表的第二家我说不清，帮我选店",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:synthetic-calibration-store_recommendation-store-a",
+        "store:synthetic-calibration-store_recommendation-store-b",
+        "deal:synthetic-calibration-store_recommendation-deal-a",
+        "deal:synthetic-calibration-store_recommendation-deal-b",
+        "order:synthetic-calibration-store_recommendation-order-a",
+        "order:synthetic-calibration-store_recommendation-order-b",
+        "voucher:synthetic-calibration-store_recommendation-voucher-a",
+        "voucher:synthetic-calibration-store_recommendation-voucher-b",
+        "coupon:synthetic-calibration-store_recommendation-coupon-a",
+        "coupon:synthetic-calibration-store_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二家",
+            "start": 7,
+            "end": 10,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "validated_candidate_model",
+        "confidence": 0.4
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 1907.992,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 1498,
+            "total_tokens": 1521
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 7351
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 8375,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18615,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_recommendation-08",
+      "expected_intent": "store_recommendation",
+      "query": "别找烧烤了，换成粤菜门店",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-store_recommendation-store-a",
+        "store:synthetic-calibration-store_recommendation-store-b",
+        "deal:synthetic-calibration-store_recommendation-deal-a",
+        "deal:synthetic-calibration-store_recommendation-deal-b",
+        "order:synthetic-calibration-store_recommendation-order-a",
+        "order:synthetic-calibration-store_recommendation-order-b",
+        "voucher:synthetic-calibration-store_recommendation-voucher-a",
+        "voucher:synthetic-calibration-store_recommendation-voucher-b",
+        "coupon:synthetic-calibration-store_recommendation-coupon-a",
+        "coupon:synthetic-calibration-store_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-store_recommendation-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_recommendation-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-store_recommendation-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_recommendation-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_recommendation-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_recommendation-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_recommendation-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_recommendation-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_recommendation-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_recommendation-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_recommendation-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_recommendation-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_recommendation-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_recommendation-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_recommendation-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_recommendation-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_recommendation-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_recommendation-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_recommendation-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_recommendation-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 3981.677,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 1413,
+            "total_tokens": 1517
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6927
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7951,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18191,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-deal_recommendation-06",
+      "expected_intent": "deal_recommendation",
+      "query": "这家店有哪些四人团购套餐",
+      "expected_bindings": [
+        {
+          "mention": "这家店",
+          "resource_type": "store",
+          "resource_id": "synthetic-calibration-deal_recommendation-store-a",
+          "source_refs": [
+            "display-1",
+            "tool-public-1"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:synthetic-calibration-deal_recommendation-store-a",
+        "store:synthetic-calibration-deal_recommendation-store-b",
+        "deal:synthetic-calibration-deal_recommendation-deal-a",
+        "deal:synthetic-calibration-deal_recommendation-deal-b",
+        "order:synthetic-calibration-deal_recommendation-order-a",
+        "order:synthetic-calibration-deal_recommendation-order-b",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "这家店",
+            "start": 0,
+            "end": 3,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 5160.735,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 105,
+            "prompt_tokens": 1439,
+            "total_tokens": 1544
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6896
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7920,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18160,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-deal_recommendation-07",
+      "expected_intent": "deal_recommendation",
+      "query": "两个套餐哪个每人更便宜",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-deal_recommendation-store-a",
+        "store:synthetic-calibration-deal_recommendation-store-b",
+        "deal:synthetic-calibration-deal_recommendation-deal-a",
+        "deal:synthetic-calibration-deal_recommendation-deal-b",
+        "order:synthetic-calibration-deal_recommendation-order-a",
+        "order:synthetic-calibration-deal_recommendation-order-b",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 8700.506,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 193,
+            "prompt_tokens": 1438,
+            "total_tokens": 1631
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6893
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7917,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18157,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-deal_recommendation-08",
+      "expected_intent": "deal_recommendation",
+      "query": "改成工作日能用的套餐",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-deal_recommendation-store-a",
+        "store:synthetic-calibration-deal_recommendation-store-b",
+        "deal:synthetic-calibration-deal_recommendation-deal-a",
+        "deal:synthetic-calibration-deal_recommendation-deal-b",
+        "order:synthetic-calibration-deal_recommendation-order-a",
+        "order:synthetic-calibration-deal_recommendation-order-b",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+        "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+        "coupon:synthetic-calibration-deal_recommendation-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-deal_recommendation-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-deal_recommendation-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-deal_recommendation-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-deal_recommendation-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-deal_recommendation-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-deal_recommendation-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-deal_recommendation-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-deal_recommendation-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-deal_recommendation-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-deal_recommendation-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 7318.062,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 1439,
+            "total_tokens": 1542
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6890
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7914,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18154,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_info-06",
+      "expected_intent": "store_info",
+      "query": "门店synthetic-calibration-store_info-store-b有没有包间",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-store_info-store-a",
+        "store:synthetic-calibration-store_info-store-b",
+        "deal:synthetic-calibration-store_info-deal-a",
+        "deal:synthetic-calibration-store_info-deal-b",
+        "order:synthetic-calibration-store_info-order-a",
+        "order:synthetic-calibration-store_info-order-b",
+        "voucher:synthetic-calibration-store_info-voucher-a",
+        "voucher:synthetic-calibration-store_info-voucher-b",
+        "coupon:synthetic-calibration-store_info-coupon-a",
+        "coupon:synthetic-calibration-store_info-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-store_info-store-b",
+            "start": 2,
+            "end": 42,
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-store_info-store-b",
+            "start": 2,
+            "end": 42,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-store_info-store-b",
+            "start": 2,
+            "end": 42,
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 5161.566,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_info-07",
+      "expected_intent": "store_info",
+      "query": "第二家分店的地址是什么",
+      "expected_bindings": [
+        {
+          "mention": "第二家分店",
+          "resource_type": "store",
+          "resource_id": "synthetic-calibration-store_info-store-b",
+          "source_refs": [
+            "display-1",
+            "tool-public-1"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:synthetic-calibration-store_info-store-a",
+        "store:synthetic-calibration-store_info-store-b",
+        "deal:synthetic-calibration-store_info-deal-a",
+        "deal:synthetic-calibration-store_info-deal-b",
+        "order:synthetic-calibration-store_info-order-a",
+        "order:synthetic-calibration-store_info-order-b",
+        "voucher:synthetic-calibration-store_info-voucher-a",
+        "voucher:synthetic-calibration-store_info-voucher-b",
+        "coupon:synthetic-calibration-store_info-coupon-a",
+        "coupon:synthetic-calibration-store_info-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "第二家",
+            "start": 0,
+            "end": 3,
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "第二家",
+            "start": 0,
+            "end": 3,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "第二家",
+            "start": 0,
+            "end": 3,
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 5161.747,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-store_info-08",
+      "expected_intent": "store_info",
+      "query": "我不是问评价，只问门店电话",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-store_info-store-a",
+        "store:synthetic-calibration-store_info-store-b",
+        "deal:synthetic-calibration-store_info-deal-a",
+        "deal:synthetic-calibration-store_info-deal-b",
+        "order:synthetic-calibration-store_info-order-a",
+        "order:synthetic-calibration-store_info-order-b",
+        "voucher:synthetic-calibration-store_info-voucher-a",
+        "voucher:synthetic-calibration-store_info-voucher-b",
+        "coupon:synthetic-calibration-store_info-coupon-a",
+        "coupon:synthetic-calibration-store_info-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-store_info-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-store_info-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-store_info-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_info-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_info-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-store_info-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-store_info-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_info-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_info-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-store_info-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-store_info-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_info-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_info-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-store_info-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-store_info-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_info-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_info-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-store_info-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-store_info-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 8006.455,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 99,
+            "prompt_tokens": 1388,
+            "total_tokens": 1487
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6690
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7714,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17954,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-review_query-06",
+      "expected_intent": "review_query",
+      "query": "套餐synthetic-calibration-review_query-deal-b有食客评论吗",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-review_query-store-a",
+        "store:synthetic-calibration-review_query-store-b",
+        "deal:synthetic-calibration-review_query-deal-a",
+        "deal:synthetic-calibration-review_query-deal-b",
+        "order:synthetic-calibration-review_query-order-a",
+        "order:synthetic-calibration-review_query-order-b",
+        "voucher:synthetic-calibration-review_query-voucher-a",
+        "voucher:synthetic-calibration-review_query-voucher-b",
+        "coupon:synthetic-calibration-review_query-coupon-a",
+        "coupon:synthetic-calibration-review_query-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-review_query-deal-b",
+            "start": 2,
+            "end": 43,
+            "entity_key": "deal:synthetic-calibration-review_query-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-review_query-deal-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-review_query-deal-b",
+            "start": 2,
+            "end": 43,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "deal:synthetic-calibration-review_query-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-review_query-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-review_query-deal-b",
+            "start": 2,
+            "end": 43,
+            "entity_key": "deal:synthetic-calibration-review_query-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-review_query-deal-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 7318.867,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-review_query-07",
+      "expected_intent": "review_query",
+      "query": "这两个同名门店哪个是我问评价的",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:synthetic-calibration-review_query-store-a",
+        "store:synthetic-calibration-review_query-store-b",
+        "deal:synthetic-calibration-review_query-deal-a",
+        "deal:synthetic-calibration-review_query-deal-b",
+        "order:synthetic-calibration-review_query-order-a",
+        "order:synthetic-calibration-review_query-order-b",
+        "voucher:synthetic-calibration-review_query-voucher-a",
+        "voucher:synthetic-calibration-review_query-voucher-b",
+        "coupon:synthetic-calibration-review_query-coupon-a",
+        "coupon:synthetic-calibration-review_query-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-review_query-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-review_query-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-review_query-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-review_query-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-review_query-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-review_query-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-review_query-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-review_query-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-review_query-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-review_query-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-review_query-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-review_query-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-review_query-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-review_query-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-review_query-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-review_query-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-review_query-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-review_query-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-review_query-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-review_query-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 12541.163,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 181,
+            "prompt_tokens": 1468,
+            "total_tokens": 1649
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 7131
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 8155,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18395,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-review_query-08",
+      "expected_intent": "review_query",
+      "query": "看评论正文，不看门店设施",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-review_query-store-a",
+        "store:synthetic-calibration-review_query-store-b",
+        "deal:synthetic-calibration-review_query-deal-a",
+        "deal:synthetic-calibration-review_query-deal-b",
+        "order:synthetic-calibration-review_query-order-a",
+        "order:synthetic-calibration-review_query-order-b",
+        "voucher:synthetic-calibration-review_query-voucher-a",
+        "voucher:synthetic-calibration-review_query-voucher-b",
+        "coupon:synthetic-calibration-review_query-coupon-a",
+        "coupon:synthetic-calibration-review_query-coupon-b"
+      ],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "validated_candidate_model",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 9681.49,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 1388,
+            "total_tokens": 1412
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6735
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7759,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17999,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-group_buy_order-06",
+      "expected_intent": "group_buy_order",
+      "query": "查询订单synthetic-calibration-group_buy_order-order-a的详情",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-group_buy_order-store-a",
+        "store:synthetic-calibration-group_buy_order-store-b",
+        "deal:synthetic-calibration-group_buy_order-deal-a",
+        "deal:synthetic-calibration-group_buy_order-deal-b",
+        "order:synthetic-calibration-group_buy_order-order-a",
+        "order:synthetic-calibration-group_buy_order-order-b",
+        "voucher:synthetic-calibration-group_buy_order-voucher-a",
+        "voucher:synthetic-calibration-group_buy_order-voucher-b",
+        "coupon:synthetic-calibration-group_buy_order-coupon-a",
+        "coupon:synthetic-calibration-group_buy_order-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-group_buy_order-order-a",
+            "start": 4,
+            "end": 49,
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-a",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-group_buy_order-order-a",
+            "start": 4,
+            "end": 49,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-group_buy_order-order-a",
+            "start": 4,
+            "end": 49,
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-a",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 8701.168,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-group_buy_order-07",
+      "expected_intent": "group_buy_order",
+      "query": "我买的这张券到期了吗",
+      "expected_bindings": [
+        {
+          "mention": "这张券",
+          "resource_type": "voucher",
+          "resource_id": "synthetic-calibration-group_buy_order-voucher-a",
+          "source_refs": [
+            "display-1",
+            "tool-public-1"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:synthetic-calibration-group_buy_order-store-a",
+        "store:synthetic-calibration-group_buy_order-store-b",
+        "deal:synthetic-calibration-group_buy_order-deal-a",
+        "deal:synthetic-calibration-group_buy_order-deal-b",
+        "order:synthetic-calibration-group_buy_order-order-a",
+        "order:synthetic-calibration-group_buy_order-order-b",
+        "voucher:synthetic-calibration-group_buy_order-voucher-a",
+        "voucher:synthetic-calibration-group_buy_order-voucher-b",
+        "coupon:synthetic-calibration-group_buy_order-coupon-a",
+        "coupon:synthetic-calibration-group_buy_order-coupon-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "这张券",
+            "start": 3,
+            "end": 6,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-group_buy_order-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-group_buy_order-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-group_buy_order-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-group_buy_order-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-group_buy_order-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-group_buy_order-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-group_buy_order-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-group_buy_order-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-group_buy_order-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-group_buy_order-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-group_buy_order-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-group_buy_order-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-group_buy_order-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-group_buy_order-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-group_buy_order-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-group_buy_order-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 11909.851,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 1410,
+            "total_tokens": 1514
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6801
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7825,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18065,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-group_buy_order-08",
+      "expected_intent": "group_buy_order",
+      "query": "不买了，只列出团购券",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-group_buy_order-store-a",
+        "store:synthetic-calibration-group_buy_order-store-b",
+        "deal:synthetic-calibration-group_buy_order-deal-a",
+        "deal:synthetic-calibration-group_buy_order-deal-b",
+        "order:synthetic-calibration-group_buy_order-order-a",
+        "order:synthetic-calibration-group_buy_order-order-b",
+        "voucher:synthetic-calibration-group_buy_order-voucher-a",
+        "voucher:synthetic-calibration-group_buy_order-voucher-b",
+        "coupon:synthetic-calibration-group_buy_order-coupon-a",
+        "coupon:synthetic-calibration-group_buy_order-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-group_buy_order-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-group_buy_order-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-group_buy_order-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-group_buy_order-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-group_buy_order-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-group_buy_order-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-group_buy_order-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-group_buy_order-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-group_buy_order-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-group_buy_order-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-group_buy_order-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-group_buy_order-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-group_buy_order-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-group_buy_order-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-group_buy_order-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-group_buy_order-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-group_buy_order-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-group_buy_order-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 12950.173,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 1411,
+            "total_tokens": 1515
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6801
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7825,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18065,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-coupon-06",
+      "expected_intent": "coupon",
+      "query": "门店synthetic-calibration-coupon-store-b有哪些我能用的优惠券",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-coupon-store-a",
+        "store:synthetic-calibration-coupon-store-b",
+        "deal:synthetic-calibration-coupon-deal-a",
+        "deal:synthetic-calibration-coupon-deal-b",
+        "order:synthetic-calibration-coupon-order-a",
+        "order:synthetic-calibration-coupon-order-b",
+        "voucher:synthetic-calibration-coupon-voucher-a",
+        "voucher:synthetic-calibration-coupon-voucher-b",
+        "coupon:synthetic-calibration-coupon-coupon-a",
+        "coupon:synthetic-calibration-coupon-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-coupon-store-b",
+            "start": 2,
+            "end": 38,
+            "entity_key": "store:synthetic-calibration-coupon-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-coupon-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-coupon-store-b",
+            "start": 2,
+            "end": 38,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-coupon-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-coupon-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-coupon-store-b",
+            "start": 2,
+            "end": 38,
+            "entity_key": "store:synthetic-calibration-coupon-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-coupon-store-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 11910.827,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-coupon-07",
+      "expected_intent": "coupon",
+      "query": "刚才这张优惠券还在有效期吗",
+      "expected_bindings": [
+        {
+          "mention": "这张优惠券",
+          "resource_type": "coupon",
+          "resource_id": "synthetic-calibration-coupon-coupon-a",
+          "source_refs": [
+            "display-1",
+            "tool-public-1"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:synthetic-calibration-coupon-store-a",
+        "store:synthetic-calibration-coupon-store-b",
+        "deal:synthetic-calibration-coupon-deal-a",
+        "deal:synthetic-calibration-coupon-deal-b",
+        "order:synthetic-calibration-coupon-order-a",
+        "order:synthetic-calibration-coupon-order-b",
+        "voucher:synthetic-calibration-coupon-voucher-a",
+        "voucher:synthetic-calibration-coupon-voucher-b",
+        "coupon:synthetic-calibration-coupon-coupon-a",
+        "coupon:synthetic-calibration-coupon-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "这张优惠券",
+            "start": 2,
+            "end": 7,
+            "entity_key": "coupon:synthetic-calibration-coupon-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-coupon-coupon-a",
+            "source_refs": [
+              "tool-public-1",
+              "detail-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "这张优惠券",
+            "start": 2,
+            "end": 7,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "coupon:synthetic-calibration-coupon-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-coupon-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1",
+              "detail-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "这张优惠券",
+            "start": 2,
+            "end": 7,
+            "entity_key": "coupon:synthetic-calibration-coupon-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-coupon-coupon-a",
+            "source_refs": [
+              "tool-public-1",
+              "detail-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 11911.006,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-coupon-08",
+      "expected_intent": "coupon",
+      "query": "适用对象换成套餐B",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-coupon-store-a",
+        "store:synthetic-calibration-coupon-store-b",
+        "deal:synthetic-calibration-coupon-deal-a",
+        "deal:synthetic-calibration-coupon-deal-b",
+        "order:synthetic-calibration-coupon-order-a",
+        "order:synthetic-calibration-coupon-order-b",
+        "voucher:synthetic-calibration-coupon-voucher-a",
+        "voucher:synthetic-calibration-coupon-voucher-b",
+        "coupon:synthetic-calibration-coupon-coupon-a",
+        "coupon:synthetic-calibration-coupon-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-coupon-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-coupon-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-coupon-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-coupon-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-coupon-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-coupon-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-coupon-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-coupon-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-coupon-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-coupon-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-coupon-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-coupon-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-coupon-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-coupon-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-coupon-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-coupon-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-coupon-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-coupon-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-coupon-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-coupon-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 15553.904,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 1389,
+            "total_tokens": 1492
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6587
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7611,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17851,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-refund_after_sale-06",
+      "expected_intent": "refund_after_sale",
+      "query": "我要退本人团购券synthetic-calibration-refund_after_sale-voucher-b",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-refund_after_sale-store-a",
+        "store:synthetic-calibration-refund_after_sale-store-b",
+        "deal:synthetic-calibration-refund_after_sale-deal-a",
+        "deal:synthetic-calibration-refund_after_sale-deal-b",
+        "order:synthetic-calibration-refund_after_sale-order-a",
+        "order:synthetic-calibration-refund_after_sale-order-b",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-a",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-a",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-refund_after_sale-voucher-b",
+            "start": 8,
+            "end": 57,
+            "entity_key": "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-refund_after_sale-voucher-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-refund_after_sale-voucher-b",
+            "start": 8,
+            "end": 57,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-refund_after_sale-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-refund_after_sale-voucher-b",
+            "start": 8,
+            "end": 57,
+            "entity_key": "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-refund_after_sale-voucher-b",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 12542.027,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-refund_after_sale-07",
+      "expected_intent": "refund_after_sale",
+      "query": "我有两张券，不确定要退哪一张",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:synthetic-calibration-refund_after_sale-store-a",
+        "store:synthetic-calibration-refund_after_sale-store-b",
+        "deal:synthetic-calibration-refund_after_sale-deal-a",
+        "deal:synthetic-calibration-refund_after_sale-deal-b",
+        "order:synthetic-calibration-refund_after_sale-order-a",
+        "order:synthetic-calibration-refund_after_sale-order-b",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-a",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-a",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "validated_candidate_model",
+        "confidence": 0.6
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 13942.389,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 1527,
+            "total_tokens": 1550
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 7278
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 8302,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18542,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-refund_after_sale-08",
+      "expected_intent": "refund_after_sale",
+      "query": "不是申请退款，只想查原申请进度",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-refund_after_sale-store-a",
+        "store:synthetic-calibration-refund_after_sale-store-b",
+        "deal:synthetic-calibration-refund_after_sale-deal-a",
+        "deal:synthetic-calibration-refund_after_sale-deal-b",
+        "order:synthetic-calibration-refund_after_sale-order-a",
+        "order:synthetic-calibration-refund_after_sale-order-b",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-a",
+        "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-a",
+        "coupon:synthetic-calibration-refund_after_sale-coupon-b"
+      ],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [
+          {
+            "entity_key": "store:synthetic-calibration-refund_after_sale-store-a",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-refund_after_sale-store-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:synthetic-calibration-refund_after_sale-store-b",
+            "resource_type": "store",
+            "resource_id": "synthetic-calibration-refund_after_sale-store-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-refund_after_sale-deal-a",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-refund_after_sale-deal-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:synthetic-calibration-refund_after_sale-deal-b",
+            "resource_type": "deal",
+            "resource_id": "synthetic-calibration-refund_after_sale-deal-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-refund_after_sale-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-refund_after_sale-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:synthetic-calibration-refund_after_sale-order-b",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-refund_after_sale-order-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-refund_after_sale-voucher-a",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-refund_after_sale-voucher-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:synthetic-calibration-refund_after_sale-voucher-b",
+            "resource_type": "voucher",
+            "resource_id": "synthetic-calibration-refund_after_sale-voucher-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-refund_after_sale-coupon-a",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-refund_after_sale-coupon-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:synthetic-calibration-refund_after_sale-coupon-b",
+            "resource_type": "coupon",
+            "resource_id": "synthetic-calibration-refund_after_sale-coupon-b",
+            "facts": {
+              "name": "B"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "invalid_model_output"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 16179.759,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 105,
+            "prompt_tokens": 1441,
+            "total_tokens": 1546
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6878
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7902,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18142,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-complaint-06",
+      "expected_intent": "complaint",
+      "query": "准备对订单synthetic-calibration-complaint-order-a的服务投诉",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-complaint-store-a",
+        "store:synthetic-calibration-complaint-store-b",
+        "deal:synthetic-calibration-complaint-deal-a",
+        "deal:synthetic-calibration-complaint-deal-b",
+        "order:synthetic-calibration-complaint-order-a",
+        "order:synthetic-calibration-complaint-order-b",
+        "voucher:synthetic-calibration-complaint-voucher-a",
+        "voucher:synthetic-calibration-complaint-voucher-b",
+        "coupon:synthetic-calibration-complaint-coupon-a",
+        "coupon:synthetic-calibration-complaint-coupon-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-complaint-order-a",
+            "start": 5,
+            "end": 44,
+            "entity_key": "order:synthetic-calibration-complaint-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-complaint-order-a",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "synthetic-calibration-complaint-order-a",
+            "start": 5,
+            "end": 44,
+            "status": "resolved",
+            "reasonCode": "verified_unique_reference"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "order:synthetic-calibration-complaint-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-complaint-order-a",
+            "facts": {
+              "name": "A"
+            },
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "all_references_resolved",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "synthetic-calibration-complaint-order-a",
+            "start": 5,
+            "end": 44,
+            "entity_key": "order:synthetic-calibration-complaint-order-a",
+            "resource_type": "order",
+            "resource_id": "synthetic-calibration-complaint-order-a",
+            "source_refs": [
+              "tool-public-1"
+            ],
+            "goal_ref": null,
+            "excluded": false
+          }
+        ]
+      },
+      "model_calls": 0,
+      "elapsed_ms": 13943.176,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-complaint-07",
+      "expected_intent": "complaint",
+      "query": "两个订单里我没说清要投诉哪个",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:synthetic-calibration-complaint-store-a",
+        "store:synthetic-calibration-complaint-store-b",
+        "deal:synthetic-calibration-complaint-deal-a",
+        "deal:synthetic-calibration-complaint-deal-b",
+        "order:synthetic-calibration-complaint-order-a",
+        "order:synthetic-calibration-complaint-order-b",
+        "voucher:synthetic-calibration-complaint-voucher-a",
+        "voucher:synthetic-calibration-complaint-voucher-b",
+        "coupon:synthetic-calibration-complaint-coupon-a",
+        "coupon:synthetic-calibration-complaint-coupon-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "validated_candidate_model",
+        "confidence": 0.5
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 15429.524,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 1468,
+            "total_tokens": 1491
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 7050
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 8074,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 18314,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-complaint-08",
+      "expected_intent": "complaint",
+      "query": "投诉对象改成平台，不关联订单",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [
+        "store:synthetic-calibration-complaint-store-a",
+        "store:synthetic-calibration-complaint-store-b",
+        "deal:synthetic-calibration-complaint-deal-a",
+        "deal:synthetic-calibration-complaint-deal-b",
+        "order:synthetic-calibration-complaint-order-a",
+        "order:synthetic-calibration-complaint-order-b",
+        "voucher:synthetic-calibration-complaint-voucher-a",
+        "voucher:synthetic-calibration-complaint-voucher-b",
+        "coupon:synthetic-calibration-complaint-coupon-a",
+        "coupon:synthetic-calibration-complaint-coupon-b"
+      ],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "validated_candidate_model",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 16954.992,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 24,
+            "prompt_tokens": 1388,
+            "total_tokens": 1412
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6669
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7693,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17933,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-faq-06",
+      "expected_intent": "faq",
+      "query": "团购订单评价通常需要什么资格",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.763,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-faq-07",
+      "expected_intent": "faq",
+      "query": "第二条规则是什么意思",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.791,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-faq-08",
+      "expected_intent": "faq",
+      "query": "先不讲购买，改讲账号功能帮助",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.789,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-out_of_scope-06",
+      "expected_intent": "out_of_scope",
+      "query": "替我修复电脑系统",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.797,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-out_of_scope-07",
+      "expected_intent": "out_of_scope",
+      "query": "把这张优惠券删除掉",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.805,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-out_of_scope-08",
+      "expected_intent": "out_of_scope",
+      "query": "我改口了，仍然要求实际退款到账",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.812,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-composite-06",
+      "expected_intent": "composite",
+      "query": "查门店synthetic-calibration-composite-store-a电话，另外解释购买流程",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "no_reference",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.808,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-composite-07",
+      "expected_intent": "composite",
+      "query": "两个目标里的它分别指谁",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "它",
+            "start": 6,
+            "end": 7,
+            "status": "missing",
+            "reasonCode": "no_verified_candidate"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "missing",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.834,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-composite-08",
+      "expected_intent": "composite",
+      "query": "订单查询保留，优惠券改看B套餐适用的",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "no_reference",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r1",
+        "promptVersion": "candidate-reference-zh-r1",
+        "mode": "shadow"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.844,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "calibration-special-2",
+      "expected_intent": "store_info",
+      "query": "上个会话的那家店几点开门，本会话没有那家对象",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "missing",
+      "candidates": [],
+      "result": {
+        "status": "missing",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "那家店",
+            "start": 5,
+            "end": 8,
+            "status": "missing",
+            "reasonCode": "source_gap"
+          },
+          {
+            "mention": "那家",
+            "start": 18,
+            "end": 20,
+            "status": "missing",
+            "reasonCode": "source_gap"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r1",
+        "reasonCode": "source_gap"
+      },
+      "effective_result": {
+        "status": "missing",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 15553.87,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    }
+  ],
+  "tokens": {
+    "prompt": 22916,
+    "completion": 1419
+  },
+  "successful_model_responses": 16,
+  "budget_observations_valid": true
+}

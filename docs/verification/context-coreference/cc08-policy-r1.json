@@ -1,0 +1,69 @@
+{
+  "frozen_at": "2026-10-10T16:08:10.065849+00:00",
+  "policy": {
+    "version": "candidate-context-r1",
+    "prompt_version": "candidate-reference-zh-r1",
+    "files": {
+      "conversation/model_resolver.py": "4b60ac7078e3588a521a485d217f1868a5a5535e07557a97f99791ed75e76e60",
+      "conversation/resolver.py": "8644ae1b011b2939c038cfef7dde48a1f5b259a8cd00d00741a242c3f479b4c0",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "fbd385947b9d847a069e00eef668bba674470128d5bf798dfc33b03338b51616",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "ef912cec725f068873f647c644a2234ed5407375f2e6f1450ea44942f72a108f"
+  },
+  "calibration_file": "tests/results/cc08-calibration-r5.json",
+  "calibration_metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 8,
+      "denominator": 8,
+      "value": 1.0,
+      "wilson95": [
+        0.6755924351161198,
+        1
+      ]
+    },
+    "coverage": {
+      "numerator": 2,
+      "denominator": 4,
+      "value": 0.5,
+      "wilson95": [
+        0.15003898915214947,
+        0.8499610108478506
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 6,
+      "denominator": 6,
+      "value": 1.0,
+      "wilson95": [
+        0.6096657120978346,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1.0,
+      "wilson95": [
+        0.5101091635454027,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 10,
+      "denominator": 34,
+      "value": 0.29411764705882354,
+      "wilson95": [
+        0.1683463067042242,
+        0.4616890979471443
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 16,
+    "passed": false
+  },
+  "automatic_binding_allowed": false,
+  "reason": "校准覆盖率2/4低于80%，保持影子模式，阈值0.98不使用留出调参"
+}
