@@ -8,13 +8,13 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01自测Python97/Java26通过，进入冻结验收，步骤尚未勾选。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
 ## 当前安排与前置记录
 
@@ -25,8 +25,8 @@
 | 任务 | 交付 | 当前状态 | 前置 |
 |---|---|---|---|
 | TL-00 | 双仓基线、场景金标和证据模板冻结 | 已按步骤验收并提交 | 方案审阅及实施指令 |
-| TL-01 | 2.2协议和新工具传输契约 | 执行中 | TL-00 |
-| TL-02 | Spring任务目录、版本与私有查询 | 未执行 | TL-01 |
+| TL-01 | 2.2协议和新工具传输契约 | 已按步骤验收并提交 | TL-00 |
+| TL-02 | Spring任务目录、版本与私有查询 | 执行中 | TL-01 |
 | TL-03 | Spring持久控制命令和焦点交接 | 未执行 | TL-02 |
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 未执行 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 未执行 | TL-04 |
@@ -102,11 +102,11 @@ def test_frozen_case_defines_no_write_during_switch(frozen_cases):
 
 **文件：** 新增权威/镜像两个YAML，修改manifest及服务协议选择；测试`tests/test_task_lifecycle_protocol.py`、Phone `backend/src/test/java/com/fandazi/feature/agent/AgentTaskProtocolContractTest.java`。读取现有`service/contracts.py`与`AgentProtocolValidator`，不通过放松旧additionalProperties实现。
 
-- [ ] TL-01.1：冻结task/run/turn许可、目录水位/事件补读、命令退出/对账、支付重准备、control_reply和工具栅栏字段；旧2.0/2.1、旧工具YAML SHA保存。用新增2.2完整合法样例对原校验器建立红测：指定断言`合法2.2必须可校验`失败，不能以导入错误算红测。
-- [ ] TL-01.2：实现2.2独立Schema、内部控制和新版工具传输，沿用17个业务名称/payload允许集；未提供任何栅栏、未知动作、伪造身份/价格/授权字段严格拒绝。
-- [ ] TL-01.3：运行`python -m pytest tests/test_task_lifecycle_protocol.py tests/test_cross_repo_contracts.py -q`及`mvn -q -Dtest=AgentTaskProtocolContractTest test`，旧哈希全部相同，新权威/副本相同，缺字段/多字段测试通过；退出码均0。
-- [ ] TL-01.4：冻结双仓拟提交输入，在隔离归档执行上述测试及Agent编译、Spring package；报告分别给出旧兼容和新schema通过，不能声称调度功能已实现。
-- [ ] TL-01.5：精确提交权威Phone契约后再提交Agent镜像与适配，登记组合SHA、报告并更新进度；不得把旧契约重新格式化进提交。
+- [x] TL-01.1：冻结task/run/turn许可、目录水位/事件补读、命令退出/对账、支付重准备、control_reply和工具栅栏字段；旧2.0/2.1、旧工具YAML SHA保存。用新增2.2完整合法样例对原校验器建立红测：指定断言`合法2.2必须可校验`失败，不能以导入错误算红测。
+- [x] TL-01.2：实现2.2独立Schema、内部控制和新版工具传输，沿用17个业务名称/payload允许集；未提供任何栅栏、未知动作、伪造身份/价格/授权字段严格拒绝。
+- [x] TL-01.3：运行`python -m pytest tests/test_task_lifecycle_protocol.py tests/test_cross_repo_contracts.py -q`及`mvn -q -Dtest=AgentTaskProtocolContractTest test`，旧哈希全部相同，新权威/副本相同，缺字段/多字段测试通过；退出码均0。
+- [x] TL-01.4：冻结双仓拟提交输入，在隔离归档执行上述测试及Agent编译、Spring package；报告分别给出旧兼容和新schema通过，不能声称调度功能已实现。
+- [x] TL-01.5：精确提交权威Phone契约后再提交Agent镜像与适配，登记组合SHA、报告并更新进度；不得把旧契约重新格式化进提交。
 
 ```python
 def test_old_protocol_does_not_accept_control_fields(contracts, legacy_request):
