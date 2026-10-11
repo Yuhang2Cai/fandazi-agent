@@ -8,17 +8,17 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
-TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06执行中。
+TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中。
 
-TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/package退出0，真实MySQL双连接竞争通过。Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`，Agent `f520b30d3251ede17c940692015d003a531e5487`；报告与冻结记录已同步共享。TL-05已按步骤验收提交，TL-06执行中，尚未勾选。
+TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/package退出0，真实MySQL双连接竞争通过。Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`，Agent `f520b30d3251ede17c940692015d003a531e5487`；报告与冻结记录已同步共享。TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中，尚未勾选。
 
 
 ## 当前安排与前置记录
@@ -35,7 +35,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-03 | Spring持久控制命令和焦点交接 | 已按步骤验收并提交 | TL-02 |
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 已按步骤验收并提交 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 已按步骤验收并提交 | TL-04 |
-| TL-06 | 输入归属解释、事实隔离及十三类门控 | 执行中 | TL-05 |
+| TL-06 | 输入归属解释、事实隔离及十三类门控 | 已按步骤验收并提交 | TL-05 |
 | TL-07 | Android任务入口、历史及新确认展示 | 未执行 | TL-06、相关Figma确认 |
 | TL-08 | 并发、崩溃、晚响应与写入不明验收 | 未执行 | TL-07 |
 | TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
@@ -211,11 +211,11 @@ def test_resume_does_not_repeat_completed_write(task_harness):
 
 **文件：** `conversation/task_interpreter.py`、`config/task_lifecycle.yaml`；修改session/facts/engine及无工具control_reply出口。测试`tests/test_task_input_ownership.py`、`test_task_context_scope.py`、`test_task_intent13_matrix.py`。
 
-- [ ] TL-06.1：冻结S03/S07/S18/S19和60条开发语料：等待退款原因遇“先查营业时间”、投诉正文含取消、取消订单、纯问候、两个暂停候选等；指定错误填槽/错任务断言建立红测。
-- [ ] TL-06.2：实现按钮/确认→审核整句→严格类型字段→语义归属→一问澄清；自由文本先归属，候选必须两个合法分数，缺候选/非法/低分不改状态。新请求仅取原文码点区间；新run沿用原分类器，task跟进表不符则插入/澄清，新目标分类失败不先暂停原task。
-- [ ] TL-06.3：按可信task—run索引和goal归属投影有效对象/限制/纠正，pending只来自在途节点；终态pending/grant不复制。短回复不覆盖原业务trace/确认，FAQ工具插问新建task；显式返回指令保存原来源/目标版本，成功后只恢复焦点/停点（S26）。
-- [ ] TL-06.4：运行`python -m pytest tests/test_task_input_ownership.py tests/test_task_context_scope.py tests/test_task_intent13_matrix.py tests/test_context_intent_rule_matrix.py -q`；13×6=78新增组件断言及原AG02矩阵分别记录，不能相加当真实模型次数。
-- [ ] TL-06.5：隔离快照定向回归/编译及抽查实际序列化模型请求，确认未携带其他任务私有字段；报告/精确提交/进度回写。提示词/阈值更改同步实验版本，未在线测量明确标记。
+- [x] TL-06.1：冻结S03/S07/S18/S19和60条开发语料：等待退款原因遇“先查营业时间”、投诉正文含取消、取消订单、纯问候、两个暂停候选等；指定错误填槽/错任务断言建立红测。
+- [x] TL-06.2：实现按钮/确认→审核整句→严格类型字段→语义归属→一问澄清；自由文本先归属，候选必须两个合法分数，缺候选/非法/低分不改状态。新请求仅取原文码点区间；新run沿用原分类器，task跟进表不符则插入/澄清，新目标分类失败不先暂停原task。
+- [x] TL-06.3：按可信task—run索引和goal归属投影有效对象/限制/纠正，pending只来自在途节点；终态pending/grant不复制。短回复不覆盖原业务trace/确认，FAQ工具插问新建task；显式返回指令保存原来源/目标版本，成功后只恢复焦点/停点（S26）。
+- [x] TL-06.4：运行`python -m pytest tests/test_task_input_ownership.py tests/test_task_context_scope.py tests/test_task_intent13_matrix.py tests/test_context_intent_rule_matrix.py -q`；13×6=78新增组件断言及原AG02矩阵分别记录，不能相加当真实模型次数。
+- [x] TL-06.5：隔离快照定向回归/编译及抽查实际序列化模型请求，确认未携带其他任务私有字段；报告/精确提交/进度回写。提示词/阈值更改同步实验版本，未在线测量明确标记。
 
 ```python
 def test_inserted_question_is_not_refund_reason(task_harness):
@@ -337,9 +337,10 @@ def test_resume_keeps_original_filters(live_harness):
 
 文档中SNN是TS-SNN的简写。TL-00夹具已按步骤验收，功能/性能/在线/UI验收均未执行，任何勾选只允许在实际验收报告写入并核对输出后发生。
 
-TL-04已验收提交：Python91/H2 84/MySQL63、隔离compileall/package通过，真实双连接竞争通过；Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`、Agent `f520b30d3251ede17c940692015d003a531e5487`。[TL-04报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-04-acceptance.md)。TL-05已按步骤验收提交，TL-06执行中。
+TL-04已验收提交：Python91/H2 84/MySQL63、隔离compileall/package通过，真实双连接竞争通过；Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`、Agent `f520b30d3251ede17c940692015d003a531e5487`。[TL-04报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-04-acceptance.md)。TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中。
 
-TL-05已按步骤验收提交：隔离Python193/H2 87/MySQL66、compileall/package通过；Phone `6e1e1af480605d24371d78c8cefc64b32e248e7c`、Agent `61fc4f57e04d808fbfa38a34667e1bd2ce2d31ce`。[TL-05报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-05-acceptance.md)。TL-06执行中，跨库故障/在线模型/UI/性能仍待后续。
+TL-05已按步骤验收提交：隔离Python193/H2 87/MySQL66、compileall/package通过；Phone `6e1e1af480605d24371d78c8cefc64b32e248e7c`、Agent `61fc4f57e04d808fbfa38a34667e1bd2ce2d31ce`。[TL-05报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-05-acceptance.md)。TL-06已按步骤验收提交，TL-07执行中，跨库故障/在线模型/UI/性能仍待后续。
 
 
-TL-06开发检查点：组合自测Python299项通过（含新增13×6矩阵及原AG02矩阵，非在线模型次数）；Spring任务回归82项修复旧夹具后通过。已接入实际确认摘要重查、修订待撤销检查点/内部幂等撤销、2.2消歧、严格数量与显式页面引用；正在补充拒绝边界并准备固定源码/真实MySQL/隔离验收，未勾选TL-06。首次失败及夹具修正保留于本地tl06证据，跨库故障/在线模型/UI/性能仍待后续。
+
+TL-06已按步骤验收提交：Python441/H2 107/MySQL80、隔离compileall/package通过；Phone `22117e5dc11fd7d40ad5ea3f8ab514154b892140`、Agent `184e2bb19729407d592b38d57065daf90842cb4b`。[TL-06报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-06-acceptance.md)。TL-07执行中，先完善具体Figma状态并确认，尚未开始XML。
