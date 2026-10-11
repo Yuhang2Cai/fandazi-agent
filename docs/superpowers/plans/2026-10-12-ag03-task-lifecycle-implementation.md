@@ -8,13 +8,13 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：已收到用户实施授权，TL-00执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，后续TL-01待开始；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00正在冻结合成金标与观测接口；功能验收0，后续步骤未执行。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。后续TL-01待开始。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
 ## 当前安排与前置记录
 
@@ -24,7 +24,7 @@
 
 | 任务 | 交付 | 当前状态 | 前置 |
 |---|---|---|---|
-| TL-00 | 双仓基线、场景金标和证据模板冻结 | 执行中 | 方案审阅及实施指令 |
+| TL-00 | 双仓基线、场景金标和证据模板冻结 | 已按步骤验收并提交 | 方案审阅及实施指令 |
 | TL-01 | 2.2协议和新工具传输契约 | 未执行 | TL-00 |
 | TL-02 | Spring任务目录、版本与私有查询 | 未执行 | TL-01 |
 | TL-03 | Spring持久控制命令和焦点交接 | 未执行 | TL-02 |
@@ -80,11 +80,11 @@ Spring `AgentTaskRegistryService.directory(scope)`返回含任务事件水位的
 
 **文件：** Agent新增`tests/fixtures/task-lifecycle/scenarios.yaml`、`manifest.json`、`tests/task_lifecycle_harness.py`、`tests/test_task_lifecycle_fixture_contract.py`；Phone新增对应测试夹具；报告新增`tl00-freeze.json`。不复制真实用户历史。
 
-- [ ] TL-00.1：重新读取本规格和两仓master，记录完整SHA；Agent方案分支若基线变化先评估，Phone新分支必须从其当时master创建。保存原dirty清单、端口/AVD/数据库归属、范围、合成事件/幂等记录保留窗口及已提交前置；通过条件是起点可核对且没有从实验或dirty派生。
-- [ ] TL-00.2：为S01—S26各写固定合成身份、资源、输入/故障阶段、期望task/run/phase、允许工具、业务增量和失败原因；将S18的13×6组件与真实模型样本分开编号。manifest存各数据SHA及spec版本，红测故意篡改任务归属，须触发`任务金标归属不一致`断言。
-- [ ] TL-00.3：实现驱动`run_case(case_id, *, transport, fault=None) -> CaseObservation`，transport只取`component/live`；输出`task_ids, run_ids, turns, focus, slots, facts, phases, commands, event_watermarks, tool_receipts, unique_executions, business_delta, error_codes, source_refs`，另外只读`frozen_expected`来自调用前的冻结金标。facts按任务公开投影四类事实；限制键来自已验证事实而非给Slots新增未支持字段。live必须从真实接口/数据库读取，不可拿金标替身当观测；组件替身明确标注。
-- [ ] TL-00.4：运行`python -m pytest tests/test_task_lifecycle_fixture_contract.py -q`，26个场景均有输入/预期/证据字段且SHA校验通过；命令退出0。报告记录schema检查并明确尚未运行26个功能场景。
-- [ ] TL-00.5：冻结拟提交树，在Git归档重跑夹具校验及编译；仅提交夹具、驱动、报告和本任务进度。报告先写“夹具/基线通过，功能未验收”，再勾选TL-00；Phone提交另记，master不变。
+- [x] TL-00.1：重新读取本规格和两仓master，记录完整SHA；Agent方案分支若基线变化先评估，Phone新分支必须从其当时master创建。保存原dirty清单、端口/AVD/数据库归属、范围、合成事件/幂等记录保留窗口及已提交前置；通过条件是起点可核对且没有从实验或dirty派生。
+- [x] TL-00.2：为S01—S26各写固定合成身份、资源、输入/故障阶段、期望task/run/phase、允许工具、业务增量和失败原因；将S18的13×6组件与真实模型样本分开编号。manifest存各数据SHA及spec版本，红测故意篡改任务归属，须触发`任务金标归属不一致`断言。
+- [x] TL-00.3：实现驱动`run_case(case_id, *, transport, fault=None) -> CaseObservation`，transport只取`component/live`；输出`task_ids, run_ids, turns, focus, slots, facts, phases, commands, event_watermarks, tool_receipts, unique_executions, business_delta, error_codes, source_refs`，另外只读`frozen_expected`来自调用前的冻结金标。facts按任务公开投影四类事实；限制键来自已验证事实而非给Slots新增未支持字段。live必须从真实接口/数据库读取，不可拿金标替身当观测；组件替身明确标注。
+- [x] TL-00.4：运行`python -m pytest tests/test_task_lifecycle_fixture_contract.py -q`，26个场景均有输入/预期/证据字段且SHA校验通过；命令退出0。报告记录schema检查并明确尚未运行26个功能场景。
+- [x] TL-00.5：冻结拟提交树，在Git归档重跑夹具校验及编译；仅提交夹具、驱动、报告和本任务进度。报告先写“夹具/基线通过，功能未验收”，再勾选TL-00；Phone提交另记，master不变。
 
 测试契约示例（这里的Observation字段由本任务驱动定义）：
 
@@ -330,4 +330,4 @@ def test_resume_keeps_original_filters(live_harness):
 | S25 | TL-03/05/08 | 双服务进程单执行租约、普通完成补交及唯一业务记录 |
 | S26 | TL-06/07/09/10 | 明确返回原来源、目标变更失效、仅展示停点不自动业务 |
 
-文档中SNN是TS-SNN的简写。TL-00执行中，功能/性能/在线/UI验收均未执行，任何勾选只允许在实际验收报告写入并核对输出后发生。
+文档中SNN是TS-SNN的简写。TL-00夹具已按步骤验收，功能/性能/在线/UI验收均未执行，任何勾选只允许在实际验收报告写入并核对输出后发生。
