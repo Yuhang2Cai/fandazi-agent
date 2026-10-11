@@ -18,6 +18,8 @@
 
 TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04执行中。
 
+TL-04开发检查点：工具栅栏、按task/generation绑定与撤销grant、旧工具/领域入口隔离、只读执行回查及原订单支付重准备已实现；H2适用定向46项通过，追加无工具回复不延长授权正例后正在运行真实MySQL17项（含控制先提交/业务先提交双连接竞争）。尚未冻结验收提交，不勾选TL-04。历史旧外卖测试依赖已被应用扫描排除的组件，失败记录保留；当前17工具回归已通过9项。字段追加V2026101203，不修改已应用V2026101201/02，r2验收标准不变。
+
 ## 当前安排与前置记录
 
 方案基线：Agent master `58a3314973c611e1482612a1863b5f9d8352afe8`；Phone master `0b057716667b183677682e225153b8c513df1ca5`。Agent已从该master新建`codex/ag03-task-lifecycle`，目录`C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master`。Phone本轮只读，实施TL-00时再核对最新master并记录新分支起点。
