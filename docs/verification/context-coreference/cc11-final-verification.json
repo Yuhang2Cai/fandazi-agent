@@ -60,7 +60,40 @@
     "boundaries": "710项Android lint警告未全部治理；预算和在线实际usage区别保留；默认生产关闭，不声称未运行项目通过"
   },
   "performance_reuse": "取消路径在解释/读取/规划前确定性返回；R16→R21 AST只变_interpret_context/_read/ModelExtractor.interpret/DAGPlanner._build_prompt，R21→R23再变逐目标反馈与两项工具描述；取消、账本、状态、线程/池条件不变。原R7三档性能和CAS证据复用，不冒称R23全路径重测。",
-  "mandatory_steps": "CC-10全通过；CC-11.1至4证据齐全，CC-11.5精确提交待执行",
+  "mandatory_steps": "CC-10、CC-11必需步骤全部通过并已精确提交；待本次合入询问",
   "merge_authorized": false,
-  "reporting_first_failure": "首次整理器误把历史node/base_node文件当根目录文件；Git show失败后停止，定位实际路径并用Git对象号核验，未修改任何基线"
+  "reporting_first_failure": "首次整理器误把历史node/base_node文件当根目录文件；Git show失败后停止，定位实际路径并用Git对象号核验，未修改任何基线",
+  "delivered_source_commits": {
+    "phone": "25feaa2f54d1e0958b27e9312abfc07d2d78292e",
+    "agent": "ea4ab99e8de6a5b437518b63e528b076ae2bcd20"
+  },
+  "delivered_git_trees": {
+    "agent": "5aeee2f698c4ac4c4d44d986988d17d0c2ac225f",
+    "phone": "d88a89e0c4e9a97579ce8f6c5a5d677164d143b4"
+  },
+  "r26_precommit": {
+    "at": "2026-10-11T15:56:57.609250+00:00",
+    "git_tree": "5aeee2f698c4ac4c4d44d986988d17d0c2ac225f",
+    "changes_since_tested_r24": [
+      ".gitattributes",
+      "docs/TODO.md",
+      "docs/superpowers/plans/2026-10-10-context-coreference-implementation.md",
+      "docs/verification/context-coreference/2026-10-11-cc11-acceptance.md",
+      "docs/verification/context-coreference/cc08-policy-r1.json",
+      "docs/verification/context-coreference/cc08-policy-r2.json",
+      "docs/verification/context-coreference/cc11-final-verification.json"
+    ],
+    "all_executable_inputs_equal": true,
+    "release_refs_preserved": 7,
+    "release_smoke_exit": 0,
+    "staged_whitespace_exit": 0,
+    "files_checked": 124,
+    "actual_secret_matches": 0,
+    "first_failure": "原CRLF签名证据被默认Git视为行尾空白；只加按文件的cr-at-eol声明，保留真实空白检查和全部原始签名"
+  },
+  "final_exact_secret_scan": {
+    "agent_files": 124,
+    "phone_files": 18,
+    "matches": 0
+  }
 }
