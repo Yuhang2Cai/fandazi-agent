@@ -36,7 +36,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 已按步骤验收并提交 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 已按步骤验收并提交 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 已按步骤验收并提交 | TL-05 |
-| TL-07 | Android任务入口、历史及新确认展示 | 未执行 | TL-06、相关Figma确认 |
+| TL-07 | Android任务入口、历史及新确认展示 | 设计完成待确认，未验收 | TL-06、相关Figma确认 |
 | TL-08 | 并发、崩溃、晚响应与写入不明验收 | 未执行 | TL-07 |
 | TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
 | TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
@@ -344,3 +344,5 @@ TL-05已按步骤验收提交：隔离Python193/H2 87/MySQL66、compileall/packa
 
 
 TL-06已按步骤验收提交：Python441/H2 107/MySQL80、隔离compileall/package通过；Phone `22117e5dc11fd7d40ad5ea3f8ab514154b892140`、Agent `184e2bb19729407d592b38d57065daf90842cb4b`。[TL-06报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-06-acceptance.md)。TL-07执行中，先完善具体Figma状态并确认，尚未开始XML。
+
+TL-07设计检查点：8个完整Figma Frame已绘制，节点237:7/71/140/199/259/323/395/459；当前停点/暂停列表/处理中/核查/旧确认失效/新确认/歧义选择/返回已覆盖。[设计确认稿](../../ui-design/ag03-task-lifecycle-r2.md)已同步共享，待用户确认具体Frame；未开始XML，TL-07.1未勾选。

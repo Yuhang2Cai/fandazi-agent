@@ -131,3 +131,5 @@
 
 
 AG03 TL-06已按步骤验收并提交：Python441/H2 107/MySQL80及隔离构建通过，进入TL-07设计确认；真实模型/跨库故障/UI/性能仍待后续。
+
+AG03 TL-07：八屏Figma设计完成待用户确认，设计确认稿见`docs/ui-design/ag03-task-lifecycle-r2.md`；XML/Android测试/APK/Maestro尚未执行，不计完成。
