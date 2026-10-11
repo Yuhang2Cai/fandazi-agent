@@ -112,6 +112,9 @@ def test_dag_rejects_confirmation_on_preparation_before_tools():
     assert captured[-1][0] == "error"
     assert captured[-1][1]["code"] == "VALIDATION_ERROR"
     assert not tools.calls
+    # 私有失败检查点保留两轮稳定拒绝码，不记录模型原响应、用户凭证或完整请求。
+    rejected=store.load(request.run_id).get('planningRejections',[])
+    assert len(rejected)==2 and all(row['codes'] for row in rejected),'缺少复合规划拒绝原因'
 
 
 

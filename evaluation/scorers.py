@@ -49,8 +49,12 @@ def summarize(results, scores):
         passed = sum(value is True for value in values)
         dimensions[key] = dict(passed=passed, measured=measured, unmeasured=len(values)-measured,
                                accuracy=passed/measured if measured else None)
+    # 只对真正观察到的有效内容计算分位数，同时给出缺测数量，避免混用进度首事件。
+    content=[r.first_content_ms for r in results if r.first_content_ms is not None]
     return dict(schema_version="1", cases=len(results), dimensions=dimensions,
                 latency_ms={"p50": _quantile([r.elapsed_ms for r in results], .5),
                             "p95": _quantile([r.elapsed_ms for r in results], .95)},
                 first_event_ms={"p50": _quantile([r.first_event_ms for r in results if r.first_event_ms is not None], .5),
-                                "p95": _quantile([r.first_event_ms for r in results if r.first_event_ms is not None], .95)})
+                                "p95": _quantile([r.first_event_ms for r in results if r.first_event_ms is not None], .95)},
+                first_content_ms=dict(p50=_quantile(content,.5),p95=_quantile(content,.95),
+                    measured=len(content),unmeasured=len(results)-len(content)))

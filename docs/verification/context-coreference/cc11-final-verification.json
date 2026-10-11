@@ -1,0 +1,99 @@
+{
+  "at": "2026-10-11T15:52:11.954534+00:00",
+  "agent_git_tree": "11602729502413a25ca22fe24a2fb51295294d2f",
+  "agent_sha256": "9fc578284a314387e176f3a4b12adc0cb330a5fe812e5bcb4558244948390cca",
+  "phone_git_tree": "d88a89e0c4e9a97579ce8f6c5a5d677164d143b4",
+  "phone_sha256": "bd755649c60a4097f2f57b573b5d3133e7cf735b6d6023622ed5a061d64758be",
+  "agent_tests": {
+    "passed": 1120,
+    "skipped": 42,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 155.11,
+    "exit_code": 0,
+    "compileall_exit_code": 0,
+    "skip_reasons": {
+      "需真实 Spring/MySQL/新 Agent 同时运行": 4,
+      "需显式启用真实新 Agent 进程": 1,
+      "需显式启用实际CAS暂停及第二进程登记": 1,
+      "需显式启用CC-10独占真实服务": 18,
+      "需要显式启用本任务真实传输故障代理": 2,
+      "需独占真实摘要故障入口及本任务进程权限": 1,
+      "需要真实 MySQL 与显式开启的 development 夹具": 7,
+      "需要 Task2 最新 Spring 与真实 MySQL": 2,
+      "需要最新双服务与真实 MySQL": 3,
+      "需要真实开发 Spring/MySQL 及显式错误验证开关": 2,
+      "需要真实新 Agent 模型、规划与持久化": 1
+    }
+  },
+  "phone_tests": {
+    "maven_passed": 230,
+    "android_unit_passed": 392,
+    "lint_errors": 0,
+    "lint_warnings": 710,
+    "package_exit": 0,
+    "android_build_exit": 0,
+    "reuse": "R3只台账变化，全部产品/构建/依赖输入与实跑R2一致，详见等价证据"
+  },
+  "protected_baseline_files": [
+    "node/base_node/decisionNode.py",
+    "node/base_node/routerNode.py",
+    "config/local_exact_intents.yaml",
+    "config/intent_templates.yaml"
+  ],
+  "actual_secret_matches": 0,
+  "preliminary_exact_scan_files": 139,
+  "proofs": {
+    "cc10-candidate-r24-freeze.json": "dfab7da4c0b166518fd3f6507bc1d0d2469b6ad468a1609b07455c680f58b77e",
+    "cc11-r24-full.xml": "0ddfad9be870d3987a80df3fd0362a0bd320bf4038866dfbcae864367ea1ca75",
+    "cc11-r24-full.log": "5d31106dbba417a50ad187b45b7a83c87cd71f3fef3b300c6139bb06a61dcecc",
+    "cc11-r24-phone-r3-equivalence.json": "db845f2f0fdb2676dd42c87f33c44b18d5cd6ef7b6c9dda67f2dd101ad93ddc7",
+    "cc11-proposed-secret-scan-r3.json": "ba88d1492db97ab5203ddc903b1db37e6dd0b7b72c22f4199d345c1c392d662f",
+    "cc10-online-r4-readable-r1.json": "db95ef1bd8cf1951f01440201f42ce94f4387d7e4d6b0469cf18a7b511fb1560",
+    "cc10-r16-r21-reuse-scope-r1.json": "c6e11c267b1b8533f4dfc5d589d3bd7ef18cc20c5b8bceb73ac08fb90ee28bf3",
+    "cc10-r21-r23-contract-and-legacy-equivalence-r1.json": "145d73fa7552b842f3e68eb791663fd3ead10c0d6143d008403d780d18e2ab16"
+  },
+  "quality_review": {
+    "reviewer": "同一主Agent",
+    "blocking_findings": [],
+    "scope": "本任务139个精确增量；重点复核协议/身份/来源/CAS事务/低置信度与非法输出拒绝/每目标工具权限/确认版本/写入不明及审计降级；测试与记录中文注释同步",
+    "boundaries": "710项Android lint警告未全部治理；预算和在线实际usage区别保留；默认生产关闭，不声称未运行项目通过"
+  },
+  "performance_reuse": "取消路径在解释/读取/规划前确定性返回；R16→R21 AST只变_interpret_context/_read/ModelExtractor.interpret/DAGPlanner._build_prompt，R21→R23再变逐目标反馈与两项工具描述；取消、账本、状态、线程/池条件不变。原R7三档性能和CAS证据复用，不冒称R23全路径重测。",
+  "mandatory_steps": "CC-10、CC-11必需步骤全部通过并已精确提交；待本次合入询问",
+  "merge_authorized": false,
+  "reporting_first_failure": "首次整理器误把历史node/base_node文件当根目录文件；Git show失败后停止，定位实际路径并用Git对象号核验，未修改任何基线",
+  "delivered_source_commits": {
+    "phone": "25feaa2f54d1e0958b27e9312abfc07d2d78292e",
+    "agent": "ea4ab99e8de6a5b437518b63e528b076ae2bcd20"
+  },
+  "delivered_git_trees": {
+    "agent": "5aeee2f698c4ac4c4d44d986988d17d0c2ac225f",
+    "phone": "d88a89e0c4e9a97579ce8f6c5a5d677164d143b4"
+  },
+  "r26_precommit": {
+    "at": "2026-10-11T15:56:57.609250+00:00",
+    "git_tree": "5aeee2f698c4ac4c4d44d986988d17d0c2ac225f",
+    "changes_since_tested_r24": [
+      ".gitattributes",
+      "docs/TODO.md",
+      "docs/superpowers/plans/2026-10-10-context-coreference-implementation.md",
+      "docs/verification/context-coreference/2026-10-11-cc11-acceptance.md",
+      "docs/verification/context-coreference/cc08-policy-r1.json",
+      "docs/verification/context-coreference/cc08-policy-r2.json",
+      "docs/verification/context-coreference/cc11-final-verification.json"
+    ],
+    "all_executable_inputs_equal": true,
+    "release_refs_preserved": 7,
+    "release_smoke_exit": 0,
+    "staged_whitespace_exit": 0,
+    "files_checked": 124,
+    "actual_secret_matches": 0,
+    "first_failure": "原CRLF签名证据被默认Git视为行尾空白；只加按文件的cr-at-eol声明，保留真实空白检查和全部原始签名"
+  },
+  "final_exact_secret_scan": {
+    "agent_files": 124,
+    "phone_files": 18,
+    "matches": 0
+  }
+}

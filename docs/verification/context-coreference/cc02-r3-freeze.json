@@ -1,0 +1,7 @@
+{
+  "baseline": "e2b5e45645ada6d9bae801cc16ece7e789b01f66",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc02-r3",
+  "files": {
+    "database/schema/004_conversation_context.sql": "b50b58b916ea11a49af1c2d76afdbb48b851ffd7475aff4b4ab0f96974258b39"
+  }
+}

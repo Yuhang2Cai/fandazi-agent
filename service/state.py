@@ -1,6 +1,7 @@
 """短期任务持久化：独立 Agent MySQL 保存暂停槽位和内部凭证，公开事件不含这些私有字段。"""
 
 import copy
+from contextlib import nullcontext
 from datetime import datetime, timezone
 
 from sqlalchemy import JSON, Column, DateTime, MetaData, String, Table, select
@@ -29,12 +30,18 @@ class MySqlRunStore:
             value = connection.execute(select(self.runs.c.snapshot).where(self.runs.c.run_id == run_id)).scalar_one_or_none()
             return copy.deepcopy(value)
 
-    def save(self, state):
-        """原子保存暂停或终态；只保存恢复需要的槽位，不把长期记忆混入此表。"""
+    def save(self, state, *, connection=None):
+        """保存恢复检查点；同引擎活动连接可与公开控制事实共用事务，异常交调用方整体回滚。
+
+        默认仍由本模块提交，只有明确传入的活动事务才延迟提交；不接受跨库连接。
+        """
+        if connection is not None and (connection.engine is not self.engine or not connection.in_transaction()):
+            raise ValueError('运行检查点需要同引擎的活动事务')
         from sqlalchemy.dialects.mysql import insert
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         statement = insert(self.runs).values(run_id=state["runId"], user_id=state["userId"],
                                              session_id=state["sessionId"], snapshot=copy.deepcopy(state), updated_at=now)
         statement = statement.on_duplicate_key_update(snapshot=statement.inserted.snapshot, updated_at=statement.inserted.updated_at)
-        with self.engine.begin() as connection:
+        # 复用事务时不自行提交，确保取消检查点失败不会留下公开的取消成功记录。
+        with (self.engine.begin() if connection is None else nullcontext(connection)) as connection:
             connection.execute(statement)

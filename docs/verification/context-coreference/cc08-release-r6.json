@@ -1,0 +1,17 @@
+{
+  "version": "context-model-release-r1",
+  "config_ref": "config/context_coreference_evaluation.yaml",
+  "policy_ref": "docs/verification/context-coreference/cc08-policy-r6.json",
+  "calibration_ref": "tests/results/cc08-quality-v6-calibration-r1.json",
+  "heldout_ref": "tests/results/cc08-quality-v6-heldout-r1.json",
+  "dataset_root": "tests/fixtures/context-quality-v6",
+  "files": {
+    "config/context_coreference_evaluation.yaml": "6ed00f9fdd15176ba73f135c7e0881eaabd417925009ffbc95d0346696057e0e",
+    "docs/verification/context-coreference/cc08-policy-r6.json": "185d6812a0121612882efb27c7bac6a8176013222b8984b8194154354b73641b",
+    "tests/results/cc08-quality-v6-calibration-r1.json": "5fd0678494c036345fdb220274872f8f8531b54c50bef4df9a7736314e910a09",
+    "tests/results/cc08-quality-v6-heldout-r1.json": "3d2cee9032bf657e6a3d5e054939a379d5d669e1efb0799495e4103a386b363d",
+    "tests/fixtures/context-quality-v6/manifest.yaml": "ab7f0835e950529bce693d7695db598c05c67efa38f29b2218056f4aaa41ac09",
+    "tests/fixtures/context-quality-v6/calibration.yaml": "40587bf03b8709cfad7a870ee9bae329f3d471d57d092490ff7fd738a6c94ff7",
+    "tests/fixtures/context-quality-v6/heldout.yaml": "6908cdc2cc88d5fa23727abe1f4947cde971f862972a8e18af34b0a76637a175"
+  }
+}

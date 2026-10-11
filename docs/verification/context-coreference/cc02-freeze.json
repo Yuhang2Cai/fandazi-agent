@@ -1,0 +1,15 @@
+{
+  "baseline": "e2b5e45645ada6d9bae801cc16ece7e789b01f66",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc02",
+  "files": {
+    "conversation/__init__.py": "70ac3fd6e44352e92bf9e59d5df124abe9c6315986bb0b864b35d0e1e3ad9b80",
+    "conversation/models.py": "e57aa204c2ad8a6fe15adbc32e886a6dc556105fbd3e53447c2c99d04c1dbf9c",
+    "conversation/settings.py": "cab11a4fbdad85ffa2e54940a4291cb30a1b0e4ab6532910d6c8518c729b8d1b",
+    "conversation/store.py": "6c0e30f2be36b017dcfdb041d5c3329c2a77a766d656b5a0be923ecea90addb3",
+    "database/schema/004_conversation_context.sql": "89f9310fdfd981338a5cdc46006b63d57cde4c1f128c7b8371878eab2750acff",
+    "service/engine.py": "a09a2db7690e5ea4ae17e7e2cfdc3b78cb41f21d7c662b0ba52c49eb8fd785c2",
+    "service/providers.py": "b9a8f32763969d41922f73f1dfb589e34ccd0ab87003c12f848feb59720f4040",
+    "tests/test_conversation_settings.py": "cc997d30ec8d83e5a56143a2f191c0d461119515e712af18d8d9bc99ab016de6",
+    "tests/test_conversation_store.py": "ace981fda0bbd305e5a2ac4b63ebd771b7da119f5ab80f111d4ff1217f2e9d1f"
+  }
+}

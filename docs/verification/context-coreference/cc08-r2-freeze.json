@@ -1,0 +1,17 @@
+{
+  "baseline": "b698bd39f1b6ccc2e0deec697fc88582797698ed",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc08-r2",
+  "files": {
+    "config/context_coreference_evaluation.yaml": "6ed00f9fdd15176ba73f135c7e0881eaabd417925009ffbc95d0346696057e0e",
+    "conversation/model_resolver.py": "0580476bed76b9658f5aba69845cf8304b3040c5435d0e12821b99ecf4d3c8e9",
+    "conversation/resolver.py": "aa76b9e7501b022372ae6f79aefc284c376438b2795dbaae5b7be93b4daffe55",
+    "docs/verification/context-coreference/2026-10-11-model-budget-evidence.md": "d5dc4af04a2f931d3c6ba882fe9a3e58e4ee26ad35f283f13f9f4906f49679d8",
+    "docs/verification/context-coreference/cc08-policy-r1.json": "9ab320ca2e157dafb8fe0fec0484b46bfe6e2b6e08d8904fa161fb29cf27be54",
+    "docs/verification/context-coreference/cc08-policy-r2.json": "3ddca7a4455726e2a6723fd9ef20bc52f69021d2437b98d33ba97487a2670f61",
+    "docs/verification/context-coreference/cc08-r1-freeze.json": "d01066b05dca529ceb6bcc6537a1e3f31f3956c67597f51890d6ea3be3e230fa",
+    "tests/run_context_coreference_evaluation.py": "c25af2df62aa496e502242201f547184a1e975acd15b6329a4f1b8d57b92b81d",
+    "tests/test_context_evaluation_metrics.py": "2ff29aaf92b02b0ab820af15d8b52b8c1c070d95da6984ef8dca9b2276233ca5",
+    "tests/test_coreference_model.py": "a7f98ac0d83a0101aedfb38fa17f4bf6695322d5ed062795d5f2bd4f6d96b2d9",
+    "tests/test_coreference_rules.py": "737ddf6efd61efd3861249b72d97f4cb34fe0adebc5abb308a1d7e3204b782b0"
+  }
+}

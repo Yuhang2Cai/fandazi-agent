@@ -1,0 +1,13 @@
+{
+  "baseline": "774b88c974bceec6ce6f12b6da251943ea005144",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc05",
+  "files": {
+    "config/conversation_context.yaml": "9ed1acae1064c81d8b3c38c5b11c337f9a72cbdad21763ed840d042d569b0202",
+    "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+    "conversation/context.py": "f85eeeac11c21915e6032e88a6d6a1ce88e957a33f20aaf80973ce1f4bc23e16",
+    "conversation/settings.py": "48bbd5c63d66ad8778edb04482821303fbf3eb06adf7e2f5905979b03ff93a5a",
+    "tests/test_context_budget.py": "9a5025a67f448c89d70755a09a5ecef57b23fbfa2ddd59ee099fda176624b0ca",
+    "tests/test_context_layers.py": "d2ef2f4001f61f8d71a9a681106377683f143620b67e9f087a8e80ecfff9412d",
+    "tests/test_conversation_settings.py": "e5965b021fa7ade7be00c526130c439c7d6b713376e29aa1f1be6e65c27c6f42"
+  }
+}

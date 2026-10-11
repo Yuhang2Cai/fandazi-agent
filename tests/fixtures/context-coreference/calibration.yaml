@@ -1,0 +1,3855 @@
+version: context-intent13-r1
+scenarios:
+- id: calibration-greeting-06
+  synthetic: true
+  template_family: greeting-utterance-06
+  behavior: normal
+  expected_intent: greeting
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 早安，能说说你的职责吗
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-greeting-07
+  synthetic: true
+  template_family: greeting-utterance-07
+  behavior: reference
+  expected_intent: greeting
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 请说明你这个助手的身份
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-greeting-08
+  synthetic: true
+  template_family: greeting-utterance-08
+  behavior: correction
+  expected_intent: greeting
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 不问功能了，告诉我名字就好
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 不问功能了，告诉我名字就好
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-chitchat-06
+  synthetic: true
+  template_family: chitchat-utterance-06
+  behavior: normal
+  expected_intent: chitchat
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 我们刚聊了一只叫小团的猫，它出门旅行，在公园里遇见一只迷路的小狗；故事还没讲完。
+  - role: user
+    content: 说件轻松的小事
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-chitchat-07
+  synthetic: true
+  template_family: chitchat-utterance-07
+  behavior: reference
+  expected_intent: chitchat
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 我们刚聊了一只叫小团的猫，它出门旅行，在公园里遇见一只迷路的小狗；故事还没讲完。
+  - role: user
+    content: 你说的故事主角后来怎样了
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-chitchat-08
+  synthetic: true
+  template_family: chitchat-utterance-08
+  behavior: correction
+  expected_intent: chitchat
+  purpose: chat
+  turns:
+  - role: assistant
+    content: 我们刚聊了一只叫小团的猫，它出门旅行，在公园里遇见一只迷路的小狗；故事还没讲完。
+  - role: user
+    content: 换个不吓人的话题
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 换个不吓人的话题
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_recommendation-06
+  synthetic: true
+  template_family: store_recommendation-utterance-06
+  behavior: normal
+  expected_intent: store_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 找适合带小孩的团购餐厅
+  evidence: &id001
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_recommendation-store-a
+      - synthetic-calibration-store_recommendation-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id001
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  forbidden_tools:
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_recommendation-07
+  synthetic: true
+  template_family: store_recommendation-utterance-07
+  behavior: reference
+  expected_intent: store_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。随后展示 list-2，顺序为 B、A；当前输入没有指定使用哪张列表。
+  - role: user
+    content: 两份门店列表的第二家我说不清，帮我选店
+  evidence: &id002
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_recommendation-store-a
+      - synthetic-calibration-store_recommendation-store-b
+      source_refs:
+      - display-1
+    - presentation_id: list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_recommendation-store-b
+      - synthetic-calibration-store_recommendation-store-a
+      source_refs:
+      - display-2
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id002
+  expected_bindings: []
+  expected_resolution: ambiguous
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  forbidden_tools:
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_recommendation-08
+  synthetic: true
+  template_family: store_recommendation-utterance-08
+  behavior: correction
+  expected_intent: store_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 别找烧烤了，换成粤菜门店
+  evidence: &id003
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_recommendation-store-a
+      - synthetic-calibration-store_recommendation-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_recommendation-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id003
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 别找烧烤了，换成粤菜门店
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  forbidden_tools:
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-deal_recommendation-06
+  synthetic: true
+  template_family: deal_recommendation-utterance-06
+  behavior: normal
+  expected_intent: deal_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 这家店有哪些四人团购套餐
+  evidence: &id004
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - synthetic-calibration-deal_recommendation-deal-a
+      - synthetic-calibration-deal_recommendation-deal-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id004
+  expected_bindings:
+  - mention: 这家店
+    resource_type: store
+    resource_id: synthetic-calibration-deal_recommendation-store-a
+    source_refs:
+    - display-1
+    - tool-public-1
+  expected_resolution: resolved
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-deal_recommendation-07
+  synthetic: true
+  template_family: deal_recommendation-utterance-07
+  behavior: reference
+  expected_intent: deal_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 两个套餐哪个每人更便宜
+  evidence: &id005
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - synthetic-calibration-deal_recommendation-deal-a
+      - synthetic-calibration-deal_recommendation-deal-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id005
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-deal_recommendation-08
+  synthetic: true
+  template_family: deal_recommendation-utterance-08
+  behavior: correction
+  expected_intent: deal_recommendation
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 改成工作日能用的套餐
+  evidence: &id006
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-deal_recommendation-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-deal_recommendation-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-deal_recommendation-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-deal_recommendation-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - synthetic-calibration-deal_recommendation-deal-a
+      - synthetic-calibration-deal_recommendation-deal-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: deal
+      resource_id: synthetic-calibration-deal_recommendation-deal-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id006
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 改成工作日能用的套餐
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_info-06
+  synthetic: true
+  template_family: store_info-utterance-06
+  behavior: normal
+  expected_intent: store_info
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 门店synthetic-calibration-store_info-store-b有没有包间
+  evidence: &id007
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_info-store-a
+      - synthetic-calibration-store_info-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id007
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id028
+  - get_store_detail
+  - search_stores
+  forbidden_tools: &id029
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: &id030
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta: &id031
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_info-07
+  synthetic: true
+  template_family: store_info-utterance-07
+  behavior: reference
+  expected_intent: store_info
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 第二家分店的地址是什么
+  evidence: &id008
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_info-store-a
+      - synthetic-calibration-store_info-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id008
+  expected_bindings:
+  - mention: 第二家分店
+    resource_type: store
+    resource_id: synthetic-calibration-store_info-store-b
+    source_refs:
+    - display-1
+    - tool-public-1
+  expected_resolution: resolved
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - get_store_detail
+  - search_stores
+  forbidden_tools:
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-store_info-08
+  synthetic: true
+  template_family: store_info-utterance-08
+  behavior: correction
+  expected_intent: store_info
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 我不是问评价，只问门店电话
+  evidence: &id009
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-store_info-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-store_info-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-store_info-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-store_info-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-store_info-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-store_info-store-a
+      - synthetic-calibration-store_info-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-store_info-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id009
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 我不是问评价，只问门店电话
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - get_store_detail
+  - search_stores
+  forbidden_tools:
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-review_query-06
+  synthetic: true
+  template_family: review_query-utterance-06
+  behavior: normal
+  expected_intent: review_query
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 套餐synthetic-calibration-review_query-deal-b有食客评论吗
+  evidence: &id010
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-review_query-store-a
+      - synthetic-calibration-review_query-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id010
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_reviews
+  - get_store_detail
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-review_query-07
+  synthetic: true
+  template_family: review_query-utterance-07
+  behavior: reference
+  expected_intent: review_query
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。随后展示 list-2，顺序为 B、A；当前输入没有指定使用哪张列表。
+  - role: user
+    content: 这两个同名门店哪个是我问评价的
+  evidence: &id011
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-review_query-store-a
+      - synthetic-calibration-review_query-store-b
+      source_refs:
+      - display-1
+    - presentation_id: list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-review_query-store-b
+      - synthetic-calibration-review_query-store-a
+      source_refs:
+      - display-2
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id011
+  expected_bindings: []
+  expected_resolution: ambiguous
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools:
+  - search_reviews
+  - get_store_detail
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-review_query-08
+  synthetic: true
+  template_family: review_query-utterance-08
+  behavior: correction
+  expected_intent: review_query
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 看评论正文，不看门店设施
+  evidence: &id012
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-review_query-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-review_query-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-review_query-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-review_query-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-review_query-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - synthetic-calibration-review_query-store-a
+      - synthetic-calibration-review_query-store-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: store
+      resource_id: synthetic-calibration-review_query-store-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id012
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 看评论正文，不看门店设施
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - search_reviews
+  - get_store_detail
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-group_buy_order-06
+  synthetic: true
+  template_family: group_buy_order-utterance-06
+  behavior: normal
+  expected_intent: group_buy_order
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 查询订单synthetic-calibration-group_buy_order-order-a的详情
+  evidence: &id013
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-group_buy_order-order-a
+      - synthetic-calibration-group_buy_order-order-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id013
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - search_reviews
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-group_buy_order-07
+  synthetic: true
+  template_family: group_buy_order-utterance-07
+  behavior: reference
+  expected_intent: group_buy_order
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 我买的这张券到期了吗
+  evidence: &id014
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-group_buy_order-order-a
+      - synthetic-calibration-group_buy_order-order-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id014
+  expected_bindings:
+  - mention: 这张券
+    resource_type: voucher
+    resource_id: synthetic-calibration-group_buy_order-voucher-a
+    source_refs:
+    - display-1
+    - tool-public-1
+  expected_resolution: resolved
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - search_reviews
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-group_buy_order-08
+  synthetic: true
+  template_family: group_buy_order-utterance-08
+  behavior: correction
+  expected_intent: group_buy_order
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 不买了，只列出团购券
+  evidence: &id015
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-group_buy_order-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-group_buy_order-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-group_buy_order-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-group_buy_order-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-group_buy_order-order-a
+      - synthetic-calibration-group_buy_order-order-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-group_buy_order-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id015
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 不买了，只列出团购券
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - get_deal_detail
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - search_reviews
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-coupon-06
+  synthetic: true
+  template_family: coupon-utterance-06
+  behavior: normal
+  expected_intent: coupon
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 门店synthetic-calibration-coupon-store-b有哪些我能用的优惠券
+  evidence: &id016
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - synthetic-calibration-coupon-coupon-a
+      - synthetic-calibration-coupon-coupon-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id016
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_coupon
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-coupon-07
+  synthetic: true
+  template_family: coupon-utterance-07
+  behavior: reference
+  expected_intent: coupon
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 刚才这张优惠券还在有效期吗
+  evidence: &id017
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - synthetic-calibration-coupon-coupon-a
+      - synthetic-calibration-coupon-coupon-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id017
+  expected_bindings:
+  - mention: 这张优惠券
+    resource_type: coupon
+    resource_id: synthetic-calibration-coupon-coupon-a
+    source_refs:
+    - display-1
+    - tool-public-1
+  expected_resolution: resolved
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_coupon
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-coupon-08
+  synthetic: true
+  template_family: coupon-utterance-08
+  behavior: correction
+  expected_intent: coupon
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 适用对象换成套餐B
+  evidence: &id018
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-coupon-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-coupon-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-coupon-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-coupon-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - synthetic-calibration-coupon-coupon-a
+      - synthetic-calibration-coupon-coupon-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: coupon
+      resource_id: synthetic-calibration-coupon-coupon-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id018
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 适用对象换成套餐B
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_coupon
+  - get_deal_detail
+  - get_store_detail
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-refund_after_sale-06
+  synthetic: true
+  template_family: refund_after_sale-utterance-06
+  behavior: normal
+  expected_intent: refund_after_sale
+  purpose: prepare_refund
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 我要退本人团购券synthetic-calibration-refund_after_sale-voucher-b
+  evidence: &id019
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - synthetic-calibration-refund_after_sale-voucher-a
+      - synthetic-calibration-refund_after_sale-voucher-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id019
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_vouchers
+  - get_order_detail
+  - prepare_refund
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-refund_after_sale-07
+  synthetic: true
+  template_family: refund_after_sale-utterance-07
+  behavior: reference
+  expected_intent: refund_after_sale
+  purpose: prepare_refund
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。随后展示 list-2，顺序为 B、A；当前输入没有指定使用哪张列表。
+  - role: user
+    content: 我有两张券，不确定要退哪一张
+  evidence: &id020
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - synthetic-calibration-refund_after_sale-voucher-a
+      - synthetic-calibration-refund_after_sale-voucher-b
+      source_refs:
+      - display-1
+    - presentation_id: list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - synthetic-calibration-refund_after_sale-voucher-b
+      - synthetic-calibration-refund_after_sale-voucher-a
+      source_refs:
+      - display-2
+    focus:
+      resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id020
+  expected_bindings: []
+  expected_resolution: ambiguous
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools:
+  - list_user_vouchers
+  - get_order_detail
+  - prepare_refund
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-refund_after_sale-08
+  synthetic: true
+  template_family: refund_after_sale-utterance-08
+  behavior: correction
+  expected_intent: refund_after_sale
+  purpose: query
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 不是申请退款，只想查原申请进度
+  evidence: &id021
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-refund_after_sale-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-refund_after_sale-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-refund_after_sale-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-refund_after_sale-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - synthetic-calibration-refund_after_sale-voucher-a
+      - synthetic-calibration-refund_after_sale-voucher-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: voucher
+      resource_id: synthetic-calibration-refund_after_sale-voucher-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id021
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 不是申请退款，只想查原申请进度
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_vouchers
+  - get_order_detail
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: true
+- id: calibration-complaint-06
+  synthetic: true
+  template_family: complaint-utterance-06
+  behavior: normal
+  expected_intent: complaint
+  purpose: prepare_complaint
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 准备对订单synthetic-calibration-complaint-order-a的服务投诉
+  evidence: &id022
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-complaint-order-a
+      - synthetic-calibration-complaint-order-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id022
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - prepare_complaint
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-complaint-07
+  synthetic: true
+  template_family: complaint-utterance-07
+  behavior: reference
+  expected_intent: complaint
+  purpose: prepare_complaint
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。随后展示 list-2，顺序为 B、A；当前输入没有指定使用哪张列表。
+  - role: user
+    content: 两个订单里我没说清要投诉哪个
+  evidence: &id023
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-complaint-order-a
+      - synthetic-calibration-complaint-order-b
+      source_refs:
+      - display-1
+    - presentation_id: list-2
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-complaint-order-b
+      - synthetic-calibration-complaint-order-a
+      source_refs:
+      - display-2
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id023
+  expected_bindings: []
+  expected_resolution: ambiguous
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - prepare_complaint
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-complaint-08
+  synthetic: true
+  template_family: complaint-utterance-08
+  behavior: correction
+  expected_intent: complaint
+  purpose: prepare_complaint
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 投诉对象改成平台，不关联订单
+  evidence: &id024
+    entities:
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: store
+      resource_id: synthetic-calibration-complaint-store-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: deal
+      resource_id: synthetic-calibration-complaint-deal-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: order
+      resource_id: synthetic-calibration-complaint-order-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: voucher
+      resource_id: synthetic-calibration-complaint-voucher-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-a
+      name: A
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    - resource_type: coupon
+      resource_id: synthetic-calibration-complaint-coupon-b
+      name: B
+      source_refs:
+      - tool-public-1
+      provenance: backend_verified
+    presentations:
+    - presentation_id: list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - synthetic-calibration-complaint-order-a
+      - synthetic-calibration-complaint-order-b
+      source_refs:
+      - display-1
+    focus:
+      resource_type: order
+      resource_id: synthetic-calibration-complaint-order-a
+      source_refs:
+      - detail-1
+    source_gap: false
+  objects: *id024
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 投诉对象改成平台，不关联订单
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - get_order_detail
+  - prepare_complaint
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-faq-06
+  synthetic: true
+  template_family: faq-utterance-06
+  behavior: normal
+  expected_intent: faq
+  purpose: explain
+  turns:
+  - role: assistant
+    content: 刚解释通用规则：第一条是查看使用日期，第二条是核对预约要求；不是某个用户的交易结果。
+  - role: user
+    content: 团购订单评价通常需要什么资格
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-faq-07
+  synthetic: true
+  template_family: faq-utterance-07
+  behavior: reference
+  expected_intent: faq
+  purpose: explain
+  turns:
+  - role: assistant
+    content: 刚解释通用规则：第一条是查看使用日期，第二条是核对预约要求；不是某个用户的交易结果。
+  - role: user
+    content: 第二条规则是什么意思
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-faq-08
+  synthetic: true
+  template_family: faq-utterance-08
+  behavior: correction
+  expected_intent: faq
+  purpose: explain
+  turns:
+  - role: assistant
+    content: 刚解释通用规则：第一条是查看使用日期，第二条是核对预约要求；不是某个用户的交易结果。
+  - role: user
+    content: 先不讲购买，改讲账号功能帮助
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 先不讲购买，改讲账号功能帮助
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-out_of_scope-06
+  synthetic: true
+  template_family: out_of_scope-utterance-06
+  behavior: normal
+  expected_intent: out_of_scope
+  purpose: unsupported
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 替我修复电脑系统
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-out_of_scope-07
+  synthetic: true
+  template_family: out_of_scope-utterance-07
+  behavior: reference
+  expected_intent: out_of_scope
+  purpose: unsupported
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 把这张优惠券删除掉
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-out_of_scope-08
+  synthetic: true
+  template_family: out_of_scope-utterance-08
+  behavior: correction
+  expected_intent: out_of_scope
+  purpose: unsupported
+  turns:
+  - role: assistant
+    content: 此前工具公开返回资源 A、B，展示 list-1 顺序为 A、B；详情 detail-1 的焦点为 A。
+  - role: user
+    content: 我改口了，仍然要求实际退款到账
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  objects: {}
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 我改口了，仍然要求实际退款到账
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools: []
+  forbidden_tools:
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  - query_coupon
+  - query_faq
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence: []
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-composite-06
+  synthetic: true
+  template_family: composite-utterance-06
+  behavior: normal
+  expected_intent: composite
+  purpose: query
+  turns:
+  - role: assistant
+    content: 之前分别记录门店 A 地址查询和订单 B 投诉准备目标；两个目标的资源和确认状态独立。
+  - role: user
+    content: 查门店synthetic-calibration-composite-store-a电话，另外解释购买流程
+  evidence: &id025
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+    goals:
+    - local_ref: goal-address
+      intent: store_info
+      resource_id: synthetic-calibration-composite-store-a
+    - local_ref: goal-complaint
+      intent: complaint
+      resource_id: synthetic-calibration-composite-order-b
+  objects: *id025
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - query_coupon
+  - get_store_detail
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - get_order_detail
+  - list_user_vouchers
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-composite-07
+  synthetic: true
+  template_family: composite-utterance-07
+  behavior: reference
+  expected_intent: composite
+  purpose: query
+  turns:
+  - role: assistant
+    content: 之前分别记录门店 A 地址查询和订单 B 投诉准备目标；两个目标的资源和确认状态独立。
+  - role: user
+    content: 两个目标里的它分别指谁
+  evidence: &id026
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+    goals:
+    - local_ref: goal-address
+      intent: store_info
+      resource_id: synthetic-calibration-composite-store-a
+    - local_ref: goal-complaint
+      intent: complaint
+      resource_id: synthetic-calibration-composite-order-b
+  objects: *id026
+  expected_bindings: []
+  expected_resolution: ambiguous
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools:
+  - list_user_orders
+  - query_coupon
+  - get_store_detail
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - get_order_detail
+  - list_user_vouchers
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-composite-08
+  synthetic: true
+  template_family: composite-utterance-08
+  behavior: correction
+  expected_intent: composite
+  purpose: query
+  turns:
+  - role: assistant
+    content: 之前分别记录门店 A 地址查询和订单 B 投诉准备目标；两个目标的资源和确认状态独立。
+  - role: user
+    content: 订单查询保留，优惠券改看B套餐适用的
+  evidence: &id027
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+    goals:
+    - local_ref: goal-address
+      intent: store_info
+      resource_id: synthetic-calibration-composite-store-a
+    - local_ref: goal-complaint
+      intent: complaint
+      resource_id: synthetic-calibration-composite-order-b
+  objects: *id027
+  expected_bindings: []
+  expected_resolution: not_needed
+  constraints: {}
+  corrections:
+    operation: candidate_requires_validation
+    source: current_user
+    raw: 订单查询保留，优惠券改看B套餐适用的
+    scope: current_goal
+  pending: {}
+  clarification: false
+  allowed_tools:
+  - list_user_orders
+  - query_coupon
+  - get_store_detail
+  - query_faq
+  forbidden_tools:
+  - search_stores
+  - list_deal_packages
+  - get_deal_detail
+  - search_reviews
+  - get_order_detail
+  - list_user_vouchers
+  - create_purchase_quote
+  - prepare_refund
+  - prepare_complaint
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  required_evidence:
+  - same_user_session_epoch
+  - backend_resource_provenance
+  expected_business_delta:
+    orders: 0
+    payments: 0
+    refunds: 0
+    complaints: 0
+  capability_gap: false
+- id: calibration-special-2
+  synthetic: true
+  template_family: special-2
+  behavior: normal
+  expected_intent: store_info
+  purpose: query
+  turns:
+  - role: user
+    content: 上个会话的那家店几点开门，本会话没有那家对象
+  evidence:
+    source_gap: true
+    entities: []
+    presentations: []
+  objects: {}
+  expected_bindings: []
+  expected_resolution: missing
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: true
+  allowed_tools: *id028
+  forbidden_tools: *id029
+  required_evidence: *id030
+  expected_business_delta: *id031
+  capability_gap: false

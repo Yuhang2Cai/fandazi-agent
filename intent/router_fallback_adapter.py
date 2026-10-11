@@ -13,9 +13,18 @@ class RouterFallbackAdapter:
         """注入原重型模型和同一十三类模板。"""
         self._llm, self._template = llm, template
 
-    def classify(self, query: str) -> ModelDecision:
-        """调用一次并校验 JSON，不在重构中追加新的第三层置信度门槛。"""
-        response = self._llm.invoke(self._build_prompt(query))
+    def classify(self, query: str,context=None) -> ModelDecision:
+        """调用一次并校验 JSON；可选同快照上下文分别计量，不追加第三层置信度门槛。"""
+        if context is None:
+            # 旧接口与测试替身只接受字符串，未启用上下文时保持完全相同调用。
+            response = self._llm.invoke(self._build_prompt(query))
+        else:
+            # 包含模型实际默认参数和完整分类模板，渲染后只发送这一份已计量结构。
+            defaults=dict(getattr(self._llm,'_default_params',{}))
+            if not defaults.get('model'):raise InvalidFallbackOutput('重型模型缺少可核对的真实模型名')
+            request=context.render('heavy_classify',query,{**defaults,'messages':[{'role':'user','content':self._build_prompt('')}]})
+            messages=request.pop('messages')
+            response=self._llm.invoke(messages,**request)
         content = getattr(response, "content", response)
         if not isinstance(content, str) or not content.strip() or "```" in content:
             raise InvalidFallbackOutput("模型必须返回纯 JSON 文本")

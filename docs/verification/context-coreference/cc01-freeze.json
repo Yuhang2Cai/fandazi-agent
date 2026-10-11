@@ -1,0 +1,39 @@
+{
+  "agent": {
+    "baseline": "644258a36d497a13ab24cfd9abe0c8673d95daeb",
+    "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc01-r3",
+    "files": {
+      ".gitattributes": "77356fa0afadc8d9a608412670f30b4031720c4814e0b80c23c141a4ea8a49e3",
+      "config/contracts/agent-protocol-v2.1.yaml": "b5729dda29d2c79a81bbd476f718a705815bd98d1e1bcd20d2d484f90948bb88",
+      "config/contracts/manifest.yaml": "c6a9ba3f97cc6020ef8815f74f15c3831d6620fe1db533631c21d581ec05dce5",
+      "service/app.py": "52fefc96ef58d16358580db28d86dbc528635389f31c6cb43c12fe075020f978",
+      "service/contracts.py": "5b7b0a0cf9efe3fd1370655f0bf06dc172039a0f199871f3a32015a295b7bf3f",
+      "service/engine.py": "641c2e03a6e8ff8920c20c2979005663d03761823950ba5392428e216ef1e47d",
+      "service/models.py": "6019de48577c09fab90a4a76d4133cdeb92f0c5ac0193f64316feb19f0f88539",
+      "tests/test_context_protocol.py": "76e1f13440caca7dba332bc7536402b51a14f5db8fd56ff9db6a53b3b5c9b0f3",
+      "tests/test_cross_repo_contracts.py": "697b8afbf9882e79b343420c2d6f2d082744ec8a203045225ca6ed63e746782f"
+    }
+  },
+  "phone": {
+    "baseline": "3e5096b951a752d2d93a87b75dd6f8d745dbddbc",
+    "snapshot": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\cc01-r3",
+    "files": {
+      "backend/pom.xml": "428e9c1ca8eafc83a3f1dc02de29c6dafcc20ff2c41f18ad6505e79369e04967",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSource.java": "c6932db26bd032d954c7c39d58e3f9950fc84dfa4b07f4571788cc2c4bb153e2",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSourceRepository.java": "3ea41c92e13b5811f90fe537441901b016ff8bafc6931898fb17c60365c03949",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSourceService.java": "35ff2c890e88e2193468d4d01cebe80133b12eba5a99f042905131318c82da91",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayService.java": "adeb6b383684d2f63679361b512955862497de9da533101b9cd5a58fae54b294",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentHistoryRecordingService.java": "f66b250dad91dc9dfb5cff9f73c635a01eeda5b8550c584b64943447760c8a68",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentProtocolValidator.java": "a0efdb9ff0018e9be038eddf715d5a6e1a5cc463a3d061d8de57d97ddfde4e89",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentRunRequest.java": "a8b633bd07950af5576f594330a3953a9cdd96b476f094deaa6a57f136a0e9a4",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentSession.java": "01cdd23ef955a394fe0889dbd88495d9bd2b7f4b8cb9249c1b3f02e67f41b0a4",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentSessionService.java": "db1b0a0781ef12294932c3600ed23d55567a75a7e027eef60b69951a805347eb",
+      "backend/src/main/java/com/fandazi/feature/agent/HttpAgentServiceClient.java": "d848c434208bfcd934693136355c411807a955bde1c1ab5ad60002d57ddee69c",
+      "backend/src/main/resources/db/migration/V2026101001__conversation_context_sources.sql": "fb73023cce0d76cbd2177c888c2b92f9f41350d01a719f2f2189361f9d31a801",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentContextProtocolTest.java": "b6b56bd5c12a18892d1960d3ab1f64136975d8109899fe7a2109d1058a43c33c",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentConversationSourceTest.java": "69f61fcf4e4b2ed2da0aee4082651875ce48bdc4e06187688f6739920ef4da18",
+      "contracts/agent-protocol-v2.1.yaml": "b5729dda29d2c79a81bbd476f718a705815bd98d1e1bcd20d2d484f90948bb88",
+      "docs/development/branch-management.md": "c36a7be892521e3e8fba5ada2326a78029712e3943bb48541af360dc529890bf"
+    }
+  }
+}

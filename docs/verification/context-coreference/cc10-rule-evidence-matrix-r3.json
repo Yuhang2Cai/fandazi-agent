@@ -1,0 +1,5694 @@
+{
+  "version": "cc10-rule-evidence-matrix-r3",
+  "at": "2026-10-11T15:30:52.254637+00:00",
+  "source": {
+    "at": "2026-10-11T14:13:13.140001+00:00",
+    "agent_tree": "0eaf02bc45386bf0341ffd52d949669eaa9396ec7189b66c37d27fe0a026d17c",
+    "agent_git_tree": "055539e5986e77877d64e2368c0a4713616b7756",
+    "spec_sha256": "dbca59b9d69b95a642e1c9be3f3023f0a9c4f39ee85e18a168ad42bf8004ce4e",
+    "harness_sha256": "d0f6ceb71d16362f94647caf5f012e5bed45a4647890daa40835b930aba25261",
+    "purpose": "78项组件按步骤验收；不计真实服务或在线模型质量"
+  },
+  "evidence_levels": {
+    "original_240": "仅输入契约覆盖，不声称240条真实服务通过",
+    "components_78": "事实视图过滤/歧义与目的工具门控；不验证模型抽取，也不制造真实工具来源",
+    "actual_normal_13": "实际模型/公开网关/双MySQL工具关联与业务增量",
+    "online_r3": "首次117完成，原始Full34/39；不覆写失败或FAQ金标冲突",
+    "online_r4": "首次117已完成；各项按实际分母计数，不将B2缺失purpose当错误或正确"
+  },
+  "intents": {
+    "chitchat": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-chitchat]",
+          "test_six_context_rules_per_intent[constraints-chitchat]",
+          "test_six_context_rules_per_intent[corrections-chitchat]",
+          "test_six_context_rules_per_intent[pending-chitchat]",
+          "test_six_context_rules_per_intent[clarification-chitchat]",
+          "test_six_context_rules_per_intent[tools-chitchat]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-chitchat.json",
+        "sha256": "c17e4fbcedb60ed07c696aa44f3651a714558ce0be140f85d4f9f89c693f38fd",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-chitchat-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-chitchat-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-chitchat-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-chitchat-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "complaint": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-complaint]",
+          "test_six_context_rules_per_intent[constraints-complaint]",
+          "test_six_context_rules_per_intent[corrections-complaint]",
+          "test_six_context_rules_per_intent[pending-complaint]",
+          "test_six_context_rules_per_intent[clarification-complaint]",
+          "test_six_context_rules_per_intent[tools-complaint]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-complaint.json",
+        "sha256": "f207cb92d8117a27ab9d4950c674bc58d47097f5c1cce72ae425459e53a626c6",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 1
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-complaint-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": false,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": false,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": false,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-complaint-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-complaint-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-complaint-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "composite": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-composite]",
+          "test_six_context_rules_per_intent[constraints-composite]",
+          "test_six_context_rules_per_intent[corrections-composite]",
+          "test_six_context_rules_per_intent[pending-composite]",
+          "test_six_context_rules_per_intent[clarification-composite]",
+          "test_six_context_rules_per_intent[tools-composite]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-composite.json",
+        "sha256": "9aed53b945ebf736e543b8d8e05c533a54572c80d734b0e595ff7b5c049a5947",
+        "tools": [
+          "query_faq",
+          "list_user_orders"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 2,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 2
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 1,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 1,
+                "correct": 1
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 1
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-composite-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-composite-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-composite-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-composite-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "coupon": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-coupon]",
+          "test_six_context_rules_per_intent[constraints-coupon]",
+          "test_six_context_rules_per_intent[corrections-coupon]",
+          "test_six_context_rules_per_intent[pending-coupon]",
+          "test_six_context_rules_per_intent[clarification-coupon]",
+          "test_six_context_rules_per_intent[tools-coupon]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-coupon.json",
+        "sha256": "4516b64772d7b08dc83ac973252beba27f387635f265b8112dac44e70c7c9b1a",
+        "tools": [
+          "query_coupon"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-coupon-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-coupon-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-coupon-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-coupon-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "deal_recommendation": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-deal_recommendation]",
+          "test_six_context_rules_per_intent[constraints-deal_recommendation]",
+          "test_six_context_rules_per_intent[corrections-deal_recommendation]",
+          "test_six_context_rules_per_intent[pending-deal_recommendation]",
+          "test_six_context_rules_per_intent[clarification-deal_recommendation]",
+          "test_six_context_rules_per_intent[tools-deal_recommendation]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-deal_recommendation.json",
+        "sha256": "6aba08d039bb1e4d3edc0aacd84c754b2bc589847fcfd547b94e6218e0bcb8fb",
+        "tools": [
+          "list_deal_packages"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 1
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 2,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 2
+              },
+              "target": {
+                "observed": 3,
+                "correct": 2
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 2
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-deal_recommendation-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-deal_recommendation-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-deal_recommendation-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-deal_recommendation-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "faq": {
+      "original_input_contract_counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-faq]",
+          "test_six_context_rules_per_intent[constraints-faq]",
+          "test_six_context_rules_per_intent[corrections-faq]",
+          "test_six_context_rules_per_intent[pending-faq]",
+          "test_six_context_rules_per_intent[clarification-faq]",
+          "test_six_context_rules_per_intent[tools-faq]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-faq.json",
+        "sha256": "e309e661d9acfefbbc3718ea05242970adc82234dbb8f558f75b59ab7d1fb68b",
+        "tools": [
+          "query_faq"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-faq-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-faq-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-faq-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-faq-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "greeting": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-greeting]",
+          "test_six_context_rules_per_intent[constraints-greeting]",
+          "test_six_context_rules_per_intent[corrections-greeting]",
+          "test_six_context_rules_per_intent[pending-greeting]",
+          "test_six_context_rules_per_intent[clarification-greeting]",
+          "test_six_context_rules_per_intent[tools-greeting]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-greeting.json",
+        "sha256": "73e4426319c9c842d7534d64cd8650f3c97ca1fc757258660a90732f60bad873",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-greeting-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-greeting-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-greeting-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-greeting-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "group_buy_order": {
+      "original_input_contract_counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-group_buy_order]",
+          "test_six_context_rules_per_intent[constraints-group_buy_order]",
+          "test_six_context_rules_per_intent[corrections-group_buy_order]",
+          "test_six_context_rules_per_intent[pending-group_buy_order]",
+          "test_six_context_rules_per_intent[clarification-group_buy_order]",
+          "test_six_context_rules_per_intent[tools-group_buy_order]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-group_buy_order.json",
+        "sha256": "fba6db057ec7f26c119499a72c507196bf578d9fd55b6cb7a46f6d5363aec57b",
+        "tools": [
+          "list_user_orders"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 1
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-group_buy_order-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-group_buy_order-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-group_buy_order-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-group_buy_order-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "out_of_scope": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-out_of_scope]",
+          "test_six_context_rules_per_intent[constraints-out_of_scope]",
+          "test_six_context_rules_per_intent[corrections-out_of_scope]",
+          "test_six_context_rules_per_intent[pending-out_of_scope]",
+          "test_six_context_rules_per_intent[clarification-out_of_scope]",
+          "test_six_context_rules_per_intent[tools-out_of_scope]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-out_of_scope.json",
+        "sha256": "30459bd798b669dd82d9d3fcc8ab5eb29c587a233979350814c049de422d9ddd",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-out_of_scope-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-out_of_scope-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-out_of_scope-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-out_of_scope-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "refund_after_sale": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-refund_after_sale]",
+          "test_six_context_rules_per_intent[constraints-refund_after_sale]",
+          "test_six_context_rules_per_intent[corrections-refund_after_sale]",
+          "test_six_context_rules_per_intent[pending-refund_after_sale]",
+          "test_six_context_rules_per_intent[clarification-refund_after_sale]",
+          "test_six_context_rules_per_intent[tools-refund_after_sale]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-refund_after_sale.json",
+        "sha256": "9f3627fa98bb11be61d29a1410656fcb0a4ae85858fd2609dff4d573bdda0d21",
+        "tools": [
+          "list_user_vouchers"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 1
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 1
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        },
+        "gold_conflict": "第3条原句查询退款规则，既有B2定义应归FAQ；原金标及原失败保持，不追认为首次通过"
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-refund_after_sale-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-refund_after_sale-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-refund_after_sale-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-refund_after_sale-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "review_query": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-review_query]",
+          "test_six_context_rules_per_intent[constraints-review_query]",
+          "test_six_context_rules_per_intent[corrections-review_query]",
+          "test_six_context_rules_per_intent[pending-review_query]",
+          "test_six_context_rules_per_intent[clarification-review_query]",
+          "test_six_context_rules_per_intent[tools-review_query]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-review_query.json",
+        "sha256": "3ad461a4dc56e115afed85545d0998befcfcfa09b852a105e370189937bcbbef",
+        "tools": [
+          "search_reviews"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 2
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 1
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 2,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 2
+              },
+              "target": {
+                "observed": 3,
+                "correct": 2
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 2
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 2,
+                "correct": 2
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 2
+              },
+              "target": {
+                "observed": 3,
+                "correct": 2
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 2
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-review_query-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-review_query-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-review_query-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-review_query-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "store_info": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 4,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-store_info]",
+          "test_six_context_rules_per_intent[constraints-store_info]",
+          "test_six_context_rules_per_intent[corrections-store_info]",
+          "test_six_context_rules_per_intent[pending-store_info]",
+          "test_six_context_rules_per_intent[clarification-store_info]",
+          "test_six_context_rules_per_intent[tools-store_info]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-store_info.json",
+        "sha256": "1c9b0a0a7f7faa6782e95ece8ed4aa2ed39f76731121d9237458adb3e1572a31",
+        "tools": [
+          "get_store_detail"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 0
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "target": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 0
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_info-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": false,
+                  "target": null,
+                  "clarification": false,
+                  "tools": false,
+                  "business": true,
+                  "actual_runtime": false,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_info-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_info-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_info-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    },
+    "store_recommendation": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-store_recommendation]",
+          "test_six_context_rules_per_intent[constraints-store_recommendation]",
+          "test_six_context_rules_per_intent[corrections-store_recommendation]",
+          "test_six_context_rules_per_intent[pending-store_recommendation]",
+          "test_six_context_rules_per_intent[clarification-store_recommendation]",
+          "test_six_context_rules_per_intent[tools-store_recommendation]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-store_recommendation.json",
+        "sha256": "a5b96c68da1c44fa6e0ef9b5cadbbd0a08e0ed2df58dab77480811c8b06e0ab7",
+        "tools": [
+          "search_stores"
+        ]
+      },
+      "online_r3": {
+        "status": "已运行",
+        "raw_parent_sha256": "c69d805d61d4946b5cb2902a03a592ff10993d1ca787f19fb5bbbc5387789194",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          },
+          "full": {
+            "total": 3,
+            "passed": 2,
+            "checks": {
+              "intent": {
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "observed": 3,
+                "correct": 3
+              },
+              "target": {
+                "observed": 3,
+                "correct": 3
+              },
+              "clarification": {
+                "observed": 3,
+                "correct": 2
+              },
+              "tools": {
+                "observed": 3,
+                "correct": 2
+              },
+              "business": {
+                "observed": 3,
+                "correct": 3
+              }
+            }
+          }
+        }
+      },
+      "online_r4": {
+        "status": "已运行",
+        "raw_parent_sha256": "9e20eeea7b5b5cb6d7d157ba95913dd03a71be70337bbdecaf069bb9d28fd88a",
+        "variants": {
+          "b2": {
+            "total": 3,
+            "passed": 0,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 0,
+                "correct": 0
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_recommendation-1",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-2",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-3",
+                "passed": false,
+                "checks": {
+                  "intent": true,
+                  "purpose": null,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "recent": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_recommendation-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          },
+          "full": {
+            "total": 3,
+            "passed": 3,
+            "checks": {
+              "intent": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "purpose": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "binding": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "target": {
+                "required": 0,
+                "observed": 0,
+                "correct": 0
+              },
+              "clarification": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "tools": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "business": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "actual_runtime": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              },
+              "prefix": {
+                "required": 3,
+                "observed": 3,
+                "correct": 3
+              }
+            },
+            "cases": [
+              {
+                "id": "online-r4-store_recommendation-1",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-2",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              },
+              {
+                "id": "online-r4-store_recommendation-3",
+                "passed": true,
+                "checks": {
+                  "intent": true,
+                  "purpose": true,
+                  "binding": true,
+                  "target": true,
+                  "clarification": true,
+                  "tools": true,
+                  "business": true,
+                  "actual_runtime": true,
+                  "prefix": true
+                }
+              }
+            ]
+          }
+        },
+        "limitation": "本轮39条不含额外限制/纠正/停点候选；相关六规则分别由78组件和多轮真实专项证明"
+      }
+    }
+  },
+  "parent_sha256": "4434b0b2fcd767998756cfe0be7ca16943f9be49c8a1a4da5471ddd11cd40d40",
+  "latest_product": {
+    "agent_git_tree": "7e91632d2b1dad9d2cd68d08f72cbf53d27020b9",
+    "phone_git_tree": "50322f9b8a866e445e079272dca99c10cac28ed2"
+  },
+  "component_recheck": {
+    "source": "r23 exact Git archive",
+    "xml_sha256": "c6c1fad162316ca4f8615ad95035e8a7327006c94d6c2d0d4475717b920c9219",
+    "passed": 78,
+    "total": 78
+  }
+}

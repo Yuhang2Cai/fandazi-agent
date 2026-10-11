@@ -1,0 +1,13 @@
+{
+  "baseline": "2e02be772a3a8e6c36bb2f960cf9afec5e09a0fe",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc07",
+  "files": {
+    "conversation/clarification.py": "6fa5c41aced3d4fdeef0f46651a2f97ec2e74132d9e29507e2a4ee3a52524ba6",
+    "conversation/models.py": "baf406849e209b0bb59eb9b154f1230c6bab0680e2b539f93de88b63461cf6ca",
+    "conversation/projection.py": "e877583b75771eec53340cb48a5ee6e74d041aa8f9eb058244b3279f7948b4fb",
+    "conversation/resolver.py": "8644ae1b011b2939c038cfef7dde48a1f5b259a8cd00d00741a242c3f479b4c0",
+    "service/engine.py": "68d05d41073eb9d037b5fb334bb4ed77fa33a948fdd5fa2bbf1da0f08fa33986",
+    "tests/test_coreference_clarification.py": "55249720e1d12039e591d82b5d78bed332eab86d6818b2ad59a3c6ce9a4ecc90",
+    "tests/test_coreference_rules.py": "345f2caa6847e1a3bdaff618b2b8077c0aa9bf54d427e0376d35adf685c9685c"
+  }
+}

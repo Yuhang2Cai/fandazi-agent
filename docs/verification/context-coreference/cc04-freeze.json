@@ -1,0 +1,16 @@
+{
+  "baseline": "01d0c16644e12f537dfb9cb0701f3ffdf22f994b",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc04",
+  "files": {
+    "config/contracts/agent-protocol-v2.1.yaml": "243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd",
+    "config/contracts/manifest.yaml": "83405e70a8613a4d415301c1daae1cfd5384bfb0b47c6f12100de0af86da4552",
+    "conversation/presentation.py": "cd6e516c877a7ce792f1befd4fd67f92027e1282965350fd2a04c5c4590b1740",
+    "conversation/projection.py": "34f9fe78aa5f32c1b0ca96422e17b93510d32d4262f43453eda2b231266a8e93",
+    "conversation/store.py": "547b1f5d0ab801b9247ee3b7fa5057def72bb3edac6468e11257d533feaf8d8e",
+    "docs/verification/context-coreference/2026-10-10-frozen-contracts.md": "2e47c51e7ae8bd7bd2f8ad41511b018d6a68443ab8a7d0543d75baf026bed2b9",
+    "service/engine.py": "c3e563e6ea890ccf788cb4c63bf380250aaf0aa8686fb037598e40b94d0984da",
+    "tests/context_display_probe.py": "ca25ff55331e23bdc51ca66a2273f93b3e8fe508220d8ef97e47da5fcca3271f",
+    "tests/test_context_protocol.py": "f1b14217349104520605693e9cb3f710269017baf1b8ed4b9575ff84a055075c",
+    "tests/test_conversation_presentation.py": "60ed1d03543b4ac227dbb0d1add3331f70045c920c9e50d369e907e124bd0897"
+  }
+}

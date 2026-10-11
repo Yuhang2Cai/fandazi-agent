@@ -1,0 +1,11 @@
+{
+  "baseline": "f8e16de8f404609cd86e950b50dede6e72330a67",
+  "snapshot": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\cc06",
+  "files": {
+    "conversation/store.py": "3fae2f02087fe70fb3dd8d0b6cb9eb7ed4b854717cb39404f061b54aa822a4f7",
+    "conversation/summary.py": "d344b58bf7481b2f930851b9370a5a3c205fe1892e665616a546bf339de44861",
+    "service/app.py": "09846377777dd42aca5681df95bd65e9a3aff68add168ce266b832ea9d121700",
+    "tests/test_conversation_store.py": "131e07491e71a9b0c1ebc908bd58c534a6be257bf27c9568c9c70c5830c81c90",
+    "tests/test_conversation_summary.py": "df86351f5f521e71218dc21e0c0573cc0cf59fe09535de281abea40e4a1eac86"
+  }
+}

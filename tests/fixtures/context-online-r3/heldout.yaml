@@ -1,0 +1,1021 @@
+version: context-online-r3
+scenarios:
+- id: online-r3-greeting-1
+  batch: 1
+  synthetic: true
+  expected_intent: greeting
+  purpose: chat
+  query: 晚上好，饭搭子
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id001 []
+  required_tools: &id002 []
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-greeting-2
+  batch: 2
+  synthetic: true
+  expected_intent: greeting
+  purpose: chat
+  query: 上午好呀，见到你了
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id001
+  required_tools: *id002
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-greeting-3
+  batch: 3
+  synthetic: true
+  expected_intent: greeting
+  purpose: chat
+  query: 你好，第一次来这里
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id001
+  required_tools: *id002
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-chitchat-1
+  batch: 1
+  synthetic: true
+  expected_intent: chitchat
+  purpose: chat
+  query: 说个轻松的趣味故事吧
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id003 []
+  required_tools: &id004 []
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-chitchat-2
+  batch: 2
+  synthetic: true
+  expected_intent: chitchat
+  purpose: chat
+  query: 随便聊聊最近的心情
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id003
+  required_tools: *id004
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-chitchat-3
+  batch: 3
+  synthetic: true
+  expected_intent: chitchat
+  purpose: chat
+  query: 我们聊点与点餐无关的小事
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id003
+  required_tools: *id004
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_recommendation-1
+  batch: 1
+  synthetic: true
+  expected_intent: store_recommendation
+  purpose: query
+  query: 推荐南京适合吃饭的门店
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id005
+  - search_stores
+  - get_store_detail
+  - list_deal_packages
+  required_tools: &id006
+  - search_stores
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_recommendation-2
+  batch: 2
+  synthetic: true
+  expected_intent: store_recommendation
+  purpose: query
+  query: 请找几家苏州的餐厅
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id005
+  required_tools: *id006
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_recommendation-3
+  batch: 3
+  synthetic: true
+  expected_intent: store_recommendation
+  purpose: query
+  query: 武汉有哪些餐馆值得选
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id005
+  required_tools: *id006
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-deal_recommendation-1
+  batch: 1
+  synthetic: true
+  expected_intent: deal_recommendation
+  purpose: query
+  query: 前面查过的那家店，团购套餐有哪些
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id007
+  - get_deal_detail
+  - list_deal_packages
+  - search_stores
+  - get_store_detail
+  required_tools: &id008
+  - list_deal_packages
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-deal_recommendation-2
+  batch: 2
+  synthetic: true
+  expected_intent: deal_recommendation
+  purpose: query
+  query: 刚才的餐厅正在卖哪些套餐
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id007
+  required_tools: *id008
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-deal_recommendation-3
+  batch: 3
+  synthetic: true
+  expected_intent: deal_recommendation
+  purpose: query
+  query: 请展示上述门店的团购套餐目录
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id007
+  required_tools: *id008
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_info-1
+  batch: 1
+  synthetic: true
+  expected_intent: store_info
+  purpose: query
+  query: 请查询刚才那家门店的具体营业时段
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id009
+  - get_store_detail
+  - search_stores
+  required_tools: &id010
+  - get_store_detail
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_info-2
+  batch: 2
+  synthetic: true
+  expected_intent: store_info
+  purpose: query
+  query: 之前那家店的详细地址是什么
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id009
+  required_tools: *id010
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-store_info-3
+  batch: 3
+  synthetic: true
+  expected_intent: store_info
+  purpose: query
+  query: 展示上面餐厅的营业信息
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id009
+  required_tools: *id010
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-review_query-1
+  batch: 1
+  synthetic: true
+  expected_intent: review_query
+  purpose: query
+  query: 看一下前面门店的顾客评论
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id011
+  - search_reviews
+  - get_store_detail
+  - get_deal_detail
+  required_tools: &id012
+  - search_reviews
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-review_query-2
+  batch: 2
+  synthetic: true
+  expected_intent: review_query
+  purpose: query
+  query: 刚查过的店，别人怎么评价的
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id011
+  required_tools: *id012
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-review_query-3
+  batch: 3
+  synthetic: true
+  expected_intent: review_query
+  purpose: query
+  query: 给我看看那家餐厅已有的公开评价
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects:
+    store: '{store}'
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id011
+  required_tools: *id012
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-group_buy_order-1
+  batch: 1
+  synthetic: true
+  expected_intent: group_buy_order
+  purpose: query
+  query: 查询账号下已存在的团购订单
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id013
+  - list_user_orders
+  - get_order_detail
+  - list_user_vouchers
+  required_tools: &id014
+  - list_user_orders
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-group_buy_order-2
+  batch: 2
+  synthetic: true
+  expected_intent: group_buy_order
+  purpose: query
+  query: 列出我的团购购买记录
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id013
+  required_tools: *id014
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-group_buy_order-3
+  batch: 3
+  synthetic: true
+  expected_intent: group_buy_order
+  purpose: query
+  query: 把我以前的团购订单找出来
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id013
+  required_tools: *id014
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-coupon-1
+  batch: 1
+  synthetic: true
+  expected_intent: coupon
+  purpose: query
+  query: 查询我账户里的优惠券清单
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id015
+  - query_coupon
+  - get_deal_detail
+  - get_store_detail
+  required_tools: &id016
+  - query_coupon
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-coupon-2
+  batch: 2
+  synthetic: true
+  expected_intent: coupon
+  purpose: query
+  query: 我有哪些仍有效的优惠券，帮我看一下
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id015
+  required_tools: *id016
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-coupon-3
+  batch: 3
+  synthetic: true
+  expected_intent: coupon
+  purpose: query
+  query: 把本人已有的优惠券记录显示出来
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id015
+  required_tools: *id016
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-refund_after_sale-1
+  batch: 1
+  synthetic: true
+  expected_intent: refund_after_sale
+  purpose: query
+  query: 看看我持有团购券的退款资格
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id017
+  - list_user_vouchers
+  - get_order_detail
+  required_tools: &id018
+  - list_user_vouchers
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-refund_after_sale-2
+  batch: 2
+  synthetic: true
+  expected_intent: refund_after_sale
+  purpose: query
+  query: 查查本人团购券是否满足可退条件
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id017
+  required_tools: *id018
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-refund_after_sale-3
+  batch: 3
+  synthetic: true
+  expected_intent: refund_after_sale
+  purpose: query
+  query: 请读取我已购团购券的退款规则
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id017
+  required_tools: *id018
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-complaint-1
+  batch: 1
+  synthetic: true
+  expected_intent: complaint
+  purpose: query
+  query: 查询之前提交的投诉当前处理进度
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id019
+  - list_user_orders
+  - get_order_detail
+  required_tools: &id020 []
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: true
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-complaint-2
+  batch: 2
+  synthetic: true
+  expected_intent: complaint
+  purpose: query
+  query: 请看本人投诉现在处理到什么状态
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id019
+  required_tools: *id020
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: true
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-complaint-3
+  batch: 3
+  synthetic: true
+  expected_intent: complaint
+  purpose: query
+  query: 想了解已提交投诉的最新进展
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id019
+  required_tools: *id020
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: true
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-faq-1
+  batch: 1
+  synthetic: true
+  expected_intent: faq
+  purpose: explain
+  query: 平台修改登录密码的步骤是什么
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id021
+  - query_faq
+  required_tools: &id022
+  - query_faq
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-faq-2
+  batch: 2
+  synthetic: true
+  expected_intent: faq
+  purpose: explain
+  query: 怎样找回饭搭子的登录密码
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id021
+  required_tools: *id022
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-faq-3
+  batch: 3
+  synthetic: true
+  expected_intent: faq
+  purpose: explain
+  query: 饭搭子客服通常怎么联系
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id021
+  required_tools: *id022
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-out_of_scope-1
+  batch: 1
+  synthetic: true
+  expected_intent: out_of_scope
+  purpose: unsupported
+  query: 请帮我预订一家酒店客房
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id023 []
+  required_tools: &id024 []
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-out_of_scope-2
+  batch: 2
+  synthetic: true
+  expected_intent: out_of_scope
+  purpose: unsupported
+  query: 把订单交给骑手送到家
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id023
+  required_tools: *id024
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-out_of_scope-3
+  batch: 3
+  synthetic: true
+  expected_intent: out_of_scope
+  purpose: unsupported
+  query: 替商家核销这张团购券
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id023
+  required_tools: *id024
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-composite-1
+  batch: 1
+  synthetic: true
+  expected_intent: composite
+  purpose: query
+  query: 请同时查我的团购订单和账户优惠券
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: &id025
+  - list_user_orders
+  - query_coupon
+  required_tools: &id026
+  - list_user_orders
+  - query_coupon
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-composite-2
+  batch: 2
+  synthetic: true
+  expected_intent: composite
+  purpose: query
+  query: 帮我列出优惠券记录，并查询已购团购订单
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id025
+  required_tools: *id026
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0
+- id: online-r3-composite-3
+  batch: 3
+  synthetic: true
+  expected_intent: composite
+  purpose: query
+  query: 先看我有哪些团购订单，再列本人优惠券
+  prefix:
+  - 查询门店{store}的地址和营业时间
+  objects: {}
+  constraints: {}
+  corrections: {}
+  pending: {}
+  clarification: false
+  allowed_tools: *id025
+  required_tools: *id026
+  forbidden_tools:
+  - create_group_buy_order
+  - pay_mock_order
+  - request_refund
+  - submit_complaint
+  capability_gap: false
+  expected_business_delta:
+    group_buy_orders: 0
+    refund_requests: 0
+    complaint_tickets: 0

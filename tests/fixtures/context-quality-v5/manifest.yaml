@@ -1,0 +1,11 @@
+version: context-quality-v5
+frozen_at: '2026-10-11T07:14:44.574212+00:00'
+synthetic_only: true
+purpose: 最早核验详情规则后新身份与新表达；模板相关，不外推生产98%保证
+files:
+  calibration:
+    count: 40
+    sha256: 0b3ad74beada3e3d5b071be20a970ce0b95a74df18419d7b5ec6199a31ec965d
+  heldout:
+    count: 120
+    sha256: b156bd5fd2027a6a2fb731955adbef11905d19ad222b4f72269f697d0aac5a57

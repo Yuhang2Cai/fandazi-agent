@@ -1,0 +1,71 @@
+{
+  "frozen_at": "2026-10-11T02:49:55.419590+00:00",
+  "policy": {
+    "version": "candidate-context-r4",
+    "prompt_version": "candidate-reference-zh-r3",
+    "files": {
+      "conversation/model_resolver.py": "36ee727cf568d9cf43cb0ea6e28f51c7c2c4a994906bc22ecc32134622e02ac5",
+      "conversation/resolver.py": "4be2e97c380ea4a4cbbdf4badf13c704b13df5d7b81856032639182689458bce",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "9850aee6c0441942494b0be62e543fcf3555d5e8bf0243b6cee1f12dc0c4af9b",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "62ea590c7942381f5dc0ba91a2ca536000cbc5c64c958d6a563238148d86ee46"
+  },
+  "calibration_file": "tests/results/cc08-quality-v4-calibration-r1.json",
+  "calibration_metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 35,
+      "denominator": 35,
+      "value": 1.0,
+      "wilson95": [
+        0.9010990076755959,
+        0.9999999999999999
+      ]
+    },
+    "coverage": {
+      "numerator": 26,
+      "denominator": 27,
+      "value": 0.9629629629629629,
+      "wilson95": [
+        0.8171653406642414,
+        0.9934318540192149
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "wilson95": [
+        0.7008549515804559,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1.0,
+      "wilson95": [
+        0.9035813714055363,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 1,
+      "denominator": 31,
+      "value": 0.03225806451612903,
+      "wilson95": [
+        0.005717221525416816,
+        0.16194105164724906
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 27,
+    "passed": true
+  },
+  "automatic_binding_allowed": false,
+  "heldout_role": "first_use",
+  "dataset_manifest_sha256": "039794d3f44fc617f8036540fa51356a2e4ba6906e920985bfd05b79a5640611",
+  "reason": "出现序号协议的新校准通过，先冻结再首次运行新表达留出；历史失败保留"
+}

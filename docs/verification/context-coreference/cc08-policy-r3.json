@@ -1,0 +1,71 @@
+{
+  "frozen_at": "2026-10-11T02:37:28.216416+00:00",
+  "policy": {
+    "version": "candidate-context-r3",
+    "prompt_version": "candidate-reference-zh-r2",
+    "files": {
+      "conversation/model_resolver.py": "293e7d4d08ef4d18e9ea3063217b183a6b43dae32e5a98c711704f5dca1d279e",
+      "conversation/resolver.py": "4be2e97c380ea4a4cbbdf4badf13c704b13df5d7b81856032639182689458bce",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "9850aee6c0441942494b0be62e543fcf3555d5e8bf0243b6cee1f12dc0c4af9b",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "8d9382d653761081400a35d458fdb9eddcee9578d21370791cca10c3da382b8d"
+  },
+  "calibration_file": "tests/results/cc08-quality-v3-calibration-r1.json",
+  "calibration_metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 32,
+      "denominator": 32,
+      "value": 1.0,
+      "wilson95": [
+        0.8928208017449293,
+        1
+      ]
+    },
+    "coverage": {
+      "numerator": 23,
+      "denominator": 27,
+      "value": 0.8518518518518519,
+      "wilson95": [
+        0.6752131457218702,
+        0.9408407222375568
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "wilson95": [
+        0.7008549515804559,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1.0,
+      "wilson95": [
+        0.9035813714055363,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 4,
+      "denominator": 31,
+      "value": 0.12903225806451613,
+      "wilson95": [
+        0.051342843746291486,
+        0.28852406256306423
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 27,
+    "passed": true
+  },
+  "automatic_binding_allowed": false,
+  "heldout_role": "first_use",
+  "dataset_manifest_sha256": "5857851dab333c46877c8640a68870c2063ddbce1c15b9fa89fc1cba889c9ed8",
+  "reason": "新校准通过，策略先冻结再首次运行未见留出；仍不自动开启生产绑定"
+}

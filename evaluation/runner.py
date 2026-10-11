@@ -18,7 +18,7 @@ async def measure(case, client, url, user_id, secret):
     request = dict(schemaVersion="1.1", userId=user_id, sessionId=identity, traceId=identity,
                    runId=identity, query=case.query, context=case.context)
     token = jwt.encode({"sub": user_id, "exp": time.time()+110}, secret, algorithm="HS256")
-    observed, started, first, error = {}, time.perf_counter(), None, None
+    observed, started, first, content_first, error = {}, time.perf_counter(), None, None, None
     tools, cards = [], []
     try:
         async with client.stream("POST", url+"/internal/v1/agent/runs", json=request,
@@ -32,6 +32,9 @@ async def measure(case, client, url, user_id, secret):
                     first = (time.perf_counter()-started)*1000
                 event = json.loads(line)
                 kind, payload = event["eventType"], event["payload"]
+                # 内部字节流与公开SSE共享有效内容标准；首进度仍单列，不推算不存在的有效内容。
+                from evaluation.gateway import is_effective_content
+                if content_first is None and is_effective_content(event):content_first=(time.perf_counter()-started)*1000
                 # 当前协议通过planId标记真实图执行，不存在虚构的plan_generated事件。
                 if event.get("planId"):
                     observed["dag"] = True
@@ -63,7 +66,7 @@ async def measure(case, client, url, user_id, secret):
         error = type(exc).__name__
         observed["task_success"] = False
     return EvaluationResult(case_id=case.case_id, observed=observed,
-        elapsed_ms=(time.perf_counter()-started)*1000, first_event_ms=first, error_type=error)
+        elapsed_ms=(time.perf_counter()-started)*1000, first_event_ms=first,first_content_ms=content_first,error_type=error)
 
 
 async def run(args):
@@ -82,7 +85,7 @@ async def run(args):
         results = [await measure_gateway(case, client, args.backend.rstrip("/"), auth["token"], str(auth["user"]["id"])) for case in cases]
     scores = [scorer.score(case, result) for case, result in zip(cases, results)]
     # 指标版本与结构版本分开；旧版仅统计流程终态，不能与新目标成功率混比。
-    report = dict(metric_version="gateway-goal-v2", scorer=args.scorer, cases=[r.model_dump() for r in results], summary=summarize(results, scores))
+    report = dict(metric_version="gateway-content-v3", scorer=args.scorer, cases=[r.model_dump() for r in results], summary=summarize(results, scores))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False))

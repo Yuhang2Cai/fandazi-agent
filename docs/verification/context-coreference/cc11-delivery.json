@@ -1,0 +1,50 @@
+{
+  "at": "2026-10-11T15:58:28.434573+00:00",
+  "state": "已按步骤验收并精确提交，待本次双仓master合并授权",
+  "source_commits": {
+    "phone": "25feaa2f54d1e0958b27e9312abfc07d2d78292e",
+    "agent": "ea4ab99e8de6a5b437518b63e528b076ae2bcd20"
+  },
+  "source_trees": {
+    "agent": "5aeee2f698c4ac4c4d44d986988d17d0c2ac225f",
+    "phone": "d88a89e0c4e9a97579ce8f6c5a5d677164d143b4"
+  },
+  "master": {
+    "agent": "7487751815a1c8166271f3892ad10f8a35f69c1a",
+    "phone": "3e5096b951a752d2d93a87b75dd6f8d745dbddbc"
+  },
+  "required_steps": "CC-00至CC-11完成，完整执行授权不代替本次合并授权",
+  "evidence": {
+    "agent_passed": 1120,
+    "agent_skipped": 42,
+    "compile_exit": 0,
+    "spring_passed": 230,
+    "android_unit_passed": 392,
+    "lint_errors": 0,
+    "lint_warnings": 710,
+    "online_full_passed": "39/39",
+    "bindings": "9/9",
+    "ui_screens": 8,
+    "ui_seconds": 195.904,
+    "ui_unique_executions": 4,
+    "performance": "R7原三档/三批门槛通过",
+    "apk_deleted": 7,
+    "apk_deleted_bytes": 966765683
+  },
+  "default_production_enabled": false,
+  "merged": false,
+  "deployed": false,
+  "exclusions": [
+    "生产留存和流量验证",
+    "Android帧率",
+    "Android instrumentation未运行",
+    "ASR",
+    "核销"
+  ],
+  "code_equivalence": "R26相对实跑R24只有结果/进度文档、两份旧策略原CRLF字节及Git空白属性声明；全部可执行/配置/测试/规格标准字节一致，7项发布证据未变且归档校验通过",
+  "exact_secret_scan": {
+    "agent_files": 124,
+    "phone_files": 18,
+    "matches": 0
+  }
+}

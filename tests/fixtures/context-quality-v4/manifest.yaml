@@ -1,0 +1,11 @@
+version: context-quality-v4
+frozen_at: '2026-10-11T02:47:08.429762+00:00'
+synthetic_only: true
+purpose: 修复出现序号协议后新名称新表达；不重复旧留出原句，业务模板相关性须在结论保留
+files:
+  calibration:
+    count: 40
+    sha256: 05af766a5b784d7944fa36fc455f4544a960357abe20a40a4fa0dc43995e750f
+  heldout:
+    count: 120
+    sha256: 12947998b09a742242ae715a7a5c21766f5bf97200aaf28e8fc31bda7b2f0d17

@@ -1,0 +1,71 @@
+{
+  "frozen_at": "2026-10-11T07:21:39.677409+00:00",
+  "policy": {
+    "version": "candidate-context-r4",
+    "prompt_version": "candidate-reference-zh-r3",
+    "files": {
+      "conversation/model_resolver.py": "36ee727cf568d9cf43cb0ea6e28f51c7c2c4a994906bc22ecc32134622e02ac5",
+      "conversation/resolver.py": "672aeca96bdc3669ee03b8cc2d57d5ecd3a07bff812f318222387ad305ab8c4e",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "9850aee6c0441942494b0be62e543fcf3555d5e8bf0243b6cee1f12dc0c4af9b",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "22c5c5c84a9e6a9733962f6820c8cf6c34fa6d44fd5b8609517a854bccddae1c"
+  },
+  "calibration_file": "tests/results/cc08-quality-v5-calibration-r1.json",
+  "calibration_metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1.0,
+      "wilson95": [
+        0.9035813714055363,
+        1
+      ]
+    },
+    "coverage": {
+      "numerator": 27,
+      "denominator": 27,
+      "value": 1.0,
+      "wilson95": [
+        0.8754449702581328,
+        0.9999999999999998
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "wilson95": [
+        0.7008549515804559,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1.0,
+      "wilson95": [
+        0.9035813714055363,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 0,
+      "denominator": 31,
+      "value": 0.0,
+      "wilson95": [
+        0,
+        0.11025539546043596
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 27,
+    "passed": true
+  },
+  "automatic_binding_allowed": false,
+  "heldout_role": "first_use",
+  "dataset_manifest_sha256": "9b864e75a832239721920da5aa36baa8a6aee3370df067cc9e21eeb25f49b03b",
+  "reason": "最早详情成对工具来源修复后，新v5校准通过；先冻结再首次留出，不放宽来源验证或质量门槛"
+}

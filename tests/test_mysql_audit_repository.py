@@ -159,6 +159,15 @@ def test_repository_preserves_chinese_cleaning_events_as_utf8_json():
     assert "移除表情" in session.last_params["cleaning_events_json"]
 
 
+def test_context_reference_is_persisted_without_changing_legacy_insert():
+    """有上下文时写新增可空JSON列，默认关闭时仍使用原SQL，不要求旧部署先迁移。"""
+    session=FakeSession();reference={'context_version':5,'source_id':'synthetic-source','policy_version':'context-intent13-r1'}
+    MySqlAuditRepository(session).record(sample_intent_decision(),'那家',{'context_reference':reference})
+    assert json.loads(session.last_params['context_ref_json'])==reference and 'context_ref_json' in str(session.statement)
+    old=FakeSession();MySqlAuditRepository(old).record(sample_intent_decision(),'查询',{})
+    assert 'context_ref_json' not in str(old.statement)
+
+
 def test_t06_migration_only_adds_columns_and_indexes():
     """T06 迁移必须只追加新增字段和索引，不能删除或改写历史审计数据。"""
     migration = Path("database/schema/002_extend_intent_audit.sql").read_text(

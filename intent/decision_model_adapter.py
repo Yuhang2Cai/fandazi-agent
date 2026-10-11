@@ -46,10 +46,14 @@ class DecisionModelAdapter:
         """注入配置好的客户端和模板，不读取密钥或生成业务计划。"""
         self._client, self._template = client, template
 
-    def classify(self, query: str) -> ModelDecision:
-        """调用一次单问题分类；SDK 异常传播，结构异常转换为稳定拒收异常。"""
-        result = self._client.system_one(model="decision-model-preview", state=build_decision_state(query),
-                                         questions={"intent": self._template.to_choice_question()})
+    def classify(self, query: str,context=None) -> ModelDecision:
+        """调用一次单问题分类；可选固定会话核算实际 state/questions，异常仍交原兜底。"""
+        request=dict(model='decision-model-preview',state=build_decision_state(query if context is None else ''),
+            questions={'intent':self._template.to_choice_question()})
+        if context is not None:
+            # 原句由固定视图末条完整承载，不把补全句送回本地规则；问题结构与十三标签不变。
+            request=context.render('fast_classify',query,request)
+        result = self._client.system_one(**request)
         # SDK 使用属性协议；不存在 nouls 是新分类契约的正常情况。
         try:
             answer = result.choices["intent"]

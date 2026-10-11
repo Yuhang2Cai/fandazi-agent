@@ -1,0 +1,19 @@
+# CC-08 隔离合成在线评测配置；不自动开启生产模型绑定或生产留存。
+version: cc08-calibration-r1
+# 仅为候选信号阈值，校准后冻结；自报值不当作真实概率。
+threshold: 0.98
+profile:
+  # 固定快照避免 qwen-plus 别名升级使校准与留出使用不同模型。
+  model: qwen-plus-2025-12-01
+  window_tokens: 1000000
+  output_tokens: 2048
+  # 请求按 UTF-8 字节计上界；协议模板另预留，并逐例记录实际 prompt_tokens 复核。
+  wrapper_tokens: 1024
+  transient_tokens: 4096
+  safety_tokens: 4096
+  estimator_version: utf8-bytes-upper-bound-r1
+  window_verified: true
+  verification_ref: docs/verification/context-coreference/2026-10-11-model-budget-evidence.md
+  recent_turns: 3
+  middle_tool_result_max_tokens: 256
+  facts_max_tokens: 32000

@@ -21,4 +21,6 @@ class EvaluationResult(BaseModel):
     observed: dict[str, Any]
     elapsed_ms: float = Field(ge=0, allow_inf_nan=False)
     first_event_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    # 有效文字/卡片/追问与进度首事件分别计量；缺观测保持None，不使用完整耗时推定。
+    first_content_ms: float | None = Field(default=None, ge=0, allow_inf_nan=False)
     error_type: str | None = None

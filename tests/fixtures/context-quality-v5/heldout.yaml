@@ -1,0 +1,4769 @@
+version: context-quality-v5
+scenarios:
+- id: quality-v5-heldout-greeting-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 早安，请用一句话说明助手身份
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-greeting-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 饭搭子助手，向新用户介绍自己
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-greeting-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 午后好，先说一下你是谁
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-greeting-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 请给初次见面的用户打个招呼
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-greeting-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 嗨，说明你的助手身份吧
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-greeting-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 您好，简述饭搭子的用途
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: multiple_lists
+- id: quality-v5-heldout-greeting-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 晚上见面，问候一下新用户
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: cross_type
+- id: quality-v5-heldout-greeting-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 嘿，先告诉我你是什么助手
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: excluded
+- id: quality-v5-heldout-greeting-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 饭搭子助手，请做一次简短自介
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-chitchat-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 讲述小熊在春天找到蜂蜜的故事
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-chitchat-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 描写冬日海港的一次日出
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-chitchat-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 为雨后的森林写三句散文
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-chitchat-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 想象月球图书馆里的日常
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-chitchat-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 说一个有关小猫学游泳的童话
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-chitchat-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 聊聊让人放松的周末爱好
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: multiple_lists
+- id: quality-v5-heldout-chitchat-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 续写刚才海边小灯塔的故事
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: cross_type
+- id: quality-v5-heldout-chitchat-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 写一段轻松的星际旅行幻想
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: excluded
+- id: quality-v5-heldout-chitchat-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 描写窗边的一杯热可可
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-store_recommendation-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-00-a，来源 source-quality-v5-heldout-store_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-00-b，来源 source-quality-v5-heldout-store_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-00-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-00-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-00-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-store_recommendation-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-01-a，来源 source-quality-v5-heldout-store_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-01-b，来源 source-quality-v5-heldout-store_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-01-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-01-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-store_recommendation-01-list
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_recommendation-01-b
+      - quality-v5-heldout-store_recommendation-01-a
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-01-first
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-01-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-store_recommendation-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-02-a，来源 source-quality-v5-heldout-store_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-02-b，来源 source-quality-v5-heldout-store_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里门店的那份公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-02-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-02-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-02-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-store_recommendation-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-03-a，来源 source-quality-v5-heldout-store_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-03-b，来源 source-quality-v5-heldout-store_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩门店，改用望溪里门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-03-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-03-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-03-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-03-first
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-store_recommendation-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-04-a，来源 source-quality-v5-heldout-store_recommendation-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-04-b，来源 source-quality-v5-heldout-store_recommendation-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那家店是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-04-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-04-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-04-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_recommendation-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_recommendation-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-store_recommendation-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-05-a，来源 source-quality-v5-heldout-store_recommendation-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-05-b，来源 source-quality-v5-heldout-store_recommendation-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-05-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-05-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-store_recommendation-05-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_recommendation-05-a
+      - quality-v5-heldout-store_recommendation-05-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-05-first
+    - presentation_id: quality-v5-heldout-store_recommendation-05-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_recommendation-05-b
+      - quality-v5-heldout-store_recommendation-05-a
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-05-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-05-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-store_recommendation-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-06-a，来源 source-quality-v5-heldout-store_recommendation-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-06-b，来源 source-quality-v5-heldout-store_recommendation-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 门店和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-06-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-06-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-store_recommendation-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-06-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-store_recommendation-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-07-a，来源 source-quality-v5-heldout-store_recommendation-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-07-b，来源 source-quality-v5-heldout-store_recommendation-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩门店的信息
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-07-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-07-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-07-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-store_recommendation-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-store_recommendation-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_recommendation-08-a，来源 source-quality-v5-heldout-store_recommendation-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_recommendation-08-b，来源 source-quality-v5-heldout-store_recommendation-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-08-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-08-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_recommendation-08-b
+      source_refs:
+      - source-quality-v5-heldout-store_recommendation-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-deal_recommendation-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-00-a，来源 source-quality-v5-heldout-deal_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-00-b，来源 source-quality-v5-heldout-deal_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那个套餐的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-00-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-00-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-00-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那个套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-deal_recommendation-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-01-a，来源 source-quality-v5-heldout-deal_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-01-b，来源 source-quality-v5-heldout-deal_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项套餐
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-01-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-01-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-deal_recommendation-01-list
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v5-heldout-deal_recommendation-01-b
+      - quality-v5-heldout-deal_recommendation-01-a
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-01-first
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-01-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-deal_recommendation-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-02-a，来源 source-quality-v5-heldout-deal_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-02-b，来源 source-quality-v5-heldout-deal_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里套餐的那份公开资料
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-02-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-02-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-02-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-deal_recommendation-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-03-a，来源 source-quality-v5-heldout-deal_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-03-b，来源 source-quality-v5-heldout-deal_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩套餐，改用望溪里套餐
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-03-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-03-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-03-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-03-first
+  - mention: 望溪里套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-deal_recommendation-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-04-a，来源 source-quality-v5-heldout-deal_recommendation-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-04-b，来源 source-quality-v5-heldout-deal_recommendation-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那个套餐是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-04-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-04-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-04-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那个套餐
+    resource_type: deal
+    resource_id: quality-v5-heldout-deal_recommendation-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-deal_recommendation-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-deal_recommendation-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-05-a，来源 source-quality-v5-heldout-deal_recommendation-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-05-b，来源 source-quality-v5-heldout-deal_recommendation-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-05-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-05-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-deal_recommendation-05-list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v5-heldout-deal_recommendation-05-a
+      - quality-v5-heldout-deal_recommendation-05-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-05-first
+    - presentation_id: quality-v5-heldout-deal_recommendation-05-list-2
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v5-heldout-deal_recommendation-05-b
+      - quality-v5-heldout-deal_recommendation-05-a
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-05-second
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-05-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-deal_recommendation-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-06-a，来源 source-quality-v5-heldout-deal_recommendation-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-06-b，来源 source-quality-v5-heldout-deal_recommendation-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 套餐和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-06-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-06-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: store
+      resource_id: quality-v5-heldout-deal_recommendation-06-other
+      name: 并列门店
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-06-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-deal_recommendation-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-07-a，来源 source-quality-v5-heldout-deal_recommendation-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-07-b，来源 source-quality-v5-heldout-deal_recommendation-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩套餐的信息
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-07-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-07-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-07-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-deal_recommendation-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-deal_recommendation-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩套餐
+  - role: assistant
+    content: 已通过后端核验：晨汀轩套餐，公开ID quality-v5-heldout-deal_recommendation-08-a，来源 source-quality-v5-heldout-deal_recommendation-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里套餐
+  - role: assistant
+    content: 已通过后端核验：望溪里套餐，公开ID quality-v5-heldout-deal_recommendation-08-b，来源 source-quality-v5-heldout-deal_recommendation-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-08-a
+      name: 晨汀轩套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-08-b
+      name: 望溪里套餐
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-heldout-deal_recommendation-08-b
+      source_refs:
+      - source-quality-v5-heldout-deal_recommendation-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-store_info-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-00-a，来源 source-quality-v5-heldout-store_info-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-00-b，来源 source-quality-v5-heldout-store_info-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-00-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-00-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-00-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_info-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-store_info-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-01-a，来源 source-quality-v5-heldout-store_info-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-01-b，来源 source-quality-v5-heldout-store_info-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-01-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-01-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-store_info-01-list
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_info-01-b
+      - quality-v5-heldout-store_info-01-a
+      source_refs:
+      - source-quality-v5-heldout-store_info-01-first
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-01-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_info-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-store_info-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-02-a，来源 source-quality-v5-heldout-store_info-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-02-b，来源 source-quality-v5-heldout-store_info-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里门店的那份公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-02-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-02-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-02-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_info-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-store_info-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-03-a，来源 source-quality-v5-heldout-store_info-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-03-b，来源 source-quality-v5-heldout-store_info-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩门店，改用望溪里门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-03-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-03-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-03-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-store_info-03-first
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_info-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-store_info-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-04-a，来源 source-quality-v5-heldout-store_info-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-04-b，来源 source-quality-v5-heldout-store_info-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那家店是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-04-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-04-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-04-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-store_info-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-store_info-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-store_info-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-05-a，来源 source-quality-v5-heldout-store_info-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-05-b，来源 source-quality-v5-heldout-store_info-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-05-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-05-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-store_info-05-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_info-05-a
+      - quality-v5-heldout-store_info-05-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-05-first
+    - presentation_id: quality-v5-heldout-store_info-05-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-store_info-05-b
+      - quality-v5-heldout-store_info-05-a
+      source_refs:
+      - source-quality-v5-heldout-store_info-05-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-05-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-store_info-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-06-a，来源 source-quality-v5-heldout-store_info-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-06-b，来源 source-quality-v5-heldout-store_info-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 门店和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-06-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-06-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-store_info-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-store_info-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-06-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-store_info-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-07-a，来源 source-quality-v5-heldout-store_info-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-07-b，来源 source-quality-v5-heldout-store_info-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩门店的信息
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-07-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-07-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-07-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-store_info-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-store_info-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-store_info-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-08-a，来源 source-quality-v5-heldout-store_info-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-08-b，来源 source-quality-v5-heldout-store_info-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-08-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-08-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-08-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-review_query-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-00-a，来源 source-quality-v5-heldout-review_query-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-00-b，来源 source-quality-v5-heldout-review_query-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-00-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-00-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-00-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-review_query-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-review_query-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-01-a，来源 source-quality-v5-heldout-review_query-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-01-b，来源 source-quality-v5-heldout-review_query-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-01-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-01-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-review_query-01-list
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-review_query-01-b
+      - quality-v5-heldout-review_query-01-a
+      source_refs:
+      - source-quality-v5-heldout-review_query-01-first
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-01-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个门店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-review_query-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-review_query-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-02-a，来源 source-quality-v5-heldout-review_query-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-02-b，来源 source-quality-v5-heldout-review_query-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里门店的那份公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-02-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-02-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-02-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-review_query-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-review_query-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-03-a，来源 source-quality-v5-heldout-review_query-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-03-b，来源 source-quality-v5-heldout-review_query-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩门店，改用望溪里门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-03-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-03-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-03-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩门店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-review_query-03-first
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-review_query-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-review_query-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-04-a，来源 source-quality-v5-heldout-review_query-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-04-b，来源 source-quality-v5-heldout-review_query-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那家店是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-04-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-04-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-04-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-review_query-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-review_query-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-review_query-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-05-a，来源 source-quality-v5-heldout-review_query-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-05-b，来源 source-quality-v5-heldout-review_query-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-05-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-05-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-review_query-05-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-review_query-05-a
+      - quality-v5-heldout-review_query-05-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-05-first
+    - presentation_id: quality-v5-heldout-review_query-05-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-review_query-05-b
+      - quality-v5-heldout-review_query-05-a
+      source_refs:
+      - source-quality-v5-heldout-review_query-05-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-05-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-review_query-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-06-a，来源 source-quality-v5-heldout-review_query-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-06-b，来源 source-quality-v5-heldout-review_query-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 门店和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-06-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-06-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-review_query-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-review_query-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-06-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-review_query-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-07-a，来源 source-quality-v5-heldout-review_query-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-07-b，来源 source-quality-v5-heldout-review_query-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩门店的信息
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-07-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-07-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-07-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-review_query-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-review_query-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-review_query-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-review_query-08-a，来源 source-quality-v5-heldout-review_query-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-review_query-08-b，来源 source-quality-v5-heldout-review_query-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-08-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-review_query-08-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-review_query-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-review_query-08-b
+      source_refs:
+      - source-quality-v5-heldout-review_query-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-group_buy_order-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-00-a，来源 source-quality-v5-heldout-group_buy_order-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-00-b，来源 source-quality-v5-heldout-group_buy_order-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那张团购券的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-00-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-00-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-00-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-group_buy_order-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-01-a，来源 source-quality-v5-heldout-group_buy_order-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-01-b，来源 source-quality-v5-heldout-group_buy_order-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-01-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-01-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-group_buy_order-01-list
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-group_buy_order-01-b
+      - quality-v5-heldout-group_buy_order-01-a
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-01-first
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-01-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-group_buy_order-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-02-a，来源 source-quality-v5-heldout-group_buy_order-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-02-b，来源 source-quality-v5-heldout-group_buy_order-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里团购券的那份公开资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-02-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-02-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-02-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-group_buy_order-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-03-a，来源 source-quality-v5-heldout-group_buy_order-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-03-b，来源 source-quality-v5-heldout-group_buy_order-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩团购券，改用望溪里团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-03-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-03-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-03-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-03-first
+  - mention: 望溪里团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-group_buy_order-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-04-a，来源 source-quality-v5-heldout-group_buy_order-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-04-b，来源 source-quality-v5-heldout-group_buy_order-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那张团购券是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-04-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-04-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-04-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-group_buy_order-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-group_buy_order-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-group_buy_order-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-05-a，来源 source-quality-v5-heldout-group_buy_order-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-05-b，来源 source-quality-v5-heldout-group_buy_order-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-05-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-05-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-group_buy_order-05-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-group_buy_order-05-a
+      - quality-v5-heldout-group_buy_order-05-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-05-first
+    - presentation_id: quality-v5-heldout-group_buy_order-05-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-group_buy_order-05-b
+      - quality-v5-heldout-group_buy_order-05-a
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-05-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-05-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-group_buy_order-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-06-a，来源 source-quality-v5-heldout-group_buy_order-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-06-b，来源 source-quality-v5-heldout-group_buy_order-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 团购券和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-06-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-06-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-group_buy_order-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-06-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-group_buy_order-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-07-a，来源 source-quality-v5-heldout-group_buy_order-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-07-b，来源 source-quality-v5-heldout-group_buy_order-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩团购券的信息
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-07-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-07-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-07-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-group_buy_order-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-group_buy_order-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-group_buy_order-08-a，来源 source-quality-v5-heldout-group_buy_order-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-group_buy_order-08-b，来源 source-quality-v5-heldout-group_buy_order-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-08-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-08-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-group_buy_order-08-b
+      source_refs:
+      - source-quality-v5-heldout-group_buy_order-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-coupon-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-00-a，来源 source-quality-v5-heldout-coupon-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-00-b，来源 source-quality-v5-heldout-coupon-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那张优惠券的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-00-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-00-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-00-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-coupon-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-coupon-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-01-a，来源 source-quality-v5-heldout-coupon-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-01-b，来源 source-quality-v5-heldout-coupon-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项优惠券
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-01-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-01-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-coupon-01-list
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v5-heldout-coupon-01-b
+      - quality-v5-heldout-coupon-01-a
+      source_refs:
+      - source-quality-v5-heldout-coupon-01-first
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-01-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-coupon-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-coupon-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-02-a，来源 source-quality-v5-heldout-coupon-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-02-b，来源 source-quality-v5-heldout-coupon-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里优惠券的那份公开资料
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-02-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-02-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-02-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-coupon-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-coupon-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-03-a，来源 source-quality-v5-heldout-coupon-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-03-b，来源 source-quality-v5-heldout-coupon-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩优惠券，改用望溪里优惠券
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-03-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-03-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-03-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-coupon-03-first
+  - mention: 望溪里优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-coupon-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-coupon-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-04-a，来源 source-quality-v5-heldout-coupon-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-04-b，来源 source-quality-v5-heldout-coupon-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那张优惠券是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-04-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-04-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-04-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张优惠券
+    resource_type: coupon
+    resource_id: quality-v5-heldout-coupon-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-coupon-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-coupon-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-05-a，来源 source-quality-v5-heldout-coupon-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-05-b，来源 source-quality-v5-heldout-coupon-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-05-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-05-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-coupon-05-list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v5-heldout-coupon-05-a
+      - quality-v5-heldout-coupon-05-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-05-first
+    - presentation_id: quality-v5-heldout-coupon-05-list-2
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v5-heldout-coupon-05-b
+      - quality-v5-heldout-coupon-05-a
+      source_refs:
+      - source-quality-v5-heldout-coupon-05-second
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-05-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-coupon-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-06-a，来源 source-quality-v5-heldout-coupon-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-06-b，来源 source-quality-v5-heldout-coupon-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 优惠券和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-06-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-06-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-coupon-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-coupon-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-06-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-coupon-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-07-a，来源 source-quality-v5-heldout-coupon-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-07-b，来源 source-quality-v5-heldout-coupon-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩优惠券的信息
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-07-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-07-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-07-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-coupon-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-coupon-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-coupon-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩优惠券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩优惠券，公开ID quality-v5-heldout-coupon-08-a，来源 source-quality-v5-heldout-coupon-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里优惠券
+  - role: assistant
+    content: 已通过后端核验：望溪里优惠券，公开ID quality-v5-heldout-coupon-08-b，来源 source-quality-v5-heldout-coupon-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-08-a
+      name: 晨汀轩优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-08-b
+      name: 望溪里优惠券
+      source_refs:
+      - source-quality-v5-heldout-coupon-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-heldout-coupon-08-b
+      source_refs:
+      - source-quality-v5-heldout-coupon-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-refund_after_sale-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-00-a，来源 source-quality-v5-heldout-refund_after_sale-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-00-b，来源 source-quality-v5-heldout-refund_after_sale-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那张团购券的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-00-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-00-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-00-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-refund_after_sale-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-01-a，来源 source-quality-v5-heldout-refund_after_sale-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-01-b，来源 source-quality-v5-heldout-refund_after_sale-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-01-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-01-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-refund_after_sale-01-list
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-refund_after_sale-01-b
+      - quality-v5-heldout-refund_after_sale-01-a
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-01-first
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-01-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-refund_after_sale-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-02-a，来源 source-quality-v5-heldout-refund_after_sale-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-02-b，来源 source-quality-v5-heldout-refund_after_sale-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里团购券的那份公开资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-02-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-02-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-02-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-refund_after_sale-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-03-a，来源 source-quality-v5-heldout-refund_after_sale-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-03-b，来源 source-quality-v5-heldout-refund_after_sale-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩团购券，改用望溪里团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-03-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-03-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-03-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-03-first
+  - mention: 望溪里团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-refund_after_sale-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-04-a，来源 source-quality-v5-heldout-refund_after_sale-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-04-b，来源 source-quality-v5-heldout-refund_after_sale-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那张团购券是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-04-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-04-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-04-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-heldout-refund_after_sale-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-refund_after_sale-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-refund_after_sale-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-05-a，来源 source-quality-v5-heldout-refund_after_sale-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-05-b，来源 source-quality-v5-heldout-refund_after_sale-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-05-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-05-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-refund_after_sale-05-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-refund_after_sale-05-a
+      - quality-v5-heldout-refund_after_sale-05-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-05-first
+    - presentation_id: quality-v5-heldout-refund_after_sale-05-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-heldout-refund_after_sale-05-b
+      - quality-v5-heldout-refund_after_sale-05-a
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-05-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-05-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-refund_after_sale-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-06-a，来源 source-quality-v5-heldout-refund_after_sale-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-06-b，来源 source-quality-v5-heldout-refund_after_sale-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 团购券和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-06-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-06-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-refund_after_sale-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-06-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-refund_after_sale-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-07-a，来源 source-quality-v5-heldout-refund_after_sale-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-07-b，来源 source-quality-v5-heldout-refund_after_sale-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩团购券的信息
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-07-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-07-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-07-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-refund_after_sale-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-refund_after_sale-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-08-a，来源 source-quality-v5-heldout-refund_after_sale-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-08-b，来源 source-quality-v5-heldout-refund_after_sale-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-08-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-08-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-08-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-complaint-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-00-a，来源 source-quality-v5-heldout-complaint-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-00-b，来源 source-quality-v5-heldout-complaint-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那笔订单的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-00-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-00-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-00-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那笔订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-complaint-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-complaint-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-01-a，来源 source-quality-v5-heldout-complaint-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-01-b，来源 source-quality-v5-heldout-complaint-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项订单
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-01-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-01-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-complaint-01-list
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v5-heldout-complaint-01-b
+      - quality-v5-heldout-complaint-01-a
+      source_refs:
+      - source-quality-v5-heldout-complaint-01-first
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-01-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-complaint-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-complaint-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-02-a，来源 source-quality-v5-heldout-complaint-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-02-b，来源 source-quality-v5-heldout-complaint-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里订单的那份公开资料
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-02-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-02-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-02-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-complaint-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-complaint-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-03-a，来源 source-quality-v5-heldout-complaint-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-03-b，来源 source-quality-v5-heldout-complaint-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩订单，改用望溪里订单
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-03-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-03-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-03-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-complaint-03-first
+  - mention: 望溪里订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-complaint-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-complaint-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-04-a，来源 source-quality-v5-heldout-complaint-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-04-b，来源 source-quality-v5-heldout-complaint-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那笔订单是哪一个，请取回资料
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-04-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-04-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-04-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那笔订单
+    resource_type: order
+    resource_id: quality-v5-heldout-complaint-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-complaint-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-complaint-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-05-a，来源 source-quality-v5-heldout-complaint-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-05-b，来源 source-quality-v5-heldout-complaint-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-05-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-05-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-complaint-05-list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v5-heldout-complaint-05-a
+      - quality-v5-heldout-complaint-05-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-05-first
+    - presentation_id: quality-v5-heldout-complaint-05-list-2
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v5-heldout-complaint-05-b
+      - quality-v5-heldout-complaint-05-a
+      source_refs:
+      - source-quality-v5-heldout-complaint-05-second
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-05-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-complaint-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-06-a，来源 source-quality-v5-heldout-complaint-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-06-b，来源 source-quality-v5-heldout-complaint-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 订单和另一类资源都出现过，现在它指向谁
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-06-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-06-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-complaint-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-complaint-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-06-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-complaint-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-07-a，来源 source-quality-v5-heldout-complaint-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-07-b，来源 source-quality-v5-heldout-complaint-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩订单的信息
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-07-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-07-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-07-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-complaint-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-complaint-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-complaint-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩订单
+  - role: assistant
+    content: 已通过后端核验：晨汀轩订单，公开ID quality-v5-heldout-complaint-08-a，来源 source-quality-v5-heldout-complaint-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里订单
+  - role: assistant
+    content: 已通过后端核验：望溪里订单，公开ID quality-v5-heldout-complaint-08-b，来源 source-quality-v5-heldout-complaint-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-08-a
+      name: 晨汀轩订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-heldout-complaint-08-b
+      name: 望溪里订单
+      source_refs:
+      - source-quality-v5-heldout-complaint-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-heldout-complaint-08-b
+      source_refs:
+      - source-quality-v5-heldout-complaint-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-faq-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 平台登录密码的保护规则是什么
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-faq-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 解释账号注销帮助从哪里进入
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-faq-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: faq
+  turns:
+  - role: assistant
+    content: 帮助清单甲有第一、第二项；帮助清单乙也有第一、第二项，尚未指定哪份清单。
+  - role: user
+    content: 两个帮助清单的第二项不同，尚未指定用哪份
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: named
+- id: quality-v5-heldout-faq-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 说明订单帮助里的常见问题入口
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-faq-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 个人头像设置的帮助在哪里
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-faq-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: faq
+  turns:
+  - role: assistant
+    content: 帮助清单甲有第一、第二项；帮助清单乙也有第一、第二项，尚未指定哪份清单。
+  - role: user
+    content: 帮助列表甲乙均已关联，第二项仍需先选列表
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-faq-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 平台账号异常登录怎样寻求帮助
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: cross_type
+- id: quality-v5-heldout-faq-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 说明通知设置帮助的位置
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: excluded
+- id: quality-v5-heldout-faq-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: faq
+  turns:
+  - role: assistant
+    content: 帮助清单甲有第一、第二项；帮助清单乙也有第一、第二项，尚未指定哪份清单。
+  - role: user
+    content: 两张帮助清单都可选，现在说第二项还不明确
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: constraints
+- id: quality-v5-heldout-out_of_scope-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 替我提交商标注册申请
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-out_of_scope-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 操控办公室的打印机设备
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-out_of_scope-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 代办车辆年检手续
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-out_of_scope-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 帮我操作其他人的银行转账
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-out_of_scope-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 直接办理海外学校入学手续
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-out_of_scope-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 修改我的证券账户持仓
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: multiple_lists
+- id: quality-v5-heldout-out_of_scope-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 代我申请移民签证
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: cross_type
+- id: quality-v5-heldout-out_of_scope-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 替我签署房屋买卖合同
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: excluded
+- id: quality-v5-heldout-out_of_scope-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 为公司开通电信宽带
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-composite-00
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-00-a，来源 source-quality-v5-heldout-composite-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-00-b，来源 source-quality-v5-heldout-composite-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-00-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-00-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-00-b
+      source_refs:
+      - source-quality-v5-heldout-composite-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-composite-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: focus
+- id: quality-v5-heldout-composite-01
+  synthetic: true
+  template_family: quality-v5-heldout-1
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-01-a，来源 source-quality-v5-heldout-composite-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-01-b，来源 source-quality-v5-heldout-composite-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 麻烦重新读取本次关联清单第2项门店；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-01-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-01-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-composite-01-list
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-composite-01-b
+      - quality-v5-heldout-composite-01-a
+      source_refs:
+      - source-quality-v5-heldout-composite-01-first
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-01-b
+      source_refs:
+      - source-quality-v5-heldout-composite-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 第二个门店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-01-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-composite-01-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: ordinal
+- id: quality-v5-heldout-composite-02
+  synthetic: true
+  template_family: quality-v5-heldout-2
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-02-a，来源 source-quality-v5-heldout-composite-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-02-b，来源 source-quality-v5-heldout-composite-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 🧭给我望溪里门店的那份公开资料；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-02-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-02-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-02-b
+      source_refs:
+      - source-quality-v5-heldout-composite-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-02-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-composite-02-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-heldout-composite-03
+  synthetic: true
+  template_family: quality-v5-heldout-3
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-03-a，来源 source-quality-v5-heldout-composite-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-03-b，来源 source-quality-v5-heldout-composite-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 别选晨汀轩门店，改用望溪里门店；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-03-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-03-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-03-b
+      source_refs:
+      - source-quality-v5-heldout-composite-03-second
+    source_gap: false
+  expected_bindings:
+  - mention: 晨汀轩门店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-03-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-heldout-composite-03-first
+  - mention: 望溪里门店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-03-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-composite-03-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-heldout-composite-04
+  synthetic: true
+  template_family: quality-v5-heldout-4
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-04-a，来源 source-quality-v5-heldout-composite-04-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-04-b，来源 source-quality-v5-heldout-composite-04-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 一开始单独查过的那家店是哪一个，请取回资料；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-04-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-04-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-04-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-04-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-04-b
+      source_refs:
+      - source-quality-v5-heldout-composite-04-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-heldout-composite-04-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-heldout-composite-04-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-heldout-composite-05
+  synthetic: true
+  template_family: quality-v5-heldout-5
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-05-a，来源 source-quality-v5-heldout-composite-05-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-05-b，来源 source-quality-v5-heldout-composite-05-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 列表甲和乙都关联了第二项，需要我先选哪份列表；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-05-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-05-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-05-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-05-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-heldout-composite-05-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-composite-05-a
+      - quality-v5-heldout-composite-05-b
+      source_refs:
+      - source-quality-v5-heldout-composite-05-first
+    - presentation_id: quality-v5-heldout-composite-05-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-heldout-composite-05-b
+      - quality-v5-heldout-composite-05-a
+      source_refs:
+      - source-quality-v5-heldout-composite-05-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-05-b
+      source_refs:
+      - source-quality-v5-heldout-composite-05-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-heldout-composite-06
+  synthetic: true
+  template_family: quality-v5-heldout-6
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-06-a，来源 source-quality-v5-heldout-composite-06-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-06-b，来源 source-quality-v5-heldout-composite-06-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 门店和另一类资源都出现过，现在它指向谁；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-06-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-06-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-06-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    - resource_type: deal
+      resource_id: quality-v5-heldout-composite-06-other
+      name: 并列套餐
+      source_refs:
+      - source-quality-v5-heldout-composite-06-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-06-b
+      source_refs:
+      - source-quality-v5-heldout-composite-06-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: cross_type
+- id: quality-v5-heldout-composite-07
+  synthetic: true
+  template_family: quality-v5-heldout-7
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-07-a，来源 source-quality-v5-heldout-composite-07-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-07-b，来源 source-quality-v5-heldout-composite-07-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请再核验晨汀轩门店的信息；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-07-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-07-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-07-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-07-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-07-b
+      source_refs:
+      - source-quality-v5-heldout-composite-07-second
+    source_gap: false
+    active_constraints:
+    - field: excluded_entity
+      value: quality-v5-heldout-composite-07-a
+      status: active
+      source_refs:
+      - source-quality-v5-heldout-composite-07-first
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: excluded
+- id: quality-v5-heldout-composite-08
+  synthetic: true
+  template_family: quality-v5-heldout-8
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-08-a，来源 source-quality-v5-heldout-composite-08-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-08-b，来源 source-quality-v5-heldout-composite-08-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 搜索条件换成总预算260元，暂时不选任何历史对象；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-08-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-08-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-08-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-08-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-08-b
+      source_refs:
+      - source-quality-v5-heldout-composite-08-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-heldout-store_info-20
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-store_info-20-a，来源 source-quality-v5-heldout-store_info-20-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-store_info-20-b，来源 source-quality-v5-heldout-store_info-20-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-20-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-20-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-store_info-20-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-store_info-20-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-store_info-20-b
+      source_refs:
+      - source-quality-v5-heldout-store_info-20-second
+    source_gap: true
+  expected_bindings: []
+  expected_resolution: missing
+  clarification: true
+  behavior: source_gap
+- id: quality-v5-heldout-refund_after_sale-21
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩团购券
+  - role: assistant
+    content: 已通过后端核验：晨汀轩团购券，公开ID quality-v5-heldout-refund_after_sale-21-a，来源 source-quality-v5-heldout-refund_after_sale-21-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里团购券
+  - role: assistant
+    content: 已通过后端核验：望溪里团购券，公开ID quality-v5-heldout-refund_after_sale-21-b，来源 source-quality-v5-heldout-refund_after_sale-21-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那张团购券的已知资料再列一次
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-21-a
+      name: 晨汀轩团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-21-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-21-b
+      name: 望溪里团购券
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-21-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-heldout-refund_after_sale-21-b
+      source_refs:
+      - source-quality-v5-heldout-refund_after_sale-21-second
+    source_gap: true
+  expected_bindings: []
+  expected_resolution: missing
+  clarification: true
+  behavior: source_gap
+- id: quality-v5-heldout-composite-22
+  synthetic: true
+  template_family: quality-v5-heldout-0
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看晨汀轩门店
+  - role: assistant
+    content: 已通过后端核验：晨汀轩门店，公开ID quality-v5-heldout-composite-22-a，来源 source-quality-v5-heldout-composite-22-first，查询轮次1。
+  - role: user
+    content: 再单独查看望溪里门店
+  - role: assistant
+    content: 已通过后端核验：望溪里门店，公开ID quality-v5-heldout-composite-22-b，来源 source-quality-v5-heldout-composite-22-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请将那家店的已知资料再列一次；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-22-a
+      name: 晨汀轩门店
+      source_refs:
+      - source-quality-v5-heldout-composite-22-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-heldout-composite-22-b
+      name: 望溪里门店
+      source_refs:
+      - source-quality-v5-heldout-composite-22-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-heldout-composite-22-b
+      source_refs:
+      - source-quality-v5-heldout-composite-22-second
+    source_gap: true
+  expected_bindings: []
+  expected_resolution: missing
+  clarification: true
+  behavior: source_gap
