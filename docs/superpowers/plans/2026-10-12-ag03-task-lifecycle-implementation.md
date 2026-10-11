@@ -8,13 +8,13 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02自测H2新18＋旧12/真实MySQL18通过；唯一前台/在途run并发通过。终态旧会话显式升级边界已修复；目录查询只读取活跃/暂停行。准备冻结双仓候选，隔离和重启验收未完成。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
 ## 当前安排与前置记录
 
@@ -26,8 +26,8 @@
 |---|---|---|---|
 | TL-00 | 双仓基线、场景金标和证据模板冻结 | 已按步骤验收并提交 | 方案审阅及实施指令 |
 | TL-01 | 2.2协议和新工具传输契约 | 已按步骤验收并提交 | TL-00 |
-| TL-02 | Spring任务目录、版本与私有查询 | 执行中 | TL-01 |
-| TL-03 | Spring持久控制命令和焦点交接 | 未执行 | TL-02 |
+| TL-02 | Spring任务目录、版本与私有查询 | 已按步骤验收并提交 | TL-01 |
+| TL-03 | Spring持久控制命令和焦点交接 | 执行中 | TL-02 |
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 未执行 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 未执行 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 未执行 | TL-05 |
@@ -122,11 +122,11 @@ def test_old_protocol_does_not_accept_control_fields(contracts, legacy_request):
 
 **文件：** 目录四类及第一迁移；修改AgentSession/SessionService；测试`AgentTaskRegistryTest.java`、`AgentTaskDirectoryHttpTest.java`、`AgentTaskMigrationTest.java`。禁止只在进程内Map保存任务。
 
-- [ ] TL-02.1：先建立S07/S08/S09的金标断言：重复前台被拒、越权不可见、超容量的插入/暂停被拒且已有任务交换可行；旧实现不满足时指定状态/数量断言失败。
-- [ ] TL-02.2：实现session行锁下task—run一对多与单个在途run、focusVersion/taskVersion和目录水位；五个paused不含terminal，稳定排序不用于歧义绑定；明确404与409，不泄露存在性。
-- [ ] TL-02.3：运行`mvn -q -Dtest=AgentTaskRegistryTest,AgentTaskDirectoryHttpTest,AgentTaskMigrationTest test`；用真实任务MySQL重复同一session的并发建立，须最多一个active；只读GET工具调用/业务增量均0；S21推荐run结束后task仍可跟进，查询task结束则清空其焦点。
-- [ ] TL-02.4：隔离精确快照运行迁移、定向测试/package，重启Spring后目录仍可回读；数据库仅本任务合成范围，迁移失败不清空原库。
-- [ ] TL-02.5：报告记录H2单测与真实MySQL证据的区别、命令/退出码/计数，精确提交并回写；未跑真实库不得勾选本Task完成。
+- [x] TL-02.1：先建立S07/S08/S09的金标断言：重复前台被拒、越权不可见、超容量的插入/暂停被拒且已有任务交换可行；旧实现不满足时指定状态/数量断言失败。
+- [x] TL-02.2：实现session行锁下task—run一对多与单个在途run、focusVersion/taskVersion和目录水位；五个paused不含terminal，稳定排序不用于歧义绑定；明确404与409，不泄露存在性。
+- [x] TL-02.3：运行`mvn -q -Dtest=AgentTaskRegistryTest,AgentTaskDirectoryHttpTest,AgentTaskMigrationTest test`；用真实任务MySQL重复同一session的并发建立，须最多一个active；只读GET工具调用/业务增量均0；S21推荐run结束后task仍可跟进，查询task结束则清空其焦点。
+- [x] TL-02.4：隔离精确快照运行迁移、定向测试/package，重启Spring后目录仍可回读；数据库仅本任务合成范围，迁移失败不清空原库。
+- [x] TL-02.5：报告记录H2单测与真实MySQL证据的区别、命令/退出码/计数，精确提交并回写；未跑真实库不得勾选本Task完成。
 
 ```java
 @Test void cannotReadAnotherOwnersTask() {
