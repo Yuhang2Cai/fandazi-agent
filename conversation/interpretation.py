@@ -10,6 +10,26 @@ from service.models import Slots
 from conversation.models import validate_public
 
 
+def interpretation_response_schema(intent):
+    """返回当前意图的完整解释信封，用于模型提示，不代替后续语义和来源校验。
+
+    轮次、目的、槽位及限制使用同一份既有契约；枚举缺失会诱使模型创造followup等值。
+    置信度仍保留真实取值范围，不能靠提示要求模型虚报高分来跨过执行阈值。
+    """
+    from conversation.facts import ConstraintCandidate
+    properties = dict(
+        purpose={'type': 'string', 'enum': sorted(PURPOSES.get(intent, set()))},
+        purpose_evidence={'type': 'string', 'minLength': 1},
+        confidence={'type': 'number', 'minimum': 0, 'maximum': 1},
+        turn_role={'type': 'string', 'enum': ['new_task', 'answer', 'correction', 'control']},
+        slots=Slots.model_json_schema(),
+        candidates={'type': 'array', 'maxItems': 8, 'items': ConstraintCandidate.model_json_schema()},
+        capability_gap={'type': 'boolean'},
+        unsupported_conditions={'type': 'array', 'maxItems': 8, 'items': {'type': 'string'}})
+    # 只声明既有八字段，禁止模型将确认、身份或任意附加说明塞入解释信封。
+    return dict(type='object', additionalProperties=False, required=list(properties), properties=properties)
+
+
 def validate_interpretation(value,query,context,intent,session):
     """返回 ready/conflict/invalid 及公开解释；失败不携带可执行目的或槽位。
 
@@ -17,25 +37,36 @@ def validate_interpretation(value,query,context,intent,session):
     confidence 仅作为低信号拒绝条件，不声称经过概率校准。
     """
     rejected=dict(status='invalid',purpose=None,slots={},objects=[],candidates=[],unsupported_conditions=[],turn_role=None)
+    def reject(code):
+        """只返回程序指定原因码，不保留模型原始响应或异常文本，方便定位安全拒绝。"""
+        return {**rejected, 'reasonCode': code}
     keys={'purpose','purpose_evidence','confidence','turn_role','slots','candidates','capability_gap','unsupported_conditions'}
     try:
         # 输入校验：精确字段阻止模型把确认布尔、凭证和新工具伪装成抽取结果。
+        if not isinstance(value,dict) or set(value)!=keys:return reject('invalid_fields')
         validate_public(value)
-        if not isinstance(value,dict) or set(value)!=keys:return rejected
         purpose=value['purpose'];confidence=value['confidence'];evidence=value['purpose_evidence']
-        if purpose not in PURPOSES.get(intent,set()):return rejected
-        if type(confidence) not in (int,float) or not math.isfinite(confidence) or confidence<.95 or confidence>1:return rejected
-        if not isinstance(evidence,str) or not evidence or evidence not in query:return rejected
-        if value['turn_role'] not in {'new_task','answer','correction','control'} or type(value['capability_gap']) is not bool:return rejected
-        if value['capability_gap'] and purpose!='unsupported':return rejected
-        if not isinstance(value['candidates'],list) or len(value['candidates'])>8 or any(not isinstance(row,dict) for row in value['candidates']):return rejected
+        if purpose not in PURPOSES.get(intent,set()):return reject('invalid_purpose')
+        if type(confidence) not in (int,float) or not math.isfinite(confidence) or confidence<.95 or confidence>1:return reject('low_confidence')
+        if not isinstance(evidence,str) or not evidence or evidence not in query:return reject('purpose_evidence_not_in_query')
+        if value['turn_role'] not in {'new_task','answer','correction','control'}:return reject('invalid_turn_role')
+        if type(value['capability_gap']) is not bool:return reject('invalid_capability_gap')
+        # 查询目的与读取能力是两个维度：缺少部分状态信息不会把查询升级为申请或变成歧义。
+        # 缺口只作观测，不能扩大任何工具集合；准备、提交、支付遇到缺口仍停止，防止不完整写流程。
+        if value['capability_gap'] and purpose not in {'query','explain','chat','unsupported'}:
+            return reject('capability_purpose_conflict')
+        if not isinstance(value['candidates'],list) or len(value['candidates'])>8 or any(not isinstance(row,dict) for row in value['candidates']):return reject('invalid_candidates')
         conditions=value['unsupported_conditions']
-        if not isinstance(conditions,list) or len(conditions)>8 or any(not isinstance(row,str) or not row or row not in query for row in conditions):return rejected
+        if not isinstance(conditions,list) or len(conditions)>8 or any(not isinstance(row,str) or not row or row not in query for row in conditions):return reject('unsupported_condition_not_in_query')
         slots=Slots.model_validate(value['slots']).model_dump(exclude_none=True)
+        # 城市值只能来自当前文字或可信页面；历史详情中的隐藏目录码不等于用户本轮指定城市。
+        # 不建立未经后端核实的城市名称→代码映射，非法值仍拒绝，原句与模型候选均不自动改写。
+        city=slots.get('cityCode')
+        if city and city not in query and city!=context.get('cityCode'):return reject('city_without_current_evidence')
         if slots.get('quantity') is not None:
             from conversation.facts import _explicit_number
             # 数量必须在原文有份/套单位；用餐人数或旧默认值不能被模型升级为购买数量。
-            if not _explicit_number(query,'quantity',slots['quantity']):return rejected
+            if not _explicit_number(query,'quantity',slots['quantity']):return reject('quantity_without_unit_evidence')
         all_bindings=(session.resolution or {}).get('bindings',[])
         bindings=[row for row in all_bindings if not row.get('excluded')]
         objects=[]
@@ -47,10 +78,10 @@ def validate_interpretation(value,query,context,intent,session):
             # 模型省略ID并不消除语言/页面冲突；排除对象也不能通过页面选择重新入槽。
             excluded={row['resource_id'] for row in all_bindings if row.get('excluded') and row['resource_type']==resource_type}
             if named in excluded or page in excluded or page and bound and page not in bound:
-                return {**rejected,'status':'conflict'}
-            if named and named not in query and named!=page and named not in bound:return rejected
-            if named and page and named!=page:return {**rejected,'status':'conflict'}
-            if named and bound and named not in bound:return {**rejected,'status':'conflict'}
+                return {**reject('object_conflict'),'status':'conflict'}
+            if named and named not in query and named!=page and named not in bound:return reject('object_without_evidence')
+            if named and page and named!=page:return {**reject('object_conflict'),'status':'conflict'}
+            if named and bound and named not in bound:return {**reject('object_conflict'),'status':'conflict'}
             resource=named or (next(iter(bound)) if len(bound)==1 else None) or page
             if resource:
                 slots[field]=resource
@@ -59,7 +90,8 @@ def validate_interpretation(value,query,context,intent,session):
                     provenance='backend_verified' if proof else 'user_explicit',
                     source_refs=copy.deepcopy(proof['source_refs']) if proof else [str(session.current_source_id or 'current')+':0']))
         # 自由文本原因/投诉内容必须来自本轮原文；不会把模型改写作为用户授权内容。
-        if any(slots.get(field) and slots[field] not in query for field in ('reason','subject','description')):return rejected
+        if any(slots.get(field) and slots[field] not in query for field in ('reason','subject','description')):return reject('free_text_not_in_query')
         return dict(status='ready',purpose=purpose,slots=slots,objects=objects,candidates=copy.deepcopy(value['candidates']),
-            unsupported_conditions=conditions,turn_role=value['turn_role'],purpose_evidence=evidence)
-    except (ValueError,TypeError,KeyError):return rejected
+            unsupported_conditions=conditions,turn_role=value['turn_role'],purpose_evidence=evidence,
+            capability_gap=value['capability_gap'])
+    except (ValueError,TypeError,KeyError):return reject('invalid_structure')

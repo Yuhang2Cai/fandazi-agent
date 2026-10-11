@@ -29,6 +29,8 @@ summary:
   lease_seconds: 60
   source: closed_raw_turns_only
 quality:
+  # 显式开启model_binding时核对仓内发布清单；默认关闭，不能把passed字段当授权。
+  release_ref: docs/verification/context-coreference/cc08-release-r6.json
   # 分母、拒绝率和安全阻塞项分别报告，不允许只报绑定准确率。
   binding_accuracy_min: 0.98
   resolvable_coverage_min: 0.80

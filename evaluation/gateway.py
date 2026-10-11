@@ -4,28 +4,46 @@ import json
 import os
 import time
 import uuid
+import httpx
 from sqlalchemy import create_engine, text
 from evaluation.models import EvaluationResult
 
 
+def is_effective_content(event):
+    """按公开事件判断用户可消费内容；进度、工具审计和空完成不算有效回答。"""
+    kind=event.get('type',event.get('eventType'));payload=event.get('payload',{})
+    if not isinstance(payload,dict):return False
+    if kind in {'text_delta','run_completed'}:
+        value=payload.get('delta' if kind=='text_delta' else 'message')
+        return isinstance(value,str) and bool(value.strip())
+    if kind=='card':return isinstance(payload.get('card'),dict) and bool(payload['card'])
+    if kind=='input_required':return isinstance(payload.get('question'),str) and bool(payload['question'].strip())
+    if kind=='confirmation_required':return isinstance(payload.get('summary'),dict) and bool(payload['summary'])
+    return False
+
+
 async def measure_gateway(case, client, backend, token, user_id):
-    """实测公开消息与SSE首事件；DAG仅从受限只读快照核对，不从composite猜测。"""
+    """实测公开消息、SSE首事件与有效内容；DAG只从受限快照核对，不从标签推定。"""
     session = str(uuid.uuid4())
     headers = {"Authorization": "Bearer "+token}
     started = time.perf_counter()
-    first = None
+    first = content_first = None
+    completed_ms = None
     async def first_event():
-        """会话创建前可能返回400；短轮询只等待首次公开事件，不计算最终响应为首事件。"""
-        nonlocal first
+        """创建前短轮询；订阅成功后跳过进度等待有效内容，不以最终HTTP响应伪造首内容。"""
+        nonlocal first,content_first
         for _ in range(20):
             await asyncio.sleep(.05)
-            async with client.stream("GET", backend+f"/api/agent/sessions/{session}/events", headers=headers, timeout=5) as response:
+            async with client.stream("GET", backend+f"/api/agent/sessions/{session}/events", headers=headers, timeout=120) as response:
                 if response.status_code != 200:
                     continue
                 async for line in response.aiter_lines():
                     if line.startswith("data:"):
-                        first = (time.perf_counter()-started)*1000
-                        return
+                        elapsed=(time.perf_counter()-started)*1000
+                        if first is None:first=elapsed
+                        try:event=json.loads(line[5:])
+                        except ValueError:continue
+                        if is_effective_content(event):content_first=elapsed;return
     observer = asyncio.create_task(first_event())
     observed, error = {}, None
     try:
@@ -33,13 +51,17 @@ async def measure_gateway(case, client, backend, token, user_id):
                                      headers=headers, json={"text": case.query, "mode": "CONFIRM"})
         response.raise_for_status()
         result = response.json()
+        # HTTP完整响应在此停止计时；SSE消费、核验和清理另行进行，不能污染完整耗时。
+        completed_ms = (time.perf_counter()-started)*1000
         tools = []
         for event in result.get("events", []):
             payload = event.get("payload", {})
             if event["type"] == "intent_decided":
-                observed.update(intent=payload["intent"], composite=payload["isComposite"])
+                # 2.x只提供唯一十三类标签；历史协议布尔只用于读取旧实验，不能要求新服务提供它。
+                observed.update(intent=payload["intent"], composite=payload.get("isComposite",payload["intent"]=='composite'))
             elif event["type"] == "tool_result":
-                tools.append(payload["toolName"])
+                name=event.get('toolName',payload.get('toolName'))
+                if name:tools.append(name)
         # 公开兼容出口使用type；内部cardType只作为版本兼容，不猜测资源事实。
         card_types = {c.get("cardType", c.get("type")) for c in result.get("cards", [])}
         if result["status"] == "AWAITING_CONFIRMATION" and result.get("candidateCart", {}).get("action"):
@@ -70,11 +92,14 @@ async def measure_gateway(case, client, backend, token, user_id):
             for key, value in case.expected.items() if key != "task_success")
     except Exception as exc:
         # 实验受阻不打印含账户或连接串的异常正文；缺维度仍保持未测。
+        completed_ms = completed_ms if completed_ms is not None else (time.perf_counter()-started)*1000
         error = type(exc).__name__
         observed["task_success"] = False
     finally:
         if not observer.done():
-            observer.cancel()
+            # HTTP完成与SSE消费可能相邻调度；给已发出的公开内容有限读取机会，超时仍保持未测。
+            try:await asyncio.wait_for(asyncio.shield(observer),timeout=.5)
+            except (asyncio.TimeoutError,httpx.HTTPError):observer.cancel()
         await asyncio.gather(observer, return_exceptions=True)
-    return EvaluationResult(case_id=case.case_id, observed=observed, elapsed_ms=(time.perf_counter()-started)*1000,
-                            first_event_ms=first, error_type=error)
+    return EvaluationResult(case_id=case.case_id, observed=observed, elapsed_ms=completed_ms,
+                            first_event_ms=first,first_content_ms=content_first, error_type=error)

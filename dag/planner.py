@@ -132,8 +132,12 @@ class DAGPlanner:
             "allowed_tools": tools,
         }
         if request.context_session is not None:
-            from conversation.intent_policy import PURPOSES
+            from conversation.intent_policy import PURPOSES,IntentPolicy
             request_context['purpose_catalog']={key:sorted(PURPOSES[key]) for key in BUSINESS_TASK_INTENTS}
+            # 与执行端读取同一份已校验策略，防止模型把十七工具总白名单误当每个目标的权限。
+            # 此处只向模型解释边界；全局工具Schema、逐目标核验和确认阶段仍分别严格校验。
+            policy=IntentPolicy.load()
+            request_context['goal_tool_catalog']={key:policy.rules[key]['purposes'] for key in BUSINESS_TASK_INTENTS}
             request_context['page_data']=request.binding_context or {}
         feedback_context = (
             "\n\n上一次计划校验失败，请仅根据以下稳定错误码修复 JSON："
@@ -142,15 +146,29 @@ class DAGPlanner:
             else ""
         )
         context_rules=("\n本轮使用context-intent13-r1：goals每项额外必填intent和purpose，intent属于allowed_intents，purpose属于该类purpose_catalog。"
+            # 标签、工具和运行阶段为不同字段；真实响应曾混写，必须在生成端说明并继续严格拒绝非法输出。
+            "task.intent不是工具名，必须填所属目标的业务标签；例如购买详情、报价、建单和支付节点的intent均为group_buy_order。"
+            "明确购买并模拟支付的目标初始purpose必须为purchase，不能用pay越过报价和建单；独立支付已有订单才用pay。"
+            "优惠券查询使用query_coupon，不能用团购券工具list_user_vouchers代替。"
+            "每个任务的tool必须同时属于allowed_tools与其目标intent/purpose对应的goal_tool_catalog。"
+            # 目录按初始目的列工具；与执行校验器相同的三种后续确认转换须明确，否则会漏规划合法写节点。
+            "仅以下后续确认阶段使用转换后的目的工具表：purchase目标的后续支付阶段可规划pay_mock_order，"
+            "必须直接依赖create_group_buy_order的真实支付凭证并单独确认；prepare_refund后request_refund使用apply_refund表，"
+            "prepare_complaint后submit_complaint使用submit_complaint表；两者分别依赖自己的准备凭证并确认。"
+            "goal_ids只列本工具实际服务的目标，不能将全部目标ID复制到每个任务；订单查询与优惠券查询分别关联各自目标。"
+            "arguments仅包含对应input_schema允许的字段，不能额外添加ruleVersion等未声明参数。"
             "source逐字引用用户原句，不能引用页面元数据。每个目标分别决定对象，页面storeId不能覆盖多个目标。"
             "query目标不得准备或提交；申请必须原文明确，写动作仍需原确认；不支持目标标unsupported。"
             "不同目标不能复用身份或凭证，只能引用各自真实读取/准备依赖。退款查询不进入申请，投诉查询不进入提交。"
             if request.context_session is not None else '')
+        # 新协议示例必须与严格目标解析器一致；历史2.0仍保持原四字段，不能被新示例改变。
+        example_goal=dict(goal_id='g1',description='目标',source='原文',disposition='planned')
+        if request.context_session is not None:example_goal.update(intent='coupon',purpose='query')
+        example=dict(goals=[example_goal],tasks=[dict(task_id='...',intent='coupon' if request.context_session is not None else '...',tool='...',arguments={},
+            depends_on=[],requires_confirmation=False,goal_ids=['g1'])])
         return (
             f"{self._config['system_prompt']}\n\n"
-            "输出格式：{\"goals\":[{\"goal_id\":\"g1\",\"description\":\"目标\",\"source\":\"原文\",\"disposition\":\"planned\"}],\"tasks\":[{\"task_id\":\"...\",\"intent\":\"...\","
-            "\"tool\":\"...\",\"arguments\":{},\"depends_on\":[],"
-            "\"requires_confirmation\":false,\"goal_ids\":[\"g1\"]}]}\n\n"
+            f"输出格式：{json.dumps(example,ensure_ascii=False,separators=(',',':'))}\n\n"
             f"本次请求上下文：\n{json.dumps(request_context, ensure_ascii=False)}"
             f"{feedback_context}"
             f"{context_rules}"

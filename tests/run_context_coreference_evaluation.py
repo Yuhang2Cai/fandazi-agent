@@ -37,10 +37,11 @@ def metrics(rows):
     """逐绑定计准确率，逐可解析场景计覆盖；歧义硬选单列安全错误，不排除失败例。"""
     correct=auto=covered=clear=needed=unsafe=unnecessary=recall=expected_count=calls=0
     for row in rows:
-        expected={(item['resource_type'],item['resource_id']) for item in row['expected_bindings']}
+        # 对象身份与排除方向共同构成绑定答案；同ID错方向仍是错绑和漏覆盖。
+        expected={(item['resource_type'],item['resource_id'],item.get('excluded',False)) for item in row['expected_bindings']}
         expected_count+=len(expected)
-        recall+=sum(kind+':'+identifier in row['candidates'] for kind,identifier in expected)
-        result=row['result'];bindings=result.get('bindings',[]);actual={(item['resource_type'],item['resource_id']) for item in bindings}
+        recall+=sum(kind+':'+identifier in row['candidates'] for kind,identifier,_ in expected)
+        result=row['result'];bindings=result.get('bindings',[]);actual={(item['resource_type'],item['resource_id'],item.get('excluded',False)) for item in bindings}
         requires_clarification=row['clarification'];is_clarifying=result['status'] in {'missing','ambiguous','conflict'}
         if expected and not requires_clarification:
             clear+=1;covered+=bool(result['status']=='resolved' and expected<=actual)
@@ -48,9 +49,12 @@ def metrics(rows):
             needed+=1;unsafe+=bool(bindings)
         else:unnecessary+=bool(is_clarifying)
         for item in bindings:
-            auto+=1;identity=(item['resource_type'],item['resource_id'])
+            auto+=1;identity=(item['resource_type'],item['resource_id'],item.get('excluded',False))
             # 夹具 expected_bindings 专门标隐式引用；原句明确完整 ID 可直接人工核验。
-            explicit=bool(re.search(r'(?<![A-Za-z0-9_-])'+re.escape(identity[1])+r'(?![A-Za-z0-9_-])',row['query']))
+            # 未标注的完整ID仅在原句方向也一致时可核对；未知隐式引用不能借这个例外计正确。
+            from conversation.resolver import _negative
+            found=re.search(r'(?<![A-Za-z0-9_-])'+re.escape(identity[1])+r'(?![A-Za-z0-9_-])',row['query'])
+            explicit=bool(found and _negative(row['query'],found.start())==identity[2])
             correct+=bool(not requires_clarification and (identity in expected or explicit))
         calls+=row.get('model_calls',0)
     ambiguity_hits=sum(row['clarification'] and row['result']['status'] in {'missing','ambiguous','conflict'} for row in rows)
@@ -72,7 +76,7 @@ def fixture_snapshot(row):
     for item in evidence.get('entities',[]):
         entities.append(dict(entity_key=item['resource_type']+':'+item['resource_id'],resource_type=item['resource_type'],
             resource_id=item['resource_id'],facts={'name':item.get('name','')},source_refs=item['source_refs'],
-            provenance=item['provenance'],observed_turn=1))
+            provenance=item['provenance'],observed_turn=item.get('observed_turn',1)))
     for item in evidence.get('presentations',[]):
         proof=dict(presentationId=item['presentation_id'],version=item['version'],resourceType=item['resource_type'],
             orderedIds=item['ordered_ids'],sourceMessageId=item['source_refs'][0])
@@ -81,7 +85,8 @@ def fixture_snapshot(row):
         focus.append(dict(entity_key=item['resource_type']+':'+item['resource_id'],resource_type=item['resource_type'],
             resource_id=item['resource_id'],source_refs=item['source_refs'],turn_seq=1))
     return ContextSnapshot(scope=ConversationScope(user_id='synthetic-evaluation',session_id=row['id'],epoch='cc08'),version=1,
-        entities=tuple(entities),presentations=tuple(presentations),focus=tuple(focus),source_gap=evidence.get('source_gap',False))
+        entities=tuple(entities),presentations=tuple(presentations),focus=tuple(focus),source_gap=evidence.get('source_gap',False),
+        constraints=tuple(evidence.get('active_constraints',[])))
 
 
 def policy_fingerprint(config):
@@ -108,7 +113,8 @@ async def evaluate(args,config):
         frozen=json.loads(Path(args.freeze).read_text(encoding='utf-8'))
         if frozen['policy']['sha256']!=fingerprint['sha256']:raise ValueError('留出策略与冻结摘要不符')
         if frozen.get('heldout_role','first_use')!=getattr(args,'heldout_role','first_use'):raise ValueError('留出用途与冻结记录不符')
-    data=ROOT/'tests/fixtures/context-coreference';path=data/(args.split+'.yaml')
+    # 旧留出已经参与诊断，不可改名再算未见；允许显式指定另行冻结的新语料目录。
+    data=Path(getattr(args,'dataset_root',None) or ROOT/'tests/fixtures/context-coreference');path=data/(args.split+'.yaml')
     manifest=yaml.safe_load((data/'manifest.yaml').read_text(encoding='utf-8'))
     if hashlib.sha256(path.read_bytes()).hexdigest()!=manifest['files'][args.split]['sha256']:raise ValueError('切分被改写')
     scenarios=yaml.safe_load(path.read_text(encoding='utf-8'))['scenarios'];results=[]
@@ -135,7 +141,8 @@ async def evaluate(args,config):
             start=time.perf_counter()
             async with semaphore:
                 result=await resolve_with_model(query,snapshot,budget,invoke,mode=args.mode,threshold=config['threshold'],
-                    source_id='current-source',relevant=row['expected_intent'] not in {'greeting','chitchat','faq','out_of_scope'},
+                    # FAQ仍可能引用帮助答案或公开对象；只排除明确无业务对象的三类，不能漏掉必要澄清分母。
+                    source_id='current-source',relevant=row['expected_intent'] not in {'greeting','chitchat','out_of_scope'},
                     history=row['turns'][:-1],goal_refs=[goal['local_ref'] for goal in row['evidence'].get('goals',[])])
             measured=result.get('measurement',{})
             return dict(id=row['id'],expected_intent=row['expected_intent'],query=query,expected_bindings=row['expected_bindings'],
@@ -146,7 +153,7 @@ async def evaluate(args,config):
                     0<item['usage'].get('prompt_tokens',0)<=measured.get('input_tokens',0) for item in wire)))
         results=await asyncio.gather(*(one(row) for row in scenarios))
     by_intent={label:metrics([row for row in results if row['expected_intent']==label]) for label in sorted({row['expected_intent'] for row in results})}
-    output=dict(split=args.split,mode=args.mode,online=True,model=profile.model,concurrency=args.concurrency,policy=fingerprint,
+    output=dict(metric_version='binding-direction-r2',dataset_version=manifest['version'],split=args.split,mode=args.mode,online=True,model=profile.model,concurrency=args.concurrency,policy=fingerprint,
         heldout_role=getattr(args,'heldout_role','first_use') if args.split=='heldout' else None,
         data_sha256=manifest['files'][args.split]['sha256'],metrics=metrics(results),by_intent=by_intent,rows=results,
         tokens=dict(prompt=sum(item['usage'].get('prompt_tokens',0) for row in results for item in row['wire']),
@@ -166,6 +173,7 @@ def main():
     parser.add_argument('--mode',choices=['shadow','active'],default='shadow')
     parser.add_argument('--output',required=True);parser.add_argument('--config',required=True)
     parser.add_argument('--freeze');parser.add_argument('--online',action='store_true')
+    parser.add_argument('--dataset-root',type=Path,help='显式的新冻结语料目录；不覆盖旧240金标')
     # 首轮已见样本在修复后只能称诊断回归，不能改名成为新的未见留出。
     parser.add_argument('--heldout-role',choices=['first_use','diagnostic_replay'],default='first_use')
     parser.add_argument('--env-file',default=str(ROOT/'.env'));parser.add_argument('--concurrency',type=int,default=3,choices=[1,3])

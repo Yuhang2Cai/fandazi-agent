@@ -9,7 +9,7 @@ from conversation.presentation import SelectionRef,PresentationEvidence,select,a
 
 
 # 版本与输出一起记录，供影子评测和检查点核对；修改解析策略必须更新版本。
-RESOLVER_VERSION='deterministic-context-r3'
+RESOLVER_VERSION='deterministic-context-r6'
 # 这些词只定位引用及对象类型，不给原句分类或选择业务工具。
 _TYPED={'这家店':('store',),'那家店':('store',),'这家':('store',),'那家':('store',),
     '刚才那家':('store',),'另一家':('store',),'这份套餐':('deal',),'那个套餐':('deal',),'这个套餐':('deal',),
@@ -60,7 +60,50 @@ def verified_candidates(snapshot):
             key=proof.resourceType+':'+identifier
             entities.setdefault(key,dict(entity_key=key,resource_type=proof.resourceType,resource_id=identifier,
                 provenance='backend_verified',facts={},source_refs=[proof.sourceMessageId]))
+            # 展示确实包含此身份才合并该来源；模型可引用已提供列表，不能借其他对象的来源。
+            entities[key]['source_refs']=list(dict.fromkeys(entities[key]['source_refs']+[proof.sourceMessageId]))
+    for focus in snapshot.focus:
+        # 焦点来自已验证详情事实；身份、类型和键必须同时吻合，不因名称或完成时间合并。
+        key=focus.get('entity_key');candidate=entities.get(key)
+        if (candidate is not None and focus.get('resource_type')==candidate['resource_type']
+                and focus.get('resource_id')==candidate['resource_id']
+                and isinstance(focus.get('source_refs'),list) and all(isinstance(ref,str) and ref for ref in focus['source_refs'])):
+            candidate['source_refs']=list(dict.fromkeys(candidate['source_refs']+focus['source_refs']))
     return list(entities.values())
+
+
+def _earliest_verified_detail(snapshot,types,catalog,goal_ref):
+    """从成对详情调用/结果确定最早对象；搜索、未核验结果或跨目标历史都不构成单独详情。
+
+    来源只取实际工具结果，不把用户提到的ID或助手叙述当成后端核验。先查完整
+    候选再处理排除，防止删除第一家后偷偷把第二家改称最早。没有明确类型则不猜。
+    """
+    if not types or goal_ref is not None:return None
+    tools={'get_store_detail':('store','storeId'),'get_deal_detail':('deal','dealId'),'get_order_detail':('order','orderId')}
+    by_ref={row.source_id+':'+str(row.event_seq):row for row in snapshot.events}
+    by_key={row['entity_key']:row for row in catalog};details=[]
+    for event in snapshot.events:
+        body=event.body;tool=body.get('tool_name');definition=tools.get(tool)
+        if event.kind!='tool_result' or body.get('validated') is not True or definition is None:continue
+        kind,field=definition
+        if kind not in types:continue
+        # 必须能回到同scope中的原调用，且工具、参数目标与返回对象身份完全一致。
+        calls=[by_ref[ref] for ref in body.get('tool_call_refs',[]) if ref in by_ref]
+        identifiers={call.body.get('arguments',{}).get(field) for call in calls
+            if call.kind=='tool_call' and call.run_id==event.run_id and call.body.get('tool_name')==tool}
+        matched={row.get('entity_key') for row in body.get('objects',[]) if row.get('resource_type')==kind
+            and row.get('resource_id') in identifiers and row.get('entity_key') in by_key}
+        if len(matched)!=1:continue
+        key=next(iter(matched));ref=event.source_id+':'+str(event.event_seq)
+        if ref not in by_key[key]['source_refs']:continue
+        details.append((event.turn_seq,event.event_seq,key,ref))
+    if not details:return None
+    # 以可信输入顺序而非完成时间排序；相同最早位置若对应不同对象，保留歧义。
+    first=min((turn,seq) for turn,seq,_,_ in details)
+    earliest=[row for row in details if row[:2]==first]
+    if len({row[2] for row in earliest})!=1:return None
+    chosen=earliest[0]
+    return {**copy.deepcopy(by_key[chosen[2]]),'source_refs':[chosen[3]]}
 
 
 def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goal_ref=None,expected_scope=None,relevant=True):
@@ -120,6 +163,10 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
     bindings=[];outcomes=[];visible={}
     for mention in mentions:
         text=mention['text'];negative=_negative(query,mention['start'])
+        # “最早/最初”要求时序来源，不能被当前详情焦点偷换；只检查同一分句中的引用前缀。
+        # 这里只限制引用证据，不判断业务意图。明确ID或有效客户端选择仍按各自可信证据处理。
+        prefix=re.split(r'[，,。；;！？!?]',query[:mention['start']])[-1]
+        historical=any(word in prefix for word in ('最早','最初','第一次','一开始','起初','前面提到'))
         types=_TYPED.get(text,())
         if text.startswith('第'):
             # 序数后的明确名词是类型证据，不能只取数字后在另一类列表查同一序号。
@@ -148,6 +195,16 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
         elif text in {'刚才那家','刚才那个','另一家'}:
             # 明确回到另一历史对象时不沿用当前选择；多个历史余项仍需澄清。
             if selected is not None:candidates=[row for row in candidates if row['entity_key']!=selected['entity_key']]
+        elif (not negative and any(word in prefix for word in ('最早','最初','第一次','一开始','起初'))
+                and any(word in prefix for word in ('单独','查询','查过','打开'))):
+            earliest=_earliest_verified_detail(snapshot,types,catalog,goal_ref)
+            if earliest is not None:
+                if selected is not None and selected['entity_key']!=earliest['entity_key']:
+                    candidates=[];status='conflict';reason='earliest_selection_conflict'
+                elif earliest['resource_id'] in excluded_ids:
+                    candidates=[];reason='earliest_object_excluded'
+                else:candidates=[earliest]
+            # 没有成对详情证据时仍保留所有可能候选，不能借当前焦点猜“最早”。
         elif selected is not None:
             candidates=[selected] if (not types or selected['resource_type'] in types) and (negative or selected['resource_id'] not in excluded_ids) else []
         elif len([row for row in linked if not types or row['resourceType'] in types])>1:
@@ -155,7 +212,7 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
             candidates=[];status='ambiguous';reason='multiple_associated_lists'
         elif len([row for row in positives if not types or row['resource_type'] in types])==1:
             candidates=[row for row in positives if not types or row['resource_type'] in types]
-        elif types or len({row['resource_type'] for row in candidates})==1:
+        elif not historical and (types or len({row['resource_type'] for row in candidates})==1):
             # 仅唯一类型详情焦点可缩小候选；泛指跨类型时不借某一详情屏蔽其他类别。
             keys={row['entity_key'] for row in candidates}
             focused=[row for row in snapshot.focus if row.get('entity_key') in keys and row.get('source_refs')]

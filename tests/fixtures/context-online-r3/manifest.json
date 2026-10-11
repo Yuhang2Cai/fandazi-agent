@@ -1,0 +1,17 @@
+{
+  "frozen_at": "2026-10-11T13:53:08.756818+00:00",
+  "cases": 39,
+  "per_class": 3,
+  "online_concurrency": 3,
+  "batch_order": [
+    "b2,recent,full",
+    "full,recent,b2",
+    "b2,recent,full"
+  ],
+  "prefix_policy": "每例新会话真实发送同一门店详情请求，不复制工具事件或声称合成来源已执行",
+  "dataset_sha256": "62d42a71c7861ca408b37b5350553d27e5aa17e28d57264194c4d1e2f68e5b20",
+  "limitations": [
+    "39条只补充三方案在线对照；原240场景六规则覆盖单独报告",
+    "当前39条不包含写授权；四写动作另行实际链路和门控验收"
+  ]
+}

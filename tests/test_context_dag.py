@@ -45,6 +45,27 @@ def test_goal_query_cannot_plan_prepare_or_submit():
     assert 'goal_tool_not_allowed' in result['errors']
 
 
+def test_completed_graph_publishes_each_resource_once_with_latest_causal_facts():
+    """同券随建单和支付返回不能变两张卡；按依赖关系保留支付事实，独立优惠券结果也必须展示。"""
+    tasks=(DAGTask('pay','group_buy_order','pay_mock_order',{},('create',)),
+        DAGTask('create','group_buy_order','create_group_buy_order',{}),
+        DAGTask('coupons','coupon','query_coupon',{}))
+    value=DAGPlan('synthetic','synthetic','test',tasks,());events=[]
+    state={'completedTasks':{'create':{'vouchers':[{'publicId':'voucher-a','status':'UNPAID'}]},
+        'pay':{'vouchers':[{'publicId':'voucher-a','status':'VALID'}]},'coupons':{'coupons':[{'publicId':'coupon-a'}]}}}
+    class Projection:
+        """只缩减本测试卡片字段，实际生产卡片Schema由状态机及真实Spring验收另测。"""
+        def _card(self,kind,row,action):
+            """保存资源身份和当前事实，不能从测试投影生成业务执行或授权。"""
+            return dict(cardType=kind,resourceId=row['publicId'],data=dict(row))
+    async def emit(kind,payload):
+        """收集生产汇总函数实际输出，不向数据库伪造业务成功。"""
+        events.append(payload['card'])
+    messages=asyncio.run(dag_runtime._publish_read_results(Projection(),state,value,emit))
+    assert [(row['cardType'],row['resourceId']) for row in events]==[('voucher','voucher-a'),('coupon','coupon-a')]
+    assert events[0]['data']['status']=='VALID' and any('优惠券' in row for row in messages)
+
+
 def test_context_planner_uses_real_budget_and_parses_goal_purpose():
     """实际Planner入口使用固定会话请求包装，目标intent/purpose不能被旧解析器丢弃。"""
     assert 'context_session' in inspect.signature(DAGPlanningRequest).parameters,'CC-09 Planner尚未接入固定会话'
@@ -60,6 +81,39 @@ def test_context_planner_uses_real_budget_and_parses_goal_purpose():
     actual=asyncio.run(DAGPlanner(Model()).plan(DAGPlanningRequest('查询 store-a；查询 store-b','trace',(),context_session=session)))
     assert actual.goals[0].intent=='store_info' and actual.goals[0].purpose=='query'
     assert len(calls)==1 and calls[0][1]['max_tokens']==200 and session.observations[-1]['callsite']=='plan'
+
+
+def test_planner_prompt_separates_intent_tool_and_purchase_phase():
+    """真实模型把工具名填进任务意图并提前用pay目的；提示必须区分标签、工具和阶段。"""
+    session=ContextSession(snapshot([]),'run',settings(window_tokens=200000))
+    request=DAGPlanningRequest('购买套餐deal-a，数量1份并模拟支付；查询优惠券','trace',(),context_session=session)
+    prompt=DAGPlanner(SimpleNamespace())._build_prompt(request)
+    assert 'task.intent不是工具名' in prompt
+    assert '初始purpose必须为purchase' in prompt
+    assert '优惠券查询使用query_coupon' in prompt
+
+
+def test_context_planner_declares_per_goal_tool_policy_and_association():
+    """复合查询不得把全局工具并集当逐目标权限；生成端须看到执行端同源的权限表。"""
+    session=ContextSession(snapshot([]),'run',settings(window_tokens=200000))
+    request=DAGPlanningRequest('分别查询优惠券和订单','trace',(),context_session=session)
+    prompt=DAGPlanner(SimpleNamespace())._build_prompt(request)
+    context=json.JSONDecoder().raw_decode(prompt.split('本次请求上下文：\n',1)[1])[0]
+    expected={intent:row['purposes'] for intent,row in IntentPolicy.load().rules.items()
+              if intent in context['allowed_intents']}
+    assert context.get('goal_tool_catalog') == expected
+    assert 'goal_ids只列本工具实际服务的目标' in prompt
+    assert '不能将全部目标ID复制到每个任务' in prompt
+    # 现有购买目标包含建单后的独立支付确认；提示不能因初始purchase工具表漏掉后续支付。
+    assert 'purchase目标的后续支付阶段' in prompt
+    assert 'pay_mock_order' in prompt
+
+
+def test_legacy_planner_does_not_receive_context_tool_catalog():
+    """原2.0规划保持原契约，上下文权限提示只进入显式接入的新流程。"""
+    request=DAGPlanningRequest('分别查询优惠券和订单','trace',())
+    prompt=DAGPlanner(SimpleNamespace())._build_prompt(request)
+    assert 'goal_tool_catalog' not in prompt
 
 
 def test_goal_cannot_invent_reason_or_turn_party_size_into_quantity():

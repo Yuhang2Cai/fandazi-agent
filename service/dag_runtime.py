@@ -169,7 +169,12 @@ def context_plan_evidence(plan,session,policy,query):
             if task.tool=='pay_mock_order' and goal.intent=='group_buy_order' and goal.purpose=='purchase' and task.requires_confirmation:
                 # 这里只允许图结构进入等待，支付授权仍必须直接来自真实建单节点且再次确认。
                 allowed=policy.rules[goal.intent]['purposes']['pay']
-            if task.tool not in allowed:errors.append('goal_tool_not_allowed')
+            if task.tool not in allowed:
+                errors.append('goal_tool_not_allowed')
+                # 总拒绝码保留兼容；细分码只拼接已验证目录枚举，帮助原有一次重规划定位冲突。
+                # 未知工具/目的可能带任意模型文本，不能回显到提示词或私有检查点。
+                if task.tool in policy.tools and goal.purpose in PURPOSES.get(goal.intent,()):
+                    errors.append('goal_tool_not_allowed:'+goal.intent+':'+goal.purpose+':'+task.tool)
             # 写入正文逐字来自所属目标，模型不能补原因、投诉正文或借另一目标的文本。
             if any(task.arguments.get(field) and (not isinstance(task.arguments[field],str) or task.arguments[field] not in goal.source)
                     for field in ('reason','subject','description')):
@@ -239,6 +244,9 @@ async def execute_composite(engine, state, request, emit,context_session=None):
                     errors.append("distance_without_location")
             if not errors:
                 break
+            # 原有两次规划上限不变；只在私有检查点记录稳定拒绝码，真实失败可定位且不泄露模型原文。
+            rejected=state.setdefault('planningRejections',[])
+            rejected.append(dict(attempt=len(rejected)+1,codes=sorted(set(errors))))
             feedback = tuple(errors)
         else:
             raise ToolFailure("VALIDATION_ERROR", "暂时无法生成安全执行计划，请将目标拆开说明")
@@ -326,18 +334,35 @@ async def execute_composite(engine, state, request, emit,context_session=None):
 
 
 async def _publish_read_results(engine, state, plan, emit):
-    """将检查点里的成功读取结果投影到公开卡片/答案；正常终态与部分失败共用，不泄露私有准备输出。"""
-    messages = []
-    for task in plan.tasks:
+    """成功检查点投影为去重公开事实；依赖后的同对象覆盖旧事实，不泄露准备凭证。
+
+    建单及支付可能均返回同一券，最终只展示一个资源；不能让重复对象使Spring登记失败，
+    也不能按模型数组顺序让旧建单事实覆盖新支付事实。业务节点和原审计仍全部保留。
+    """
+    messages=[];cards={};counts={};ordered=[];visited=set();by_id={task.task_id:task for task in plan.tasks}
+    def visit(task):
+        """按已验证依赖递归排序，独立支路保持原顺序；先标记避免异常旧图造成无限递归。"""
+        if task.task_id in visited:return
+        visited.add(task.task_id)
+        for dependency in task.depends_on:visit(by_id[dependency])
+        ordered.append(task)
+    for task in plan.tasks:visit(task)
+    for task in ordered:
         output = state["completedTasks"].get(task.task_id, {})
-        # 图的已完成读取节点可产生真实卡片；中间准备凭证或失败结果不投影到 UI。
+        # 同类型、同资源只保留最后一个因果后继事实；优惠券查询不能因遗漏字段而丢失公开结果。
         for key, kind, action in (("stores", "store", "open_store"), ("deals", "deal", "open_deal"),
-                                  ("orders", "order", "open_order"), ("vouchers", "voucher", "open_voucher")):
+                                  ("orders", "order", "open_order"), ("vouchers", "voucher", "open_voucher"),
+                                  ("coupons", "coupon", None)):
             for row in output.get(key, []):
-                await emit("card", {"card": engine._card(kind, row, action)})
-            if key in output:
-                messages.append(f"查询到 {len(output[key])} 条" + {"stores": "门店", "deals": "套餐", "orders": "订单", "vouchers": "团购券"}[key] + "记录")
+                card=engine._card(kind,row,action);cards[(kind,card['resourceId'])]=card
+            if key in output:counts[kind]=0
         # 文字同样来自实际工具事实；不能只报“执行成功”却遗漏用户要求的规则或查询答案。
         messages.extend(item["answer"] for item in output.get("faqs", [])[:5])
         messages.extend(item["content"] for item in output.get("reviews", [])[:5])
+    # 卡片去重先完成再发布，避免先发旧卡、随后再发新卡造成公开DTO重复；计数按最终唯一资源。
+    for (kind,_),card in cards.items():
+        counts[kind]+=1
+        await emit('card',{'card':card})
+    messages=[f'查询到 {count} 条'+{'store':'门店','deal':'套餐','order':'订单','voucher':'团购券','coupon':'优惠券'}[kind]+'记录'
+        for kind,count in counts.items()]+messages
     return messages

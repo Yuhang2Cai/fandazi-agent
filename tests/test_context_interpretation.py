@@ -81,3 +81,31 @@ def test_page_cannot_override_resolved_conflict_or_reintroduce_excluded_object(e
     session=ContextSession(snapshot([]),'run',settings(),resolution={'bindings':[binding]})
     result=validate_interpretation(output(),'查询',{'selectedStoreId':'store-a'},'store_info',session)
     assert result['status']=='conflict' and result['slots']=={}
+
+
+def test_constraint_contract_names_fields_and_provides_unicode_positions():
+    """真实套餐查询曾把storeId当限制且算错下标；模型请求应提供明确字段协议和逐字定位。"""
+    from conversation.facts import ConstraintCandidate,INTEGER_FIELDS,TEXT_FIELDS
+    schema=ConstraintCandidate.model_json_schema()
+    assert set(schema['properties']['field'].get('enum',[]))==INTEGER_FIELDS|TEXT_FIELDS
+    model=Model(output());query='查询🍜门店'
+    interpret(model,query,'deal_recommendation')
+    prompt=model.calls[0][0][0]['content']
+    assert json.dumps([{'index':index,'character':character} for index,character in enumerate(query)],ensure_ascii=False) in prompt
+
+
+def test_quantity_candidate_requires_number_and_unit_in_original_span():
+    """真实模型曾只选数字2而丢失份数单位；提示必须要求完整证据，校验仍拒绝裸数字。"""
+    from conversation.facts import validate_candidate
+    query='数量改为2份'
+    candidate=dict(field='quantity',value=2,raw='2',start=4,end=5,
+                   operation='set',scope='current_run',confidence=.99)
+    model=Model(output('purchase',purpose_evidence='数量改为2份',turn_role='correction',
+                       slots={'quantity':2},candidates=[candidate]))
+    interpret(model,query,'group_buy_order')
+    prompt=model.calls[0][0][0]['content']
+    assert 'raw包含数值和单位' in prompt
+    assert validate_candidate(query,candidate,'source:0',[])['status']=='unresolved'
+    # 数字、单位和Unicode下标均来自同一原句才有效，不让提示修复成为放松结构校验。
+    candidate.update(raw='2份',end=6)
+    assert validate_candidate(query,candidate,'source:0',[])['status']=='active'

@@ -1,0 +1,19 @@
+{
+  "intent_definition_sha256": "ea2a2c0e00f2d7a41893a889d94bde27a860a9175f843b42143f423d19299178",
+  "gold_review": "逐类按既有意图定义审阅：退款规则解释为FAQ；本人团购券实际退款资格为refund_after_sale；优惠券与团购券不混用",
+  "frozen_at": "2026-10-11T14:48:41.453206+00:00",
+  "cases": 39,
+  "per_class": 3,
+  "online_concurrency": 3,
+  "batch_order": [
+    "b2,recent,full",
+    "full,recent,b2",
+    "b2,recent,full"
+  ],
+  "prefix_policy": "每例新会话真实发送同一门店详情请求，不复制工具事件或声称合成来源已执行",
+  "dataset_sha256": "89cae075cce1c8fecae9d550c4641bed70569191ef4bb5a3306c933cd49d27ef",
+  "limitations": [
+    "39条只补充三方案在线对照；原240场景六规则覆盖单独报告",
+    "当前39条不包含写授权；四写动作另行实际链路和门控验收"
+  ]
+}

@@ -32,9 +32,16 @@ def load_settings(path=None):
         for callsite in ('fast_classify','heavy_classify','slot_extract','plan','reply','summary'):
             load_profile(settings,callsite)
     if features['model_binding']:
-        # 本版本CC-08真实评测未过98%/80%/95%门槛；开关不能绕过发布质量阻塞。
-        # 后续达标须发布对应冻结策略及新未见验收证据，再提供自动启用装配。
-        raise ValueError('本版模型绑定质量未达标，仅允许关闭或离线影子评测')
+        # 显式启用仍限定合成部署，并须匹配真实校准/首次留出及当前源码，不能单改开关。
+        if (settings.get('environment')!='synthetic' or settings.get('retention',{}).get('synthetic_only') is not True
+                or os.getenv('CONVERSATION_SYNTHETIC_ONLY')!='1'):
+            raise ValueError('模型绑定仅允许显式合成验收环境')
+        if not features['inject_context'] or not features['deterministic_binding']:
+            raise ValueError('模型指代须先装配规则及统一上下文')
+        from conversation.quality import validate_release
+        release=validate_release(default.parents[1],settings.get('quality',{}).get('release_ref'))
+        profile=load_profile(settings,'coreference')
+        if profile.model_dump()!=release['profile']:raise ValueError('指代模型预算与通过证据不符')
     if features["collect_events"]:
         # 草案期限尚非生产授权；只能在明确的合成部署窗口启用，不从业务文本猜环境。
         if settings.get("environment")!="synthetic" or settings.get("retention",{}).get("synthetic_only") is not True:

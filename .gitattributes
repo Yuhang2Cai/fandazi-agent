@@ -3,3 +3,18 @@ config/contracts/*.yaml text eol=lf
 config/contracts/source.sha256 text eol=lf
 # 合成验收集的 manifest 同样基于原始字节，Windows 检出必须保持固定换行。
 tests/fixtures/context-coreference/*.yaml text eol=lf
+
+# 发布门槛对原始字节验签；既有策略源码保持LF，不可变测量证据按下方规则原样保存。
+conversation/model_resolver.py text eol=lf
+conversation/resolver.py text eol=lf
+conversation/budget.py text eol=lf
+tests/run_context_coreference_evaluation.py text eol=lf
+config/context_coreference_evaluation.yaml text eol=lf
+# 以下证据在首次模型调用前已按原始字节冻结，包含当时实际生成的CRLF。
+# 禁止Git转换其换行，保留原始证据与签名；不能在测量后改写文件再重算摘要。
+# 仅把CRLF中的CR识别为行尾，仍检查真实行尾空白和缩进错误；不改原字节或跳过验签。
+tests/fixtures/context-quality-*/*.yaml -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/context-online-r*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/results/cc08-quality-v*-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/context-coreference/cc08-policy-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/context-coreference/cc08-release-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

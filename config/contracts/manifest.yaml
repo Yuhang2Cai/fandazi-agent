@@ -5,7 +5,7 @@ files:
   agent-protocol-v1.yaml:
     sha256: 7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad
   agent-tools-v1.yaml:
-    sha256: 9f23c1eac3b7e7ebc52810e5e5063e32a07b2a278e5edb572ea3f2ca245656c3
+    sha256: 2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be
   agent-protocol-v2.yaml:
     sha256: c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0
   agent-protocol-v2.1.yaml:

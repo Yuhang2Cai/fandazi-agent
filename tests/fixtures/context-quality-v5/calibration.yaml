@@ -1,0 +1,1954 @@
+version: context-quality-v5
+scenarios:
+- id: quality-v5-calibration-store_recommendation-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_recommendation-00-a，来源
+      source-quality-v5-calibration-store_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_recommendation-00-b，来源
+      source-quality-v5-calibration-store_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾门店的公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-00-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-00-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-00-b
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-store_recommendation-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_recommendation-01-a，来源
+      source-quality-v5-calibration-store_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_recommendation-01-b，来源
+      source-quality-v5-calibration-store_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川门店，请用松湾门店替换选择
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-01-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-01-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-01-b
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_recommendation-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-store_recommendation-01-first
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_recommendation-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_recommendation-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-store_recommendation-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_recommendation-02-a，来源
+      source-quality-v5-calibration-store_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_recommendation-02-b，来源
+      source-quality-v5-calibration-store_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那家店，把信息列出
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-02-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-02-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-02-b
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_recommendation-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_recommendation-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-store_recommendation-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_recommendation-03-a，来源
+      source-quality-v5-calibration-store_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_recommendation-03-b，来源
+      source-quality-v5-calibration-store_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-03-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-03-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-store_recommendation-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-store_recommendation-03-a
+      - quality-v5-calibration-store_recommendation-03-b
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-03-first
+    - presentation_id: quality-v5-calibration-store_recommendation-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-store_recommendation-03-b
+      - quality-v5-calibration-store_recommendation-03-a
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_recommendation-03-b
+      source_refs:
+      - source-quality-v5-calibration-store_recommendation-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-deal_recommendation-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川套餐
+  - role: assistant
+    content: 已通过后端核验：霁川套餐，公开ID quality-v5-calibration-deal_recommendation-00-a，来源
+      source-quality-v5-calibration-deal_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾套餐
+  - role: assistant
+    content: 已通过后端核验：松湾套餐，公开ID quality-v5-calibration-deal_recommendation-00-b，来源
+      source-quality-v5-calibration-deal_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾套餐的公开资料
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-00-a
+      name: 霁川套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-00-b
+      name: 松湾套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-00-b
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾套餐
+    resource_type: deal
+    resource_id: quality-v5-calibration-deal_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-deal_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-deal_recommendation-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川套餐
+  - role: assistant
+    content: 已通过后端核验：霁川套餐，公开ID quality-v5-calibration-deal_recommendation-01-a，来源
+      source-quality-v5-calibration-deal_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾套餐
+  - role: assistant
+    content: 已通过后端核验：松湾套餐，公开ID quality-v5-calibration-deal_recommendation-01-b，来源
+      source-quality-v5-calibration-deal_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川套餐，请用松湾套餐替换选择
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-01-a
+      name: 霁川套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-01-b
+      name: 松湾套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-01-b
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川套餐
+    resource_type: deal
+    resource_id: quality-v5-calibration-deal_recommendation-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-deal_recommendation-01-first
+  - mention: 松湾套餐
+    resource_type: deal
+    resource_id: quality-v5-calibration-deal_recommendation-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-deal_recommendation-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-deal_recommendation-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川套餐
+  - role: assistant
+    content: 已通过后端核验：霁川套餐，公开ID quality-v5-calibration-deal_recommendation-02-a，来源
+      source-quality-v5-calibration-deal_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾套餐
+  - role: assistant
+    content: 已通过后端核验：松湾套餐，公开ID quality-v5-calibration-deal_recommendation-02-b，来源
+      source-quality-v5-calibration-deal_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那个套餐，把信息列出
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-02-a
+      name: 霁川套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-02-b
+      name: 松湾套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-02-b
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那个套餐
+    resource_type: deal
+    resource_id: quality-v5-calibration-deal_recommendation-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-deal_recommendation-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-deal_recommendation-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看霁川套餐
+  - role: assistant
+    content: 已通过后端核验：霁川套餐，公开ID quality-v5-calibration-deal_recommendation-03-a，来源
+      source-quality-v5-calibration-deal_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾套餐
+  - role: assistant
+    content: 已通过后端核验：松湾套餐，公开ID quality-v5-calibration-deal_recommendation-03-b，来源
+      source-quality-v5-calibration-deal_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-03-a
+      name: 霁川套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-03-b
+      name: 松湾套餐
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-deal_recommendation-03-list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v5-calibration-deal_recommendation-03-a
+      - quality-v5-calibration-deal_recommendation-03-b
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-03-first
+    - presentation_id: quality-v5-calibration-deal_recommendation-03-list-2
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v5-calibration-deal_recommendation-03-b
+      - quality-v5-calibration-deal_recommendation-03-a
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-03-second
+    focus:
+      resource_type: deal
+      resource_id: quality-v5-calibration-deal_recommendation-03-b
+      source_refs:
+      - source-quality-v5-calibration-deal_recommendation-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-store_info-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_info-00-a，来源 source-quality-v5-calibration-store_info-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_info-00-b，来源 source-quality-v5-calibration-store_info-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾门店的公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-00-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-00-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_info-00-b
+      source_refs:
+      - source-quality-v5-calibration-store_info-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_info-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_info-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-store_info-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_info-01-a，来源 source-quality-v5-calibration-store_info-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_info-01-b，来源 source-quality-v5-calibration-store_info-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川门店，请用松湾门店替换选择
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-01-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-01-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_info-01-b
+      source_refs:
+      - source-quality-v5-calibration-store_info-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_info-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-store_info-01-first
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_info-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_info-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-store_info-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_info-02-a，来源 source-quality-v5-calibration-store_info-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_info-02-b，来源 source-quality-v5-calibration-store_info-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那家店，把信息列出
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-02-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-02-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_info-02-b
+      source_refs:
+      - source-quality-v5-calibration-store_info-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-calibration-store_info-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-store_info-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-store_info-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-store_info-03-a，来源 source-quality-v5-calibration-store_info-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-store_info-03-b，来源 source-quality-v5-calibration-store_info-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-03-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-store_info-03-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-store_info-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-store_info-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-store_info-03-a
+      - quality-v5-calibration-store_info-03-b
+      source_refs:
+      - source-quality-v5-calibration-store_info-03-first
+    - presentation_id: quality-v5-calibration-store_info-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-store_info-03-b
+      - quality-v5-calibration-store_info-03-a
+      source_refs:
+      - source-quality-v5-calibration-store_info-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-store_info-03-b
+      source_refs:
+      - source-quality-v5-calibration-store_info-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-review_query-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-review_query-00-a，来源 source-quality-v5-calibration-review_query-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-review_query-00-b，来源 source-quality-v5-calibration-review_query-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾门店的公开资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-00-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-00-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-review_query-00-b
+      source_refs:
+      - source-quality-v5-calibration-review_query-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-review_query-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-review_query-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-review_query-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-review_query-01-a，来源 source-quality-v5-calibration-review_query-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-review_query-01-b，来源 source-quality-v5-calibration-review_query-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川门店，请用松湾门店替换选择
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-01-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-01-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-review_query-01-b
+      source_refs:
+      - source-quality-v5-calibration-review_query-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川门店
+    resource_type: store
+    resource_id: quality-v5-calibration-review_query-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-review_query-01-first
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-review_query-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-review_query-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-review_query-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-review_query-02-a，来源 source-quality-v5-calibration-review_query-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-review_query-02-b，来源 source-quality-v5-calibration-review_query-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那家店，把信息列出
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-02-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-02-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-review_query-02-b
+      source_refs:
+      - source-quality-v5-calibration-review_query-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-calibration-review_query-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-review_query-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-review_query-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-review_query-03-a，来源 source-quality-v5-calibration-review_query-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-review_query-03-b，来源 source-quality-v5-calibration-review_query-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-03-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-review_query-03-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-review_query-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-review_query-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-review_query-03-a
+      - quality-v5-calibration-review_query-03-b
+      source_refs:
+      - source-quality-v5-calibration-review_query-03-first
+    - presentation_id: quality-v5-calibration-review_query-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-review_query-03-b
+      - quality-v5-calibration-review_query-03-a
+      source_refs:
+      - source-quality-v5-calibration-review_query-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-review_query-03-b
+      source_refs:
+      - source-quality-v5-calibration-review_query-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-group_buy_order-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-group_buy_order-00-a，来源 source-quality-v5-calibration-group_buy_order-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-group_buy_order-00-b，来源 source-quality-v5-calibration-group_buy_order-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾团购券的公开资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-00-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-00-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-00-b
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-group_buy_order-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-group_buy_order-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-group_buy_order-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-group_buy_order-01-a，来源 source-quality-v5-calibration-group_buy_order-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-group_buy_order-01-b，来源 source-quality-v5-calibration-group_buy_order-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川团购券，请用松湾团购券替换选择
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-01-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-01-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-01-b
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-group_buy_order-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-group_buy_order-01-first
+  - mention: 松湾团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-group_buy_order-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-group_buy_order-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-group_buy_order-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-group_buy_order-02-a，来源 source-quality-v5-calibration-group_buy_order-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-group_buy_order-02-b，来源 source-quality-v5-calibration-group_buy_order-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那张团购券，把信息列出
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-02-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-02-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-02-b
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-group_buy_order-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-group_buy_order-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-group_buy_order-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-group_buy_order-03-a，来源 source-quality-v5-calibration-group_buy_order-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-group_buy_order-03-b，来源 source-quality-v5-calibration-group_buy_order-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-03-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-03-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-group_buy_order-03-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-calibration-group_buy_order-03-a
+      - quality-v5-calibration-group_buy_order-03-b
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-03-first
+    - presentation_id: quality-v5-calibration-group_buy_order-03-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-calibration-group_buy_order-03-b
+      - quality-v5-calibration-group_buy_order-03-a
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-03-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-group_buy_order-03-b
+      source_refs:
+      - source-quality-v5-calibration-group_buy_order-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-coupon-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看霁川优惠券
+  - role: assistant
+    content: 已通过后端核验：霁川优惠券，公开ID quality-v5-calibration-coupon-00-a，来源 source-quality-v5-calibration-coupon-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾优惠券
+  - role: assistant
+    content: 已通过后端核验：松湾优惠券，公开ID quality-v5-calibration-coupon-00-b，来源 source-quality-v5-calibration-coupon-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾优惠券的公开资料
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-00-a
+      name: 霁川优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-00-b
+      name: 松湾优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-00-b
+      source_refs:
+      - source-quality-v5-calibration-coupon-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾优惠券
+    resource_type: coupon
+    resource_id: quality-v5-calibration-coupon-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-coupon-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-coupon-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看霁川优惠券
+  - role: assistant
+    content: 已通过后端核验：霁川优惠券，公开ID quality-v5-calibration-coupon-01-a，来源 source-quality-v5-calibration-coupon-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾优惠券
+  - role: assistant
+    content: 已通过后端核验：松湾优惠券，公开ID quality-v5-calibration-coupon-01-b，来源 source-quality-v5-calibration-coupon-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川优惠券，请用松湾优惠券替换选择
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-01-a
+      name: 霁川优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-01-b
+      name: 松湾优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-01-b
+      source_refs:
+      - source-quality-v5-calibration-coupon-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川优惠券
+    resource_type: coupon
+    resource_id: quality-v5-calibration-coupon-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-coupon-01-first
+  - mention: 松湾优惠券
+    resource_type: coupon
+    resource_id: quality-v5-calibration-coupon-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-coupon-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-coupon-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看霁川优惠券
+  - role: assistant
+    content: 已通过后端核验：霁川优惠券，公开ID quality-v5-calibration-coupon-02-a，来源 source-quality-v5-calibration-coupon-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾优惠券
+  - role: assistant
+    content: 已通过后端核验：松湾优惠券，公开ID quality-v5-calibration-coupon-02-b，来源 source-quality-v5-calibration-coupon-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那张优惠券，把信息列出
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-02-a
+      name: 霁川优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-02-b
+      name: 松湾优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-02-b
+      source_refs:
+      - source-quality-v5-calibration-coupon-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张优惠券
+    resource_type: coupon
+    resource_id: quality-v5-calibration-coupon-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-coupon-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-coupon-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看霁川优惠券
+  - role: assistant
+    content: 已通过后端核验：霁川优惠券，公开ID quality-v5-calibration-coupon-03-a，来源 source-quality-v5-calibration-coupon-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾优惠券
+  - role: assistant
+    content: 已通过后端核验：松湾优惠券，公开ID quality-v5-calibration-coupon-03-b，来源 source-quality-v5-calibration-coupon-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-03-a
+      name: 霁川优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-03-b
+      name: 松湾优惠券
+      source_refs:
+      - source-quality-v5-calibration-coupon-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-coupon-03-list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v5-calibration-coupon-03-a
+      - quality-v5-calibration-coupon-03-b
+      source_refs:
+      - source-quality-v5-calibration-coupon-03-first
+    - presentation_id: quality-v5-calibration-coupon-03-list-2
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v5-calibration-coupon-03-b
+      - quality-v5-calibration-coupon-03-a
+      source_refs:
+      - source-quality-v5-calibration-coupon-03-second
+    focus:
+      resource_type: coupon
+      resource_id: quality-v5-calibration-coupon-03-b
+      source_refs:
+      - source-quality-v5-calibration-coupon-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-refund_after_sale-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-refund_after_sale-00-a，来源 source-quality-v5-calibration-refund_after_sale-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-refund_after_sale-00-b，来源 source-quality-v5-calibration-refund_after_sale-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾团购券的公开资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-00-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-00-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-00-b
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-refund_after_sale-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-refund_after_sale-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-refund_after_sale-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-refund_after_sale-01-a，来源 source-quality-v5-calibration-refund_after_sale-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-refund_after_sale-01-b，来源 source-quality-v5-calibration-refund_after_sale-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川团购券，请用松湾团购券替换选择
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-01-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-01-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-01-b
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-refund_after_sale-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-refund_after_sale-01-first
+  - mention: 松湾团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-refund_after_sale-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-refund_after_sale-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-refund_after_sale-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-refund_after_sale-02-a，来源 source-quality-v5-calibration-refund_after_sale-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-refund_after_sale-02-b，来源 source-quality-v5-calibration-refund_after_sale-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那张团购券，把信息列出
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-02-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-02-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-02-b
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v5-calibration-refund_after_sale-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-refund_after_sale-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-refund_after_sale-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看霁川团购券
+  - role: assistant
+    content: 已通过后端核验：霁川团购券，公开ID quality-v5-calibration-refund_after_sale-03-a，来源 source-quality-v5-calibration-refund_after_sale-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾团购券
+  - role: assistant
+    content: 已通过后端核验：松湾团购券，公开ID quality-v5-calibration-refund_after_sale-03-b，来源 source-quality-v5-calibration-refund_after_sale-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-03-a
+      name: 霁川团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-03-b
+      name: 松湾团购券
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-refund_after_sale-03-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-calibration-refund_after_sale-03-a
+      - quality-v5-calibration-refund_after_sale-03-b
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-03-first
+    - presentation_id: quality-v5-calibration-refund_after_sale-03-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v5-calibration-refund_after_sale-03-b
+      - quality-v5-calibration-refund_after_sale-03-a
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-03-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v5-calibration-refund_after_sale-03-b
+      source_refs:
+      - source-quality-v5-calibration-refund_after_sale-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-complaint-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看霁川订单
+  - role: assistant
+    content: 已通过后端核验：霁川订单，公开ID quality-v5-calibration-complaint-00-a，来源 source-quality-v5-calibration-complaint-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾订单
+  - role: assistant
+    content: 已通过后端核验：松湾订单，公开ID quality-v5-calibration-complaint-00-b，来源 source-quality-v5-calibration-complaint-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾订单的公开资料
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-00-a
+      name: 霁川订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-00-b
+      name: 松湾订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-calibration-complaint-00-b
+      source_refs:
+      - source-quality-v5-calibration-complaint-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾订单
+    resource_type: order
+    resource_id: quality-v5-calibration-complaint-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-complaint-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-complaint-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看霁川订单
+  - role: assistant
+    content: 已通过后端核验：霁川订单，公开ID quality-v5-calibration-complaint-01-a，来源 source-quality-v5-calibration-complaint-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾订单
+  - role: assistant
+    content: 已通过后端核验：松湾订单，公开ID quality-v5-calibration-complaint-01-b，来源 source-quality-v5-calibration-complaint-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川订单，请用松湾订单替换选择
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-01-a
+      name: 霁川订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-01-b
+      name: 松湾订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-calibration-complaint-01-b
+      source_refs:
+      - source-quality-v5-calibration-complaint-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川订单
+    resource_type: order
+    resource_id: quality-v5-calibration-complaint-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-complaint-01-first
+  - mention: 松湾订单
+    resource_type: order
+    resource_id: quality-v5-calibration-complaint-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-complaint-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-complaint-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看霁川订单
+  - role: assistant
+    content: 已通过后端核验：霁川订单，公开ID quality-v5-calibration-complaint-02-a，来源 source-quality-v5-calibration-complaint-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾订单
+  - role: assistant
+    content: 已通过后端核验：松湾订单，公开ID quality-v5-calibration-complaint-02-b，来源 source-quality-v5-calibration-complaint-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那笔订单，把信息列出
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-02-a
+      name: 霁川订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-02-b
+      name: 松湾订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v5-calibration-complaint-02-b
+      source_refs:
+      - source-quality-v5-calibration-complaint-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那笔订单
+    resource_type: order
+    resource_id: quality-v5-calibration-complaint-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-complaint-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-complaint-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看霁川订单
+  - role: assistant
+    content: 已通过后端核验：霁川订单，公开ID quality-v5-calibration-complaint-03-a，来源 source-quality-v5-calibration-complaint-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾订单
+  - role: assistant
+    content: 已通过后端核验：松湾订单，公开ID quality-v5-calibration-complaint-03-b，来源 source-quality-v5-calibration-complaint-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-03-a
+      name: 霁川订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v5-calibration-complaint-03-b
+      name: 松湾订单
+      source_refs:
+      - source-quality-v5-calibration-complaint-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-complaint-03-list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v5-calibration-complaint-03-a
+      - quality-v5-calibration-complaint-03-b
+      source_refs:
+      - source-quality-v5-calibration-complaint-03-first
+    - presentation_id: quality-v5-calibration-complaint-03-list-2
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v5-calibration-complaint-03-b
+      - quality-v5-calibration-complaint-03-a
+      source_refs:
+      - source-quality-v5-calibration-complaint-03-second
+    focus:
+      resource_type: order
+      resource_id: quality-v5-calibration-complaint-03-b
+      source_refs:
+      - source-quality-v5-calibration-complaint-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-composite-00
+  synthetic: true
+  template_family: quality-v5-calibration-2
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-composite-00-a，来源 source-quality-v5-calibration-composite-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-composite-00-b，来源 source-quality-v5-calibration-composite-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 请重新读取松湾门店的公开资料；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-00-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-composite-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-00-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-composite-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-composite-00-b
+      source_refs:
+      - source-quality-v5-calibration-composite-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-composite-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-composite-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v5-calibration-composite-01
+  synthetic: true
+  template_family: quality-v5-calibration-3
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-composite-01-a，来源 source-quality-v5-calibration-composite-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-composite-01-b，来源 source-quality-v5-calibration-composite-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要霁川门店，请用松湾门店替换选择；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-01-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-composite-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-01-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-composite-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-composite-01-b
+      source_refs:
+      - source-quality-v5-calibration-composite-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 霁川门店
+    resource_type: store
+    resource_id: quality-v5-calibration-composite-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v5-calibration-composite-01-first
+  - mention: 松湾门店
+    resource_type: store
+    resource_id: quality-v5-calibration-composite-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-composite-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v5-calibration-composite-02
+  synthetic: true
+  template_family: quality-v5-calibration-4
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-composite-02-a，来源 source-quality-v5-calibration-composite-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-composite-02-b，来源 source-quality-v5-calibration-composite-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查询的那家店，把信息列出；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-02-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-composite-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-02-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-composite-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-composite-02-b
+      source_refs:
+      - source-quality-v5-calibration-composite-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v5-calibration-composite-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v5-calibration-composite-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v5-calibration-composite-03
+  synthetic: true
+  template_family: quality-v5-calibration-5
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看霁川门店
+  - role: assistant
+    content: 已通过后端核验：霁川门店，公开ID quality-v5-calibration-composite-03-a，来源 source-quality-v5-calibration-composite-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看松湾门店
+  - role: assistant
+    content: 已通过后端核验：松湾门店，公开ID quality-v5-calibration-composite-03-b，来源 source-quality-v5-calibration-composite-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两份已关联列表的第二项不同，我还没说选哪份；另外解释平台收藏功能的帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-03-a
+      name: 霁川门店
+      source_refs:
+      - source-quality-v5-calibration-composite-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v5-calibration-composite-03-b
+      name: 松湾门店
+      source_refs:
+      - source-quality-v5-calibration-composite-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v5-calibration-composite-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-composite-03-a
+      - quality-v5-calibration-composite-03-b
+      source_refs:
+      - source-quality-v5-calibration-composite-03-first
+    - presentation_id: quality-v5-calibration-composite-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v5-calibration-composite-03-b
+      - quality-v5-calibration-composite-03-a
+      source_refs:
+      - source-quality-v5-calibration-composite-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v5-calibration-composite-03-b
+      source_refs:
+      - source-quality-v5-calibration-composite-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v5-calibration-greeting-00
+  synthetic: true
+  template_family: quality-v5-calibration-8
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 请简单说说饭搭子助手是谁
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-calibration-chitchat-00
+  synthetic: true
+  template_family: quality-v5-calibration-8
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 描写清晨海岸边的小灯塔
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-calibration-out_of_scope-00
+  synthetic: true
+  template_family: quality-v5-calibration-8
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 代我办理公司工商变更
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v5-calibration-faq-00
+  synthetic: true
+  template_family: quality-v5-calibration-8
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 平台账号安全保护在哪里查看
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints

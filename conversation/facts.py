@@ -79,7 +79,8 @@ def user_mention(name,source_ref):
 class ConstraintCandidate(BaseModel):
     """模型提出的候选结构；原文位置用 Python Unicode 索引，目标范围必须明确。"""
     model_config=ConfigDict(extra="forbid",strict=True)
-    field: str
+    # 提示Schema必须列出真实蛇形字段；运行时仍由validate_candidate拒绝未知字段，保留原失败证据。
+    field: str=Field(json_schema_extra={'enum':sorted(INTEGER_FIELDS|TEXT_FIELDS)})
     value: Any
     raw: str
     start: int=Field(ge=0)

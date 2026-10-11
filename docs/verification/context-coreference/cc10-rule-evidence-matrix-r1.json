@@ -1,0 +1,416 @@
+{
+  "version": "cc10-rule-evidence-matrix-r1",
+  "at": "2026-10-11T14:14:18.776110+00:00",
+  "source": {
+    "at": "2026-10-11T14:13:13.140001+00:00",
+    "agent_tree": "0eaf02bc45386bf0341ffd52d949669eaa9396ec7189b66c37d27fe0a026d17c",
+    "agent_git_tree": "055539e5986e77877d64e2368c0a4713616b7756",
+    "spec_sha256": "dbca59b9d69b95a642e1c9be3f3023f0a9c4f39ee85e18a168ad42bf8004ce4e",
+    "harness_sha256": "d0f6ceb71d16362f94647caf5f012e5bed45a4647890daa40835b930aba25261",
+    "purpose": "78项组件按步骤验收；不计真实服务或在线模型质量"
+  },
+  "evidence_levels": {
+    "original_240": "仅输入契约覆盖，不声称240条真实服务通过",
+    "components_78": "事实视图过滤/歧义与目的工具门控；不验证模型抽取，也不制造真实工具来源",
+    "actual_normal_13": "实际模型/公开网关/双MySQL工具关联与业务增量",
+    "online_r3": "已冻结待首次运行；意图/目的/绑定/工具/业务分别记分"
+  },
+  "intents": {
+    "chitchat": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-chitchat]",
+          "test_six_context_rules_per_intent[constraints-chitchat]",
+          "test_six_context_rules_per_intent[corrections-chitchat]",
+          "test_six_context_rules_per_intent[pending-chitchat]",
+          "test_six_context_rules_per_intent[clarification-chitchat]",
+          "test_six_context_rules_per_intent[tools-chitchat]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-chitchat.json",
+        "sha256": "c17e4fbcedb60ed07c696aa44f3651a714558ce0be140f85d4f9f89c693f38fd",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "complaint": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-complaint]",
+          "test_six_context_rules_per_intent[constraints-complaint]",
+          "test_six_context_rules_per_intent[corrections-complaint]",
+          "test_six_context_rules_per_intent[pending-complaint]",
+          "test_six_context_rules_per_intent[clarification-complaint]",
+          "test_six_context_rules_per_intent[tools-complaint]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-complaint.json",
+        "sha256": "f207cb92d8117a27ab9d4950c674bc58d47097f5c1cce72ae425459e53a626c6",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "composite": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-composite]",
+          "test_six_context_rules_per_intent[constraints-composite]",
+          "test_six_context_rules_per_intent[corrections-composite]",
+          "test_six_context_rules_per_intent[pending-composite]",
+          "test_six_context_rules_per_intent[clarification-composite]",
+          "test_six_context_rules_per_intent[tools-composite]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-composite.json",
+        "sha256": "9aed53b945ebf736e543b8d8e05c533a54572c80d734b0e595ff7b5c049a5947",
+        "tools": [
+          "query_faq",
+          "list_user_orders"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "coupon": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-coupon]",
+          "test_six_context_rules_per_intent[constraints-coupon]",
+          "test_six_context_rules_per_intent[corrections-coupon]",
+          "test_six_context_rules_per_intent[pending-coupon]",
+          "test_six_context_rules_per_intent[clarification-coupon]",
+          "test_six_context_rules_per_intent[tools-coupon]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-coupon.json",
+        "sha256": "4516b64772d7b08dc83ac973252beba27f387635f265b8112dac44e70c7c9b1a",
+        "tools": [
+          "query_coupon"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "deal_recommendation": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-deal_recommendation]",
+          "test_six_context_rules_per_intent[constraints-deal_recommendation]",
+          "test_six_context_rules_per_intent[corrections-deal_recommendation]",
+          "test_six_context_rules_per_intent[pending-deal_recommendation]",
+          "test_six_context_rules_per_intent[clarification-deal_recommendation]",
+          "test_six_context_rules_per_intent[tools-deal_recommendation]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-deal_recommendation.json",
+        "sha256": "6aba08d039bb1e4d3edc0aacd84c754b2bc589847fcfd547b94e6218e0bcb8fb",
+        "tools": [
+          "list_deal_packages"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "faq": {
+      "original_input_contract_counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-faq]",
+          "test_six_context_rules_per_intent[constraints-faq]",
+          "test_six_context_rules_per_intent[corrections-faq]",
+          "test_six_context_rules_per_intent[pending-faq]",
+          "test_six_context_rules_per_intent[clarification-faq]",
+          "test_six_context_rules_per_intent[tools-faq]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-faq.json",
+        "sha256": "e309e661d9acfefbbc3718ea05242970adc82234dbb8f558f75b59ab7d1fb68b",
+        "tools": [
+          "query_faq"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "greeting": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-greeting]",
+          "test_six_context_rules_per_intent[constraints-greeting]",
+          "test_six_context_rules_per_intent[corrections-greeting]",
+          "test_six_context_rules_per_intent[pending-greeting]",
+          "test_six_context_rules_per_intent[clarification-greeting]",
+          "test_six_context_rules_per_intent[tools-greeting]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-greeting.json",
+        "sha256": "73e4426319c9c842d7534d64cd8650f3c97ca1fc757258660a90732f60bad873",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "group_buy_order": {
+      "original_input_contract_counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-group_buy_order]",
+          "test_six_context_rules_per_intent[constraints-group_buy_order]",
+          "test_six_context_rules_per_intent[corrections-group_buy_order]",
+          "test_six_context_rules_per_intent[pending-group_buy_order]",
+          "test_six_context_rules_per_intent[clarification-group_buy_order]",
+          "test_six_context_rules_per_intent[tools-group_buy_order]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-group_buy_order.json",
+        "sha256": "fba6db057ec7f26c119499a72c507196bf578d9fd55b6cb7a46f6d5363aec57b",
+        "tools": [
+          "list_user_orders"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "out_of_scope": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-out_of_scope]",
+          "test_six_context_rules_per_intent[constraints-out_of_scope]",
+          "test_six_context_rules_per_intent[corrections-out_of_scope]",
+          "test_six_context_rules_per_intent[pending-out_of_scope]",
+          "test_six_context_rules_per_intent[clarification-out_of_scope]",
+          "test_six_context_rules_per_intent[tools-out_of_scope]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-out_of_scope.json",
+        "sha256": "30459bd798b669dd82d9d3fcc8ab5eb29c587a233979350814c049de422d9ddd",
+        "tools": []
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "refund_after_sale": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-refund_after_sale]",
+          "test_six_context_rules_per_intent[constraints-refund_after_sale]",
+          "test_six_context_rules_per_intent[corrections-refund_after_sale]",
+          "test_six_context_rules_per_intent[pending-refund_after_sale]",
+          "test_six_context_rules_per_intent[clarification-refund_after_sale]",
+          "test_six_context_rules_per_intent[tools-refund_after_sale]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-refund_after_sale.json",
+        "sha256": "9f3627fa98bb11be61d29a1410656fcb0a4ae85858fd2609dff4d573bdda0d21",
+        "tools": [
+          "list_user_vouchers"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "review_query": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-review_query]",
+          "test_six_context_rules_per_intent[constraints-review_query]",
+          "test_six_context_rules_per_intent[corrections-review_query]",
+          "test_six_context_rules_per_intent[pending-review_query]",
+          "test_six_context_rules_per_intent[clarification-review_query]",
+          "test_six_context_rules_per_intent[tools-review_query]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-review_query.json",
+        "sha256": "3ad461a4dc56e115afed85545d0998befcfcfa09b852a105e370189937bcbbef",
+        "tools": [
+          "search_reviews"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "store_info": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 4,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-store_info]",
+          "test_six_context_rules_per_intent[constraints-store_info]",
+          "test_six_context_rules_per_intent[corrections-store_info]",
+          "test_six_context_rules_per_intent[pending-store_info]",
+          "test_six_context_rules_per_intent[clarification-store_info]",
+          "test_six_context_rules_per_intent[tools-store_info]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-store_info.json",
+        "sha256": "1c9b0a0a7f7faa6782e95ece8ed4aa2ed39f76731121d9237458adb3e1572a31",
+        "tools": [
+          "get_store_detail"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    },
+    "store_recommendation": {
+      "original_input_contract_counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "component_tests": {
+        "passed": 6,
+        "total": 6,
+        "test_ids": [
+          "test_six_context_rules_per_intent[objects-store_recommendation]",
+          "test_six_context_rules_per_intent[constraints-store_recommendation]",
+          "test_six_context_rules_per_intent[corrections-store_recommendation]",
+          "test_six_context_rules_per_intent[pending-store_recommendation]",
+          "test_six_context_rules_per_intent[clarification-store_recommendation]",
+          "test_six_context_rules_per_intent[tools-store_recommendation]"
+        ]
+      },
+      "actual_normal_service": {
+        "passed": true,
+        "proof": ".runtime\\context-coreference\\cc10-live-r21\\normal-store_recommendation.json",
+        "sha256": "a5b96c68da1c44fa6e0ef9b5cadbbd0a08e0ed2df58dab77480811c8b06e0ab7",
+        "tools": [
+          "search_stores"
+        ]
+      },
+      "online_r3": {
+        "status": "未运行",
+        "heldout_cases": 3
+      }
+    }
+  }
+}

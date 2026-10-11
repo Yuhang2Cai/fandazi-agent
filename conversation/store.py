@@ -7,8 +7,9 @@ from datetime import datetime, timedelta, timezone
 import copy
 import hashlib
 import uuid
+from contextlib import nullcontext
 from sqlalchemy import (Boolean,Column,DateTime,Index,Integer,JSON,MetaData,String,Table,UniqueConstraint,
-                        delete,select,update)
+                        delete,func,literal,select,union_all,update)
 from sqlalchemy.dialects.mysql import insert
 from conversation.models import AppendResult,ContextSnapshot,ConversationEvent,ConversationScope,canonical
 
@@ -58,8 +59,14 @@ class ConversationStore:
         self.metadata=metadata
         metadata.create_all(engine)
 
-    def append_events(self,scope,events,expected_version):
-        """在同一事务追加公开事件并 CAS 工作版本；完整重复可在旧版本重试，冲突不写任何增量。"""
+    def append_events(self,scope,events,expected_version,*,connection=None):
+        """原子追加并CAS；可复用同引擎的调用方事务，让控制状态与公开事实一起提交或回滚。
+
+        connection为空时本模块管理事务；提供连接时必须已有事务且来自同一引擎，
+        调用方负责最终提交，不允许借此跨库写入或自动提交半份状态。冲突不追加事件。
+        """
+        if connection is not None and (connection.engine is not self.engine or not connection.in_transaction()):
+            raise ValueError('会话追加需要同引擎的活动事务')
         scope=ConversationScope.model_validate(scope)
         # 深复制可变正文后再锁定事务，防止调用方在等待数据库期间改变待验收事实。
         events=tuple(ConversationEvent.model_validate(copy.deepcopy(row.model_dump() if isinstance(row,ConversationEvent) else row)) for row in events)
@@ -72,13 +79,31 @@ class ConversationStore:
             if key in unique and unique[key].fingerprint!=event.fingerprint:
                 return AppendResult(status="conflict",version=self.load_snapshot(scope).version,reason="source_body_conflict")
             unique[key]=event
-        with self.engine.begin() as connection:
-            self._ensure_scope(connection,scope)
-            current=connection.execute(select(self.scopes).where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one()
+        # 共用连接仅用于本地事务闭合，不在持锁期间执行模型或外部工具。
+        with (self.engine.begin() if connection is None else nullcontext(connection)) as connection:
+            # 零版本可能是首次并发输入，保留原子初始化再加行锁，避免缺行间隙锁后同时插入。
+            # 非零版本应已有scope；不再执行无意义INSERT空更新，也不能重建已删除的旧epoch。
+            if expected_version==0:self._ensure_scope(connection,scope)
+            current=connection.execute(select(self.scopes).where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
+            if current is None:return AppendResult(status='conflict',version=0,reason='scope_missing')
             version=current["version"]
             if not current["active"]:
                 return AppendResult(status="conflict",version=version,reason="epoch_inactive")
-            existing=connection.execute(select(self.events).where(self.events.c.scope_key==scope.key)).mappings().all()
+            # 同一事务视图下用一次往返读取全部原始事件和不可变摘要段；不是复用旧快照中的摘要缓存。
+            # UNION ALL避免事件×摘要的笛卡尔重复，保留两种JSON正文，后续仍逐段重算来源哈希。
+            records=connection.execute(union_all(
+                select(self.events.c.source_id,self.events.c.event_seq,self.events.c.fingerprint,
+                    self.events.c.event.label('payload'),literal('event').label('record_kind'))
+                    .where(self.events.c.scope_key==scope.key),
+                select(literal(None),literal(None),literal(None),self.summary_segments.c.segment,literal('summary'))
+                    .where(self.summary_segments.c.scope_key==scope.key))).mappings()
+            existing=[];segments=[]
+            for row in records:
+                # 两种记录均来自当前scope；只保留重放与幂等校验实际需要的列，不改变原始事件字段。
+                if row['record_kind']=='event':
+                    existing.append(dict(source_id=row['source_id'],event_seq=row['event_seq'],
+                        fingerprint=row['fingerprint'],event=row['payload']))
+                else:segments.append(row['payload'])
             known={(row["source_id"],row["event_seq"]):row for row in existing}
             new=[]
             for key,event in unique.items():
@@ -100,15 +125,24 @@ class ConversationStore:
                 turn_seq=event.turn_seq,accepted_version=version+1,fingerprint=event.fingerprint,event=event.model_dump(mode="json")) for event in new])
             # 投影只依赖可信输入顺序；晚到的旧轮事实不能覆盖较新纠正。
             all_events=[ConversationEvent.model_validate(row["event"]) for row in existing]+new
-            snapshot=self._with_summaries(connection,self._project(scope,version+1,all_events))
+            snapshot=self._with_summaries(connection,self._project(scope,version+1,all_events),segments=segments)
             connection.execute(insert(self.snapshots).values(scope_key=scope.key,version=version+1,snapshot=snapshot.model_dump(mode="json")))
             # 版本快照与当前实体索引一起提交，列表大正文后续省略仍能定位公开对象出处。
-            connection.execute(delete(self.entities).where(self.entities.c.scope_key==scope.key))
+            # 只有受控工具结果能够产生实体；原历史与新快照均无对象时，索引必为空。
+            # 文本控制轮次跳过无意义DELETE，仍保留事件、版本快照和CAS的同事务提交。
+            had_entities=any(row['event'].get('kind')=='tool_result' and
+                row['event'].get('body',{}).get('validated') is True and row['event'].get('body',{}).get('objects')
+                for row in existing)
+            if snapshot.entities or had_entities:
+                connection.execute(delete(self.entities).where(self.entities.c.scope_key==scope.key))
             if snapshot.entities:
                 connection.execute(insert(self.entities),[dict(scope_key=scope.key,entity_key=row["entity_key"],
                     version=version+1,fact=row) for row in snapshot.entities])
             # 展示当前版本与事件/快照原子推进，恢复读取不依赖某进程最近完成的列表。
-            connection.execute(delete(self.presentations).where(self.presentations.c.scope_key==scope.key))
+            # 任何历史展示事件都要求原维护路径，包括被修订为空的旧列表，不能留下可用旧顺序。
+            had_presentations=any(row['event'].get('kind')=='presentation' for row in existing)
+            if snapshot.presentations or had_presentations:
+                connection.execute(delete(self.presentations).where(self.presentations.c.scope_key==scope.key))
             if snapshot.presentations:
                 connection.execute(insert(self.presentations),[dict(scope_key=scope.key,presentation_id=row["presentationId"],
                     presentation_version=row["version"],fact=row) for row in snapshot.presentations])
@@ -128,6 +162,26 @@ class ConversationStore:
         gap=any(row.kind=="source_gap" for row in ordered) or bool(turns and turns!=set(range(1,max(turns)+1)))
         from conversation.projection import project_facts
         return project_facts(ContextSnapshot(scope=scope,version=version,events=ordered,source_gap=gap))
+
+    def load_append_position(self,scope,source_id,*,connection=None):
+        """一次只读查询取得CAS版本及本来源下个派生序号，不加载正文或快照。
+
+        返回(version,next_seq)，未知会话为(0,1)；可复用同引擎活动事务减少连接借用。
+        查询与提交之间允许竞争，最终追加仍在行锁内复核版本/来源/epoch，读取不是授权。
+        """
+        if connection is not None and (connection.engine is not self.engine or not connection.in_transaction()):
+            raise ValueError('追加位置读取需要同引擎活动事务')
+        scope=ConversationScope.model_validate(scope)
+        if not isinstance(source_id,str) or not source_id or len(source_id)>100:
+            raise ValueError('追加来源身份无效')
+        # 标量子查询限定完整scope和来源；只读索引列，不反序列化历史JSON。
+        highest=select(func.coalesce(func.max(self.events.c.event_seq),0)).where(
+            self.events.c.scope_key==scope.key,self.events.c.source_id==source_id).scalar_subquery()
+        with (self.engine.connect() if connection is None else nullcontext(connection)) as connection:
+            row=connection.execute(select(self.scopes.c.version,highest).where(
+                self.scopes.c.scope_key==scope.key)).one_or_none()
+        # 用户原句占序号0，派生事实从1开始；不存在时不初始化或重新激活epoch。
+        return (0,1) if row is None else (row[0],row[1]+1)
 
     def load_snapshot(self,scope,version=None):
         """读取精确工作版本；未知版本拒绝，空会话返回版本 0，不拼入未来事件。"""
@@ -157,10 +211,15 @@ class ConversationStore:
             rebuilt=self._with_summaries(connection,self._project(scope,current.version,[ConversationEvent.model_validate(row) for row in events]))
         return rebuilt.model_copy(update={"active":current.active})
 
-    def _with_summaries(self,connection,snapshot):
-        """重放当前版本可见的不可变段；追加新事件不能把已提交的摘要边界重置为零。"""
+    def _with_summaries(self,connection,snapshot,*,segments=None):
+        """重放当前版本可见不可变段；可接收同事务合并读取的原段，仍重新校验范围与来源哈希。
+
+        未提供segments时保留原查询，用于摘要提交及独立重建；空列表表示已实际查明没有段，
+        不能重复查询。追加后的迟到事件仍会使旧段失效，不把缓存边界当成有效摘要证据。
+        """
         from conversation.summary import closed_source
-        segments=connection.execute(select(self.summary_segments.c.segment).where(self.summary_segments.c.scope_key==snapshot.scope.key)).scalars().all()
+        if segments is None:
+            segments=connection.execute(select(self.summary_segments.c.segment).where(self.summary_segments.c.scope_key==snapshot.scope.key)).scalars().all()
         visible=[]
         for row in segments:
             if row.get('committed_version',0)>snapshot.version:continue

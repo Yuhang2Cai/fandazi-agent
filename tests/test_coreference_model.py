@@ -17,9 +17,9 @@ def api():
 
 
 def response(**changes):
-    """人工选择合法候选并给原文位置；模型只引用候选键，不得再提供任意资源 ID。"""
+    """人工选择候选及原文出现序号；模型不得给任意资源ID或手算字符下标。"""
     result=dict(status='resolved',confidence=0.99,bindings=[dict(candidate_key='store:store-b',resource_type='store',
-        mention='B店',start=0,end=2,source_refs=['source-1:2'],excluded=False,goal_ref=None)])
+        mention='B店',mention_occurrence=1,source_refs=['source-1:2'],excluded=False,goal_ref=None)])
     return {**result,**changes}
 
 
@@ -70,7 +70,7 @@ def test_invalid_model_output_clarifies_without_second_guess(api,case):
     elif case=='candidate':value['bindings'][0]['candidate_key']='store:foreign'
     elif case=='type':value['bindings'][0]['resource_type']='voucher'
     elif case=='source':value['bindings'][0]['source_refs']=['invented-source']
-    elif case=='span':value['bindings'][0]['start']=1
+    elif case=='span':value['bindings'][0]['mention_occurrence']=99
     elif case=='low':value['confidence']=0.5
     elif case=='nan':value['confidence']=float('nan')
     elif case=='boolean':value['confidence']=True
@@ -101,7 +101,7 @@ def test_known_selection_conflict_and_source_gap_cannot_be_overridden(api):
 
 def test_unassociated_ordinal_cannot_be_model_guessed(api):
     """第二个缺少本轮唯一列表关联时，即使模型给出合法候选也不能自动绑定。"""
-    value=response(bindings=[dict(candidate_key='store:store-b',resource_type='store',mention='第二个',start=0,end=3,
+    value=response(bindings=[dict(candidate_key='store:store-b',resource_type='store',mention='第二个',mention_occurrence=1,
         source_refs=['source-1:2'],excluded=False,goal_ref=None)])
     result,calls=run(api,value,query='第二个',snapshot=snapshot([entity(identifier='store-a'),entity(identifier='store-b')],[presentation(associated=None)]))
     assert result['status'] in {'missing','ambiguous'} and result['bindings']==[] and len(calls)<=1
@@ -127,7 +127,7 @@ def test_active_exclusion_and_current_negation_cannot_be_overridden(api):
     snap=snapshot([entity(identifier='store-a'),entity(identifier='store-b')],constraints=({'status':'active','field':'excluded_entity','value':'store-b'},))
     result,calls=run(api,response(),snapshot=snap)
     assert result['status']=='missing' and result['bindings']==[] and len(calls)==1
-    value=response(bindings=[dict(candidate_key='store:store-b',resource_type='store',mention='B店',start=2,end=4,
+    value=response(bindings=[dict(candidate_key='store:store-b',resource_type='store',mention='B店',mention_occurrence=1,
         source_refs=['source-1:2'],excluded=False,goal_ref=None)])
     result,calls=run(api,value,query='不是B店')
     assert result['status']=='missing' and result['bindings']==[]

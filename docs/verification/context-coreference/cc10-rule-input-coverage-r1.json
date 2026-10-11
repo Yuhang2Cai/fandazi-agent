@@ -1,0 +1,325 @@
+{
+  "version": "cc10-rule-input-coverage-r1",
+  "evidence_kind": "input_contract_only",
+  "total": 240,
+  "files": {
+    "tests\\fixtures\\context-coreference\\development.yaml": "51b50c8b7e0399aa2900ef5ceb3044b5e220ed0e28d9928b84d7bfc73ee21e5b",
+    "tests\\fixtures\\context-coreference\\calibration.yaml": "341b4dfd88b08afa458e9659e12a740b32a2961ee9e80169388ebffa4b69087f",
+    "tests\\fixtures\\context-coreference\\heldout.yaml": "0f88e68a3c08294fdbd8b5bae4c6c5aaaebd0c7f7ceac9bee1dab9da6746842d"
+  },
+  "intents": {
+    "chitchat": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 0,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 0,
+      "capability_gaps": 0
+    },
+    "complaint": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 3,
+      "capability_gaps": 4
+    },
+    "composite": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 19,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 0
+    },
+    "coupon": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 0
+    },
+    "deal_recommendation": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 1,
+      "capability_gaps": 0
+    },
+    "faq": {
+      "counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 0,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 1,
+      "capability_gaps": 0
+    },
+    "greeting": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 0,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 0,
+      "capability_gaps": 0
+    },
+    "group_buy_order": {
+      "counts": {
+        "development": 7,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 19,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 0
+    },
+    "out_of_scope": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 0,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 0,
+      "capability_gaps": 0
+    },
+    "refund_after_sale": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 10
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 3,
+      "capability_gaps": 3
+    },
+    "review_query": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 2
+    },
+    "store_info": {
+      "counts": {
+        "development": 6,
+        "calibration": 4,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 4,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 0
+    },
+    "store_recommendation": {
+      "counts": {
+        "development": 6,
+        "calibration": 3,
+        "heldout": 9
+      },
+      "behaviors": {
+        "normal": 3,
+        "reference": 3,
+        "constraint": 2,
+        "correction": 3,
+        "pending": 2,
+        "forbidden": 2,
+        "multiple_lists": 1,
+        "remote_reference": 1,
+        "page_conflict": 1
+      },
+      "object_cases": 18,
+      "constraint_cases": 2,
+      "correction_cases": 3,
+      "pending_cases": 2,
+      "required_clarifications": 2,
+      "capability_gaps": 0
+    }
+  },
+  "behavioral_result": "未将240条全部运行真实Agent；组件测试与新39条在线对照另列证据"
+}

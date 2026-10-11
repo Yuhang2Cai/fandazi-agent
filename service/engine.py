@@ -3,6 +3,7 @@
 import asyncio
 import copy
 import logging
+import re
 from weakref import WeakValueDictionary
 from datetime import datetime, timezone
 
@@ -22,7 +23,7 @@ class RunEngine:
     """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
 
     def __init__(self, classifier, extractor, tools, store, planner=None, memory=None, conversation_store=None,context_resolver=None,
-                 context_settings=None,intent_policy=None):
+                 context_settings=None,intent_policy=None,context_model_resolver=None):
         """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
         self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
         # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
@@ -32,6 +33,10 @@ class RunEngine:
         # 解析须显式装配，单纯采集不会改变旧工作流；生产开关与统一装配在调用接入层管理。
         if context_resolver is not None and conversation_store is None:raise ValueError('指代解析需要可信会话账本')
         self.context_resolver=context_resolver
+        # 模型入口由通过发布校验的合成部署装配，不替代本地分类和Spring业务确认。
+        if context_model_resolver is not None and (context_resolver is None or context_settings is None):
+            raise ValueError('模型指代需要规则解析及统一会话')
+        self.context_model_resolver=context_model_resolver
         # 注入与采集分离；新语义路径必须有账本和严格工具策略，不能半装配后沿旧写流程兜底。
         if context_settings is not None and (conversation_store is None or intent_policy is None):
             raise ValueError('上下文执行需要可信账本和完整工具策略')
@@ -43,11 +48,13 @@ class RunEngine:
         # 不持该锁执行模型或业务HTTP；跨进程仍由真实MySQL CAS负责。
         self.context_locks=WeakValueDictionary()
 
-    async def save(self, state):
-        """先在事件循环复制完整检查点再交线程落库，避免并行读节点在复制期间修改同一字典。"""
+    async def save(self, state, *, record_pending=True):
+        """先固定私有检查点再落库；终态可由调用者将公开停点与答复/闭合一并原子追加。"""
+        # 只有明确无写入不明的取消进入此标记；终态包装器会在发送前同事务保存全部事实。
+        if state.get('_contextAtomicCancel'):return
         snapshot = copy.deepcopy(state)
         await asyncio.to_thread(self.store.save, snapshot)
-        if self.conversation_store is not None and state.get("conversationSource"):
+        if record_pending and self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_pending
             # 私有检查点先成功保存，再投影公开停点；会话记录故障不抹掉已有写入不明检查点。
             await self._record_context(state,"pending",public_pending(state,"checkpoint:"+state["runId"]))
@@ -61,54 +68,85 @@ class RunEngine:
             state["contextPolicyVersion"]="context-intent13-r1"
 
     async def _record_context(self,state,kind,body):
-        """同进程同scope分配序号串行，锁只覆盖事件追加，不包围模型或业务调用。"""
+        """单条事件复用批量CAS路径；返回已提交来源引用，工具调用定位保持原协议。"""
+        return await self._record_context_batch(state,((kind,body),))
+
+    async def _record_context_batch(self,state,items,*,checkpoint=None):
+        """同scope短锁内一次CAS；可附加同库检查点共用事务，不在锁内执行模型或业务HTTP。"""
         source=state.get('conversationSource')
         if self.conversation_store is None or not source:return
         key=(state['userId'],state['sessionId'],source['conversationEpoch'])
         lock=self.context_locks.setdefault(key,asyncio.Lock())
-        async with lock:return await self._append_context(state,kind,body)
+        async with lock:return await self._append_context_batch(state,items,checkpoint=checkpoint)
 
-    async def _append_context(self,state,kind,body):
-        """按会话 CAS 记录公开事实，有限重试不持模型锁；故障记录可定位类型，不宣称采集完整。
+    def _append_context_checkpoint(self,scope,events,version,checkpoint,*,connection=None):
+        """同一MySQL事务追加控制事实并保存私有状态；私有保存异常使公开事件整体回滚。
 
-        公开记录是派生历史，原业务检查点仍是恢复依据。本函数不发业务工具、不创建
-        身份或授权；同一轮多个 DAG 结果通过 CAS 分配轮内序号，不能最后写入覆盖。
+        仅复用已确认相同引擎的两仓储，不执行外部调用。CAS冲突不更新检查点，
+        由上层重新读取版本有限重试；成功返回原追加结果供来源定位。
         """
-        source=state.get("conversationSource")
+        if self.store.engine is not self.conversation_store.engine:raise ValueError('控制事务不能跨引擎')
+        if connection is None:
+            with self.store.engine.begin() as active:
+                return self._append_context_checkpoint(scope,events,version,checkpoint,connection=active)
+        # 连接合法性由两仓储分别复核；提供者负责提交，不能在保存公开事实后提前提交私有状态。
+        result=self.conversation_store.append_events(scope,events,version,connection=connection)
+        if result.status in {'accepted','duplicate'}:self.store.save(checkpoint,connection=connection)
+        return result
+
+    async def _append_context_batch(self,state,items,*,checkpoint=None):
+        """固定公开输入后一次原子追加，有限CAS重试；冲突不能留下半份终态或伪造完整历史。
+
+        普通业务私有检查点先独立保存，纯取消可附加检查点共用事务。投影失败标记contextFault并记录类型，
+        不重发业务工具，不覆盖写入不明状态，也不能通过换用户序号掩盖原文冲突。
+        """
+        source=state.get('conversationSource')
         if self.conversation_store is None or not source:return
-        from conversation.models import ConversationScope,ConversationEvent
+        from conversation.models import ConversationScope
+        items=copy.deepcopy(tuple(items));label=','.join(kind for kind,_ in items)
         try:
-            scope=ConversationScope(user_id=state["userId"],session_id=state["sessionId"],epoch=source["conversationEpoch"])
-            for _ in range(3):
-                snapshot=await asyncio.to_thread(self.conversation_store.load_snapshot,scope)
-                # 用户原文的稳定序号固定为 0；工具/停点按已提交来源内序号分配，重试只改变 CAS 版本。
-                seq=0 if kind=="user" else 1+max((event.event_seq for event in snapshot.events
-                    if event.source_id==source["sourceMessageId"]),default=0)
-                public_body=copy.deepcopy(body)
-                if kind in {"tool_result","pending"}:
-                    # 派生事实必须能反查已保存事件；工具调用定位与账本来源分别记录，不混用占位引用。
-                    event_ref=source["sourceMessageId"]+":"+str(seq)
-                    if kind=="tool_result":public_body["tool_call_refs"]=public_body.get("source_refs",[])
-                    public_body["source_refs"]=[event_ref]
-                    for entity in public_body.get("objects",[]) if kind=="tool_result" else []:
-                        entity["source_refs"]=[event_ref]
-                event=ConversationEvent(source_id=source["sourceMessageId"],turn_seq=source["turnSequence"],event_seq=seq,
-                    run_id=state["runId"],trace_id=state["conversationTraceId"],kind=kind,body=public_body)
-                result=await asyncio.to_thread(self.conversation_store.append_events,scope,(event,),snapshot.version)
-                if result.status in {"accepted","duplicate"}:return source['sourceMessageId']+':'+str(seq)
-                # 跨进程抢占了刚分配的非用户序号时，先核对版本确实前进，再重新分配；
-                # 用户seq=0及同版本正文冲突是真实幂等冲突，绝不通过换序号掩盖。
-                retry_collision=(kind!='user' and result.reason=='source_body_conflict' and result.version>snapshot.version)
-                if result.reason!='stale_version' and not retry_collision:break
-            _CONTEXT_LOG.warning("会话记录未提交 runId=%s kind=%s reason=%s",state["runId"],kind,result.reason)
+            scope=ConversationScope(user_id=state['userId'],session_id=state['sessionId'],epoch=source['conversationEpoch'])
+            # 先冻结身份和正文；同一个受限工作线程完成位置读取、递归校验及CAS，
+            # 避免并发会话在主事件循环反复构造JSON事件，也不在两次线程切换间扩大竞争窗口。
+            reference,reason=await asyncio.to_thread(self._append_context_attempts,scope,copy.deepcopy(source),
+                state['runId'],state['conversationTraceId'],items,checkpoint)
+            if reference is not None:return reference
+            _CONTEXT_LOG.warning('会话记录未提交 runId=%s kind=%s reason=%s',state['runId'],label,reason)
         except Exception as error:
-            # 不打印正文和 prepared；后续视图不得把缺失来源伪装成完整历史或已验证对象。
-            _CONTEXT_LOG.warning("会话记录故障 runId=%s kind=%s type=%s",state["runId"],kind,type(error).__name__)
-        # 派生审计故障不覆盖原私有检查点，但新自动执行不能继续假设本轮来源完整。
+            _CONTEXT_LOG.warning('会话记录故障 runId=%s kind=%s type=%s',state['runId'],label,type(error).__name__)
         state['contextFault']=True
 
+    def _append_context_attempts(self,scope,source,run_id,trace_id,items,checkpoint):
+        """工作线程内有限重试，返回已提交引用或拒绝原因；不修改调用方状态、不执行外部HTTP。"""
+        from conversation.models import ConversationEvent
+        for _ in range(3):
+            # 每次竞争重试都使用新的事务快照；位置SELECT不加写锁，真正追加仍加锁并CAS。
+            # 共用连接只减少借用/预检查，不能复用发生冲突前的REPEATABLE READ视图。
+            with self.conversation_store.engine.begin() as connection:
+                version,next_seq=self.conversation_store.load_append_position(scope,source['sourceMessageId'],connection=connection)
+                events=[]
+                for kind,body in items:
+                    # 原文始终使用序号0；派生事实连续分配并建立同批来源引用。
+                    seq=0 if kind=='user' else next_seq
+                    if kind!='user':next_seq+=1
+                    public_body=copy.deepcopy(body)
+                    if kind in {'tool_result','pending'}:
+                        event_ref=source['sourceMessageId']+':'+str(seq)
+                        if kind=='tool_result':public_body['tool_call_refs']=public_body.get('source_refs',[])
+                        public_body['source_refs']=[event_ref]
+                        for entity in public_body.get('objects',[]) if kind=='tool_result' else []:entity['source_refs']=[event_ref]
+                    events.append(ConversationEvent(source_id=source['sourceMessageId'],turn_seq=source['turnSequence'],event_seq=seq,
+                        run_id=run_id,trace_id=trace_id,kind=kind,body=public_body))
+                # 只有确定性控制可共用私有检查点；普通事实只保存公开事件，提交完成才返回引用。
+                result=(self.conversation_store.append_events(scope,tuple(events),version,connection=connection) if checkpoint is None else
+                    self._append_context_checkpoint(scope,tuple(events),version,checkpoint,connection=connection))
+            if result.status in {'accepted','duplicate'}:return source['sourceMessageId']+':'+str(events[-1].event_seq),''
+            collision=(all(kind!='user' for kind,_ in items) and result.reason=='source_body_conflict' and result.version>version)
+            if result.reason!='stale_version' and not collision:break
+        return None,result.reason
+
     async def authorize(self, request):
-        """在开始输出候选前复核已存任务归属，跨用户或会话请求直接拒绝。"""
+        """复核归属及协议后返回同一检查点；拒绝跨用户/会话或版本冲突，避免检查后另读未鉴权状态。"""
         state = await asyncio.to_thread(self.store.load, request.run_id)
         if state and (state["userId"] != request.user_id or state["sessionId"] != request.session_id):
             raise HTTPException(403, "任务不属于当前会话")
@@ -118,13 +156,14 @@ class RunEngine:
         # B2 历史检查点缺此字段时明确按 2.0 处理，活动任务不能因部署配置改变而升级。
         if state and state.get("contextProtocolVersion", "2.0") != request.schema_version:
             raise HTTPException(409, "上下文协议不兼容，请先在原版本结束当前任务")
+        return state
 
     async def execute(self, request, emit):
         """执行一轮并保存暂停或终态；同一任务串行处理，不能重复提交等待中的写操作。"""
         lock = self.locks.setdefault(request.run_id, asyncio.Lock())
         async with lock:
-            await self.authorize(request)
-            state = await asyncio.to_thread(self.store.load, request.run_id)
+            # 任务锁内重新鉴权并复用其精确快照；入口预检查不能替代这里的最新归属/版本校验。
+            state = await self.authorize(request)
             before_context=None
             if self.context_resolver is not None and state and state.get('contextClarification'):
                 # 澄清答案先核对输入追加前的版本；本轮用户事件本身不应使冻结候选立即过期。
@@ -132,16 +171,26 @@ class RunEngine:
                 except Exception:before_context=None
             context_identity=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id)
             self._bind_conversation_source(context_identity,request)
-            await self._record_context(context_identity,"user",{"text":request.query})
+            deferred_events=[]
+            atomic_cancel=(state is not None and state.get('status') in {'waiting_input','waiting_confirmation'}
+                and not state.get('inFlightWrite') and request.query.strip() in {'取消','取消操作','取消退款','取消投诉'}
+                and context_identity.get('conversationSource') and self.conversation_store is not None
+                and getattr(self.store,'engine',None) is self.conversation_store.engine)
+            if atomic_cancel:
+                # 不执行模型/工具的确定性控制可把本轮完整事实一次提交；不会推迟任何业务授权校验。
+                state['_contextAtomicCancel']=True;deferred_events.append(('user',{'text':request.query}))
+            else:await self._record_context(context_identity,"user",{"text":request.query})
             if context_identity.get("conversationSource",{}).get("historyRecorded") is False:
-                await self._record_context(context_identity,"source_gap",{"reason":"spring_history_not_recorded"})
+                if atomic_cancel:deferred_events.append(('source_gap',{'reason':'spring_history_not_recorded'}))
+                else:await self._record_context(context_identity,"source_gap",{"reason":"spring_history_not_recorded"})
             if context_identity.get("conversationSource"):
                 # 候选数组只能来自 Spring 的已校验证据；客户端只有 selectionRef，不能自行上传证据。
                 selection=request.context.get("selectionRef",{})
                 for evidence in request.context.get("presentationEvidence",[]):
                     associated=(evidence["presentationId"]==selection.get("presentationId") and evidence["version"]==selection.get("version"))
-                    await self._record_context(context_identity,"presentation",dict(evidence=evidence,
-                        association_source_id=context_identity["conversationSource"]["sourceMessageId"] if associated else None))
+                    body=dict(evidence=evidence,association_source_id=context_identity['conversationSource']['sourceMessageId'] if associated else None)
+                    if atomic_cancel:deferred_events.append(('presentation',body))
+                    else:await self._record_context(context_identity,'presentation',body)
             if state is not None:self._bind_conversation_source(state,request)
             # 同一输入的所有模型共享一次固定快照。供应器在线程中读取，只在本地未中或
             # 后续确需抽槽时调用；绝不把改写句送回本地规则，也不在重型兜底换版本。
@@ -167,22 +216,42 @@ class RunEngine:
             async def record_emit(kind,payload,status='running',**metadata):
                 """登记实际最终输出及闭合事件，不生成原生工具消息或用户已看见的虚假证明。"""
                 owner=state if state is not None else context_identity
-                if kind in {'card','text_delta','run_completed','input_required','confirmation_required'}:
-                    from conversation.facts import public_copy
-                    await self._record_context(owner,'assistant',dict(intent=owner.get('intent'),event_type=kind,**public_copy(payload)))
-                await downstream_emit(kind,payload,status,**metadata)
-                if kind in {'run_completed','input_required','confirmation_required','error'}:
-                    await self._record_context(owner,'turn_closed',dict(status=status))
+                terminal=kind in {'run_completed','input_required','confirmation_required','error'}
+                if terminal:
+                    from conversation.facts import public_copy,public_pending
+                    items=list(deferred_events)
+                    # 完成状态的私有检查点已保存，公开停点与答复/闭合一次CAS；暂停已有停点不重复追加。
+                    if kind=='run_completed':items.append(('pending',public_pending(owner,'checkpoint:'+owner['runId'])))
+                    if kind!='error':items.append(('assistant',dict(intent=owner.get('intent'),event_type=kind,**public_copy(payload))))
+                    items.append(('turn_closed',dict(status=status)))
+                    checkpoint=copy.deepcopy(owner) if owner.pop('_contextAtomicCancel',False) else None
+                    if checkpoint is not None:checkpoint.pop('_contextAtomicCancel',None)
+                    committed=await self._record_context_batch(owner,tuple(items),checkpoint=checkpoint)
+                    if checkpoint is not None and committed is None:
+                        # 原子取消失败不能对外承诺已取消；原文保留给随后错误出口重新登记，绝不调用业务工具。
+                        raise ToolFailure('UNAVAILABLE','取消状态保存失败，请稍后核查当前任务状态',retryable=True)
+                    deferred_events.clear()
+                    if kind=='input_required' and owner.get('contextClarification') and not owner.get('contextFault'):
+                        # 最终追问/闭合也会推进工作版本；先冻结私有候选版本，断流后不再依赖任何写入。
+                        final=await self._context_snapshot(request)
+                        owner['contextClarification']['context_version']=final.version
+                        await asyncio.to_thread(self.store.save,copy.deepcopy(owner))
                     if getattr(self,'summary_worker',None) is not None and not owner.get('contextFault'):
-                        # 前台只入持久队列；模型在生命周期worker中运行，不能增加当前大结果压缩调用。
+                        # Spring见到任一终态会结束NDJSON读取；摘要只持久入队，必须早于终态发送避免取消丢队列。
                         from conversation.summary import enqueue_remote_turns
                         from conversation.models import ConversationScope
                         source=owner.get('conversationSource')
-                        if source:
+                        # 总输入轮尚未超过近期窗口时，不可能有远期完整轮，省去必然空的数据库读取。
+                        if source and source['turnSequence']>self.summary_worker.budget.profile.recent_turns:
                             scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
                             try:await asyncio.to_thread(enqueue_remote_turns,self.conversation_store,scope,self.summary_worker.budget.profile,
                                 'context-intent13-r1',self.summary_worker.model_parameters)
                             except Exception as error:_CONTEXT_LOG.warning('摘要触发未完成 runId=%s type=%s',request.run_id,type(error).__name__)
+                elif kind in {'card','text_delta'}:
+                    from conversation.facts import public_copy
+                    await self._record_context(owner,'assistant',dict(intent=owner.get('intent'),event_type=kind,**public_copy(payload)))
+                # 只有本轮公开事实及必要入队已处理后才发布；账本故障仍由contextFault保留，不伪装完整。
+                await downstream_emit(kind,payload,status,**metadata)
             emit=record_emit
             await emit("run_started", {})
             try:
@@ -243,7 +312,7 @@ class RunEngine:
                         if context_identity.get('contextFault'):state['contextFault']=True
                         state['contextVersion']=session.snapshot.version
                         # 已确认原动作沿原凭证链继续；对象修订仍先由下面的独立消歧层使旧确认失效。
-                        pure_control=request.query.strip() in {'确认','确认退款','确认投诉','确认购买','确认支付','确认创建团购订单',
+                        pure_control=request.query.strip() in {'确认','确认退款','确认投诉','确认购买','确认下单','确认支付','确认创建团购订单',
                             '确认模拟支付','确认提交退款申请','确认提交投诉','confirm','就这个'}
                         if (state['intent']=='composite' and state.get('plan') and state.get('phase')=='confirmation'
                                 and not state.get('contextClarification') and (not pure_control or request.context.get('selectionRef',{}).get('ordinal'))):
@@ -254,8 +323,14 @@ class RunEngine:
                         purpose_wait=state.get('contextClarification',{}).get('kind')=='purpose'
                         if (not request.context.get('comparisonDeals') and not (state.get('phase')=='confirmation' and pure_control and not purpose_wait)
                                 and (not state.get('contextClarification') or purpose_wait)):
+                            # 纯确认、候选澄清答案和非业务类不额外调用模型；固定结果供解释和执行共享。
+                            if (self.context_model_resolver is not None and not state.get('contextClarification')
+                                    and state['intent'] not in {'greeting','chitchat','faq','out_of_scope'}
+                                    and self._explicit_quantity_correction(state,request.query,session) is None
+                                    and not self._explicit_id_without_reference(request.query,session.resolution)):
+                                session.resolution=await self.context_model_resolver(request.query,session,request.context.get('selectionRef'))
                             if not await self._interpret_context(state,request,emit,session):return
-                if await self._handle_context_reference(state,request,emit,before_context):
+                if await self._handle_context_reference(state,request,emit,before_context,session=context_session):
                     return
                 # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
                 # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
@@ -320,6 +395,35 @@ class RunEngine:
                 await self.save(state)
                 await emit("error", dict(code=error.code, message=str(error), retryable=error.retryable and not error.uncertain), "failed")
 
+    @staticmethod
+    def _explicit_id_without_reference(query,resolution):
+        """只省去本轮明确UUID的历史候选网络请求，不分类、不授信资源，也不取消冲突检查。
+
+        规则已发现代词、序数、页面冲突时不能走此门；新UUID仍须原句槽位校验和
+        Spring真实查证。边界限制防止从较长标识中截出另一资源ID。
+        """
+        return ((resolution or {}).get('status')=='not_needed' and re.search(
+            r'(?<![0-9a-zA-Z])[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}(?![0-9a-zA-Z])',query) is not None)
+
+    @staticmethod
+    def _explicit_quantity_correction(state,query,session):
+        """只解释已等待确认的购买任务中完整、明确的份数修订，不参与一级意图识别。
+
+        必须有同run唯一活跃数量事实且与私有槽位一致；缺事实、复合目标、其他文案、
+        超范围数值一律交原模型/澄清路径，不猜目的、对象或授权。
+        """
+        if state.get('intent')!='group_buy_order' or state.get('contextPurpose')!='purchase' or state.get('phase')!='confirmation':return None
+        match=re.fullmatch(r'数量改为([1-9][0-9]?|100)份',query.strip())
+        if not match:return None
+        prior=[row for row in session.facts('group_buy_order')['constraints'] if row.get('field')=='quantity'
+            and row.get('status')=='active' and row.get('scope')=='current_run' and row.get('goal_ref') is None]
+        if len(prior)!=1 or prior[0].get('value')!=state.get('slots',{}).get('quantity'):return None
+        # 程序只引用真实旧fact_id；新原句仍由原候选验证器核验单位、区间、范围和替代关系。
+        return dict(status='ready',purpose='purchase',purpose_evidence=query,turn_role='correction',
+            slots={'quantity':int(match[1])},objects=[],unsupported_conditions=[],candidates=[dict(field='quantity',
+                value=int(match[1]),operation='replace',scope='current_run',raw=query,start=0,end=len(query),
+                confidence=1.,supersedes=prior[0]['fact_id'])])
+
     async def _interpret_context(self,state,request,emit,session):
         """解释当前目的并保存经原文校验的限制；失败保持等待，不能沿历史写目的兜底。"""
         intent=state['intent']
@@ -327,11 +431,20 @@ class RunEngine:
             state['contextPurpose']={'greeting':'chat','chitchat':'chat','out_of_scope':'unsupported','faq':'explain'}[intent]
             return True
         if intent=='composite':return True
-        result=await self.extractor.interpret(request.query,request.context,intent,session)
+        # 明确的同任务数量修订已有完整依据，无需让模型重新猜测原购买对象及纠正引用。
+        result=self._explicit_quantity_correction(state,request.query,session)
+        if result is None:result=await self.extractor.interpret(request.query,request.context,intent,session)
         if result['status']!='ready':
+            # 原始模型正文可能包含私有上下文，检查点只保存程序校验器给出的稳定原因码。
+            # 非标准适配器缺码时仍拒绝，并使用通用码，不把任意异常文字扩散到诊断结果。
+            reason=result.get('reasonCode')
+            if not isinstance(reason,str) or not re.fullmatch(r'[a-z_]{1,80}',reason):reason='invalid_result'
+            state['contextInterpretationFailure']={'reasonCode':reason}
             # 类内解释与对象选择拥有独立等待，业务原因/正文/确认阶段不能被统一query覆盖。
             await self._context_pause(state,request,emit,session.snapshot,[],
                 '当前目的或对象存在歧义，请明确要查询的信息或要申请的操作。','purpose');return False
+        # 本轮解释已有效，清除旧拒绝停点的诊断，避免成功状态被上一次失败标记污染。
+        state.pop('contextInterpretationFailure',None)
         if state.get('contextClarification',{}).get('kind')=='purpose':state.pop('contextClarification',None)
         # 新任务建议只触发切换询问；不能把它当原业务原因或自动调度另一任务。
         if state.get('contextPurpose') and state.get('status') in {'waiting_input','waiting_confirmation'} and result['turn_role']=='new_task':
@@ -345,12 +458,27 @@ class RunEngine:
             for key in ('prepared','summary','action','contextConfirmedVersion'):state.pop(key,None)
             state['actionVersion']=state.get('actionVersion',1)+1;state['phase']='initial'
         state['contextPurpose']=result['purpose'];state['contextPurposeEvidence']=result.get('purpose_evidence')
+        # 只记录能力观测，不以此布尔值授予任何工具或写入权限；执行仍经目的/阶段门控。
+        state['contextCapabilityGap']=bool(result.get('capability_gap',False))
         state['slots'].update(changes);state['contextObjects']=result['objects']
         if intent=='group_buy_order' and result['purpose'] in {'query','purchase'}:state['slots']['operation']=result['purpose']
         state['unsupportedConditions']=result['unsupported_conditions']
         from conversation.facts import validate_candidate
         source=session.current_source_id+':0';existing=copy.deepcopy(session.facts(intent)['constraints']);unresolved=[]
-        for candidate in result['candidates']:
+        candidates=copy.deepcopy(result['candidates'])
+        # 槽位数量已通过本轮原句及份/套单位校验，也必须保留为有出处的已知限制。
+        # 模型显式提交过数量候选时仍逐条严格校验，不自动修补其非法下标或纠正引用。
+        if intent=='group_buy_order' and result['purpose']=='purchase' and 'quantity' in changes and not any(
+                row.get('field')=='quantity' for row in candidates):
+            prior=[row for row in existing if row.get('field')=='quantity' and row.get('status')=='active'
+                and row.get('scope')=='current_run' and row.get('goal_ref') is None]
+            if len(prior)!=1 or prior[0].get('value')!=changes['quantity']:
+                # 只引用唯一真实旧事实；多旧值不猜目标，由原验证器拒绝冲突并触发澄清。
+                old=prior[0] if len(prior)==1 else None
+                candidates.append(dict(field='quantity',value=changes['quantity'],operation='replace' if old else 'set',
+                    scope='current_run',raw=request.query,start=0,end=len(request.query),confidence=1.,
+                    supersedes=old['fact_id'] if old else None))
+        for candidate in candidates:
             fact=validate_candidate(request.query,candidate,source,existing,entities=session.snapshot.entities)
             # 账本保存原始候选，投影器再从真实用户原句校验；不能把已验证派生结构冒充候选字段。
             await self._record_context(state,'correction' if candidate.get('operation') in {'replace','remove','exclude'} else 'constraint',
@@ -360,7 +488,14 @@ class RunEngine:
                     if previous['fact_id']==fact['supersedes']:previous['status']='superseded'
             if fact.get('operation')=='remove' and fact.get('status')=='active':fact['status']='removed'
             existing.append(fact)
-            if fact.get('status') not in {'active','removed'}:unresolved.append(fact)
+            # 首次原文对象可能被模型重复放入限制；它仍不生效，只允许已校验同值槽位继续后端查证。
+            # 孤立候选、替换/排除、其他目标或不在原文的ID仍必须澄清，不能借此授信模型对象。
+            deferred_object=(fact.get('reason')=='unverified_object' and fact.get('operation')=='set'
+                and fact.get('scope')=='current_run' and fact.get('goal_ref') is None and fact.get('supersedes') is None
+                and isinstance(fact.get('value'),str) and fact['value'] in fact.get('raw','')
+                and any(fact.get('field')==row['resource_type']+'_id' and fact['value']==row['resource_id']
+                    and row['provenance']=='user_explicit' for row in result['objects']))
+            if fact.get('status') not in {'active','removed'} and not deferred_object:unresolved.append(fact)
         state['contextConstraints']=existing
         if unresolved:
             # 必要限制未解析不能忽略后报全部满足；保留原候选和原业务停点供本轮澄清。
@@ -370,6 +505,10 @@ class RunEngine:
         state['contextFilters']={}
         for fact in existing:
             if fact.get('status')!='active':continue
+            # 已校验的城市和品类必须进入后端筛选，不能只保存在账本里而依赖模型再次填写槽位。
+            # 固定字段映射仅覆盖现有目录读取能力，不允许任意候选字段变成工具参数。
+            if intent in {'store_recommendation','deal_recommendation'} and fact.get('field') in {'city_code','category'}:
+                state['contextFilters'][{'city_code':'cityCode','category':'category'}[fact['field']]]=fact['value']
             if fact.get('field')=='budget_per_person_cents' and intent=='store_recommendation':
                 state['contextFilters']['maxPriceCents']=fact['value']
             if fact.get('field') in {'budget_total_cents','budget_per_deal_cents','party_size','date_rule','time_rule'}:
@@ -406,15 +545,9 @@ class RunEngine:
         if labels:waiting['question']=question+'\n'+'\n'.join(labels)
         state['status']='waiting_input'
         await self.save(state)
-        # save 会追加真实停点；冻结完成后的版本单独写私有检查点，避免自增事件导致答题即失效。
-        final=await self._context_snapshot(request)
-        waiting['context_version']=final.version
-        await asyncio.to_thread(self.store.save,copy.deepcopy(state))
+        # 终态包装器会原子记录追问/闭合，并冻结最终候选版本后才向Spring发布。
+        # 不在emit之后写检查点：NDJSON消费者读到终态即可断开，后续协程可能被取消。
         await emit('input_required',dict(question=waiting['question'],inputKey='context_reference',candidates=[]),'waiting_input')
-        # 最终追问与轮次闭合也已登记，冻结它们之后的版本；否则答案会被本轮自增事件误判失效。
-        final=await self._context_snapshot(request)
-        waiting['context_version']=final.version
-        await asyncio.to_thread(self.store.save,copy.deepcopy(state))
 
     @staticmethod
     def _apply_context_bindings(state,bindings):
@@ -447,7 +580,7 @@ class RunEngine:
             if state['slots'].get('operation')=='query':return {'order','voucher'}
         return INTENT_RESOURCE_TYPES.get(state['intent'],set())
 
-    async def _handle_context_reference(self,state,request,emit,before_context=None):
+    async def _handle_context_reference(self,state,request,emit,before_context=None,*,session=None):
         """歧义/澄清门控先于填槽和工具；上下文答案不变成原因，确认仍走原后端凭证路径。"""
         if self.context_resolver is None or request.schema_version!='2.1':return False
         # 无业务对象的回复无需读取候选账本；话题视图已由有预算回复入口管理。
@@ -510,6 +643,16 @@ class RunEngine:
         resolution=self.context_resolver(request.query,snapshot,request.context.get('selectionRef'),
             source_id=request.context['conversationSource']['sourceMessageId'],
             relevant=state['intent'] not in {'greeting','chitchat','faq','out_of_scope'})
+        proposed=session.resolution if session is not None else None
+        if proposed is not None and proposed.get('model_calls')==1 and resolution['status']!='conflict':
+            # 新限制可能追加工作版本；复用前重新核对身份、来源和排除，不能复活刚被纠正的对象。
+            catalog={row['entity_key']:row for row in verified_candidates(snapshot)}
+            excluded_now={row.get('value') for row in snapshot.constraints if row.get('status')=='active' and row.get('field')=='excluded_entity'}
+            valid=all((candidate:=catalog.get(row['entity_key'])) is not None and
+                candidate['resource_type']==row['resource_type'] and candidate['resource_id']==row['resource_id'] and
+                set(row['source_refs'])<=set(candidate['source_refs']) and (row.get('excluded') or row['resource_id'] not in excluded_now)
+                for row in proposed.get('bindings',[]))
+            if valid and resolution['status']!='resolved':resolution=copy.deepcopy(proposed)
         if resolution['status']=='not_needed':return False
         if any(not row.get('excluded') and row['resource_type'] not in allowed_types for row in resolution['bindings']):
             await self._context_pause(state,request,emit,snapshot,legal_candidates,'该对象类别不适用于当前操作，请明确当前任务的目标对象');return True
@@ -567,6 +710,8 @@ class RunEngine:
     async def _call(self, state, request, emit, name, payload, label, task_id=None,*,context_task_id=None):
         """校验并调用工具；context_task_id只供内部辅助读取关联原DAG目标，凭证不穿透公开事件。"""
         task_id = task_id or name
+        # 本轮调用证据必须使用账本实际接受的事件引用；trace/task拼接只是旧审计标识。
+        call_ref=None
         if self.context_settings is not None:
             # 先核验完整原Schema及本轮策略，必须早于inFlightWrite和HTTP发送；allow不代表
             # 后端执行成功，Spring继续校验归属、当前资格、授权绑定和原业务幂等键。
@@ -602,7 +747,7 @@ class RunEngine:
                     confirmed_version=state.get('contextConfirmedVersion'))
                 if decision['verdict']!='allow':raise ToolFailure('VALIDATION_ERROR','工具目的、对象来源或本轮确认未通过校验')
             from conversation.facts import public_copy
-            await self._record_context(state,'tool_call',dict(tool_name=name,task_id=task_id,arguments=public_copy(payload),
+            call_ref=await self._record_context(state,'tool_call',dict(tool_name=name,task_id=task_id,arguments=public_copy(payload),
                 intent=state['intent'],purpose=purpose,context_version=state.get('contextVersion')))
             if state.get('contextFault'):raise ToolFailure('DEPENDENCY_UNAVAILABLE','工具调用来源保存失败，请稍后重试')
         if name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}:
@@ -625,7 +770,8 @@ class RunEngine:
             from conversation.facts import public_tool_result
             try:
                 # 仍使用完整真实响应校验，再去除准备/支付凭证；只把公开投影交给会话账本。
-                body=public_tool_result(name,result,"tool:"+request.trace_id+":"+task_id,
+                # 注入模式保留同scope、同run的真实调用→结果关系；旧关闭路径的审计标识不构成该证明。
+                body=public_tool_result(name,result,call_ref or "tool:"+request.trace_id+":"+task_id,
                                         state["conversationSource"]["turnSequence"])
                 recorded=await self._record_context(state,"tool_result",body)
                 if self.context_settings is not None and recorded:
@@ -688,7 +834,7 @@ class RunEngine:
             # 查询可以返回已核验部分，但不能用“符合条件”掩盖没有相应字段/工具的条件。
             message+='\n以下条件尚未核验：'+'、'.join(dict.fromkeys(state['unsupportedConditions']))+'。'
         state["status"] = status
-        await self.save(state)
+        await self.save(state,record_pending=False)
         await emit("run_completed", {"message": message}, status)
 
     @staticmethod
@@ -881,7 +1027,9 @@ class RunEngine:
             await self._pause(state, emit, "storeId", "请先选择门店，或提供门店编号")
             return
         if intent == "store_recommendation":
-            city = request.context.get("cityCode") or slots.get("cityCode")
+            # 本轮已验证的明确限制优先于页面旧地区；同时决定展示分支，避免错误截成无范围推荐。
+            filters=state.get('contextFilters',{}) if self.context_settings is not None else {}
+            city = filters.get('cityCode') or request.context.get("cityCode") or slots.get("cityCode")
             # 城市只是可选范围；没有定位也查询真实目录，不编造默认城市或让用户填写内部代码。
             payload = {"cityCode": city} if city else {"sort": "RECOMMENDED"}
             if slots.get("category"):

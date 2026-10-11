@@ -1,0 +1,88 @@
+{
+  "at": "2026-10-11T15:38:44.586761+00:00",
+  "agent_git_tree": "7e91632d2b1dad9d2cd68d08f72cbf53d27020b9",
+  "agent_source_sha256": "a27fe963b387eeb314b38185fc45e53306e5df39ad34f61212c4041b434fd1dc",
+  "phone_git_tree": "50322f9b8a866e445e079272dca99c10cac28ed2",
+  "apk_sha256": "650fe418c67bad87816f95cc954058f20bc1ea0af44a4c8849c5f5502b6c4954",
+  "maestro_exit": 0,
+  "seconds": 195.904,
+  "screenshots": {
+    "cc10-deal-list-bottom": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-deal-list-bottom.png",
+      "sha256": "a2a1f166a831c6b2a1e0020d2532afb36643c5d7d25ca827b21e9ec16448a230",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "末项套餐4可见；顶部被滚动裁切的是屏外旧卡，输入和导航无重叠。"
+    },
+    "cc10-deal-list-order": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-deal-list-order.png",
+      "sha256": "5dc69ae5d198285139d2f9e04aef0cd75e5cffa8044ee2a0a07a68e45a6b46f8",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "标题4个套餐，前3项顺序3/1/2与后端公开列表一致。"
+    },
+    "cc10-keyboard-composer": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-keyboard-composer.png",
+      "sha256": "0a67d977a5697e2f662fa6f3dbd89ad53a5d66dd970225199ea25656eeaf57ec",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "键盘展开后原句和发送键完整可见，后续点击确实完成；输入区下方既有留白记录为观察。"
+    },
+    "cc10-second-deal": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-second-deal.png",
+      "sha256": "fe3788354b8ae1a0071a30079cc3ca8e3fe283a1ac773819c78634c123a78b01",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "第二项返回套餐1及真实价格82元，不误用名称中的数字序号。"
+    },
+    "cc10-history-restored": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-history-restored.png",
+      "sha256": "3f7a86cccf536fd094c378208156dbdfc9aa664f40cfc73bb0349b39898eea5d",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "冷重启保留套餐1及历史仅供查看提示，未重发原查询。"
+    },
+    "cc10-reference-clarification": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-reference-clarification.png",
+      "sha256": "38b3dcd402222cce74493cb8caabc8f56e1637a55d4c57757a54229fd2430286",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "第99项没有补造对象；实际追问，无新增详情调用。"
+    },
+    "cc10-quote-confirmation": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-quote-confirmation.png",
+      "sha256": "30b9bd1d0e0e354963bf8118f743b70d357b391ad0e453c18988d2bfed062190",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "套餐1/数量1/合计82元及期限可见，确认/取消按钮分离；未点击确认。"
+    },
+    "cc10-quote-cancelled": {
+      "path": "D:\\project\\phone-agent\\.worktrees\\codex\\context-coreference\\.runtime\\context-coreference\\cc10-ui-r5-results\\debug\\.maestro\\tests\\2026-10-11_233321\\context-coreference\\takeScreenshot\\cc10-quote-cancelled.png",
+      "sha256": "3a133e4cb31aad3d616b2ac63e5bebf04fa42eaae0050449c7dff511a7138838",
+      "reviewed_by": "同一主Agent实际查看",
+      "result": "通过",
+      "observations": "实际取消成功，旧确认和取消均失效，没有处理进度或新增订单。"
+    }
+  },
+  "figma": [
+    "C:/fdz-build/.runtime/task12-independent-r5/figma/56-134.png",
+    "C:/fdz-build/.runtime/task12-independent-r5/figma/56-404.png"
+  ],
+  "comparison": "八屏对照聊天/卡片已确认布局、底色、文字层次、橙色动作和底部导航；真实内容及报价沿用既有组件，不宣称与无报价的Figma逐像素一致。既有麦克风入口不代表ASR验收。",
+  "calls": 4,
+  "unique_executions": 4,
+  "closed_turns": 6,
+  "business_before": {
+    "group_buy_orders": 0,
+    "refund_requests": 0,
+    "complaint_tickets": 0
+  },
+  "business_after": {
+    "group_buy_orders": 0,
+    "refund_requests": 0,
+    "complaint_tickets": 0
+  },
+  "proof_sha256": "f03103f63c6bcdb5a59bde85c1834a398a6f0492ec2d9376fed3905bff6d0f3d",
+  "blocking_issues": [],
+  "reporting_first_failure": "首次整理器将整数executions当数组取len导致TypeError；未改变Maestro/业务原证据，修正后核对原始整数计数"
+}

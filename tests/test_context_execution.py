@@ -47,6 +47,17 @@ def run(case,query,turn=1,**context):
     asyncio.run(engine.execute(request,emit));return events
 
 
+def test_invalid_interpretation_retains_safe_failure_code(repository):
+    """真实账本中的解释拒绝须可定位，且不会执行查询工具或保存非法模型槽位。"""
+    case=engine_case(repository,'store_info',output(confidence=0.4))
+    events=run(case,'查询')
+    saved=case[3].load('run-current')
+    assert saved.get('contextInterpretationFailure')=={'reasonCode':'low_confidence'}
+    assert saved['contextClarification']['kind']=='purpose'
+    assert not case[4].calls and saved['slots']=={}
+    assert events[-1]['kind']=='input_required'
+
+
 def test_refund_query_only_reads_and_records_closed_turn(repository):
     """查询退款资格不准备退款；账本保留真实工具来源、答复和闭合轮次。"""
     case=engine_case(repository,'refund_after_sale',output());events=run(case,'查询')
@@ -56,6 +67,19 @@ def test_refund_query_only_reads_and_records_closed_turn(repository):
     kinds=[row.kind for row in ledger.load_snapshot(scope).events]
     assert 'tool_call' in kinds and 'tool_result' in kinds and 'assistant' in kinds and kinds[-1]=='turn_closed'
     assert runs.load('run-current')['contextPurpose']=='query' and len(model.calls)==1
+
+
+def test_real_ledger_tool_result_links_the_actual_call_event(repository):
+    """经生产引擎登记的结果必须引用同账本真实调用，不能以虚构tool:trace替代事件来源。"""
+    case=engine_case(repository,'store_info',output('query',slots={'storeId':STORE_ID}))
+    case[0].tools=ReadTools()
+    assert run(case,'查询 '+STORE_ID)[-1]['kind']=='run_completed'
+    snapshot=case[2].load_snapshot(case[1]);calls={row.source_id+':'+str(row.event_seq):row for row in snapshot.events if row.kind=='tool_call'}
+    result=next(row for row in snapshot.events if row.kind=='tool_result')
+    refs=result.body['tool_call_refs']
+    assert len(refs)==1 and refs[0] in calls,'工具结果必须成对引用真实来源事件'
+    assert calls[refs[0]].run_id==result.run_id
+    assert calls[refs[0]].body['arguments']['storeId']==STORE_ID
 
 
 @pytest.mark.parametrize('intent,purpose',[('complaint','query'),('review_query','unsupported'),('group_buy_order','pay')])
@@ -225,7 +249,7 @@ def test_purchase_and_payment_require_two_current_confirmations(repository):
     case[0].tools=CompletePurchaseTools()
     first=run(case,'查询 '+DEAL_ID+' 购买2份')
     assert first[-1]['kind']=='confirmation_required' and [row[0] for row in case[0].tools.calls]==['get_deal_detail','create_purchase_quote']
-    second=run(case,'确认购买',2,confirmationAccepted=True)
+    second=run(case,'确认下单',2,confirmationAccepted=True)
     assert second[-1]['kind']=='confirmation_required' and second[-1]['payload']['summary']['action']=='pay_mock_order'
     assert sum(row[0]=='pay_mock_order' for row in case[0].tools.calls)==0
     third=run(case,'确认支付',3,confirmationAccepted=True)
@@ -259,7 +283,8 @@ def test_composite_second_preparation_has_own_phase_and_fresh_confirmation(repos
     assert third[-1]['kind']=='run_completed' and sum(row[0]=='request_refund' for row in case[4].calls)==2
 
 
-def test_composite_purchase_payment_restores_each_confirmed_node(repository):
+@pytest.mark.parametrize('confirmation',['确认购买','确认下单'])
+def test_composite_purchase_payment_restores_each_confirmed_node(repository,confirmation):
     """复合购买按原授权链两次确认，详情节点可复用，支付不能借购买目的或旧确认直接执行。"""
     from dag.models import DAGGoal,DAGTask,DAGPlan
     from tests.test_purchase_workflow import PurchaseTools
@@ -282,16 +307,93 @@ def test_composite_purchase_payment_restores_each_confirmed_node(repository):
             """优惠券支路只读；金额字段与原报价一致。"""
             if name=='query_coupon':self.calls.append((name,payload,request.run_id,action_version));return {'coupons':[]}
             value=await super().invoke(name,payload,request,task_id,action_version)
-            if name=='create_purchase_quote':value.update(subtotalCents=11300,discountCents=0)
+            if name=='create_purchase_quote':value.update(quantity=payload['quantity'],totalCents=5650*payload['quantity'],
+                subtotalCents=5650*payload['quantity'],discountCents=0)
             return value
     case[0].planner=Planner();case[0].tools=CompleteTools()
     first=run(case,f'购买 {DEAL_ID} 2份并模拟支付；查询优惠券')
     assert first[-1]['kind']=='confirmation_required'
-    second=run(case,'确认购买',2,confirmationAccepted=True)
+    # 兼容已有内部用语及真实Spring网关的确认下单；两者均须有效确认布尔与原动作版本。
+    second=run(case,confirmation,2,confirmationAccepted=True)
     assert second[-1]['kind']=='confirmation_required' and not any(row[0]=='pay_mock_order' for row in case[0].tools.calls)
     third=run(case,'确认支付',3,confirmationAccepted=True)
     assert third[-1]['kind']=='run_completed'
     assert sorted(row[0] for row in case[0].tools.calls)==['create_group_buy_order','create_purchase_quote','get_deal_detail','pay_mock_order','query_coupon']
+
+
+def test_first_explicit_id_waits_for_backend_verification_without_becoming_known_fact(repository):
+    """模型重复把首次明确ID放进限制时，继续真实详情核验；不能先把该ID写成已知对象。"""
+    from tests.test_purchase_workflow import PurchaseTools
+    query='购买 '+DEAL_ID+' 2份';start=query.index(DEAL_ID)
+    candidate=dict(field='deal_id',value=DEAL_ID,operation='set',scope='current_run',raw=DEAL_ID,
+        start=start,end=start+len(DEAL_ID),confidence=1.)
+    case=engine_case(repository,'group_buy_order',output('purchase',purpose_evidence='购买',
+        slots={'dealId':DEAL_ID,'quantity':2},candidates=[candidate]))
+    class CompletePurchaseTools(PurchaseTools):
+        """保持完整合法工具Schema，使测试只检验上下文边界，不因旧替身缺字段失败。"""
+        async def invoke(self,name,payload,request,task_id,action_version=1):
+            """补齐报价必需金额字段，仍由真实状态机核验输出。"""
+            value=await super().invoke(name,payload,request,task_id,action_version)
+            if name=='create_purchase_quote':value.update(subtotalCents=11300,discountCents=0)
+            return value
+    case[0].tools=CompletePurchaseTools()
+    events=run(case,query)
+    assert events[-1]['kind']=='confirmation_required','首次明确ID应先由详情工具核验而非被当作限制歧义'
+    assert [row[0] for row in case[0].tools.calls]==['get_deal_detail','create_purchase_quote']
+    rows=case[2].load_snapshot(case[1]).constraints
+    assert not any(row.get('field')=='deal_id' and row.get('status')=='active' for row in rows)
+
+
+def test_unverified_candidate_cannot_bypass_explicit_slot_or_replace_known_object(repository):
+    """只有首次原文ID与已校验槽位相同才可延后查证；孤立ID限制仍追问且零工具。"""
+    query='购买 '+DEAL_ID+' 2份';start=query.index(DEAL_ID)
+    candidate=dict(field='deal_id',value=DEAL_ID,operation='set',scope='current_run',raw=DEAL_ID,
+        start=start,end=start+len(DEAL_ID),confidence=1.)
+    case=engine_case(repository,'group_buy_order',output('purchase',purpose_evidence='购买',candidates=[candidate]))
+    events=run(case,query)
+    assert events[-1]['kind']=='input_required' and case[4].calls==[]
+
+
+def test_explicit_quantity_slot_is_retained_even_when_model_omits_extra_candidates(repository):
+    """已校验购买份数也是已知限制；模型仅返回槽位时仍须留下原句、真实来源和事实ID供后续纠正。"""
+    from tests.test_purchase_workflow import PurchaseTools
+    query='购买 '+DEAL_ID+' 2份'
+    case=engine_case(repository,'group_buy_order',output('purchase',purpose_evidence='购买',slots={'dealId':DEAL_ID,'quantity':2}))
+    class CompleteTools(PurchaseTools):
+        """完整合成报价保持Schema有效，本例只判断限制持久化，不能当在线模型证据。"""
+        async def invoke(self,name,payload,request,task_id,action_version=1):
+            """调用原购买替身并补齐报价金额字段。"""
+            value=await super().invoke(name,payload,request,task_id,action_version)
+            if name=='create_purchase_quote':value.update(subtotalCents=11300,discountCents=0)
+            return value
+    case[0].tools=CompleteTools()
+    assert run(case,query)[-1]['kind']=='confirmation_required'
+    facts=[row for row in case[2].load_snapshot(case[1]).constraints if row.get('field')=='quantity' and row.get('status')=='active']
+    assert len(facts)==1,'已校验的购买数量不能因为模型省略候选而从上下文丢失'
+    assert facts[0]['value']==2 and facts[0]['source_refs']==['source-1:0'] and facts[0]['source_text']==query
+    # 已有唯一数量事实时，完整明确的份数修订无需让模型重猜目的、ID或旧fact_id。
+    calls=len(case[5].calls)
+    changed=run(case,'数量改为1份',2)
+    assert changed[-1]['kind']=='confirmation_required','明确数量修订必须重报价，不能遗失原购买对象'
+    assert len(case[5].calls)==calls,'明确同任务份数修订不应重新请求类内解释模型'
+    current=case[2].load_snapshot(case[1]).constraints
+    assert len([row for row in current if row.get('field')=='quantity' and row.get('status')=='active' and row.get('value')==1])==1
+    assert any(row.get('fact_id')==facts[0]['fact_id'] and row.get('status')=='superseded' for row in current)
+
+
+@pytest.mark.parametrize('query,changes,facts',[
+    ('数量改为2人',{},1),('数量改为101份',{},1),('数量改为0份',{},1),('数量改为-1份',{},1),
+    ('数量改为2份，另外支付',{},1),('数量改为2份',{'intent':'composite'},1),
+    ('数量改为2份',{'phase':'initial'},1),('数量改为2份',{'contextPurpose':'pay'},1),
+    ('数量改为2份',{},0),('数量改为2份',{},2),('数量改为2份',{'slots':{'quantity':3}},1)])
+def test_explicit_quantity_correction_requires_one_matching_active_purchase(query,changes,facts):
+    """完整文案、合法份数、当前购买确认点和唯一原事实缺一不可，不能把新目标或人数当修订。"""
+    from types import SimpleNamespace
+    state=dict(intent='group_buy_order',contextPurpose='purchase',phase='confirmation',slots={'quantity':1},**{})
+    state.update(changes)
+    rows=[dict(field='quantity',status='active',scope='current_run',goal_ref=None,value=1,fact_id='fact-'+str(i)) for i in range(facts)]
+    session=SimpleNamespace(facts=lambda intent:{'constraints':rows})
+    assert RunEngine._explicit_quantity_correction(state,query,session) is None
 
 
 def test_purpose_clarification_preserves_reason_wait_and_can_resume(repository):
