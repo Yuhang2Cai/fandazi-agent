@@ -1,0 +1,251 @@
+{
+  "task": "TL-00",
+  "spec_version": "ag03-task-lifecycle-r2",
+  "agent_acceptance_tree": "83885ccad0bcb6854b02dc49af9c782a43dece99",
+  "phone_acceptance_tree": "d09e5ea4f3f0f18d0ea3181973a5db7a3a197ae9",
+  "agent_master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+  "phone_master": "0b057716667b183677682e225153b8c513df1ca5",
+  "source_hashes": {
+    "tests/task_lifecycle_harness.py": "a0822afacd1a78a0fbca25c23c4fadad023ebb494ffb251b1aa1c97c881c3720",
+    "tests/test_task_lifecycle_fixture_contract.py": "f45f2d49a835d99dc196ce2fb3e36ef86c0a9100191259c733b0dbd31e79a8c4",
+    "tests/fixtures/task-lifecycle/scenarios.yaml": "64701aca2064c768f4f12f22315bc75e83984d65fbc8e5d93138a1834044326e",
+    "tests/fixtures/task-lifecycle/intent13_matrix.yaml": "e6bbf9132a6a8b08b14211707b78ad3e9a4c87888e13c74516c41abef134461a",
+    "tests/fixtures/task-lifecycle/manifest.json": "e34d2bdecb3e4b6fc29094d5cc0f0c73168fbfdf256b0ca61ba06b0490c1af0e",
+    "docs/superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md": "301f8219ecf7500e33a3e724c8dc24ee0060c7f80fe01339cf5501857ad226e2",
+    "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md": "a89fdf94775f3bb895ff7261215b7588e48e740a8f3e33c4108c230f7b382029",
+    "docs/TODO.md": "75881288ab04124c660a830cc6eb56547c80456973008b6c15c2d81ac58027cc"
+  },
+  "commands": [
+    {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-0.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-1.log"
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-2.log"
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "0b057716667b183677682e225153b8c513df1ca5"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-3.log"
+    },
+    {
+      "args": [
+        "git",
+        "add",
+        "--",
+        "backend/src/test/resources/task-lifecycle/scenarios.yaml",
+        "backend/src/test/resources/task-lifecycle/intent13_matrix.yaml",
+        "backend/src/test/resources/task-lifecycle/manifest.json"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-4.log"
+    },
+    {
+      "args": [
+        "git",
+        "write-tree"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-5.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--check",
+        "0b057716667b183677682e225153b8c513df1ca5",
+        "d09e5ea4f3f0f18d0ea3181973a5db7a3a197ae9"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-6.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "0b057716667b183677682e225153b8c513df1ca5",
+        "d09e5ea4f3f0f18d0ea3181973a5db7a3a197ae9"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-7.log"
+    },
+    {
+      "args": [
+        "git",
+        "archive",
+        "--format=zip",
+        "--output=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\phone-tl00-r2.zip",
+        "d09e5ea4f3f0f18d0ea3181973a5db7a3a197ae9"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-8.log"
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-9.log"
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "2bf112ca3cfebfed34b97ce6ef10a2f3b24a07d8"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-10.log"
+    },
+    {
+      "args": [
+        "git",
+        "add",
+        "--",
+        "tests/task_lifecycle_harness.py",
+        "tests/test_task_lifecycle_fixture_contract.py",
+        "tests/fixtures/task-lifecycle/scenarios.yaml",
+        "tests/fixtures/task-lifecycle/intent13_matrix.yaml",
+        "tests/fixtures/task-lifecycle/manifest.json",
+        "docs/superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md",
+        "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+        "docs/TODO.md"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-11.log"
+    },
+    {
+      "args": [
+        "git",
+        "write-tree"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-12.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--check",
+        "2bf112ca3cfebfed34b97ce6ef10a2f3b24a07d8",
+        "83885ccad0bcb6854b02dc49af9c782a43dece99"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-13.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "2bf112ca3cfebfed34b97ce6ef10a2f3b24a07d8",
+        "83885ccad0bcb6854b02dc49af9c782a43dece99"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-14.log"
+    },
+    {
+      "args": [
+        "git",
+        "archive",
+        "--format=zip",
+        "--output=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\agent-tl00-r2.zip",
+        "83885ccad0bcb6854b02dc49af9c782a43dece99"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\command-15.log"
+    },
+    {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_task_lifecycle_fixture_contract.py",
+        "-q",
+        "--tb=short",
+        "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\pytest-isolated-r1"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-agent-tl00-r2-snapshot",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\isolated-fixture.log"
+    },
+    {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "conversation",
+        "intent",
+        "dag",
+        "service",
+        "evaluation",
+        "tests/task_lifecycle_harness.py"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-agent-tl00-r2-snapshot",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\isolated-compile.log"
+    },
+    {
+      "args": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-q",
+        "-DskipTests",
+        "package"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-phone-tl00-r2-snapshot\\backend",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl00\\isolated-spring-package.log"
+    }
+  ],
+  "fixture_tests_passed": 38,
+  "cross_repo_baseline_passed": 34,
+  "agent_compile_exit": 0,
+  "spring_package_exit": 0,
+  "functional_scenarios_run": 0,
+  "final_document_updates": "验收退出冻结后仅新增报告/清单及进度，源代码/金标/规格哈希不变"
+}
