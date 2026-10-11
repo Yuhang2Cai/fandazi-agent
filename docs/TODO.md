@@ -4,7 +4,7 @@
 
 当前已有意图路由、业务工具、DAG 执行、运行状态持久化、补槽与确认、聊天 SSE、登录鉴权和部分长期偏好能力。以下任务用于补齐能力和交付证据，不表示这些基础需要重建。优先级是建议顺序，列入清单不等于已授权实施或已确认上线范围。
 
-**当前安排（2026-10-12 01:29）：AG 01/AG 02已完成本轮交付并合入双仓master。AG 03已开始方案阶段：基于Agent `58a3314`、Phone `0b05771`完成技术方案、TL-00至TL-11任务拆解和20个固定验收场景；功能开发、模型/真实链路/UI/性能验收均未开始。** [AG03方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md) · [任务拆解](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md) · [文档核查](verification/ag03-task-lifecycle/2026-10-12-planning-review.md)。
+**当前安排（2026-10-12，r2复核）：AG 01/AG 02已完成本轮交付并合入双仓master。AG 03已开始方案阶段：基于Agent `58a3314`、Phone `0b05771`完成技术方案、TL-00至TL-11任务拆解和26个固定验收场景（r2复核补充6项）；功能开发、模型/真实链路/UI/性能验收均未开始。** [AG03方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md) · [任务拆解](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md) · [二次复核](verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 近期任务
 
@@ -33,13 +33,13 @@
 ### AG 03 多轮任务切换与恢复
 
 - [ ] 在现有补槽、确认和运行恢复基础上完善任务生命周期。
-- 最新检查点（2026-10-12 01:29）：方案和任务拆解已完成，状态为方案阶段；TL-00至TL-11及全部功能/性能验收均未执行。
+- 最新检查点（2026-10-12，r2复核）：方案和任务拆解已复核为r2，状态仍为方案阶段；TL-00至TL-11及全部功能/性能验收均未执行。
 - 优先级与状态：P1，前置AG01/AG02已合入；基于最新双仓master编制，Agent方案分支`codex/ag03-task-lifecycle`，本轮未修改master或Phone代码。
-- 已明确规则：继续/修订保留原task/run；明确插入时原任务暂停、新任务独立；歧义只问一个目标问题；取消只结束未执行流程，不能撤销已提交业务；恢复核对停点/资格并重新准备和确认。最多一个前台、五个暂停任务，不自动淘汰或恢复执行。
-- 必须保留：各任务的对象、限制、纠正和未完成事项按task/run/goal隔离；旧确认失效、跨用户/epoch拒绝、结果不明写入先核查，不能重复写入。
+- 已明确规则：继续保留task，在途run沿用、推荐结束后跟进新建run；明确插入时原任务暂停、新任务独立；歧义只问一个目标问题；取消只结束未执行流程，不能撤销已提交业务；恢复核对停点/资格并重新准备和确认。最多一个前台、五个暂停任务；只有明确登记返回指令才在查询完成后恢复焦点/展示停点，不自动执行业务。
+- 必须保留：各任务的对象、限制、纠正和未完成事项按task/run/goal隔离；只撤销受影响任务的确认，普通有效确认不误撤销；跨用户/epoch拒绝、结果不明写入先核查，不能重复写入。
 - 实施顺序：TL-00冻结 → TL-01协议 → TL-02目录 → TL-03控制命令 → TL-04工具/确认栅栏 → TL-05检查点恢复 → TL-06输入归属 → TL-07 Android → TL-08并发故障 → TL-09真实模型/链路 → TL-10性能/UI → TL-11交付。涉及新UI的XML开发前需确认对应Figma。
-- 完成标准：20个冻结场景、十三类×六规则组件、真实模型/两库/服务/最新APK、并发崩溃和性能均按稳定步骤亲跑；每步先有报告再勾选，最终精确源码构建和提交、共享回写闭合，合入前另询问本次授权。
-- 依据：[AG03技术方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md)、[AG03实施计划](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md)、[方案核查报告](verification/ag03-task-lifecycle/2026-10-12-planning-review.md)。AG04自动重规划、生产启用/留存、ASR与核销不纳入本轮。
+- 完成标准：26个冻结场景、十三类×六规则组件、真实模型/两库/服务/最新APK、并发崩溃和性能均按稳定步骤亲跑；每步先有报告再勾选，最终精确源码构建和提交、共享回写闭合，合入前另询问本次授权。
+- 依据：[AG03技术方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md)、[AG03实施计划](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md)、[r1核查报告](verification/ag03-task-lifecycle/2026-10-12-planning-review.md)、[r2二次复核](verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。AG04自动重规划、生产启用/留存、ASR与核销不纳入本轮。
 
 ### AG 04 目标完成检查与部分失败恢复
 
