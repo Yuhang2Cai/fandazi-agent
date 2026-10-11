@@ -37,3 +37,7 @@ HTTP故障测试实际返回503，但明确Agent边界替身已保存同commandI
 - 性能：未测，TL-10按固定条件运行；本报告不称性能达标。
 
 私有证据根`C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master/.runtime/ag03-task-lifecycle/tl03`；第二候选`isolated-r2-python.log`、`isolated-r2-h2.log`、`isolated-r2-mysql.log`、`isolated-r2-compile.log`、`isolated-r2-spring-package.log`。真实MySQL仅本任务13326/schema fandazi_ag03_r2，凭证未入Git/命令行/报告；共享8080/8091及其他数据库不改。未构建APK，无本轮APK清理项。下一步TL-04，合入master前另问。
+
+## 精确提交闭合
+
+Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`；Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。后续只回写验收状态/提交号，构建源码不变。

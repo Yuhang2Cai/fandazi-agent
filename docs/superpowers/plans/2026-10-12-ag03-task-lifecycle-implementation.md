@@ -8,15 +8,15 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
-TL-03开发检查点：持久命令/回执/提交、安全退出、普通轮次单执行租约、完成补交及事件补读已实现；H2定向控制/HTTP21项和TL-02回归18项自测通过，ACK已保存而HTTP503的只读对账通过。已保留代次复核/事件尾缺口指定红测及修复记录；首轮隔离91/49/37及构建通过后，自审补充完成状态与停点一致性红测并修复；正在冻结第二候选，TL-03尚未验收提交，以下步骤不勾选。Agent控制边界仍为明确HTTP替身，真实Agent/模型/UI/性能尚未运行。
+TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04执行中。
 
 ## 当前安排与前置记录
 
@@ -29,8 +29,8 @@ TL-03开发检查点：持久命令/回执/提交、安全退出、普通轮次�
 | TL-00 | 双仓基线、场景金标和证据模板冻结 | 已按步骤验收并提交 | 方案审阅及实施指令 |
 | TL-01 | 2.2协议和新工具传输契约 | 已按步骤验收并提交 | TL-00 |
 | TL-02 | Spring任务目录、版本与私有查询 | 已按步骤验收并提交 | TL-01 |
-| TL-03 | Spring持久控制命令和焦点交接 | 执行中 | TL-02 |
-| TL-04 | 工具栅栏、确认撤销及权威执行回读 | 未执行 | TL-03 |
+| TL-03 | Spring持久控制命令和焦点交接 | 已按步骤验收并提交 | TL-02 |
+| TL-04 | 工具栅栏、确认撤销及权威执行回读 | 执行中 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 未执行 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 未执行 | TL-05 |
 | TL-07 | Android任务入口、历史及新确认展示 | 未执行 | TL-06、相关Figma确认 |
@@ -144,11 +144,11 @@ def test_old_protocol_does_not_accept_control_fields(contracts, legacy_request):
 
 **文件：** 命令/控制/重对账/outbox五类及第二迁移；测试`AgentTaskControlTest.java`、`AgentTaskCommandHttpTest.java`。Agent控制在本步用明确替身测试接口，真实跨服务留待TL-05/TL-08，功能不得部署启用。
 
-- [ ] TL-03.1：先覆盖S01/S06/S07/S10：目标版本错409不改焦点，同requestId同正文只一次推进，异文409，取消后台不动前台资格（S22），普通受理不同于控制预备（S25）；建立指定版本/状态红测。
-- [ ] TL-03.2：实现控制预检/预备/回执/提交/安全退出，按规格7.2限定重试与needs_attention；同时实现admitTurn/complete及持久单执行租约。只更改受影响task，普通确认不撤销自身grant；完成投影与outbox原子提交，不持锁等待模型/HTTP。
-- [ ] TL-03.3：运行`mvn -q -Dtest=AgentTaskControlTest,AgentTaskCommandHttpTest test`，注入回执丢失/重复/伪造/旧版本、安全退出与迟到ack（S23）、普通轮次完成补交（S25），唯一结果可回读；租约和重试到期不产生业务执行。
-- [ ] TL-03.4：冻结快照定向验收及package，验证控制本身无准备/业务写工具；记录每个prepared/ack/commit版本和原停点。
-- [ ] TL-03.5：精确提交命令状态机、测试和报告；只标组件控制通过，真实跨库对账仍待后续步骤。
+- [x] TL-03.1：先覆盖S01/S06/S07/S10：目标版本错409不改焦点，同requestId同正文只一次推进，异文409，取消后台不动前台资格（S22），普通受理不同于控制预备（S25）；建立指定版本/状态红测。
+- [x] TL-03.2：实现控制预检/预备/回执/提交/安全退出，按规格7.2限定重试与needs_attention；同时实现admitTurn/complete及持久单执行租约。只更改受影响task，普通确认不撤销自身grant；完成投影与outbox原子提交，不持锁等待模型/HTTP。
+- [x] TL-03.3：运行`mvn -q -Dtest=AgentTaskControlTest,AgentTaskCommandHttpTest test`，注入回执丢失/重复/伪造/旧版本、安全退出与迟到ack（S23）、普通轮次完成补交（S25），唯一结果可回读；租约和重试到期不产生业务执行。
+- [x] TL-03.4：冻结快照定向验收及package，验证控制本身无准备/业务写工具；记录每个prepared/ack/commit版本和原停点。
+- [x] TL-03.5：精确提交命令状态机、测试和报告；只标组件控制通过，真实跨库对账仍待后续步骤。
 
 ```java
 @Test void repeatedCommandDoesNotAdvanceVersionTwice() {
