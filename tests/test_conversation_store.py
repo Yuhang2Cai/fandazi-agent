@@ -26,7 +26,10 @@ def repository():
     values=dotenv_values(configured)
     engine=create_engine(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),pool_pre_ping=True)
     # Docker 后端磁盘同步故障时允许同任务 Windows 原生实例；仍禁止连接其他主机/端口。
-    assert engine.url.host=='127.0.0.1' and engine.url.port in {13315,13316}, "本验收仅允许本任务两个隔离端口"
+    # AG03复用原AG02短事务回归时使用其独占原生13326；须额外提供该任务私有配置，不能借新端口访问线上。
+    allowed_ports={13315,13316}
+    if os.getenv('AG03_TASK_MYSQL_CONFIG'):allowed_ports.add(13326)
+    assert engine.url.host=='127.0.0.1' and engine.url.port in allowed_ports, "本验收仅允许明确任务的隔离端口"
     assert engine.dialect.name=="mysql"
     with engine.connect() as connection:
         assert str(connection.execute(text("SELECT VERSION()")).scalar()).startswith("8.")

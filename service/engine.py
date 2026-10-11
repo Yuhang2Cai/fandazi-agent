@@ -23,7 +23,7 @@ class RunEngine:
     """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
 
     def __init__(self, classifier, extractor, tools, store, planner=None, memory=None, conversation_store=None,context_resolver=None,
-                 context_settings=None,intent_policy=None,context_model_resolver=None):
+                 context_settings=None,intent_policy=None,context_model_resolver=None,task_runtime=None):
         """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
         self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
         # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
@@ -42,6 +42,8 @@ class RunEngine:
             raise ValueError('上下文执行需要可信账本和完整工具策略')
         self.context_settings=copy.deepcopy(context_settings);self.intent_policy=intent_policy
         self.contracts = Contracts()
+        # 2.2只经显式装配的持久任务协调器；旧2.0/2.1不使用新认领或检查点表。
+        self.task_runtime=task_runtime
         # 正在执行/等待锁的协程持有强引用；任务离开后可回收锁，避免按历史 runId 永久增长。
         self.locks = WeakValueDictionary()
         # 同进程会话采集按短数据库段串行，避免并行DAG节点同时分配同一轮内序号。
@@ -52,8 +54,8 @@ class RunEngine:
         """先固定私有检查点再落库；终态可由调用者将公开停点与答复/闭合一并原子追加。"""
         # 只有明确无写入不明的取消进入此标记；终态包装器会在发送前同事务保存全部事实。
         if state.get('_contextAtomicCancel'):return
-        snapshot = copy.deepcopy(state)
-        await asyncio.to_thread(self.store.save, snapshot)
+        if self.task_runtime is not None and self.task_runtime.active():await self.task_runtime.save(state)
+        else:await asyncio.to_thread(self.store.save,copy.deepcopy(state))
         if record_pending and self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_pending
             # 私有检查点先成功保存，再投影公开停点；会话记录故障不抹掉已有写入不明检查点。
@@ -62,13 +64,14 @@ class RunEngine:
     @staticmethod
     def _bind_conversation_source(state,request):
         """仅绑定 2.1 已校验来源；2.0 不猜 epoch、输入顺序或自动获得列表绑定能力。"""
-        if request.schema_version=="2.1" and request.context.get("conversationSource"):
+        if request.schema_version in {"2.1","2.2"} and request.context.get("conversationSource"):
             state["conversationSource"]=copy.deepcopy(request.context["conversationSource"])
             state["conversationTraceId"]=request.trace_id
             state["contextPolicyVersion"]="context-intent13-r1"
 
     async def _record_context(self,state,kind,body):
         """单条事件复用批量CAS路径；返回已提交来源引用，工具调用定位保持原协议。"""
+        if self.task_runtime is not None and self.task_runtime.active():await self.task_runtime.guard()
         return await self._record_context_batch(state,((kind,body),))
 
     async def _record_context_batch(self,state,items,*,checkpoint=None):
@@ -147,6 +150,9 @@ class RunEngine:
 
     async def authorize(self, request):
         """复核归属及协议后返回同一检查点；拒绝跨用户/会话或版本冲突，避免检查后另读未鉴权状态。"""
+        if request.schema_version=='2.2' and (self.task_runtime is None or not self.task_runtime.active()):
+            if self.task_runtime is None:raise HTTPException(503,'任务生命周期执行链路尚未装配')
+            await self.task_runtime.admit(request)
         state = await asyncio.to_thread(self.store.load, request.run_id)
         if state and (state["userId"] != request.user_id or state["sessionId"] != request.session_id):
             raise HTTPException(403, "任务不属于当前会话")
@@ -159,6 +165,13 @@ class RunEngine:
         return state
 
     async def execute(self, request, emit):
+        """按已协商协议执行；2.2委托持久协调器，不落入旧版取消/填槽流程兜底。"""
+        if request.schema_version=='2.2':
+            if self.task_runtime is None:raise HTTPException(503,'任务生命周期执行链路尚未装配')
+            return await self.task_runtime.execute(self,request,emit)
+        return await self._execute_workflow(request,emit)
+
+    async def _execute_workflow(self, request, emit):
         """执行一轮并保存暂停或终态；同一任务串行处理，不能重复提交等待中的写操作。"""
         lock = self.locks.setdefault(request.run_id, asyncio.Lock())
         async with lock:
@@ -172,7 +185,7 @@ class RunEngine:
             context_identity=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id)
             self._bind_conversation_source(context_identity,request)
             deferred_events=[]
-            atomic_cancel=(state is not None and state.get('status') in {'waiting_input','waiting_confirmation'}
+            atomic_cancel=(request.schema_version!='2.2' and state is not None and state.get('status') in {'waiting_input','waiting_confirmation'}
                 and not state.get('inFlightWrite') and request.query.strip() in {'取消','取消操作','取消退款','取消投诉'}
                 and context_identity.get('conversationSource') and self.conversation_store is not None
                 and getattr(self.store,'engine',None) is self.conversation_store.engine)
@@ -202,7 +215,7 @@ class RunEngine:
                     from conversation.models import ConversationScope
                     from conversation.session import ContextSession,ContextUnavailable
                     source=context_identity.get('conversationSource')
-                    if request.schema_version!='2.1' or not source or context_identity.get('contextFault'):
+                    if request.schema_version not in {'2.1','2.2'} or not source or context_identity.get('contextFault'):
                         raise ContextUnavailable('本轮可信来源未就绪，请重新选择对象')
                     scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
                     snapshot=self.conversation_store.load_snapshot(scope)
@@ -262,9 +275,11 @@ class RunEngine:
                         **({'context_supplier':context_supplier} if self.context_settings is not None else {}))
                     await emit("intent_decided", dict(intent=decision.intent))
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
+                    checkpoint_version=state.get('checkpointVersion',0) if state is not None else 0
                     state = dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id,
                                  intent=decision.intent, intentSchemaVersion="2.0", contextProtocolVersion=request.schema_version,
                                  phase="initial", slots={}, status="running")
+                    if request.schema_version=='2.2':state['checkpointVersion']=checkpoint_version
                     self._bind_conversation_source(state,request)
                     # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
                     # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
@@ -296,11 +311,11 @@ class RunEngine:
                     raise ToolFailure("CONFLICT", "这个任务已结束，请发起新请求")
 
                 # 用户取消仅改变任务状态；不调用退款、投诉、支付等写工具。
-                if request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
+                if request.schema_version!='2.2' and request.query.strip() in {"取消", "取消操作", "取消退款", "取消投诉"}:
                     await self._finish(state, emit, "已取消本次操作", "cancelled")
                     return
                 # 暂停的退款先辨别新自由文本；问候结束旧任务，不能被补成原因或继续确认。
-                if await self._interrupt_refund_with_greeting(state, request, emit,
+                if request.schema_version!='2.2' and await self._interrupt_refund_with_greeting(state, request, emit,
                         context_supplier=context_supplier if self.context_settings is not None else None):
                     return
                 if self.context_settings is not None:
@@ -710,6 +725,9 @@ class RunEngine:
     async def _call(self, state, request, emit, name, payload, label, task_id=None,*,context_task_id=None):
         """校验并调用工具；context_task_id只供内部辅助读取关联原DAG目标，凭证不穿透公开事件。"""
         task_id = task_id or name
+        task_runtime=self.task_runtime if self.task_runtime is not None and self.task_runtime.active() else None
+        # 分配动作版本先落库，绝不能先构造旧键发准备HTTP，再在返回后声称已推进版本。
+        version=await task_runtime.action_version(state,task_id,name,payload) if task_runtime is not None else state.get('actionVersion',1)
         # 本轮调用证据必须使用账本实际接受的事件引用；trace/task拼接只是旧审计标识。
         call_ref=None
         if self.context_settings is not None:
@@ -753,19 +771,24 @@ class RunEngine:
         if name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}:
             # 写请求发出前保存进行中标记。进程中断后不能假定未提交，必须先核查后端事实。
             state["inFlightWrite"] = task_id
-            await self.save(state)
+            if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'inflight')
+            else:await self.save(state)
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="running"))
         try:
-            result = await self.tools.invoke(name, payload, request, task_id, state.get("actionVersion", 1))
+            if task_runtime is not None:await task_runtime.guard()
+            result = await self.tools.invoke(name, payload, request, task_id, version)
+            if task_runtime is not None:await task_runtime.guard()
         except ToolFailure as error:
             # 可信后端明确拒绝写入时清除进行中标记；只有响应丢失或结果不确定才保留核查状态。
             # 任务仍进入失败终态，不会因清除此标记而自动重放退款、投诉或支付。
             if not error.uncertain and state.get("inFlightWrite") == task_id:
                 state.pop("inFlightWrite", None)
+            if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'uncertain' if error.uncertain else 'rejected')
             await emit("progress", dict(stepId=task_id, label=label, stepStatus="failed"))
             raise
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="succeeded"))
         state.pop("inFlightWrite", None)
+        if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'committed',result)
         if self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_tool_result
             try:
@@ -803,6 +826,7 @@ class RunEngine:
     async def _pause(self, state, emit, key, question, candidates=()):
         """持久化缺失槽位后结束本轮；不把正常追问伪装成失败或 run_completed。"""
         state.update(phase=key, status="waiting_input")
+        if self.task_runtime is not None and self.task_runtime.active():state['awaitingQuestion']=question
         await self.save(state)
         await emit("input_required", dict(question=question, inputKey=key, candidates=list(candidates)), "waiting_input")
 

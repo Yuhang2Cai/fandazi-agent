@@ -199,6 +199,8 @@ def build_engine():
     from conversation.settings import load_settings
     from conversation.store import ConversationStore
     settings=load_settings()
+    from conversation.task_settings import load_task_settings
+    task_settings=load_task_settings(settings);task_enabled=task_settings['task_lifecycle']['enabled']
     # 只有显式合成采集配置才创建新表；默认关闭时原部署不增加真实用户会话历史。
     conversation_store=ConversationStore(engine) if settings["features"]["collect_events"] else None
     from conversation.resolver import resolve
@@ -209,6 +211,18 @@ def build_engine():
     active=RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
         conversation_store=conversation_store,context_resolver=resolve if settings['features']['deterministic_binding'] else None,
         context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
+    # 默认关闭时不创建新增留存表；已有2.2持久表仍挂载控制/回读，以支持关闭新受理后的安全停点。
+    from sqlalchemy import inspect
+    existing_tasks=inspect(engine).has_table('agent_task_scopes')
+    if task_enabled or existing_tasks:
+        from conversation.task_store import TaskStore
+        from conversation.task_control import TaskRuntime
+        from service.task_authority import TaskAuthorityClient
+        task_ledger=conversation_store or ConversationStore(engine)
+        active.task_controls=TaskStore(store,task_ledger)
+        # 缺AG02语义前置只挂控制历史，不执行2.2业务；完整配置关闭新建时仍可处理已登记任务。
+        if injected and all(settings['features'][key] for key in ('collect_events','deterministic_binding','model_binding')):
+            active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled)
     if settings['features']['model_binding']:
         from conversation.quality import validate_release
         from conversation.synthetic_guard import SyntheticBindingGuard

@@ -20,6 +20,8 @@ TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过�
 
 TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/package退出0，真实MySQL双连接竞争通过。Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`，Agent `f520b30d3251ede17c940692015d003a531e5487`；报告与冻结记录已同步共享。TL-05执行中，尚未勾选。
 
+TL-05开发检查点：持久控制收件箱/退出墓碑、原run检查点保留、原文与许可回读、检查点CAS已实现；真实MySQL Agent定向13项及Spring许可/控制/授权31项通过。指定红测保留控制入口404、检查点旧版本覆盖、2.2误走v1工具、Spring许可回读404。正在接入跨进程唯一认领、模型/工具前后栅栏、完成持久补交与恢复新准备；尚未冻结验收，不勾选TL-05。
+
 ## 当前安排与前置记录
 
 方案基线：Agent master `58a3314973c611e1482612a1863b5f9d8352afe8`；Phone master `0b057716667b183677682e225153b8c513df1ca5`。Agent已从该master新建`codex/ag03-task-lifecycle`，目录`C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master`。Phone本轮只读，实施TL-00时再核对最新master并记录新分支起点。

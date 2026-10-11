@@ -1,0 +1,177 @@
+"""AG03执行协调器：唯一持久认领、每个边界复核、恢复重准备及完成补交。
+
+依赖TaskStore、Spring权威管理客户端和原RunEngine。ContextVar只关联本请求认领，
+业务安全仍以MySQL/Spring栅栏为准，不用进程锁或网络断线判断业务是否提交。
+"""
+import asyncio
+import copy
+import uuid
+from contextvars import ContextVar
+from fastapi import HTTPException
+from conversation.tasks import TaskConflict,TaskFenced,digest
+
+
+# 业务写入已完成节点不可重放；准备/读取可以在新代次重新取当前事实。
+WRITES=frozenset({'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'})
+
+
+def refresh_checkpoint(state,generation):
+    """恢复保留原槽位/图/已提交写，清理旧授权并先推进动作版本，再允许新的准备键。
+
+    不明写不能升版本绕过；已成功run也不能被恢复成running。大结果仍保留AG02原引用，
+    本方法不把私有准备、凭证或完整工具响应复制进任务公开事实。
+    """
+    if state.get('inFlightWrite') or state.get('uncertain'):raise TaskConflict('写入结果尚待核查')
+    if state.get('status') in {'succeeded','cancelled','failed'}:raise TaskConflict('终态run不能恢复')
+    value=copy.deepcopy(state);old_phase=value.get('phase');old_action=value.get('action');summary=value.get('summary',{})
+    value['actionVersion']=value.get('actionVersion',1)+1;value['executionGeneration']=generation;value.pop('taskControlStop',None)
+    # 从已验证图或实际调用记录辨认节点工具，不能用“名字看起来像写”来猜执行事实。
+    node_tools={row['task_id']:row['tool'] for row in value.get('plan',{}).get('tasks',[])};node_tools.update(value.get('taskNodeTools',{}))
+    if any(key not in node_tools for key in value.get('completedTasks',{})):raise TaskConflict('已完成节点缺可信工具归属')
+    completed=copy.deepcopy(value.get('completedTasks',{}))
+    # HTTP结果已保存但DAG外层尚未来得及登记节点时，仍依据实际提交回执恢复已完成写，不能重发。
+    for node,action in value.get('taskActions',{}).items():
+        if action['tool'] in WRITES and action.get('outcome')=='committed' and isinstance(action.get('result'),dict):completed[node]=action['result'];node_tools[node]=action['tool']
+    if value.get('plan'):
+        # 只刷新未完成支路依赖的读取/准备；已提交写节点构成不可跨越的边界，其历史前置节点无需再跑。
+        by_id={row['task_id']:row for row in value['plan']['tasks']};refresh=set()
+        def visit(node):
+            """逆依赖遍历只决定哪些旧读取失效，不修改图/goal归属或生成新工具。"""
+            if node in completed and node_tools.get(node) in WRITES:return
+            if node in refresh:return
+            refresh.add(node)
+            for parent in by_id[node].get('depends_on',[]):visit(parent)
+        for node in by_id:
+            if node not in completed:visit(node)
+        value['completedTasks']={node:result for node,result in completed.items() if node not in refresh or node_tools[node] in WRITES}
+    else:value['completedTasks']={node:result for node,result in completed.items() if node_tools.get(node) in WRITES}
+    from conversation.facts import public_copy
+    value['completedTasks']=public_copy(value['completedTasks'])
+    for key in ('prepared','summary','action','confirmedTasks','contextConfirmedVersion','confirmationDealTitle'):value.pop(key,None)
+    # 输入停点恢复只展示原待填字段；“继续”不能被补进退款原因/投诉正文。
+    if old_phase=='confirmation':
+        value['phase']='initial'
+        if old_action=='pay_mock_order':value['paymentResumeOrderId']=summary['resourceId']
+        elif old_action=='create_group_buy_order':
+            created=next((row['result'] for row in value.get('taskActions',{}).values() if row['tool']=='create_group_buy_order' and row.get('outcome')=='committed' and row.get('result',{}).get('status')=='PENDING_PAYMENT'),None)
+            if created is not None:
+                if value.get('plan'):
+                    pay=next((row for row in value['plan']['tasks'] if row['tool']=='pay_mock_order' and value.get('waitingTaskId') in row.get('depends_on',[])),None)
+                    if pay is not None:value['waitingTaskId']=pay['task_id'];value['paymentResumeOrderId']=created['orderId']
+                else:value['paymentResumeOrderId']=created['orderId']
+        elif not value.get('plan'):
+            done=next((row for row in value.get('taskActions',{}).values() if row['tool']==old_action and row.get('outcome')=='committed' and isinstance(row.get('result'),dict)),None)
+            if done is not None:value['completedActionReceipt']=dict(tool=done['tool'],result=public_copy(done['result']))
+    elif value.get('status')=='waiting_input':value['displayRestoredInput']=True
+    value['freshActionGeneration']=generation
+    return value
+
+
+class TaskRuntime:
+    """把原工作流包在持久许可内；输出先保存/补交Spring，再发布同一事件身份。"""
+    def __init__(self,store,authority,enabled=False):
+        """默认关闭新2.2受理；已有控制仓储独立可用，不跨协议恢复旧快照。"""
+        self.store=store;self.authority=authority;self.enabled=enabled
+        self.current=ContextVar('ag03-turn-'+str(uuid.uuid4()),default=None)
+
+    def active(self):
+        """仅返回当前异步请求可信认领上下文，不向模型或公开事件输出owner。"""
+        return self.current.get()
+
+    async def guard(self):
+        """先读Spring权威、再短事务本地栅栏；任一不符停止后续结果应用/工具。"""
+        ctx=self.active()
+        if ctx is None:return
+        authority=await self.authority.admission(ctx['request']);admission=authority['admission']
+        if admission!=ctx['request'].context['taskAdmission'] or not admission['mayExecuteTools']:raise TaskFenced('权威轮次许可已变化')
+        await asyncio.to_thread(self.store.guard,ctx['fence'],ctx['owner'])
+
+    async def save(self,state):
+        """本请求异步序列化本地保存；数据库CAS继续防跨进程/控制竞争，不持锁调用HTTP。"""
+        ctx=self.active()
+        async with ctx['save_lock']:
+            await self.guard()
+            version=await asyncio.to_thread(self.store.save_checkpoint,ctx['fence'],ctx['owner'],copy.deepcopy(state))
+            state['checkpointVersion']=version
+
+    async def action_version(self,state,node,tool,payload):
+        """动作键分配先持久化；同一逻辑重试沿用原键，新鲜读取/准备换版本后才发HTTP。"""
+        ctx=self.active()
+        async with ctx['action_lock']:
+            await self.guard();actions=state.setdefault('taskActions',{});old=actions.get(node)
+            generation=ctx['fence']['executionGeneration'];fingerprint=digest([tool,payload])
+            if old is not None and old['tool']==tool and old['fingerprint']==fingerprint and (old['generation']==generation or tool in WRITES):return old['version']
+            if old is not None and tool in WRITES and old.get('outcome') in {'inflight','uncertain','committed'}:raise TaskConflict('原写动作须保持原执行键并核查')
+            version=max(state.get('actionVersion',1),(old['version']+1) if old else 1)
+            actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
+            state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
+            await self.save(state);return version
+
+    async def action_outcome(self,state,node,outcome,result=None):
+        """保存已发送/已提交/不明结果，控制ACK读取同一私有检查点；不以HTTP次数计算业务数。"""
+        if node in state.get('taskActions',{}):state['taskActions'][node]['outcome']=outcome
+        # 仅写入回执需要在DAG外层节点保存前留原事实；大读取结果继续沿AG02原引用/检查点，不重复堆入动作账本。
+        if result is not None and state['taskActions'][node]['tool'] in WRITES:state['taskActions'][node]['result']=copy.deepcopy(result)
+        await self.save(state)
+
+    async def _submit(self,request,completion,emit):
+        """只补交首次完整结果，成功后发布原eventId/sequence，网络失败不重跑模型或工具。"""
+        await self.authority.complete(request,completion)
+        await asyncio.to_thread(self.store.mark_submitted,completion['fence'],completion)
+        for event in completion['result']['events']:
+            await emit(event['eventType'],event['payload'],event['status'],plan_id=event.get('planId'),task_event=event)
+
+    async def execute(self,engine,request,emit):
+        """权威回读→唯一认领→检查点恢复→工作流→持久完成→补交→公开投影，均禁止隐式降级。"""
+        accepted=request._task_claim or await self.admit(request)
+        # 入口认领只消费一次；同Python请求对象再次调用也必须回读持久完成/占用状态。
+        request._task_claim=None
+        if accepted['disposition']=='completed':return await self._submit(request,accepted['completion'],emit)
+        fence=request.context['taskAdmission']['fence'];ctx=dict(request=request,fence=fence,owner=accepted['owner'],save_lock=asyncio.Lock(),action_lock=asyncio.Lock())
+        token=self.current.set(ctx);events=[]
+        async def collect(kind,payload,status='running',plan_id=None,**unused):
+            """模型结果应用前复核；暂存完整有效事件，旧代次不发布确认或有效任务投影。"""
+            await self.guard()
+            from service.streaming import make_event
+            events.append(make_event(request,engine.contracts,len(events),kind,payload,status,plan_id))
+        try:
+            state=await asyncio.to_thread(engine.store.load,request.run_id)
+            if state is not None:engine._bind_conversation_source(state,request)
+            if state is not None and state.get('taskControlStop'):
+                state=refresh_checkpoint(state,fence['executionGeneration']);await self.save(state)
+            if state is not None and state.pop('displayRestoredInput',False):
+                # 控制恢复只展示原字段和问题，不把恢复文案当作业务字段答案。
+                await collect('run_started',{});await engine._pause(state,collect,state['phase'],state.get('awaitingQuestion','请补充原任务待填信息'))
+            elif state is not None and state.get('completedActionReceipt'):
+                # 已提交写回执先于最终文字落库的崩溃，只补完成展示，不再发原写请求。
+                await collect('run_started',{});receipt=state.pop('completedActionReceipt')
+                message={'request_refund':'退款申请已提交，请查看实际处理状态。','submit_complaint':'投诉已提交，等待客服处理。','pay_mock_order':'原订单模拟支付已完成。'}[receipt['tool']]
+                await engine._finish(state,collect,message)
+            elif state is not None and state.get('paymentResumeOrderId'):
+                await collect('run_started',{});version=await self.action_version(state,'internal-payment','internal_reprepare_payment',{'orderId':state['paymentResumeOrderId']})
+                prepared=await self.authority.reprepare_payment(request,state['paymentResumeOrderId'],version);await self.guard()
+                state['prepared']=dict(orderId=state.pop('paymentResumeOrderId'),confirmationGrantId=prepared['grant']['confirmationGrantId'],confirmationExpiresAt=prepared['grant']['expiresAt'],paymentConfirmationGrantId=prepared['grant']['confirmationGrantId'])
+                # 复合图支付恢复同样仅展示原订单的新确认；图中已提交写节点保留，不能再次建单。
+                if state.get('plan'):
+                    waiting=next(row for row in state['plan']['tasks'] if row['task_id']==state['waitingTaskId'])
+                    source=next(row for row in state['plan']['tasks'] if row['task_id'] in waiting['depends_on'] and row['tool']=='create_group_buy_order')
+                    state['completedTasks'][source['task_id']].update(paymentConfirmationGrantId=prepared['grant']['confirmationGrantId'],paymentConfirmationExpiresAt=prepared['grant']['expiresAt'])
+                await engine._confirm(state,collect,'pay_mock_order',prepared['summary'])
+            else:await engine._execute_workflow(request,collect)
+            await self.guard();state=await asyncio.to_thread(engine.store.load,request.run_id)
+            if not events or events[-1]['eventType'] not in {'run_completed','error','input_required','confirmation_required'}:raise TaskConflict('轮次缺完整停点结果')
+            result=dict(schemaVersion='2.2',runId=request.run_id,traceId=request.trace_id,status=events[-1]['status'],intent=state.get('intent') or 'out_of_scope',events=events)
+            if result['status']=='failed':result['error']=events[-1]['payload']
+            completion=dict(schemaVersion='2.2',turnId=fence['turnId'],fence=fence,sourceMessageId=request.context['taskAdmission']['sourceMessageId'],result=result)
+            await asyncio.to_thread(self.store.complete,fence,ctx['owner'],completion)
+            await self._submit(request,completion,emit)
+        finally:self.current.reset(token)
+
+    async def admit(self,request):
+        """在发送NDJSON响应头前完成持久认领，重复在途返回409；原完成结果仍可补交。"""
+        if not self.enabled and not await asyncio.to_thread(self.store.known_task,request.context['taskAdmission']['fence']):raise HTTPException(503,'任务生命周期执行链路尚未启用')
+        authority=await self.authority.admission(request)
+        try:accepted=await asyncio.to_thread(self.store.claim,request,authority)
+        except TaskConflict as error:raise HTTPException(409,'轮次来源或当前许可冲突') from error
+        if accepted['disposition']=='processing':raise HTTPException(409,'原轮次正在执行或等待核查')
+        request._task_claim=accepted;return accepted

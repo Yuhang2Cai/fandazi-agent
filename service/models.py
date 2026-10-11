@@ -2,7 +2,7 @@
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field,PrivateAttr
 
 
 class RunRequest(BaseModel):
@@ -17,6 +17,8 @@ class RunRequest(BaseModel):
     run_id: str = Field(alias="runId", min_length=1)
     query: str = Field(min_length=1, max_length=4000)
     context: dict[str, Any]
+    # 仅保存本次入口已完成的持久认领引用；不进入JSON、模型、公开事件或客户端可设置字段。
+    _task_claim:Any=PrivateAttr(default=None)
 
 
 class ToolFailure(RuntimeError):

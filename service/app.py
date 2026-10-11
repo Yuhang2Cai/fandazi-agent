@@ -76,6 +76,9 @@ def create_app(engine=None, internal_secret=None):
     app.state.engine = engine
     from memory.routes import memory_router
     app.include_router(memory_router(ensure_engine, internal_secret))
+    # 控制与普通执行分离；即使停止新建任务，已有控制回执仍可持久回读。
+    from service.task_controls import task_control_router
+    app.include_router(task_control_router(ensure_engine,internal_secret))
 
     @app.get("/internal/v2/health")
     async def health():
@@ -95,11 +98,10 @@ def create_app(engine=None, internal_secret=None):
             raise HTTPException(422, "请求结构不符合所选版本契约") from error
         if claims["sub"] != request.user_id:
             raise HTTPException(403, "内部身份与请求不一致")
-        # TL-01只交付结构；任务许可检查尚未装配时必须拒绝，不能落入旧工作流或工具入口。
-        # TL-05接入持久收件箱/执行栅栏后替换此门禁；旧2.0/2.1行为保持原样。
-        if request.schema_version == "2.2":
-            raise HTTPException(503, "任务生命周期执行链路尚未启用")
+        # 2.2由RunEngine权威回读及持久认领，未装配/默认关闭仍明确503，不能降级旧工作流。
         active_engine = await ensure_engine()
+        if request.schema_version=='2.2' and getattr(active_engine,'task_runtime',None) is None:
+            raise HTTPException(503,'任务生命周期执行链路尚未启用')
         await active_engine.authorize(request)
         queue = asyncio.Queue()
         stream = EventStream(request, contracts, queue)

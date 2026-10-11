@@ -1,0 +1,231 @@
+"""AG03 MySQL任务仓储：持久认领、检查点CAS、控制收件箱与完成补交。
+
+依赖MySqlRunStore及同引擎ConversationStore；短事务只做本地校验和写库，禁止HTTP/
+模型等待。生产不使用SQLite或内存兜底，进程租约到期只供核查，不能重跑未知执行。
+"""
+import copy
+import uuid
+from datetime import datetime,timezone,timedelta
+from sqlalchemy import Table,Column,MetaData,String,Integer,JSON,DateTime,Boolean,select,update
+from sqlalchemy.dialects.mysql import insert
+from conversation.models import ConversationScope,ConversationEvent
+from conversation.tasks import TaskFence,ControlAck,TaskConflict,TaskFenced,digest
+from service.contracts import Contracts
+
+
+def now():
+    """数据库统一UTC；不通过过期时间推断业务尚未执行。"""
+    return datetime.now(timezone.utc).replace(tzinfo=None)
+
+
+class TaskStore:
+    """同scope先锁范围再锁task，run归属不可变；控制、公开pending及ACK一起提交。"""
+
+    def __init__(self,runs,ledger):
+        """装配同库私有与公开仓储；配置缺失/跨引擎时明确失败。"""
+        if runs.engine.dialect.name!='mysql' or ledger.engine is not runs.engine:raise ValueError('任务仓储需要同一MySQL引擎')
+        self.runs,self.ledger,self.engine=runs,ledger,runs.engine;self.contracts=Contracts();m=MetaData()
+        self.scopes=Table('agent_task_scopes',m,Column('scope_key',String(64),primary_key=True),Column('scope',JSON,nullable=False))
+        self.tasks=Table('agent_task_registry',m,Column('task_key',String(64),primary_key=True),Column('scope_key',String(64),nullable=False),
+            Column('task_id',String(100),nullable=False),Column('task_version',Integer,nullable=False),Column('generation',Integer,nullable=False),
+            Column('blocked_command',String(100)),Column('checkpoint_version',Integer,nullable=False),Column('last_run_id',String(100)))
+        self.bindings=Table('agent_task_run_bindings',m,Column('run_id',String(100),primary_key=True),Column('task_key',String(64),nullable=False))
+        self.turns=Table('agent_task_turn_receipts',m,Column('turn_id',String(100),primary_key=True),Column('task_key',String(64),nullable=False),
+            Column('run_id',String(100),nullable=False),Column('request_hash',String(64),nullable=False),Column('fence',JSON,nullable=False),
+            Column('owner',String(100),nullable=False),Column('state',String(30),nullable=False),Column('lease_until',DateTime,nullable=False),
+            Column('active_task_key',String(64),unique=True),Column('completion',JSON),Column('submitted',Boolean,nullable=False))
+        self.inbox=Table('agent_task_control_inbox',m,Column('command_id',String(100),primary_key=True),Column('scope_key',String(64),nullable=False),
+            Column('request_hash',String(64),nullable=False),Column('request',JSON,nullable=False),Column('decision',String(10),nullable=False),
+            Column('ack',JSON,nullable=False),Column('updated_at',DateTime,nullable=False))
+        self.metadata=m;m.create_all(self.engine)
+
+    def _scope(self,c,scope):
+        """原子初始化范围再锁行，避免缺行并发插入的间隙锁竞争。"""
+        stmt=insert(self.scopes).values(scope_key=scope.key,scope=scope.model_dump())
+        c.execute(stmt.on_duplicate_key_update(scope_key=stmt.inserted.scope_key))
+        return c.execute(select(self.scopes).where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one()
+
+    def _task(self,c,key):
+        """调用方先持范围锁；按完整task索引读取，不能只凭模型task字符串。"""
+        return c.execute(select(self.tasks).where(self.tasks.c.task_key==key).with_for_update()).mappings().one_or_none()
+
+    def _run(self,c,run):
+        """共用当前事务读取原私有检查点，避免另开连接得到不同版本。"""
+        return copy.deepcopy(c.execute(select(self.runs.runs.c.snapshot).where(self.runs.runs.c.run_id==run).with_for_update()).scalar_one_or_none())
+
+    def _guard(self,c,fence,owner=None):
+        """输入校验→固定锁序→代次/认领核验；旧模型/工具结果不能保存下一检查点。"""
+        f=TaskFence.parse(fence);self._scope(c,f.scope);task=self._task(c,f.task_key)
+        if task is None or task['blocked_command'] is not None or task['generation']!=f.value['executionGeneration'] or task['task_version']!=f.value['taskVersion']:
+            raise TaskFenced('任务许可已变化')
+        turn=c.execute(select(self.turns).where(self.turns.c.turn_id==f.value['turnId']).with_for_update()).mappings().one_or_none()
+        if turn is None or turn['task_key']!=f.task_key or turn['state']!='running' or digest(turn['fence'])!=digest(f.value) or (owner is not None and turn['owner']!=owner):
+            raise TaskFenced('轮次认领已失效')
+        return f,task,turn
+
+    def guard(self,fence,owner=None):
+        """模型前后/工具前后的短事务本地复核；HTTP权威复核由服务协调器另行完成。"""
+        with self.engine.begin() as c:self._guard(c,fence,owner)
+
+    def claim(self,request,authoritative):
+        """Spring只读受理核对后唯一认领；重复/过期均不产生第二个执行者。"""
+        raw=request.model_dump(by_alias=True);admission=raw['context']['taskAdmission'];f=TaskFence.parse(admission['fence'])
+        # 来源、原文、trace及许可都与Spring回读相等；JWT本身不允许调用方编造已受理输入。
+        source=raw['context']['conversationSource']
+        if authoritative['traceId']!=request.trace_id or authoritative['bodySha256']!=__import__('hashlib').sha256(request.query.encode()).hexdigest() or authoritative['source']!=source:
+            raise TaskConflict('本轮原文或来源与受理记录不同')
+        if f.value['runId']!=request.run_id or f.scope.user_id!=request.user_id or f.scope.session_id!=request.session_id:raise TaskConflict('运行身份不符')
+        with self.engine.begin() as c:
+            self._scope(c,f.scope);task=self._task(c,f.task_key)
+            prior=c.execute(select(self.turns).where(self.turns.c.turn_id==f.value['turnId']).with_for_update()).mappings().one_or_none()
+            if prior is not None:
+                if prior['task_key']!=f.task_key or prior['request_hash']!=digest(raw):raise TaskConflict('同轮次正文冲突')
+                return dict(disposition='completed' if prior['completion'] is not None else 'processing',owner=None,completion=copy.deepcopy(prior['completion']))
+            if authoritative['admission']!=admission or not admission['mayExecuteTools'] or admission['admissionState']!='admitted':raise TaskFenced('本轮不可执行')
+            if task is not None and (task['generation']>f.value['executionGeneration'] or task['task_version']>f.value['taskVersion']):raise TaskFenced('旧代次不能认领')
+            if task is not None and task['blocked_command']:
+                previous=c.execute(select(self.inbox.c.ack).where(self.inbox.c.command_id==task['blocked_command'])).scalar_one_or_none()
+                if previous is None or previous['status'] not in {'checkpoint_saved','aborted'}:raise TaskFenced('控制仍待核查')
+                # 当前Spring回读已核验pendingCommand为空及唯一焦点；提交不必再加一次代次，不能臆造额外版本。
+            binding=c.execute(select(self.bindings).where(self.bindings.c.run_id==request.run_id).with_for_update()).mappings().one_or_none()
+            if binding is not None and binding['task_key']!=f.task_key:raise TaskConflict('run已属于其他任务')
+            snapshot=self._run(c,request.run_id)
+            if snapshot is not None and (snapshot.get('userId')!=request.user_id or snapshot.get('sessionId')!=request.session_id or snapshot.get('contextProtocolVersion')!='2.2' or snapshot.get('status') in {'succeeded','cancelled','failed'}):
+                raise TaskConflict('终态或异主run不能重开')
+            values=dict(task_version=f.value['taskVersion'],generation=f.value['executionGeneration'],blocked_command=None,last_run_id=request.run_id)
+            # checkpointVersion属于具体run，新跟进run从零开始，旧run历史版本保持不可变。
+            if task is not None and task['last_run_id']!=request.run_id:values['checkpoint_version']=0
+            if task is None:c.execute(self.tasks.insert().values(task_key=f.task_key,scope_key=f.scope.key,task_id=f.value['conversationTaskId'],checkpoint_version=0,**values))
+            else:c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(**values))
+            if binding is None:c.execute(self.bindings.insert().values(run_id=request.run_id,task_key=f.task_key))
+            if c.execute(select(self.turns.c.turn_id).where(self.turns.c.active_task_key==f.task_key)).first() is not None:raise TaskConflict('任务已有待核查认领')
+            if snapshot is None:
+                # 认领与最小待分类检查点/原文同事务；接收后立刻崩溃也能证明尚未发送工具，而不是丢失检查点。
+                shell=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id,intentSchemaVersion='2.0',contextProtocolVersion='2.2',intent=None,
+                    contextClassificationPending=True,phase='initial',slots={},status='running',query=request.query,conversationSource=copy.deepcopy(source),
+                    conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=0)
+                self.runs.save(shell,connection=c)
+            # 每个新turn都登记本轮原文，恢复只展示停点时也不能遗漏可信输入来源。
+            ledger_version,_=self.ledger.load_append_position(f.scope,source['sourceMessageId'],connection=c)
+            event=ConversationEvent(source_id=source['sourceMessageId'],turn_seq=source['turnSequence'],event_seq=0,run_id=request.run_id,trace_id=request.trace_id,kind='user',body={'text':request.query})
+            result=self.ledger.append_events(f.scope,(event,),ledger_version,connection=c)
+            if result.status not in {'accepted','duplicate'}:raise TaskConflict('原输入来源冲突')
+            owner=str(uuid.uuid4());c.execute(self.turns.insert().values(turn_id=f.value['turnId'],task_key=f.task_key,run_id=request.run_id,request_hash=digest(raw),fence=f.value,
+                owner=owner,state='running',lease_until=now()+timedelta(seconds=90),active_task_key=f.task_key,submitted=False))
+            return dict(disposition='claimed',owner=owner,completion=None)
+
+    def save_checkpoint(self,fence,owner,state):
+        """受认领者保存CAS检查点；控制与业务争用同scope锁，晚响应不能覆盖安全停点。"""
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner)
+            if state['runId']!=turn['run_id'] or state['userId']!=f.scope.user_id or state['sessionId']!=f.scope.session_id:raise TaskConflict('检查点归属不符')
+            if state.get('checkpointVersion',0)!=task['checkpoint_version']:raise TaskConflict('检查点版本已变化')
+            snapshot=copy.deepcopy(state);snapshot.update(conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=task['checkpoint_version']+1)
+            self.runs.save(snapshot,connection=c);c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(checkpoint_version=task['checkpoint_version']+1))
+            return snapshot['checkpointVersion']
+
+    def complete(self,fence,owner,completion):
+        """首次完整结果持久化并释放本地执行占位；HTTP补交失败只读此结果，不重跑业务。"""
+        self.contracts.task_payload('turnCompletionRequest',completion)
+        with self.engine.begin() as c:
+            # 完成已保存后先比原结果，不能因state不再running而要求重跑工作流。
+            f=TaskFence.parse(fence);self._scope(c,f.scope);self._task(c,f.task_key)
+            previous=c.execute(select(self.turns).where(self.turns.c.turn_id==f.value['turnId']).with_for_update()).mappings().one_or_none()
+            if previous is not None and previous['completion'] is not None:
+                if previous['task_key']!=f.task_key or previous['owner']!=owner or digest(previous['completion'])!=digest(completion):raise TaskConflict('同轮次完成结果冲突')
+                return
+            f,task,turn=self._guard(c,fence,owner)
+            if digest(completion['fence'])!=digest(f.value) or completion['turnId']!=f.value['turnId']:raise TaskConflict('完成许可不符')
+            c.execute(update(self.turns).where(self.turns.c.turn_id==f.value['turnId']).values(state='completed',completion=copy.deepcopy(completion),active_task_key=None))
+
+    def mark_submitted(self,fence,completion):
+        """Spring确已接受同结果后记录投影已提交；失败保留待补交状态。"""
+        f=TaskFence.parse(fence)
+        with self.engine.begin() as c:
+            self._scope(c,f.scope);row=c.execute(select(self.turns).where(self.turns.c.turn_id==f.value['turnId']).with_for_update()).mappings().one()
+            if row['task_key']!=f.task_key or digest(row['completion'])!=digest(completion):raise TaskConflict('完成回执不同')
+            c.execute(update(self.turns).where(self.turns.c.turn_id==f.value['turnId']).values(submitted=True))
+
+    def lookup(self,scope,command_id):
+        """只读原收件箱；未知返回None，不能写库或推断业务未执行。"""
+        with self.engine.connect() as c:
+            row=c.execute(select(self.inbox).where(self.inbox.c.command_id==command_id)).mappings().one_or_none()
+            if row is None:return None
+            if row['scope_key']!=scope.key:raise TaskConflict('命令范围不符')
+            return copy.deepcopy(row['ack'])
+
+    def known_task(self,fence):
+        """只读是否已有同scope任务；关新建开关不能把未知任务当已有任务自动建立。"""
+        f=TaskFence.parse(fence)
+        with self.engine.connect() as c:return c.execute(select(self.tasks.c.task_key).where(self.tasks.c.task_key==f.task_key)).first() is not None
+
+    def apply_once(self,raw):
+        """同命令同正文回读；退出决定单向墓碑，安全检查点/公开pending/ACK同一事务。
+
+        已发写入的不明状态禁止安全ACK；模型和只读请求可由代次隔离后舍弃晚响应。
+        检查点缺失必须uncertain，不能凭内存未见过推断未执行。
+        """
+        self.contracts.task_payload('taskControlRequest',raw);raw=copy.deepcopy(raw);s=raw['scope'];scope=ConversationScope(user_id=s['userId'],session_id=s['sessionId'],epoch=s['conversationEpoch'])
+        body={**raw};body.pop('decision');fingerprint=digest(body)
+        with self.engine.begin() as c:
+            self._scope(c,scope);keys=sorted(((digest([scope.key,t['conversationTaskId']]),t) for t in raw['targets']),key=lambda item:item[0])
+            if len({key for key,_ in keys})!=len(keys):raise TaskConflict('控制目标重复')
+            tasks={key:self._task(c,key) for key,_ in keys}
+            old=c.execute(select(self.inbox).where(self.inbox.c.command_id==raw['commandId']).with_for_update()).mappings().one_or_none()
+            if old is not None:
+                if old['scope_key']!=scope.key or old['request_hash']!=fingerprint:raise TaskConflict('同命令正文冲突')
+                # 重复收件只回原回执；uncertain必须另走权威receipt核查，重复派发不能偷偷改检查点版本。
+                if old['decision']=='abort' or raw['decision']==old['decision']:return copy.deepcopy(old['ack'])
+            blocked=False;reason=None;checkpoints=[];changes=[]
+            for key,target in keys:
+                task=tasks[key];version=target['expectedTaskVersion'];generation=target['expectedGeneration']
+                if task is not None:
+                    if task['generation']>generation or task['task_version']>version:raise TaskConflict('控制代次冲突')
+                    if task['blocked_command'] not in {None,raw['commandId']}:
+                        # 暂停到恢复之间通常没有普通输入；上个安全ACK的栅栏可被Spring签发的新代次控制替代。
+                        prior_ack=c.execute(select(self.inbox.c.ack).where(self.inbox.c.command_id==task['blocked_command'])).scalar_one_or_none()
+                        if prior_ack is None or prior_ack['status'] not in {'checkpoint_saved','aborted'} or generation<=task['generation']:raise TaskConflict('原控制仍未停稳')
+                ref=target['checkpointRef'];state=self._run(c,ref) if ref else None
+                binding=c.execute(select(self.bindings.c.task_key).where(self.bindings.c.run_id==ref)).scalar_one_or_none() if ref else None
+                missing=(target['runId'] is not None and ref!=target['runId']) or (ref is not None and (state is None or binding!=key or state.get('userId')!=scope.user_id or state.get('sessionId')!=scope.session_id or state.get('contextProtocolVersion')!='2.2'))
+                uncertain=state is not None and (state.get('inFlightWrite') or state.get('uncertain'))
+                if missing or uncertain:blocked=True;reason='checkpoint_missing' if missing else 'write_outcome_uncertain'
+                terminal=state is not None and state.get('status') in {'succeeded','cancelled','failed'}
+                # Agent已完成但Spring还认为run在途时，先核查持久完成回执；不能把它恢复成可执行旧run。
+                if terminal and target['runId'] is not None:blocked=True;reason='completion_pending'
+                if state is not None and target['runId'] is None and not terminal:blocked=True;reason='checkpoint_status_conflict'
+                change_checkpoint=state is not None and not missing and not terminal and target['runId'] is not None
+                cp=(task['checkpoint_version'] if task else 0)+(1 if change_checkpoint else 0)
+                values=dict(task_version=version,generation=generation,blocked_command=raw['commandId'],checkpoint_version=cp)
+                if task is None:c.execute(self.tasks.insert().values(task_key=key,scope_key=scope.key,task_id=target['conversationTaskId'],last_run_id=ref,**values))
+                else:c.execute(update(self.tasks).where(self.tasks.c.task_key==key).values(**values))
+                if change_checkpoint:
+                    # 保留原slots/plan/已完成节点；只登记控制停点，原业务终态不会变成可运行状态。
+                    state.update(checkpointVersion=cp,executionGeneration=generation,taskControlStop=dict(commandId=raw['commandId'],action=raw['action'],decision=raw['decision']))
+                    self.runs.save(state,connection=c);changes.append((target,state))
+                checkpoints.append(dict(conversationTaskId=target['conversationTaskId'],runId=target['runId'],checkpointVersion=cp))
+            ack=dict(schemaVersion='2.2',commandId=raw['commandId'],scope=s,status='uncertain' if blocked else 'aborted' if raw['decision']=='abort' else 'checkpoint_saved',
+                writeOutcome='uncertain' if blocked else 'none',checkpoints=checkpoints,reasonCode=reason)
+            self.contracts.task_payload('controlAck',ack)
+            # 只有安全停点才释放执行占位；不明写保留原turn/key用于receipt核查。
+            if not blocked:
+                for key,_ in keys:c.execute(update(self.turns).where(self.turns.c.task_key==key,self.turns.c.active_task_key.is_not(None)).values(state='fenced',active_task_key=None))
+            if changes:
+                # pending属于原run最后可信输入来源；控制协议不含turnSequence，禁止猜测新控制输入的顺序。
+                # 逐条沿同事务真实位置追加，ACK/检查点/公开事件在最后一起提交。
+                for target,state in changes:
+                    source=state.get('conversationSource')
+                    if not source:raise TaskConflict('检查点缺可信来源')
+                    ledger_version,seq=self.ledger.load_append_position(scope,source['sourceMessageId'],connection=c)
+                    event=ConversationEvent(source_id=source['sourceMessageId'],turn_seq=source['turnSequence'],event_seq=seq,
+                        run_id=target['runId'] or target['checkpointRef'],trace_id='task-control',kind='pending',
+                        body=dict(conversation_task_id=target['conversationTaskId'],control_command_id=raw['commandId'],
+                            status='awaiting_reconciliation' if blocked else 'paused',
+                            control_action=raw['action'],
+                            phase=state.get('phase','initial'),source_refs=[source['sourceMessageId']+':'+str(seq)]))
+                    result=self.ledger.append_events(scope,(event,),ledger_version,connection=c)
+                    if result.status not in {'accepted','duplicate'}:raise TaskConflict('控制公开停点冲突')
+            values=dict(scope_key=scope.key,request_hash=fingerprint,request=raw,decision=raw['decision'],ack=ack,updated_at=now())
+            if old is None:c.execute(self.inbox.insert().values(command_id=raw['commandId'],**values))
+            else:c.execute(update(self.inbox).where(self.inbox.c.command_id==raw['commandId']).values(**values))
+            return copy.deepcopy(ack)

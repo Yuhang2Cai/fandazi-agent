@@ -1,0 +1,4 @@
+# AG03 r2合成部署入口；默认关闭新2.2任务，不从聊天/模型输出读取开关。
+version: ag03-r2
+task_lifecycle:
+  enabled: false

@@ -23,17 +23,23 @@ class SpringToolClient:
         body = dict(schemaVersion="1.1", userId=request.user_id, sessionId=request.session_id,
                     traceId=request.trace_id, runId=request.run_id, taskId=task_id,
                     actionVersion=action_version, idempotencyKey=f"{request.run_id}:{task_id}:{action_version}", payload=payload)
+        # 新任务只能走完整栅栏传输；任何HTTP/结构失败都不会回退无许可的旧v1端点。
+        task_protocol=request.schema_version=='2.2'
+        if task_protocol:
+            body.update(schemaVersion='2.0',taskFence=request.context['taskAdmission']['fence'])
+            self.contracts.tool_request(name,body)
         token = jwt.encode({"sub": request.user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
         writing = name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}
         try:
             async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, timeout=20, trust_env=False) as client:
-                response = await client.post(f"/internal/v1/tools/{name}", json=body, headers={"Authorization": "Bearer " + token})
+                path='/internal/v2/tools/' if task_protocol else '/internal/v1/tools/'
+                response = await client.post(path+name, json=body, headers={"Authorization": "Bearer " + token})
         except httpx.RequestError as error:
             # 写响应丢失时不能知道提交结果，禁止自动重复；不公开可能包含地址的底层错误正文。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具连接中断，请先查看业务记录确认结果", not writing, writing) from error
         try:
             result = response.json()
-            self.contracts.validate(self.contracts.tools, {"$ref": "#/commonResult"}, result)
+            self.contracts.validate(self.contracts.tools_v2 if task_protocol else self.contracts.tools, {"$ref": "#/commonResult"}, result)
         except (ValueError, TypeError) as error:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具返回不符合约定", not writing, writing) from error
         if not result["ok"]:
