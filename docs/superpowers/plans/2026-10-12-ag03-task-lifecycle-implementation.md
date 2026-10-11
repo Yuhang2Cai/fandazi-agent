@@ -16,6 +16,8 @@
 
 2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
+TL-03开发检查点：持久命令/回执/提交、安全退出、普通轮次单执行租约、完成补交及事件补读已实现；H2定向控制/HTTP21项和TL-02回归18项自测通过，ACK已保存而HTTP503的只读对账通过。已保留代次复核/事件尾缺口指定红测及修复记录；首轮隔离91/49/37及构建通过后，自审补充完成状态与停点一致性红测并修复；正在冻结第二候选，TL-03尚未验收提交，以下步骤不勾选。Agent控制边界仍为明确HTTP替身，真实Agent/模型/UI/性能尚未运行。
+
 ## 当前安排与前置记录
 
 方案基线：Agent master `58a3314973c611e1482612a1863b5f9d8352afe8`；Phone master `0b057716667b183677682e225153b8c513df1ca5`。Agent已从该master新建`codex/ag03-task-lifecycle`，目录`C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master`。Phone本轮只读，实施TL-00时再核对最新master并记录新分支起点。

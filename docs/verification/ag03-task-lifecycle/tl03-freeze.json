@@ -1,0 +1,436 @@
+{
+  "task": "TL-03",
+  "frozen": false,
+  "commands": [
+    {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-0.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--cached",
+        "--name-only"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-1.log"
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-2.log"
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "4a01301d41b54cdd5d1df7323563628afd8b82ad"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-3.log"
+    },
+    {
+      "args": [
+        "git",
+        "add",
+        "--",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentSession.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskRegistryService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandController.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlClient.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventController.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventDispatcher.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventOutbox.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskFingerprint.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskReconciliationService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskSchedulingConfiguration.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnEntity.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/HttpAgentTaskControlClient.java",
+        "backend/src/main/resources/application.yml",
+        "backend/src/main/resources/db/migration/V2026101202__task_control_commands.sql",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentTaskCommandHttpTest.java",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentTaskControlTest.java"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-4.log"
+    },
+    {
+      "args": [
+        "git",
+        "write-tree"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-5.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--check",
+        "4a01301d41b54cdd5d1df7323563628afd8b82ad",
+        "3154f6db9edc44a6778fbc5469369de3422157da"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-6.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "4a01301d41b54cdd5d1df7323563628afd8b82ad",
+        "3154f6db9edc44a6778fbc5469369de3422157da"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-7.log"
+    },
+    {
+      "args": [
+        "git",
+        "archive",
+        "--format=zip",
+        "--output=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\phone-tl03-r2.zip",
+        "3154f6db9edc44a6778fbc5469369de3422157da"
+      ],
+      "cwd": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-8.log"
+    },
+    {
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-9.log"
+    },
+    {
+      "args": [
+        "git",
+        "read-tree",
+        "c01a7ad87313b9c6694ed86919a514a1966c31b1"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-10.log"
+    },
+    {
+      "args": [
+        "git",
+        "add",
+        "--",
+        "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-11.log"
+    },
+    {
+      "args": [
+        "git",
+        "write-tree"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-12.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--check",
+        "c01a7ad87313b9c6694ed86919a514a1966c31b1",
+        "6b716d8eed3c336aac27f4d908a5997530260507"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-13.log"
+    },
+    {
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "c01a7ad87313b9c6694ed86919a514a1966c31b1",
+        "6b716d8eed3c336aac27f4d908a5997530260507"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-14.log"
+    },
+    {
+      "args": [
+        "git",
+        "archive",
+        "--format=zip",
+        "--output=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\agent-tl03-r2.zip",
+        "6b716d8eed3c336aac27f4d908a5997530260507"
+      ],
+      "cwd": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\command-15.log"
+    },
+    {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_task_lifecycle_protocol.py",
+        "tests/test_cross_repo_contracts.py",
+        "tests/test_task_lifecycle_fixture_contract.py",
+        "-q",
+        "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\pytest-isolated-r2"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-agent-tl03-r2-snapshot",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\isolated-r2-python.log"
+    },
+    {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-m",
+        "compileall",
+        "-q",
+        "service",
+        "conversation",
+        "intent",
+        "dag"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-agent-tl03-r2-snapshot",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\isolated-r2-compile.log"
+    },
+    {
+      "args": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-q",
+        "-Dtest=AgentTaskControlTest,AgentTaskCommandHttpTest,AgentTaskRegistryTest,AgentTaskDirectoryHttpTest,AgentTaskMigrationTest,AgentConversationSourceTest,AgentContextProtocolTest",
+        "test"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-phone-tl03-r2-snapshot\\backend",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\isolated-r2-h2.log"
+    },
+    {
+      "args": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-q",
+        "-Dtest=AgentTaskControlTest,AgentTaskCommandHttpTest,AgentTaskRegistryTest,AgentTaskDirectoryHttpTest,AgentTaskMigrationTest",
+        "test"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-phone-tl03-r2-snapshot\\backend",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\isolated-r2-mysql.log"
+    },
+    {
+      "args": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-q",
+        "-DskipTests",
+        "package"
+      ],
+      "cwd": "C:\\fdz-build\\ag03-phone-tl03-r2-snapshot\\backend",
+      "exit_code": 0,
+      "log": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl03\\isolated-r2-spring-package.log"
+    }
+  ],
+  "source_hashes": {
+    "phone-tl03-r2": {
+      "backend/src/main/java/com/fandazi/feature/agent/AgentSession.java": "d47e9875d05350ceeac3d2a4fe8c993966b97614f44c111c9e1e3b59c9841e09",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEntity.java": "f8acb4e075372c4ec7240b03ac583fea8ebc5f0390732db1c552d02b4490855c",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskRegistryService.java": "40512cd3d3392cd128b16b6c05127570c0aa2042205700e68d83aa6644e04e90",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandController.java": "6ecdaec548b84682e01f82b8a948475c3be30360bb28419b4fe880cd847a86ae",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandEntity.java": "42c14721e7b766715548e1c99d9ac6ce75a0005c4db661bd8bc670b79de78b63",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandRepository.java": "8dee1810c08e20c98459f31bfd1adc1016d54ce6df1a9e98e89750bfd9274a8a",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlClient.java": "ad2b67788bb09c53c179c100ea4da8e19d8df7a7d97c8bde72b582e4450c64ce",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlService.java": "b78b7fb234cd685630d647ed7fd4e63c771829782de9c8fdd860c7d020aa4fda",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventController.java": "3d5c48c92c3e0a7cf15e307a1e4278a3dda657d267db89b532cb48d7daad8395",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventDispatcher.java": "98893b0a42f217ee802b2c010980e771c37fa667d0eb1c532c92e607617e1581",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventEntity.java": "fc7c24abb16658d68f99a5a855ddea0b2eaa3ae5326e641e3c41778871b83548",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventOutbox.java": "18d255d6f5639f7fddf6397a6bc64809080690df757e5244f883889f25bb11fb",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventRepository.java": "f634b8fb56853f09d74f71e3bcf861d02c69736912b00200d986c1ef464556c7",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskFingerprint.java": "18ea6a76eae2646dc1c2c508bb633828d6826234a0b8dfdda21bae56fd1ed6ee",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskReconciliationService.java": "e1ab6ac577fc3002f2b293cfbebca3258b1ca732de1fe60d19e976beb06bcabd",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskSchedulingConfiguration.java": "0b1224336489dc2aeee187a85025f92a2c25ed3ee50ccf951a3a0f17174ca9ca",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnEntity.java": "953f9d976767872064fbca14b159f0542db30b2f66abb720524ac3b457fcec86",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnRepository.java": "a7f19db850bae3dbd27aa4953c99f9a05f497be77c6bc991f4a5b79444df4529",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnService.java": "f4df092eda1115a1ab9c6aa711d31c30667921d2f1ab53a591f84a8cd7b195e2",
+      "backend/src/main/java/com/fandazi/feature/agent/HttpAgentTaskControlClient.java": "e2a668839edac3a71fd77206ad7fbc16db4064b16412f3a5f60f9f6098fac788",
+      "backend/src/main/resources/application.yml": "57098ea8762631da0fd4dbe830d4626cb3b7000d567a93b4f9ba0479f372a20b",
+      "backend/src/main/resources/db/migration/V2026101202__task_control_commands.sql": "87681756216036ba35cbf99bc2f4294a58dc4dd2bb1908d2a19a01936b66ffd0",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentTaskCommandHttpTest.java": "651454c35c0e4e082b278452166c9ded6ba9782a66cbfa5a45f8ccbd7b29b9b0",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentTaskControlTest.java": "b059bfa28d6582c166ef3c5da05a54e98f8b5af40168cfd79c05c83e151aee9e"
+    },
+    "agent-tl03-r2": {
+      "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md": "97afd3bbadaff1b6d188bfd48a2f704699b3720ed1e7735240c5f4530b153f22"
+    }
+  },
+  "agent_control_boundary": "explicit_local_http_double",
+  "online": false,
+  "ui": false,
+  "performance": false,
+  "phone": {
+    "base": "4a01301d41b54cdd5d1df7323563628afd8b82ad",
+    "tree": "3154f6db9edc44a6778fbc5469369de3422157da",
+    "root": "C:\\fdz-build\\ag03-phone-tl03-r2-snapshot",
+    "files": [
+      "backend/src/main/java/com/fandazi/feature/agent/AgentSession.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEntity.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskRegistryService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandController.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandEntity.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskCommandRepository.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlClient.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventController.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventDispatcher.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventEntity.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventOutbox.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventRepository.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskFingerprint.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskReconciliationService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskSchedulingConfiguration.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnEntity.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnRepository.java",
+      "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnService.java",
+      "backend/src/main/java/com/fandazi/feature/agent/HttpAgentTaskControlClient.java",
+      "backend/src/main/resources/application.yml",
+      "backend/src/main/resources/db/migration/V2026101202__task_control_commands.sql",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentTaskCommandHttpTest.java",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentTaskControlTest.java"
+    ]
+  },
+  "agent": {
+    "base": "c01a7ad87313b9c6694ed86919a514a1966c31b1",
+    "tree": "6b716d8eed3c336aac27f4d908a5997530260507",
+    "root": "C:\\fdz-build\\ag03-agent-tl03-r2-snapshot",
+    "files": [
+      "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md"
+    ]
+  },
+  "spec_sha256": "8af7f6d395a985550b71d9b024fe8dc7157950f618f866951e2abef94a04dda3",
+  "fixture_manifest_sha256": "cfca5381d72ffe2a2a7d4e1920cd4e48fa13c94f77dc31250b22feb83188622d",
+  "h2_tests": [
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskControlTest",
+      "tests": "19",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskCommandHttpTest",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskRegistryTest",
+      "tests": "12",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskDirectoryHttpTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskMigrationTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentConversationSourceTest",
+      "tests": "9",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentContextProtocolTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    }
+  ],
+  "mysql_tests": [
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskControlTest",
+      "tests": "19",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskCommandHttpTest",
+      "tests": "2",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskRegistryTest",
+      "tests": "12",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskDirectoryHttpTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.fandazi.feature.agent.AgentTaskMigrationTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    }
+  ],
+  "jar_sha256": "c1fdee8be840f4dbdf9ea6c5f9fb73f0b0c98271b33c2723cae340d7eec9f87e",
+  "passed": true,
+  "python_count": 91,
+  "h2_count": 51,
+  "mysql_count": 39,
+  "business_delta": 0
+}
