@@ -8,13 +8,13 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，后续TL-01待开始；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。后续TL-01待开始。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01自测Python97/Java26通过，进入冻结验收，步骤尚未勾选。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
 ## 当前安排与前置记录
 
@@ -25,7 +25,7 @@
 | 任务 | 交付 | 当前状态 | 前置 |
 |---|---|---|---|
 | TL-00 | 双仓基线、场景金标和证据模板冻结 | 已按步骤验收并提交 | 方案审阅及实施指令 |
-| TL-01 | 2.2协议和新工具传输契约 | 未执行 | TL-00 |
+| TL-01 | 2.2协议和新工具传输契约 | 执行中 | TL-00 |
 | TL-02 | Spring任务目录、版本与私有查询 | 未执行 | TL-01 |
 | TL-03 | Spring持久控制命令和焦点交接 | 未执行 | TL-02 |
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 未执行 | TL-03 |

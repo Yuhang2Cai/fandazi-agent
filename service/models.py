@@ -10,7 +10,7 @@ class RunRequest(BaseModel):
 
     model_config = ConfigDict(extra="forbid", populate_by_name=True)
     # 上下文协议与 intentSchemaVersion 分离，新增版本仍使用 B2 十三类单标签。
-    schema_version: Literal["2.0", "2.1"] = Field(alias="schemaVersion")
+    schema_version: Literal["2.0", "2.1", "2.2"] = Field(alias="schemaVersion")
     user_id: str = Field(alias="userId", min_length=1)
     session_id: str = Field(alias="sessionId", min_length=1)
     trace_id: str = Field(alias="traceId", min_length=1)

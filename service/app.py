@@ -95,6 +95,10 @@ def create_app(engine=None, internal_secret=None):
             raise HTTPException(422, "请求结构不符合所选版本契约") from error
         if claims["sub"] != request.user_id:
             raise HTTPException(403, "内部身份与请求不一致")
+        # TL-01只交付结构；任务许可检查尚未装配时必须拒绝，不能落入旧工作流或工具入口。
+        # TL-05接入持久收件箱/执行栅栏后替换此门禁；旧2.0/2.1行为保持原样。
+        if request.schema_version == "2.2":
+            raise HTTPException(503, "任务生命周期执行链路尚未启用")
         active_engine = await ensure_engine()
         await active_engine.authorize(request)
         queue = asyncio.Queue()
