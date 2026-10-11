@@ -1,6 +1,6 @@
 {
-  "at": "2026-10-11T15:58:28.434573+00:00",
-  "state": "已按步骤验收并精确提交，待本次双仓master合并授权",
+  "at": "2026-10-11T17:01:46.575517+00:00",
+  "state": "已获本次明确授权、双仓本地master已合并、合并后隔离回归通过",
   "source_commits": {
     "phone": "25feaa2f54d1e0958b27e9312abfc07d2d78292e",
     "agent": "ea4ab99e8de6a5b437518b63e528b076ae2bcd20"
@@ -10,10 +10,10 @@
     "phone": "d88a89e0c4e9a97579ce8f6c5a5d677164d143b4"
   },
   "master": {
-    "agent": "7487751815a1c8166271f3892ad10f8a35f69c1a",
-    "phone": "3e5096b951a752d2d93a87b75dd6f8d745dbddbc"
+    "agent": "3376fdd65d3cc8b97a07bbef926888d7f3202a07",
+    "phone": "9fe8c5be5e238c8de1f72710a5b175daed1c25c1"
   },
-  "required_steps": "CC-00至CC-11完成，完整执行授权不代替本次合并授权",
+  "required_steps": "CC-00至CC-11完成；双仓合并及合并后适用回归通过",
   "evidence": {
     "agent_passed": 1120,
     "agent_skipped": 42,
@@ -32,7 +32,7 @@
     "apk_deleted_bytes": 966765683
   },
   "default_production_enabled": false,
-  "merged": false,
+  "merged": true,
   "deployed": false,
   "exclusions": [
     "生产留存和流量验证",
@@ -46,5 +46,11 @@
     "agent_files": 124,
     "phone_files": 18,
     "matches": 0
-  }
+  },
+  "authorization": "用户本次明确回复：合入",
+  "approved_branch_tips": {
+    "agent": "5d2591bd8236974f4a8226d36cdf8b6a5d16e0c6",
+    "phone": "52902ed01e27fbdb4dfab658edb0a2038510ffcb"
+  },
+  "integration_report": "docs/verification/context-coreference/2026-10-12-master-integration.md"
 }

@@ -431,3 +431,6 @@
 - 最新APK真实Maestro八屏、4次唯一工具执行及6轮闭合通过，业务增量0；已清理本轮替代/临时包。原240仅作输入契约覆盖；78组件与真实模型/服务场景分别报告，不能互相冒称。
 
 逐类证据见[规则矩阵r3](../../verification/context-coreference/cc10-rule-evidence-matrix-r3.json)，真实链路/原失败/性能与复验见[CC-10验收报告](../../verification/context-coreference/2026-10-11-cc10-acceptance.md)，源码闭合与双仓版本见[CC-11验收报告](../../verification/context-coreference/2026-10-11-cc11-acceptance.md)。生产部署、ASR、核销及其他AG待完善事项保持各自原范围。
+
+
+2026-10-12实施状态补充：用户本次明确回复“合入”后，Agent `3376fdd65d3cc8b97a07bbef926888d7f3202a07`、Phone `9fe8c5be5e238c8de1f72710a5b175daed1c25c1` 已本地合入master，合并树与获批来源相同，合并后隔离Agent1120/42显式跳过/编译0、Spring230及package通过。Android及真实链路按原字节相同的冻结证据复用，详见[合入验收报告](../../verification/context-coreference/2026-10-12-master-integration.md)。本补充不改技术规则或冻结门槛，未开启生产四开关、部署或真实用户留存。
