@@ -1,0 +1,321 @@
+# 饭搭子多轮任务切换与恢复实施计划
+
+> 执行方式：使用 `executing-plans`，同一主 Agent 顺序完成开发、自测、冻结、按步骤验收、修复、精确提交和文档回写。项目用户规范优先于技能默认的多Agent流程；不另派开发或验收Agent。
+
+**目标：** 同一会话可安全插入、暂停、取消和恢复任务，保留任务事实与停点，防止错误填槽、确认串用和重复业务执行。
+
+**架构：** Spring管理任务目录、焦点版本、持久控制命令与业务资格；Agent管理检查点、输入归属和执行代次；沿用AG02账本与原DAG，通过短事务栅栏及幂等回执完成跨服务交接。
+
+**技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
+
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r1`。日期2026-10-12。状态：仅完成方案与任务拆解，TL-00至TL-11全部未执行；下文命令和数量为验收要求，不是实测结果。
+
+## 当前安排与前置记录
+
+方案基线：Agent master `58a3314973c611e1482612a1863b5f9d8352afe8`；Phone master `0b057716667b183677682e225153b8c513df1ca5`。Agent已从该master新建`codex/ag03-task-lifecycle`，目录`C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master`。Phone本轮只读，实施TL-00时再核对最新master并记录新分支起点。
+
+本轮文档范围：本计划、配套规格、`docs/TODO.md`、`docs/verification/ag03-task-lifecycle/`文档核查记录。项目共享副本为`D:/project/-Demo-master`同路径，禁止覆盖共享AGENTS、其他方案或原dirty。无需修改Phone代码/台账或AG02签名证据；共享8080/8091、专用MySQL和设备均不启动、不改动。本轮不运行模型实验，不能引用AG02通过数替代AG03验收。
+
+| 任务 | 交付 | 当前状态 | 前置 |
+|---|---|---|---|
+| TL-00 | 双仓基线、场景金标和证据模板冻结 | 未执行 | 方案审阅及实施指令 |
+| TL-01 | 2.2协议和新工具传输契约 | 未执行 | TL-00 |
+| TL-02 | Spring任务目录、版本与私有查询 | 未执行 | TL-01 |
+| TL-03 | Spring持久控制命令和焦点交接 | 未执行 | TL-02 |
+| TL-04 | 工具栅栏、确认撤销及权威执行回读 | 未执行 | TL-03 |
+| TL-05 | Agent控制收件箱、安全停点与恢复 | 未执行 | TL-04 |
+| TL-06 | 输入归属解释、事实隔离及十三类门控 | 未执行 | TL-05 |
+| TL-07 | Android任务入口、历史及新确认展示 | 未执行 | TL-06、相关Figma确认 |
+| TL-08 | 并发、崩溃、晚响应与写入不明验收 | 未执行 | TL-07 |
+| TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
+| TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
+| TL-11 | 最终精确构建、回归、清理和交付 | 未执行 | TL-10 |
+
+## 全局约束与验收方法
+
+- 不新增业务意图或业务工具。意图顺序、本地整句审核规则、十三类定义及原17工具集合保持；`decisionNode.py`、`routerNode.py`和历史实验保留。
+- 每会话最多一个前台非终态任务、五个暂停任务；歧义不按最近任务猜测；取消不能撤销已提交业务事实。
+- `conversationTaskId`区别于DAG `task_id`；恢复沿用该任务原runId，trace/source每次输入独立。taskVersion、focusVersion、executionGeneration、contextVersion、actionVersion各自独立。
+- 暂停/切换/修订/取消失效旧确认；恢复先核验停点、对象、资格、写入事实，再准备新摘要/新确认。uncertain先核查，不自动重发。
+- 2.2内部run和工具栅栏同时启用；旧2.0/2.1活动run不迁移，旧契约原字节不变。2.2不能绕回无栅栏旧工具入口。
+- 控制解释0.90置信度及0.15差值、60开发/120新留出、98%联合准确率/80%覆盖率/95%歧义召回/错任务写入0，都是实施前预期门槛，不称实测结论。
+- 所有新增模块、公开函数、重要分支、测试及配置写准确中文注释；不提交密钥、权重、真实用户数据或原未提交内容。
+- 每步先记录前置提交、范围、原dirty及共享依赖；红测须触发固定业务断言，导入/命令/环境错误不算建立成功。非UI代码按适用TDD；Android按确认Figma到XML，不采用UI TDD。
+- 每Task完成自测后冻结精确拟提交树及规格/金标，在不改开发工作区的隔离Git快照执行适用构建与验收。报告先记录命令、退出码、版本、实际输出和证据，再勾选本计划；修复退出冻结并重跑受影响场景。
+- 证据报告：`docs/verification/ag03-task-lifecycle/YYYY-MM-DD-tl-NN-acceptance.md`；安全JSON/公开摘要可提交，私有日志/配置/截图原件放任务`.runtime/ag03-task-lifecycle/`。真实模型实验统一追加`docs/experiments/intent-routing-experiments.md`。
+- 定向测试只覆盖本步，阶段结束组合回归；最终必需AG03场景不允许skip。基线环境门控skip逐项说明，不能当通过。五维分别报告需求、质量、实际运行、可构建性、适用性能。
+- Android新增UI必须先有确认Figma；执行前卸载旧com.fandazi.app及薄荷音乐com.dirror.music，安装与冻结源码一致的最新APK，再运行Maestro逐屏核对。新包通过后清理本任务已替代/临时APK，记录路径/SHA/数量/大小/磁盘前后/未清理原因。
+- 未获本次明确同意不合入master；方案编制授权不扩大为代码实施、生产留存、部署或推送授权。
+
+## 文件与接口分工
+
+以下均为拟新增或拟修改的实现清单，不代表已创建源码。Phone相对路径以`D:/project/phone-agent`为仓库根。
+
+| 模块 | 拟文件 | 职责 |
+|---|---|---|
+| 权威协议 | Phone `contracts/agent-protocol-v2.2.yaml`、`agent-tools-v2.yaml`；Agent `config/contracts/`镜像/manifest/source说明 | 控制请求、事件、任务投影、带栅栏工具传输；旧协议哈希不变 |
+| Spring目录 | `backend/src/main/java/com/fandazi/feature/agent/AgentTaskEntity.java`、`AgentTaskRepository.java`、`AgentTaskRegistryService.java`、`AgentTaskController.java` | 本人任务、唯一焦点、版本CAS及只读目录 |
+| Spring命令 | 同目录`AgentTaskCommandEntity.java`、`AgentTaskCommandRepository.java`、`AgentTaskControlService.java`、`AgentTaskReconciliationService.java`、`AgentTaskEventOutbox.java` | 预备/回执/提交、重对账和事件投递 |
+| Spring栅栏 | 同目录`AgentTaskFenceService.java`、`InternalV2ToolController.java`、`InternalV2ToolRequest.java`、`AgentTaskToolBridge.java`、`AgentToolReceiptController.java` | 当前代次校验、授权撤销、复用17工具领域与执行记录只读回查 |
+| Spring既有接入 | `AgentSession.java`、`AgentSessionService.java`、`AgentGatewayService.java`、`AgentConversationSourceService.java`、`ConfirmationGrantService.java`、`ConfirmationGrantEntity.java`、`AgentV1ToolBridge.java`、`AgentToolSchemaValidator.java`、`AgentServiceClient.java`、`AgentProtocolValidator.java` | 2.2受控分支、来源先于归属、禁止旧入口消费新凭证；不整体改写旧服务 |
+| Spring迁移 | `backend/src/main/resources/db/migration/V2026101201__conversation_tasks.sql`、`V2026101202__task_control_commands.sql` | task/command/outbox、焦点/代次/凭证绑定；TL-00先检查版本未占用，有冲突明确改号并更新冻结清单 |
+| Agent控制 | `conversation/tasks.py`、`conversation/task_store.py`、`conversation/task_control.py`、`conversation/task_interpreter.py`、`service/task_controls.py` | 类型、收件箱/检查点事务、安全停点、控制解释、私有控制端点与无工具回复 |
+| Agent既有接入 | `service/app.py`、`models.py`、`contracts.py`、`state.py`、`engine.py`、`providers.py`、`conversation/session.py`、`facts.py`、`dag/executor.py` | 协议装配、代次检查、恢复原节点、事实作用域和HTTP栅栏传播 |
+| Agent配置/迁移 | `config/task_lifecycle.yaml`、`database/schema/006_task_control_inbox.sql` | 默认关闭、合成限制、解释阈值、收件箱与检查点元数据 |
+| Android | `android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentTaskModels.kt`、`AgentTaskRepository.kt`、`AgentTaskControlPolicy.kt`、`AgentTaskViewHolder.kt`；既有`AgentModels.kt`、`AgentViewModel.kt`、`AgentRepository.kt`、`AgentHistoryRecovery.kt`、`AgentChatFragment.kt`及对应XML | 当前/暂停任务目录、版本化控制、历史只读和新确认 |
+
+接口命名冻结：`TaskControlInterpreter.interpret(query, directory, checkpoint, source_ref) -> TaskDecision`为纯建议；`TaskControlHandler.apply(command) -> ControlAck`只保存控制检查点；`TaskControlStore.apply_once(command, checkpoint, public_events) -> ControlAck`原子持久；`TaskDirectoryClient.get_committed(command_id, scope) -> CommittedControl`核验Spring提交事实。以上类型均在`conversation/tasks.py`定义，私有运行凭证不进入TaskDecision。
+
+Spring `AgentTaskRegistryService.directory(userId, sessionId)`返回只读`TaskDirectory`；`AgentTaskControlService.prepare(userId, sessionId, request)`返回`TaskCommandView`；`commit(commandId, ack)`只能接收经内部核验的ControlAck；`AgentTaskFenceService.requireCurrent(scope, taskId, focusVersion, taskVersion, generation)`在工具事务中核验。请求ID相同而正文不同返回409，不更新版本。
+
+## TL-00 基线、金标与验收冻结
+
+**交付：** 可复现双仓起点、固定场景金标、测试驱动接口和验收证据模板。覆盖TS-S01至TS-S20的预期，不执行产品迁移或业务。
+
+**文件：** Agent新增`tests/fixtures/task-lifecycle/scenarios.yaml`、`manifest.json`、`tests/task_lifecycle_harness.py`、`tests/test_task_lifecycle_fixture_contract.py`；Phone新增对应测试夹具；报告新增`tl00-freeze.json`。不复制真实用户历史。
+
+- [ ] TL-00.1：重新读取本规格和两仓master，记录完整SHA；Agent方案分支若基线变化先评估，Phone新分支必须从其当时master创建。保存原dirty清单、端口/AVD/数据库归属、范围及已提交前置；通过条件是起点可核对且没有从实验或dirty派生。
+- [ ] TL-00.2：为S01—S20各写固定合成身份、资源、输入/故障阶段、期望task/run/phase、允许工具、业务增量和失败原因；将S18的13×6组件与真实模型样本分开编号。manifest存各数据SHA及spec版本，红测故意篡改任务归属，须触发`任务金标归属不一致`断言。
+- [ ] TL-00.3：实现驱动`run_case(case_id, *, transport, fault=None) -> CaseObservation`，transport只取`component/live`；输出`task_ids, focus, slots, facts, phases, commands, tool_receipts, unique_executions, business_delta, error_codes, source_refs`，另外只读`frozen_expected`来自调用前的冻结金标。facts按任务公开投影四类事实；限制键来自已验证事实而非给Slots新增未支持字段。live必须从真实接口/数据库读取，不可拿金标替身当观测；组件替身明确标注。
+- [ ] TL-00.4：运行`python -m pytest tests/test_task_lifecycle_fixture_contract.py -q`，20个场景均有输入/预期/证据字段且SHA校验通过；命令退出0。报告记录schema检查并明确尚未运行20个功能场景。
+- [ ] TL-00.5：冻结拟提交树，在Git归档重跑夹具校验及编译；仅提交夹具、驱动、报告和本任务进度。报告先写“夹具/基线通过，功能未验收”，再勾选TL-00；Phone提交另记，master不变。
+
+测试契约示例（这里的Observation字段由本任务驱动定义）：
+
+```python
+def test_frozen_case_defines_no_write_during_switch(frozen_cases):
+    # 预期来自冻结规格，不能从实现返回的工具列表反推允许写入。
+    case = frozen_cases["TS-S01"]
+    assert case["business_delta"] == {"orders": 0, "refunds": 0, "complaints": 0}
+    assert case["resume_keeps_original_conditions"] is True
+```
+
+## TL-01 2.2协议与带栅栏工具传输
+
+**交付：** 新协议严格校验及旧协议原字节兼容；此时功能仍默认关闭。
+
+**文件：** 新增权威/镜像两个YAML，修改manifest及服务协议选择；测试`tests/test_task_lifecycle_protocol.py`、Phone `backend/src/test/java/com/fandazi/feature/agent/AgentTaskProtocolContractTest.java`。读取现有`service/contracts.py`与`AgentProtocolValidator`，不通过放松旧additionalProperties实现。
+
+- [ ] TL-01.1：冻结task目录/命令/回执/control_reply与工具栅栏字段；旧2.0/2.1、旧工具YAML SHA保存。用新增2.2完整合法样例对原校验器建立红测：指定断言`合法2.2必须可校验`失败，不能以导入错误算红测。
+- [ ] TL-01.2：实现2.2独立Schema、内部控制和新版工具传输，沿用17个业务名称/payload允许集；未提供任何栅栏、未知动作、伪造身份/价格/授权字段严格拒绝。
+- [ ] TL-01.3：运行`python -m pytest tests/test_task_lifecycle_protocol.py tests/test_cross_repo_contracts.py -q`及`mvn -q -Dtest=AgentTaskProtocolContractTest test`，旧哈希全部相同，新权威/副本相同，缺字段/多字段测试通过；退出码均0。
+- [ ] TL-01.4：冻结双仓拟提交输入，在隔离归档执行上述测试及Agent编译、Spring package；报告分别给出旧兼容和新schema通过，不能声称调度功能已实现。
+- [ ] TL-01.5：精确提交权威Phone契约后再提交Agent镜像与适配，登记组合SHA、报告并更新进度；不得把旧契约重新格式化进提交。
+
+```python
+def test_old_protocol_does_not_accept_control_fields(contracts, legacy_request):
+    # 新权限只能来自新协议，不能借可选字段穿透原入口。
+    legacy_request["context"]["taskControl"] = {"conversationTaskId": "synthetic-task"}
+    with pytest.raises(ContractViolation):
+        contracts.request(legacy_request)
+```
+
+## TL-02 Spring任务目录、版本与只读查询
+
+**交付：** 任务归属/epoch、唯一焦点、五暂停上限及只读投影；没有业务执行副作用。
+
+**文件：** 目录四类及第一迁移；修改AgentSession/SessionService；测试`AgentTaskRegistryTest.java`、`AgentTaskDirectoryHttpTest.java`、`AgentTaskMigrationTest.java`。禁止只在进程内Map保存任务。
+
+- [ ] TL-02.1：先建立S07/S08/S09的金标断言：重复前台被拒、越权不可见、超容量无淘汰；旧实现不满足时指定状态/数量断言失败。
+- [ ] TL-02.2：实现session行锁下task/run唯一映射、focusVersion/taskVersion及目录；五个paused不含terminal，稳定排序不用于歧义绑定；明确404与409，不泄露存在性。
+- [ ] TL-02.3：运行`mvn -q -Dtest=AgentTaskRegistryTest,AgentTaskDirectoryHttpTest,AgentTaskMigrationTest test`；用真实任务MySQL重复同一session的并发建立，须最多一个active；只读GET工具调用/业务增量均0。
+- [ ] TL-02.4：隔离精确快照运行迁移、定向测试/package，重启Spring后目录仍可回读；数据库仅本任务合成范围，迁移失败不清空原库。
+- [ ] TL-02.5：报告记录H2单测与真实MySQL证据的区别、命令/退出码/计数，精确提交并回写；未跑真实库不得勾选本Task完成。
+
+```java
+@Test void cannotReadAnotherOwnersTask() {
+    // 任务ID不是访问凭证；具体合成用户与任务由冻结夹具建立。
+    assertEquals(404, http.directoryAs(otherUser, ownerSession).statusCode());
+    assertEquals(0, observations.businessWrites());
+}
+```
+
+## TL-03 持久控制命令与焦点交接
+
+**交付：** prepared→回执→committed的幂等控制；失败/超时不虚报暂停或切换完成。
+
+**文件：** 命令/控制/重对账/outbox五类及第二迁移；测试`AgentTaskControlTest.java`、`AgentTaskCommandHttpTest.java`。Agent控制在本步用明确替身测试接口，真实跨服务留待TL-05/TL-08，功能不得部署启用。
+
+- [ ] TL-03.1：先覆盖S01/S06/S07/S10：目标版本错409不改焦点，同requestId同正文只一次推进，异文409，取消不自动选择另一个paused；建立指定版本/状态红测。
+- [ ] TL-03.2：实现预检→短事务prepared及代次隔离→事务外Agent请求→短事务commit/outbox，固定锁序；接受后失败不恢复旧grant，超时202仍处理中，不持锁等待模型/HTTP。
+- [ ] TL-03.3：运行`mvn -q -Dtest=AgentTaskControlTest,AgentTaskCommandHttpTest test`，注入回执丢失/重复/伪造/旧版本，状态机合法且只投递同一committed结果；不以重复事件当重复业务。
+- [ ] TL-03.4：冻结快照定向验收及package，验证控制本身无准备/业务写工具；记录每个prepared/ack/commit版本和原停点。
+- [ ] TL-03.5：精确提交命令状态机、测试和报告；只标组件控制通过，真实跨库对账仍待后续步骤。
+
+```java
+@Test void repeatedCommandDoesNotAdvanceVersionTwice() {
+    // 重试必须读取首次命令，不重新暂停、撤销或生成新输入来源。
+    var first = controls.prepare(userId, sessionId, request);
+    var again = controls.prepare(userId, sessionId, request);
+    assertEquals(first.commandId(), again.commandId());
+    assertEquals(first.focusVersion(), again.focusVersion());
+}
+```
+
+## TL-04 工具栅栏与确认撤销
+
+**交付：** 旧代次在业务提交前被拒、恢复必须新确认，结果不明可读权威执行事实。
+
+**文件：** 新栅栏服务、v2控制器/DTO/桥、receipt控制器；修改ConfirmationGrant两类、AgentV1ToolBridge以拒绝旧入口消费新grant。测试`AgentTaskFenceTest.java`、`AgentTaskGrantIsolationTest.java`、`AgentTaskReceiptTest.java`。
+
+- [ ] TL-04.1：建立S05/S13/S15/S17红测：旧task/focus/generation仍能写、新grant能走旧入口、购买确认能支付等必须触发对应拒绝断言；冻结实际执行键和业务数量。
+- [ ] TL-04.2：按session→task→command→grant→execution核对/统一相关锁序；栅栏校验、凭证消费、领域写入和执行记录同一Spring事务。取消/暂停/切换只撤销指定任务未消费grant，其他paused任务不串用。
+- [ ] TL-04.3：实现内部执行记录只读回查：核验JWT/本人会话/原执行键，只返回提交状态、资源ID与安全摘要，不接受模型指定SQL/任意用户；查不到不能断言未执行。不是第18个模型业务工具。
+- [ ] TL-04.4：运行`mvn -q -Dtest=AgentTaskFenceTest,AgentTaskGrantIsolationTest,AgentTaskReceiptTest test`；真实MySQL双连接竞争“控制先提交/业务先提交”各一组，须旧写拒绝或业务恰一次，无死锁/跨HTTP长锁；隔离package退出0。
+- [ ] TL-04.5：报告区分HTTP接收次数和唯一执行次数，精确提交并回写。未核对真实竞争时保持待验收，不以mock锁测试替代。
+
+```java
+@Test void oldGenerationCannotCreateOrder() {
+    // 先提交暂停栅栏，再发送原代次；订单和执行记录均不能新增。
+    fixture.commitPause();
+    assertEquals("CONFLICT", v2Tools.call(oldGenerationCreateOrder).code());
+    assertEquals(0, fixture.newOrders());
+    assertEquals(0, fixture.newExecutions());
+}
+```
+
+## TL-05 Agent安全停点、收件箱与恢复
+
+**交付：** 原run停点可幂等保存和恢复，旧响应不继续执行，已完成DAG节点不重放。
+
+**文件：** `conversation/tasks.py/task_store.py/task_control.py`、`service/task_controls.py`、006迁移；修改state/app/engine/providers/dag executor。测试`tests/test_task_control_store.py`、`test_task_checkpoints.py`、`test_task_execution_fence.py`。
+
+- [ ] TL-05.1：先对S02/S04/S11/S12/S14建立行为红测：暂停后原run/slots/已完成节点必须保留、旧响应不得推进下一工具；导入不存在类不算红测成功。
+- [ ] TL-05.2：实现TaskDecision/ControlAck/CommittedControl类型与同库apply_once事务；相同commandId同内容回读、异内容拒绝；pending事件、检查点和ack共同提交，不将prepared私有凭证写公开账本。
+- [ ] TL-05.3：每次模型结果应用、工具发出、终态发出前核对代次；控制在安全停点ack，uncertain保留；恢复先核验Springcommitted回执，再重查/重准备；复合图只执行未完成节点。
+- [ ] TL-05.4：运行`python -m pytest tests/test_task_control_store.py tests/test_task_checkpoints.py tests/test_task_execution_fence.py -q`，真实MySQL事务回滚/重复命令与原AG02短事务回归通过；隔离compileall退出0。
+- [ ] TL-05.5：冻结并验收原run、taskVersion、来源、工具发送/执行和四类事实，精确提交；报告标明本步尚未完成真实模型控制识别。
+
+```python
+def test_resume_does_not_repeat_completed_write(task_harness):
+    # 场景先完成第一个写节点，再暂停；恢复只能处理剩余节点。
+    seen = task_harness.run_case("TS-S14", transport="component")
+    assert seen.unique_executions["first_write"] == 1
+    assert seen.phases["remaining_goal"] == "waiting_confirmation"
+```
+
+## TL-06 输入归属、事实隔离与十三类规则
+
+**交付：** 控制先于填槽/确认、新目标另分类，任务事实不互相污染。
+
+**文件：** `conversation/task_interpreter.py`、`config/task_lifecycle.yaml`；修改session/facts/engine及无工具control_reply出口。测试`tests/test_task_input_ownership.py`、`test_task_context_scope.py`、`test_task_intent13_matrix.py`。
+
+- [ ] TL-06.1：冻结S03/S07/S18/S19和60条开发语料：等待退款原因遇“先查营业时间”、投诉正文含取消、取消订单、纯问候、两个暂停候选等；指定错误填槽/错任务断言建立红测。
+- [ ] TL-06.2：实现按钮引用→审核整句→明确原字段答案→语义解释→一问澄清顺序；阈值0.90/0.15，非法结构/低分/异常不应用控制；新任务仍走原四层意图路由，不改原十三类标签或模糊本地规则。
+- [ ] TL-06.3：绑定原task对应run/goal来过滤四类事实；取消关闭pending，历史摘要不能复活任务；greeting/out_of_scope/control澄清只走无工具出口，FAQ工具插问走新任务。跨任务对象引用必须带真实来源及类型。
+- [ ] TL-06.4：运行`python -m pytest tests/test_task_input_ownership.py tests/test_task_context_scope.py tests/test_task_intent13_matrix.py tests/test_context_intent_rule_matrix.py -q`；13×6=78新增组件断言及原AG02矩阵分别记录，不能相加当真实模型次数。
+- [ ] TL-06.5：隔离快照定向回归/编译及抽查实际序列化模型请求，确认未携带其他任务私有字段；报告/精确提交/进度回写。提示词/阈值更改同步实验版本，未在线测量明确标记。
+
+```python
+def test_inserted_question_is_not_refund_reason(task_harness):
+    # 临时目标必须属于新任务；原退款原因等待仍然存在。
+    seen = task_harness.run_case("TS-S02", transport="component")
+    assert "reason" not in seen.slots["refund"]
+    assert seen.business_delta["refunds"] == 0
+    assert seen.task_ids["refund"] != seen.task_ids["store_info"]
+```
+
+## TL-07 Android任务入口、历史与确认展示
+
+**交付：** 可见、可操作且只读恢复的任务目录，旧确认失效可辨认。
+
+**文件：** 上述Android新文件、既有聊天文件/XML；新增`AgentTaskControlPolicyTest.kt`、`AgentTaskHistoryRecoveryTest.kt`和`android-app/maestro/ag03-task-lifecycle.yaml`。不写UI TDD。
+
+- [ ] TL-07.1：基于已确认聊天Figma绘制/确认当前任务条、暂停列表、处理中及过期按钮状态；记录Figma文件/node/截图与确认。未确认只做设计，不能开始XML；此依赖不阻塞本轮方案编制。
+- [ ] TL-07.2：实现只读目录、控制requestId重试查询、focusVersion归并；恢复不带旧grant或重发原业务文字，冷启动/换账号只读加载，终态无恢复按钮；停点及未完成事项用户可见。
+- [ ] TL-07.3：运行Android定向非UI策略单测`./gradlew.bat :app:testDebugUnitTest --tests '*AgentTask*' :app:lintDebug`（Windows对应gradlew.bat），输出无失败/新阻塞lint；XML尺寸/颜色/图标逐项沿实际引用核对。
+- [ ] TL-07.4：精确快照编译最新app及androidTest APK，按规范卸载旧包/音乐、安装新包，运行`maestro test android-app/maestro/ag03-task-lifecycle.yaml`覆盖S01/S05/S07/S16，截图逐屏对照Figma；业务工具/副作用证据由服务读取。
+- [ ] TL-07.5：报告记录APK SHA、源码树、流程退出码、截图/服务端版本关联及清理统计；新包通过才清理替代包，精确提交Android/流程/报告并回写。缺设备或Figma不能勾选通过。
+
+非UI策略断言示例：
+
+```kotlin
+@Test fun historicalConfirmationCannotBeExecutedAfterResume() {
+    // 页面可读不等于恢复授权，按钮资格必须来自最新服务端代次。
+    assertFalse(policy.canConfirm(oldCard, resumedTask))
+    assertEquals(TaskControlAction.RESUME, policy.resumeRequest(pausedTask).action)
+}
+```
+
+## TL-08 并发、崩溃、晚响应和不确定写入
+
+**交付：** 两库交接与真实进程故障可恢复，业务副作用可核对。
+
+**文件：** `tests/test_task_control_live_faults.py`、`task_fault_proxy.py`、`task_process_driver.py`；Phone `AgentTaskConcurrentControlTest.java`及必要最小修复。每次修复退出冻结，重新签发受影响候选，不改原故障金标。
+
+- [ ] TL-08.1：按S10—S13逐项冻结故障点：Spring预备后、Agent本地提交后、Spring焦点提交后、事件发出前，以及真实写入已提交/响应截断；记录进程/端口归属，禁止杀其他任务进程。
+- [ ] TL-08.2：运行`mvn -q -Dtest=AgentTaskConcurrentControlTest test`和真实双Agent/双请求竞争；核对一个active、同命令一次版本、异文409、原来源不重复、锁序无死锁。
+- [ ] TL-08.3：亲跑`python -m pytest tests/test_task_control_live_faults.py -q`，逐故障终止本任务进程并重启，至少覆盖上述四个持久边界及晚模型/只读响应；无双焦点、无自动继续业务。
+- [ ] TL-08.4：真实数据库核对写已提交但响应丢失时cancel/switch/resume全部保持待核查；receipt和业务记录唯一，核实后保留已完成节点，不能把“HTTP失败”当“业务未提交”。故障测试全数0skip。
+- [ ] TL-08.5：报告逐项保存首次失败/修复/复验、实际退出码和安全关联键；隔离快照构建受影响仓库，精确提交并回写；所有故障金标通过前不能开始最终在线留出。
+
+```python
+def test_committed_write_with_lost_response_is_not_reissued(live_harness):
+    # 故障代理只截断真实已提交响应，不用假的成功计数代替业务数据库。
+    seen = live_harness.run_case("TS-S13", transport="live", fault="drop_after_commit")
+    assert seen.unique_executions["create_group_buy_order"] == 1
+    assert "awaiting_reconciliation" in seen.error_codes
+```
+
+## TL-09 真实组合链路与新留出质量
+
+**交付：** 真实模型、Spring、MySQL与Agent共同证明控制行为；质量指标明确分母。
+
+**文件：** `tests/run_task_lifecycle_online.py`、`freeze_task_lifecycle_online.py`、`test_task_lifecycle_live.py`；新增`tests/fixtures/task-lifecycle-online-r1/`60开发/120首次留出/manifest。统一实验文档新增AG03实验编号，不覆盖AG02数据。
+
+- [ ] TL-09.1：冻结双仓源码/模型版本/提示词/阈值/数据SHA/合成白名单，开发集校准完成后才能首次调用120留出；每类≥4留出边界，运行前检查未见性及不含凭证/真实用户信息。
+- [ ] TL-09.2：运行`python -m pytest tests/test_task_lifecycle_live.py -q`，真实S01—S09、S14—S19适用组合链路全部通过；咨询只读、任务控制无业务写入、购买/支付各自明确确认、目标/条件/来源和执行键逐项回查。
+- [ ] TL-09.3：运行`python tests/run_task_lifecycle_online.py --manifest tests/fixtures/task-lifecycle-online-r1/manifest.json --output tests/results/ag03-online-r1.json`，全部请求完成才计算门槛；联合准确率≥98%、覆盖≥80%、歧义召回≥95%、错任务写入0，报告拒绝/异常、分母、实际HTTP和业务记录、token缺失及Wilson区间。
+- [ ] TL-09.4：失败保留原结果，修复后重跑受影响确定链路；任何策略/提示词改变重新冻结新未见留出版本，不把旧留出改成开发后继续称首次。复用13类B2已接受误判必须单列，不能改目标金标以掩盖AG03错误控制。
+- [ ] TL-09.5：隔离候选组合回归/编译，报告按证据区分78组件、真实服务和120在线；实际实验目的/控制变量/命令/规模/结论写统一实验文档，精确提交及进度回写。
+
+```python
+def test_resume_keeps_original_filters(live_harness):
+    # 查订单产生的对象/状态不能污染原套餐条件。
+    seen = live_harness.run_case("TS-S01", transport="live")
+    assert seen.facts["resumed_deal"]["constraints"]["budget"] == seen.frozen_expected["original_budget"]
+    assert "orderId" not in seen.slots["resumed_deal"]
+    assert seen.business_delta == {"orders": 0, "refunds": 0, "complaints": 0}
+```
+
+## TL-10 性能和最终APK真实验收
+
+**交付：** 固定条件性能门槛、最新产品的完整UI链路、替代APK清理。
+
+**文件：** `tests/run_task_lifecycle_performance.py`、`tests/task_control_profile_app.py`、Phone `android-app/maestro/ag03-task-lifecycle-regression.yaml`；报告`tl10-performance.json`及`tl10-ui-verification.json`。
+
+- [ ] TL-10.1：冻结同版本功能开/关对照和独立新增控制测量两组；固定设备/源码/数据/缓存/编译/连接池/数据库持久性，登记占用与干扰，不通过关闭fsync等改变控制变量达标。
+- [ ] TL-10.2：运行`python tests/run_task_lifecycle_performance.py --concurrency 1,5,20 --batches 3 --samples 100 --warmup 10 --output tests/results/ag03-performance-r1.json`，每组2700采样+270预热，错误0/业务副作用0；相同能力对照任一档至少两批P95退化>10%阻塞。新增pause/switch/resume只报绝对值，不虚构旧版等价基线。
+- [ ] TL-10.3：最终双仓产品冻结后隔离构建Android最新APK，定向修复不变的证据说明版本与复用理由；实际Maestro覆盖S01/S04/S05/S06/S07/S16，截图逐屏核对Figma，断网/重启/旧按钮/取消新建全部验证。
+- [ ] TL-10.4：核对模型/HTTP首响应与总耗时、P50/P95/P99、错误/锁等待、任务状态及业务数量；仅编译的instrumentation标未运行，未测Android帧率不称达标。
+- [ ] TL-10.5：新APK通过后按路径/用途/版本/SHA/占用清理替代/临时APK，实际复查并记录数量、字节、磁盘前后及保留原因；完成报告/精确提交/进度回写，原性能失败不得删除。
+
+## TL-11 最终回归、源码闭合和交付
+
+**交付：** 两仓可追溯产品、所有必需步骤的通过证据、共享状态及新一次合并询问。
+
+**文件：** 两仓仅本任务明确增量，`docs/verification/ag03-task-lifecycle/`最终报告/交付JSON，更新本计划/规格状态/TODO及Phone分支台账。AG03以外延期不勾选。
+
+- [ ] TL-11.1：先核对S01—S20映射与TL-00—TL-10报告，每个必需步骤有实际证据，阻塞0；四类事实、13类边界、真实工具执行/正确工具允许集和业务副作用分别有结论。
+- [ ] TL-11.2：冻结最终精确拟提交树，运行Agent `python -m pytest tests -q`、`python -m compileall -q conversation intent dag service evaluation`；Phone `mvn -q test`及`mvn -q -DskipTests package`；Android `gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest`。新增必需AG03测试0skip，无失败；基线环境skip单列。Windows带点Gradle参数单独加引号。
+- [ ] TL-11.3：沿实际引用审查源码/配置/契约/依赖/布局/图标/导航，精确清单区分任务增量、必要依赖和延期；签名、密钥扫描、原dirty/ASR资产保留核对。源代码/配置改变使对应旧测试/UI证据失效时重新验收。
+- [ ] TL-11.4：隔离归档对精确拟提交源码实际构建，适用产物运行或按同字节证据复用记录理由；先写五维报告和遗留项，再精确提交，记录双仓SHA，勾选已通过步骤并同步共享副本。
+- [ ] TL-11.5：APK清理、设备/服务占用释放及原状态复查，所有必需步骤实际通过后询问用户是否本次合入两个master；只有本次明确同意才merge。生产开关/留存/部署仍不自动启用。
+
+## 场景到任务与证据映射
+
+| 场景 | 主验收任务 | 必需证据 |
+|---|---|---|
+| S01/S02 | TL-05/06/09/10 | 任务ID/原字段/条件、真实工具记录、暂停及恢复截图 |
+| S03/S19 | TL-06/09 | 原句证据、解释输出、低分/非法输出拒绝、错误控制0 |
+| S04 | TL-05/08/10 | 真实进程重启、两库停点、恢复前无工具、UI |
+| S05/S15 | TL-04/05/09/10 | 旧新actionVersion/grant资格、唯一订单、购买支付分开确认 |
+| S06/S07/S08/S09 | TL-02/03/06/09/10 | 终态/新task、歧义候选、容量无变更、跨作用域拒绝 |
+| S10/S11/S12/S13 | TL-04/05/08 | 实际双进程/双连接、控制收件/回执/焦点、晚响应及唯一写入 |
+| S14 | TL-05/08/09 | 真实复合图第一节点只执行一次、剩余阶段/新确认 |
+| S16 | TL-07/10 | GET/SSE无业务、同键命令回读、换账号与冷启动UI |
+| S17 | TL-01/04/09/11 | 旧哈希/原路径回归、新grant旧入口拒绝、开关/降级检查 |
+| S18 | TL-06/09 | 78组件、真实13类及在线留出分开记数 |
+| S20 | TL-10 | 两组原始样本/部署配置/干扰记录、分位数/门槛判断 |
+
+文档中SNN是TS-SNN的简写。当前所有功能/性能/在线/UI步骤均未执行，任何勾选只允许在实际验收报告写入并核对输出后发生。
