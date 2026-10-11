@@ -39,3 +39,7 @@ V2026101201/02已应用，不修改字节；本Task追加V2026101203，实际H2/
 - 性能：未测，TL-10再按固定条件测量，不称达标。
 
 证据根 `C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master/.runtime/ag03-task-lifecycle/tl04`，isolated-r2-python/h2/mysql/compile/spring-package.log和冻结记录。真实MySQL仅本任务13326/schema fandazi_ag03_r2，凭证只传环境未入命令/提交。未构建APK，无本轮APK清理项。下一步TL-05，2.2生产默认关闭，合入master前另问。
+
+## 精确提交闭合
+
+Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`；Agent `f520b30d3251ede17c940692015d003a531e5487`。后续只回写状态及提交号，构建源码不变。

@@ -8,15 +8,15 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
-TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04执行中。
+TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04已按步骤验收提交，TL-05执行中。
 
 TL-04开发检查点：工具栅栏、按task/generation绑定与撤销grant、旧工具/领域入口隔离、只读执行回查及原订单支付重准备已实现；H2适用定向46项通过，追加无工具回复不延长授权正例后正在运行真实MySQL17项（含控制先提交/业务先提交双连接竞争）。尚未冻结验收提交，不勾选TL-04。历史旧外卖测试依赖已被应用扫描排除的组件，失败记录保留；当前17工具回归已通过9项。字段追加V2026101203，不修改已应用V2026101201/02，r2验收标准不变。
 
@@ -32,7 +32,7 @@ TL-04开发检查点：工具栅栏、按task/generation绑定与撤销grant、�
 | TL-01 | 2.2协议和新工具传输契约 | 已按步骤验收并提交 | TL-00 |
 | TL-02 | Spring任务目录、版本与私有查询 | 已按步骤验收并提交 | TL-01 |
 | TL-03 | Spring持久控制命令和焦点交接 | 已按步骤验收并提交 | TL-02 |
-| TL-04 | 工具栅栏、确认撤销及权威执行回读 | 执行中 | TL-03 |
+| TL-04 | 工具栅栏、确认撤销及权威执行回读 | 已按步骤验收并提交 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 未执行 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 未执行 | TL-05 |
 | TL-07 | Android任务入口、历史及新确认展示 | 未执行 | TL-06、相关Figma确认 |
@@ -168,11 +168,11 @@ def test_old_protocol_does_not_accept_control_fields(contracts, legacy_request):
 
 **文件：** 新栅栏服务、v2控制器/DTO/桥、receipt控制器；修改ConfirmationGrant两类、AgentV1ToolBridge以拒绝旧入口消费新grant。测试`AgentTaskFenceTest.java`、`AgentTaskGrantIsolationTest.java`、`AgentTaskReceiptTest.java`。
 
-- [ ] TL-04.1：建立S05/S13/S15/S17红测：旧task/focus/generation仍能写、新grant走旧入口、购买确认串支付须拒绝；补正常确认仍可写、暂停后新准备不能读旧缓存、支付重准备不新建订单的正例，冻结执行键及数量。
-- [ ] TL-04.2：按session→task→run/turn→command→grant→execution核对/统一相关锁序；栅栏校验、凭证消费、领域写入和执行记录同一Spring事务。取消/暂停/切换只撤销相关task未消费grant，取消后台不影响前台；提取共用17工具领域/幂等路径并回归旧协议。实现绑定原订单/支付停点的内部支付重准备，核验越权/已支付/重复请求/限流，只签新凭证不支付。
-- [ ] TL-04.3：实现内部执行记录只读回查：核验JWT/本人会话/原执行键，只返回提交状态、资源ID与安全摘要，不接受模型指定SQL/任意用户；查不到不能断言未执行。不是第18个模型业务工具。
-- [ ] TL-04.4：运行`mvn -q -Dtest=AgentTaskFenceTest,AgentTaskGrantIsolationTest,AgentTaskReceiptTest test`；真实MySQL双连接竞争“控制先提交/业务先提交”各一组，须旧写拒绝或业务恰一次，无死锁/跨HTTP长锁；隔离package退出0。
-- [ ] TL-04.5：报告区分HTTP接收次数和唯一执行次数，精确提交并回写。未核对真实竞争时保持待验收，不以mock锁测试替代。
+- [x] TL-04.1：建立S05/S13/S15/S17红测：旧task/focus/generation仍能写、新grant走旧入口、购买确认串支付须拒绝；补正常确认仍可写、暂停后新准备不能读旧缓存、支付重准备不新建订单的正例，冻结执行键及数量。
+- [x] TL-04.2：按session→task→run/turn→command→grant→execution核对/统一相关锁序；栅栏校验、凭证消费、领域写入和执行记录同一Spring事务。取消/暂停/切换只撤销相关task未消费grant，取消后台不影响前台；提取共用17工具领域/幂等路径并回归旧协议。实现绑定原订单/支付停点的内部支付重准备，核验越权/已支付/重复请求/限流，只签新凭证不支付。
+- [x] TL-04.3：实现内部执行记录只读回查：核验JWT/本人会话/原执行键，只返回提交状态、资源ID与安全摘要，不接受模型指定SQL/任意用户；查不到不能断言未执行。不是第18个模型业务工具。
+- [x] TL-04.4：运行`mvn -q -Dtest=AgentTaskFenceTest,AgentTaskGrantIsolationTest,AgentTaskReceiptTest test`；真实MySQL双连接竞争“控制先提交/业务先提交”各一组，须旧写拒绝或业务恰一次，无死锁/跨HTTP长锁；隔离package退出0。
+- [x] TL-04.5：报告区分HTTP接收次数和唯一执行次数，精确提交并回写。未核对真实竞争时保持待验收，不以mock锁测试替代。
 
 ```java
 @Test void oldGenerationCannotCreateOrder() {
@@ -335,3 +335,5 @@ def test_resume_keeps_original_filters(live_harness):
 | S26 | TL-06/07/09/10 | 明确返回原来源、目标变更失效、仅展示停点不自动业务 |
 
 文档中SNN是TS-SNN的简写。TL-00夹具已按步骤验收，功能/性能/在线/UI验收均未执行，任何勾选只允许在实际验收报告写入并核对输出后发生。
+
+TL-04已验收提交：Python91/H2 84/MySQL63、隔离compileall/package通过，真实双连接竞争通过；Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`、Agent `f520b30d3251ede17c940692015d003a531e5487`。[TL-04报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-04-acceptance.md)。TL-05执行中。
