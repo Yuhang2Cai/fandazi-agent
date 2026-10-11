@@ -1,0 +1,84 @@
+"""TL-06受理前API：真实ASGI/JWT/MySQL，分类/解释模型明确替身，不伪称在线模型。"""
+import asyncio
+import copy
+from types import SimpleNamespace
+import httpx
+import pytest
+from tests.task_test_support import task_case
+from tests.test_task_input_ownership import directory,decision
+from tests.test_context_session import settings
+from service.task_inputs import TaskInputCoordinator,TaskInputRequest,OwnershipModel
+from service.app import create_app
+import jwt
+import time
+
+
+def coordinator(c,*,invalid=False):
+    """工具故意不提供；归属与分类阶段若尝试工具就属于实现错误。"""
+    counts={'classify':0,'interpret':0,'semantic':0}
+    c['before_input']=c['runs'].load(c['request'].run_id)
+    def classify(query,trace,**kwargs):
+        counts['classify']+=1;return SimpleNamespace(intent='store_info')
+    async def extract(*args):
+        counts['interpret']+=1;return {'status':'invalid'} if invalid else {'status':'ready','purpose':'query'}
+    async def semantic(query,tasks):
+        counts['semantic']+=1;return decision(query)
+    engine=SimpleNamespace(classifier=SimpleNamespace(decide=classify),extractor=SimpleNamespace(interpret=extract),
+        context_settings=settings(),context_resolver=None)
+    engine.task_inputs=TaskInputCoordinator(engine,c['store'],semantic)
+    return engine,counts
+
+
+def payload(c):
+    """合法原文和公开目录由合成Spring内部调用构造，不含原退款原因/准备凭证。"""
+    return dict(schemaVersion='2.2',scope={'userId':c['scope'].user_id,'sessionId':c['scope'].session_id,'conversationEpoch':c['scope'].epoch},
+        requestId='input-api',query='先查一下门店营业时间',directory=directory())
+
+
+def test_internal_input_route_exists_before_any_business_admission(task_case):
+    """先建立404指定断言红测；实际入口只返回解释，不受理/暂停原退款或调用业务工具。"""
+    c=task_case;engine,counts=coordinator(c);secret='synthetic-task-input-api-secret-32-characters'
+    app=create_app(engine,secret)
+    async def run():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://synthetic',trust_env=False) as client:
+            token=jwt.encode({'sub':c['scope'].user_id,'exp':int(time.time())+60},secret,algorithm='HS256')
+            return await client.post('/internal/v2/agent/task-inputs/interpret',json=payload(c),headers={'Authorization':'Bearer '+token})
+    response=asyncio.run(run())
+    assert response.status_code==200,'受理前输入解释入口尚未接线'
+    assert response.json()['action']=='insert' and response.json()['intent']=='store_info'
+    assert counts=={'classify':1,'interpret':1,'semantic':1}
+    assert c['runs'].load(c['request'].run_id)==c['before_input']
+
+
+def test_retry_reuses_persisted_interpretation_even_after_directory_changes(task_case):
+    """重试回同解释，目录新版本不能迫使模型重跑并反向改任务；Spring后续CAS仍必须核旧版本。"""
+    c=task_case;engine,counts=coordinator(c);raw=payload(c)
+    first=asyncio.run(engine.task_inputs.interpret(TaskInputRequest.model_validate(raw)))
+    raw['directory']['focusVersion']+=1
+    again=asyncio.run(engine.task_inputs.interpret(TaskInputRequest.model_validate(raw)))
+    assert first==again and counts=={'classify':1,'interpret':1,'semantic':1}
+    assert c['runs'].load(c['request'].run_id)==c['before_input']
+
+
+def test_invalid_new_goal_does_not_stop_or_fill_original_task(task_case):
+    """新目标分类后目的不合法只澄清；原因/slots/原停点和业务trace完全不变。"""
+    c=task_case;engine,counts=coordinator(c,invalid=True)
+    result=asyncio.run(engine.task_inputs.interpret(TaskInputRequest.model_validate(payload(c))))
+    assert result['action']=='clarify' and result['taskKind'] is None
+    assert c['runs'].load(c['request'].run_id)==c['before_input'] and counts['interpret']==1
+
+
+def test_ownership_model_serializes_only_public_directory_and_exact_raw_input():
+    """核对真正传给适配器的完整JSON请求和预算；其他任务私有退款正文不在请求材料中。"""
+    config=settings(window_tokens=64000,output_tokens=3000)
+    config['budget']['profiles']['task_ownership']=copy.deepcopy(config['budget']['profiles']['slot_extract'])
+    requests=[]
+    async def invoke(wire):
+        import json
+        requests.append(wire);return json.dumps(decision('先查营业时间'),ensure_ascii=False)
+    model=OwnershipModel(config,invoke)
+    result=asyncio.run(model('先查营业时间',directory()))
+    wire=requests[0]
+    assert result['candidates'][0]['controlAction']=='insert'
+    assert wire['model']=='synthetic-test' and wire['max_tokens']==3000 and wire['response_format']=={'type':'json_object'}
+    assert '先查营业时间' in str(wire) and all(key not in str(wire) for key in ['confirmationGrantId','prepared','退款原因私密行程'])

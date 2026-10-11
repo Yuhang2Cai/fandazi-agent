@@ -219,11 +219,19 @@ class RunEngine:
                         raise ContextUnavailable('本轮可信来源未就绪，请重新选择对象')
                     scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
                     snapshot=self.conversation_store.load_snapshot(scope)
+                    task_runs=None
+                    if request.schema_version=='2.2':
+                        # 指代解析也必须先隔离，不能先在全会话解析退款对象再过滤模型窗口。
+                        from conversation.task_context import project_task_snapshot
+                        active=self.task_runtime.current.get() if self.task_runtime is not None else None
+                        if active is None:raise ContextUnavailable('任务上下文缺少可信执行认领')
+                        task_runs=self.task_runtime.store.runs_for_task(active['fence'],active['owner'])
+                        snapshot=project_task_snapshot(snapshot,request.run_id,task_runs)
                     if not snapshot.active or snapshot.source_gap:raise ContextUnavailable('会话来源不完整，请重新选择对象')
                     if not any(row.kind=='user' and row.source_id==source['sourceMessageId'] and row.body.get('text')==request.query for row in snapshot.events):
                         raise ContextUnavailable('本轮原文未保存，请稍后重试')
                     resolution=self.context_resolver(request.query,snapshot,request.context.get('selectionRef'),source_id=source['sourceMessageId']) if self.context_resolver else None
-                    context_session=ContextSession(snapshot,request.run_id,self.context_settings,current_source_id=source['sourceMessageId'],resolution=resolution)
+                    context_session=ContextSession(snapshot,request.run_id,self.context_settings,current_source_id=source['sourceMessageId'],resolution=resolution,task_run_ids=task_runs)
                 return context_session
             downstream_emit=emit
             async def record_emit(kind,payload,status='running',**metadata):
@@ -271,8 +279,14 @@ class RunEngine:
                 if state is None or state.get('contextClassificationPending'):
                     # 入口仅输出十三类唯一标签；复合任务不再附带另一个主意图或复杂度布尔。
                     await emit("progress", dict(stepId="classify", label="正在理解请求", stepStatus="running"))
-                    decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id,
-                        **({'context_supplier':context_supplier} if self.context_settings is not None else {}))
+                    validated_input=state.get('taskInputDecision') if request.schema_version=='2.2' and state else None
+                    if validated_input and validated_input.get('intent'):
+                        # 分类来自同库归属回执且原文摘要已与Spring许可匹配，不能再分类反向改变已创建task。
+                        from types import SimpleNamespace
+                        decision=SimpleNamespace(intent=validated_input['intent'])
+                    else:
+                        decision = await asyncio.to_thread(self.classifier.decide, request.query, request.trace_id,
+                            **({'context_supplier':context_supplier} if self.context_settings is not None else {}))
                     await emit("intent_decided", dict(intent=decision.intent))
                     await emit("progress", dict(stepId="classify", label="已理解请求", stepStatus="succeeded"))
                     checkpoint_version=state.get('checkpointVersion',0) if state is not None else 0
@@ -280,6 +294,7 @@ class RunEngine:
                                  intent=decision.intent, intentSchemaVersion="2.0", contextProtocolVersion=request.schema_version,
                                  phase="initial", slots={}, status="running")
                     if request.schema_version=='2.2':state['checkpointVersion']=checkpoint_version
+                    if validated_input:state['taskInputDecision']=copy.deepcopy(validated_input)
                     self._bind_conversation_source(state,request)
                     # 显式比较使用Spring重查的公开资料，不进入可能保存长期偏好的记忆准备。
                     # 分类结果仍记录；这个边界限制副作用，避免普通比较问题被当作记忆授权。
@@ -341,6 +356,7 @@ class RunEngine:
                             # 纯确认、候选澄清答案和非业务类不额外调用模型；固定结果供解释和执行共享。
                             if (self.context_model_resolver is not None and not state.get('contextClarification')
                                     and state['intent'] not in {'greeting','chitchat','faq','out_of_scope'}
+                                    and not self._strict_quantity_answer(state,request)
                                     and self._explicit_quantity_correction(state,request.query,session) is None
                                     and not self._explicit_id_without_reference(request.query,session.resolution)):
                                 session.resolution=await self.context_model_resolver(request.query,session,request.context.get('selectionRef'))
@@ -439,6 +455,13 @@ class RunEngine:
                 value=int(match[1]),operation='replace',scope='current_run',raw=query,start=0,end=len(query),
                 confidence=1.,supersedes=prior[0]['fact_id'])])
 
+    @staticmethod
+    def _strict_quantity_answer(state,request):
+        """可信数量归属与私有停点双重匹配；仅完整ASCII整数可跳过模型，不承接其他字段或复合指令。"""
+        return (request.schema_version=='2.2' and state.get('taskInputDecision',{}).get('reasonCode')=='strict_quantity'
+            and state.get('intent')=='group_buy_order' and state.get('contextPurpose')=='purchase' and state.get('phase')=='quantity'
+            and state.get('status')=='waiting_input' and request.query.isascii() and request.query.isdecimal() and 1<=int(request.query)<=99)
+
     async def _interpret_context(self,state,request,emit,session):
         """解释当前目的并保存经原文校验的限制；失败保持等待，不能沿历史写目的兜底。"""
         intent=state['intent']
@@ -447,7 +470,10 @@ class RunEngine:
             return True
         if intent=='composite':return True
         # 明确的同任务数量修订已有完整依据，无需让模型重新猜测原购买对象及纠正引用。
-        result=self._explicit_quantity_correction(state,request.query,session)
+        typed_quantity=self._strict_quantity_answer(state,request)
+        # 裸数字只有可信归属回执与私有数量停点同时匹配才按份数解释；不补写“份”到用户原句。
+        result=(dict(status='ready',purpose='purchase',purpose_evidence=request.query,turn_role='answer',slots={'quantity':int(request.query)},
+            objects=[],unsupported_conditions=[],candidates=[]) if typed_quantity else self._explicit_quantity_correction(state,request.query,session))
         if result is None:result=await self.extractor.interpret(request.query,request.context,intent,session)
         if result['status']!='ready':
             # 原始模型正文可能包含私有上下文，检查点只保存程序校验器给出的稳定原因码。
@@ -458,26 +484,20 @@ class RunEngine:
             # 类内解释与对象选择拥有独立等待，业务原因/正文/确认阶段不能被统一query覆盖。
             await self._context_pause(state,request,emit,session.snapshot,[],
                 '当前目的或对象存在歧义，请明确要查询的信息或要申请的操作。','purpose');return False
+        expected=(state.get('taskInputDecision',{}).get('purpose') or state.get('contextPurpose')) if request.schema_version=='2.2' else None
+        if expected is not None and result['purpose']!=expected:
+            # 新run在切换前已验证目的，在途run沿原目的；抽槽不能把只读查询升级为办理，或把原订单支付改为再购买。
+            await self._context_pause(state,request,emit,session.snapshot,[],
+                '本轮业务目的与已受理目标不一致，请明确继续查询还是发起新的办理任务。','purpose');return False
         # 本轮解释已有效，清除旧拒绝停点的诊断，避免成功状态被上一次失败标记污染。
         state.pop('contextInterpretationFailure',None)
         if state.get('contextClarification',{}).get('kind')=='purpose':state.pop('contextClarification',None)
         # 新任务建议只触发切换询问；不能把它当原业务原因或自动调度另一任务。
-        if state.get('contextPurpose') and state.get('status') in {'waiting_input','waiting_confirmation'} and result['turn_role']=='new_task':
+        if (request.schema_version!='2.2' and state.get('contextPurpose')
+                and state.get('status') in {'waiting_input','waiting_confirmation'} and result['turn_role']=='new_task'):
             await self._context_pause(state,request,emit,session.snapshot,[],
                 '当前还有未完成事项，请回复继续原任务或取消原任务。','task_switch');return False
         old_slots=copy.deepcopy(state['slots']);changes=result['slots']
-        # 任一已准备内容变化使旧授权版本失效；不将本轮confirmationAccepted用于修改后的动作。
-        if state.get('prepared') and any(old_slots.get(key)!=value for key,value in changes.items()
-                if key in {'voucherId','dealId','orderId','quantity','reason','subject','description'}):
-            state.setdefault('contextInvalidatedActions',[]).append({key:copy.deepcopy(state.get(key)) for key in ('prepared','summary','action','actionVersion')})
-            for key in ('prepared','summary','action','contextConfirmedVersion'):state.pop(key,None)
-            state['actionVersion']=state.get('actionVersion',1)+1;state['phase']='initial'
-        state['contextPurpose']=result['purpose'];state['contextPurposeEvidence']=result.get('purpose_evidence')
-        # 只记录能力观测，不以此布尔值授予任何工具或写入权限；执行仍经目的/阶段门控。
-        state['contextCapabilityGap']=bool(result.get('capability_gap',False))
-        state['slots'].update(changes);state['contextObjects']=result['objects']
-        if intent=='group_buy_order' and result['purpose'] in {'query','purchase'}:state['slots']['operation']=result['purpose']
-        state['unsupportedConditions']=result['unsupported_conditions']
         from conversation.facts import validate_candidate
         source=session.current_source_id+':0';existing=copy.deepcopy(session.facts(intent)['constraints']);unresolved=[]
         candidates=copy.deepcopy(result['candidates'])
@@ -494,10 +514,10 @@ class RunEngine:
                     scope='current_run',raw=request.query,start=0,end=len(request.query),confidence=1.,
                     supersedes=old['fact_id'] if old else None))
         for candidate in candidates:
-            fact=validate_candidate(request.query,candidate,source,existing,entities=session.snapshot.entities)
+            fact=validate_candidate(request.query,candidate,source,existing,entities=session.snapshot.entities,typed_field='quantity' if typed_quantity else None)
             # 账本保存原始候选，投影器再从真实用户原句校验；不能把已验证派生结构冒充候选字段。
             await self._record_context(state,'correction' if candidate.get('operation') in {'replace','remove','exclude'} else 'constraint',
-                dict(candidate=candidate,validation=fact))
+                dict(candidate=candidate,validation=fact,**({'typedField':'quantity'} if typed_quantity else {})))
             if fact.get('status')=='active' and fact.get('supersedes'):
                 for previous in existing:
                     if previous['fact_id']==fact['supersedes']:previous['status']='superseded'
@@ -516,6 +536,21 @@ class RunEngine:
             # 必要限制未解析不能忽略后报全部满足；保留原候选和原业务停点供本轮澄清。
             await self._context_pause(state,request,emit,session.snapshot,[],
                 '部分限制的口径、范围或纠正对象不明确，请补充；预算请说明人均、总价或每份。','purpose');return False
+        # 所有原文候选通过后才应用槽位与撤销；非法/低置信度纠正仅澄清，保留原准备、版本和授权期限。
+        changed_fields=sorted(key for key,value in changes.items() if old_slots.get(key)!=value
+            and key in {'voucherId','dealId','orderId','quantity','reason','subject','description'})
+        if state.get('prepared') and changed_fields:
+            state.setdefault('contextInvalidatedActions',[]).append({key:copy.deepcopy(state.get(key)) for key in ('prepared','summary','action','actionVersion')})
+            for key in ('prepared','summary','action','contextConfirmedVersion'):state.pop(key,None)
+            state['actionVersion']=state.get('actionVersion',1)+1;state['phase']='initial'
+            if request.schema_version=='2.2':
+                state['taskPreparationInvalidation']=dict(actionVersion=state['actionVersion'],changedFields=changed_fields,status='pending')
+        state['contextPurpose']=result['purpose'];state['contextPurposeEvidence']=result.get('purpose_evidence')
+        # 只记录能力观测，不以此布尔值授予任何工具或写入权限；执行仍经目的/阶段门控。
+        state['contextCapabilityGap']=bool(result.get('capability_gap',False))
+        state['slots'].update(changes);state['contextObjects']=result['objects']
+        if intent=='group_buy_order' and result['purpose'] in {'query','purchase'}:state['slots']['operation']=result['purpose']
+        state['unsupportedConditions']=result['unsupported_conditions']
         # 筛选只采用对应口径的明确有效值，人均预算不能直接作为每份套餐总价筛选。
         state['contextFilters']={}
         for fact in existing:
@@ -543,9 +578,15 @@ class RunEngine:
         """读取本轮可信范围；自动绑定依赖的账本缺失时停止，不把采集失败当完整证据。"""
         from conversation.models import ConversationScope
         source=request.context.get('conversationSource')
-        if request.schema_version!='2.1' or not source or self.conversation_store is None:return None
+        if request.schema_version not in {'2.1','2.2'} or not source or self.conversation_store is None:return None
         scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
         snapshot=await asyncio.to_thread(self.conversation_store.load_snapshot,scope)
+        if request.schema_version=='2.2':
+            from conversation.task_context import project_task_snapshot
+            active=self.task_runtime.current.get() if self.task_runtime is not None else None
+            if active is None:raise ToolFailure('DEPENDENCY_UNAVAILABLE','任务上下文缺少可信执行认领')
+            allowed=await asyncio.to_thread(self.task_runtime.store.runs_for_task,active['fence'],active['owner'])
+            snapshot=project_task_snapshot(snapshot,request.run_id,allowed)
         if not snapshot.active:raise ToolFailure('DEPENDENCY_UNAVAILABLE','会话上下文已失效，请重新选择对象')
         if require_current and not any(row.kind=='user' and row.source_id==source['sourceMessageId'] and row.body.get('text')==request.query for row in snapshot.events):
             raise ToolFailure('DEPENDENCY_UNAVAILABLE','本轮上下文来源未保存，请稍后重新选择对象')
@@ -581,6 +622,9 @@ class RunEngine:
                 if len(invalidated)>=100:raise ToolFailure('CONFLICT','本任务修订次数过多，请取消后重新发起')
                 invalidated.append(dict(actionVersion=state.get('actionVersion',1),prepared=copy.deepcopy(state.get('prepared',{})),summary=copy.deepcopy(state.get('summary',{}))))
                 state.update(phase='initial',status='running',prepared={},summary={},actionVersion=state.get('actionVersion',1)+1)
+                if state.get('contextProtocolVersion')=='2.2':
+                    # 指代消歧改换资源与字段纠正走同一撤销屏障；只保存字段名，不公开旧grant。
+                    state['taskPreparationInvalidation']=dict(actionVersion=state['actionVersion'],changedFields=[field],status='pending')
                 state.pop('action',None)
             state['slots'][field]=identifier
 
@@ -597,7 +641,7 @@ class RunEngine:
 
     async def _handle_context_reference(self,state,request,emit,before_context=None,*,session=None):
         """歧义/澄清门控先于填槽和工具；上下文答案不变成原因，确认仍走原后端凭证路径。"""
-        if self.context_resolver is None or request.schema_version!='2.1':return False
+        if self.context_resolver is None or request.schema_version not in {'2.1','2.2'}:return False
         # 无业务对象的回复无需读取候选账本；话题视图已由有预算回复入口管理。
         if state.get('intent') in {'greeting','chitchat','faq','out_of_scope'} and not state.get('contextClarification'):return False
         from conversation.clarification import answer

@@ -33,7 +33,7 @@ class _WireBudget(ModelBudget):
 class ContextSession:
     """固定本轮快照和策略，提供 render 入口；observations 仅记录公开计量和版本。"""
 
-    def __init__(self,snapshot,run_id,settings,*,current_source_id=None,resolution=None):
+    def __init__(self,snapshot,run_id,settings,*,current_source_id=None,resolution=None,task_run_ids=None):
         """复制不可变版本及公开解析，不继承其他 run 限制，不读取私有 prepared 或密钥。
 
         snapshot 必须来自本轮可信 scope；run_id 是 Spring 分配的当前运行，
@@ -42,6 +42,11 @@ class ContextSession:
         self.snapshot=ContextSnapshot.model_validate_json(snapshot.model_dump_json())
         self.run_id=run_id;self.settings=copy.deepcopy(settings);self.current_source_id=current_source_id
         self.resolution=copy.deepcopy(resolution);self.observations=[]
+        # 仅2.2协调器传入MySQL不可变绑定；旧2.1调用保持原run/goal规则。
+        self.task_run_ids=None if task_run_ids is None else frozenset(task_run_ids)
+        if self.task_run_ids is not None:
+            from conversation.task_context import project_task_snapshot
+            self.snapshot=project_task_snapshot(self.snapshot,self.run_id,self.task_run_ids)
         if resolution is not None:validate_public(resolution)
 
     def audit_reference(self):
@@ -52,6 +57,15 @@ class ContextSession:
 
     def _scoped(self,goal_ref):
         """必要事实按真实事件 run/goal 归属过滤；历史原句仍是历史，不使旧条件重新生效。"""
+        if self.task_run_ids is not None:
+            from conversation.task_context import project_task_snapshot
+            scoped=project_task_snapshot(self.snapshot,self.run_id,self.task_run_ids)
+            # run归属已先验证；同task新run合法跟进可以继承条件，复合图仍按goal独立筛选。
+            def task_belongs(row):
+                """目标级事实必须匹配真实goal；无goal的同task事实继续由13类字段表限制。"""
+                return row.get('goal_ref') is None or (goal_ref is not None and row['goal_ref']==goal_ref)
+            return scoped.model_copy(update={'constraints':tuple(row for row in scoped.constraints if task_belongs(row)),
+                'corrections':tuple(row for row in scoped.corrections if task_belongs(row))})
         runs={event.source_id:event.run_id for event in self.snapshot.events}
         def belongs(row):
             """候选缺归属不能默认归当前目标；明确目标或源事件提供唯一归属才可注入。"""

@@ -2,3 +2,22 @@
 version: ag03-r2
 task_lifecycle:
   enabled: false
+
+# 控制解释与13类业务分类分离；仅人工审核完整原句，不做子串、前缀或有损清洗。
+input_ownership:
+  version: task-ownership-r2
+  # 模型自报分数只用于决策门槛，不称为校准概率；开发集固定后在线留出不调阈值。
+  threshold: 0.90
+  margin: 0.15
+  exact:
+    继续: continue_or_unique_resume
+    继续当前任务: continue
+    暂停当前任务: pause
+    取消当前任务: cancel
+    取消: cancel
+    先不买了: clarify_purchase
+    你好: no_task
+    您好: no_task
+    嗨: no_task
+    哈喽: no_task
+    你是谁: no_task

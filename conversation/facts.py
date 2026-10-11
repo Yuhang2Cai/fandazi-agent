@@ -122,7 +122,7 @@ def _explicit_number(raw,field,value,prior=None):
     return False
 
 
-def validate_candidate(query,candidate,source_ref,existing,goal_refs=(),entities=()):
+def validate_candidate(query,candidate,source_ref,existing,goal_refs=(),entities=(),*,typed_field=None):
     """校验限制/纠正候选；失败保留原文 unresolved，不覆盖已有值，不产生交易授权。
 
     参数 existing 为已有事实，goal_refs/实体来自同一快照。高置信度只是候选筛选，
@@ -160,7 +160,10 @@ def validate_candidate(query,candidate,source_ref,existing,goal_refs=(),entities
         targets=labels.get(item.field,(str(item.value),))
         if prior is None or prior.get("value")!=item.value or not any(word in item.raw for word in ("取消","撤销","不再限制")) or not any(word in item.raw for word in targets):
             result["reason"]="unresolved_removal_target";return result
-    elif item.field in INTEGER_FIELDS and not _explicit_number(item.raw,item.field,item.value,prior):
+    elif item.field in INTEGER_FIELDS and not _explicit_number(item.raw,item.field,item.value,prior) and not (
+            typed_field=='quantity' and item.field=='quantity' and item.scope=='current_run' and item.goal_ref is None
+            and item.raw==query and query.isascii() and query.isdecimal() and 1<=int(query)<=99 and int(query)==item.value):
+        # 类型字段只由调用方已核验的同run数量停点传入；其余数字仍须原文明确单位，禁止模型自报类型绕过。
         result["reason"]="value_not_grounded_in_span";return result
     # 否定可能是否定目标、限制或整项操作；无法确定时不把正向 set 生效。
     negative=any(word in item.raw for word in ("不要","不看","不吃","别","取消","撤销","排除"))

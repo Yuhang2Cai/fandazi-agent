@@ -1809,3 +1809,11 @@ CC-10必需步骤证据齐全，本阶段冻结验收退出；回写计划不修
 - 最终精确凭证扫描Agent 124 + Phone 18个实际增量，实际本地凭证值匹配0。独立归档/首次失败/正式绿检及本次签名检查分别保留在任务.runtime；实际提交树与拟提交树相同。原dirty和ASR权重未混入，未执行merge或push。
 - CC-11.1—5必需步骤已全部闭合；五维结论及限制见上文，数据/截图/性能的不同证据层级保留。模型仅受控合成启用，生产四开关仍false，部署及真实用户留存未执行。
 - 两仓master仍为原记录提交，待用户对本次双仓合并明确同意。文档回写先记录本节再勾选计划，验收标准没有改变。最终分支文档提交号在Git状态及交付答复中核对，不要求报告包含自己的提交哈希。
+
+## AG03-OWNERSHIP-R2-DEV（2026-10-12，开发中）
+
+目的：将任务输入归属与原13类意图区分，避免退款原因/投诉正文误吞插问；新run仍复用本地审核精确规则→decision-model-preview→原重模型→out_of_scope。版本：task-ownership-r2，新增task_ownership独立预算入口；归属两个互异有限分数候选，领先≥0.90且差值≥0.15，原文Unicode码点区间。不得与AG02指代单对象阈值或旧提示词直接横比。
+
+控制变量/规模：冻结60条开发语料ownership-dev-r2.yaml；新增13×6组件矩阵与原AG02矩阵分开计数，语义/分类响应明确替身。实际命令：python -m pytest tests/test_task_input_ownership.py tests/test_task_context_scope.py tests/test_task_intent13_matrix.py tests/test_context_intent_rule_matrix.py -q。首轮233项中220通过、13个工具检查因测试错误使用status键失败；按实际verdict字段修正后新增矩阵及跟进边界79项通过。原失败日志selftest-matrix-1保留。
+
+真实Agent MySQL受理前回执/API首批6项通过，HTTP调用和完整序列化模型请求已核对；适配器响应为替身。未完成在线测量，未测真实模型准确率/耗时/并发，不称达到TL-09质量或TL-10性能门槛。该轮仍开发，最终隔离组合结果见后续TL-06验收报告；不修改本轮开发阈值迎合留出。

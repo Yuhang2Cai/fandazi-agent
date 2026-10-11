@@ -38,7 +38,11 @@ def project_facts(snapshot):
             query=queries.get(event.source_id,"")
             goal_refs=tuple(goal["goal_id"] for item in pending.values() for goal in item.get("goals",[]))
             user_ref=event.source_id+":0"
-            fact=validate_candidate(query,body.get("candidate",{}),user_ref,tuple(constraints),goal_refs,tuple(entities.values()))
+            stop=pending.get(event.run_id,{})
+            # 重放不信任已保存validation：必须再次找到同run先前真实数量停点；其他run/自由文本字段均不授予裸数字单位。
+            typed=('quantity' if body.get('typedField')=='quantity' and stop.get('intent')=='group_buy_order'
+                and stop.get('status')=='waiting_input' and stop.get('business_phase')=='quantity' else None)
+            fact=validate_candidate(query,body.get("candidate",{}),user_ref,tuple(constraints),goal_refs,tuple(entities.values()),typed_field=typed)
             if fact["status"]=="active" and fact.get("supersedes"):
                 for prior in constraints:
                     if prior["fact_id"]==fact["supersedes"]:prior["status"]="superseded"

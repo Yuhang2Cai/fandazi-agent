@@ -340,3 +340,6 @@ def test_resume_keeps_original_filters(live_harness):
 TL-04已验收提交：Python91/H2 84/MySQL63、隔离compileall/package通过，真实双连接竞争通过；Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`、Agent `f520b30d3251ede17c940692015d003a531e5487`。[TL-04报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-04-acceptance.md)。TL-05已按步骤验收提交，TL-06执行中。
 
 TL-05已按步骤验收提交：隔离Python193/H2 87/MySQL66、compileall/package通过；Phone `6e1e1af480605d24371d78c8cefc64b32e248e7c`、Agent `61fc4f57e04d808fbfa38a34667e1bd2ce2d31ce`。[TL-05报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-05-acceptance.md)。TL-06执行中，跨库故障/在线模型/UI/性能仍待后续。
+
+
+TL-06开发检查点：组合自测Python299项通过（含新增13×6矩阵及原AG02矩阵，非在线模型次数）；Spring任务回归82项修复旧夹具后通过。已接入实际确认摘要重查、修订待撤销检查点/内部幂等撤销、2.2消歧、严格数量与显式页面引用；正在补充拒绝边界并准备固定源码/真实MySQL/隔离验收，未勾选TL-06。首次失败及夹具修正保留于本地tl06证据，跨库故障/在线模型/UI/性能仍待后续。

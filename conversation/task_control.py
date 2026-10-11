@@ -47,7 +47,8 @@ def refresh_checkpoint(state,generation):
     else:value['completedTasks']={node:result for node,result in completed.items() if node_tools.get(node) in WRITES}
     from conversation.facts import public_copy
     value['completedTasks']=public_copy(value['completedTasks'])
-    for key in ('prepared','summary','action','confirmedTasks','contextConfirmedVersion','confirmationDealTitle'):value.pop(key,None)
+    for key in ('prepared','summary','action','confirmedTasks','contextConfirmedVersion','confirmationDealTitle','taskPreparationInvalidation'):value.pop(key,None)
+    # 已提交控制由Spring原子撤销受影响任务授权；恢复用新代次，不能重发旧turn的参数撤销并误伤新准备。
     # 输入停点恢复只展示原待填字段；“继续”不能被补进退款原因/投诉正文。
     if old_phase=='confirmation':
         value['phase']='initial'
@@ -69,9 +70,11 @@ def refresh_checkpoint(state,generation):
 
 class TaskRuntime:
     """把原工作流包在持久许可内；输出先保存/补交Spring，再发布同一事件身份。"""
-    def __init__(self,store,authority,enabled=False):
+    def __init__(self,store,authority,enabled=False,require_input_decision=False):
         """默认关闭新2.2受理；已有控制仓储独立可用，不跨协议恢复旧快照。"""
         self.store=store;self.authority=authority;self.enabled=enabled
+        # 生产2.2装配必须开启；旧TL-05组件替身只验执行协调时显式保留默认关闭，不能作集成证据。
+        self.require_input_decision=require_input_decision
         self.current=ContextVar('ag03-turn-'+str(uuid.uuid4()),default=None)
 
     def active(self):
@@ -96,6 +99,8 @@ class TaskRuntime:
 
     async def action_version(self,state,node,tool,payload):
         """动作键分配先持久化；同一逻辑重试沿用原键，新鲜读取/准备换版本后才发HTTP。"""
+        # 新读取/准备和业务写入均先结算已持久修订，HTTP失败不得越过屏障分配新动作键。
+        await self.settle_invalidation(state)
         ctx=self.active()
         async with ctx['action_lock']:
             await self.guard();actions=state.setdefault('taskActions',{});old=actions.get(node)
@@ -106,6 +111,16 @@ class TaskRuntime:
             actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
             state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
             await self.save(state);return version
+
+    async def settle_invalidation(self,state):
+        """先保存待撤销检查点，再调用固定内部管理入口；原回执重试不会撤销后续新准备。"""
+        pending=state.get('taskPreparationInvalidation')
+        if pending is None or pending.get('status')=='completed':return
+        if state.get('inFlightWrite') or state.get('uncertain'):raise TaskConflict('写入结果未知，不能通过纠正换键')
+        # save自身只做许可/CAS，不调用此方法，避免递归；网络调用在两个本地短事务之间。
+        await self.save(state)
+        await self.authority.invalidate_preparation(self.active()['request'],pending['actionVersion'],pending['changedFields'])
+        await self.guard();pending['status']='completed';await self.save(state)
 
     async def action_outcome(self,state,node,outcome,result=None):
         """保存已发送/已提交/不明结果，控制ACK读取同一私有检查点；不以HTTP次数计算业务数。"""
@@ -159,6 +174,8 @@ class TaskRuntime:
                 await engine._confirm(state,collect,'pay_mock_order',prepared['summary'])
             else:await engine._execute_workflow(request,collect)
             await self.guard();state=await asyncio.to_thread(engine.store.load,request.run_id)
+            # 纠正后若先停在其他待填字段，也须在完成响应前撤销旧准备，不能依赖未来一定会调用新工具。
+            await self.settle_invalidation(state)
             if not events or events[-1]['eventType'] not in {'run_completed','error','input_required','confirmation_required'}:raise TaskConflict('轮次缺完整停点结果')
             result=dict(schemaVersion='2.2',runId=request.run_id,traceId=request.trace_id,status=events[-1]['status'],intent=state.get('intent') or 'out_of_scope',events=events)
             if result['status']=='failed':result['error']=events[-1]['payload']
@@ -171,7 +188,7 @@ class TaskRuntime:
         """在发送NDJSON响应头前完成持久认领，重复在途返回409；原完成结果仍可补交。"""
         if not self.enabled and not await asyncio.to_thread(self.store.known_task,request.context['taskAdmission']['fence']):raise HTTPException(503,'任务生命周期执行链路尚未启用')
         authority=await self.authority.admission(request)
-        try:accepted=await asyncio.to_thread(self.store.claim,request,authority)
+        try:accepted=await asyncio.to_thread(self.store.claim,request,authority,self.require_input_decision)
         except TaskConflict as error:raise HTTPException(409,'轮次来源或当前许可冲突') from error
         if accepted['disposition']=='processing':raise HTTPException(409,'原轮次正在执行或等待核查')
         request._task_claim=accepted;return accepted

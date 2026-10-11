@@ -222,7 +222,21 @@ def build_engine():
         active.task_controls=TaskStore(store,task_ledger)
         # 缺AG02语义前置只挂控制历史，不执行2.2业务；完整配置关闭新建时仍可处理已登记任务。
         if injected and all(settings['features'][key] for key in ('collect_events','deterministic_binding','model_binding')):
-            active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled)
+            # 新调用入口必须有独立已核实预算；关闭且未配置时只挂控制回读，不能借旧模型窗口执行2.2。
+            configured='task_ownership' in settings.get('budget',{}).get('profiles',{})
+            if task_enabled or configured:
+                from service.task_inputs import OwnershipModel,TaskInputCoordinator
+                ownership_profile=load_profile(settings,'task_ownership')
+                if ownership_profile.model!=QWEN_NAME:raise ValueError('任务归属模型与预算不一致')
+                async def ownership_invoke(request):
+                    """完整预算请求原样发送一次；不增加SDK隐式重试，不打印模型凭证或原始响应。"""
+                    import httpx
+                    async with httpx.AsyncClient(timeout=35,trust_env=False) as client:
+                        response=await client.post(QWEN_URL.rstrip('/')+'/chat/completions',headers={'Authorization':'Bearer '+QWEN_KEY},json=request)
+                        response.raise_for_status();body=response.json()
+                        return body['choices'][0]['message']['content']
+                active.task_inputs=TaskInputCoordinator(active,active.task_controls,OwnershipModel(settings,ownership_invoke))
+                active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled,require_input_decision=True)
     if settings['features']['model_binding']:
         from conversation.quality import validate_release
         from conversation.synthetic_guard import SyntheticBindingGuard

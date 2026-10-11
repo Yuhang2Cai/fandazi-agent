@@ -79,6 +79,9 @@ def create_app(engine=None, internal_secret=None):
     # 控制与普通执行分离；即使停止新建任务，已有控制回执仍可持久回读。
     from service.task_controls import task_control_router
     app.include_router(task_control_router(ensure_engine,internal_secret))
+    # 输入归属先于业务轮次受理；该内部入口不构造虚假TaskFence、不调用领域工具。
+    from service.task_inputs import task_input_router
+    app.include_router(task_input_router(ensure_engine,internal_secret))
 
     @app.get("/internal/v2/health")
     async def health():

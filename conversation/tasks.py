@@ -23,6 +23,11 @@ def digest(value):
     return hashlib.sha256(canonical(value).encode('utf-8')).hexdigest()
 
 
+def task_key(scope,task_id):
+    """统一完整scope和任务身份编码；只作索引，不代替任何身份/版本或执行许可校验。"""
+    return digest([scope.key,task_id])
+
+
 class TaskValue(BaseModel):
     """冻结内部原始载荷；返回深复制避免调用方修改已验证身份。"""
     model_config=ConfigDict(extra='forbid',frozen=True)
@@ -53,7 +58,7 @@ class TaskFence(TaskValue):
     @property
     def task_key(self):
         """全范围task索引；相同task字符串在不同账号中不能互相命中。"""
-        return digest([self.scope.key,self.value['conversationTaskId']])
+        return task_key(self.scope,self.value['conversationTaskId'])
 
 
 class TurnAdmission(TaskValue):

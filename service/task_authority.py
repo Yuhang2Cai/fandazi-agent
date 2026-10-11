@@ -33,7 +33,9 @@ class TaskAuthorityClient:
         fence=request.context['taskAdmission']['fence'];scope=fence['scope']
         value=await self.call('GET','/internal/v2/task-admissions/'+quote(fence['turnId'],safe=''),request.user_id,
             params=dict(userId=request.user_id,sessionId=request.session_id,conversationEpoch=scope['conversationEpoch']))
-        if set(value)!= {'schemaVersion','traceId','bodySha256','source','admission','completedResult'} or value['schemaVersion']!='2.2':raise TaskConflict('权威回执字段无效')
+        required={'schemaVersion','traceId','bodySha256','source','admission','completedResult'}
+        if not required.issubset(value) or set(value)-required-{'requestId'} or value['schemaVersion']!='2.2':raise TaskConflict('权威回执字段无效')
+        if 'requestId' in value and (not isinstance(value['requestId'],str) or not value['requestId']):raise TaskConflict('权威来源身份无效')
         self.contracts.task_payload('turnAdmission',value['admission'])
         if value['completedResult'] is not None:self.contracts.task_payload('turnCompletionRequest',value['completedResult'])
         return value
@@ -60,4 +62,12 @@ class TaskAuthorityClient:
             params=dict(userId=request.user_id,sessionId=request.session_id,conversationEpoch=s['conversationEpoch'],conversationTaskId=f['conversationTaskId'],runId=f['runId'],turnId=f['turnId']))
         if result.get('state') not in {'unknown','committed'} or result.get('conversationTaskId')!=f['conversationTaskId'] or result.get('runId')!=f['runId'] or result.get('turnId')!=f['turnId']:
             raise TaskConflict('执行回查归属不符')
+        return result
+
+    async def invalidate_preparation(self,request,version,fields):
+        """只撤销当前可信task的旧准备，不调用17业务工具；同动作版本和字段集合必须回同一回执。"""
+        body=dict(schemaVersion='2.2',fence=request.context['taskAdmission']['fence'],traceId=request.trace_id,
+            actionVersion=version,changedFields=sorted(fields))
+        result=await self.call('POST','/internal/v2/task-preparations/invalidate',request.user_id,body=body)
+        if result!=dict(schemaVersion='2.2',state='invalidated',actionVersion=version):raise TaskConflict('参数修订回执不一致')
         return result

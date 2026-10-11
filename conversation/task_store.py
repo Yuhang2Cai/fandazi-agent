@@ -37,6 +37,9 @@ class TaskStore:
         self.inbox=Table('agent_task_control_inbox',m,Column('command_id',String(100),primary_key=True),Column('scope_key',String(64),nullable=False),
             Column('request_hash',String(64),nullable=False),Column('request',JSON,nullable=False),Column('decision',String(10),nullable=False),
             Column('ack',JSON,nullable=False),Column('updated_at',DateTime,nullable=False))
+        # 归属解释和新run分类先于Spring任务切换；同requestId持久复用，重试不能重新解释反向改任务。
+        self.inputs=Table('agent_task_input_decisions',m,Column('input_key',String(64),primary_key=True),Column('scope_key',String(64),nullable=False),
+            Column('request_id',String(100),nullable=False),Column('fingerprint',String(64),nullable=False),Column('result',JSON,nullable=False))
         self.metadata=m;m.create_all(self.engine)
 
     def _scope(self,c,scope):
@@ -67,7 +70,46 @@ class TaskStore:
         """模型前后/工具前后的短事务本地复核；HTTP权威复核由服务协调器另行完成。"""
         with self.engine.begin() as c:self._guard(c,fence,owner)
 
-    def claim(self,request,authoritative):
+    def runs_for_task(self,fence,owner):
+        """返回同scope当前可信task的不可变run集合；先复核认领，不接受请求上传的候选集合。
+
+        该短事务只读取本地绑定，不在锁内调用Spring或模型；协调器另行回读权威许可。
+        """
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner)
+            rows=c.execute(select(self.bindings.c.run_id).where(self.bindings.c.task_key==f.task_key)).scalars().all()
+            if f.value['runId'] not in rows:raise TaskFenced('任务运行绑定缺失')
+            return frozenset(rows)
+
+    def task_history_runs(self,scope,task_id):
+        """受理前读取本人同epoch的公开历史run绑定；无绑定返回空，不将目录版本当执行许可。"""
+        # 与TaskFence.task_key共用唯一编码，避免自行拼接task字符串形成跨scope索引。
+        from conversation.tasks import task_key
+        key=task_key(scope,task_id)
+        with self.engine.connect() as c:
+            return frozenset(c.execute(select(self.bindings.c.run_id).where(self.bindings.c.task_key==key)).scalars().all())
+
+    def input_decision(self,scope,request_id,fingerprint):
+        """同来源重试只回原解释；不同正文/按钮不能借同请求ID消费旧分类。"""
+        key=digest([scope.key,request_id])
+        with self.engine.connect() as c:row=c.execute(select(self.inputs).where(self.inputs.c.input_key==key)).mappings().one_or_none()
+        if row is None:return None
+        if row['scope_key']!=scope.key or row['fingerprint']!=fingerprint:raise TaskConflict('同输入身份正文冲突')
+        return copy.deepcopy(row['result'])
+
+    def save_input_decision(self,scope,request_id,fingerprint,result):
+        """模型结束后短事务写入唯一解释；并发先写者胜出，后来者回读同结果，不持锁等待模型。"""
+        key=digest([scope.key,request_id])
+        with self.engine.begin() as c:
+            self._scope(c,scope)
+            row=c.execute(select(self.inputs).where(self.inputs.c.input_key==key).with_for_update()).mappings().one_or_none()
+            if row is not None:
+                if row['fingerprint']!=fingerprint:raise TaskConflict('同输入身份正文冲突')
+                return copy.deepcopy(row['result'])
+            c.execute(self.inputs.insert().values(input_key=key,scope_key=scope.key,request_id=request_id,fingerprint=fingerprint,result=copy.deepcopy(result)))
+            return copy.deepcopy(result)
+
+    def claim(self,request,authoritative,require_input_decision=False):
         """Spring只读受理核对后唯一认领；重复/过期均不产生第二个执行者。"""
         raw=request.model_dump(by_alias=True);admission=raw['context']['taskAdmission'];f=TaskFence.parse(admission['fence'])
         # 来源、原文、trace及许可都与Spring回读相等；JWT本身不允许调用方编造已受理输入。
@@ -77,6 +119,17 @@ class TaskStore:
         if f.value['runId']!=request.run_id or f.scope.user_id!=request.user_id or f.scope.session_id!=request.session_id:raise TaskConflict('运行身份不符')
         with self.engine.begin() as c:
             self._scope(c,f.scope);task=self._task(c,f.task_key)
+            input_result=None
+            if require_input_decision:
+                # 受理记录的requestId由Spring回读；请求JSON或模型不能自行指定另一个归属回执。
+                request_id=authoritative.get('requestId')
+                if not isinstance(request_id,str):raise TaskConflict('缺少可信输入归属回执')
+                input_result=c.execute(select(self.inputs.c.result).where(self.inputs.c.input_key==digest([f.scope.key,request_id]),
+                    self.inputs.c.scope_key==f.scope.key)).scalar_one_or_none()
+                if input_result is None or input_result.get('action') not in {'continue','revise','insert'} or input_result.get('executionQuerySha256')!=authoritative['bodySha256']:
+                    raise TaskConflict('输入归属与本轮原文不符')
+                if input_result['action'] in {'continue','revise'} and input_result['targetTaskId']!=f.value['conversationTaskId']:
+                    raise TaskConflict('输入归属目标与许可不符')
             prior=c.execute(select(self.turns).where(self.turns.c.turn_id==f.value['turnId']).with_for_update()).mappings().one_or_none()
             if prior is not None:
                 if prior['task_key']!=f.task_key or prior['request_hash']!=digest(raw):raise TaskConflict('同轮次正文冲突')
@@ -104,7 +157,13 @@ class TaskStore:
                 shell=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id,intentSchemaVersion='2.0',contextProtocolVersion='2.2',intent=None,
                     contextClassificationPending=True,phase='initial',slots={},status='running',query=request.query,conversationSource=copy.deepcopy(source),
                     conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=0)
+                if input_result is not None:
+                    # 新run复用已验证的原13类分类，不由第二次分类反向改变任务；初始工作流仍正常构造。
+                    if input_result.get('intent') is None:raise TaskConflict('新运行缺少归属阶段业务分类')
+                    shell['taskInputDecision']=copy.deepcopy(input_result)
                 self.runs.save(shell,connection=c)
+            elif input_result is not None:
+                snapshot['taskInputDecision']=copy.deepcopy(input_result);self.runs.save(snapshot,connection=c)
             # 每个新turn都登记本轮原文，恢复只展示停点时也不能遗漏可信输入来源。
             ledger_version,_=self.ledger.load_append_position(f.scope,source['sourceMessageId'],connection=c)
             event=ConversationEvent(source_id=source['sourceMessageId'],turn_seq=source['turnSequence'],event_seq=0,run_id=request.run_id,trace_id=request.trace_id,kind='user',body={'text':request.query})
