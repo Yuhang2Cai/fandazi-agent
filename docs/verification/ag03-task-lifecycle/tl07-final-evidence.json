@@ -106,5 +106,10 @@
     "TL-10固定条件性能和帧率未测",
     "TL-08至TL-11未完成",
     "未合入master"
-  ]
+  ],
+  "product_commits": {
+    "agent": "cdfbdbfd5ffd92261b302fc90d5258293ec6ce54",
+    "phone": "8898bbba3d2e4cb55f9ac0a6f9cbb7728839b512"
+  },
+  "task_status": "按步骤验收完成，未合入master"
 }

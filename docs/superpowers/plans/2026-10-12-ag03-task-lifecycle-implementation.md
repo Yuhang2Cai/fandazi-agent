@@ -8,17 +8,17 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 当前执行检查点
 
-2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
+2026-10-12：用户授权从TL-00顺序执行r2计划，合入master前另问。Agent沿用方案分支，Phone从`0b057716667b183677682e225153b8c513df1ca5`创建同名分支，目录`D:/project/phone-agent/.worktrees/codex/ag03-task-lifecycle`。TL-00已完成夹具/基线按步骤验收并提交：Agent `18287b949f2ef9a9e97c27e10aff9e38977ea33d`，Phone `e145cddab6b313db0f7a791fd036b20bdbde3427`；夹具38＋跨仓34、隔离编译0/package0，功能场景运行0。TL-01已验收：Python97/Java26、隔离编译/package通过，Agent `a38dd4bcaf30d8d05ccfc50eabdd953bc3975a54`、Phone `035c82616751c2352bc242d9fbf575e6f26b58ba`；[TL-01报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-01-acceptance.md)。TL-02已验收：隔离Python91/H2 30/MySQL18、编译/package及同JAR真实JWT重启回读通过；Agent `baa7c709de1419fe3696dcf2a03354446b85ee4d`、Phone `4a01301d41b54cdd5d1df7323563628afd8b82ad`；[TL-02报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-02-acceptance.md)。TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交。详见[TL-00报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-00-acceptance.md)。以下原“本轮文档范围”是方案阶段记录，不限制本次已授权的开发；验收标准保持r2。
 
-TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中。
+TL-03已验收提交：隔离Python91/H2 51/MySQL39、compileall/package通过；Phone `e43ba41437d01e49fc9551e972b2dbc9228ab033`、Agent `e4721630e9c6db41fec9e40676450ecfbfd71347`。[TL-03报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-03-acceptance.md)。仅组件控制通过，真实Agent/跨库/模型/UI/性能仍待后续；TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交。
 
-TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/package退出0，真实MySQL双连接竞争通过。Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`，Agent `f520b30d3251ede17c940692015d003a531e5487`；报告与冻结记录已同步共享。TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07执行中，尚未勾选。
+TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/package退出0，真实MySQL双连接竞争通过。Phone `f37e9832f1af9eccace4d43843bcbd96e20ccd1f`，Agent `f520b30d3251ede17c940692015d003a531e5487`；报告与冻结记录已同步共享。TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交。
 
 
 ## 当前安排与前置记录
@@ -36,7 +36,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-04 | 工具栅栏、确认撤销及权威执行回读 | 已按步骤验收并提交 | TL-03 |
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 已按步骤验收并提交 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 已按步骤验收并提交 | TL-05 |
-| TL-07 | Android任务入口、历史及新确认展示 | r25修空会话轮询假交接；红绿定向通过，最新APK待复验 | TL-06、相关Figma确认 |
+| TL-07 | Android任务入口、历史及新确认展示 | 已按步骤验收提交：87/lint/双APK、八屏及受影响换号复验；清理43包 | TL-06、相关Figma确认 |
 | TL-08 | 并发、崩溃、晚响应与写入不明验收 | 未执行 | TL-07 |
 | TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
 | TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
@@ -233,10 +233,10 @@ def test_inserted_question_is_not_refund_reason(task_harness):
 **文件：** 上述Android新文件、既有聊天文件/XML；新增`AgentTaskControlPolicyTest.kt`、`AgentTaskHistoryRecoveryTest.kt`和`android-app/maestro/ag03-task-lifecycle.yaml`。不写UI TDD。
 
 - [x] TL-07.1：基于已确认聊天Figma绘制/确认当前任务条、暂停列表、处理中及过期按钮状态；记录Figma文件/node/截图与确认。未确认只做设计，不能开始XML；此依赖不阻塞本轮方案编制。
-- [ ] TL-07.2：实现只读目录水位、任务事件补读、taskVersion/focusVersion归并和控制requestId查询；恢复不带旧grant或重发原业务文字，冷启动/换账号只读加载，终态无恢复按钮；停点及未完成事项可见；needs_attention说明原因并提供只读重查，过期事件游标只读重载，短回复后有效确认与历史旧确认区别展示。
-- [ ] TL-07.3：运行Android定向非UI策略单测`./gradlew.bat :app:testDebugUnitTest --tests '*AgentTask*' :app:lintDebug`（Windows对应gradlew.bat），输出无失败/新阻塞lint；XML尺寸/颜色/图标逐项沿实际引用核对。
-- [ ] TL-07.4：精确快照编译最新app及androidTest APK，按合成用例选择保留数据更新安装或应用内重置，不卸载无关应用，运行`maestro test android-app/maestro/ag03-task-lifecycle.yaml`覆盖S01/S05/S07/S16/S21/S22/S24/S26，截图逐屏对照Figma；业务工具/副作用证据由服务读取。
-- [ ] TL-07.5：报告记录APK SHA、源码树、流程退出码、截图/服务端版本关联及清理统计；新包通过才清理替代包，精确提交Android/流程/报告并回写。缺设备或Figma不能勾选通过。
+- [x] TL-07.2：实现只读目录水位、任务事件补读、taskVersion/focusVersion归并和控制requestId查询；恢复不带旧grant或重发原业务文字，冷启动/换账号只读加载，终态无恢复按钮；停点及未完成事项可见；needs_attention说明原因并提供只读重查，过期事件游标只读重载，短回复后有效确认与历史旧确认区别展示。
+- [x] TL-07.3：运行Android定向非UI策略单测`./gradlew.bat :app:testDebugUnitTest --tests '*AgentTask*' :app:lintDebug`（Windows对应gradlew.bat），输出无失败/新阻塞lint；XML尺寸/颜色/图标逐项沿实际引用核对。
+- [x] TL-07.4：精确快照编译最新app及androidTest APK，按合成用例选择保留数据更新安装或应用内重置，不卸载无关应用，运行`maestro test android-app/maestro/ag03-task-lifecycle.yaml`覆盖S01/S05/S07/S16/S21/S22/S24/S26，截图逐屏对照Figma；业务工具/副作用证据由服务读取。
+- [x] TL-07.5：报告记录APK SHA、源码树、流程退出码、截图/服务端版本关联及清理统计；新包通过才清理替代包，精确提交Android/流程/报告并回写。缺设备或Figma不能勾选通过。
 
 非UI策略断言示例：
 
@@ -431,3 +431,5 @@ r24实际86项Android/lint/双APK隔离构建通过；同新APK完成八屏核�
 新增非UI协调器测试knownEmptyScopePollKeepsReadyWhileDirectoryReadIsInFlight，暂停第二次目录读取并检查在途状态。首次实际8测试/1指定断言失败、退出1/33秒，错误“已核实空会话的后台读取不能伪装任务交接”，不是命令或环境错误；red-empty-poll-r25.log。修复后定向16测试0失败/错误/跳过、退出0/27秒（green-empty-poll-r25.log/result.json）。只有初次恢复/证据失效才设loading；真实未知指针、已建立会话404仍锁定。面板仅实际当前/暂停任务、状态提示、未知或在途控制可见，普通首次只读加载不造任务卡。
 
 r25须重新隔离运行87项Android组合/lint/双APK构建，安装新包后重跑账号切换并持续检查空页轮询期间无任务面板。A–H已有r24证据只可按不受影响分支限定复用，不能把r24空会话截图写成修复后通过。Agent/后端产品未改，539/41及编译证据按Git子树核验；TL-07仍不勾选完成。
+
+TL-07最终闭合检查点：r25隔离Android87项/lint/双APK退出0，Agent539及后端41/编译限定复用；八屏、真实410、未知控制冷恢复、换号及空页连续轮询已按步骤核对，完整主流程失败与续验成功分别保留。已清理43份替代/临时APK、6209234545字节，保留最新应用和测试包各一份；未归属临时包及扫描权限限制有记录。Agent `cdfbdbfd5ffd92261b302fc90d5258293ec6ce54`、Phone `8898bbba3d2e4cb55f9ac0a6f9cbb7728839b512`，详见[TL-07报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-07-acceptance.md)。TL-07.1–5现已勾选，TL-08–11未完成，合入master前另问。
