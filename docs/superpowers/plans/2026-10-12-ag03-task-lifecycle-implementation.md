@@ -8,7 +8,7 @@
 
 **技术栈：** Python/FastAPI/Pydantic/SQLAlchemy/MySQL、Java/Spring/Flyway、Kotlin/XML、版本化YAML、pytest/JUnit/Maestro；不新增工作流平台或向量库。
 
-**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交；下文命令和数量为验收要求，只有报告核对通过后才勾选。
+**规格：** [AG03技术方案](../specs/2026-10-12-ag03-task-lifecycle-design.md)，版本`ag03-task-lifecycle-r2`。日期2026-10-12。状态：TL-00夹具/基线已验收提交，TL-01已按步骤验收提交，TL-02已按步骤验收提交，TL-03已按步骤验收提交，TL-04已按步骤验收提交，TL-05已按步骤验收提交，TL-06已按步骤验收提交，TL-07已按步骤验收提交，TL-08已按步骤验收提交；下文命令和数量为验收要求，只有报告核对通过后才勾选。
 
 本次r2在任何TL步骤开始前修正设计基线，保留TL-00至TL-11和60个步骤编号；新增S21—S26，场景总数26。原r1的文档核查仅说明当时交付，不代表本轮发现的问题已被产品测试覆盖。见[二次复核报告](../../verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
@@ -37,7 +37,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-05 | Agent控制收件箱、安全停点与恢复 | 已按步骤验收并提交 | TL-04 |
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 已按步骤验收并提交 | TL-05 |
 | TL-07 | Android任务入口、历史及新确认展示 | 已按步骤验收提交：87/lint/双APK、八屏及受影响换号复验；清理43包 | TL-06、相关Figma确认 |
-| TL-08 | 并发、崩溃、晚响应与写入不明验收 | 执行中：冻结真实故障边界与进程归属 | TL-07 |
+| TL-08 | 并发、崩溃、晚响应与写入不明验收 | 已按步骤验收提交：551/46/15、原生两库/双进程/真实写入及模型故障 | TL-07 |
 | TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
 | TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
 | TL-11 | 最终精确构建、回归、清理和交付 | 未执行 | TL-10 |
@@ -254,11 +254,11 @@ def test_inserted_question_is_not_refund_reason(task_harness):
 
 **文件：** `tests/test_task_control_live_faults.py`、`task_fault_proxy.py`、`task_process_driver.py`；Phone `AgentTaskConcurrentControlTest.java`及必要最小修复。每次修复退出冻结，重新签发受影响候选，不改原故障金标。
 
-- [ ] TL-08.1：按S10—S13及S23—S25逐项冻结故障点：Spring预备后、Agent本地提交后、Spring焦点提交后、事件发出前，以及真实写入已提交/响应截断；另覆盖普通完成补交/安全退出/租约接手/目录水位竞态，记录进程端口归属，禁止杀其他任务进程。
-- [ ] TL-08.2：运行`mvn -q -Dtest=AgentTaskConcurrentControlTest test`和真实两个Agent服务进程/两个请求竞争（由同一主Agent验收）；核对一个active、同命令一次版本、异文409、原来源不重复、锁序无死锁。
-- [ ] TL-08.3：亲跑`python -m pytest tests/test_task_control_live_faults.py -q`，逐故障终止本任务进程并重启，覆盖上述四个持久边界、普通完成/退出边界、晚响应与目录事件补读；重试上限后needs_attention、安全退出后迟到ack不能复活，事件游标过期只读重载；无双焦点或自动业务。
-- [ ] TL-08.4：真实数据库核对写已提交但响应丢失时cancel/switch/resume全部保持待核查；receipt和业务记录唯一，核实后保留已完成节点，不能把“HTTP失败”当“业务未提交”。故障测试全数0skip。
-- [ ] TL-08.5：报告逐项保存首次失败/修复/复验、实际退出码和安全关联键；隔离快照构建受影响仓库，精确提交并回写；所有故障金标通过前不能开始最终在线留出。
+- [x] TL-08.1：按S10—S13及S23—S25逐项冻结故障点：Spring预备后、Agent本地提交后、Spring焦点提交后、事件发出前，以及真实写入已提交/响应截断；另覆盖普通完成补交/安全退出/租约接手/目录水位竞态，记录进程端口归属，禁止杀其他任务进程。
+- [x] TL-08.2：运行`mvn -q -Dtest=AgentTaskConcurrentControlTest test`和真实两个Agent服务进程/两个请求竞争（由同一主Agent验收）；核对一个active、同命令一次版本、异文409、原来源不重复、锁序无死锁。
+- [x] TL-08.3：亲跑`python -m pytest tests/test_task_control_live_faults.py -q`，逐故障终止本任务进程并重启，覆盖上述四个持久边界、普通完成/退出边界、晚响应与目录事件补读；重试上限后needs_attention、安全退出后迟到ack不能复活，事件游标过期只读重载；无双焦点或自动业务。
+- [x] TL-08.4：真实数据库核对写已提交但响应丢失时cancel/switch/resume全部保持待核查；receipt和业务记录唯一，核实后保留已完成节点，不能把“HTTP失败”当“业务未提交”。故障测试全数0skip。
+- [x] TL-08.5：报告逐项保存首次失败/修复/复验、实际退出码和安全关联键；隔离快照构建受影响仓库，精确提交并回写；所有故障金标通过前不能开始最终在线留出。
 
 ```python
 def test_committed_write_with_lost_response_is_not_reissued(live_harness):
@@ -433,3 +433,6 @@ r24实际86项Android/lint/双APK隔离构建通过；同新APK完成八屏核�
 r25须重新隔离运行87项Android组合/lint/双APK构建，安装新包后重跑账号切换并持续检查空页轮询期间无任务面板。A–H已有r24证据只可按不受影响分支限定复用，不能把r24空会话截图写成修复后通过。Agent/后端产品未改，539/41及编译证据按Git子树核验；TL-07仍不勾选完成。
 
 TL-07最终闭合检查点：r25隔离Android87项/lint/双APK退出0，Agent539及后端41/编译限定复用；八屏、真实410、未知控制冷恢复、换号及空页连续轮询已按步骤核对，完整主流程失败与续验成功分别保留。已清理43份替代/临时APK、6209234545字节，保留最新应用和测试包各一份；未归属临时包及扫描权限限制有记录。Agent `cdfbdbfd5ffd92261b302fc90d5258293ec6ce54`、Phone `8898bbba3d2e4cb55f9ac0a6f9cbb7728839b512`，详见[TL-07报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-07-acceptance.md)。TL-07.1–5现已勾选，TL-08–11未完成，合入master前另问。
+
+
+TL-08最终闭合：Agent `03be9473041358b98b78b1b27ac85eb565904f9b`、Phone `616e82b44791ebbd4ce8b0fd2cd7dd1fde5a62a6`；r1精确隔离Agent551/compileall、后端原生MySQL46/package及真实故障15项0失败/错误/跳过，四持久边界、晚模型/只读、未知写原receipt、退出墓碑/重试预算/真实410/完成补交均通过。首次失败及环境问题分别保留，Android子树未变限定复用TL-07，不称新Maestro或性能达标；本Task无新APK。TL-08.1–5已勾选，详见[TL-08报告](../../verification/ag03-task-lifecycle/2026-10-12-tl-08-acceptance.md)。下一步TL-09开发60/未见120及真实组合，TL-09–11未完成，未合入master。

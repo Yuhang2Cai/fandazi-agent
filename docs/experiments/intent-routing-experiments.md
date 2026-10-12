@@ -1873,3 +1873,8 @@ AG03-TL07-CHAIN-06（2026-10-12）：r24最新Android展示的开发集真实链
 - 关键结果：dev-r5 15通过/0失败/错误/跳过，pytest136.54秒、驱动137.816秒，退出0；核查12通过/0失败/错误/跳过，5.10秒；Java并发5通过/0失败/错误/跳过，14.06秒。单模型dev-model-r1实际decision-model-preview低置信度后进入router_fallback，store_info置信度0.95、模型链6950ms；闸门释放后旧代次TaskFenced，未继续工具或覆盖停点。
 - 首次失败与修复：真实未知写曾错误关闭当前任务，随后原receipt未参与核查导致控制不结束，两个指定业务断言的红测均保留；最小修复保留不明写活动停点、读取原执行receipt、精确身份核验和CAS保存完成节点，再刷新同命令ACK。环境/H2误装配、测量列错误、夹具非法类型和测试中编辑进程源码分别标测试组织问题，不计产品红测。
 - 结论与影响：开发故障通过，准备冻结隔离正式验收；不宣称AG03整体完成、模型质量达标或性能达标。该夹具对真实已确认停点运行产品RunEngine/TaskRuntime/工具，但不代表完整生产provider/AG02上下文或最终在线质量链路；后续TL-09仍需新未见留出。
+
+
+### AG03-TL08-ACCEPTANCE-R1：冻结隔离复验
+
+目的/控制变量/数据范围沿用上述DEV-R5与r2固定故障矩阵；冻结Agent树b2c5dbee3d6ea7288a0fb6a86077bb49356c18eb、Phone树6c0da18eb5a2fe7b76c90faea0be13eb7be44eb0，规格/计划/矩阵/模型环境SHA固定。运行`python .runtime/ag03-task-lifecycle/tl08/verify_candidate.py agent`、`phone`、`live`；551/46/15项均0失败/错误/跳过，驱动分别144.101/37.758/151.489秒，compileall/package退出0。真实模型1句仍为已见开发故障，不是新留出；实际分类模型版本/模板/耗时及暂停时长见tl08-final-evidence.json中late-real-model。结论：TL-08故障金标通过，原未知写错误终态及receipt未结算质量阻塞已修复；不改变意图/提示词/阈值，TL-09仍须60开发/120未见首次留出，TL-10性能未运行。精确提交Agent `03be9473041358b98b78b1b27ac85eb565904f9b`、Phone `616e82b44791ebbd4ce8b0fd2cd7dd1fde5a62a6`，未合入master。

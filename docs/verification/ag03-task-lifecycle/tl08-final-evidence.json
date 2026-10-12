@@ -939,5 +939,15 @@
     "TL-09未见留出、TL-10性能/最终APK、TL-11综合交付尚未完成",
     "本Task未构建新APK，无新增替代包；TL-07清理记录保留",
     "未合入master"
-  ]
+  ],
+  "commits": {
+    "phone": {
+      "commit": "616e82b44791ebbd4ce8b0fd2cd7dd1fde5a62a6",
+      "tree": "6c0da18eb5a2fe7b76c90faea0be13eb7be44eb0"
+    },
+    "agent": {
+      "commit": "03be9473041358b98b78b1b27ac85eb565904f9b",
+      "tree": "60d80c0a4323ac9b6c27385b79a666a944aab524"
+    }
+  }
 }
