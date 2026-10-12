@@ -1,0 +1,943 @@
+{
+  "task": "TL-08",
+  "revision": "r1",
+  "source": {
+    "agent": {
+      "head": "77213839456d0807b2178f94a487cdbd81719784",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "tree": "b2c5dbee3d6ea7288a0fb6a86077bb49356c18eb"
+    },
+    "phone": {
+      "head": "8898bbba3d2e4cb55f9ac0a6f9cbb7728839b512",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "tree": "6c0da18eb5a2fe7b76c90faea0be13eb7be44eb0"
+    }
+  },
+  "standards_sha256": {
+    "docs/superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md": "301f8219ecf7500e33a3e724c8dc24ee0060c7f80fe01339cf5501857ad226e2",
+    "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md": "2a4c546acfbd91507e067ddce93cdc610bea94ccee9e0183dd9bd541e029efef",
+    "docs/verification/ag03-task-lifecycle/2026-10-12-tl-08-fault-matrix.md": "fb91f2f9e2cfefbe013b8f23ac8b3c6770c906a02ed682a8b010424d3f89d6ad"
+  },
+  "agent": {
+    "name": "acceptance-agent-r1",
+    "exit_code": 0,
+    "seconds": 144.10138709999956,
+    "cwd": "C:\\fdz-build\\ag03-agent-tl08-r1-snapshot",
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests/test_task_model_transport.py",
+      "tests/test_context_model_wiring.py",
+      "tests/test_task_control_store.py",
+      "tests/test_task_checkpoints.py",
+      "tests/test_task_execution_fence.py",
+      "tests/test_context_control_transaction.py",
+      "tests/test_agent_service_api.py",
+      "tests/test_agent_service_reads.py",
+      "tests/test_agent_service_dag.py",
+      "tests/test_dag_executor.py",
+      "tests/test_context_execution.py",
+      "tests/test_task_lifecycle_protocol.py",
+      "tests/test_cross_repo_contracts.py",
+      "tests/test_task_lifecycle_fixture_contract.py",
+      "tests/test_task_input_ownership.py",
+      "tests/test_task_context_scope.py",
+      "tests/test_task_intent13_matrix.py",
+      "tests/test_context_intent_rule_matrix.py",
+      "tests/test_task_input_api.py",
+      "tests/test_task_selected_context.py",
+      "tests/test_task_input_receipts.py",
+      "tests/test_task_revision.py",
+      "tests/test_task_source_integrity.py",
+      "tests/test_task_selection_scope.py",
+      "tests/test_context_session.py",
+      "tests/test_context_interpretation.py",
+      "tests/test_task_write_reconciliation.py",
+      "-q",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl08\\acceptance-agent-r1-tmp",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl08\\acceptance-agent-r1.xml"
+    ],
+    "tests": {
+      "tests": 551,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "backend": {
+    "name": "acceptance-phone-r1",
+    "exit_code": 0,
+    "seconds": 37.75838300000032,
+    "cwd": "C:\\fdz-build\\ag03-phone-tl08-r1-snapshot\\backend",
+    "args": [
+      "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+      "-q",
+      "-Dtest=AgentTaskHttpTransportTest,AgentTaskDirectoryHttpTest,AgentTaskInputGatewayTest,AgentTaskControlTest,AgentTaskConcurrentControlTest",
+      "package",
+      "dependency:build-classpath",
+      "-Dmdep.includeScope=test",
+      "-Dmdep.outputFile=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl08\\spring-test-classpath.txt"
+    ],
+    "tests": {
+      "tests": 46,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "compile": {
+    "name": "acceptance-compile-r1",
+    "exit_code": 0,
+    "seconds": 0.17828670000017155,
+    "cwd": "C:\\fdz-build\\ag03-agent-tl08-r1-snapshot",
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "compileall",
+      "-q",
+      "conversation",
+      "intent",
+      "dag",
+      "service",
+      "evaluation",
+      "tests/task_fault_agent.py",
+      "tests/task_fault_proxy.py",
+      "tests/task_live_fault_support.py",
+      "tests/task_process_driver.py"
+    ]
+  },
+  "live": {
+    "name": "acceptance-live-r1",
+    "exit_code": 0,
+    "seconds": 151.4885903000013,
+    "cwd": "C:\\fdz-build\\ag03-agent-tl08-r1-snapshot",
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests/test_task_control_live_faults.py",
+      "-q",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl08\\acceptance-live-r1-tmp",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl08\\acceptance-live-r1.xml"
+    ],
+    "tests": {
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "faults": {
+    "after_prepared": {
+      "case": {
+        "sessionId": "ag03-c6964fa1-797f-45b7-a40b-f5b4df7b7380",
+        "currentTaskId": "277f8201-ae9e-4352-a02e-ca8a323e4939",
+        "pausedTaskId": "1ba8617c-10bd-4ba1-94c1-88fb7ef8733d"
+      },
+      "commandId": "2a2738c9-0002-48b9-a595-8b781ead1783",
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "2a2738c9-0002-48b9-a595-8b781ead1783",
+        "action": "switch",
+        "state": "committed",
+        "reconcileStatus": "idle",
+        "reasonCode": null,
+        "focusVersion": 4,
+        "affectedTaskIds": [
+          "1ba8617c-10bd-4ba1-94c1-88fb7ef8733d",
+          "277f8201-ae9e-4352-a02e-ca8a323e4939"
+        ]
+      },
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 4,
+        "throughTaskEventId": 8,
+        "currentTask": {
+          "conversationTaskId": "1ba8617c-10bd-4ba1-94c1-88fb7ef8733d",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 2,
+          "executionGeneration": 2,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "waiting_input",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": [
+          {
+            "conversationTaskId": "277f8201-ae9e-4352-a02e-ca8a323e4939",
+            "taskKind": "selection",
+            "intent": "deal_recommendation",
+            "lifecycle": "paused",
+            "taskVersion": 2,
+            "executionGeneration": 2,
+            "title": "合成套餐选择",
+            "stopPoint": {
+              "kind": "running",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": null,
+            "lastRunId": null,
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "after_agent_ack_commit": {
+      "case": {
+        "sessionId": "ag03-71f9293f-b95c-4cbf-ad6d-6bd28873cfc0",
+        "currentTaskId": "64b9e127-6597-4b6e-b885-edcf3f84f12c",
+        "pausedTaskId": "f5f9d745-28b0-414e-8421-15e8cb9056c6"
+      },
+      "commandId": "ca1cb722-d4f2-4d1f-a580-20c25ce1cca2",
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "ca1cb722-d4f2-4d1f-a580-20c25ce1cca2",
+        "action": "switch",
+        "state": "committed",
+        "reconcileStatus": "idle",
+        "reasonCode": null,
+        "focusVersion": 4,
+        "affectedTaskIds": [
+          "64b9e127-6597-4b6e-b885-edcf3f84f12c",
+          "f5f9d745-28b0-414e-8421-15e8cb9056c6"
+        ]
+      },
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 4,
+        "throughTaskEventId": 8,
+        "currentTask": {
+          "conversationTaskId": "f5f9d745-28b0-414e-8421-15e8cb9056c6",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 2,
+          "executionGeneration": 2,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "waiting_input",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": [
+          {
+            "conversationTaskId": "64b9e127-6597-4b6e-b885-edcf3f84f12c",
+            "taskKind": "selection",
+            "intent": "deal_recommendation",
+            "lifecycle": "paused",
+            "taskVersion": 2,
+            "executionGeneration": 2,
+            "title": "合成套餐选择",
+            "stopPoint": {
+              "kind": "running",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": null,
+            "lastRunId": null,
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "after_focus_commit": {
+      "case": {
+        "sessionId": "ag03-e89b4853-fe3d-4aaf-a862-9ef0a935f59b",
+        "currentTaskId": "858aa303-efb7-4347-9e95-289195c729c9",
+        "pausedTaskId": "f14c7fb7-6338-4350-b85a-2e0b9a271ebc"
+      },
+      "commandId": "f0449798-1755-4169-a05c-f5ef5feb834f",
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "f0449798-1755-4169-a05c-f5ef5feb834f",
+        "action": "switch",
+        "state": "committed",
+        "reconcileStatus": "idle",
+        "reasonCode": null,
+        "focusVersion": 4,
+        "affectedTaskIds": [
+          "858aa303-efb7-4347-9e95-289195c729c9",
+          "f14c7fb7-6338-4350-b85a-2e0b9a271ebc"
+        ]
+      },
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 4,
+        "throughTaskEventId": 8,
+        "currentTask": {
+          "conversationTaskId": "f14c7fb7-6338-4350-b85a-2e0b9a271ebc",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 2,
+          "executionGeneration": 2,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "waiting_input",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": [
+          {
+            "conversationTaskId": "858aa303-efb7-4347-9e95-289195c729c9",
+            "taskKind": "selection",
+            "intent": "deal_recommendation",
+            "lifecycle": "paused",
+            "taskVersion": 2,
+            "executionGeneration": 2,
+            "title": "合成套餐选择",
+            "stopPoint": {
+              "kind": "running",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": null,
+            "lastRunId": null,
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "before_event_delivery": {
+      "case": {
+        "sessionId": "ag03-126d6057-c977-4f1a-b84c-504d8cf2d060",
+        "currentTaskId": "9b2dd418-70c4-4f71-8271-9093faf2b416",
+        "pausedTaskId": "cd34e64e-c90e-4062-bfe1-9a6c8ea5609d"
+      },
+      "commandId": "44222b9f-b2a5-486c-b545-7750d03cfb72",
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "44222b9f-b2a5-486c-b545-7750d03cfb72",
+        "action": "switch",
+        "state": "committed",
+        "reconcileStatus": "idle",
+        "reasonCode": null,
+        "focusVersion": 4,
+        "affectedTaskIds": [
+          "9b2dd418-70c4-4f71-8271-9093faf2b416",
+          "cd34e64e-c90e-4062-bfe1-9a6c8ea5609d"
+        ]
+      },
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 4,
+        "throughTaskEventId": 8,
+        "currentTask": {
+          "conversationTaskId": "cd34e64e-c90e-4062-bfe1-9a6c8ea5609d",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 2,
+          "executionGeneration": 2,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "waiting_input",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": [
+          {
+            "conversationTaskId": "9b2dd418-70c4-4f71-8271-9093faf2b416",
+            "taskKind": "selection",
+            "intent": "deal_recommendation",
+            "lifecycle": "paused",
+            "taskVersion": 2,
+            "executionGeneration": 2,
+            "title": "合成套餐选择",
+            "stopPoint": {
+              "kind": "running",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": null,
+            "lastRunId": null,
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "two-agent-control": {
+      "commandId": "ee0921c9-0cd4-4145-b977-c74e42e35335",
+      "agents": [
+        {
+          "role": "agent1",
+          "pid": 53376,
+          "created": 1791795106.3885891,
+          "port": 8106,
+          "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+        },
+        {
+          "role": "agent2",
+          "pid": 50272,
+          "created": 1791795090.1426964,
+          "port": 8108,
+          "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+        }
+      ],
+      "response_codes": [
+        200,
+        200
+      ],
+      "changed_body_status": 409,
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "two-agent-ordinary-storage": {
+      "turnId": "272e71ab-b07b-41ec-a38b-7cfc69d89282",
+      "dispositions": [
+        "claimed",
+        "processing"
+      ],
+      "lease_expired": "processing",
+      "actual_business_delta": 0,
+      "full_dag": "未在此存储场景执行",
+      "passed": true
+    },
+    "write-lost-response": {
+      "sessionId": "ag03-baacceab-9039-422b-9b55-d8b97dd23f62",
+      "runId": "6f91b27a-c985-47af-aa32-e4867a2a2d89",
+      "orders": [
+        {
+          "public_id": "a5657533-d7cc-4ff3-a2fb-c8c48f032b7a",
+          "total_cents": 2468,
+          "quantity": 2,
+          "status": "PENDING_PAYMENT"
+        }
+      ],
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 1,
+        "throughTaskEventId": 1,
+        "currentTask": {
+          "conversationTaskId": "1285a38e-cf7b-4f3c-bc32-dfb140f71c4d",
+          "taskKind": "transaction",
+          "intent": "group_buy_order",
+          "lifecycle": "active",
+          "taskVersion": 3,
+          "executionGeneration": 1,
+          "title": "合成购买",
+          "stopPoint": {
+            "kind": "waiting_confirmation",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": "6f91b27a-c985-47af-aa32-e4867a2a2d89",
+          "lastRunId": "6f91b27a-c985-47af-aa32-e4867a2a2d89",
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": []
+      },
+      "passed": true
+    },
+    "late-real-read": {
+      "commandId": "50ae88a5-d2a6-4b18-b1fe-606a01b51ddd",
+      "pause_seconds": 0.32647670000005746,
+      "tool_executions": 1,
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 2,
+        "throughTaskEventId": 6,
+        "currentTask": null,
+        "pausedTasks": [
+          {
+            "conversationTaskId": "de79588a-f5f6-447a-9d5b-b7d2a81b78c8",
+            "taskKind": "lookup",
+            "intent": "store_info",
+            "lifecycle": "paused",
+            "taskVersion": 3,
+            "executionGeneration": 2,
+            "title": "合成门店查询",
+            "stopPoint": {
+              "kind": "running",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": "9a18ffb7-8d12-4ba7-98ad-980c2ea2c1c0",
+            "lastRunId": "9a18ffb7-8d12-4ba7-98ad-980c2ea2c1c0",
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "model": "本场景无模型；慢模型另验",
+      "passed": true
+    },
+    "abort-lost-ack": {
+      "commandId": "4d6ed061-5439-4411-b3d9-96e5476e2a91",
+      "dispatch_count": 6,
+      "after_lookup": {
+        "schemaVersion": "2.2",
+        "commandId": "4d6ed061-5439-4411-b3d9-96e5476e2a91",
+        "action": "pause",
+        "state": "aborted",
+        "reconcileStatus": "idle",
+        "reasonCode": null,
+        "focusVersion": 2,
+        "affectedTaskIds": [
+          "9216229b-e96f-4c7a-af58-d68fc3a76702"
+        ]
+      },
+      "late_ack_effect": "none",
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 2,
+        "throughTaskEventId": 11,
+        "currentTask": {
+          "conversationTaskId": "9216229b-e96f-4c7a-af58-d68fc3a76702",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 3,
+          "executionGeneration": 3,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "running",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": []
+      },
+      "passed": true
+    },
+    "retry-limit": {
+      "commandId": "778c2f75-e6bb-4f19-a0ec-6feb0119ce30",
+      "dispatch_count": 6,
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "778c2f75-e6bb-4f19-a0ec-6feb0119ce30",
+        "action": "pause",
+        "state": "prepared",
+        "reconcileStatus": "needs_attention",
+        "reasonCode": "reconcile_limit",
+        "focusVersion": 2,
+        "affectedTaskIds": [
+          "635d6e80-a994-4f6f-a060-5a4c4f4e57c7"
+        ]
+      },
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "passed": true
+    },
+    "directory-event-race": {
+      "commandId": "3624782c-5e18-49c0-8756-13dd2090312b",
+      "before": {
+        "schemaVersion": "2.2",
+        "focusVersion": 3,
+        "throughTaskEventId": 0,
+        "currentTask": {
+          "conversationTaskId": "7c218db3-d0f4-455b-9265-bdd415dd543f",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 1,
+          "executionGeneration": 1,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "running",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": [
+          {
+            "conversationTaskId": "1b1f3541-6f01-405d-b538-3333fa5cfc74",
+            "taskKind": "selection",
+            "intent": "deal_recommendation",
+            "lifecycle": "paused",
+            "taskVersion": 1,
+            "executionGeneration": 1,
+            "title": "合成套餐选择",
+            "stopPoint": {
+              "kind": "waiting_input",
+              "awaitingField": null,
+              "goalId": null
+            },
+            "activeRunId": null,
+            "lastRunId": null,
+            "availableActions": [
+              "resume",
+              "cancel"
+            ]
+          }
+        ]
+      },
+      "after": {
+        "schemaVersion": "2.2",
+        "focusVersion": 3,
+        "throughTaskEventId": 6,
+        "currentTask": {
+          "conversationTaskId": "7c218db3-d0f4-455b-9265-bdd415dd543f",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 1,
+          "executionGeneration": 1,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "running",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": []
+      },
+      "event_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expired_status": 410,
+      "android_merge": "产品Android未变，重复逆序归并沿用TL-07精确策略及真实410证据；本场景只验真实服务端",
+      "passed": true
+    },
+    "completion-drop-restart": {
+      "turnId": "ce8df546-8333-43ee-8b5a-0a2f01a41ea1",
+      "runId": "b2cdf122-6f91-48a5-991a-c8bde97f8eaa",
+      "same_result_event_ids": [
+        "feb68189-d42e-4e29-9fcf-c64aea918414",
+        "3de0df9a-efda-44fb-8868-50ac83f29c10",
+        "3f940be9-39fa-4b86-a65c-f54eba0f24b5",
+        "9dc393cf-aaee-4f43-be33-ab813209bb08",
+        "98abf0b0-4d0d-4869-a41d-2f14020d9d05",
+        "a1b9d444-0342-4276-be49-0072960118e3"
+      ],
+      "orders": 1,
+      "grant_consumptions": 1,
+      "duplicate_request_status": 409,
+      "new_focus": "951f26b9-dae8-4e28-a27a-a0722ba8cbb7",
+      "business": {
+        "group_buy_orders": 1,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 2
+      },
+      "passed": true
+    },
+    "permanent-reject-safe-abort": {
+      "commandId": "7a2aab42-aa4b-462f-9d0a-51125d8d201e",
+      "injected_transport_status": 403,
+      "actual_agent_tombstone": "abort",
+      "directory": {
+        "schemaVersion": "2.2",
+        "focusVersion": 2,
+        "throughTaskEventId": 6,
+        "currentTask": {
+          "conversationTaskId": "c09d260a-ef23-4585-b0ee-565fa5f036a8",
+          "taskKind": "selection",
+          "intent": "deal_recommendation",
+          "lifecycle": "active",
+          "taskVersion": 3,
+          "executionGeneration": 3,
+          "title": "合成套餐选择",
+          "stopPoint": {
+            "kind": "running",
+            "awaitingField": null,
+            "goalId": null
+          },
+          "activeRunId": null,
+          "lastRunId": null,
+          "availableActions": [
+            "pause",
+            "cancel"
+          ]
+        },
+        "pausedTasks": []
+      },
+      "grant_restored": false,
+      "passed": true
+    },
+    "sixty-second-budget": {
+      "commandId": "bd94ff3c-46d7-44e1-b2a5-68c4e489445a",
+      "dispatch_count": 1,
+      "injection": "数据库首次派发时刻提前61秒；未等待实际61秒，不作性能测量",
+      "state": {
+        "schemaVersion": "2.2",
+        "commandId": "bd94ff3c-46d7-44e1-b2a5-68c4e489445a",
+        "action": "pause",
+        "state": "prepared",
+        "reconcileStatus": "needs_attention",
+        "reasonCode": "reconcile_limit",
+        "focusVersion": 2,
+        "affectedTaskIds": [
+          "46c30ac4-bed2-4454-8c5e-ffaf659b6b88"
+        ]
+      },
+      "passed": true
+    },
+    "late-real-model": {
+      "commandId": "a02e4def-aae3-421b-ac93-5b0eea8b5776",
+      "traceId": "d50e28d7-154d-4f36-8f2e-ce8346b8456d",
+      "model_result": {
+        "intent": "store_info",
+        "source": "router_fallback",
+        "latency_ms": 7856,
+        "decision_model": "decision-model-preview",
+        "heavy_model": "qwen-plus",
+        "template_version": "group-buying-intent13-goals-v3"
+      },
+      "pause_seconds": 0.3394298000002891,
+      "business": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0,
+        "agent_tool_executions": 0
+      },
+      "late_result_applied": false,
+      "passed": true
+    }
+  },
+  "processes": [
+    [
+      {
+        "role": "spring",
+        "pid": 59104,
+        "created": 1791795077.774094,
+        "port": 8107,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl08-r1-snapshot\\backend"
+      },
+      {
+        "role": "spring",
+        "pid": 17692,
+        "created": 1791795093.1560748,
+        "port": 8107,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl08-r1-snapshot\\backend"
+      },
+      {
+        "role": "spring",
+        "pid": 59064,
+        "created": 1791795110.2957232,
+        "port": 8107,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl08-r1-snapshot\\backend"
+      },
+      {
+        "role": "spring",
+        "pid": 10176,
+        "created": 1791795120.3216035,
+        "port": 8107,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl08-r1-snapshot\\backend"
+      },
+      {
+        "role": "spring",
+        "pid": 26348,
+        "created": 1791795190.139022,
+        "port": 8107,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl08-r1-snapshot\\backend"
+      }
+    ],
+    [
+      {
+        "role": "agent1",
+        "pid": 49132,
+        "created": 1791795087.221689,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 35916,
+        "created": 1791795102.4789443,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 53376,
+        "created": 1791795106.3885891,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 49780,
+        "created": 1791795157.567506,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 20584,
+        "created": 1791795175.4643495,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 43888,
+        "created": 1791795199.4857855,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      },
+      {
+        "role": "agent1",
+        "pid": 52536,
+        "created": 1791795208.28875,
+        "port": 8106,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      }
+    ],
+    [
+      {
+        "role": "agent2",
+        "pid": 50272,
+        "created": 1791795090.1426964,
+        "port": 8108,
+        "source": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-agent-tl08-r1-snapshot"
+      }
+    ]
+  ],
+  "mysql": {
+    "database_name": "fandazi_ag03_tl08_r1",
+    "database_version": "8.0.45"
+  },
+  "android": {
+    "reused_tl07": true,
+    "unchanged_subtree": "bb9682e12334f38d961b06ab23f73244f1d0619a",
+    "tests": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "apks": [
+      {
+        "path": "C:\\fdz-build\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+        "sha256": "576d4807c81204a08a16177e7a51bc5350a236fcdbf63f16f7e537a37d79b1d0",
+        "bytes": 238454559
+      },
+      {
+        "path": "C:\\fdz-build\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+        "sha256": "18084c0a44e01a58996bf888e1d250992ec91c64ad5b866a22d56c51978a0ada",
+        "bytes": 554067
+      }
+    ],
+    "reason": "本Task无Android变更，新跑服务端目录/410；重复逆序归并和界面限定复用同完整子树TL-07证据，不称本轮新Maestro"
+  },
+  "owned_ports_released": true,
+  "old_services_unchanged_alive": {
+    "14204": true,
+    "47428": true,
+    "37220": true,
+    "30516": true,
+    "15288": true
+  },
+  "limitations": [
+    "60秒边界由数据库时刻注入，不是实际61秒性能测量",
+    "测试classpath前置/已确认停点不代表完整生产provider或最终在线质量",
+    "TL-09未见留出、TL-10性能/最终APK、TL-11综合交付尚未完成",
+    "本Task未构建新APK，无新增替代包；TL-07清理记录保留",
+    "未合入master"
+  ]
+}

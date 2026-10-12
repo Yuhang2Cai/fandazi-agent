@@ -81,6 +81,27 @@ class TaskRuntime:
         """仅返回当前异步请求可信认领上下文，不向模型或公开事件输出owner。"""
         return self.current.get()
 
+    async def reconcile_control(self,scope,command_id):
+        """只读原执行receipt核实未知写，网络在事务外；成功保存原完成节点后才刷新原ACK。
+
+        不存在、暂不可用、错误归属或检查点CAS变化均保持原uncertain；该入口不调用
+        业务工具、不生成新执行键，不把GET核查当成新的购买/支付/退款授权。
+        """
+        original=await asyncio.to_thread(self.store.lookup,scope,command_id)
+        if original is None or original.get('status')!='uncertain':return original
+        from types import SimpleNamespace
+        candidates=await asyncio.to_thread(self.store.control_reconciliation_candidates,scope,command_id)
+        try:
+            for candidate in candidates:
+                request=SimpleNamespace(user_id=scope.user_id,session_id=scope.session_id,run_id=candidate['runId'],
+                    context={'taskAdmission':{'fence':candidate['fence']}})
+                proof=await self.authority.receipt(request,candidate['executionKey'])
+                await asyncio.to_thread(self.store.settle_control_write,scope,command_id,candidate,proof)
+            return await asyncio.to_thread(self.store.refresh_control_ack,scope,command_id)
+        except TaskConflict:
+            # 核查失败只保留原回执；不能把暂时读不到事实降级为“未执行”。
+            return original
+
     async def guard(self):
         """先读Spring权威、再短事务本地栅栏；任一不符停止后续结果应用/工具。"""
         ctx=self.active()
@@ -174,6 +195,13 @@ class TaskRuntime:
                 await engine._confirm(state,collect,'pay_mock_order',prepared['summary'])
             else:await engine._execute_workflow(request,collect)
             await self.guard();state=await asyncio.to_thread(engine.store.load,request.run_id)
+            if state.get('inFlightWrite') or state.get('uncertain'):
+                # 传输失败不能生成业务失败终态：Spring仍须保留原task/run/执行占位，供原键只读核查。
+                # 公开错误只说明待核查，不补交failed完成、不释放认领、更不重复发送原写工具。
+                if events and events[-1]['eventType']=='error':
+                    event=events[-1]
+                    await emit(event['eventType'],event['payload'],event['status'],task_event=event)
+                return
             # 纠正后若先停在其他待填字段，也须在完成响应前撤销旧准备，不能依赖未来一定会调用新工具。
             await self.settle_invalidation(state)
             if not events or events[-1]['eventType'] not in {'run_completed','error','input_required','confirmation_required'}:raise TaskConflict('轮次缺完整停点结果')

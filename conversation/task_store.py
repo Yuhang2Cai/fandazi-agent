@@ -243,7 +243,94 @@ class TaskStore:
         f=TaskFence.parse(fence)
         with self.engine.connect() as c:return c.execute(select(self.tasks.c.task_key).where(self.tasks.c.task_key==f.task_key)).first() is not None
 
-    def apply_once(self,raw):
+    def control_reconciliation_candidates(self,scope,command_id):
+        """短事务提取原不明写的精确核查身份；不在数据库锁内查询Spring或重发写工具。
+
+        仅write_outcome_uncertain可自动核查；缺检查点、缺执行键、终态及不唯一原turn均
+        保留待核查，不能从当前焦点或最近一次执行猜测原写入身份。
+        """
+        with self.engine.begin() as c:
+            self._scope(c,scope)
+            inbox=c.execute(select(self.inbox).where(self.inbox.c.command_id==command_id).with_for_update()).mappings().one_or_none()
+            if inbox is None or inbox['scope_key']!=scope.key:return []
+            ack=inbox['ack']
+            if ack.get('status')!='uncertain' or ack.get('reasonCode')!='write_outcome_uncertain':return []
+            result=[]
+            for target in sorted(inbox['request']['targets'],key=lambda row:digest([scope.key,row['conversationTaskId']])):
+                ref=target['checkpointRef'];key=digest([scope.key,target['conversationTaskId']]);task=self._task(c,key)
+                state=self._run(c,ref) if ref else None
+                if state is None or task is None or task['blocked_command']!=command_id:continue
+                if state.get('status') in {'succeeded','failed','cancelled'}:continue
+                node=state.get('inFlightWrite');action=state.get('taskActions',{}).get(node)
+                # 动作账本在HTTP之前持久；没有这份原键证据，就不能因receipt接口可用而解除围栏。
+                if not node or not action or action.get('tool') not in {'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'}:continue
+                if action.get('outcome') not in {'inflight','uncertain'}:continue
+                turns=c.execute(select(self.turns).where(self.turns.c.task_key==key,self.turns.c.run_id==ref,
+                    self.turns.c.active_task_key==key)).mappings().all()
+                if len(turns)!=1:continue
+                result.append(dict(conversationTaskId=target['conversationTaskId'],runId=ref,node=node,tool=action['tool'],
+                    executionKey=f"{ref}:{node}:{action['version']}",fingerprint=action['fingerprint'],version=action['version'],
+                    checkpointVersion=task['checkpoint_version'],fence=copy.deepcopy(turns[0]['fence'])))
+            return result
+
+    def settle_control_write(self,scope,command_id,candidate,receipt):
+        """核验原scope/turn/键/工具回执后CAS保存完成节点；unknown/非法证据一律不改变状态。
+
+        网络回执由协调器在事务外取得；本方法只更新Agent私有检查点，不创建/撤销业务，
+        不恢复旧grant。并发检查点变化抛TaskConflict，调用方须重新读取，不能覆写。
+        """
+        resource={'create_group_buy_order':'orderId','pay_mock_order':'orderId','request_refund':'refundId','submit_complaint':'complaintId'}.get(candidate.get('tool'))
+        expected=dict(schemaVersion='2.2',state='committed',conversationTaskId=candidate['conversationTaskId'],runId=candidate['runId'],
+            turnId=candidate['fence']['turnId'],executionKeyHash=digest(candidate['executionKey']),toolName=candidate['tool'])
+        if any(receipt.get(key)!=value for key,value in expected.items()):return False
+        resources=receipt.get('resources',{});summary=receipt.get('summary',{})
+        if not resource or not isinstance(resources,dict) or not isinstance(resources.get(resource),str) or not resources[resource] or len(resources[resource])>100:return False
+        if not isinstance(summary,dict) or not isinstance(summary.get('status'),str):return False
+        # 仅保存必要资源与公开状态；回执即便意外增加字段也不能把凭证带入完成节点。
+        settled={resource:resources[resource],'status':summary['status']}
+        key=digest([scope.key,candidate['conversationTaskId']])
+        with self.engine.begin() as c:
+            self._scope(c,scope);task=self._task(c,key)
+            inbox=c.execute(select(self.inbox).where(self.inbox.c.command_id==command_id).with_for_update()).mappings().one_or_none()
+            if inbox is None or inbox['scope_key']!=scope.key or task is None or task['blocked_command']!=command_id:raise TaskConflict('原控制范围已变化')
+            target=next((row for row in inbox['request']['targets'] if row['conversationTaskId']==candidate['conversationTaskId']),None)
+            if target is None or target['checkpointRef']!=candidate['runId'] or task['generation']!=target['expectedGeneration']:raise TaskConflict('原控制代次已变化')
+            state=self._run(c,candidate['runId'])
+            if state is None or task['checkpoint_version']!=candidate['checkpointVersion'] or state.get('checkpointVersion')!=candidate['checkpointVersion']:
+                raise TaskConflict('核查期间检查点已变化')
+            if state.get('userId')!=scope.user_id or state.get('sessionId')!=scope.session_id or state.get('contextProtocolVersion')!='2.2':
+                raise TaskConflict('原检查点归属已变化')
+            action=state.get('taskActions',{}).get(candidate['node'])
+            turn=c.execute(select(self.turns).where(self.turns.c.turn_id==candidate['fence']['turnId']).with_for_update()).mappings().one_or_none()
+            if turn is None or turn['task_key']!=key or turn['run_id']!=candidate['runId'] or digest(turn['fence'])!=digest(candidate['fence']):raise TaskConflict('原执行轮次已变化')
+            if turn['state']!='running' or turn['active_task_key']!=key:raise TaskConflict('原执行认领已变化')
+            if not action or any(action.get(k)!=candidate[k] for k in ['tool','version','fingerprint']) or state.get('inFlightWrite')!=candidate['node']:
+                raise TaskConflict('原写入执行键已变化')
+            # 原写节点已被权威证实提交；保存完成事实，再清不明标志，后续恢复只从未完成节点推进。
+            action.update(outcome='committed',result=copy.deepcopy(settled))
+            state.setdefault('completedTasks',{})[candidate['node']]=copy.deepcopy(settled)
+            state.setdefault('taskNodeTools',{})[candidate['node']]=candidate['tool']
+            state.pop('inFlightWrite',None);state['uncertain']=False
+            state['checkpointVersion']=task['checkpoint_version']+1
+            self.runs.save(state,connection=c)
+            c.execute(update(self.tasks).where(self.tasks.c.task_key==key).values(checkpoint_version=state['checkpointVersion']))
+            return True
+
+    def refresh_control_ack(self,scope,command_id):
+        """只对原未知写ACK重新核验停点；不重放控制业务或重建命令，退出决定仍单向。"""
+        with self.engine.begin() as c:
+            self._scope(c,scope)
+            row=c.execute(select(self.inbox).where(self.inbox.c.command_id==command_id)).mappings().one_or_none()
+            if row is None or row['scope_key']!=scope.key:return None
+            if row['ack'].get('status')!='uncertain' or row['ack'].get('reasonCode')!='write_outcome_uncertain':return copy.deepcopy(row['ack'])
+            # 任何原目标仍缺证/不明时，GET必须逐字回读旧ACK，不额外推进检查点或堆积pending事件。
+            for target in row['request']['targets']:
+                state=self._run(c,target['checkpointRef']) if target['checkpointRef'] else None
+                if ((target['runId'] is not None and state is None) or (state is not None and (state.get('inFlightWrite') or state.get('uncertain')
+                    or (target['runId'] is not None and state.get('status') in {'succeeded','failed','cancelled'})))):return copy.deepcopy(row['ack'])
+        return self.apply_once(row['request'],_refresh_uncertain=True)
+
+    def apply_once(self,raw,*,_refresh_uncertain=False):
         """同命令同正文回读；退出决定单向墓碑，安全检查点/公开pending/ACK同一事务。
 
         已发写入的不明状态禁止安全ACK；模型和只读请求可由代次隔离后舍弃晚响应。
@@ -259,7 +346,9 @@ class TaskStore:
             if old is not None:
                 if old['scope_key']!=scope.key or old['request_hash']!=fingerprint:raise TaskConflict('同命令正文冲突')
                 # 重复收件只回原回执；uncertain必须另走权威receipt核查，重复派发不能偷偷改检查点版本。
-                if old['decision']=='abort' or raw['decision']==old['decision']:return copy.deepcopy(old['ack'])
+                refresh=(_refresh_uncertain and old['ack'].get('status')=='uncertain' and old['ack'].get('reasonCode')=='write_outcome_uncertain'
+                    and raw['decision']==old['decision'])
+                if not refresh and (old['decision']=='abort' or raw['decision']==old['decision']):return copy.deepcopy(old['ack'])
             blocked=False;reason=None;checkpoints=[];changes=[]
             for key,target in keys:
                 task=tasks[key];version=target['expectedTaskVersion'];generation=target['expectedGeneration']

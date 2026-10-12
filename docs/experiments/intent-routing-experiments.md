@@ -1861,3 +1861,15 @@ AG03-TL07-CHAIN-05（2026-10-12）：真实UI开发集组合诊断，模型/原1
 AG03-TL07-CHAIN-06（2026-10-12）：r24最新Android展示的开发集真实链路复验。目的为验证F/G修复及认证/故障保护；控制变量为r21 Agent实现、r16 Spring实现、原13类配置/重模型版本/归属提示r4/阈值/专用代理不变，单合成scope，非首次留出。命令均为python -X utf8 .runtime/ag03-task-lifecycle/tl07/下脚本：run_maestro_r24.py r24首次248.43秒退出1（ConnectError，无任务/工具/业务增量）；probe_connection_r24.py单次代理2.111秒/直连2.994秒均HTTP200，仅连接诊断，不改变生产路径；run_maestro_r24_retry1.py r24为527.15秒退出1，恢复后份数修改的invalid_semantics安全澄清，生产非法响应正文未保存，具体字段原因未证实。probe_revise_r24.py同公开目录单次HTTP200/6.20秒合法revise，仅诊断，不计生产成功或稳定性。
 
 固定现有停点run_r24_continuation.py为222.20秒退出0，audit_main_r24_continuation.py核对唯一2份176元待支付订单、预算/纠正/来源及完整插问历史通过；该组合证据不改写完整主流程失败。run_s24_r24.py真实410为17.91秒退出0；run_pending_r24.py、run_account_switch_r24.py的实际秒数/0退出及before==after见TL-07报告，未知命令保持待核查。全部运行都完成实际测量，原失败和私有证据保留；未测总体准确率/稳定性/帧率/固定条件性能，不能视为TL-09或TL-10达标。影响：产品维持严格拒绝与显式新输入，不自动重试/放宽归属，最终质量必须用新未见留出计算分母。
+
+
+## AG03-TL08-DEV-R5：真实进程故障与慢模型晚响应（2026-10-12）
+
+- 目的：验证跨库交接的持久边界、未知写核查、双Agent认领，以及真实模型返回晚于暂停时不能继续业务。
+- 测试内容：15个真实服务场景，含四个崩溃点、控制/普通输入竞争、真实2份2468分订单已提交后回包丢失、完成补交、安全退出与迟到ACK、六次/60秒边界和真实410；另有12项原生MySQL核查组件、5项Java并发。
+- 控制变量：r2规格和金标、原模型提示词/阈值/顺序、同13326原生MySQL持久配置；Spring使用独立fandazi_ag03_tl08_r1库，Agent使用dianping_intent且每例新合成scope；只停止已核对PID/创建时间/端口的本任务进程。60秒场景采用首次派发时刻前移61秒故障注入，不冒称实际等候或性能测量。
+- 数据规模：15项开发故障，真实模型句1条（已见开发）；不计入TL-09的60开发/120未见留出。实际模型句为“帮我看一下门店现在具体有什么营业安排”。
+- 运行命令：`python -X utf8 .runtime/ag03-task-lifecycle/tl08/run_live.py dev-r5`；`python -m pytest tests/test_task_write_reconciliation.py -q`；`mvn -q -Dtest=AgentTaskConcurrentControlTest test`。完整命令/退出码在对应忽略证据目录。
+- 关键结果：dev-r5 15通过/0失败/错误/跳过，pytest136.54秒、驱动137.816秒，退出0；核查12通过/0失败/错误/跳过，5.10秒；Java并发5通过/0失败/错误/跳过，14.06秒。单模型dev-model-r1实际decision-model-preview低置信度后进入router_fallback，store_info置信度0.95、模型链6950ms；闸门释放后旧代次TaskFenced，未继续工具或覆盖停点。
+- 首次失败与修复：真实未知写曾错误关闭当前任务，随后原receipt未参与核查导致控制不结束，两个指定业务断言的红测均保留；最小修复保留不明写活动停点、读取原执行receipt、精确身份核验和CAS保存完成节点，再刷新同命令ACK。环境/H2误装配、测量列错误、夹具非法类型和测试中编辑进程源码分别标测试组织问题，不计产品红测。
+- 结论与影响：开发故障通过，准备冻结隔离正式验收；不宣称AG03整体完成、模型质量达标或性能达标。该夹具对真实已确认停点运行产品RunEngine/TaskRuntime/工具，但不代表完整生产provider/AG02上下文或最终在线质量链路；后续TL-09仍需新未见留出。

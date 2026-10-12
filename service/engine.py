@@ -425,7 +425,11 @@ class RunEngine:
             except ToolFailure as error:
                 # 写结果不确定不能承诺未发生，也不能诱导盲目重试；先保留状态供后续事实核查。
                 state = state or dict(runId=request.run_id, userId=request.user_id, sessionId=request.session_id)
-                state.update(status="failed", uncertain=error.uncertain)
+                # 2.2未知写仍属于原活动任务；保留原等待停点和执行键，协调器不向Spring补交失败终态。
+                # 旧2.0/2.1的既有失败行为不变；明确拒绝且可证明未写入时仍正常结束失败。
+                if request.schema_version=='2.2' and error.uncertain:
+                    state.update(uncertain=True)
+                else:state.update(status="failed", uncertain=error.uncertain)
                 await self.save(state)
                 await emit("error", dict(code=error.code, message=str(error), retryable=error.retryable and not error.uncertain), "failed")
 

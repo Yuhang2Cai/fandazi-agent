@@ -37,7 +37,11 @@ def task_control_router(ensure_engine,secret=None):
         """只读完整scope的已有ACK；无回执404，不补执行或自动创建控制。"""
         claims=verify(authorization,secret if secret is not None else os.getenv('AGENT_INTERNAL_TOKEN',''))
         scope=ConversationScope(user_id=claims['sub'],session_id=sessionId,epoch=conversationEpoch);store=await repository()
-        try:ack=await asyncio.to_thread(store.lookup,scope,command_id)
+        try:
+            engine=await ensure_engine();runtime=getattr(engine,'task_runtime',None)
+            # 有完整协调器时只读核查原写入receipt；未装配的历史控制仍按既有持久回读返回。
+            ack=(await runtime.reconcile_control(scope,command_id) if runtime is not None else
+                await asyncio.to_thread(store.lookup,scope,command_id))
         except TaskConflict as error:raise HTTPException(404,'命令不可用') from error
         if ack is None:raise HTTPException(404,'命令不存在')
         return ack
