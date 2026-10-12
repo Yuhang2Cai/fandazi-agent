@@ -55,6 +55,31 @@ class TaskInterpreter:
             raise ValueError('原文位置无效')
         return query[start:end]
 
+    @staticmethod
+    def _unique_paused_reference(query,paused,target,action,verified_button):
+        """核多个暂停目标的唯一公开引用；只返回是否允许该目标，不分类意图或执行控制。
+
+        模型抄出目录ID只能证明目标存在，不能证明用户选中了它。只有本人已核按钮、
+        完整公开ID、澄清界面已展示的八位ID前缀或唯一完整标题提供目标来源。多个命中
+        或命中另一项均拒绝；不猜最近、列表首项，也不信任模型的reasonCode。
+        """
+        # 已核按钮具有明确的目标/版本/动作；语义候选不能借同一按钮改选另一个任务。
+        if verified_button is not None:
+            candidate='resume' if action=='switch' else action
+            selected='resume' if verified_button['action']=='switch' else verified_button['action']
+            row=next((row for row in paused if row['conversationTaskId']==target),None)
+            return bool(row and verified_button['taskId']==target and candidate==selected
+                and verified_button['taskVersion']==row['taskVersion'])
+        # 原文匹配的是服务器当前公开目录中的引用，不是用关键词分类控制动作或业务意图。
+        # 保留所有命中才能发现重复标题、前缀冲突以及同时提到两项的正文，不能用首个命中消歧。
+        named=set()
+        for row in paused:
+            identity=row['conversationTaskId'];title=row['title']
+            identifiers=[identity]+([identity[:8]] if len(identity)>8 else [])
+            if any(value in query for value in identifiers) or title and title in query:
+                named.add(identity)
+        return named=={target}
+
     def validate_semantic(self,query,directory,raw,verified_button=None):
         """Schema→两个互异候选→完整来源/目标→有限分数/阈值→服务端原句切片。
 
@@ -89,6 +114,13 @@ class TaskInterpreter:
             leading,runner=Decimal(str(first['score'])),Decimal(str(second['score']))
             if leading<runner or leading<Decimal(str(self.settings['threshold'])) or leading-runner<Decimal(str(self.settings['margin'])):
                 return self._clarify(rows,'low_confidence')
+            # 分数只用于候选排序，不能把泛指变成唯一目标。多个暂停任务的恢复/切换/取消
+            # 必须另有原文公开引用或已核按钮，原S07的零焦点误切不受统计澄清容差豁免。
+            paused=directory['pausedTasks'];chosen=first['targetTaskId'];action=first['controlAction']
+            if (len(paused)>1 and action in {'resume','switch','cancel'}
+                    and any(row['conversationTaskId']==chosen for row in paused)
+                    and not self._unique_paused_reference(query,paused,chosen,action,verified_button)):
+                return self._clarify(rows,'ambiguous_paused_reference')
             new_request=self._span(query,raw['newRequestSpan']) if raw['newRequestSpan'] is not None else None
             if first['controlAction']=='insert' and new_request is None:raise ValueError('新请求缺原文区间')
             if first['controlAction'] not in {'insert','revise'} and new_request is not None:raise ValueError('控制动作不能附带隐藏新请求')
@@ -109,12 +141,16 @@ class TaskInterpreter:
         current=directory['currentTask'];index={row['conversationTaskId']:row for row in rows}
         if len(index)!=len(rows) or (current and current['lifecycle']!='active') or any(row['lifecycle']!='paused' for row in directory['pausedTasks']):
             raise ValueError('任务目录状态不一致')
-        # 有额外原文时按钮只作为证据，不快捷执行；身份和版本必须仍匹配本人公开目录。
-        if verified_button is not None and query in {'继续','暂停当前任务','取消当前任务','恢复任务','切换任务'}:
+        # 输入带按钮时先验证完整引用，再决定是否快捷执行；不能因文字不在快捷集而绕过无效按钮。
+        # 外部/过期引用必须在本地规则和模型之前停止，否则“暂停”可能被重新绑定到本人另一任务。
+        if verified_button is not None:
             task=index.get(verified_button.get('taskId'));action=verified_button.get('action')
-            if task and task['taskVersion']==verified_button.get('taskVersion') and action in task['availableActions']:
+            permission='resume' if action=='switch' else action
+            if not task or task['taskVersion']!=verified_button.get('taskVersion') or permission not in task['availableActions']:
+                return self._clarify(rows,'stale_button')
+            # 合法按钮的附加正文仍需语义解释；只有已有审核的完整界面文案才按按钮直接返回。
+            if query in {'继续','暂停当前任务','取消当前任务','恢复任务','切换任务'}:
                 return Ownership(action,task['conversationTaskId'],task['taskVersion'],reason='verified_button')
-            return self._clarify(rows,'stale_button')
         if verified_confirmation and query in {'确认','确认购买','确认支付','确认退款','确认投诉'} and current:
             return Ownership('continue',current['conversationTaskId'],current['taskVersion'],reason='verified_confirmation')
         exact=self.settings['exact'].get(query)

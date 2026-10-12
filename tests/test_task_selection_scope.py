@@ -57,7 +57,8 @@ def test_legacy_session_does_not_gain_task_followup_scope():
     assert legacy.resolution['bindings']==[]
 
 
-@pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999)])
+@pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999),
+    ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000)])
 def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,cents):
     """已知选择范围的整句金额是确定字段，防止模型反复把150元的结束位置算成5。"""
     import asyncio
@@ -66,7 +67,11 @@ def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,
     from conversation.facts import validate_candidate
     model=Model(output(purpose_evidence=text,slots={'storeId':'invented'}))
     session=selection_session(text=text)
-    result=asyncio.run(ModelExtractor(model).interpret(text,{},'deal_recommendation',session))
+    async def invoke(wire):
+        """未命中时显式走组件传输，红测由字段行为断言失败而不是缺少生产网络配置。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    result=asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(text,{},'deal_recommendation',session))
     assert result['status']=='ready' and model.calls==[],'明确同任务每份预算仍交模型计算原文下标'
     assert result['slots']['storeId']=='store-a' and result['purpose']=='query'
     candidate=result['candidates'][0]

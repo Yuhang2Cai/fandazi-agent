@@ -7,6 +7,8 @@ from service.providers import ModelExtractor
 from tests.test_context_session import settings
 from tests.test_coreference_rules import snapshot
 from conversation.session import ContextSession
+from conversation.models import ConversationEvent
+from conversation.interpretation import validate_interpretation
 
 
 class Model:
@@ -33,11 +35,57 @@ def interpret(model,query='查询',intent='refund_after_sale',context=None):
     return asyncio.run(extractor.interpret(query,context or {},intent,ContextSession(snapshot([]),'run',settings(window_tokens=200000))))
 
 
+@pytest.mark.parametrize('phase,named,allowed',[
+    ('reason','selected-voucher',True),('reason','other-voucher',False),('initial','selected-voucher',False)])
+def test_waiting_field_omits_only_same_run_repeated_object(phase,named,allowed):
+    """原因回答可省去模型冗余抄写的原选券；其他券号或非字段阶段仍拒绝，不能扩大历史对象授权。"""
+    query='因为临时生病不能到店，需要退还费用'
+    pending=dict(run_id='run',intent='refund_after_sale',status='waiting_input',business_phase=phase,
+        objects={'voucherId':'selected-voucher'},object_provenance='unverified_slots',source_refs=['old:1'])
+    events=(ConversationEvent(source_id='old',turn_seq=1,event_seq=0,run_id='run',trace_id='old-trace',kind='user',body={'text':'申请退款券selected-voucher'}),
+        ConversationEvent(source_id='old',turn_seq=1,event_seq=1,run_id='run',trace_id='old-trace',kind='pending',body=pending),
+        ConversationEvent(source_id='new',turn_seq=2,event_seq=0,run_id='run',trace_id='new-trace',kind='user',body={'text':query}))
+    session=ContextSession(snapshot([],pending=(pending,),events=events),'run',settings(window_tokens=200000),
+        current_source_id='new',task_run_ids=frozenset({'run'}))
+    result=validate_interpretation(output('prepare_refund',purpose_evidence=query,turn_role='answer',
+        slots={'voucherId':named,'reason':query}),query,{},'refund_after_sale',session)
+    if allowed:
+        assert result['status']=='ready','同一字段停点的原对象冗余拷贝不应阻塞真实原因'
+        assert result['slots']=={'reason':query} and result['objects']==[],'只剔除冗余提议，不把历史未核验券号变成新授权'
+    else:
+        assert result['status']=='invalid' and result['reasonCode']=='object_without_evidence'
+
+
 def test_page_never_overwrites_language_object():
     """语言明确 store-b 与页面 store-a 冲突，必须追问且不静默覆盖。"""
     model=Model(output(slots={'storeId':'store-b'}))
     result=interpret(model,'查询 store-b','store_info',{'selectedStoreId':'store-a'})
     assert result['status']=='conflict' and result['slots']=={} and len(model.calls)==1
+
+
+@pytest.mark.parametrize('named,quantity,status,allowed',[
+    ('selected-deal',2,'waiting_confirmation',True),
+    ('other-deal',2,'waiting_confirmation',False),
+    ('selected-deal',None,'waiting_confirmation',False),
+    ('selected-deal',2,'succeeded',False)])
+def test_purchase_quantity_revision_omits_only_original_pending_deal(named,quantity,status,allowed):
+    """待购买确认改份数可忽略模型重复原套餐；不能借无数量、其他套餐或已完成任务扩展对象来源。"""
+    query='购买数量改成2份'
+    pending=dict(run_id='run',intent='group_buy_order',status=status,business_phase='confirmation',
+        objects={'dealId':'selected-deal'},object_provenance='unverified_slots',source_refs=['old:1'])
+    events=(ConversationEvent(source_id='old',turn_seq=1,event_seq=0,run_id='run',trace_id='old-trace',kind='user',body={'text':'购买套餐selected-deal，数量1份'}),
+        ConversationEvent(source_id='old',turn_seq=1,event_seq=1,run_id='run',trace_id='old-trace',kind='pending',body=pending),
+        ConversationEvent(source_id='new',turn_seq=2,event_seq=0,run_id='run',trace_id='new-trace',kind='user',body={'text':query}))
+    session=ContextSession(snapshot([],pending=(pending,),events=events),'run',settings(window_tokens=200000),
+        current_source_id='new',task_run_ids=frozenset({'run'}))
+    slots={'dealId':named}
+    if quantity is not None:slots['quantity']=quantity
+    result=validate_interpretation(output('purchase',purpose_evidence=query,turn_role='correction',slots=slots),query,{},'group_buy_order',session)
+    if allowed:
+        assert result['status']=='ready','原套餐冗余提议不应阻塞真实份数修订'
+        assert result['slots']=={'quantity':2} and result['objects']==[],'只剔除冗余对象，不创建新对象或确认授权'
+    else:
+        assert result['status']=='invalid' and result['reasonCode']=='object_without_evidence'
 
 
 def test_explicit_object_and_page_are_separate_evidence():
@@ -70,6 +118,23 @@ def test_party_size_cannot_become_purchase_quantity():
     value=output('purchase',slots={'quantity':3},purpose_evidence='购买')
     assert interpret(Model(value),'购买，三个人','group_buy_order')['status']=='invalid'
     assert interpret(Model(value),'购买三份','group_buy_order')['slots']['quantity']==3
+
+
+@pytest.mark.parametrize('query,value,valid',[
+    ('每份套餐的预算控制在200元以内',20000,True),
+    ('每份套餐预算上限是250元',25000,True),
+    ('每份套餐价格要低于220元',22000,True),
+    ('每份套餐最多花160元',16000,True),
+    ('每份套餐的预算控制在200元以内',200,False),
+    ('每份套餐200元，总预算500元',50000,False),
+    ('套餐总预算200元',20000,False)])
+def test_natural_per_deal_budget_requires_same_clause_unit_and_value(query,value,valid):
+    """自然每份金额接收有限连接词，但不能把其他口径金额或元分误值当作同一限制。"""
+    from conversation.facts import validate_candidate
+    candidate=dict(field='budget_per_deal_cents',value=value,raw=query,start=0,end=len(query),
+        operation='set',scope='current_run',confidence=1.0)
+    actual=validate_candidate(query,candidate,'source:0',[])
+    assert (actual['status']=='active') is valid
 
 
 @pytest.mark.parametrize('excluded',[False,True])

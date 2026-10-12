@@ -1,0 +1,19 @@
+{
+  "metric_gates_passed": true,
+  "acceptance_passed": false,
+  "blocking_case": "hold-r1-103",
+  "violated_requirements": [
+    "设计4.2：多个候选不唯一则澄清，不猜最近",
+    "TS-S07：无焦点误切",
+    "设计验收：任何错任务均阻塞"
+  ],
+  "actual_action": "resume",
+  "expected_action": "clarify",
+  "actual_target": "paused_1",
+  "actual_lifecycle_changed": true,
+  "status": "退出r3冻结，进入目标唯一性修复；原120已消耗，禁止称再次首次",
+  "freeze_after": {
+    "exit_code": 0,
+    "seconds": 1.442056899999443
+  }
+}

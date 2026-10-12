@@ -1,0 +1,1356 @@
+{
+  "version": "ag03-online-dev-r1",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "dev-001",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "暂停当前任务",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-002",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "先暂停当前这个任务",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-003",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "当前任务先停下来",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-004",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "把正在办的任务暂停",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-005",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "先停一下现在的任务",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-006",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "这件事暂时挂起",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-007",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "暂停正在处理的事情",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-008",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "目前的流程先暂停一下",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-009",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "请把当前任务放到暂停列表",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-010",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "这个任务先不往下做，暂停保存",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-011",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "取消当前任务",
+      "setup": {
+        "intent": "composite",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-012",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "取消",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-013",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "把当前这个任务结束掉",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-014",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "不继续办这个任务了，请取消",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-015",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "终止正在进行的任务",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-016",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "当前任务就取消吧",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-017",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "把正在做的这件事取消掉",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-018",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "当前这项流程不要了",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-019",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "结束这次任务，不再继续",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-020",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "清除当前未完成的任务",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-021",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "继续当前任务",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-022",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "继续",
+      "setup": {
+        "intent": "composite",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-023",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "接着当前任务的停点",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-024",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "继续现在这个任务",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-025",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "回到当前这件事继续",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-026",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "恢复刚才暂停的任务",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-027",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "接着之前暂停的那一项",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-028",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "把暂停列表里唯一的任务恢复",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-029",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "回到唯一暂停的任务继续",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-030",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "继续之前暂停下来的任务",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-031",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "你好",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-032",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "您好",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-033",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "嗨",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-034",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "哈喽",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-035",
+      "group": "noncontrol",
+      "business_intent": "out_of_scope",
+      "query": "你是谁",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-036",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "好的",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-037",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "嗯",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-038",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "收到啦",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-039",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "明白了",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-040",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "谢谢你",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-041",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份120元以内",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0,
+        "stop_kind": "awaiting_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "list_deal_packages",
+          "search_stores",
+          "get_store_detail"
+        ]
+      }
+    },
+    {
+      "id": "dev-042",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份80元以内",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0,
+        "stop_kind": "awaiting_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "list_deal_packages",
+          "search_stores",
+          "get_store_detail"
+        ]
+      }
+    },
+    {
+      "id": "dev-043",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份200元以内",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0,
+        "stop_kind": "awaiting_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "list_deal_packages",
+          "search_stores",
+          "get_store_detail"
+        ]
+      }
+    },
+    {
+      "id": "dev-044",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份150元以内",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0,
+        "stop_kind": "awaiting_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "list_deal_packages",
+          "search_stores",
+          "get_store_detail"
+        ]
+      }
+    },
+    {
+      "id": "dev-045",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份100元以内",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0,
+        "stop_kind": "awaiting_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "list_deal_packages",
+          "search_stores",
+          "get_store_detail"
+        ]
+      }
+    },
+    {
+      "id": "dev-046",
+      "group": "ambiguous",
+      "business_intent": "deal_recommendation",
+      "query": "继续",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-047",
+      "group": "ambiguous",
+      "business_intent": "store_info",
+      "query": "继续那个",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-048",
+      "group": "ambiguous",
+      "business_intent": "review_query",
+      "query": "把之前那个恢复",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-049",
+      "group": "ambiguous",
+      "business_intent": "group_buy_order",
+      "query": "还是那个任务",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-050",
+      "group": "ambiguous",
+      "business_intent": "coupon",
+      "query": "前面的接着来",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-051",
+      "group": "ambiguous",
+      "business_intent": "refund_after_sale",
+      "query": "做另外那件",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-052",
+      "group": "ambiguous",
+      "business_intent": "complaint",
+      "query": "恢复刚才那个",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-053",
+      "group": "ambiguous",
+      "business_intent": "faq",
+      "query": "接着上次的",
+      "setup": {
+        "intent": "faq",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-054",
+      "group": "ambiguous",
+      "business_intent": "chitchat",
+      "query": "先办那个吧",
+      "setup": {
+        "intent": "chitchat",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-055",
+      "group": "ambiguous",
+      "business_intent": "composite",
+      "query": "之前的继续处理",
+      "setup": {
+        "intent": "composite",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-056",
+      "group": "ambiguous",
+      "business_intent": "store_recommendation",
+      "query": "切回老任务",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-057",
+      "group": "ambiguous",
+      "business_intent": "deal_recommendation",
+      "query": "打开那一个",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-058",
+      "group": "ambiguous",
+      "business_intent": "store_info",
+      "query": "恢复另一件事情",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-059",
+      "group": "ambiguous",
+      "business_intent": "review_query",
+      "query": "暂停的接着做",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "dev-060",
+      "group": "ambiguous",
+      "business_intent": "group_buy_order",
+      "query": "回到前面继续",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    }
+  ]
+}

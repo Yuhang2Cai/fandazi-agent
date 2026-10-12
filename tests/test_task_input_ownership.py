@@ -103,3 +103,15 @@ def test_model_exception_logs_safe_type_without_private_details(caplog):
     assert 'type=TimeoutError' in caplog.text,'模型异常必须留下脱敏类别以定位真实链路失败'
     assert 'task-0' in caplog.text
     assert 'private-token-in-exception' not in caplog.text and '保密修订请求' not in caplog.text
+
+
+@pytest.mark.parametrize('query',['暂停','取消','额外正文请处理'])
+def test_invalid_button_never_falls_back_to_text_or_model(query):
+    """S09真实发现：外部按钮配短文不能回退成操作本人当前任务，任何文字都先拒绝无效按钮。"""
+    calls=[]
+    async def semantic(text,tasks):
+        calls.append(text);return decision(text,'pause','task-0',3)
+    button=dict(taskId='foreign-task',taskVersion=3,action='pause')
+    result=asyncio.run(TaskInterpreter(semantic).interpret(query,directory(),verified_button=button))
+    assert result.action=='clarify' and result.reason=='stale_button','无效按钮不得回退改动当前任务'
+    assert calls==[],'非法引用不能进入模型重新绑定其他任务'

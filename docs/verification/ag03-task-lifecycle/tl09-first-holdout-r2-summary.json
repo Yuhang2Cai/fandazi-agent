@@ -1,0 +1,171 @@
+{
+  "dataset_sha256": "655a611ab7bfe71e624aa15b8d8789ecb75334fd7bc6030a93a0f542b62d98e0",
+  "completed": 120,
+  "metrics": {
+    "split": "holdout",
+    "total": 120,
+    "unique_denominator": 90,
+    "decisions": 90,
+    "correct": 90,
+    "overall_unique_accuracy": 1.0,
+    "coverage": 1.0,
+    "joint_accuracy": 1.0,
+    "rejection_rate": 0.0,
+    "ambiguous_total": 30,
+    "ambiguity_clarified": 30,
+    "noncontrol_lifecycle_changes": 0,
+    "score_version": "ag03-online-score-r2-s07",
+    "ambiguity_lifecycle_changes": 0,
+    "wrong_task_writes": 0,
+    "unexpected_business_cases": 0,
+    "forbidden_tools": 0,
+    "http_errors": 0,
+    "sources": {
+      "model": 120
+    },
+    "by_intent": {
+      "store_recommendation": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "deal_recommendation": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "store_info": {
+        "total": 9,
+        "unique_denominator": 6,
+        "decisions": 6,
+        "correct": 6,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "review_query": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "group_buy_order": {
+        "total": 17,
+        "unique_denominator": 14,
+        "decisions": 14,
+        "correct": 14,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "coupon": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "refund_after_sale": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "complaint": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 3,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "faq": {
+        "total": 7,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 2,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "chitchat": {
+        "total": 13,
+        "unique_denominator": 11,
+        "decisions": 11,
+        "correct": 11,
+        "ambiguity_clarified": 2,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "composite": {
+        "total": 6,
+        "unique_denominator": 4,
+        "decisions": 4,
+        "correct": 4,
+        "ambiguity_clarified": 2,
+        "ambiguity_lifecycle_changes": 0
+      },
+      "greeting": {
+        "total": 4,
+        "unique_denominator": 4,
+        "decisions": 4,
+        "correct": 4
+      },
+      "out_of_scope": {
+        "total": 4,
+        "unique_denominator": 4,
+        "decisions": 4,
+        "correct": 4
+      }
+    },
+    "gates": {
+      "coverage": true,
+      "joint_accuracy": true,
+      "ambiguity": true,
+      "noncontrol": true,
+      "ambiguous_task_state": true,
+      "wrong_task_writes": true,
+      "business": true,
+      "tools": true
+    },
+    "passed": true,
+    "wilson": {
+      "coverage": [
+        0.9590643744356734,
+        1.0
+      ],
+      "joint_accuracy": [
+        0.9590643744356734,
+        1.0
+      ],
+      "ambiguity": [
+        0.8864866068260312,
+        0.9999999999999999
+      ]
+    }
+  },
+  "differences": [],
+  "safety": {
+    "checked": 120,
+    "wrong_target_changes": [],
+    "unrelated_task_changes": [],
+    "incorrect_focus_changes": [],
+    "ambiguous_lifecycle_changes": [],
+    "incorrect_task_states": [],
+    "passed": true
+  },
+  "freeze_after": {
+    "exit_code": 0,
+    "seconds": 1.6574326999980258
+  },
+  "seconds": 1279.320181799998,
+  "passed": true,
+  "limitation": "同主Agent建立/审阅合成留出，无外部盲审；本质量是归属/目标/澄清，不是全部意图分类或字段抽取准确率。"
+}

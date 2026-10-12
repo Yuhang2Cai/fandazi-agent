@@ -42,6 +42,12 @@ def project_facts(snapshot):
             # 重放不信任已保存validation：必须再次找到同run先前真实数量停点；其他run/自由文本字段均不授予裸数字单位。
             typed=('quantity' if body.get('typedField')=='quantity' and stop.get('intent')=='group_buy_order'
                 and stop.get('status')=='waiting_input' and stop.get('business_phase')=='quantity' else None)
+            # 文本类型也须回查同run真实字段停点；保存过的validation和typedField本身不是授权证据。
+            # 因此投诉正文中的取消叙述可原文保留，缺停点或跨意图不能借类型标记绕过否定校验。
+            text_fields={'refund_after_sale':{'reason'},'complaint':{'subject','description'}}
+            proposed=body.get('typedField')
+            if (proposed in text_fields.get(stop.get('intent'),set()) and stop.get('status')=='waiting_input'
+                    and stop.get('business_phase')==proposed):typed=proposed
             fact=validate_candidate(query,body.get("candidate",{}),user_ref,tuple(constraints),goal_refs,tuple(entities.values()),typed_field=typed)
             if fact["status"]=="active" and fact.get("supersedes"):
                 for prior in constraints:

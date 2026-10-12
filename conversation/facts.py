@@ -103,6 +103,13 @@ def _explicit_number(raw,field,value,prior=None):
                    "budget_per_deal_cents":r"每(?:份|套)(?:预算|价格)?"}
     if field in amount_prefix:
         pattern=amount_prefix[field]+r"\s*(?:不超过|最多|改成|改为|预算|为|是|≤)?\s*"+number+r"\s*元"
+        if field=='budget_per_deal_cents':
+            # 本轮自然预算实际被拒：每份与金额之间含“套餐的预算控制在”等确定连接词。
+            # 只扩展同一口径的有限语法，不使用任意文本通配，不能跨逗号或总预算取别处金额；
+            # 仍要求明确每份/每套、同一原文数值、元单位及下游元分一致校验，不识别业务意图。
+            pattern=(r"每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?\s*"
+                r"(?:控制在|上限(?:为|是)?|(?:要)?(?:不超过|不高于|低于)|最多(?:花)?|改成|改为|为|是|≤)?\s*"
+                +number+r"\s*元")
     else:pattern=number+(r"\s*(?:个)?人" if field=="party_size" else r"\s*(?:份|套)")
     matches=re.findall(pattern,raw)
     if not matches and prior is not None and field in amount_prefix:
@@ -126,6 +133,7 @@ def validate_candidate(query,candidate,source_ref,existing,goal_refs=(),entities
     """校验限制/纠正候选；失败保留原文 unresolved，不覆盖已有值，不产生交易授权。
 
     参数 existing 为已有事实，goal_refs/实体来自同一快照。高置信度只是候选筛选，
+    typed_field仅由已核验字段停点的调用方传入；重放端仍重新核验停点，模型候选不能自报。
     不能替代后续实时资格校验。自然语言无法程序证明的部分在质量评测中独立核验。
     """
     raw=public_copy(candidate) if isinstance(candidate,dict) else {}
@@ -167,7 +175,12 @@ def validate_candidate(query,candidate,source_ref,existing,goal_refs=(),entities
         result["reason"]="value_not_grounded_in_span";return result
     # 否定可能是否定目标、限制或整项操作；无法确定时不把正向 set 生效。
     negative=any(word in item.raw for word in ("不要","不看","不吃","别","取消","撤销","排除"))
-    if negative and item.operation=="set":
+    # 已核验文本停点的首次完整回答属于内容，取消预约等叙述不是撤销限制命令。
+    # 只有调用方给出同名类型且完整原文/值/当前run范围一致时适用；模型不能自行声明此资格。
+    typed_text=(typed_field in {'reason','subject','description'} and item.field==typed_field
+        and item.operation=='set' and item.scope=='current_run' and item.goal_ref is None
+        and item.raw==query and item.value==query and item.start==0 and item.end==len(query))
+    if negative and item.operation=="set" and not typed_text:
         result["reason"]="unresolved_negative_scope";return result
     if item.field in object_fields:
         expected_type=None if item.field=="excluded_entity" else item.field.removesuffix("_id")

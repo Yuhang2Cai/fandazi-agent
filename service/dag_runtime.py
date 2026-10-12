@@ -131,7 +131,7 @@ def _summary(task, state, plan):
     return summary
 
 
-def context_plan_evidence(plan,session,policy,query):
+def context_plan_evidence(plan,session,policy,query,*,origin_source_id=None):
     """整图执行前逐目标核验来源和允许工具；不执行、不签授权、不复用全局页面ID。
 
     占位引用仍由原DAG依赖/Schema验证器检查，真实解析后的对象及确认在_call再次
@@ -141,12 +141,20 @@ def context_plan_evidence(plan,session,policy,query):
     from conversation.intent_policy import OBJECT_FIELDS,PURPOSES
     from conversation.facts import INTENT_RESOURCE_TYPES
     objects=[];errors=[];by_goal={goal.goal_id:goal for goal in plan.goals}
+    source_id=origin_source_id or session.current_source_id
+    if origin_source_id is not None:
+        # 计划目标来自最初受理原文，确认轮只有“确认”不能被当成原对象的新来源。
+        # 必须在当前同task完整账本中找到原user事件；丢失/跨run/文本改写均拒绝，不以当前来源补造。
+        allowed=session.task_run_ids or frozenset({session.run_id})
+        originals=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==origin_source_id
+            and row.run_id in allowed and isinstance(row.body.get('text'),str) and query in row.body['text']]
+        if len(originals)!=1:return dict(errors=['goal_source_not_grounded'],objects=[])
     # 目标原文只从本次复合输入取，历史模型摘要或页面字段不能伪造目标来源。
     for goal in plan.goals:
         if not goal.source or goal.source not in query:errors.append('goal_source_not_grounded');continue
         if goal.intent not in PURPOSES or goal.intent=='composite' or goal.purpose not in PURPOSES[goal.intent]:
             errors.append('goal_purpose_required');continue
-        resolution=resolve(goal.source,session.snapshot,source_id=session.current_source_id,
+        resolution=resolve(goal.source,session.snapshot,source_id=source_id,
             expected_types=INTENT_RESOURCE_TYPES.get(goal.intent,()),goal_ref=goal.goal_id)
         if resolution['status'] in {'ambiguous','missing','conflict'}:errors.append('goal_reference_unresolved')
         objects.extend({**row,'goal_ref':goal.goal_id,'provenance':'backend_verified'} for row in resolution['bindings'] if not row.get('excluded'))
@@ -167,6 +175,9 @@ def context_plan_evidence(plan,session,policy,query):
             if task.tool=='submit_complaint' and goal.purpose=='prepare_complaint' and task.requires_confirmation:
                 allowed=policy.rules[goal.intent]['purposes'].get('submit_complaint',[]) if goal.intent=='complaint' else []
             if task.tool=='pay_mock_order' and goal.intent=='group_buy_order' and goal.purpose=='purchase' and task.requires_confirmation:
+                # 2.2只要求购买不能自动追加支付停点；目标原文至少须明确提及支付，后续仍须原凭证及新确认。
+                # 这是整图最小动作证据门禁，不从关键词分类意图，也不把“支付”二字当成执行授权。
+                if session.task_run_ids is not None and '支付' not in goal.source:errors.append('goal_payment_not_requested')
                 # 这里只允许图结构进入等待，支付授权仍必须直接来自真实建单节点且再次确认。
                 allowed=policy.rules[goal.intent]['purposes']['pay']
             if task.tool not in allowed:
@@ -190,7 +201,7 @@ def context_plan_evidence(plan,session,policy,query):
                 matching=any(row['resource_type']==resource_type and row['resource_id']==value and row['goal_ref']==goal_id for row in objects)
                 if not matching and value in goal.source:
                     objects.append(dict(resource_type=resource_type,resource_id=value,goal_ref=goal_id,
-                        provenance='user_explicit',source_refs=[str(session.current_source_id or 'current')+':0']))
+                        provenance='user_explicit',source_refs=[str(source_id or 'current')+':0']))
                 elif not matching:errors.append('goal_object_mismatch')
     return dict(errors=sorted(set(errors)),objects=objects)
 
@@ -260,14 +271,18 @@ async def execute_composite(engine, state, request, emit,context_session=None):
             await engine.save(state)
             return
         state.update(plan=asdict(plan), completedTasks={}, confirmedTasks=[])
-        if context_session is not None:state['contextObjects']=evidence['objects']
+        if context_session is not None:
+            state['contextObjects']=evidence['objects']
+            # 来源ID由实际受理会话保存，不接收Planner额外字段；恢复/确认复用原目标出处。
+            state['planSourceMessageId']=context_session.current_source_id
         await engine.save(state)
     else:
         plan = _restore_plan(state["plan"])
         if _validate_authorizations(plan, registry):
             raise ToolFailure("VALIDATION_ERROR", "保存的执行计划不再符合当前工具约束")
         if context_session is not None:
-            evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'])
+            evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'],
+                origin_source_id=state.get('planSourceMessageId'))
             if evidence['errors']:raise ToolFailure('VALIDATION_ERROR','原计划目标或对象来源已失效，请重新明确目标')
             state['contextObjects']=evidence['objects']
 

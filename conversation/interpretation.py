@@ -24,10 +24,14 @@ def exact_task_selection_filter(query,context,intent,session):
         return None
     current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
     if len(current)!=1 or current[0].body.get('text')!=query:return None
-    match=re.fullmatch(r'每份((?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元以内',query)
-    if match is None:return None
+    # 仅完整正向每份/每套上限表达：连接词取固定枚举，不跨分句、不吞购买或其他新目标。
+    # 本地只解释已知任务内的数值字段，一级意图和对象来源仍由前置真实查询证明约束。
+    match=re.fullmatch(r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'
+        r'(?P<upper>控制在|上限(?:为|是)?|不超过|不高于|最多(?:花)?)?'
+        r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元(?P<ending>以内|以下)?',query)
+    if match is None or not (match['upper'] or match['ending']):return None
     # 十进制直接换算为分，避免二进制浮点误差；零额和超出固定格式交原校验澄清。
-    amount=Decimal(match[1])
+    amount=Decimal(match['amount'])
     if amount<=0:return None
     prior=[row for row in session.facts(intent)['constraints'] if row.get('field')=='budget_per_deal_cents']
     if len(prior)>1:return None
@@ -58,6 +62,33 @@ def interpretation_response_schema(intent):
         unsupported_conditions={'type': 'array', 'maxItems': 8, 'items': {'type': 'string'}})
     # 只声明既有八字段，禁止模型将确认、身份或任意附加说明塞入解释信封。
     return dict(type='object', additionalProperties=False, required=list(properties), properties=properties)
+
+
+def _same_waiting_object(session,query,intent,field,named,*,quantity=None):
+    """核同run真实字段/购买确认停点原对象，只准省略冗余提议，不把旧槽位升级成核验对象。
+
+    来源、当前原句、任务绑定和停点必须同时存在；历史其他run、普通查询和来源缺口
+    均不能触发。返回True也不授予工具或确认权限，领域执行仍重查原对象和归属。
+    """
+    allowed={'refund_after_sale':{'reason'},'complaint':{'subject','description'}}
+    # 购买确认修订只有本轮已校验份数且重复原套餐才适用；不能用纯继续、支付或新对象沿用旧来源。
+    purchase_revision=(intent=='group_buy_order' and field=='dealId' and type(quantity) is int and quantity>0)
+    if purchase_revision:allowed[intent]={'confirmation'}
+    if (session.task_run_ids is None or session.run_id not in session.task_run_ids
+            or session.snapshot.source_gap or intent not in allowed):return False
+    current=[row for row in session.snapshot.events if row.kind=='user' and row.run_id==session.run_id
+        and row.source_id==session.current_source_id and row.body.get('text')==query]
+    if len(current)!=1:return False
+    # 投影停点须回查同run真实pending事件，不能仅接受模型或内存构造的objects字段。
+    stops=[row for row in session.snapshot.pending if row.get('run_id')==session.run_id
+        and row.get('intent')==intent and row.get('status')==('waiting_confirmation' if purchase_revision else 'waiting_input')
+        and row.get('business_phase') in allowed[intent] and row.get('object_provenance')=='unverified_slots']
+    if len(stops)!=1 or stops[0].get('objects',{}).get(field)!=named:return False
+    stop=stops[0]
+    return any(row.kind=='pending' and row.run_id==session.run_id and row.turn_seq<current[0].turn_seq
+        and row.source_id+':'+str(row.event_seq) in stop.get('source_refs',[])
+        and row.body.get('objects',{}).get(field)==named and row.body.get('business_phase')==stop['business_phase']
+        for row in session.snapshot.events)
 
 
 def validate_interpretation(value,query,context,intent,session):
@@ -109,7 +140,12 @@ def validate_interpretation(value,query,context,intent,session):
             excluded={row['resource_id'] for row in all_bindings if row.get('excluded') and row['resource_type']==resource_type}
             if named in excluded or page in excluded or page and bound and page not in bound:
                 return {**reject('object_conflict'),'status':'conflict'}
-            if named and named not in query and named!=page and named not in bound:return reject('object_without_evidence')
+            if named and named not in query and named!=page and named not in bound:
+                if _same_waiting_object(session,query,intent,field,named,quantity=slots.get('quantity')):
+                    # 字段回答/份数修订曾重复抄写原对象；删除抽取结果冗余ID，原状态槽位原样保留。
+                    # 不构造objects或backend_verified证明，之后仍由本人券读取和准备工具重新核验。
+                    slots.pop(field);named=None
+                else:return reject('object_without_evidence')
             if named and page and named!=page:return {**reject('object_conflict'),'status':'conflict'}
             if named and bound and named not in bound:return {**reject('object_conflict'),'status':'conflict'}
             resource=named or (next(iter(bound)) if len(bound)==1 else None) or page

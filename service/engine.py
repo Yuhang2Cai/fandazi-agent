@@ -458,8 +458,10 @@ class RunEngine:
             and not any(state.get(key) for key in ('prepared','plan','inFlightWrite','uncertain','paymentResumeOrderId','completedActionReceipt')))
         if (state.get('intent')!='group_buy_order' or state.get('contextPurpose')!='purchase'
                 or not (state.get('phase')=='confirmation' or restored)):return None
-        # 两种表达均完整限定购买份数；新增表达只作用于2.2，附加目标、人数和否定仍交原校验。
-        pattern=r'(?:数量改为|改成)([1-9][0-9]?|100)份' if allow_short_revision else r'数量改为([1-9][0-9]?|100)份'
+        # 审核的完整字段表达均只限定购买份数；2.2可带“购买数量”字段名，不能附加新目标。
+        # 仅在唯一真实旧数量事实/原购买目的/确认停点成立时适用，人数、否定或复合指令仍交原校验。
+        pattern=(r'(?:(?:购买)?数量(?:改为|改成|修改成)|改成)([1-9][0-9]?|100)份'
+            if allow_short_revision else r'数量改为([1-9][0-9]?|100)份')
         match=re.fullmatch(pattern,query.strip())
         if not match:return None
         prior=[row for row in session.facts('group_buy_order')['constraints'] if row.get('field')=='quantity'
@@ -470,6 +472,45 @@ class RunEngine:
             slots={'quantity':int(match[1])},objects=[],unsupported_conditions=[],candidates=[dict(field='quantity',
                 value=int(match[1]),operation='replace',scope='current_run',raw=query,start=0,end=len(query),
                 confidence=1.,supersedes=prior[0]['fact_id'])])
+
+    @staticmethod
+    def _trusted_task_text_answer(state,request,session):
+        """返回已受理首次自由文本字段的原文解释，条件不全返回None交原模型。
+
+        仅2.2的同task continue回执、正文摘要和同run真实pending/user事件同时成立时
+        适用；只填未提供的退款原因或投诉主题/正文，不识别新意图、不处理修订、
+        不继承对象核验或确认。保留完整用户原文，避免重复模型抽取制造错误区间。
+        """
+        import hashlib
+        field=state.get('phase');intent=state.get('intent');decision=state.get('taskInputDecision') or {}
+        purposes={'refund_after_sale':('prepare_refund',{'reason':500}),
+            'complaint':('prepare_complaint',{'subject':255,'description':2000})}
+        # 输入校验：受理阶段已验证归属，仍逐项核对私有停点、目标与本轮原文，不能凭模型原因码绕过。
+        if (request.schema_version!='2.2' or intent not in purposes or state.get('status')!='waiting_input'
+                or state.get('contextPurpose')!=purposes[intent][0] or field not in purposes[intent][1]
+                or state.get('slots',{}).get(field) or any(state.get(key) for key in ('plan','prepared','uncertain','inFlightWrite'))
+                or not 1<=len(request.query.strip())<=purposes[intent][1][field]
+                or decision.get('action')!='continue' or decision.get('targetTaskId')!=state.get('conversationTaskId')
+                or decision.get('reasonCode') in {'show_current_stop','reviewed_exact','verified_confirmation'}
+                or not state.get('conversationTaskId') or decision.get('newRequest') is not None
+                or decision.get('executionQuerySha256')!=hashlib.sha256(request.query.encode()).hexdigest()):return None
+        # 来源规范化：只接受当前任务绑定run中的本轮user，以及更早同run同字段pending的真实事件引用。
+        if (session.task_run_ids is None or session.run_id not in session.task_run_ids
+                or state.get('runId')!=session.run_id or session.snapshot.source_gap):return None
+        users=[row for row in session.snapshot.events if row.kind=='user' and row.run_id==session.run_id
+            and row.source_id==session.current_source_id and row.body.get('text')==request.query]
+        stops=[row for row in session.snapshot.pending if row.get('run_id')==session.run_id and row.get('intent')==intent
+            and row.get('status')=='waiting_input' and row.get('business_phase')==field]
+        if len(users)!=1 or len(stops)!=1:return None
+        if not any(row.kind=='pending' and row.run_id==session.run_id and row.turn_seq<users[0].turn_seq
+            and row.source_id+':'+str(row.event_seq) in stops[0].get('source_refs',[])
+            and row.body.get('business_phase')==field and row.body.get('status')=='waiting_input'
+            for row in session.snapshot.events):return None
+        # 已有字段事实属于纠正流程，本入口不替换它；新字段完整区间继续交现有事实校验和领域准备。
+        if any(row.get('field')==field and row.get('status')=='active' for row in session.facts(intent)['constraints']):return None
+        return dict(status='ready',purpose=purposes[intent][0],purpose_evidence=request.query,turn_role='answer',
+            slots={field:request.query},objects=[],unsupported_conditions=[],candidates=[dict(field=field,value=request.query,
+                raw=request.query,start=0,end=len(request.query),operation='set',scope='current_run',confidence=1.)])
 
     @staticmethod
     def _strict_quantity_answer(state,request):
@@ -491,6 +532,8 @@ class RunEngine:
         result=(dict(status='ready',purpose='purchase',purpose_evidence=request.query,turn_role='answer',slots={'quantity':int(request.query)},
             objects=[],unsupported_conditions=[],candidates=[]) if typed_quantity else self._explicit_quantity_correction(
                 state,request.query,session,allow_short_revision=request.schema_version=='2.2'))
+        text_answer=self._trusted_task_text_answer(state,request,session) if result is None else None
+        if text_answer is not None:result=text_answer
         if result is None:result=await self.extractor.interpret(request.query,request.context,intent,session)
         if result['status']!='ready':
             # 原始模型正文可能包含私有上下文，检查点只保存程序校验器给出的稳定原因码。
@@ -531,10 +574,11 @@ class RunEngine:
                     scope='current_run',raw=request.query,start=0,end=len(request.query),confidence=1.,
                     supersedes=old['fact_id'] if old else None))
         for candidate in candidates:
-            fact=validate_candidate(request.query,candidate,source,existing,entities=session.snapshot.entities,typed_field='quantity' if typed_quantity else None)
+            typed_field='quantity' if typed_quantity else state['phase'] if text_answer is not None else None
+            fact=validate_candidate(request.query,candidate,source,existing,entities=session.snapshot.entities,typed_field=typed_field)
             # 账本保存原始候选，投影器再从真实用户原句校验；不能把已验证派生结构冒充候选字段。
             await self._record_context(state,'correction' if candidate.get('operation') in {'replace','remove','exclude'} else 'constraint',
-                dict(candidate=candidate,validation=fact,**({'typedField':'quantity'} if typed_quantity else {})))
+                dict(candidate=candidate,validation=fact,**({'typedField':typed_field} if typed_field is not None else {})))
             if fact.get('status')=='active' and fact.get('supersedes'):
                 for previous in existing:
                     if previous['fact_id']==fact['supersedes']:previous['status']='superseded'

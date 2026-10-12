@@ -126,8 +126,13 @@ def _build_orchestrator(
     audit_repository: Any | None = None,
     confidence_threshold: float | None = None,
     local_classifier: Any | None = None,
+    task_model_limits: bool = False,
 ) -> IntentDecisionOrchestrator:
-    """根据项目环境变量组装本地规则、两个模型适配器和 MySQL 审计。"""
+    """根据环境组装原三层分类；task_model_limits仅缩短2.2受理的网络等待与重试。
+
+    旧节点、实验及2.0/2.1调用默认不传该标记，保留原客户端配置。新任务传输
+    异常仍按既有第二层到第三层、最后out_of_scope兜底，不改标签、提示或阈值。
+    """
     # 统一读取 YAML，确保节点与离线测试使用同一版本和同一套阈值。
     project_root = Path(__file__).resolve().parents[2]
     template = load_intent_template(project_root / "config" / "intent_templates.yaml")
@@ -135,9 +140,17 @@ def _build_orchestrator(
     # 第二层使用 TypeSafe 决策模型，只有在真正执行请求时才检查 API 配置。
     from typesafe_sdk import TypeSafeClient
 
+    # 新受理曾在网关110秒返回后继续分类数分钟；SDK隐藏重试不能延长本轮任务受理。
+    # 超时为网络阶段等待上限，不冒充完整多模型请求的端到端总时限。
+    decision_options={};heavy_options={}
+    if task_model_limits:
+        from typesafe_sdk import RetryPolicy
+        decision_options=dict(timeout=8,retry=RetryPolicy(max_retries=0))
+        heavy_options=dict(timeout=25,max_retries=0)
     decision_client = TypeSafeClient(
         api_key=os.environ["DASHSCOPE_API_KEY"],
         base_url="https://ws-9h27jfsn38izuj2y.cn-beijing.maas.aliyuncs.com/compatible-mode",
+        **decision_options,
     )
     decision_model = DecisionModelAdapter(decision_client, template)
 
@@ -151,6 +164,7 @@ def _build_orchestrator(
             openai_api_key=QWEN_KEY,
             openai_api_base=QWEN_URL,
             streaming=False,
+            **heavy_options,
         ),
         template,
     )

@@ -5,6 +5,36 @@ import pytest
 from service import providers
 
 
+@pytest.mark.parametrize('invalid',[True,False])
+def test_task_interpretation_rejection_logs_only_stable_diagnostic_fields(caplog,invalid):
+    """非法状态须留下可关联拒绝码，不能泄漏用户原文或模型材料；合法结果不记拒绝。
+
+    只替代远程模型响应，实际请求包装、类内校验和日志执行生产实现，防止真实
+    链路只留下new_goal_invalid而无法区分结构错误与低置信度。
+    """
+    import hashlib,json,logging
+    from tests.test_context_interpretation import Model,output
+    from tests.test_context_session import settings
+    from tests.test_coreference_rules import snapshot
+    from conversation.session import ContextSession
+    query='查询本人可退款团购券'
+    value=output(purpose_evidence=query,slots={'status':'REFUNDABLE'} if invalid else {})
+    async def invoke(wire):
+        """返回明确的合成非法枚举或合法查询，禁止发网络与业务请求。"""
+        return json.dumps(value,ensure_ascii=False)
+    session=ContextSession(snapshot([]),'run',settings(window_tokens=200000),task_run_ids={'run'})
+    with caplog.at_level(logging.WARNING,logger='service.providers'):
+        result=asyncio.run(providers.ModelExtractor(Model(value),invoke).interpret(query,{},'refund_after_sale',session))
+    records=[row.getMessage() for row in caplog.records if row.name=='service.providers']
+    if invalid:
+        assert result['status']=='invalid' and result['reasonCode']=='invalid_structure'
+        assert len(records)==1,'类内解释拒绝必须留下单条稳定诊断'
+        assert 'reason=invalid_structure' in records[0] and hashlib.sha256(query.encode()).hexdigest() in records[0]
+        assert query not in records[0] and 'REFUNDABLE' not in records[0],'诊断不能保存模型原始材料'
+    else:
+        assert result['status']=='ready' and records==[]
+
+
 @pytest.mark.parametrize('failure',[False,True])
 def test_task_slot_interpretation_uses_one_bounded_wire_without_sdk_fallback(failure):
     """2.2类内解释原预算请求只发一次；传输超时继续向澄清边界传播，不能退回无界SDK。"""

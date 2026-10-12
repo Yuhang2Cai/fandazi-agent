@@ -1,0 +1,16 @@
+{
+  "version": "ag03-online-r1",
+  "spec_version": "ag03-task-lifecycle-r2",
+  "synthetic_only": true,
+  "development": {
+    "file": "development.json",
+    "sha256": "bb3deef7a2068328d37dafb9c0556505ccfaf6f26f6e5755b6f39c16ff7050e5",
+    "count": 60
+  },
+  "holdout": {
+    "file": "holdout.json",
+    "sha256": "b2e102f846021813a4fb25d8277d3285a102ae2d5652b91279ac045e5b844267",
+    "count": 120
+  },
+  "note": "开发60原数据不改；120留出已在首次调用前固定。20暂停/20取消/12恢复/8继续；30非控制含真实原因/主题/数量/预算；30同类双暂停歧义。机器校验仅证明整句无重叠，表达族由主Agent另行审阅；所有业务金标零写入。 首次调用前审阅将6条恢复原文明确为恢复动词，消除switch同义动作歧义，金标与分母不改，旧草稿另存。"
+}

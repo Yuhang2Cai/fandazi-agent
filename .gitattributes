@@ -18,3 +18,6 @@ tests/fixtures/context-online-r*/** -text whitespace=trailing-space,space-before
 tests/results/cc08-quality-v*-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/verification/context-coreference/cc08-policy-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 docs/verification/context-coreference/cc08-release-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# AG03首次留出和原始结果按字节验签，隔离检出不得转换换行导致数据SHA失效。
+tests/fixtures/task-lifecycle-online-r*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/results/ag03-online-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

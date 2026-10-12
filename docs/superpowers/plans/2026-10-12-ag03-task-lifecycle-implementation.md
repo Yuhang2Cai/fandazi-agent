@@ -38,7 +38,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-06 | 输入归属解释、事实隔离及十三类门控 | 已按步骤验收并提交 | TL-05 |
 | TL-07 | Android任务入口、历史及新确认展示 | 已按步骤验收提交：87/lint/双APK、八屏及受影响换号复验；清理43包 | TL-06、相关Figma确认 |
 | TL-08 | 并发、崩溃、晚响应与写入不明验收 | 已按步骤验收提交：551/46/15、原生两库/双进程/真实写入及模型故障 | TL-07 |
-| TL-09 | 真实模型/服务组合链路与留出质量 | 未执行 | TL-08 |
+| TL-09 | 真实模型/服务组合链路与留出质量 | 首次r2完整120质量及目录安全通过，r8仅测试说明修正/3项/编译通过；TL09待精确提交闭合 | TL-08 |
 | TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
 | TL-11 | 最终精确构建、回归、清理和交付 | 未执行 | TL-10 |
 
@@ -276,7 +276,7 @@ def test_committed_write_with_lost_response_is_not_reissued(live_harness):
 
 - [ ] TL-09.1：冻结双仓源码/模型版本/提示词/阈值/数据SHA/合成白名单，开发集校准完成后才能首次调用120留出；按60明确控制跟进/30非控制/30歧义分层、每类≥4留出边界，冻结action/目标/澄清金标；检查未见性及不含凭证/真实用户信息。
 - [ ] TL-09.2：运行`python -m pytest tests/test_task_lifecycle_live.py -q`，真实S01—S09、S14—S19、S21/S22/S26组合链路全部通过，S23—S25复用同精确版本TL-08故障证据；咨询只读、任务控制无业务写入、购买/支付各自明确确认、目标/条件/来源和执行键逐项回查。
-- [ ] TL-09.3：运行`python tests/run_task_lifecycle_online.py --manifest tests/fixtures/task-lifecycle-online-r1/manifest.json --output tests/results/ag03-online-r1.json`，全部请求完成才计算门槛；按90个唯一判断样本计算D/90≥80%及C/D≥98%，30个歧义至少29个澄清，30个非控制错误生命周期变更0，错任务写入0；异常不删分母，报告逐类/规则与模型占比、HTTP及业务记录和Wilson区间。
+- [ ] TL-09.3：运行`python tests/run_task_lifecycle_online.py --manifest tests/fixtures/task-lifecycle-online-r2/manifest.json --output tests/results/ag03-online-r2.json`，全部请求完成才计算门槛；按90个唯一判断样本计算D/90≥80%及C/D≥98%，30个歧义至少29个澄清，30个非控制错误生命周期变更0，错任务写入0；另核原S07歧义焦点/生命周期实际误变更0，统计容差不豁免任何错任务。异常不删分母，报告逐类/规则与模型占比、HTTP及业务记录和Wilson区间。旧r1首留出及其误恢复安全阻塞完整保留；策略修复后仅使用未调用的新r2留出。
 - [ ] TL-09.4：失败保留原结果，修复后重跑受影响确定链路；任何策略/提示词改变重新冻结新未见留出版本，不把旧留出改成开发后继续称首次。复用13类B2已接受误判必须单列，不能改目标金标以掩盖AG03错误控制。
 - [ ] TL-09.5：隔离候选组合回归/编译，报告按证据区分78组件、真实服务和120在线；实际实验目的/控制变量/命令/规模/结论写统一实验文档，精确提交及进度回写。
 

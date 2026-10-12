@@ -93,6 +93,22 @@ def test_strict_quantity_answer_uses_trusted_wait_and_original_digits():
     assert state['slots']['quantity']==2 and not pauses
 
 
+@pytest.mark.parametrize('query,expected',[
+    ('购买数量改成2份',2),('购买数量改为3份',3),('数量修改成4份',4),
+    ('购买数量改成2份，另买套餐',None),('购买数量改成2人',None),('购买数量改成0份',None)])
+def test_complete_purchase_quantity_revision_preserves_original_object(query,expected):
+    """明确完整数量字段修订不依赖模型重猜原套餐；附加业务、人数或非法数量仍交原门控。"""
+    engine,state,request,session,pauses=interpret_case(result())
+    session.facts=lambda intent:{'constraints':[dict(field='quantity',status='active',scope='current_run',
+        goal_ref=None,value=1,fact_id='old-quantity')]}
+    actual=RunEngine._explicit_quantity_correction(state,query,session,allow_short_revision=True)
+    if expected is None:assert actual is None
+    else:
+        assert actual is not None,'完整购买数量修订不能要求重新选择已知套餐'
+        assert actual['slots']=={'quantity':expected} and actual['objects']==[]
+        assert actual['candidates'][0]['supersedes']=='old-quantity'
+
+
 def test_quantity_fact_replays_only_with_same_run_quantity_wait():
     """公开原文裸数字仅在同run此前明确等待数量时成为有效事实；不能借其他run/字段填数量。"""
     from conversation.models import ConversationEvent

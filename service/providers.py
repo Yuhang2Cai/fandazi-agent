@@ -80,6 +80,18 @@ class ProductionClassifier:
 
     def decide(self, query, trace_id, context_supplier=None):
         """复用三层入口及十三类单问题；仅本地未命中才延迟读取上下文，保持原门槛。"""
+        return self._decide(query,trace_id,context_supplier,task_model_limits=False)
+
+    def decide_task(self,query,trace_id,context_supplier=None):
+        """2.2受理专属入口：限制SDK等待及自动重试，返回原三层决策，不执行业务。
+
+        由TaskInputCoordinator显式选择；不提前读取上下文，不改变整句本地规则
+        的优先级或失败兜底，旧协议继续通过decide保持原部署行为。
+        """
+        return self._decide(query,trace_id,context_supplier,task_model_limits=True)
+
+    def _decide(self,query,trace_id,context_supplier,*,task_model_limits):
+        """同一分类装配与短审计会话；仅传输参数因受理入口不同，模型异常交原编排器。"""
         from node.base_node.intentRouterNode import _build_orchestrator
         from pathlib import Path
         from intent.local_rules import LocalRuleClassifier
@@ -90,7 +102,8 @@ class ProductionClassifier:
         gate = ProductionRuleGate(LocalRuleClassifier(), root / "config/local_exact_intents.yaml",
                                   Path(approval) if approval else None)
         with Session(self.engine) as session:
-            router = _build_orchestrator(audit_repository=MySqlAuditRepository(session), local_classifier=gate)
+            router = _build_orchestrator(audit_repository=MySqlAuditRepository(session), local_classifier=gate,
+                task_model_limits=task_model_limits)
             return (router.decide(query, trace_id) if context_supplier is None
                     else router.decide(query, trace_id,context_supplier=context_supplier))
 
@@ -134,11 +147,16 @@ class ModelExtractor:
         # 已有任务的完整固定字段无需让模型计算字符位置；其他表达仍走同一严格模型入口。
         exact=exact_task_selection_filter(query,context,intent,session)
         if exact is not None:return exact
-        prompt=("你解释已经确定的一级意图，不重新分类。只输出JSON对象，精确字段为"
+        prompt=("类内解释提示版本：ag03-purpose-r3。你解释已经确定的一级意图，不重新分类。只输出JSON对象，精确字段为"
             "purpose,purpose_evidence,confidence,turn_role,slots,candidates,capability_gap,unsupported_conditions。"
             "purpose仅从当前意图允许集中选择；purpose_evidence逐字取自本轮原句，不能继承历史写目的。"
             "purpose_evidence必须是原句中一段连续字符串，不能拼接词句或输出解释；turn_role只取响应结构中的四个枚举。"
             "退款进度/资格查阅是query，申请才是prepare_refund；投诉结果查询是query，提交才是prepare_complaint。"
+            # 真实链路曾把首次退款申请写成apply_refund，后续原因又回prepare_refund而冲突。
+            # 用户申请和字段补充均先准备；执行阶段只能由原确认流程升级，不能由抽槽模型签发。
+            "首次申请退款及等待原因时补充原因均使用prepare_refund；首次投诉及补充主题正文均使用prepare_complaint。"
+            "apply_refund和submit_complaint代表服务端核验原确认后的执行阶段，本解释器不返回这两个目的，"
+            "用户说退款、退还费用或提交投诉也不能跳过准备与确认。"
             "评价发布、本人评价专用检索、优惠券领取/核销为unsupported；门店或套餐的公开评价查询仍为query，不能转投诉或假称已操作。"
             # 查询已有券的可使用状态不等于执行使用；此前在线响应把状态词误判为未支持操作。
             "查看本人已有优惠券、尚可使用或可抵扣的优惠券记录均为query；只有明确要求领取、使用或核销才是unsupported。"
@@ -151,7 +169,10 @@ class ModelExtractor:
             "文本限制的value必须逐字出现在raw里；没有城市代码映射证据就保留原文，不自行转换。"
             "candidates最多8项，raw和Unicode位置必须逐字取自原句；纠正引用旧fact_id，范围限当前run/goal。"
             # 数值本身无法证明单位；模型应提交完整原文片段，程序仍拒绝裸数字及错误下标。
-            "数值限制的raw包含数值和单位：数量改为2份应取2份，不能只取2；人数取2人，金额还须包含人均/总价等口径。"
+            "数值限制的raw包含数值和单位：数量改为2份应取2份，不能只取2；人数取2人。"
+            # 自然每份预算曾只取200元，导致缺失口径被原验证器正确拒绝；必须保留完整金额表达。
+            "金额限制的raw必须包含人均/总价/每份口径及金额，不能仅取200元等金额片段；"
+            "例如每份套餐的预算控制在200元以内，应整体取该表达及其真实Unicode区间，不能遗漏每份。"
             "更改已有限制时用replace并引用上下文真实fact_id；没有对应旧限制记录时才用set，不能编造supersedes。"
             "任何目的（包括purchase）首次出现的ID只填slots；candidates用于额外限制或已有事实纠正，不能把未查证ID重复变成生效对象限制。"
             "slots的storeId/dealId等驼峰字段不能写进candidates.field；限制字段只能使用给定enum中的蛇形名称。"
@@ -184,7 +205,14 @@ class ModelExtractor:
             content=response.content
         try:value=json.loads(content)
         except (ValueError,TypeError,AttributeError):value=None
-        return validate_interpretation(value,query,context,intent,session)
+        result=validate_interpretation(value,query,context,intent,session)
+        if result['status']!='ready':
+            # 校验失败仍按原边界澄清；只记录程序生成的拒绝码和输入摘要，便于跨服务关联。
+            # 不输出用户原句、模型响应、对象ID或异常正文，诊断不能扩大留存和执行权限。
+            import hashlib,logging
+            logging.getLogger(__name__).warning('类内解释拒绝 intent=%s reason=%s query_sha256=%s',
+                intent,result['reasonCode'],hashlib.sha256(query.encode()).hexdigest())
+        return result
 
     async def chat(self, query,session=None,*,intent='chitchat',purpose='chat'):
         """按用途生成有预算回复；闲聊不编造业务事实，比较仅消费当前可信公开资料。"""

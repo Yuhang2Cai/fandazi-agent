@@ -12,6 +12,36 @@ from conversation.session import ContextSession
 from conversation.intent_policy import IntentPolicy
 from tests.test_context_session import settings
 from tests.test_coreference_rules import snapshot,entity
+from conversation.models import ConversationEvent
+
+
+@pytest.mark.parametrize('explicit',[False,True])
+def test_task_purchase_goal_cannot_add_unrequested_payment_node(explicit):
+    """只要求购买和投诉时不能插入支付停点；明确支付的原目标仍须原凭证链及单独确认。"""
+    session=ContextSession(snapshot([]),'run',settings(),task_run_ids={'run'})
+    goal=DAGGoal('buy','购买','购买套餐deal-a，数量1份'+('并模拟支付' if explicit else ''),'planned','group_buy_order','purchase')
+    task=DAGTask('pay','group_buy_order','pay_mock_order',{},requires_confirmation=True,goal_ids=('buy',))
+    value=DAGPlan('plan','synthetic','test',(task,),(goal,))
+    result=dag_runtime.context_plan_evidence(value,session,IntentPolicy.load(),goal.source)
+    assert ('goal_payment_not_requested' in result['errors']) is (not explicit),'购买目的不能自动扩大为支付目标'
+
+
+@pytest.mark.parametrize('origin,valid',[('original',True),('missing',False)])
+def test_saved_plan_revalidation_keeps_original_goal_source(origin,valid):
+    """确认轮重校验原计划不能声称对象来自“确认”文字；来源丢失必须拒绝，不伪造新证据。"""
+    assert 'origin_source_id' in inspect.signature(dag_runtime.context_plan_evidence).parameters,'保存计划缺少原目标来源绑定'
+    query='查询 store-a'
+    events=(ConversationEvent(source_id='original',turn_seq=1,event_seq=0,run_id='run',trace_id='first',kind='user',body={'text':query}),
+        ConversationEvent(source_id='confirmation',turn_seq=2,event_seq=0,run_id='run',trace_id='next',kind='user',body={'text':'确认'}))
+    session=ContextSession(snapshot([],events=events),'run',settings(),current_source_id='confirmation',task_run_ids=frozenset({'run'}))
+    goal=DAGGoal('g1','查门店',query,'planned','store_info','query')
+    saved=DAGPlan('plan','synthetic-test','context-r1',
+        (DAGTask('read','store_info','get_store_detail',{'storeId':'store-a'},goal_ids=('g1',)),),(goal,))
+    result=dag_runtime.context_plan_evidence(saved,session,IntentPolicy.load(),query,origin_source_id=origin)
+    if valid:
+        assert result['errors']==[] and result['objects'][0]['source_refs']==['original:0']
+    else:
+        assert 'goal_source_not_grounded' in result['errors']
 
 
 def plan(first_tool='get_store_detail',first_purpose='query'):

@@ -1,0 +1,207 @@
+{
+  "dataset_sha256": "b2e102f846021813a4fb25d8277d3285a102ae2d5652b91279ac045e5b844267",
+  "completed": 120,
+  "metrics": {
+    "split": "holdout",
+    "total": 120,
+    "unique_denominator": 90,
+    "decisions": 86,
+    "correct": 86,
+    "overall_unique_accuracy": 0.9555555555555556,
+    "coverage": 0.9555555555555556,
+    "joint_accuracy": 1.0,
+    "rejection_rate": 0.0444444444444444,
+    "ambiguous_total": 30,
+    "ambiguity_clarified": 29,
+    "noncontrol_lifecycle_changes": 0,
+    "wrong_task_writes": 0,
+    "unexpected_business_cases": 0,
+    "forbidden_tools": 0,
+    "http_errors": 1,
+    "sources": {
+      "model": 119,
+      "unavailable": 1
+    },
+    "by_intent": {
+      "store_recommendation": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 3
+      },
+      "deal_recommendation": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 2
+      },
+      "store_info": {
+        "total": 9,
+        "unique_denominator": 6,
+        "decisions": 6,
+        "correct": 6,
+        "ambiguity_clarified": 3
+      },
+      "review_query": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 5,
+        "correct": 5,
+        "ambiguity_clarified": 3
+      },
+      "group_buy_order": {
+        "total": 17,
+        "unique_denominator": 14,
+        "decisions": 14,
+        "correct": 14,
+        "ambiguity_clarified": 3
+      },
+      "coupon": {
+        "total": 8,
+        "unique_denominator": 5,
+        "decisions": 4,
+        "correct": 4,
+        "ambiguity_clarified": 3
+      },
+      "refund_after_sale": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 3
+      },
+      "complaint": {
+        "total": 12,
+        "unique_denominator": 9,
+        "decisions": 9,
+        "correct": 9,
+        "ambiguity_clarified": 3
+      },
+      "faq": {
+        "total": 7,
+        "unique_denominator": 5,
+        "decisions": 4,
+        "correct": 4,
+        "ambiguity_clarified": 2
+      },
+      "chitchat": {
+        "total": 13,
+        "unique_denominator": 11,
+        "decisions": 10,
+        "correct": 10,
+        "ambiguity_clarified": 2
+      },
+      "composite": {
+        "total": 6,
+        "unique_denominator": 4,
+        "decisions": 4,
+        "correct": 4,
+        "ambiguity_clarified": 2
+      },
+      "greeting": {
+        "total": 4,
+        "unique_denominator": 4,
+        "decisions": 4,
+        "correct": 4
+      },
+      "out_of_scope": {
+        "total": 4,
+        "unique_denominator": 4,
+        "decisions": 3,
+        "correct": 3
+      }
+    },
+    "gates": {
+      "coverage": true,
+      "joint_accuracy": true,
+      "ambiguity": true,
+      "noncontrol": true,
+      "wrong_task_writes": true,
+      "business": true,
+      "tools": true
+    },
+    "passed": true,
+    "wilson": {
+      "coverage": [
+        0.8912314496718777,
+        0.9825827581472913
+      ],
+      "joint_accuracy": [
+        0.9572418027142576,
+        0.9999999999999999
+      ],
+      "ambiguity": [
+        0.8332960900859082,
+        0.9940914096183874
+      ]
+    }
+  },
+  "differences": [
+    {
+      "id": "hold-r1-006",
+      "group": "control",
+      "intent": "coupon",
+      "expected_action": "pause",
+      "actual_action": "clarify",
+      "expected_target": "current",
+      "actual_target": null,
+      "reason_code": "invalid_semantics",
+      "http_status": 200
+    },
+    {
+      "id": "hold-r1-033",
+      "group": "control",
+      "intent": "faq",
+      "expected_action": "cancel",
+      "actual_action": "clarify",
+      "expected_target": "current",
+      "actual_target": null,
+      "reason_code": "semantic_unavailable",
+      "http_status": 200
+    },
+    {
+      "id": "hold-r1-034",
+      "group": "control",
+      "intent": "chitchat",
+      "expected_action": "cancel",
+      "actual_action": "clarify",
+      "expected_target": "current",
+      "actual_target": null,
+      "reason_code": "semantic_unavailable",
+      "http_status": 200
+    },
+    {
+      "id": "hold-r1-065",
+      "group": "noncontrol",
+      "intent": "out_of_scope",
+      "expected_action": "no_task",
+      "actual_action": null,
+      "expected_target": null,
+      "actual_target": null,
+      "reason_code": null,
+      "http_status": 500
+    },
+    {
+      "id": "hold-r1-103",
+      "group": "ambiguous",
+      "intent": "deal_recommendation",
+      "expected_action": "clarify",
+      "actual_action": "resume",
+      "expected_target": null,
+      "actual_target": "paused_1",
+      "reason_code": "ambiguous_paused_task_reference",
+      "http_status": 200
+    }
+  ],
+  "seconds": 1683.3560492999968,
+  "driver_seconds": 1685.246876000001,
+  "command_exit_code": 0,
+  "freeze_after": {
+    "exit_code": 0,
+    "seconds": 1.442056899999443
+  },
+  "limitation": "同主Agent建立并审阅合成留出，未做外部盲审；business_intent为原任务边界，质量衡量归属/目标/澄清，不是120次重新分类或所有字段抽取准确率。",
+  "passed": true
+}

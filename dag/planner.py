@@ -66,7 +66,8 @@ class DAGPlanner:
         return DAGPlan(
             plan_id=str(uuid.uuid4()),
             planner_model=self._config["model"],
-            planner_version=self._config["version"]+('-context-intent13-r1' if request.context_session is not None else ''),
+            # 新协议生成提示修订单独记版本；历史2.0模板和十三类执行策略版本保持原值。
+            planner_version=self._config["version"]+('-context-intent13-r1-ag03-plan-r4' if request.context_session is not None else ''),
             tasks=tasks,
             goals=self._parse_goals(payload["goals"],context_enabled=request.context_session is not None),
         )
@@ -151,13 +152,22 @@ class DAGPlanner:
             "明确购买并模拟支付的目标初始purpose必须为purchase，不能用pay越过报价和建单；独立支付已有订单才用pay。"
             "优惠券查询使用query_coupon，不能用团购券工具list_user_vouchers代替。"
             "每个任务的tool必须同时属于allowed_tools与其目标intent/purpose对应的goal_tool_catalog。"
+            # 真实购买+投诉计划连续两次为投诉添加门店详情，虽属只读也越过了该目标允许集。
+            # 明确区分投诉对象提及和另一个查询目标，不通过放宽执行权限来迎合模型输出。
+            "投诉prepare_complaint目的不允许get_store_detail；原文提到投诉门店不代表要求查询门店详情。"
+            "投诉已提供主题和正文时直接规划prepare_complaint及其单独确认的submit_complaint，"
+            "prepare_complaint参数只含schema声明的字段；不能添加门店读取或不支持的storeId参数。"
             # 目录按初始目的列工具；与执行校验器相同的三种后续确认转换须明确，否则会漏规划合法写节点。
-            "仅以下后续确认阶段使用转换后的目的工具表：purchase目标的后续支付阶段可规划pay_mock_order，"
+            "仅以下后续确认阶段使用转换后的目的工具表：仅原目标明确要求支付时，purchase目标的后续支付阶段可规划pay_mock_order，"
+            "只要求购买不能自动添加支付节点；例如购买套餐及另行投诉这两个目标应在建单后进入投诉确认，不能插入第三个支付操作。"
             "必须直接依赖create_group_buy_order的真实支付凭证并单独确认；prepare_refund后request_refund使用apply_refund表，"
             "prepare_complaint后submit_complaint使用submit_complaint表；两者分别依赖自己的准备凭证并确认。"
             "goal_ids只列本工具实际服务的目标，不能将全部目标ID复制到每个任务；订单查询与优惠券查询分别关联各自目标。"
             "arguments仅包含对应input_schema允许的字段，不能额外添加ruleVersion等未声明参数。"
             "source逐字引用用户原句，不能引用页面元数据。每个目标分别决定对象，页面storeId不能覆盖多个目标。"
+            # 多目标复制整段原文会让后续已核验对象跨入另一目标的解析范围，必须在生成时保留各自最小子句。
+            "source必须是仅描述该目标的最小连续子句；购买目标取购买子句，投诉目标取投诉及其主题正文子句，"
+            "不能为购买和投诉两个目标都复制整段输入。"
             "query目标不得准备或提交；申请必须原文明确，写动作仍需原确认；不支持目标标unsupported。"
             "不同目标不能复用身份或凭证，只能引用各自真实读取/准备依赖。退款查询不进入申请，投诉查询不进入提交。"
             if request.context_session is not None else '')
