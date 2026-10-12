@@ -218,15 +218,17 @@ class RunEngine:
                     if request.schema_version not in {'2.1','2.2'} or not source or context_identity.get('contextFault'):
                         raise ContextUnavailable('本轮可信来源未就绪，请重新选择对象')
                     scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
-                    snapshot=self.conversation_store.load_snapshot(scope)
                     task_runs=None
                     if request.schema_version=='2.2':
                         # 指代解析也必须先隔离，不能先在全会话解析退款对象再过滤模型窗口。
-                        from conversation.task_context import project_task_snapshot
                         active=self.task_runtime.current.get() if self.task_runtime is not None else None
                         if active is None:raise ContextUnavailable('任务上下文缺少可信执行认领')
                         task_runs=self.task_runtime.store.runs_for_task(active['fence'],active['owner'])
-                        snapshot=project_task_snapshot(snapshot,request.run_id,task_runs)
+                        # 2.2按同库受理清单核对每轮原文，控制占用全局序号不代表本任务丢失历史。
+                        snapshot=self.task_runtime.store.task_context_snapshot(scope,request.run_id,task_runs)
+                    else:
+                        # 旧协议仍使用原全会话缺口规则；2.2分支不重复加载同一大快照。
+                        snapshot=self.conversation_store.load_snapshot(scope)
                     if not snapshot.active or snapshot.source_gap:raise ContextUnavailable('会话来源不完整，请重新选择对象')
                     if not any(row.kind=='user' and row.source_id==source['sourceMessageId'] and row.body.get('text')==request.query for row in snapshot.events):
                         raise ContextUnavailable('本轮原文未保存，请稍后重试')
@@ -357,7 +359,8 @@ class RunEngine:
                             if (self.context_model_resolver is not None and not state.get('contextClarification')
                                     and state['intent'] not in {'greeting','chitchat','faq','out_of_scope'}
                                     and not self._strict_quantity_answer(state,request)
-                                    and self._explicit_quantity_correction(state,request.query,session) is None
+                                    and self._explicit_quantity_correction(state,request.query,session,
+                                        allow_short_revision=request.schema_version=='2.2') is None
                                     and not self._explicit_id_without_reference(request.query,session.resolution)):
                                 session.resolution=await self.context_model_resolver(request.query,session,request.context.get('selectionRef'))
                             if not await self._interpret_context(state,request,emit,session):return
@@ -437,14 +440,23 @@ class RunEngine:
             r'(?<![0-9a-zA-Z])[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}(?![0-9a-zA-Z])',query) is not None)
 
     @staticmethod
-    def _explicit_quantity_correction(state,query,session):
+    def _explicit_quantity_correction(state,query,session,*,allow_short_revision=False):
         """只解释已等待确认的购买任务中完整、明确的份数修订，不参与一级意图识别。
 
         必须有同run唯一活跃数量事实且与私有槽位一致；缺事实、复合目标、其他文案、
         超范围数值一律交原模型/澄清路径，不猜目的、对象或授权。
+        allow_short_revision仅由2.2请求协议决定；允许完整“改成N份”，旧协议仍只接受原表达。
         """
-        if state.get('intent')!='group_buy_order' or state.get('contextPurpose')!='purchase' or state.get('phase')!='confirmation':return None
-        match=re.fullmatch(r'数量改为([1-9][0-9]?|100)份',query.strip())
+        # 恢复转换器会清授权并把确认阶段退回initial；只认它生成的同代次标记，不能把任意初始购买当旧任务修订。
+        generation=state.get('executionGeneration')
+        restored=(allow_short_revision and state.get('phase')=='initial' and state.get('status')=='waiting_confirmation'
+            and type(generation) is int and generation>1 and state.get('freshActionGeneration')==generation
+            and not any(state.get(key) for key in ('prepared','plan','inFlightWrite','uncertain','paymentResumeOrderId','completedActionReceipt')))
+        if (state.get('intent')!='group_buy_order' or state.get('contextPurpose')!='purchase'
+                or not (state.get('phase')=='confirmation' or restored)):return None
+        # 两种表达均完整限定购买份数；新增表达只作用于2.2，附加目标、人数和否定仍交原校验。
+        pattern=r'(?:数量改为|改成)([1-9][0-9]?|100)份' if allow_short_revision else r'数量改为([1-9][0-9]?|100)份'
+        match=re.fullmatch(pattern,query.strip())
         if not match:return None
         prior=[row for row in session.facts('group_buy_order')['constraints'] if row.get('field')=='quantity'
             and row.get('status')=='active' and row.get('scope')=='current_run' and row.get('goal_ref') is None]
@@ -473,7 +485,8 @@ class RunEngine:
         typed_quantity=self._strict_quantity_answer(state,request)
         # 裸数字只有可信归属回执与私有数量停点同时匹配才按份数解释；不补写“份”到用户原句。
         result=(dict(status='ready',purpose='purchase',purpose_evidence=request.query,turn_role='answer',slots={'quantity':int(request.query)},
-            objects=[],unsupported_conditions=[],candidates=[]) if typed_quantity else self._explicit_quantity_correction(state,request.query,session))
+            objects=[],unsupported_conditions=[],candidates=[]) if typed_quantity else self._explicit_quantity_correction(
+                state,request.query,session,allow_short_revision=request.schema_version=='2.2'))
         if result is None:result=await self.extractor.interpret(request.query,request.context,intent,session)
         if result['status']!='ready':
             # 原始模型正文可能包含私有上下文，检查点只保存程序校验器给出的稳定原因码。
@@ -580,13 +593,14 @@ class RunEngine:
         source=request.context.get('conversationSource')
         if request.schema_version not in {'2.1','2.2'} or not source or self.conversation_store is None:return None
         scope=ConversationScope(user_id=request.user_id,session_id=request.session_id,epoch=source['conversationEpoch'])
-        snapshot=await asyncio.to_thread(self.conversation_store.load_snapshot,scope)
         if request.schema_version=='2.2':
-            from conversation.task_context import project_task_snapshot
             active=self.task_runtime.current.get() if self.task_runtime is not None else None
             if active is None:raise ToolFailure('DEPENDENCY_UNAVAILABLE','任务上下文缺少可信执行认领')
             allowed=await asyncio.to_thread(self.task_runtime.store.runs_for_task,active['fence'],active['owner'])
-            snapshot=project_task_snapshot(snapshot,request.run_id,allowed)
+            # 指代澄清/确认复查也按持久受理清单读取，不能重新继承控制导致的全局序号缺口。
+            snapshot=await asyncio.to_thread(self.task_runtime.store.task_context_snapshot,scope,request.run_id,allowed)
+        else:
+            snapshot=await asyncio.to_thread(self.conversation_store.load_snapshot,scope)
         if not snapshot.active:raise ToolFailure('DEPENDENCY_UNAVAILABLE','会话上下文已失效，请重新选择对象')
         if require_current and not any(row.kind=='user' and row.source_id==source['sourceMessageId'] and row.body.get('text')==request.query for row in snapshot.events):
             raise ToolFailure('DEPENDENCY_UNAVAILABLE','本轮上下文来源未保存，请稍后重新选择对象')

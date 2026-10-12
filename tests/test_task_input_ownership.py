@@ -91,3 +91,15 @@ def test_frozen_development_corpus_component(case):
     result=asyncio.run(TaskInterpreter(semantic).interpret(case['query'],tasks,waiting_field='reason'))
     assert result.action==action
     assert result.target_task_id==target
+
+
+def test_model_exception_logs_safe_type_without_private_details(caplog):
+    """模型失联仍只澄清，并记录可定位类别；异常正文和用户输入不得进入日志。"""
+    async def semantic(*args):
+        raise TimeoutError('private-token-in-exception')
+    with caplog.at_level('WARNING',logger='conversation.task_interpreter'):
+        result=asyncio.run(TaskInterpreter(semantic).interpret('保密修订请求',directory()))
+    assert result.action=='clarify' and result.reason=='semantic_unavailable'
+    assert 'type=TimeoutError' in caplog.text,'模型异常必须留下脱敏类别以定位真实链路失败'
+    assert 'task-0' in caplog.text
+    assert 'private-token-in-exception' not in caplog.text and '保密修订请求' not in caplog.text

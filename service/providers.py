@@ -1,5 +1,7 @@
 """生产依赖装配：复用三层意图识别，使用重模型抽取槽位和规划，状态存入独立 MySQL。"""
 
+import asyncio
+import copy
 import json
 import os
 
@@ -14,6 +16,59 @@ from service.engine import RunEngine
 from service.models import Slots
 from service.spring_client import SpringToolClient
 from service.state import MySqlRunStore
+
+
+async def task_model_response(request,base_url,api_key,*,client=None):
+    """发送一次完整任务模型请求并返回JSON；HTTP/连接/解析异常交调用方安全澄清。
+
+    request由调用方先核算预算，base_url和api_key来自部署配置。只有显式
+    MODEL_HTTP_PROXY影响模型连接，默认直连；不继承通用代理，不改变本机业务接口。
+    client为服务生命周期持有的可选HTTP客户端；未注入时仍在本次调用内创建并关闭。
+    """
+    import httpx
+    # 专用代理用于明确部署的连接路径；不因失败自动切端点、代理或重试，也不记录认证及原始正文。
+    if client is not None:
+        # 复用连接只减少TCP/TLS建立，不缓存正文或模型结果；每次独立用户输入仍发送自己的完整预算请求。
+        response=await client.post(base_url.rstrip('/')+'/chat/completions',
+            headers={'Authorization':'Bearer '+api_key},json=request)
+        response.raise_for_status()
+        return response.json()
+    proxy=os.getenv('MODEL_HTTP_PROXY') or None
+    async with httpx.AsyncClient(timeout=35,trust_env=False,proxy=proxy) as client:
+        response=await client.post(base_url.rstrip('/')+'/chat/completions',
+            headers={'Authorization':'Bearer '+api_key},json=request)
+        response.raise_for_status()
+        return response.json()
+
+
+class TaskModelTransport:
+    """任务归属、指代及2.2类内解释共用有界连接池；应用退出关闭，不保存正文、答案或授权。"""
+
+    def __init__(self):
+        """固定部署专用代理，延迟到首次异步调用创建连接；不初始化网络或触发模型请求。"""
+        self._proxy=os.getenv('MODEL_HTTP_PROXY') or None
+        self._client=None
+        self._closed=False
+
+    async def response(self,request,base_url,api_key):
+        """发送当前调用的原请求并返回JSON；连接/HTTP/解析异常原样交安全澄清，不重试或切端点。"""
+        if self._closed:raise RuntimeError('任务模型连接已经关闭')
+        if self._client is None:
+            import httpx
+            # 同一应用事件循环在首次await前完成赋值，并发首次调用也只创建一个连接池。
+            # 保留120秒空闲连接以覆盖多轮UI交互间隔；连接失效仍由HTTP库正常关闭，不重放模型请求。
+            self._client=httpx.AsyncClient(timeout=35,trust_env=False,proxy=self._proxy,
+                limits=httpx.Limits(keepalive_expiry=120))
+        # HTTP分阶段超时不能代表整个调用的总预算；连接、响应等待和读体合计也必须在35秒内结束。
+        # 超时取消原请求并交上层安全澄清，不在这里重发，也不退回SDK的默认重试通道。
+        async with asyncio.timeout(35):
+            return await task_model_response(request,base_url,api_key,client=self._client)
+
+    async def aclose(self):
+        """应用退出时幂等释放唯一连接池；未调用模型时无需建连，关闭后不能重新发送请求。"""
+        if self._closed:return
+        self._closed=True
+        if self._client is not None:await self._client.aclose()
 
 
 class ProductionClassifier:
@@ -43,9 +98,10 @@ class ProductionClassifier:
 class ModelExtractor:
     """只提取用户明确给出的业务槽位；默认身份和资源以 Spring 已验证上下文为准。"""
 
-    def __init__(self, model):
-        """注入与重型分类同配置的模型客户端，不使用新的硬编码 API 密钥。"""
+    def __init__(self, model, task_model_invoke=None):
+        """注入同模型SDK及可选2.2单次有界传输；旧协议沿原SDK，凭据始终由部署装配。"""
         self.model = model
+        self.task_model_invoke = task_model_invoke
 
     async def extract(self, query, context):
         """按严格 JSON 模型抽取查询参数，不能推测券号、价格、确认或授权。"""
@@ -68,13 +124,16 @@ class ModelExtractor:
         return result
 
     async def interpret(self,query,context,intent,session):
-        """一次模型同时提出类内目的、槽位和限制，不额外调用目的分类模型。
+        """已知任务确定字段先本地解析，其余一次模型提出目的、槽位和限制。
 
         仅新上下文链路使用；原 2.0 抽槽仍兼容基线。真实模型参数和模板先计入
         slot_extract 的独立预算，响应由严格校验器处理，异常交引擎恢复澄清。
         """
         from conversation.intent_policy import PURPOSES,IntentPolicy
-        from conversation.interpretation import validate_interpretation, interpretation_response_schema
+        from conversation.interpretation import validate_interpretation, interpretation_response_schema,exact_task_selection_filter
+        # 已有任务的完整固定字段无需让模型计算字符位置；其他表达仍走同一严格模型入口。
+        exact=exact_task_selection_filter(query,context,intent,session)
+        if exact is not None:return exact
         prompt=("你解释已经确定的一级意图，不重新分类。只输出JSON对象，精确字段为"
             "purpose,purpose_evidence,confidence,turn_role,slots,candidates,capability_gap,unsupported_conditions。"
             "purpose仅从当前意图允许集中选择；purpose_evidence逐字取自本轮原句，不能继承历史写目的。"
@@ -115,8 +174,15 @@ class ModelExtractor:
         request={**self.model._default_params,'messages':[{'role':'system','content':prompt}],
                  'response_format':{'type':'json_object'}}
         wire=session.render('slot_extract',query,request,intent=intent)
-        messages=wire.pop('messages');response=await self.model.ainvoke(messages,**wire)
-        try:value=json.loads(response.content)
+        if session.task_run_ids is not None:
+            # 不可变任务run绑定标识2.2链路；缺正式传输必须拒绝，不能悄然退回SDK的无界等待/隐式重试。
+            if self.task_model_invoke is None:raise ValueError('任务类内解释传输尚未装配')
+            content=await self.task_model_invoke(copy.deepcopy(wire))
+        else:
+            # 2.1上下文和旧接口保持原模型调用方式，避免本轮任务管理改写既有协议行为。
+            messages=wire.pop('messages');response=await self.model.ainvoke(messages,**wire)
+            content=response.content
+        try:value=json.loads(content)
         except (ValueError,TypeError,AttributeError):value=None
         return validate_interpretation(value,query,context,intent,session)
 
@@ -211,6 +277,9 @@ def build_engine():
     active=RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
         conversation_store=conversation_store,context_resolver=resolve if settings['features']['deterministic_binding'] else None,
         context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
+    # 新任务与指代通道共享进程连接资源；旧分类SDK、业务HTTP和默认关闭路径不改变。
+    if settings['features']['model_binding'] or (task_enabled and injected):
+        active.task_model_transport=TaskModelTransport()
     # 默认关闭时不创建新增留存表；已有2.2持久表仍挂载控制/回读，以支持关闭新受理后的安全停点。
     from sqlalchemy import inspect
     existing_tasks=inspect(engine).has_table('agent_task_scopes')
@@ -229,12 +298,11 @@ def build_engine():
                 ownership_profile=load_profile(settings,'task_ownership')
                 if ownership_profile.model!=QWEN_NAME:raise ValueError('任务归属模型与预算不一致')
                 async def ownership_invoke(request):
-                    """完整预算请求原样发送一次；不增加SDK隐式重试，不打印模型凭证或原始响应。"""
-                    import httpx
-                    async with httpx.AsyncClient(timeout=35,trust_env=False) as client:
-                        response=await client.post(QWEN_URL.rstrip('/')+'/chat/completions',headers={'Authorization':'Bearer '+QWEN_KEY},json=request)
-                        response.raise_for_status();body=response.json()
-                        return body['choices'][0]['message']['content']
+                    """归属和2.2类内解释均将完整预算请求原样发一次；总时限由唯一传输约束。"""
+                    body=await active.task_model_transport.response(request,QWEN_URL,QWEN_KEY)
+                    return body['choices'][0]['message']['content']
+                # 仅在2.2运行链路的正式预算与模型绑定均通过后接线；不影响原分类或2.1类内解释。
+                extractor.task_model_invoke=ownership_invoke
                 active.task_inputs=TaskInputCoordinator(active,active.task_controls,OwnershipModel(settings,ownership_invoke))
                 active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled,require_input_decision=True)
     if settings['features']['model_binding']:
@@ -249,15 +317,11 @@ def build_engine():
         guard=SyntheticBindingGuard(settings,engine.url,os.getenv('CONTEXT_SYNTHETIC_SCOPE_FILE'))
         async def bind_reference(query,session,selection):
             """固定本轮公开历史，只在合成白名单核对后调用一次模型；不生成资源或确认授权。"""
-            import httpx
             async def invoke(request):
                 """先核对环境、本地数据库与完整scope白名单，再发送已计量的同一请求；没有SDK重试。"""
                 guard.verify(session.snapshot.scope)
-                async with httpx.AsyncClient(timeout=35,trust_env=False) as client:
-                    response=await client.post(QWEN_URL.rstrip('/')+'/chat/completions',
-                        headers={'Authorization':'Bearer '+QWEN_KEY},json=request)
-                    response.raise_for_status();body=response.json()
-                    return dict(content=body['choices'][0]['message']['content'],usage=body.get('usage',{}),response_model=body.get('model'))
+                body=await active.task_model_transport.response(request,QWEN_URL,QWEN_KEY)
+                return dict(content=body['choices'][0]['message']['content'],usage=body.get('usage',{}),response_model=body.get('model'))
             history=[dict(kind=row.kind,body=row.body,source_ref=row.source_id+':'+str(row.event_seq),turn_seq=row.turn_seq)
                 for row in session.snapshot.events if row.source_id!=session.current_source_id]
             return await resolve_with_model(query,session.snapshot,ModelBudget(profile),invoke,

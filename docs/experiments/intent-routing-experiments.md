@@ -1817,3 +1817,47 @@ CC-10必需步骤证据齐全，本阶段冻结验收退出；回写计划不修
 控制变量/规模：冻结60条开发语料ownership-dev-r2.yaml；新增13×6组件矩阵与原AG02矩阵分开计数，语义/分类响应明确替身。实际命令：python -m pytest tests/test_task_input_ownership.py tests/test_task_context_scope.py tests/test_task_intent13_matrix.py tests/test_context_intent_rule_matrix.py -q。首轮233项中220通过、13个工具检查因测试错误使用status键失败；按实际verdict字段修正后新增矩阵及跟进边界79项通过。原失败日志selftest-matrix-1保留。
 
 真实Agent MySQL受理前回执/API首批6项通过，HTTP调用和完整序列化模型请求已核对；适配器响应为替身。未完成在线测量，未测真实模型准确率/耗时/并发，不称达到TL-09质量或TL-10性能门槛。该轮仍开发，最终隔离组合结果见后续TL-06验收报告；不修改本轮开发阈值迎合留出。
+
+## AG03-TL07-OWNERSHIP-EMPTY-01（2026-10-12，集成开发诊断）
+
+目的：定位真实首轮空目录解释被拒绝的原因。输入为本轮合成门店UUID查询套餐，公开空目录，数据规模1个输入、旧提示1次直接模型采样、新提示1次成功直接模型采样；另外新提示首次TLS连接失败，未产生有效模型样本。控制变量为`qwen-plus-2025-12-01`、temperature=0、相同预算/输入/空目录、r2领先0.90及差值0.15门槛；只改归属提示词并加入合法空目录示例，独立标记`task-ownership-prompt-r3`，13类分类提示、意图边界和阈值未改。命令：`python .runtime/ag03-task-lifecycle/tl07/probe_ownership.py`，随后`--current`；脚本和原始诊断仅位于忽略目录，不包含业务工具或任务受理。
+
+实测旧输出Schema通过，但insert编造任务ID且第二continue没有真实目标，正式语义校验返回invalid_semantics；模型耗时6.31s。新提示成功样本insert/clarify均为null目标，原句区间[0,45)通过正式Schema和语义校验，模型耗时4.52s。TLS失败不能算有效输出或通过。另在传输诊断中使用相同合成请求实测Java默认h2c协商422缺少body，固定HTTP/1.1为200；这与模型语义质量分开记录。
+
+结论及影响：补充空目录示例，明确两个候选均须合法；对应例子经正式校验器测试，75项相关开发回归通过。当前规模只能说明指定问题已复现且一次修复探测有效，不能声称总体准确率、性能改善或TL-09门槛通过；完整在线留出与固定条件性能尚未完成。不同提示版本不得混合统计。
+
+
+## AG03-TL07-ACTIVE-02（2026-10-12，活跃任务集成诊断）
+
+目的：定位选择任务跟进与新购买的正式校验拒绝；不用于质量门槛或性能比较。模型qwen-plus-2025-12-01、temperature=0，领先0.90/差值0.15及13类边界不变，公开目录均来自本轮合成账号；原始wire及响应仅在忽略目录。
+
+运行命令：python .runtime/ag03-task-lifecycle/tl07/probe_ownership_active.py；probe_purchase_r8.py；probe_purchase_r9.py；probe_followup_r8.py；probe_followup_r9.py。每个版本/输入各一次有效样本，均HTTP200。r7订单插问直接探测5.59秒、合法insert；此前误选旧会话的探测不计本轮有效样本。r7生产另有一次semantic_unavailable，未记录异常类型，不能推断为TLS或超时。
+
+购买相同原文和公开目录：归属提示r3返回continue并附newRequestSpan，正式校验invalid_semantics，6.60秒；r4补动作相关字段约束、活跃选择/新购买合法示例，返回insert/clarify及合法原文切片，5.42秒。对应回归先指定断言失败，后与归属/范围组件93项通过。只有一次有效对照，不能称准确率或耗时改善。
+
+跟进诊断：r8“只看150元以内的”返回历史门店槽位，object_without_evidence拒绝，7.37秒；r9明确口径“每份150元以内”返回ready与预算15000分，6.78秒，门店由同task原文与成功查询成对来源绑定为user_explicit。输入口径与实现均改变，因此不能横向比较准确率/耗时。新范围继承红测10项中指定1项失败，修复后含旧上下文/解释32项通过。多门店、缺证明、其他task、原文未指定、新UUID、排除及2.1均不自动继承。
+
+结论和影响：归属提示独立升级task-ownership-prompt-r4，原Schema/阈值/金标不变；严格拒绝continue携带新请求切片；同任务跟进补齐原查询范围证据，不将读取套餐升级成完整门店核验，不复制授权。未完成在线质量测量，TL-09开发集/首次留出尚未运行，仍需正式真实UI复验。
+
+
+AG03-TL07-ACTIVE-02补充：r9真实主UI426.86秒退出1，明确每份150元以内仍被模型以raw=150元/start=2/end=5返回，指定原文校验invalid_span拒绝。此生产失败与一次直接合法探测分别保留，不能用后者掩盖前者。r10增加task-selection-fields-r1确定字段分支，严格固定已有任务/来源、每份正数金额以内整句；不扩大意图规则或模型容错。红测8项中1项指定断言失败，修复后组合40及整数/小数边界范围21通过。未新增在线质量结论，r10实际链路仍待验收。
+
+
+AG03-TL07-ACTIVE-02追加（r10/r11，2026-10-12）：真实r10主流程S21明确每份预算成功，随后购买semantic_unavailable未受理；同配置单次购买只读探测HTTP200/6.51秒合法insert。显式重输一次购买生产受理为新交易task，续验55.56秒因驱动back退出聊天失败。r11只改驱动hideKeyboard，首次58.81秒因Maestro无活动输入连接失败，retry1 44.96秒因展开键盘遮导航失败，retry2 239.62秒修订归属semantic_unavailable后确认断言失败。单次同配置修订探测ConnectTimeout/35.84秒，不等同生产异常类型；原归属异常未记录类型，r12补脱敏诊断。控制变量：同账户合成scope、13意图路由/门槛/原工具不变，同r8 APK；命令run_r10_continuation.py/run_r11_continuation*.py/probe_revise_r11.py。样本均单次诊断/链路观察，不作准确率或性能结论；TL-09在线质量未完成。没有新增订单/退款/投诉，原购买未重发。
+
+
+AG03-TL07-ACTIVE-02追加（r12—r16）：目的为诊断活跃任务数量纠正、模型网络及新确认展示。控制变量保留13意图/门槛/原工具集合及固定合成账号、MySQL、模拟器；数量确定解析仅2.2同task可信既有数量与明确改成N份，恢复还要求freshActionGeneration匹配且无准备/计划/不确定写入。r13生产修订合法归属后抽取历史对象被object_without_evidence拒绝，246.09秒退出1；r14补严格数量路径，34项组件及全组合524项通过，但实际两次归属ConnectError，247.63/239.58秒退出1。r15新增任务模型显式主机代理，7项传输/接线组件及全组合531项通过；首续验非法归属结构266.06秒退出1，同目录只读第二探测HTTP200/5.8066秒合法revise，首次探测ConnectError6.34秒。真实第二续验241.66秒退出1：后端数量2新准备成功，但界面新确认被禁用。r16正式VM顺序回归证明SSE已展示相同卡时，HTTP私有规范摘要补齐未触发状态通知；修复及回读身份修复后Android86/Java原生41通过。完整主UI217.00秒退出1，首轮重型分类SDKOpenAIConnectionError，路由审计总221673ms，超过Spring110秒解释期限。启动器曾清除旧SDK所需代理，后仅本任务SDK设置现有主机代理；单次连接探测合法ready JSON/3.957秒，25秒预算、无重试。命令run_r13_continuation.py/run_r14_continuation*.py/run_r15_continuation*.py/probe_revise_r15_second.py/verify_r15.py/verify_android_r16.py/verify_r16.py/run_maestro.py r16/probe_sdk_proxy_r16.py。各运行明确保留版本差异和原失败；不同输入、调用方式、SDK及环境结果不可横向作为准确率/性能改进。以上为开发诊断，未完成TL-09在线质量测量，TL-10正式性能未运行；r17真实链路仍待验收。
+
+
+AG03-TL07-NET-03（2026-10-12）：连接复用诊断，固定同模型/官方端点/显式现有主机代理、temperature0、max_tokens16及ready JSON原请求。异步新客户端3次均HTTP200/合法JSON，1.530/1.589/1.495秒，每次建立TCP；同一客户端3次均HTTP200/合法JSON，1.537/0.963/0.760秒，后两次无新TCP事件。命令probe_httpx_pool_r17.py，结果r17-httpx-pool-probe.json。规模各3、串行且未交错，不作总体性能结论；未复现ConnectError，不能认定连接复用解决原故障。r17真实UI明确预算归属ConnectError仍安全澄清，完整流程458.23秒退出1。影响：r18减少每次建连，增加服务生命周期释放/并发/显式下一调用回归，不改变模型语义、预算、自动重试策略；正式在线质量和性能仍未完成。
+
+
+AG03-TL07-NET-04（2026-10-12）：诊断2.2类内解释无总时限。控制变量为原SDK构造参数与合成无网络客户端，规模1次配置探测，原探测为临时构造检查；为补齐可复现性，r24实际运行 `python -X utf8 .runtime/ag03-task-lifecycle/tl07/reproduce_sdk_defaults_r24.py`，只用合成密钥和无效测试端点构造同参数客户端，不联网，复现相同默认值（sdk-default-reproduction-r24.json）；实测request_timeout/sdk_timeout为空、SDK默认max_retries=2，首次访问None.read的错误保留且不计测试。新增4项边界红测均指定失败；修复将2.2完整render请求交给任务单次传输，并对整个HTTP调用施加35秒总时限，不增加重试。定向24项通过，随后r20隔离539项中532通过/7项旧夹具缺注入失败，修正夹具后r21定向45通过。证据red-boundary-r20.xml、green-boundary-r20.xml、isolated-python-r20.xml、green-boundary-r21.xml。结论仅为总时限及接线行为得到定向验证，原网络异常根因未证实、在线质量及性能未完成测量；不把配置探测或定向测试当在线成功率。
+
+
+AG03-TL07-CHAIN-05（2026-10-12）：真实UI开发集组合诊断，模型/原13类模板/阈值不变，固定r21 Agent与r22 Android产品。r22首轮196.61秒退出1，原重型分类合法返回但实测162381ms超Spring受理前110秒等待，scope无任务/命令/工具；不更改该层SDK或自动重试。retry1的裸预算预检已受理，驱动即时断言早于响应，保留242.44秒失败；只把原文案断言改为有界等待并从该停点续验。r23续验494.38秒退出0、真实41035.43秒退出0、服务不可用窗口82.66秒退出0、换号129.90秒退出0（另保留驱动缺MAESTRO_前缀的89.96秒失败）。命令依次为run_maestro.py r22、run_maestro_r22_retry1.py、run_r23_continuation.py、run_s24_r22.py、run_pending_r22.py、run_account_switch_r23_retry1.py，运行目录.runtime/ag03-task-lifecycle/tl07；相应实际文件名以验收报告及结果JSON为准。数据为各自合成会话，不是未见留出，原失败均不删除；续验当前scope唯一建单2份/176元/PENDING_PAYMENT，支付/退款/投诉执行0。结论仅说明指定集成场景和故障保护实际出现；流程耗时受主机内存/网络影响，不能当模型准确率、稳定性或TL-10性能达标。最终F/G仍有视觉阻塞，r24仅修展示，新的APK与受影响UI另验。
+
+
+AG03-TL07-CHAIN-06（2026-10-12）：r24最新Android展示的开发集真实链路复验。目的为验证F/G修复及认证/故障保护；控制变量为r21 Agent实现、r16 Spring实现、原13类配置/重模型版本/归属提示r4/阈值/专用代理不变，单合成scope，非首次留出。命令均为python -X utf8 .runtime/ag03-task-lifecycle/tl07/下脚本：run_maestro_r24.py r24首次248.43秒退出1（ConnectError，无任务/工具/业务增量）；probe_connection_r24.py单次代理2.111秒/直连2.994秒均HTTP200，仅连接诊断，不改变生产路径；run_maestro_r24_retry1.py r24为527.15秒退出1，恢复后份数修改的invalid_semantics安全澄清，生产非法响应正文未保存，具体字段原因未证实。probe_revise_r24.py同公开目录单次HTTP200/6.20秒合法revise，仅诊断，不计生产成功或稳定性。
+
+固定现有停点run_r24_continuation.py为222.20秒退出0，audit_main_r24_continuation.py核对唯一2份176元待支付订单、预算/纠正/来源及完整插问历史通过；该组合证据不改写完整主流程失败。run_s24_r24.py真实410为17.91秒退出0；run_pending_r24.py、run_account_switch_r24.py的实际秒数/0退出及before==after见TL-07报告，未知命令保持待核查。全部运行都完成实际测量，原失败和私有证据保留；未测总体准确率/稳定性/帧率/固定条件性能，不能视为TL-09或TL-10达标。影响：产品维持严格拒绝与显式新输入，不自动重试/放宽归属，最终质量必须用新未见留出计算分母。

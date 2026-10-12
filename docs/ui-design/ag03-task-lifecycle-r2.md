@@ -1,6 +1,6 @@
 # AG03 r2 任务对话设计确认稿
 
-当前状态：**八个可编辑完整Frame已绘制并视觉检查，待用户确认；未开始XML，TL-07未验收。**
+当前状态：**八个可编辑完整Frame已绘制并视觉检查，用户于2026-10-12明确确认全部8屏为TL-07实现与验收基线；正在开发，TL-07未验收。**
 
 前置Agent `bb04b985a37952e616928a56807e8fe5a076212c`，Phone `22117e5dc11fd7d40ad5ea3f8ab514154b892140`。本次同一主Agent执行，无另派设计或验收Agent。依据r2规格第8节及实施计划TL-07.1，具体新Frame确认后才进入XML；已批准技术方案不冒充新视觉稿已确认。
 
@@ -8,14 +8,14 @@
 
 | 完整界面 | Figma节点 | 确认状态 |
 |---|---|---|
-| AG03-A 当前任务与停点 | [237:7](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-7) | 待确认 |
-| AG03-B 暂停任务列表 | [237:71](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-71) | 待确认 |
-| AG03-C 任务交接处理中 | [237:140](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-140) | 待确认 |
-| AG03-D 需要核查 | [237:199](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-199) | 待确认 |
-| AG03-E 历史确认已失效 | [237:259](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-259) | 待确认 |
-| AG03-F 恢复后的新确认 | [237:323](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-323) | 待确认 |
-| AG03-G 歧义时选择任务 | [237:395](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-395) | 待确认 |
-| AG03-H 插问结束返回停点 | [237:459](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-459) | 待确认 |
+| AG03-A 当前任务与停点 | [237:7](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-7) | 用户已确认 |
+| AG03-B 暂停任务列表 | [237:71](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-71) | 用户已确认 |
+| AG03-C 任务交接处理中 | [237:140](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-140) | 用户已确认 |
+| AG03-D 需要核查 | [237:199](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-199) | 用户已确认 |
+| AG03-E 历史确认已失效 | [237:259](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-259) | 用户已确认 |
+| AG03-F 恢复后的新确认 | [237:323](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-323) | 用户已确认 |
+| AG03-G 歧义时选择任务 | [237:395](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-395) | 用户已确认 |
+| AG03-H 插问结束返回停点 | [237:459](https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-459) | 用户已确认 |
 
 ![AG03八屏设计总览](ag03-task-lifecycle-r2.png)
 
@@ -40,4 +40,8 @@
 
 首版总览横向容器高度1造成截图塌缩；修正counterAxisSizingMode后总览1716×1800。第二版发现多行用户文字与卡片重叠，已定向修复文字高度并重新截图；当前图逐屏核对无明显重叠、缺失核心区或截断。下载通道TLS失败，改用Figma内嵌截图；本地证据`.runtime/ag03-task-lifecycle/tl07`保留首次图、最终图及台账。PNG SHA256 `ee40659790e91fae8793d086a3eaa923899731ef671abc91e377f24e1b1bf754`。
 
-上述是设计检查，不是APK或Maestro通过证据。没有构建/安装APK，本检查点无APK清理项。TL-07.1仍未勾选，等待用户确认本次八个具体Frame；确认后依次实现目录水位/版本归并、控制/历史安全恢复、XML及适用测试和真实设备验收。
+上述为用户确认前的设计检查历史：当时尚未构建/安装APK，TL-07.1等待确认。用户确认记录见下节；后续已实施XML及实际设备验收，最新进度以TL-07单独验收报告为准，设计检查本身不算APK通过。
+
+## 用户确认记录
+
+2026-10-12，用户对八屏节点237:7/71/140/199/259/323/395/459回复：“确认这 8 个界面，继续 TL-07 开发和验收”。确认范围为本稿八屏及既定r2行为；不代表APK验收或允许合入master。基线截图及Figma节点保持，后续文案从真实服务读取。

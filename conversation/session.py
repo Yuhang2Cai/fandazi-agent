@@ -45,9 +45,11 @@ class ContextSession:
         # 仅2.2协调器传入MySQL不可变绑定；旧2.1调用保持原run/goal规则。
         self.task_run_ids=None if task_run_ids is None else frozenset(task_run_ids)
         if self.task_run_ids is not None:
-            from conversation.task_context import project_task_snapshot
+            from conversation.task_context import project_task_snapshot,selection_query_scope
             self.snapshot=project_task_snapshot(self.snapshot,self.run_id,self.task_run_ids)
-        if resolution is not None:validate_public(resolution)
+            # 同task新run只继承有成对成功读取证明的原选择范围，输入正文和旧确认都不复制。
+            self.resolution=selection_query_scope(self.snapshot,self.run_id,self.current_source_id,self.resolution)
+        if self.resolution is not None:validate_public(self.resolution)
 
     def audit_reference(self):
         """返回原句审计的公开版本引用，不复制全文、身份凭证、私有准备结果或历史摘要。"""

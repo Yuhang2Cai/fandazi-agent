@@ -1,0 +1,183 @@
+"""任务模型传输配置：显式模型代理只改变连接路径，不改请求、认证、预算或单次调用语义。"""
+import asyncio
+import httpx
+import pytest
+from service import providers
+
+
+@pytest.mark.parametrize('failure',[False,True])
+def test_task_slot_interpretation_uses_one_bounded_wire_without_sdk_fallback(failure):
+    """2.2类内解释原预算请求只发一次；传输超时继续向澄清边界传播，不能退回无界SDK。"""
+    import json
+    from tests.test_context_interpretation import Model,output
+    from tests.test_context_session import settings
+    from tests.test_coreference_rules import snapshot
+    from conversation.session import ContextSession
+    model=Model(output());extractor=providers.ModelExtractor(model);sent=[]
+    async def invoke(wire):
+        """仅替代模型传输，保留正式render及严格解释校验；故意超时防止隐藏SDK再次调用。"""
+        sent.append(wire)
+        if failure:raise TimeoutError('synthetic-timeout')
+        return json.dumps(output(),ensure_ascii=False)
+    extractor.task_model_invoke=invoke
+    session=ContextSession(snapshot([]),'run',settings(window_tokens=200000),task_run_ids={'run'})
+    async def scenario():
+        if failure:
+            with pytest.raises(TimeoutError):await extractor.interpret('查询',{},'refund_after_sale',session)
+        else:
+            result=await extractor.interpret('查询',{},'refund_after_sale',session)
+            assert result['status']=='ready' and result['purpose']=='query'
+    asyncio.run(scenario())
+    assert len(sent)==1 and model.calls==[],'2.2类内解释必须使用唯一有界传输，禁止SDK兜底'
+    assert sent[0]['max_tokens']==200 and sent[0]['response_format']=={'type':'json_object'}
+    assert sent[0]['messages'] and session.observations
+
+
+def test_task_slot_missing_transport_fails_closed_but_legacy_keeps_sdk():
+    """2.2缺正式装配不能静默走旧SDK；2.1保持原模型调用和解析行为。"""
+    from tests.test_context_interpretation import Model,output
+    from tests.test_context_session import settings
+    from tests.test_coreference_rules import snapshot
+    from conversation.session import ContextSession
+    model=Model(output());extractor=providers.ModelExtractor(model)
+    task=ContextSession(snapshot([]),'run',settings(window_tokens=200000),task_run_ids={'run'})
+    with pytest.raises(ValueError,match='任务类内解释传输尚未装配'):
+        asyncio.run(extractor.interpret('查询',{},'refund_after_sale',task))
+    assert model.calls==[]
+    async def forbidden(wire):
+        """即使部署同时挂载2.2传输，旧协议仍不能被切换到新通道。"""
+        raise AssertionError('旧协议误用了2.2传输')
+    extractor.task_model_invoke=forbidden
+    legacy=ContextSession(snapshot([]),'run',settings(window_tokens=200000))
+    result=asyncio.run(extractor.interpret('查询',{},'refund_after_sale',legacy))
+    assert result['status']=='ready' and len(model.calls)==1
+
+
+def test_transport_total_deadline_cancels_once_and_next_explicit_call_can_work(monkeypatch):
+    """35秒总预算包含连接和读体；取消不重试，下一次明确调用仍可使用同一客户端。"""
+    deadlines=[];sent=[];original_client=httpx.AsyncClient;original_timeout=asyncio.timeout
+    def deadline(seconds):
+        """缩短测试时钟并保留正式期限参数，避免用35秒实际等待验证边界。"""
+        deadlines.append(seconds);return original_timeout(.005)
+    async def receive(request):
+        """第一次模拟永不返回的读体，第二次只响应新请求，不重放旧正文。"""
+        sent.append(request)
+        if len(sent)==1:await asyncio.Event().wait()
+        return httpx.Response(200,json={'ok':True})
+    monkeypatch.setattr(asyncio,'timeout',deadline)
+    monkeypatch.setattr(httpx,'AsyncClient',lambda **kwargs:original_client(transport=httpx.MockTransport(receive),trust_env=False))
+    async def scenario():
+        transport=providers.TaskModelTransport()
+        try:
+            with pytest.raises(TimeoutError):
+                await asyncio.wait_for(transport.response({'index':0},'https://model.example.invalid/v1','synthetic-private'),timeout=.05)
+            assert deadlines==[35],'任务模型缺少覆盖完整请求的35秒总时限'
+            assert len(sent)==1
+            assert await transport.response({'index':1},'https://model.example.invalid/v1','synthetic-private')=={'ok':True}
+        finally:await transport.aclose()
+    asyncio.run(scenario())
+    assert deadlines==[35,35] and len(sent)==2
+
+
+def test_owned_transport_reuses_connections_and_closes_without_replaying(monkeypatch):
+    """多个明确模型调用复用客户端，但每次仍只发原请求；关闭后拒绝新调用且不重复关闭连接。"""
+    assert hasattr(providers,'TaskModelTransport'),'任务模型尚未按服务生命周期复用连接'
+    observed=[];sent=[];clients=[];original=httpx.AsyncClient
+    def receive(request):
+        """只模拟外部HTTP，保留两次不同正文，防止连接复用误变为模型结果缓存。"""
+        import json
+        sent.append(json.loads(request.content));return httpx.Response(200,json={'choices':[]})
+    def factory(**kwargs):
+        """记录真实客户端构造次数；保持正式HTTP序列化与资源关闭行为。"""
+        observed.append(kwargs);value=original(transport=httpx.MockTransport(receive),trust_env=False);clients.append(value);return value
+    monkeypatch.setattr(httpx,'AsyncClient',factory)
+    async def scenario():
+        transport=providers.TaskModelTransport()
+        for index in range(2):await transport.response({'index':index},'https://model.example.invalid/v1','synthetic-private')
+        await transport.aclose();await transport.aclose()
+        with pytest.raises(RuntimeError):await transport.response({'index':2},'https://model.example.invalid/v1','synthetic-private')
+    asyncio.run(scenario())
+    assert len(observed)==1 and observed[0]['limits'].keepalive_expiry==120
+    assert sent==[{'index':0},{'index':1}] and clients[0].is_closed
+
+
+def test_app_shutdown_closes_owned_model_transport_once():
+    """实际应用生命周期释放模型连接；关闭不调用工具、不发送补偿模型请求，也适用于从未调用模型的服务。"""
+    from fastapi.testclient import TestClient
+    from types import SimpleNamespace
+    from service.app import create_app
+    closed=[]
+    class Transport:
+        """只记录资源关闭，业务网络和数据持久层均未注入本例。"""
+        async def aclose(self):closed.append(True)
+    with TestClient(create_app(engine=SimpleNamespace(task_model_transport=Transport()),internal_secret='synthetic-secret')):
+        assert closed==[]
+    assert closed==[True],'应用退出必须关闭唯一模型传输资源'
+
+
+@pytest.mark.parametrize('fail_first',[False,True])
+def test_shared_transport_concurrency_or_explicit_recovery_has_no_hidden_retry(monkeypatch,fail_first):
+    """并发首次请求只建一个客户端；首次网络失败只能由下一次明确调用继续，不能内部重放。"""
+    sent=[];created=[];original=httpx.AsyncClient
+    async def receive(request):
+        """在真正异步边界让请求交错；请求计数是传输次数，不把失败删除或当成有效答案。"""
+        sent.append(request)
+        if fail_first and len(sent)==1:raise httpx.ConnectError('synthetic-failure',request=request)
+        await asyncio.sleep(0)
+        return httpx.Response(200,json={'ok':True})
+    def factory(**kwargs):
+        """唯一客户端持有MockTransport，其余序列化和关闭保持正式实现。"""
+        created.append(kwargs);return original(transport=httpx.MockTransport(receive),trust_env=False)
+    monkeypatch.setattr(httpx,'AsyncClient',factory)
+    async def scenario():
+        transport=providers.TaskModelTransport()
+        try:
+            if fail_first:
+                with pytest.raises(httpx.ConnectError):await transport.response({'index':0},'https://model.example.invalid/v1','synthetic-private')
+                assert len(sent)==1
+                assert await transport.response({'index':1},'https://model.example.invalid/v1','synthetic-private')=={'ok':True}
+            else:
+                await asyncio.gather(*(transport.response({'index':i},'https://model.example.invalid/v1','synthetic-private') for i in range(2)))
+        finally:await transport.aclose()
+    asyncio.run(scenario())
+    assert len(created)==1 and len(sent)==2
+
+
+@pytest.mark.parametrize('proxy',[None,'http://127.0.0.1:7897'])
+def test_task_model_uses_only_explicit_proxy_and_one_original_request(monkeypatch,proxy):
+    """环境通用代理不能悄然影响模型；专用配置须原样传给客户端，完整请求只发一次。"""
+    assert hasattr(providers,'task_model_response'),'任务模型缺少显式专用代理入口'
+    if proxy is None:monkeypatch.delenv('MODEL_HTTP_PROXY',raising=False)
+    else:monkeypatch.setenv('MODEL_HTTP_PROXY',proxy)
+    monkeypatch.setenv('HTTPS_PROXY','http://unrelated.invalid:9000')
+    observed=[];requests=[];original=httpx.AsyncClient
+    def receive(request):
+        """仅替代外部HTTP，本地核对实际请求及返回包装；不把此组件计为在线模型成功。"""
+        requests.append(request)
+        return httpx.Response(200,json={'choices':[{'message':{'content':'{"synthetic":true}'}}],'usage':{'total_tokens':1},'model':'synthetic-model'})
+    def client(**kwargs):
+        """记录连接配置后由真正httpx客户端构造请求，测试传输不联网或暴露凭据。"""
+        observed.append(kwargs)
+        return original(transport=httpx.MockTransport(receive),trust_env=False)
+    monkeypatch.setattr(httpx,'AsyncClient',client)
+    wire={'model':'synthetic-model','messages':[{'role':'user','content':'合成问题'}],'max_tokens':32}
+    body=asyncio.run(providers.task_model_response(wire,'https://model.example.invalid/v1','synthetic-private'))
+    assert observed==[dict(timeout=35,trust_env=False,proxy=proxy)] and len(requests)==1
+    assert str(requests[0].url)=='https://model.example.invalid/v1/chat/completions'
+    assert requests[0].headers['Authorization']=='Bearer synthetic-private'
+    import json
+    assert json.loads(requests[0].content)==wire and body['model']=='synthetic-model'
+
+
+def test_task_model_connection_failure_does_not_retry_or_change_endpoint(monkeypatch):
+    """连接失败须交原澄清边界；不能换代理、端点或隐式重试造成重复归属调用。"""
+    monkeypatch.delenv('MODEL_HTTP_PROXY',raising=False)
+    calls=[];original=httpx.AsyncClient
+    def receive(request):
+        """故意触发传输异常，核对唯一请求仍是原官方端点形式。"""
+        calls.append(str(request.url))
+        raise httpx.ConnectError('synthetic-connection-error',request=request)
+    monkeypatch.setattr(httpx,'AsyncClient',lambda **kwargs:original(transport=httpx.MockTransport(receive),trust_env=False))
+    with pytest.raises(httpx.ConnectError):
+        asyncio.run(providers.task_model_response({'model':'synthetic'},'https://model.example.invalid/v1','synthetic-private'))
+    assert calls==['https://model.example.invalid/v1/chat/completions']

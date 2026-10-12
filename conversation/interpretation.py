@@ -1,4 +1,4 @@
-"""类内目的和对象解释：只校验模型结构及来源，不承担第十四类意图识别。
+"""类内目的和对象解释：核对模型结构/来源，并解析已有任务的确定字段，不识别新意图。
 
 依赖原槽位模型、十三类策略和固定上下文会话。模型提出一次候选，程序检查原文、
 页面与已验证绑定，不从任意模型文本创造身份、确认、资格或工具成功事实。
@@ -8,6 +8,36 @@ import math
 from conversation.intent_policy import PURPOSES,OBJECT_FIELDS
 from service.models import Slots
 from conversation.models import validate_public
+
+
+def exact_task_selection_filter(query,context,intent,session):
+    """解析同任务已知范围的完整每份金额上限，返回严格解释或None交原模型。
+
+    仅用于2.2已有选择范围的字段补充；不识别一级意图、不支持拼接指令，不处理
+    自由文本或裸金额。Unicode位置由完整匹配直接产生，仍交原解释/事实校验器。
+    """
+    import re
+    from decimal import Decimal
+    # 输入校验：必须有服务端task绑定、完整来源和同任务原查询范围，不能扩大到旧2.1。
+    if (intent!='deal_recommendation' or session.task_run_ids is None or session.snapshot.source_gap
+            or (session.resolution or {}).get('reasonCode')!='same_task_query_scope'):
+        return None
+    current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
+    if len(current)!=1 or current[0].body.get('text')!=query:return None
+    match=re.fullmatch(r'每份((?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元以内',query)
+    if match is None:return None
+    # 十进制直接换算为分，避免二进制浮点误差；零额和超出固定格式交原校验澄清。
+    amount=Decimal(match[1])
+    if amount<=0:return None
+    prior=[row for row in session.facts(intent)['constraints'] if row.get('field')=='budget_per_deal_cents']
+    if len(prior)>1:return None
+    candidate=dict(field='budget_per_deal_cents',value=int(amount*100),raw=query,start=0,end=len(query),
+        operation='replace' if prior else 'set',scope='current_run',confidence=1.0)
+    if prior:candidate['supersedes']=prior[0]['fact_id']
+    # 只固定明确的只读目的/字段，不携带任何交易确认；对象仍由已有来源绑定及后续工具核查。
+    value=dict(purpose='query',purpose_evidence=query,confidence=1.0,turn_role='correction',slots={},
+        candidates=[candidate],capability_gap=False,unsupported_conditions=[])
+    return validate_interpretation(value,query,context,intent,session)
 
 
 def interpretation_response_schema(intent):
@@ -87,7 +117,8 @@ def validate_interpretation(value,query,context,intent,session):
                 slots[field]=resource
                 proof=bound.get(resource)
                 objects.append(dict(resource_type=resource_type,resource_id=resource,goal_ref=None,
-                    provenance='backend_verified' if proof else 'user_explicit',
+                    # 任务范围继承只证明用户明确选过该查询范围，不冒充完整资源详情核验。
+                    provenance=proof.get('provenance','backend_verified') if proof else 'user_explicit',
                     source_refs=copy.deepcopy(proof['source_refs']) if proof else [str(session.current_source_id or 'current')+':0']))
         # 自由文本原因/投诉内容必须来自本轮原文；不会把模型改写作为用户授权内容。
         if any(slots.get(field) and slots[field] not in query for field in ('reason','subject','description')):return reject('free_text_not_in_query')

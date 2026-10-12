@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import copy
+import logging
 import math
 from decimal import Decimal
 import yaml
@@ -134,5 +135,9 @@ class TaskInterpreter:
             return Ownership('continue',current['conversationTaskId'],current['taskVersion'],reason='strict_quantity')
         if self.semantic is None:return self._clarify(rows,'semantic_unavailable')
         try:raw=await self.semantic(query,copy.deepcopy(directory))
-        except Exception:return self._clarify(rows,'semantic_unavailable')
+        except Exception as error:
+            # 模型连接、响应解析等异常仍只澄清；公开任务ID帮助关联目录，禁止输出异常正文、原文或凭证。
+            logging.getLogger(__name__).warning('任务归属模型不可用 type=%s current_task=%s',
+                type(error).__name__,current['conversationTaskId'] if current else None)
+            return self._clarify(rows,'semantic_unavailable')
         return self.validate_semantic(query,directory,raw,verified_button)

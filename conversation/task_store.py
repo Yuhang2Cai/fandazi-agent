@@ -32,6 +32,8 @@ class TaskStore:
         self.bindings=Table('agent_task_run_bindings',m,Column('run_id',String(100),primary_key=True),Column('task_key',String(64),nullable=False))
         self.turns=Table('agent_task_turn_receipts',m,Column('turn_id',String(100),primary_key=True),Column('task_key',String(64),nullable=False),
             Column('run_id',String(100),nullable=False),Column('request_hash',String(64),nullable=False),Column('fence',JSON,nullable=False),
+            # 来源证明与原文事件同事务保存；历史空值不得根据可变检查点猜填。
+            Column('source_evidence',JSON),
             Column('owner',String(100),nullable=False),Column('state',String(30),nullable=False),Column('lease_until',DateTime,nullable=False),
             Column('active_task_key',String(64),unique=True),Column('completion',JSON),Column('submitted',Boolean,nullable=False))
         self.inbox=Table('agent_task_control_inbox',m,Column('command_id',String(100),primary_key=True),Column('scope_key',String(64),nullable=False),
@@ -96,6 +98,28 @@ class TaskStore:
         if row is None:return None
         if row['scope_key']!=scope.key or row['fingerprint']!=fingerprint:raise TaskConflict('同输入身份正文冲突')
         return copy.deepcopy(row['result'])
+
+    def task_context_snapshot(self,scope,run_id,run_ids):
+        """只读核验本人任务每个已受理输入的来源后投影；缺证或缺原文保留缺口。
+
+        run_ids来自本库绑定，调用方还须完成当前执行栅栏检查。控制与短回复不属于
+        业务run，不能要求其序号连续；也不能因此忽略本任务实际丢失的任何输入。
+        """
+        from conversation.task_context import project_task_snapshot
+        allowed=frozenset(run_ids)
+        if run_id not in allowed:raise TaskConflict('上下文运行不在任务范围')
+        # 同scope、同task的不可变绑定必须完整匹配，防止调用方扩入其他任务或账号。
+        with self.engine.connect() as c:
+            bindings=c.execute(select(self.bindings.c.run_id,self.bindings.c.task_key)
+                .join(self.tasks,self.tasks.c.task_key==self.bindings.c.task_key)
+                .where(self.tasks.c.scope_key==scope.key,self.bindings.c.run_id.in_(allowed))).all()
+            if {row.run_id for row in bindings}!=allowed or len({row.task_key for row in bindings})!=1:
+                raise TaskConflict('上下文任务绑定不完整')
+            receipts=c.execute(select(self.turns.c.run_id,self.turns.c.source_evidence)
+                .where(self.turns.c.run_id.in_(allowed))).mappings().all()
+        # 公开快照与受理回执分别只读；并发新增导致缺证时保守拒绝，绝不持锁调用模型。
+        snapshot=self.ledger.load_snapshot(scope)
+        return project_task_snapshot(snapshot,run_id,allowed,source_receipts=receipts)
 
     def save_input_decision(self,scope,request_id,fingerprint,result):
         """模型结束后短事务写入唯一解释；并发先写者胜出，后来者回读同结果，不持锁等待模型。"""
@@ -170,6 +194,7 @@ class TaskStore:
             result=self.ledger.append_events(f.scope,(event,),ledger_version,connection=c)
             if result.status not in {'accepted','duplicate'}:raise TaskConflict('原输入来源冲突')
             owner=str(uuid.uuid4());c.execute(self.turns.insert().values(turn_id=f.value['turnId'],task_key=f.task_key,run_id=request.run_id,request_hash=digest(raw),fence=f.value,
+                source_evidence={**copy.deepcopy(source),'bodySha256':authoritative['bodySha256']},
                 owner=owner,state='running',lease_until=now()+timedelta(seconds=90),active_task_key=f.task_key,submitted=False))
             return dict(disposition='claimed',owner=owner,completion=None)
 

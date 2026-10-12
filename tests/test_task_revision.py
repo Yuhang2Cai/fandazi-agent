@@ -1,6 +1,7 @@
 """TL-06修订边界：归属只解释一次，非法限制不撤销准备，真实本地检查点先于内部撤销HTTP。"""
 import asyncio
 import copy
+import pytest
 from types import SimpleNamespace
 from service.engine import RunEngine
 from conversation.models import ContextSnapshot,ConversationScope
@@ -106,3 +107,64 @@ def test_quantity_fact_replays_only_with_same_run_quantity_wait():
         pending=event('wait-source',1,0,'pending',dict(run_id=run,intent='group_buy_order',status='waiting_input',phase='waiting_input',business_phase=phase),run)
         view=project_facts(ContextSnapshot(scope=scope,events=(pending,user,fact)))
         assert view.constraints[0]['status']==expected
+
+
+@pytest.mark.parametrize('quantity',[2,99,100])
+@pytest.mark.parametrize('restored',[False,True])
+def test_short_explicit_quantity_revision_preserves_known_deal_without_model(quantity,restored):
+    """2.2完整改成N份只替换真实数量事实；已知套餐保留，不能让模型复制历史ID而阻塞。"""
+    from conversation.facts import validate_candidate
+    engine,state,request,session,pauses=interpret_case(result())
+    # 测试固定原句按实际码点构造数量事实，先确认前置有效，避免把错误夹具当产品红测。
+    text='购买套餐fixture-deal，数量1份';start=text.index('数量')
+    old=validate_candidate(text,dict(field='quantity',value=1,raw=text[start:],start=start,end=len(text),
+        operation='set',scope='current_run',confidence=1.),'old-source:0',())
+    assert old['status']=='active'
+    session.facts=lambda intent:{'constraints':[old]}
+    state['slots'].update(dealId='fixture-deal',operation='purchase');request.query=f'改成{quantity}份'
+    if restored:
+        # 用真实恢复转换器清旧准备并推进代次；明确新输入仍须保留数量事实及原套餐。
+        from conversation.task_control import refresh_checkpoint
+        state=refresh_checkpoint(state,2)
+    class UnusedExtractor:
+        """此组件禁止重猜已知购买对象；真实在线归属仍由前置接口核验。"""
+        async def interpret(self,*args):raise AssertionError('明确同任务改成N份不得重新抽取历史套餐ID')
+    engine.extractor=UnusedExtractor()
+    assert asyncio.run(engine._interpret_context(state,request,None,session))
+    assert not pauses and state['slots']=={'dealId':'fixture-deal','quantity':quantity,'operation':'purchase'}
+    # 恢复已由控制撤销旧授权并推进到版本2；普通修订才登记新的参数撤销，不重复撤销恢复后的准备。
+    assert 'prepared' not in state and state['actionVersion']==2
+    if restored:
+        assert 'taskPreparationInvalidation' not in state and state['phase']=='initial'
+    else:
+        assert state['taskPreparationInvalidation']==dict(actionVersion=2,changedFields=['quantity'],status='pending')
+
+
+@pytest.mark.parametrize('text,enabled,changes,count',[
+    ('改成2份',False,{},1),('改成0份',True,{},1),('改成101份',True,{},1),
+    ('改成2人',True,{},1),('改成2',True,{},1),('改成2.5份',True,{},1),
+    ('不要改成2份',True,{},1),('改成2份，顺便支付',True,{},1),
+    ('改成2份',True,{'phase':'initial'},1),('改成2份',True,{'contextPurpose':'pay'},1),
+    ('改成2份',True,{'intent':'refund_after_sale'},1),('改成2份',True,{},0),
+    ('改成2份',True,{},2),('改成2份',True,{'slots':{'quantity':3}},1)])
+def test_short_revision_cannot_bypass_old_protocol_or_purchase_evidence(text,enabled,changes,count):
+    """旧协议、复合目标、非法份数或非唯一数量事实都不得借简短修订获得准备权限。"""
+    state=dict(intent='group_buy_order',contextPurpose='purchase',phase='confirmation',slots={'quantity':1})
+    state.update(changes)
+    rows=[dict(field='quantity',status='active',scope='current_run',goal_ref=None,value=1,fact_id='fact-'+str(i)) for i in range(count)]
+    session=SimpleNamespace(facts=lambda intent:{'constraints':rows})
+    assert RunEngine._explicit_quantity_correction(state,text,session,allow_short_revision=enabled) is None
+
+
+@pytest.mark.parametrize('changes',[
+    {'freshActionGeneration':3},{'executionGeneration':1,'freshActionGeneration':1},
+    {'prepared':{'confirmationGrantId':'synthetic-old'}},{'uncertain':True},
+    {'inFlightWrite':{'tool':'create_group_buy_order'}},{'plan':{'tasks':[]}},
+    {'paymentResumeOrderId':'synthetic-order'},{'completedActionReceipt':{'tool':'create_group_buy_order'}}])
+def test_restored_short_revision_requires_clean_same_generation_checkpoint(changes):
+    """恢复标记不能跳过代次/旧授权/写入待核查检查，也不能把已建订单或复合图重新购买。"""
+    state=dict(intent='group_buy_order',contextPurpose='purchase',phase='initial',status='waiting_confirmation',
+        slots={'quantity':1},executionGeneration=2,freshActionGeneration=2)
+    state.update(changes)
+    session=SimpleNamespace(facts=lambda intent:{'constraints':[dict(field='quantity',status='active',scope='current_run',goal_ref=None,value=1,fact_id='old')]})
+    assert RunEngine._explicit_quantity_correction(state,'改成2份',session,allow_short_revision=True) is None

@@ -8,7 +8,7 @@ from conversation.projection import project_facts
 from conversation.tasks import TaskConflict
 
 
-def project_task_snapshot(snapshot,run_id,run_ids):
+def project_task_snapshot(snapshot,run_id,run_ids,*,source_receipts=None):
     """返回同任务公开快照；先隔离原始事件再重建，避免同资源ID被外任务覆盖后泄漏。
 
     snapshot是同scope固定版本；run_id必须在服务端绑定集合。汇总摘要缺逐事实task
@@ -18,10 +18,82 @@ def project_task_snapshot(snapshot,run_id,run_ids):
     if not allowed or run_id not in allowed:raise TaskConflict('当前运行缺少可信任务归属')
     # 输入隔离先于聚合，纠正只能看本任务此前事实；同名goal和同资源ID均不会穿透边界。
     events=tuple(row for row in snapshot.events if row.run_id in allowed)
+    gap=snapshot.source_gap
+    if source_receipts is not None:
+        import hashlib
+        # 2.2共享输入序号还包含控制/短回复；以同库认领时固定的来源清单逐一核对，
+        # 不能简单删除全局缺口标记。旧协议和未提供受理证明的调用保持原保守行为。
+        users={(row.run_id,row.source_id):row for row in events if row.kind=='user'}
+        expected={};valid=True;covered=set()
+        for receipt in source_receipts:
+            proof=receipt['source_evidence'];owner=receipt['run_id']
+            if not isinstance(proof,dict) or owner not in allowed:
+                valid=False;continue
+            key=(owner,proof.get('sourceMessageId'));event=users.get(key)
+            if key in expected and expected[key]!=proof:valid=False
+            expected[key]=proof;covered.add(owner)
+            # 序号、epoch、历史落库状态和原文字节摘要均须相等；缺任一项不能声明完整。
+            if (event is None or proof.get('historyRecorded') is not True
+                    or proof.get('conversationEpoch')!=snapshot.scope.epoch
+                    or proof.get('turnSequence')!=event.turn_seq
+                    or hashlib.sha256(event.body.get('text','').encode('utf-8')).hexdigest()!=proof.get('bodySha256')):
+                valid=False
+        # 未在持久清单中的用户事件同样拒绝，避免删除回执后借剩余来源宣称完整。
+        gap=(not valid or covered!=allowed or set(users)!=set(expected)
+            or any(row.kind=='source_gap' for row in events))
     base=ContextSnapshot(scope=snapshot.scope,version=snapshot.version,active=snapshot.active,events=events,
-        recent_from_seq=snapshot.recent_from_seq,source_gap=snapshot.source_gap)
+        recent_from_seq=snapshot.recent_from_seq,source_gap=gap)
     result=project_facts(base)
     # 未完成事项只取当前在途run；历史推荐的终态run保留对象和条件，不恢复其旧确认。
     pending=tuple(row for row in result.pending if row.get('run_id')==run_id and
         row.get('status') not in {'succeeded','cancelled','failed'} and row.get('phase') not in {'succeeded','cancelled','failed','completed'})
     return result.model_copy(update={'pending':pending})
+
+
+def selection_query_scope(snapshot,run_id,current_source_id,resolution):
+    """给已隔离的同任务跟进补回唯一原查询门店范围；不生成确认或完整门店核验事实。
+
+    只有旧run原文明确包含ID、实际套餐读取调用和成功结果成对存在才可复用。
+    返回user_explicit来源绑定，后续业务工具仍核查资源；多范围、缺源、当前新ID或
+    已有指代结果均不替换。调用方必须先按服务端task—run集合隔离snapshot。
+    """
+    import copy
+    import re
+    # 输入校验：失败/歧义的解析与不完整账本不能被范围继承掩盖，旧协议不调用此入口。
+    if (not snapshot.active or snapshot.source_gap or resolution is None
+            or resolution.get('status')!='not_needed' or resolution.get('bindings')):
+        return resolution
+    users={row.source_id:row for row in snapshot.events if row.kind=='user'}
+    current=users.get(current_source_id)
+    if current is None or current.run_id!=run_id:return resolution
+    query=current.body.get('text','')
+    # 本轮明确提供另一资源UUID时优先让原解析/抽槽处理，不把旧门店默认附到新目标。
+    if re.search(r'(?<![A-Za-z0-9_-])[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}(?![A-Za-z0-9_-])',query):
+        return resolution
+    # 未解析排除同样代表用户范围待确认；不能为获得唯一候选而偷偷忽略它。
+    if any(row.get('field')=='excluded_entity' and row.get('status') in {'active','unresolved'} for row in snapshot.constraints):
+        return resolution
+    by_ref={row.source_id+':'+str(row.event_seq):row for row in snapshot.events};scopes={}
+    for result in snapshot.events:
+        body=result.body
+        if (result.kind!='tool_result' or result.run_id==run_id or body.get('validated') is not True
+                or body.get('tool_name')!='list_deal_packages'):continue
+        # 来源关联必须同时匹配run、输入来源、工具和查询目的；另一任务/另一次调用不能冒充证明。
+        for ref in body.get('tool_call_refs',[]):
+            call=by_ref.get(ref);original=users.get(result.source_id)
+            if (call is None or original is None or call.kind!='tool_call'
+                    or call.run_id!=result.run_id or original.run_id!=result.run_id
+                    or call.source_id!=result.source_id or call.body.get('tool_name')!='list_deal_packages'
+                    or call.body.get('intent')!='deal_recommendation' or call.body.get('purpose')!='query'):continue
+            identifier=call.body.get('arguments',{}).get('storeId')
+            if not isinstance(identifier,str) or not identifier:continue
+            # 原文逐字ID是原查询范围的证据；工具参数本身或模型历史复制不能单独造用户选择。
+            pattern=r'(?<![A-Za-z0-9_-])'+re.escape(identifier)+r'(?![A-Za-z0-9_-])'
+            if re.search(pattern,original.body.get('text','')) is None:continue
+            scopes.setdefault(identifier,[]).extend([original.source_id+':0',ref,result.source_id+':'+str(result.event_seq)])
+    # 不按时间或列表排序选默认；同task曾有多个门店范围也必须重新明确对象。
+    if len(scopes)!=1:return resolution
+    identifier,refs=next(iter(scopes.items()))
+    binding=dict(mention='',start=0,end=0,entity_key='store:'+identifier,resource_type='store',resource_id=identifier,
+        source_refs=list(dict.fromkeys(refs)),goal_ref=None,excluded=False,provenance='user_explicit')
+    return {**copy.deepcopy(resolution),'status':'resolved','bindings':[binding],'reasonCode':'same_task_query_scope'}

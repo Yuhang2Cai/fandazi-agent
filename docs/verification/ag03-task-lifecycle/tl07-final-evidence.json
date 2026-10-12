@@ -1,0 +1,110 @@
+{
+  "task": "TL-07",
+  "revision": "r25",
+  "source": {
+    "agent": {
+      "head": "991bdc39ecca54d0b16d3481c90907ab0386b76b",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "tree": "d4c8dcf95b004c92e159bd44d02485f23c52d264"
+    },
+    "phone": {
+      "head": "22117e5dc11fd7d40ad5ea3f8ab514154b892140",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "tree": "2317f62a41210be8ab2e230f275aaa63785bf697"
+    }
+  },
+  "android": {
+    "tests": {
+      "tests": 87,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build_exit": 0,
+    "build_seconds": 121.45142245292664,
+    "apks": [
+      {
+        "path": "C:\\fdz-build\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+        "sha256": "576d4807c81204a08a16177e7a51bc5350a236fcdbf63f16f7e537a37d79b1d0",
+        "bytes": 238454559
+      },
+      {
+        "path": "C:\\fdz-build\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+        "sha256": "18084c0a44e01a58996bf888e1d250992ec91c64ad5b866a22d56c51978a0ada",
+        "bytes": 554067
+      }
+    ],
+    "lint_errors": 0,
+    "instrumentation": "仅编译，未运行"
+  },
+  "agent_reuse": {
+    "tested_tree": "f4733d9e33fb9394229402b59ae3bca61c5175e1",
+    "current_tree": "d4c8dcf95b004c92e159bd44d02485f23c52d264",
+    "changed_docs": [
+      "docs/experiments/intent-routing-experiments.md",
+      "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+      "docs/ui-design/ag03-task-lifecycle-r2.md",
+      "docs/verification/ag03-task-lifecycle/2026-10-12-tl-07-progress.md"
+    ],
+    "evidence": "r21隔离539/compileall退出0"
+  },
+  "backend_reuse": {
+    "tested_phone_tree": "cdb268bad64fab875400cbedaa5bf6fb3a52ed95",
+    "current_phone_tree": "2317f62a41210be8ab2e230f275aaa63785bf697",
+    "changed": [],
+    "evidence": "r16原生MySQL/HTTP41/package退出0"
+  },
+  "ui": {
+    "r24_complete_main_exit": 1,
+    "r24_complete_main_seconds": 527.15,
+    "r24_continuation_exit": 0,
+    "r24_continuation_seconds": 222.2,
+    "r24_s24_exit": 0,
+    "r24_s24_seconds": 17.91,
+    "r24_pending_exit": 0,
+    "r24_pending_seconds": 47.85,
+    "r24_account_exit": 0,
+    "r24_account_seconds": 87.96,
+    "r25_account_exit": 0,
+    "r25_account_seconds": 174.5,
+    "empty_scope_read_counts": {
+      "e5291679-b46e-41ea-8262-a6abf9b44ee0": 28,
+      "29f24443-5964-4c3b-b376-43a385e051cc": 26
+    },
+    "source_unchanged_parts": "r24确认卡/XML/归属/业务和真实任务交接分支未变；r25仅空会话读取/展示及注释，最新包复验受影响空页/认证"
+  },
+  "cleanup": {
+    "deleted": 43,
+    "bytes": 6209234545,
+    "retained_owned_apks": 2,
+    "unassigned_temporary": 172,
+    "scan_errors": 93,
+    "free_before": [
+      {
+        "Name": "C",
+        "Free": 49867255808
+      },
+      {
+        "Name": "D",
+        "Free": 37865893888
+      }
+    ],
+    "free_after": [
+      {
+        "Name": "C",
+        "Free": 54637486080
+      },
+      {
+        "Name": "D",
+        "Free": 39299846144
+      }
+    ],
+    "reason_unassigned": "其他旧构建及Maestro伴随包不能证明属于本任务/已替代，不删除其他任务文件；权限错误目录无法遍历，未声称全机清空"
+  },
+  "limitations": [
+    "原模型非法归属/连接失败保留，TL-09新留出质量未运行",
+    "TL-10固定条件性能和帧率未测",
+    "TL-08至TL-11未完成",
+    "未合入master"
+  ]
+}

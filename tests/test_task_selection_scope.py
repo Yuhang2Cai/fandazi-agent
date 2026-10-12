@@ -1,0 +1,89 @@
+"""同任务选择跟进的已知范围：真实原文和成对成功读取证明，不能借另任务或多范围猜默认。"""
+import pytest
+from conversation.models import ConversationScope,ConversationEvent,ContextSnapshot
+from conversation.session import ContextSession
+from conversation.interpretation import validate_interpretation
+from tests.test_context_session import settings
+
+
+def selection_session(fault=None,text='每份150元以内'):
+    """构造公开合成历史；旧查询明确指定门店，当前仅补预算，夹带另任务的不同门店。"""
+    def event(source,seq,kind,body,run='old'):
+        return ConversationEvent(source_id=source,turn_seq=1 if run=='old' else 2,event_seq=seq,run_id=run,trace_id='trace',kind=kind,body=body)
+    events=[event('original',0,'user',{'text':'查询门店store-a的团购套餐'}),
+        event('original',1,'tool_call',dict(intent='deal_recommendation',purpose='query',tool_name='list_deal_packages',arguments={'storeId':'store-a'})),
+        event('original',2,'tool_result',dict(tool_name='list_deal_packages',validated=True,tool_call_refs=['original:1'],data={'deals':[]})),
+        event('current',0,'user',{'text':text},'current')]
+    gap=False;allowed={'old','current'}
+    if fault=='foreign':allowed={'current'}
+    elif fault=='failed':events[2]=events[2].model_copy(update={'body':{**events[2].body,'validated':False}})
+    elif fault=='missing_call':events[2]=events[2].model_copy(update={'body':{**events[2].body,'tool_call_refs':['missing:1']}})
+    elif fault=='no_explicit':events[0]=events[0].model_copy(update={'body':{'text':'推荐套餐'}})
+    elif fault=='source_gap':gap=True
+    elif fault=='excluded':
+        events.append(event('exclude',0,'user',{'text':'不要store-a'},'current'))
+        events.append(event('exclude',1,'constraint',{'candidate':dict(field='excluded_entity',value='store-a',raw='store-a',start=2,end=9,operation='set',scope='current_run',confidence=1.0)},'current'))
+    elif fault=='multiple':
+        events.extend([event('second',0,'user',{'text':'查询门店store-b的团购套餐'}),
+            event('second',1,'tool_call',dict(intent='deal_recommendation',purpose='query',tool_name='list_deal_packages',arguments={'storeId':'store-b'})),
+            event('second',2,'tool_result',dict(tool_name='list_deal_packages',validated=True,tool_call_refs=['second:1'],data={'deals':[]}))])
+    elif fault=='explicit_new':events[3]=events[3].model_copy(update={'body':{'text':'查询门店704b0b20-bb99-43b8-85f2-214a79fb13d7的套餐'}})
+    snapshot=ContextSnapshot(scope=ConversationScope(user_id='synthetic',session_id='session',epoch='epoch'),version=8,events=tuple(events),source_gap=gap)
+    resolution=dict(status='not_needed',bindings=[],mentions=[],candidates=[],clarification=None,contextVersion=8,resolverVersion='synthetic',reasonCode='no_reference')
+    return ContextSession(snapshot,'current',settings(window_tokens=64000),current_source_id='current',resolution=resolution,task_run_ids=allowed)
+
+
+def test_same_task_filter_retains_original_explicit_successful_query_scope():
+    """防止真实S21丢门店范围；只沿用原文/成对查询证明，不需模型复制历史ID。"""
+    session=selection_session()
+    bindings=(session.resolution or {}).get('bindings',[])
+    assert len(bindings)==1 and bindings[0]['resource_id']=='store-a','同任务筛选丢失已知门店范围'
+    value=dict(purpose='query',purpose_evidence='每份150元以内',confidence=1.0,turn_role='correction',slots={},candidates=[],capability_gap=False,unsupported_conditions=[])
+    result=validate_interpretation(value,'每份150元以内',{},'deal_recommendation',session)
+    assert result['status']=='ready' and result['slots']['storeId']=='store-a'
+    assert result['objects'][0]['provenance']=='user_explicit','读取过套餐不等于已核验完整门店详情'
+
+
+@pytest.mark.parametrize('fault',['foreign','failed','missing_call','no_explicit','source_gap','multiple','excluded','explicit_new'])
+def test_uncertain_or_changed_scope_never_inherits_an_object(fault):
+    """缺源、跨任务、多门店、排除或本轮明确换对象，均不能自动续用旧范围。"""
+    assert (selection_session(fault).resolution or {}).get('bindings',[])==[]
+
+
+def test_legacy_session_does_not_gain_task_followup_scope():
+    """旧2.1没有服务端task绑定，继续保持原指代规则；不开新的隐式继承。"""
+    task=selection_session()
+    legacy=ContextSession(task.snapshot,'current',settings(),current_source_id='current',resolution=dict(status='not_needed',bindings=[]))
+    assert legacy.resolution['bindings']==[]
+
+
+@pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999)])
+def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,cents):
+    """已知选择范围的整句金额是确定字段，防止模型反复把150元的结束位置算成5。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    from conversation.facts import validate_candidate
+    model=Model(output(purpose_evidence=text,slots={'storeId':'invented'}))
+    session=selection_session(text=text)
+    result=asyncio.run(ModelExtractor(model).interpret(text,{},'deal_recommendation',session))
+    assert result['status']=='ready' and model.calls==[],'明确同任务每份预算仍交模型计算原文下标'
+    assert result['slots']['storeId']=='store-a' and result['purpose']=='query'
+    candidate=result['candidates'][0]
+    fact=validate_candidate(text,candidate,'current:0',(),(),())
+    assert fact['status']=='active' and fact['value']==cents and candidate['end']==len(text)
+
+
+@pytest.mark.parametrize('text',['150元以内','人均150元以内','每份0元以内','每份150.001元以内','每份150元以上','每份150元以内，顺便购买','不要每份150元以内'])
+def test_nonmatching_budget_expression_keeps_existing_model_validation(text):
+    """只接受完整固定口径的正向上限，不能靠金额关键词推断意图或吞掉第二目标。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    model=Model(output(purpose_evidence=text))
+    async def invoke(wire):
+        """仅注入2.2必需模型传输替身；仍记录完整render请求，不跳过事实校验或改动负例金标。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(text,{},'deal_recommendation',selection_session()))
+    assert len(model.calls)==1

@@ -18,6 +18,9 @@ def coordinator(c,*,invalid=False):
     counts={'classify':0,'interpret':0,'semantic':0}
     c['before_input']=c['runs'].load(c['request'].run_id)
     def classify(query,trace,**kwargs):
+        # 既有审计列CHAR(36)只接受UUID；临时run字符串不能直接作为审计trace写入。
+        import uuid
+        assert str(uuid.UUID(trace))==trace and len(trace)==36
         counts['classify']+=1;return SimpleNamespace(intent='store_info')
     async def extract(*args):
         counts['interpret']+=1;return {'status':'invalid'} if invalid else {'status':'ready','purpose':'query'}
@@ -82,3 +85,45 @@ def test_ownership_model_serializes_only_public_directory_and_exact_raw_input():
     assert result['candidates'][0]['controlAction']=='insert'
     assert wire['model']=='synthetic-test' and wire['max_tokens']==3000 and wire['response_format']=={'type':'json_object'}
     assert '先查营业时间' in str(wire) and all(key not in str(wire) for key in ['confirmationGrantId','prepared','退款原因私密行程'])
+
+
+def test_empty_directory_fewshot_has_valid_targets_and_exact_span():
+    """模型空目录示例必须通过正式语义校验：新目标无ID，第二候选也不得引用不存在的任务。"""
+    import json
+    from conversation.task_interpreter import TaskInterpreter
+    config=settings(window_tokens=64000,output_tokens=3000)
+    config['budget']['profiles']['task_ownership']=copy.deepcopy(config['budget']['profiles']['slot_extract'])
+    requests=[]
+    async def invoke(wire):
+        requests.append(wire);return json.dumps(decision('先查营业时间'),ensure_ascii=False)
+    empty=dict(schemaVersion='2.2',focusVersion=0,throughTaskEventId=0,currentTask=None,pausedTasks=[])
+    asyncio.run(OwnershipModel(config,invoke)('先查营业时间',empty))
+    messages=requests[0]['messages']
+    assert len(messages)>=4,'空目录缺少经过真实契约校验的归属示例'
+    example=json.loads(messages[1]['content']);answer=json.loads(messages[2]['content'])
+    result=TaskInterpreter().validate_semantic(example['query'],example['directory'],answer)
+    assert result.action=='insert' and result.new_request==example['query']
+    assert result.target_task_id is None and result.target_task_version is None
+    assert json.loads(messages[-1]['content'])['query']=='先查营业时间'
+
+
+def test_active_task_fewshots_obey_action_specific_span_contract():
+    """真实购买拒绝回归：活跃选择后的跟进/新购买示例须合法，continue不能附新请求切片。"""
+    import json
+    from conversation.task_interpreter import TaskInterpreter
+    config=settings(window_tokens=64000,output_tokens=3000)
+    config['budget']['profiles']['task_ownership']=copy.deepcopy(config['budget']['profiles']['slot_extract'])
+    requests=[]
+    async def invoke(wire):
+        requests.append(wire);return json.dumps(decision('先查营业时间'),ensure_ascii=False)
+    asyncio.run(OwnershipModel(config,invoke)('先查营业时间',directory()))
+    messages=requests[0]['messages'];found={}
+    for index,message in enumerate(messages[:-1]):
+        if message['role']!='assistant':continue
+        example=json.loads(messages[index-1]['content']);answer=json.loads(message['content'])
+        if example['directory']['currentTask'] is None:continue
+        result=TaskInterpreter().validate_semantic(example['query'],example['directory'],answer)
+        assert result.action!='clarify','活跃任务提示示例违反正式归属契约'
+        found[result.action]=answer
+    assert {'continue','insert'}<=set(found),'缺少活跃选择跟进与新购买的合法示例'
+    assert found['continue']['newRequestSpan'] is None
