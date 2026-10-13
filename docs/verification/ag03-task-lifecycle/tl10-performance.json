@@ -1,0 +1,3782 @@
+{
+  "kind": "ag03-tl10-performance",
+  "status": "passed_with_explicit_memory_waiver",
+  "operator_policy": {
+    "user_instruction_date": "2026-10-14",
+    "instruction": "继续 无视验收的内存要求",
+    "allow_low_memory": true,
+    "unchanged_requirements": [
+      "6300采样/630预热",
+      "原两批P95退化门槛",
+      "正确性",
+      "逐对象零业务及工具副作用"
+    ]
+  },
+  "source_candidates": {
+    "agent": {
+      "candidate_commit": "63b9dd184c03c0aab5a6ca7bf5539e16b8242fc4",
+      "tree": "6623fe72f9c6b3330cbbf65e6ae5803d9d070b15",
+      "head": "197795e04b6193892931217b07b561f0df56c2da",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8"
+    },
+    "phone": {
+      "candidate_commit": "3410206d029868134b86a2a505d8e5aadbda77c4",
+      "tree": "6f9031580346393f7bd3ccb92366f75495cbec4b",
+      "head": "bcd28772d007232a5293b4c0901bb2d1c98ef563",
+      "master": "0b057716667b183677682e225153b8c513df1ca5"
+    }
+  },
+  "controls": {
+    "manifest": [
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 1,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 5,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 1,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 2,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": false,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "history",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "cancel",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "pause",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "switch",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      },
+      {
+        "scenario": "resume",
+        "enabled": true,
+        "concurrency": 20,
+        "batch": 3,
+        "samples": 100,
+        "warmup": 10
+      }
+    ],
+    "total_samples": 6300,
+    "total_warmups": 630,
+    "source": "同版本生产装配，Spring/Agent任务开关同时切换",
+    "hikari": {
+      "maximum": 32,
+      "minimum": 4
+    },
+    "jvm_heap": "128m/512m",
+    "mysql_durability": {
+      "innodb_flush_log_at_trx_commit": 1,
+      "sync_binlog": 1
+    },
+    "service_lifecycle": "每并发/批次/条件冷启动；每场景10次预热，开关顺序交错",
+    "scope": "历史和既有2.1等待取消同能力对照；新控制为无activeRun目录交接，不代表模型或在途业务停机性能",
+    "host": {
+      "cpu_count": 32,
+      "memory_total": 16305188864
+    },
+    "expected_model_calls_during_timed_controls": 0,
+    "resource_observation": {
+      "minimum_available_bytes": 2147483648,
+      "poll_seconds": 0.25,
+      "memory_requirement_waived": true,
+      "scope": "每条件启动前后及每批全程；显式豁免时不足只记录"
+    }
+  },
+  "evaluation": {
+    "complete": true,
+    "valid": true,
+    "regressions": [],
+    "comparisons": [
+      {
+        "scenario": "history",
+        "concurrency": 1,
+        "batch": 1,
+        "off_p95_ms": 17.384900000251946,
+        "on_p95_ms": 18.534300001192605,
+        "ratio": 1.0661148468454809,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 1,
+        "batch": 2,
+        "off_p95_ms": 16.848100000061095,
+        "on_p95_ms": 13.916500000050291,
+        "ratio": 0.8259981837714536,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 1,
+        "batch": 3,
+        "off_p95_ms": 14.255399999456131,
+        "on_p95_ms": 14.491800000541843,
+        "ratio": 1.016583189604973,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 5,
+        "batch": 1,
+        "off_p95_ms": 35.57879999971192,
+        "on_p95_ms": 27.41550000064308,
+        "ratio": 0.7705571857641366,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 5,
+        "batch": 2,
+        "off_p95_ms": 33.38110000004235,
+        "on_p95_ms": 27.782399998613982,
+        "ratio": 0.8322793436579002,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 5,
+        "batch": 3,
+        "off_p95_ms": 32.16240000074322,
+        "on_p95_ms": 25.97049999894807,
+        "ratio": 0.8074801631205363,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 20,
+        "batch": 1,
+        "off_p95_ms": 115.1542999996309,
+        "on_p95_ms": 100.01910000028147,
+        "ratio": 0.8685659154769041,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "history",
+        "concurrency": 20,
+        "batch": 2,
+        "off_p95_ms": 105.99619999993593,
+        "on_p95_ms": 125.21750000087195,
+        "ratio": 1.1813395197275718,
+        "over_ten_percent": true
+      },
+      {
+        "scenario": "history",
+        "concurrency": 20,
+        "batch": 3,
+        "off_p95_ms": 150.98439999928814,
+        "on_p95_ms": 100.52580000046873,
+        "ratio": 0.6658025597408918,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 1,
+        "batch": 1,
+        "off_p95_ms": 122.48920000092767,
+        "on_p95_ms": 111.16340000080527,
+        "ratio": 0.9075363378972463,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 1,
+        "batch": 2,
+        "off_p95_ms": 148.02609999969718,
+        "on_p95_ms": 128.4123000004911,
+        "ratio": 0.8674976912906155,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 1,
+        "batch": 3,
+        "off_p95_ms": 139.35050000145566,
+        "on_p95_ms": 124.95339999986754,
+        "ratio": 0.8966842601825058,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 5,
+        "batch": 1,
+        "off_p95_ms": 194.76039999972272,
+        "on_p95_ms": 178.4681000008277,
+        "ratio": 0.9163469576006301,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 5,
+        "batch": 2,
+        "off_p95_ms": 184.41229999916686,
+        "on_p95_ms": 184.95369999982358,
+        "ratio": 1.002935812853368,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 5,
+        "batch": 3,
+        "off_p95_ms": 157.53270000095654,
+        "on_p95_ms": 190.93550000070536,
+        "ratio": 1.212037246867133,
+        "over_ten_percent": true
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 20,
+        "batch": 1,
+        "off_p95_ms": 848.8873999995121,
+        "on_p95_ms": 641.0523999984434,
+        "ratio": 0.7551677642980822,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 20,
+        "batch": 2,
+        "off_p95_ms": 882.988800000021,
+        "on_p95_ms": 745.4356999987795,
+        "ratio": 0.8442187488660804,
+        "over_ten_percent": false
+      },
+      {
+        "scenario": "cancel",
+        "concurrency": 20,
+        "batch": 3,
+        "off_p95_ms": 724.7438000013062,
+        "on_p95_ms": 762.2637000004033,
+        "ratio": 1.0517698806102647,
+        "over_ten_percent": false
+      }
+    ],
+    "memory_requirement_waived": true,
+    "passed": true
+  },
+  "command": {
+    "exit_code": 0,
+    "freeze_after_exit_code": 0,
+    "seconds": 914.0988648000002,
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "tests/run_task_lifecycle_performance.py",
+      "--concurrency",
+      "1,5,20",
+      "--batches",
+      "3",
+      "--samples",
+      "100",
+      "--warmup",
+      "10",
+      "--allow-low-memory",
+      "--output",
+      "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\r6-acceptance\\formal-r6-results.json"
+    ]
+  },
+  "actual_groups": 63,
+  "actual_samples": 6300,
+  "actual_warmups": 630,
+  "errors": 0,
+  "warmup_errors": 0,
+  "business_and_tool_change_batches": 0,
+  "resource_minimum_available_bytes": 821493760,
+  "low_memory_groups": 63,
+  "groups": [
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 9.906900000714813,
+        "p95": 17.384900000251946,
+        "p99": 27.40309999899182,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 9.556699998938711,
+        "p95": 16.889099999389146,
+        "p99": 27.041100000133156,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 9.613000000172178,
+        "p95": 16.949599999861675,
+        "p99": 27.094499999293475,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1452376064,
+        "required_available_bytes": 2147483648,
+        "observations": 8,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 90.07799999926647,
+        "p95": 122.48920000092767,
+        "p99": 137.29199999943376,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 89.70529999896826,
+        "p95": 122.1603000012692,
+        "p99": 136.65579999906186,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 89.75889999965148,
+        "p95": 122.21390000013344,
+        "p99": 136.765799999921,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1251565568,
+        "required_available_bytes": 2147483648,
+        "observations": 43,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 9.901600000375765,
+        "p95": 18.534300001192605,
+        "p99": 24.045800000749296,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 9.516600001006736,
+        "p95": 16.426600001068437,
+        "p99": 18.57439999912458,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 9.562299999743118,
+        "p95": 16.48130000103265,
+        "p99": 18.629199999850243,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 2059145216,
+        "required_available_bytes": 2147483648,
+        "observations": 7,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 85.36329999878944,
+        "p95": 111.16340000080527,
+        "p99": 118.34660000022268,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 85.01909999904456,
+        "p95": 110.83479999979318,
+        "p99": 118.01290000039444,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 85.07629999985511,
+        "p95": 110.88930000005348,
+        "p99": 118.06849999993574,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1802862592,
+        "required_available_bytes": 2147483648,
+        "observations": 40,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 78.88740000089456,
+        "p95": 122.36460000167426,
+        "p99": 140.29330000084883,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 78.52459999958228,
+        "p95": 121.6671000001952,
+        "p99": 139.800799999648,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 78.58429999942018,
+        "p95": 121.76050000016403,
+        "p99": 139.88240000071528,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 15,
+        "Innodb_row_lock_waits": 5
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1270038528,
+        "required_available_bytes": 2147483648,
+        "observations": 40,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 69.52510000155598,
+        "p95": 88.41709999978775,
+        "p99": 95.25159999975585,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 69.22280000071623,
+        "p95": 88.05459999894083,
+        "p99": 94.86380000089412,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 69.27600000017264,
+        "p95": 88.13499999996566,
+        "p99": 94.91830000115442,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 31,
+        "Innodb_row_lock_waits": 8
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1295118336,
+        "required_available_bytes": 2147483648,
+        "observations": 32,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 56.40700000003562,
+        "p95": 76.59090000015567,
+        "p99": 83.24170000014419,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 55.93359999875247,
+        "p95": 76.28189999923052,
+        "p99": 82.36549999855924,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 55.9899999989284,
+        "p95": 76.33399999940593,
+        "p99": 82.53630000035628,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 5,
+        "Innodb_row_lock_waits": 2
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1274347520,
+        "required_available_bytes": 2147483648,
+        "observations": 27,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 9.813999999096268,
+        "p95": 13.916500000050291,
+        "p99": 15.639799999917159,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 9.4504999997298,
+        "p95": 13.390399999479996,
+        "p99": 15.241400000377325,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 9.50620000003255,
+        "p95": 13.443699999697856,
+        "p99": 15.296300000045449,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 2060021760,
+        "required_available_bytes": 2147483648,
+        "observations": 7,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 93.3800999991945,
+        "p95": 128.4123000004911,
+        "p99": 143.03099999960978,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 93.0131999994046,
+        "p95": 127.93319999946107,
+        "p99": 142.71310000003723,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 93.06779999860737,
+        "p95": 127.99819999963802,
+        "p99": 142.76729999983218,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1826934784,
+        "required_available_bytes": 2147483648,
+        "observations": 44,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 75.65269999940938,
+        "p95": 111.23939999924914,
+        "p99": 121.21300000035262,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 75.15580000108457,
+        "p95": 110.91739999938,
+        "p99": 120.91090000103577,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 75.21120000092196,
+        "p95": 110.97239999980957,
+        "p99": 120.963400000619,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 35,
+        "Innodb_row_lock_waits": 7
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1600585728,
+        "required_available_bytes": 2147483648,
+        "observations": 37,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 80.78000000023167,
+        "p95": 114.74769999949785,
+        "p99": 130.8714000006148,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 80.42050000040035,
+        "p95": 114.36639999919862,
+        "p99": 129.85570000091684,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 80.47420000002603,
+        "p95": 114.46429999887187,
+        "p99": 129.91359999978158,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 28,
+        "Innodb_row_lock_waits": 7
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1183748096,
+        "required_available_bytes": 2147483648,
+        "observations": 39,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 68.24740000047314,
+        "p95": 108.4619000012026,
+        "p99": 127.1852999998373,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 67.87249999979394,
+        "p95": 108.17110000061803,
+        "p99": 126.86070000017935,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 67.92230000064592,
+        "p95": 108.22590000134369,
+        "p99": 126.917699999467,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 24,
+        "Innodb_row_lock_waits": 3
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1132650496,
+        "required_available_bytes": 2147483648,
+        "observations": 34,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 11.324400000376045,
+        "p95": 16.848100000061095,
+        "p99": 18.191200000728713,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 11.007799999788404,
+        "p95": 16.153700000359095,
+        "p99": 17.620000000533764,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 11.056100000132574,
+        "p95": 16.284200000882265,
+        "p99": 17.70810000016354,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1951748096,
+        "required_available_bytes": 2147483648,
+        "observations": 8,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 95.18980000029842,
+        "p95": 148.02609999969718,
+        "p99": 159.09470000042347,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 94.6669999993901,
+        "p95": 147.7082999990671,
+        "p99": 158.4407000009378,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 94.72119999918505,
+        "p95": 147.76379999966593,
+        "p99": 158.5432000010769,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1745666048,
+        "required_available_bytes": 2147483648,
+        "observations": 45,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 9.8256000001129,
+        "p95": 14.255399999456131,
+        "p99": 21.241899999949965,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 9.514299999864306,
+        "p95": 13.826700000208803,
+        "p99": 20.847899999353103,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 9.560999998939224,
+        "p95": 13.886400000046706,
+        "p99": 20.910899998852983,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1643196416,
+        "required_available_bytes": 2147483648,
+        "observations": 7,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 94.85659999882046,
+        "p95": 139.35050000145566,
+        "p99": 151.73680000043532,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 94.51149999949848,
+        "p95": 138.99560000027122,
+        "p99": 151.3649999997142,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 94.5676999999705,
+        "p95": 139.05130000057397,
+        "p99": 151.43370000077994,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1594949632,
+        "required_available_bytes": 2147483648,
+        "observations": 46,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 11.044499999115942,
+        "p95": 14.491800000541843,
+        "p99": 15.546099999482976,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 10.679900000468479,
+        "p95": 13.892900000428199,
+        "p99": 15.042799999719136,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 10.727499999120482,
+        "p95": 13.949399999546586,
+        "p99": 15.106799999557552,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 2032664576,
+        "required_available_bytes": 2147483648,
+        "observations": 8,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 93.243799999982,
+        "p95": 124.95339999986754,
+        "p99": 146.22890000100597,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 92.90549999968789,
+        "p95": 124.55779999982042,
+        "p99": 145.77040000040142,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 92.96319999884872,
+        "p95": 124.61760000041977,
+        "p99": 145.83630000015546,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1845252096,
+        "required_available_bytes": 2147483648,
+        "observations": 44,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 77.32100000066566,
+        "p95": 96.4109999986249,
+        "p99": 107.37190000145347,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 76.98890000028769,
+        "p95": 96.10559999964607,
+        "p99": 107.03050000120129,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 77.04960000046412,
+        "p95": 96.15799999846786,
+        "p99": 107.08570000133477,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 35,
+        "Innodb_row_lock_waits": 8
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1657483264,
+        "required_available_bytes": 2147483648,
+        "observations": 37,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 86.54220000062196,
+        "p95": 134.72209999963525,
+        "p99": 161.2915999994584,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 86.1906000009185,
+        "p95": 134.26550000076531,
+        "p99": 160.83479999906558,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 86.25170000050275,
+        "p95": 134.365699999762,
+        "p99": 160.90779999831284,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 64,
+        "Innodb_row_lock_waits": 6
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1105793024,
+        "required_available_bytes": 2147483648,
+        "observations": 42,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 1,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 64.09370000073977,
+        "p95": 91.63620000072115,
+        "p99": 97.89679999994405,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 63.76730000010866,
+        "p95": 91.23150000050373,
+        "p99": 97.54400000019814,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 63.81900000087626,
+        "p95": 91.28200000122888,
+        "p99": 97.62620000037714,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 30,
+        "Innodb_row_lock_waits": 5
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1185918976,
+        "required_available_bytes": 2147483648,
+        "observations": 32,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 21.701600000596954,
+        "p95": 35.57879999971192,
+        "p99": 39.973599999939324,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 20.283600000766455,
+        "p95": 34.27869999904942,
+        "p99": 37.90849999859347,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 20.317000000432017,
+        "p95": 34.31739999905403,
+        "p99": 37.967599999319646,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1926524928,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 128.59220000063942,
+        "p95": 194.76039999972272,
+        "p99": 232.6364000000467,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 128.04370000048948,
+        "p95": 194.03520000014396,
+        "p99": 231.99600000043574,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 128.0962000000727,
+        "p95": 194.09629999972822,
+        "p99": 232.0505999996385,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1832992768,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 21.663300000000163,
+        "p95": 27.41550000064308,
+        "p99": 27.90640000057465,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 20.361799999591312,
+        "p95": 26.15230000083102,
+        "p99": 26.627400000506896,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 20.394499999383697,
+        "p95": 26.182900001003873,
+        "p99": 26.670799999919836,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1623920640,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 127.45250000079977,
+        "p95": 178.4681000008277,
+        "p99": 203.91170000038983,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 127.10110000080022,
+        "p95": 178.09889999989537,
+        "p99": 203.3026000008249,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 127.15810000008787,
+        "p95": 178.17060000015772,
+        "p99": 203.3315999997285,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1477033984,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 146.91099999981816,
+        "p95": 195.0438000003487,
+        "p99": 217.78809999887017,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 146.39870000064548,
+        "p95": 194.0032999991672,
+        "p99": 215.64240000043355,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 146.48760000090988,
+        "p95": 194.1685999991023,
+        "p99": 215.7809999989695,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 720,
+        "Innodb_row_lock_waits": 65
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1000398848,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 113.36970000047586,
+        "p95": 152.75440000004892,
+        "p99": 166.31079999933718,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 112.90050000025076,
+        "p95": 151.90100000108941,
+        "p99": 165.9514000002673,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 112.96910000055504,
+        "p95": 151.95950000088487,
+        "p99": 166.0145999994711,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 725,
+        "Innodb_row_lock_waits": 80
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 933568512,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 92.33020000101533,
+        "p95": 132.15820000004896,
+        "p99": 135.11950000065553,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 91.88730000096257,
+        "p95": 131.75649999902816,
+        "p99": 134.40359999913198,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 91.94360000037705,
+        "p95": 131.8267000006017,
+        "p99": 134.47640000049432,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 509,
+        "Innodb_row_lock_waits": 66
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 990093312,
+        "required_available_bytes": 2147483648,
+        "observations": 11,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 21.536899999773595,
+        "p95": 27.782399998613982,
+        "p99": 28.65420000125596,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 19.92239999890444,
+        "p95": 25.990999998612097,
+        "p99": 27.610400000412483,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 19.955399999162182,
+        "p95": 26.029999999082065,
+        "p99": 27.64500000012049,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1767657472,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 130.50880000082543,
+        "p95": 184.95369999982358,
+        "p99": 194.4647000000259,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 130.23570000041218,
+        "p95": 184.6119000001636,
+        "p99": 194.11930000023858,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 130.28049999957148,
+        "p95": 184.67129999953613,
+        "p99": 194.1872000006697,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1747492864,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 109.48030000145081,
+        "p95": 146.5926999990188,
+        "p99": 148.6788999991404,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 109.07140000017534,
+        "p95": 146.1060000001453,
+        "p99": 148.1817999992927,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 109.14820000107284,
+        "p95": 146.19089999905555,
+        "p99": 148.24229999976524,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 483,
+        "Innodb_row_lock_waits": 62
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1747922944,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 107.06720000052883,
+        "p95": 152.27620000041497,
+        "p99": 160.24800000013784,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 106.57039999932749,
+        "p95": 151.8128000006982,
+        "p99": 159.8522000003868,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 106.65599999992992,
+        "p95": 151.8779000016366,
+        "p99": 159.93900000103167,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 705,
+        "Innodb_row_lock_waits": 92
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1666301952,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 83.61770000010438,
+        "p95": 111.61819999870204,
+        "p99": 127.61270000009972,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 83.36849999977858,
+        "p95": 111.35990000002494,
+        "p99": 127.30800000099407,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 83.41339999969932,
+        "p95": 111.40510000041104,
+        "p99": 127.3641999996471,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 537,
+        "Innodb_row_lock_waits": 57
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1639014400,
+        "required_available_bytes": 2147483648,
+        "observations": 11,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 28.519999999844003,
+        "p95": 33.38110000004235,
+        "p99": 36.746100000527804,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 26.49360000032175,
+        "p95": 30.668600000353763,
+        "p99": 34.72159999910218,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 26.531999999861,
+        "p95": 30.70540000044275,
+        "p99": 34.80209999906947,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1159147520,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 129.40140000137035,
+        "p95": 184.41229999916686,
+        "p99": 201.0788000006869,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 129.00790000094275,
+        "p95": 183.3176000000094,
+        "p99": 200.67799999924318,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 129.08730000162905,
+        "p95": 183.3490000008169,
+        "p99": 200.7424000003084,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 821493760,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 22.733900001185248,
+        "p95": 32.16240000074322,
+        "p99": 33.796399999118876,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 21.16310000019439,
+        "p95": 30.811299999186303,
+        "p99": 31.546800000796793,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 21.22109999982058,
+        "p95": 30.84800000033283,
+        "p99": 31.606200000169338,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1756528640,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 116.47880000055011,
+        "p95": 157.53270000095654,
+        "p99": 172.74219999853813,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 115.90690000048198,
+        "p95": 157.19159999935073,
+        "p99": 172.41399999875284,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 115.96660000031989,
+        "p95": 157.24950000003446,
+        "p99": 172.46629999863217,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1843097600,
+        "required_available_bytes": 2147483648,
+        "observations": 14,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 19.32200000010198,
+        "p95": 25.97049999894807,
+        "p99": 26.557099999990896,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 17.95949999905133,
+        "p95": 25.000999999974738,
+        "p99": 25.429600000279606,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 18.00550000007206,
+        "p95": 25.03199999955541,
+        "p99": 25.459400001636823,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1574830080,
+        "required_available_bytes": 2147483648,
+        "observations": 5,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 130.59189999876253,
+        "p95": 190.93550000070536,
+        "p99": 199.37190000018745,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 130.06940000013856,
+        "p95": 190.58310000036727,
+        "p99": 199.0230999999767,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 130.13729999875068,
+        "p95": 190.619400000287,
+        "p99": 199.05549999930372,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1448456192,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 105.62700000082259,
+        "p95": 140.16389999960666,
+        "p99": 156.81880000011006,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 105.20760000144946,
+        "p95": 139.79660000040894,
+        "p99": 156.40200000052573,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 105.27880000154255,
+        "p95": 139.86260000092443,
+        "p99": 156.47050000006857,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 551,
+        "Innodb_row_lock_waits": 64
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1350569984,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 111.77630000020145,
+        "p95": 152.8784000001906,
+        "p99": 165.59419999975944,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 111.04660000091826,
+        "p95": 152.37049999996088,
+        "p99": 165.23509999933594,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 111.11160000109521,
+        "p95": 152.4890000000596,
+        "p99": 165.30000000057044,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 732,
+        "Innodb_row_lock_waits": 77
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1179410432,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 5,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 102.84839999985707,
+        "p95": 137.32470000104513,
+        "p99": 148.17679999941902,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 102.37469999992754,
+        "p95": 136.95350000125472,
+        "p99": 147.7825000001758,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 102.48719999981404,
+        "p95": 137.03239999995276,
+        "p99": 147.87749999959487,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 473,
+        "Innodb_row_lock_waits": 70
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1065312256,
+        "required_available_bytes": 2147483648,
+        "observations": 12,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 54.50180000116234,
+        "p95": 115.1542999996309,
+        "p99": 128.87429999864253,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 52.58949999915785,
+        "p95": 112.39050000040152,
+        "p99": 119.67989999902784,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 52.631900000051246,
+        "p95": 112.56570000114152,
+        "p99": 119.81519999972079,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1735446528,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 299.99060000045574,
+        "p95": 848.8873999995121,
+        "p99": 930.5284999991272,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 299.5146000012028,
+        "p95": 848.4167000005982,
+        "p99": 930.0602999992407,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 299.594200001593,
+        "p95": 848.4953999995923,
+        "p99": 930.1289999984874,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1741856768,
+        "required_available_bytes": 2147483648,
+        "observations": 14,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 51.03090000011434,
+        "p95": 100.01910000028147,
+        "p99": 152.2557999996934,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 47.294500000134576,
+        "p95": 97.89029999956256,
+        "p99": 147.97769999859156,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 47.34219999954803,
+        "p95": 97.93790000003355,
+        "p99": 148.02849999978207,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1515159552,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 298.7787000001845,
+        "p95": 641.0523999984434,
+        "p99": 928.7958999993862,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 298.217300000033,
+        "p95": 640.5877999986842,
+        "p99": 928.0335000003106,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 298.3152000015252,
+        "p95": 640.6619999997929,
+        "p99": 928.1274999993911,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1388011520,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 304.880099998627,
+        "p95": 931.2033999995037,
+        "p99": 1111.3365000001068,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 304.4319999989966,
+        "p95": 930.7026999995287,
+        "p99": 1110.5986000002304,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 304.47409999942465,
+        "p95": 930.7623999993666,
+        "p99": 1110.7293999994,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 14282,
+        "Innodb_row_lock_waits": 107
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1232936960,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 356.04830000011134,
+        "p95": 916.9215000001714,
+        "p99": 1073.5199999999168,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 355.5732999993779,
+        "p95": 916.536199998518,
+        "p99": 1073.0526999996073,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 355.6594999990921,
+        "p95": 916.6057999991608,
+        "p99": 1073.1314999993629,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 19645,
+        "Innodb_row_lock_waits": 127
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1170472960,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 1,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 288.1056999995053,
+        "p95": 924.8995999987528,
+        "p99": 1036.9503999991139,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 285.8118000003742,
+        "p95": 882.2880999996414,
+        "p99": 1025.108400001045,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 285.8699999997043,
+        "p95": 882.3396999996476,
+        "p99": 1025.1695000006293,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 11968,
+        "Innodb_row_lock_waits": 112
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 938504192,
+        "required_available_bytes": 2147483648,
+        "observations": 12,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 54.51030000040191,
+        "p95": 125.21750000087195,
+        "p99": 168.20329999973183,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 51.337300001250696,
+        "p95": 123.04829999993672,
+        "p99": 164.26329999922018,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 51.3807999996061,
+        "p95": 123.0946000014228,
+        "p99": 164.3449999992299,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1803620352,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 312.5060000002122,
+        "p95": 745.4356999987795,
+        "p99": 882.6349999999366,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 311.4322000001266,
+        "p95": 744.9269999997341,
+        "p99": 881.5589000005275,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 311.5041000000929,
+        "p95": 744.9814999999944,
+        "p99": 881.6119999992225,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1860837376,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 316.89860000005865,
+        "p95": 881.5470000008645,
+        "p99": 1049.0859000001365,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 316.3239000004978,
+        "p95": 881.1289000004763,
+        "p99": 1048.656299999493,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 316.40689999949245,
+        "p95": 881.1990000012884,
+        "p99": 1048.729899999671,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 15425,
+        "Innodb_row_lock_waits": 113
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1743888384,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 346.1256000009598,
+        "p95": 881.1738999993395,
+        "p99": 986.8538999999146,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 344.6389000000636,
+        "p95": 880.7436999995844,
+        "p99": 986.4858000000822,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 344.70990000045276,
+        "p95": 880.8161999986623,
+        "p99": 986.5484999991168,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 20631,
+        "Innodb_row_lock_waits": 137
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1668972544,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 235.40639999919222,
+        "p95": 925.9531000006973,
+        "p99": 1403.7012000007962,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 234.58230000142066,
+        "p95": 808.3652000004804,
+        "p99": 954.3314000002283,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 234.63270000138436,
+        "p95": 808.421300000191,
+        "p99": 954.3835000004037,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 11242,
+        "Innodb_row_lock_waits": 105
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1620361216,
+        "required_available_bytes": 2147483648,
+        "observations": 14,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 45.33090000040829,
+        "p95": 105.99619999993593,
+        "p99": 168.5868999993545,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 42.214099999910104,
+        "p95": 103.02760000013222,
+        "p99": 165.1478000003408,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 42.24869999961811,
+        "p95": 103.11769999862008,
+        "p99": 165.21110000030603,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1389756416,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 2,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 361.57209999873885,
+        "p95": 882.988800000021,
+        "p99": 1101.4259000003221,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 360.69709999901534,
+        "p95": 882.3698000014701,
+        "p99": 1100.8466000002954,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 360.7797999993636,
+        "p95": 882.4817000004259,
+        "p99": 1100.947000000815,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1223262208,
+        "required_available_bytes": 2147483648,
+        "observations": 16,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 58.05850000069768,
+        "p95": 150.98439999928814,
+        "p99": 167.6793999995425,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 52.458199999819044,
+        "p95": 149.543999999878,
+        "p99": 166.87670000101207,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 52.554800000507385,
+        "p95": 149.5961000000534,
+        "p99": 166.91910000008647,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1924435968,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": false,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 340.56170000076236,
+        "p95": 724.7438000013062,
+        "p99": 871.2336000007781,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 340.0786000001972,
+        "p95": 724.1799000003084,
+        "p99": 870.5933000001096,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 340.1525000008405,
+        "p95": 724.2450000012468,
+        "p99": 870.658399999229,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1793318912,
+        "required_available_bytes": 2147483648,
+        "observations": 14,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "history",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 44.352900000376394,
+        "p95": 100.52580000046873,
+        "p99": 153.43810000013036,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 42.15259999909904,
+        "p95": 97.51169999981357,
+        "p99": 148.93280000069353,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 42.320699998526834,
+        "p95": 97.57759999956761,
+        "p99": 149.03229999981704,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1564176384,
+        "required_available_bytes": 2147483648,
+        "observations": 4,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "cancel",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 319.26579999890237,
+        "p95": 762.2637000004033,
+        "p99": 852.8191999994306,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 318.1187999998656,
+        "p95": 761.7454999999609,
+        "p99": 851.958299999751,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 318.1505999982619,
+        "p95": 761.8426000008185,
+        "p99": 852.0776999994268,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 0,
+        "Innodb_row_lock_waits": 0
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1415761920,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "pause",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 276.3286999997945,
+        "p95": 998.7031999989995,
+        "p99": 1298.6569999993662,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 275.15510000012,
+        "p95": 998.171100000036,
+        "p99": 1298.03019999963,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 275.228700000298,
+        "p95": 998.261900000216,
+        "p99": 1298.1027999994694,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 11154,
+        "Innodb_row_lock_waits": 104
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1340633088,
+        "required_available_bytes": 2147483648,
+        "observations": 12,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "switch",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 362.5190999991901,
+        "p95": 1027.345599999535,
+        "p99": 1158.5619999987102,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 361.20429999937187,
+        "p95": 1026.8947000004118,
+        "p99": 1158.1392999996751,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 361.3123999984964,
+        "p95": 1026.9697000003362,
+        "p99": 1158.2077000002755,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 18415,
+        "Innodb_row_lock_waits": 134
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1244610560,
+        "required_available_bytes": 2147483648,
+        "observations": 13,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "scenario": "resume",
+      "enabled": true,
+      "concurrency": 20,
+      "batch": 3,
+      "samples": 100,
+      "warmup": 10,
+      "elapsed_ms": {
+        "p50": 288.13439999976254,
+        "p95": 722.3659999999654,
+        "p99": 920.500299998821,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_headers_ms": {
+        "p50": 287.7846999999747,
+        "p95": 722.0201000000088,
+        "p99": 919.8875000001863,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "first_body_ms": {
+        "p50": 287.8333999997267,
+        "p95": 722.0776999984082,
+        "p99": 919.9436999988393,
+        "measured": 100,
+        "unmeasured": 0
+      },
+      "errors": 0,
+      "warmup_errors": 0,
+      "business_delta": 0,
+      "tool_delta": 0,
+      "verified": true,
+      "lock_global_delta": {
+        "Innodb_row_lock_time": 12930,
+        "Innodb_row_lock_waits": 107
+      },
+      "resources": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1195696128,
+        "required_available_bytes": 2147483648,
+        "observations": 10,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    }
+  ],
+  "evidence": {
+    "formal-r6-results.json": "6d354235e88d9326a05a44bd0f6cc0d63bb58f0f2de4c09142315bbfdd5c4b4c",
+    "formal-r6-freeze.json": "f47ef62096946c72468d56ca1f65de269576429b470af8fe013bda36298135e1",
+    "formal-r6-command-result.json": "bbf8274c1bde80facde2924be656e6752c0b2936e3c31440745bc1266af2e1e0"
+  },
+  "owned_service_listeners_after": [],
+  "limitations": [
+    "本轮用户明确豁免内存保留量，不宣称资源稳定或证明历史退化唯一根因",
+    "新增控制仅无activeRun目录交接，不代表在途模型或业务停机延迟",
+    "未测Android帧率/新APK UI",
+    "供应商计费计数未单独采集；本地控制无模型路径由源码/真实回执/范围审计联合核对，不把期望字段当遥测"
+  ],
+  "historical_failures_preserved": [
+    "r1核查开销主动中断",
+    "r3原P95阻塞",
+    "r4资源受阻",
+    "r5前置400原因未证实；原会话只读GET200及新完整r6通过"
+  ],
+  "model_path_verification": {
+    "passed": true,
+    "timed_and_warmup_unique_sessions": 6930,
+    "actual_scope_source_rows": 4950,
+    "matching_intent_routing_audits": 0,
+    "actual_scope_commands": [
+      {
+        "action": "pause",
+        "state": "committed",
+        "n": 990
+      },
+      {
+        "action": "resume",
+        "state": "committed",
+        "n": 990
+      },
+      {
+        "action": "switch",
+        "state": "committed",
+        "n": 990
+      }
+    ],
+    "model_path_review": {
+      "history": "Spring历史只读DTO，不调用Agent业务/分类入口",
+      "legacy_cancel": "真实2.1既有waiting_input、取消整句，RunEngine在上下文解释/槽位/业务工具前终结",
+      "new_controls": "真实按钮→task-controls短事务收件/回读；前置无activeRun，未调用业务解释/分类/模型"
+    },
+    "source_sha256": {
+      "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\service\\engine.py": "2e0f0a88438b4b8549cf7a541c65196a83ccfde51ce8022abffa8262e7d374bb",
+      "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\service\\task_controls.py": "74433509f813646418f5e3d4f76469611543f6f912a5bd467f20b7bb268b713a",
+      "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\conversation\\task_store.py": "9de489754d349557874e0723a004ed073b0f308abde415ed720566254f80d783",
+      "C:\\fdz-build\\ag03-tl09-tl10-r6-phone\\backend\\src\\main\\java\\com\\fandazi\\feature\\agent\\AgentHistoryService.java": "c0699106e9d264d1ac621205995582edd32ca28eb74b13eb86696c588fe945e9",
+      "C:\\fdz-build\\ag03-tl09-tl10-r6-phone\\backend\\src\\main\\java\\com\\fandazi\\feature\\agent\\AgentTaskControlService.java": "03c3d551b4a0d9864bb8e066cf0404bad21f1027f74ad0f151c577d7b3108372"
+    },
+    "supplier_billing_counter_collected": false,
+    "conclusion": "本矩阵本地控制无模型调用路径，范围路由审计0及2970真实提交命令与该路径一致；不把expected_model_calls字段或审计缺行单独冒充供应商实测计费调用数",
+    "scope": "仅本矩阵，不扩展为所有业务/后台进程模型0"
+  }
+}

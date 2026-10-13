@@ -1,0 +1,96 @@
+{
+  "kind": "ag03-tl10-performance-r5-progress",
+  "updated_at": "2026-10-13T18:05:16.308171+00:00",
+  "expected_groups": 63,
+  "expected_samples": 6300,
+  "expected_warmups": 630,
+  "completed_groups": 0,
+  "actual_samples": 0,
+  "actual_warmups": 0,
+  "errors": 0,
+  "warmup_errors": 0,
+  "changed_business_or_tool_batches": 0,
+  "verified_completed_groups": 0,
+  "complete": false,
+  "error_type": "HTTPStatusError",
+  "evaluation": null,
+  "status": "验收受阻，已停止采样",
+  "memory_requirement_waived": true,
+  "resource_preflights": [
+    {
+      "stage": "prepare-before-False",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 1155141632,
+        "timestamp": 1791914509.9513621,
+        "system_cpu_percent": 7.9
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1155141632,
+        "required_available_bytes": 2147483648,
+        "observations": 1,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "stage": "prepare-after-False",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 622612480,
+        "timestamp": 1791914531.7208138,
+        "system_cpu_percent": 15.6
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 622612480,
+        "required_available_bytes": 2147483648,
+        "observations": 1,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "stage": "prepare-before-True",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 1649389568,
+        "timestamp": 1791914563.4553733,
+        "system_cpu_percent": 8.5
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1649389568,
+        "required_available_bytes": 2147483648,
+        "observations": 1,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    },
+    {
+      "stage": "prepare-after-True",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 688771072,
+        "timestamp": 1791914580.1696558,
+        "system_cpu_percent": 14.7
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 688771072,
+        "required_available_bytes": 2147483648,
+        "observations": 1,
+        "memory_requirement_waived": true,
+        "accepted": true
+      }
+    }
+  ],
+  "known_regressions": [],
+  "interruption": null,
+  "groups": []
+}

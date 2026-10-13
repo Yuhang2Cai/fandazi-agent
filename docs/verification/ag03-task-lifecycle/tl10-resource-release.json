@@ -1,0 +1,36 @@
+{
+  "owned_resources": [
+    {
+      "role": "emulator",
+      "pid": 21656,
+      "verified_creation": 1791916473.9007978,
+      "exit_code": 0,
+      "stopped": true
+    },
+    {
+      "role": "isolated_adb_5038",
+      "pid": 39028,
+      "verified_creation": 1791916810.5748312,
+      "exit_code": 0,
+      "stopped": true
+    },
+    {
+      "role": "loopback_forward",
+      "pid": 44384,
+      "verified_creation": 1791916830.7986245,
+      "stopped": true
+    }
+  ],
+  "owned_ports_released": {
+    "5560": true,
+    "5561": true,
+    "5038": true,
+    "8116": true,
+    "8117": true,
+    "8130": true
+  },
+  "shared_adb_5037_still_listening": true,
+  "shared_adb_changed": false,
+  "mysql_13326_retained": "本任务原生库仍供TL11最终测试使用，不停止其他服务",
+  "device_radios_restored_before_shutdown": true
+}

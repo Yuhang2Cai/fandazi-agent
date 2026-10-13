@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "timed_and_warmup_unique_sessions": 6930,
+  "actual_scope_source_rows": 4950,
+  "matching_intent_routing_audits": 0,
+  "actual_scope_commands": [
+    {
+      "action": "pause",
+      "state": "committed",
+      "n": 990
+    },
+    {
+      "action": "resume",
+      "state": "committed",
+      "n": 990
+    },
+    {
+      "action": "switch",
+      "state": "committed",
+      "n": 990
+    }
+  ],
+  "model_path_review": {
+    "history": "Spring历史只读DTO，不调用Agent业务/分类入口",
+    "legacy_cancel": "真实2.1既有waiting_input、取消整句，RunEngine在上下文解释/槽位/业务工具前终结",
+    "new_controls": "真实按钮→task-controls短事务收件/回读；前置无activeRun，未调用业务解释/分类/模型"
+  },
+  "source_sha256": {
+    "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\service\\engine.py": "2e0f0a88438b4b8549cf7a541c65196a83ccfde51ce8022abffa8262e7d374bb",
+    "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\service\\task_controls.py": "74433509f813646418f5e3d4f76469611543f6f912a5bd467f20b7bb268b713a",
+    "C:\\fdz-build\\ag03-tl09-tl10-r6-agent\\conversation\\task_store.py": "9de489754d349557874e0723a004ed073b0f308abde415ed720566254f80d783",
+    "C:\\fdz-build\\ag03-tl09-tl10-r6-phone\\backend\\src\\main\\java\\com\\fandazi\\feature\\agent\\AgentHistoryService.java": "c0699106e9d264d1ac621205995582edd32ca28eb74b13eb86696c588fe945e9",
+    "C:\\fdz-build\\ag03-tl09-tl10-r6-phone\\backend\\src\\main\\java\\com\\fandazi\\feature\\agent\\AgentTaskControlService.java": "03c3d551b4a0d9864bb8e066cf0404bad21f1027f74ad0f151c577d7b3108372"
+  },
+  "supplier_billing_counter_collected": false,
+  "conclusion": "本矩阵本地控制无模型调用路径，范围路由审计0及2970真实提交命令与该路径一致；不把expected_model_calls字段或审计缺行单独冒充供应商实测计费调用数",
+  "scope": "仅本矩阵，不扩展为所有业务/后台进程模型0"
+}

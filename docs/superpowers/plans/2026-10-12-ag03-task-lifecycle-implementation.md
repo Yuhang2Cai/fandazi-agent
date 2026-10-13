@@ -39,7 +39,7 @@ TL-04已按步骤验收提交：Python91/H2 84/MySQL63、隔离compileall/packag
 | TL-07 | Android任务入口、历史及新确认展示 | 已按步骤验收提交：87/lint/双APK、八屏及受影响换号复验；清理43包 | TL-06、相关Figma确认 |
 | TL-08 | 并发、崩溃、晚响应与写入不明验收 | 已按步骤验收提交：551/46/15、原生两库/双进程/真实写入及模型故障 | TL-07 |
 | TL-09 | 真实模型/服务组合链路与留出质量 | TL09已按步骤验收并精确提交：707/58复用、31含一次完整定向复验、15故障、首次120全门槛及目录安全通过 | TL-08 |
-| TL-10 | 固定条件性能及最新APK Maestro | 未执行 | TL-09 |
+| TL-10 | 固定条件性能及最新APK Maestro | 63组/6300+630性能通过，内存显式豁免；423单测/lint/双APK及10场景八屏、实际物理断网/换号通过；原失败保留，APK清4个478017256字节，精确提交待闭合。模型账户HTTP400/Arrearage，TL11在线最终回归待恢复 | TL-09 |
 | TL-11 | 最终精确构建、回归、清理和交付 | 未执行 | TL-10 |
 
 ## 全局约束与验收方法
@@ -291,14 +291,16 @@ def test_resume_keeps_original_filters(live_harness):
 
 ## TL-10 性能和最终APK真实验收
 
+2026-10-14操作者调整：本轮显式`--allow-low-memory`豁免本地2GiB内存保留量；仍保留全程实际资源观测并披露局限。该项仅是本地测试资源前置调整，下列固定业务/性能金标和步骤通过条件均保持不变。
+
 **交付：** 固定条件性能门槛、最新产品的完整UI链路、替代APK清理。
 
 **文件：** `tests/run_task_lifecycle_performance.py`、`tests/task_control_profile_app.py`、Phone `android-app/maestro/ag03-task-lifecycle-regression.yaml`；报告`tl10-performance.json`及`tl10-ui-verification.json`。
 
-- [ ] TL-10.1：冻结同版本两个原能力场景的开/关对照，以及pause/switch/resume三个新控制场景；固定设备/源码/数据/缓存/编译/连接池/数据库持久性，登记占用与干扰，不通过关闭fsync等改变控制变量达标。
-- [ ] TL-10.2：运行`python tests/run_task_lifecycle_performance.py --concurrency 1,5,20 --batches 3 --samples 100 --warmup 10 --output tests/results/ag03-performance-r1.json`，每场景每条件900采样＋90预热：原能力2场景×2条件=3600＋360，新控制3场景=2700＋270，总计6300＋630。脚本manifest显式列出全部场景/条件，不用循环偶然次数解释分母；错误0/业务写入增量0。同能力任一场景/并发档至少两批P95退化>10%阻塞；新增控制只报绝对值。
-- [ ] TL-10.3：最终双仓产品冻结后隔离构建Android最新APK，定向修复不变的证据说明版本与复用理由；实际Maestro覆盖S01/S04/S05/S06/S07/S16/S21/S22/S24/S26，截图逐屏核对Figma，断网/重启/旧按钮/取消新建全部验证。
-- [ ] TL-10.4：核对模型/HTTP首响应与总耗时、P50/P95/P99、错误/锁等待、任务状态及业务数量；仅编译的instrumentation标未运行，未测Android帧率不称达标。
+- [x] TL-10.1：冻结同版本两个原能力场景的开/关对照，以及pause/switch/resume三个新控制场景；固定设备/源码/数据/缓存/编译/连接池/数据库持久性，登记占用与干扰，不通过关闭fsync等改变控制变量达标。
+- [x] TL-10.2：运行`python tests/run_task_lifecycle_performance.py --concurrency 1,5,20 --batches 3 --samples 100 --warmup 10 --output tests/results/ag03-performance-r1.json`，每场景每条件900采样＋90预热：原能力2场景×2条件=3600＋360，新控制3场景=2700＋270，总计6300＋630。脚本manifest显式列出全部场景/条件，不用循环偶然次数解释分母；错误0/业务写入增量0。同能力任一场景/并发档至少两批P95退化>10%阻塞；新增控制只报绝对值。
+- [x] TL-10.3：最终双仓产品冻结后隔离构建Android最新APK，定向修复不变的证据说明版本与复用理由；实际Maestro覆盖S01/S04/S05/S06/S07/S16/S21/S22/S24/S26，截图逐屏核对Figma，断网/重启/旧按钮/取消新建全部验证。
+- [x] TL-10.4：核对模型/HTTP首响应与总耗时、P50/P95/P99、错误/锁等待、任务状态及业务数量；仅编译的instrumentation标未运行，未测Android帧率不称达标。
 - [ ] TL-10.5：新APK通过后按路径/用途/版本/SHA/占用清理替代/临时APK，实际复查并记录数量、字节、磁盘前后及保留原因；完成报告/精确提交/进度回写，原性能失败不得删除。
 
 ## TL-11 最终回归、源码闭合和交付

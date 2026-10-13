@@ -1,0 +1,117 @@
+{
+  "status": "连接策略修正及原生TCP复核通过，受影响UI组合仍待实际结果",
+  "first_main_attempts": [
+    {
+      "attempt": "ui-r3",
+      "exit_code": 1,
+      "seconds": 454.04979829999866
+    },
+    {
+      "attempt": "ui-r4",
+      "exit_code": 1,
+      "seconds": 442.76175480000165
+    }
+  ],
+  "captured_io_exceptions": [
+    {
+      "code": "other_io_exception",
+      "exception_type": "Ljava/io/EOFException;",
+      "throwing_type": "Lokio/RealBufferedSource;",
+      "message_sha256": "8ceeeb5c26ed7612ac18873096523a2c430abacd6719ae60f35fae29573bc32a",
+      "message_length": 31
+    },
+    {
+      "code": "unexpected_end_of_stream",
+      "exception_type": "Ljava/io/IOException;",
+      "throwing_type": "Lokhttp3/internal/http1/Http1ExchangeCodec;",
+      "message_sha256": "cf1cf667b17f100b0f6cf53826193bd351287888bdf56d100dd3d429b0c8052f",
+      "message_length": 52
+    },
+    {
+      "code": "other_io_exception",
+      "exception_type": "Ljava/io/EOFException;",
+      "throwing_type": "Lokio/RealBufferedSource;",
+      "message_sha256": "8ceeeb5c26ed7612ac18873096523a2c430abacd6719ae60f35fae29573bc32a",
+      "message_length": 31
+    },
+    {
+      "code": "unexpected_end_of_stream",
+      "exception_type": "Ljava/io/IOException;",
+      "throwing_type": "Lokhttp3/internal/http1/Http1ExchangeCodec;",
+      "message_sha256": "cf1cf667b17f100b0f6cf53826193bd351287888bdf56d100dd3d429b0c8052f",
+      "message_length": 52
+    }
+  ],
+  "tcp_before": {
+    "rows": [
+      {
+        "port": 8130,
+        "http_status": 200,
+        "idle_seconds": 6.000373499999114,
+        "connection_state": "peer_closed",
+        "forwarded_keep_alive": "timeout=60"
+      },
+      {
+        "port": 8117,
+        "http_status": 200,
+        "idle_seconds": 6.505597200000921,
+        "connection_state": "open_no_pending_bytes",
+        "forwarded_keep_alive": null
+      }
+    ],
+    "readonly": true
+  },
+  "tcp_after": {
+    "rows": [
+      {
+        "port": 8130,
+        "http_status": 200,
+        "idle_seconds": 6.500701799999661,
+        "connection_state": "open_no_pending_bytes",
+        "forwarded_keep_alive": null
+      },
+      {
+        "port": 8117,
+        "http_status": 200,
+        "idle_seconds": 6.513180400001147,
+        "connection_state": "open_no_pending_bytes",
+        "forwarded_keep_alive": null
+      }
+    ],
+    "readonly": true
+  },
+  "red": {
+    "tests": 2,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "green": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "isolated": {
+    "tests": 17,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fix": "仅测试转发层过滤标准/Connection指定逐跳头并显式保活120秒，端到端身份/正文/生产路由不变，无写重试",
+  "apk_unchanged_sha256": "e95c47b393ad09ee99e18c9daa3c8a3ae0cadfaec74697794716f80a0faa0c11",
+  "diagnostic_boundary": "手工重建同scope本地薄指针仅用于捕获异常，不计正式恢复或UI通过；没有改服务器任务/订单，随后实际一次恢复和暂停不产生业务副作用。首次调试协议10未执行reset，以进度报告更正原计划标记。",
+  "inference_limit": "实际EOF与代理宣称60秒却6秒前关闭的失配相符；未采集逐请求TCP包，不把一次修复复验外推为外部网络永久稳定。",
+  "evidence_sha256": {
+    "ui-r3/main-r3-result.json": "24c621217d4be7bdbaefa2ccbbda239fac70ac9540ba0705821fe7eb2316c8c2",
+    "ui-r4/main-r4-result.json": "d2180fcb369d8d334dd1cb4e14aa1540224090c3447a2d927966088716967d94",
+    "ui-r4/main-before-g-native-reuse.json": "861ac1a8f37caa4495164ccfd333ac440a359fe65e65514d7a2dcd46f83a9a54",
+    "control-exception-capture-r4-v3.json": "45a5cc8da18b67173e2471e930c51b826b2a7ac7959ab13c4b3ee5376f1e711e",
+    "ui-keepalive-r4.json": "6f782781874c4d00f3cfa281f9411c7d1f47ad92728275a1fcae3442e3fe3b84",
+    "ui-keepalive-r5.json": "66ee833cefda35435e6e237a84633e1b9b5aa41ce31c2bbfd88d92e4722011cb",
+    "red-proxy-headers.xml": "0edeba5130a13e9146cc272c32597fe6bdf73ccb3ef2735ed9a21dbe3e170087",
+    "green-proxy-headers.xml": "ce3e1792e8c31a66cf488962a1b692aa2020e2fc4286635c6b28ee5d198abf29",
+    "isolated-proxy-headers.xml": "cd755f83b461d715dc51f91cfd3dece68de49971c718b1de8f42019360028775",
+    "r8-production-reuse.json": "d6feca7c12530bc61e32364b6de18d824f71afdda0d864649a0790a313afc7c1"
+  }
+}

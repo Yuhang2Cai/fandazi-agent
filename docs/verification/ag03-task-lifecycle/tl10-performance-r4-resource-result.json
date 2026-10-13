@@ -1,0 +1,81 @@
+{
+  "status": "resource_blocked",
+  "completed": false,
+  "completed_groups": 0,
+  "actual_samples": 0,
+  "actual_warmups": 0,
+  "prepared_scenario_conditions": 2,
+  "exit_code": 1,
+  "freeze_after_exit_code": 0,
+  "seconds": 77.86379809999926,
+  "resource_preflights": [
+    {
+      "stage": "prepare-before-False",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 2432458752,
+        "timestamp": 1791843817.6372454,
+        "system_cpu_percent": 9.6
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": true,
+        "minimum_available_bytes": 2432458752,
+        "required_available_bytes": 2147483648,
+        "observations": 1
+      }
+    },
+    {
+      "stage": "prepare-after-False",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 2742169600,
+        "timestamp": 1791843837.1858666,
+        "system_cpu_percent": 13.7
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": true,
+        "minimum_available_bytes": 2742169600,
+        "required_available_bytes": 2147483648,
+        "observations": 1
+      }
+    },
+    {
+      "stage": "prepare-before-True",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 2537762816,
+        "timestamp": 1791843877.2912219,
+        "system_cpu_percent": 10.4
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": true,
+        "minimum_available_bytes": 2537762816,
+        "required_available_bytes": 2147483648,
+        "observations": 1
+      }
+    },
+    {
+      "stage": "prepare-after-True",
+      "observation": {
+        "total_bytes": 16305188864,
+        "available_bytes": 1671389184,
+        "timestamp": 1791843893.2908406,
+        "system_cpu_percent": 13.6
+      },
+      "summary": {
+        "valid": true,
+        "sufficient": false,
+        "minimum_available_bytes": 1671389184,
+        "required_available_bytes": 2147483648,
+        "observations": 1
+      }
+    }
+  ],
+  "owned_service_listeners_after": [],
+  "original_r3_performance_block_resolved": false,
+  "android_build_started": false,
+  "source_freeze": "formal-r4-freeze.json"
+}

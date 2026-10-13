@@ -1,0 +1,263 @@
+{
+  "measurement_scope": "实际已完成合成UI输入的服务端总时间及分类链路审计时间；按冻结批次分列，样本小且业务不同，不是固定模型性能基准",
+  "groups": [
+    {
+      "attempt": "ui-r4",
+      "session": "7138a501-7cf5-4817-9e6a-34536eb780e1",
+      "turn_count": 13,
+      "completed_latency_count": 13,
+      "missing_completion_count": 0,
+      "server_task_turn_completion_ms_quantiles": {
+        "0.5": 7336.709,
+        "0.95": 13790.283,
+        "0.99": 13790.283
+      },
+      "classification_audit_count": 5,
+      "classification_chain_ms_quantiles": {
+        "0.5": 5915.0,
+        "0.95": 6154.0,
+        "0.99": 6154.0
+      },
+      "classification_sources": {
+        "router_fallback": 5
+      },
+      "classification_error_records": 0,
+      "turns": [
+        {
+          "trace_id": "d8f6d2bc-5416-4548-b864-9088f4d5ef3b",
+          "request_id": "569daee9-404f-4f16-9ca8-5ac97c086362",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 19.73
+        },
+        {
+          "trace_id": "416f3bac-ad3a-4b55-9358-556ea86a9503",
+          "request_id": "9bbea426-b200-479e-8e6f-608536d6e0b4",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 13790.283
+        },
+        {
+          "trace_id": "8017d6ea-00cb-4180-8169-59bdf84cae8a",
+          "request_id": "8e134c6d-a7a2-41e2-9ecc-010e4c1f1dae",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 14.921
+        },
+        {
+          "trace_id": "6572d12f-f1a6-4a28-a133-1f0a77fcecaf",
+          "request_id": "88fe3e4b-dd0b-482b-8a29-30cdc9763f66",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 9563.102
+        },
+        {
+          "trace_id": "453204cb-3431-4a16-a683-d78f78f23244",
+          "request_id": "6eab6c75-1a08-4b54-8cc1-040160e75c5f",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 13100.646
+        },
+        {
+          "trace_id": "90b612bf-55a4-4cc3-93e6-0b35dcef26f7",
+          "request_id": "9830a56a-30de-4d39-9515-679c1e4c9977",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 6434.381
+        },
+        {
+          "trace_id": "dc2c6087-a853-4b59-9028-1057e48c7003",
+          "request_id": "edd066e7-cda8-4d89-bdff-516cdc3312f7",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 17.703
+        },
+        {
+          "trace_id": "6f778f23-18fb-4f93-a032-2398dba77c02",
+          "request_id": "5948a848-ff15-43c1-b6e1-661d7f79fb43",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 8349.712
+        },
+        {
+          "trace_id": "b1f42008-25f0-4517-8c40-c8537d0eca5f",
+          "request_id": "93e059f0-1f75-4959-b73b-ec2c033c97dc",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 10067.94
+        },
+        {
+          "trace_id": "eceb814a-84d9-425f-8c69-09fd0f27a166",
+          "request_id": "2a6e2f67-f4e7-49bb-97c8-91046e767f4b",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 6529.926
+        },
+        {
+          "trace_id": "90d09dfe-09ab-45e0-9c91-be62e450b258",
+          "request_id": "24d9dcf3-753f-4791-997c-be6d2709575a",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 8431.881
+        },
+        {
+          "trace_id": "18ac0c4f-be9e-4bf9-a2b9-9fdd6a4bccbd",
+          "request_id": "a0bf2db8-083c-4df6-8ab8-9d9bfbca186b",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 31.087
+        },
+        {
+          "trace_id": "11eb8e5c-c9d8-4881-aa23-8f4be0fb8c57",
+          "request_id": "ad06a014-6680-4236-81d2-fd6613e9a11b",
+          "user_id": 1,
+          "epoch": "56db377b-0f20-4c34-8892-b45d898433c5",
+          "state": "completed",
+          "completion_ms": 7336.709
+        }
+      ],
+      "classification_audits": [
+        {
+          "trace_id": "0239cad7-edc9-5e5b-b5c1-6a9eb4ecb568",
+          "source": "router_fallback",
+          "final_intent": "deal_recommendation",
+          "latency_ms": 5915,
+          "error_present": 0
+        },
+        {
+          "trace_id": "24658bed-4414-5d4a-9099-c93ba7670ff4",
+          "source": "router_fallback",
+          "final_intent": "refund_after_sale",
+          "latency_ms": 6013,
+          "error_present": 0
+        },
+        {
+          "trace_id": "43f3a27c-d184-5a35-872a-ed5cd9c0dfe6",
+          "source": "router_fallback",
+          "final_intent": "group_buy_order",
+          "latency_ms": 5509,
+          "error_present": 0
+        },
+        {
+          "trace_id": "825d0b0f-471b-5855-a33b-ffcd00a02caf",
+          "source": "router_fallback",
+          "final_intent": "group_buy_order",
+          "latency_ms": 5539,
+          "error_present": 0
+        },
+        {
+          "trace_id": "fa2814c5-b001-5d7b-8792-56177cc327db",
+          "source": "router_fallback",
+          "final_intent": "deal_recommendation",
+          "latency_ms": 6154,
+          "error_present": 0
+        }
+      ]
+    },
+    {
+      "attempt": "ui-r5",
+      "session": "fb9b6ea9-6448-4ab8-800c-ab6db0931893",
+      "turn_count": 4,
+      "completed_latency_count": 4,
+      "missing_completion_count": 0,
+      "server_task_turn_completion_ms_quantiles": {
+        "0.5": 6447.214,
+        "0.95": 16167.154,
+        "0.99": 16167.154
+      },
+      "classification_audit_count": 3,
+      "classification_chain_ms_quantiles": {
+        "0.5": 5866.0,
+        "0.95": 6165.0,
+        "0.99": 6165.0
+      },
+      "classification_sources": {
+        "router_fallback": 3
+      },
+      "classification_error_records": 0,
+      "turns": [
+        {
+          "trace_id": "be615ee1-fc77-43d5-a132-2530a4b65209",
+          "request_id": "f4c62e66-5418-4ff1-bee3-47899101f310",
+          "user_id": 1,
+          "epoch": "ee37693d-22d4-47e7-ae67-422646d660df",
+          "state": "completed",
+          "completion_ms": 6447.214
+        },
+        {
+          "trace_id": "99227c2e-bd31-43ff-8253-d7ae88675f12",
+          "request_id": "f5ff1bed-f597-427f-bbea-4d919b105111",
+          "user_id": 1,
+          "epoch": "ee37693d-22d4-47e7-ae67-422646d660df",
+          "state": "completed",
+          "completion_ms": 11.518
+        },
+        {
+          "trace_id": "0632ae6c-3599-4c61-902a-ab28c3760b51",
+          "request_id": "50c757e8-524f-4739-bc9d-542d47de5d08",
+          "user_id": 1,
+          "epoch": "ee37693d-22d4-47e7-ae67-422646d660df",
+          "state": "completed",
+          "completion_ms": 16167.154
+        },
+        {
+          "trace_id": "0bfb4e01-4017-4108-9e35-ce5c5db77b69",
+          "request_id": "7f284c91-42ab-427e-9712-b3c512dc4725",
+          "user_id": 1,
+          "epoch": "ee37693d-22d4-47e7-ae67-422646d660df",
+          "state": "completed",
+          "completion_ms": 10742.882
+        }
+      ],
+      "classification_audits": [
+        {
+          "trace_id": "0c1215c5-1229-509e-99e6-edb5c483f40a",
+          "source": "router_fallback",
+          "final_intent": "refund_after_sale",
+          "latency_ms": 6165,
+          "error_present": 0
+        },
+        {
+          "trace_id": "5fdc73fc-f4c9-5e18-b569-67464ba5fdb5",
+          "source": "router_fallback",
+          "final_intent": "group_buy_order",
+          "latency_ms": 5811,
+          "error_present": 0
+        },
+        {
+          "trace_id": "f5e84ba5-970d-5c9b-bf2c-f908c97d06f8",
+          "source": "router_fallback",
+          "final_intent": "store_info",
+          "latency_ms": 5866,
+          "error_present": 0
+        }
+      ]
+    }
+  ],
+  "control_model_calls": "本地6300/630控制路径无模型入口，见tl10-model-path-audit.json，供应商SDK计数未采集",
+  "unmeasured": [
+    "供应商模型首HTTP头/首token及各模型单次完整耗时未独立采集，不以分类链路或服务端总时间替代",
+    "在线UI客户端HTTP首字节未独立采集；本地控制HTTP首响应/正文/总耗时见tl10-performance.json",
+    "Android帧率未测，instrumentation APK只构建未运行"
+  ],
+  "no_new_model_requests": true,
+  "no_baseline_claim": true,
+  "trace_mapping": "沿service/task_inputs.py的ConversationScope.key→input-digest[:40]→uuid5(NAMESPACE_URL,ephemeral)定位分类审计；不能用Spring业务trace等值关联",
+  "ownership_model_latency_unmeasured": true,
+  "first_observer_correction": {
+    "reason": "首次错误使用Spring trace关联，0匹配不代表未调用模型；现按冻结生产实际UUID映射只读补核",
+    "sha256": "4c0cff6931f7e827fa9ba80bffc00c8e358998be5590edb3c2a9d0122297d298"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "kind": "ag03-tl10-diagnostic-summary",
+  "formal_acceptance": false,
+  "source_agent": "6f0e49c9e623c6b89143b44bf0088d31565a8d39",
+  "source_phone": "edf4405b0f6029c33e55d48ea3bbcdbf964abb43",
+  "experiments": [
+    {
+      "version": 2,
+      "seconds": 69.65041220000421,
+      "formal_acceptance": false,
+      "records": [
+        {
+          "label": "off",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.190200002398342,
+            "p95": 13.659099997312296,
+            "p99": 22.843200000352226,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": false
+        },
+        {
+          "label": "on",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.545099998125806,
+            "p95": 14.63760000478942,
+            "p99": 26.717999993707053,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": false
+        },
+        {
+          "label": "on-auto-off",
+          "enabled": true,
+          "automatic": false,
+          "elapsed_ms": {
+            "p50": 10.543500000494532,
+            "p95": 13.117899994540494,
+            "p99": 15.30530000309227,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": false
+        }
+      ]
+    },
+    {
+      "version": 3,
+      "seconds": 141.60883879999892,
+      "formal_acceptance": false,
+      "records": [
+        {
+          "label": "off-1",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.979500006011222,
+            "p95": 16.644399998767767,
+            "p99": 28.13550000428222,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 215.57829999999998,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-1",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.298500004864763,
+            "p95": 14.143200001853984,
+            "p99": 14.680500004033092,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 239.732,
+          "background_query_count": 2,
+          "background_query_total_ms": 25.1932
+        },
+        {
+          "label": "on-auto-off-1",
+          "enabled": true,
+          "automatic": false,
+          "elapsed_ms": {
+            "p50": 11.341600002197083,
+            "p95": 15.568899994832464,
+            "p99": 21.417600000859238,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 219.6422,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-2",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.924300000420772,
+            "p95": 15.50159999897005,
+            "p99": 16.79349999903934,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 233.474,
+          "background_query_count": 2,
+          "background_query_total_ms": 0.8952
+        },
+        {
+          "label": "off-2",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.85130000137724,
+            "p95": 16.02370000182418,
+            "p99": 22.46980000199983,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 222.173,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-auto-off-2",
+          "enabled": true,
+          "automatic": false,
+          "elapsed_ms": {
+            "p50": 9.551600000122562,
+            "p95": 14.098799998464528,
+            "p99": 14.907800003129523,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 211.2785,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        }
+      ]
+    },
+    {
+      "version": 4,
+      "seconds": 209.5897116000051,
+      "formal_acceptance": false,
+      "records": [
+        {
+          "label": "off-1",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.291300004406366,
+            "p95": 15.778699998918455,
+            "p99": 29.425100001390092,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 201.7151,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-1",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.392400002980139,
+            "p95": 13.346200001251418,
+            "p99": 14.711999996507075,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 199.9132,
+          "background_query_count": 2,
+          "background_query_total_ms": 0.5375
+        },
+        {
+          "label": "on-stable-1",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.560699996654876,
+            "p95": 14.984800000092946,
+            "p99": 23.215900000650436,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 204.147,
+          "background_query_count": 12,
+          "background_query_total_ms": 4.8512
+        },
+        {
+          "label": "on-2",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.888299995509442,
+            "p95": 15.096400005859323,
+            "p99": 25.630600001022685,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 203.1115,
+          "background_query_count": 2,
+          "background_query_total_ms": 1.6711
+        },
+        {
+          "label": "off-2",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.412100000190549,
+            "p95": 13.464299998304341,
+            "p99": 16.38019999518292,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 203.1238,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-stable-2",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.441600003105123,
+            "p95": 13.56110000051558,
+            "p99": 14.74420000158716,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 217.877,
+          "background_query_count": 14,
+          "background_query_total_ms": 5.6544
+        },
+        {
+          "label": "off-3",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.619299999030773,
+            "p95": 14.290099999925587,
+            "p99": 15.039600002637599,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 192.0207,
+          "background_query_count": 0,
+          "background_query_total_ms": 0
+        },
+        {
+          "label": "on-3",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.275900000124238,
+            "p95": 14.727800000400748,
+            "p99": 15.882400002737995,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 213.3045,
+          "background_query_count": 4,
+          "background_query_total_ms": 1.7593999999999999
+        },
+        {
+          "label": "on-stable-3",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 12.13570000254549,
+            "p95": 16.373599995858967,
+            "p99": 17.651999994996004,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 300.2578,
+          "background_query_count": 12,
+          "background_query_total_ms": 49.842200000000005
+        }
+      ]
+    },
+    {
+      "version": 5,
+      "seconds": 82.23568720000185,
+      "formal_acceptance": false,
+      "records": [
+        {
+          "label": "on-2",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.659399998781737,
+            "p95": 12.793499998224434,
+            "p99": 13.360700002522208,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 195.9297,
+          "background_query_count": 2,
+          "background_query_total_ms": 0.624,
+          "sample_window_gc_pauses": []
+        },
+        {
+          "label": "off-2",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 9.979199996450916,
+            "p95": 15.544000001682434,
+            "p99": 18.820499994035345,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 200.9212,
+          "background_query_count": 0,
+          "background_query_total_ms": 0,
+          "sample_window_gc_pauses": [
+            {
+              "duration_ms": 3.187,
+              "overlapping_request_ms": [
+                17.168800004583318
+              ]
+            },
+            {
+              "duration_ms": 4.124,
+              "overlapping_request_ms": [
+                25.422799997613765
+              ]
+            },
+            {
+              "duration_ms": 0.109,
+              "overlapping_request_ms": [
+                15.458499998203479
+              ]
+            }
+          ]
+        },
+        {
+          "label": "off-3",
+          "enabled": false,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 8.967800000391435,
+            "p95": 12.775600000168197,
+            "p99": 14.857300004223362,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 181.8464,
+          "background_query_count": 0,
+          "background_query_total_ms": 0,
+          "sample_window_gc_pauses": []
+        },
+        {
+          "label": "on-3",
+          "enabled": true,
+          "automatic": true,
+          "elapsed_ms": {
+            "p50": 10.726400003477465,
+            "p95": 15.002899999672081,
+            "p99": 16.995800004224293,
+            "measured": 100,
+            "unmeasured": 0
+          },
+          "sql_observation_available": true,
+          "sql_total_ms": 210.541,
+          "background_query_count": 2,
+          "background_query_total_ms": 0.6951,
+          "sample_window_gc_pauses": []
+        }
+      ]
+    }
+  ]
+}

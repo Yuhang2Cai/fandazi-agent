@@ -1,0 +1,98 @@
+{
+  "source_phone_tree": "6b1487ddf1d61b76da172789130769a7e0aab8fd",
+  "new_app_sha256": "e95c47b393ad09ee99e18c9daa3c8a3ae0cadfaec74697794716f80a0faa0c11",
+  "latest_ui_passed": true,
+  "deleted_count": 4,
+  "deleted_bytes": 478017256,
+  "deleted": [
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "bytes": 554067,
+      "sha256": "18084c0a44e01a58996bf888e1d250992ec91c64ad5b866a22d56c51978a0ada",
+      "package": "com.fandazi.app.test",
+      "version_code": "",
+      "version_name": "",
+      "purpose": "AG03 debug配套测试包",
+      "retained": false,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl07-r25-snapshot"
+    },
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl07-r25-snapshot\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "bytes": 238454559,
+      "sha256": "576d4807c81204a08a16177e7a51bc5350a236fcdbf63f16f7e537a37d79b1d0",
+      "package": "com.fandazi.app",
+      "version_code": "1",
+      "version_name": "1.0",
+      "purpose": "AG03 debug应用包",
+      "retained": false,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-phone-tl07-r25-snapshot"
+    },
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r6-phone\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "bytes": 554071,
+      "sha256": "5f5e16106971bdb78ec597c1511727eeee96a35894919df48632c57b45e8a037",
+      "package": "com.fandazi.app.test",
+      "version_code": "",
+      "version_name": "",
+      "purpose": "AG03 debug配套测试包",
+      "retained": false,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r6-phone"
+    },
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r6-phone\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "bytes": 238454559,
+      "sha256": "b3cb1cb178757b803776f36d7e6685092c2ec061c2c92737c7f41059057cd4b1",
+      "package": "com.fandazi.app",
+      "version_code": "1",
+      "version_name": "1.0",
+      "purpose": "AG03 debug应用包",
+      "retained": false,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r6-phone"
+    }
+  ],
+  "retained": [
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "bytes": 554071,
+      "sha256": "5f5e16106971bdb78ec597c1511727eeee96a35894919df48632c57b45e8a037",
+      "package": "com.fandazi.app.test",
+      "version_code": "",
+      "version_name": "",
+      "purpose": "AG03 debug配套测试包",
+      "retained": true,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone"
+    },
+    {
+      "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "bytes": 238454559,
+      "sha256": "e95c47b393ad09ee99e18c9daa3c8a3ae0cadfaec74697794716f80a0faa0c11",
+      "package": "com.fandazi.app",
+      "version_code": "1",
+      "version_name": "1.0",
+      "purpose": "AG03 debug应用包",
+      "retained": true,
+      "owned_root": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone"
+    }
+  ],
+  "blocked_owned": [],
+  "free_bytes_before": {
+    "C:/": 50140192768,
+    "D:/": 30039068672
+  },
+  "free_bytes_after": {
+    "C:/": 50140192768,
+    "D:/": 30517096448
+  },
+  "owned_remaining_after": [
+    "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+    "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk"
+  ],
+  "temporary_unassigned_count": 240,
+  "temporary_unassigned_bytes": 12817276256,
+  "temporary_retained_reason": "没有本任务创建或使用的归属证据，未删除其它任务可能使用的临时包；本任务安装核验拉取副本已在安装阶段删除",
+  "scan_error_count": 144,
+  "scan_error_reason": "权限不足等无法盘点，未操作这些路径",
+  "earlier_installation_temp_copy": "设备base.apk核SHA副本已另行删除，彼时磁盘前后未测，不并入本次精确删除数量/空间数值",
+  "scope": "本次四个已替代AG03 debug源包及配套测试包；保留源码/未提交改动/资产/配置/日志/截图/报告；未终止其它任务",
+  "first_inventory_error": "aapt2配套测试包合法版本号为空，首次过严解析失败且未删除；核原输出后允许空版本，仅该包类型，完整SHA仍强制校验"
+}

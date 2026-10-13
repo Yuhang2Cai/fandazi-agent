@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "source_identity": {
+    "agent": {
+      "non_document_objects_verified": 448,
+      "drift": [],
+      "candidate": "fe92a5f21c2e5d6d19fbadff0999ef05210bbced",
+      "tree": "b6e56de62d160f37d8a07be7546d9339de848b36",
+      "incremental_files": [
+        "docs/experiments/intent-routing-experiments.md",
+        "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+        "docs/verification/ag03-task-lifecycle/2026-10-13-tl-10-progress.md",
+        "docs/verification/ag03-task-lifecycle/2026-10-14-tl-10-acceptance.md",
+        "docs/verification/ag03-task-lifecycle/tl10-apk-cleanup.json",
+        "docs/verification/ag03-task-lifecycle/tl10-model-path-audit.json",
+        "docs/verification/ag03-task-lifecycle/tl10-online-path-latency.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-diagnostic-summary.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r3-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r4-resource-result.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r5-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r6-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance.json",
+        "docs/verification/ag03-task-lifecycle/tl10-precision-source-check.json",
+        "docs/verification/ag03-task-lifecycle/tl10-resource-release.json",
+        "docs/verification/ag03-task-lifecycle/tl10-ui-transport-diagnostic.json",
+        "docs/verification/ag03-task-lifecycle/tl10-ui-verification.json",
+        "tests/run_task_lifecycle_performance.py",
+        "tests/task_control_profile_app.py",
+        "tests/task_ui_proxy_headers.py",
+        "tests/test_task_lifecycle_performance.py",
+        "tests/test_task_ui_proxy_headers.py"
+      ]
+    },
+    "phone": {
+      "non_document_objects_verified": 1178,
+      "drift": [],
+      "candidate": "509cf4a7243be8fdd35055de93e02b9a53449e53",
+      "tree": "6b1487ddf1d61b76da172789130769a7e0aab8fd",
+      "incremental_files": [
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentTaskSession.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentTaskSessionTest.kt",
+        "android-app/maestro/ag03-task-lifecycle-regression.yaml",
+        "android-app/maestro/flows/ag03-pause-before-restart.yaml",
+        "android-app/maestro/flows/ag03-resume-after-restart.yaml",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
+      ]
+    }
+  },
+  "stable_steps_verified": 60,
+  "sensitive_files_checked": 28,
+  "sensitive_hits": [],
+  "reuse_reason": "所有非文档对象匹配验收快照，Phone423/lint/双APK与Agent17/编译及实际UI可限定复用；文档更新不改变产品或验收金标"
+}

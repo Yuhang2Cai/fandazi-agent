@@ -1,0 +1,330 @@
+{
+  "passed": true,
+  "scope": "仅TL10必需最新APK UI验收；全项目最终回归及master合入另行记录",
+  "acceptance_mode": "同一主Agent按步骤验收",
+  "source": {
+    "agent": {
+      "source": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "head": "197795e04b6193892931217b07b561f0df56c2da",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "tree": "b6e56de62d160f37d8a07be7546d9339de848b36",
+      "candidate_commit": "fe92a5f21c2e5d6d19fbadff0999ef05210bbced",
+      "target": "C:\\fdz-build\\ag03-tl09-tl10-r8-agent",
+      "incremental_files": [
+        "docs/experiments/intent-routing-experiments.md",
+        "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+        "docs/verification/ag03-task-lifecycle/2026-10-13-tl-10-progress.md",
+        "docs/verification/ag03-task-lifecycle/tl10-model-path-audit.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-diagnostic-summary.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r3-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r4-resource-result.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r5-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance-r6-progress.json",
+        "docs/verification/ag03-task-lifecycle/tl10-performance.json",
+        "tests/run_task_lifecycle_performance.py",
+        "tests/task_control_profile_app.py",
+        "tests/task_ui_proxy_headers.py",
+        "tests/test_task_lifecycle_performance.py",
+        "tests/test_task_ui_proxy_headers.py"
+      ]
+    },
+    "phone": {
+      "source": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "head": "bcd28772d007232a5293b4c0901bb2d1c98ef563",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "tree": "6b1487ddf1d61b76da172789130769a7e0aab8fd",
+      "candidate_commit": "509cf4a7243be8fdd35055de93e02b9a53449e53",
+      "target": "C:\\fdz-build\\ag03-tl09-tl10-r7-phone",
+      "incremental_files": [
+        "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentTaskSession.kt",
+        "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentTaskSessionTest.kt",
+        "android-app/maestro/ag03-task-lifecycle-regression.yaml",
+        "android-app/maestro/flows/ag03-pause-before-restart.yaml",
+        "android-app/maestro/flows/ag03-resume-after-restart.yaml",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
+      ]
+    }
+  },
+  "apks": [
+    {
+      "path": "C:\\fdz-build\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "sha256": "e95c47b393ad09ee99e18c9daa3c8a3ae0cadfaec74697794716f80a0faa0c11",
+      "bytes": 238454559
+    },
+    {
+      "path": "C:\\fdz-build\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+      "sha256": "5f5e16106971bdb78ec597c1511727eeee96a35894919df48632c57b45e8a037",
+      "bytes": 554071
+    }
+  ],
+  "android_unit_tests": {
+    "tests": 423,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "android_build_seconds": 210.70332729999973,
+  "fixed_device": "Context_CC04_API36_20261010 / emulator-5560 / SDK36.1 / 自有ADB5038；未碰共享5037",
+  "figma_url": "https://www.figma.com/design/FxsWKGs10z7BL1MhFAOqFN?node-id=237-3",
+  "figma_gold_sha256": "ee40659790e91fae8793d086a3eaa923899731ef671abc91e377f24e1b1bf754",
+  "figma_screens": {
+    "A": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-affected-recovery-r5\\2026-10-14_042204\\ag03-affected-recovery-r5\\takeScreenshot\\ag03-a-current-task.png",
+      "sha256": "acdaf992ca6c8a5d0d1955d073ef39bc019d710a569bc12bfe60a84bcef6af84"
+    },
+    "B": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r4\\maestro-main-r4\\2026-10-14_035728\\ag03-task-lifecycle\\takeScreenshot\\ag03-b-paused-tasks.png",
+      "sha256": "81bba04468451fad2886d010c2c6f33b81158377d7c1e5c13fcec9116e5e43a7"
+    },
+    "C": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-pending-r24\\2026-10-14_042855\\ag03-pending-r24\\takeScreenshot\\ag03-c-pending.png",
+      "sha256": "40bcb54f19b560d3c706e8c7fabfea1c784ffb64e484d373b62b1f104c27f4f8"
+    },
+    "D": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-pending-r24\\2026-10-14_042855\\ag03-pending-r24\\takeScreenshot\\ag03-d-recheck-still-uncertain.png",
+      "sha256": "effd02c5dccb1394b5870c2ff84a1f6a172959815eecf6e0cc57f8372175f952"
+    },
+    "E": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-affected-recovery-r5\\2026-10-14_042204\\ag03-affected-recovery-r5\\takeScreenshot\\ag03-e-historical-confirmation.png",
+      "sha256": "edc6bf49c593669d1dc1cb0ad4fcc39b77daaa66d1a068e1374a1bb6d6d40f75"
+    },
+    "F": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r4\\maestro-main-r4\\2026-10-14_035728\\ag03-task-lifecycle\\takeScreenshot\\ag03-f-fresh-confirmation.png",
+      "sha256": "4ad7d2dacb24c23c87c6c6bdb6bcf2236db88be90956852105959c8e5b2d4340"
+    },
+    "G": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-s04-before\\2026-10-14_042646\\ag03-pause-before-restart\\takeScreenshot\\ag03-s04-paused-before-services-restart.png",
+      "sha256": "777ceee72e6b6db9a21a5a60b861b100063404852fa63c289e76b09b554b59cd"
+    },
+    "H": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\maestro-affected-recovery-r5\\2026-10-14_042204\\ag03-affected-recovery-r5\\takeScreenshot\\ag03-h-return-to-stop.png",
+      "sha256": "6998835f15abd42f6bd428c80319272840bf5b12f00e4985204d75c6d40d7d20"
+    }
+  },
+  "figma_review": {
+    "reviewed_by": "同一主Agent逐屏实际查看",
+    "functional_or_persistent_structure_blockers": 0,
+    "pixel_identical_claim": false,
+    "observations": [
+      "业务对象/标题/数量取真实合成后端数据，金标中的退款示例不作为伪造业务数据",
+      "F与部分聊天内容因滚动截取上部，确认操作/字段与后台原生结果一致",
+      "首张G/D和联网恢复图存在过渡帧输入区截取不完整；同APK稳定G、只读重查后D及actual-offline-reconnected-stable.png均完整，未重现持续布局或点击缺失，原图保留；不据此宣称帧率达标",
+      "B/F复用ui-r4同一e95应用包，所有Android源码/布局/依赖未变；修正仅测试HTTP逐跳头和保活，不改响应正文或界面逻辑"
+    ]
+  },
+  "scenario_matrix": {
+    "S01": {
+      "passed": true,
+      "evidence": [
+        "ui-r4/main-before-g-native-reuse.json"
+      ]
+    },
+    "S04": {
+      "passed": true,
+      "evidence": [
+        "ui-r5/s04-native-result.json"
+      ]
+    },
+    "S05": {
+      "passed": true,
+      "evidence": [
+        "ui-r4/main-before-g-native-reuse.json"
+      ]
+    },
+    "S06": {
+      "passed": true,
+      "evidence": [
+        "ui-r4/s06-native-result.json"
+      ]
+    },
+    "S07": {
+      "passed": true,
+      "evidence": [
+        "ui-r5/affected-recovery-native-result.json"
+      ]
+    },
+    "S16": {
+      "passed": true,
+      "evidence": [
+        "ui-r5/affected-recovery-native-result.json",
+        "ui-r5/pending-r24-result.json",
+        "ui-r5/account-switch-r25-result.json",
+        "ui-r5/actual-offline-existing-native-result.json"
+      ]
+    },
+    "S21": {
+      "passed": true,
+      "evidence": [
+        "ui-r4/main-before-g-native-reuse.json"
+      ]
+    },
+    "S22": {
+      "passed": true,
+      "evidence": [
+        "ui-r4/main-before-g-native-reuse.json"
+      ]
+    },
+    "S24": {
+      "passed": true,
+      "evidence": [
+        "ui-r5/s24-r24-result.json"
+      ]
+    },
+    "S26": {
+      "passed": true,
+      "evidence": [
+        "ui-r5/affected-recovery-native-result.json"
+      ]
+    }
+  },
+  "cli_segments": {
+    "affected": {
+      "exit_code": 0,
+      "seconds": 217.83361189999778,
+      "flow": "C:/Users/caid0/.codex/worktrees/ag03-task-lifecycle/-Demo-master/.runtime/ag03-task-lifecycle/tl10/ui-r5/ag03-affected-recovery-r5.yaml",
+      "flow_sha256": "5114537298ecc29590856ea7d68110a011fb2f2f106a8b6cbf05be4a7d4ca3f6",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 5
+    },
+    "s04_before": {
+      "exit_code": 0,
+      "seconds": 16.066396900001564,
+      "flow": "C:\\fdz-build\\ag03-tl09-tl10-r7-phone\\android-app\\maestro\\flows\\ag03-pause-before-restart.yaml",
+      "flow_sha256": "2c404911308979d02a05fd45105cf9d1d444c56f76ebb88acc99657e40fb806c",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 1
+    },
+    "s04_after": {
+      "exit_code": 0,
+      "seconds": 29.862058500002604,
+      "flow": "C:\\fdz-build\\ag03-tl09-tl10-r7-phone\\android-app\\maestro\\flows\\ag03-resume-after-restart.yaml",
+      "flow_sha256": "2c6c8f069e6bb3f0d5c0d733140d54d766ba7b5363cd90ccd7c24a43ecdd8a22",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 2
+    },
+    "s06_before": {
+      "exit_code": 0,
+      "seconds": 93.93370490000234,
+      "flow": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r4\\ag03-s06-before.yaml",
+      "flow_sha256": "9fccc490fc74102e7bcaee5497f0fc7ebdb811578d2d2b44fd3de098ecf2e322",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 1
+    },
+    "s06_after": {
+      "exit_code": 0,
+      "seconds": 68.85373919999984,
+      "flow": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r4\\ag03-s06-after.yaml",
+      "flow_sha256": "fbdfc41e216328b995eab8dacc663ed5119122bdfebf40ae12058ebb7c80b2c7",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 3
+    },
+    "offline_before": {
+      "exit_code": 0,
+      "seconds": 12.75531200000114,
+      "flow": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\ag03-offline-existing-before.yaml",
+      "flow_sha256": "b44daf3631938ccec9b595ae298a4a53ddfc5e3faab6de70f9698fec40fabed9",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 1
+    },
+    "offline_retry": {
+      "exit_code": 0,
+      "seconds": 27.558324699999503,
+      "flow": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\ag03-offline-retry.yaml",
+      "flow_sha256": "2b4e7ebbce7c06fe77ce653ab9aec4b9b86b57cae7e59cfb90cf349b960a4e85",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 1
+    },
+    "offline_reconnect": {
+      "exit_code": 0,
+      "seconds": 17.24268249999659,
+      "flow": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\ag03-offline-existing-reconnect.yaml",
+      "flow_sha256": "71c4c354d737f1b7bab6be353dda1b7596ad434cd077f99226c6569f8c95880e",
+      "source_coverage": "仅实际CLI步骤，仍须截图及原生状态核对",
+      "screenshot_count": 1
+    }
+  },
+  "supplement_cli": {
+    "s24": {
+      "exit_code": 0,
+      "elapsed_seconds": 14.89
+    },
+    "pending": {
+      "exit_code": 0,
+      "elapsed_seconds": 51.93
+    },
+    "account": {
+      "exit_code": 0,
+      "elapsed_seconds": 192.54
+    }
+  },
+  "native_summary": {
+    "r4_unique_new_order_quantity": 2,
+    "r4_unique_new_order_total": "176.00",
+    "r4_new_orders": 1,
+    "r4_paid": false,
+    "r5_affected_new_orders": 0,
+    "refund_or_complaint_changes": 0,
+    "same_original_refund_task_run_voucher": true,
+    "store_lookup_completed_and_returned": true,
+    "cancelled_history_visible_and_not_resumable": true,
+    "old_terminal_resume_http_status": 409,
+    "unknown_control_client_post_once": true,
+    "internal_original_command_dispatch_count": 6,
+    "internal_dispatch_scope": "服务端同一原命令有限核查/重试，不是客户端新发控制或业务；冷恢复/换号没有新增原命令或工具",
+    "actual_wifi_and_mobile_data_disabled": true,
+    "actual_default_network_absent": true,
+    "offline_new_inputs_tools_business": 0,
+    "original_radios_restored": true
+  },
+  "evidence_reuse": "只复用ui-r4主流程G之前真实通过且原生核对的S01/S05/S21/S22和B/F展示；原完整main-r3/main-r4仍失败。G/S26/cold在修正转发的新scope完整组合217.8336119秒实际通过，S06同源码同包162.7874441秒两段通过；调试手工reset不计正式证据。",
+  "historical_failures_preserved": [
+    "ui-r1夹具污染",
+    "ui-r2取消终态历史缺失及修复红/绿测试",
+    "ui-r3主流程未知控制及S06模型ConnectError",
+    "ui-r4主流程G EOF、定点诊断协议错误及首次失败",
+    "ui-r5首次离线模型前置211.1843806秒失败；随后HTTP400/Arrearage确认，未改变无线开关；另用已有真实澄清历史完成原S16只读金标"
+  ],
+  "limitations": [
+    "instrumentation APK仅构建未运行",
+    "Android帧率未测",
+    "在线供应商首响应/首token及单次模型完整耗时未单独采集；本地控制首响应/正文/总耗时为实际6300/630样本，在线小样本服务端总时间单列tl10-online-path-latency.json",
+    "最后模型账户HTTP400/Arrearage，TL11真实模型全量回归待恢复额度"
+  ],
+  "freeze_final": {
+    "args": [
+      "C:/Users/caid0/anaconda3/python.exe",
+      "-X",
+      "utf8",
+      "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl10\\ui-r5\\freeze_offline_existing.py",
+      "verify"
+    ],
+    "exit_code": 0,
+    "seconds": 1.1593181999996887,
+    "stdout_sha256": "a654bdda54ef375fcb7d2607496274b0c5a01d6bd5bb55d1ed3654a636f154fe"
+  },
+  "evidence_sha256": {
+    "android-final-r2/build-result.json": "7ae2f289b88caae72a708a61adcc1b9ab49cc251a5d64182d42e8858d4d3bca2",
+    "device-r2/installed-base-r2-result.json": "c1c367da0a66f68438e4567744d5f852cd353c8564a7e09f4fc4f1d85b39fd4e",
+    "model-health-ui-offline-r1.json": "d82f3d1f45949ea7df7fcb7d180f522a1d2796e3a33efad618a3eba5f178712d",
+    "r8-production-reuse.json": "d6feca7c12530bc61e32364b6de18d824f71afdda0d864649a0790a313afc7c1",
+    "ui-r4/main-before-g-native-reuse.json": "861ac1a8f37caa4495164ccfd333ac440a359fe65e65514d7a2dcd46f83a9a54",
+    "ui-r4/s06-after-result.json": "b91ef51fbad8d5177ee7c36dabbca7a413293f4a51b4d4b6330ab9cd7318cadb",
+    "ui-r4/s06-before-result.json": "9d6731dcd4388f6c3c482fe41068f644e393ad0787291deb6725a2e62e010f15",
+    "ui-r4/s06-native-result.json": "dc077d9c6f0306c944b8ab3eeafd2c62fa8c137b3ea5b91285a8df8798b3140d",
+    "ui-r5/account-switch-r25-result.json": "20bbcf631a3c72ac3eb787e7ac9e62cb4e6cd823a29c6ef4dab40bda96f5eebc",
+    "ui-r5/actual-offline-existing-native-result.json": "075d093a865748ffe7fed12ca0beb4e988366f1e9ba1ec72fb45a4d188acfe4d",
+    "ui-r5/affected-recovery-native-result.json": "d13d7b694ed15928ab6f27d271ea3e5c3754f9bf282c0e196883bb3f5a50e474",
+    "ui-r5/affected-recovery-r5-result.json": "aabf27bccdf4393e53af09801d43319aa4997ff55981302ea960e64c64130bca",
+    "ui-r5/offline-existing-before-result.json": "6393d372a2cad96c964915848832e7ad9b2b97deae47dd242715fa6cde99dbe5",
+    "ui-r5/offline-existing-reconnect-result.json": "9006c8cb2557fb8a5645fdda0552d5c4192c65b5a0b88ab69583015adc74a940",
+    "ui-r5/offline-existing-retry-result.json": "b62b247094b8c721a93e28c1b18fe13a82b3d5d69dea31752eec1ba4320a70bc",
+    "ui-r5/pending-r24-result.json": "cb0e60563d0edec60776732101661a47f6c318084ad1d72f897fe64089597e6f",
+    "ui-r5/s04-after-result.json": "4a48cd5a8c5d93d78849f298c83e02b9ec147a1c6ba2636d2109d0db895686da",
+    "ui-r5/s04-before-result.json": "6575f6fda89206fe3d74776ee1053546744a7fe973d754049fbc37247f6efd86",
+    "ui-r5/s04-native-result.json": "8e21e52ea9e977717c16fba4a0b0f667f732313694534af71df0931fd747042b",
+    "ui-r5/s24-r24-result.json": "c3175694d080b6fe71dd18c197defba89c027f023682791eea7696ede290c3c2",
+    "ui-r5/ui-final-freeze-result.json": "765514110b1f19a48f8feb149b20485a6cadcb396c36e9b8eae688464989be47",
+    "ui-r5/ui-freeze-offline-r2.json": "4daad419fe58984efb4ee3ba6cde5ad8875ca2206d5df2cfe66718f0fd2ae3dd",
+    "ui-r5/ui-freeze-r5.json": "63a87cac242aa6c3e3acab077020fa5a6a9663a7adedd238adaaf07cbf578897"
+  }
+}
