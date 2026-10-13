@@ -1,0 +1,49 @@
+{
+  "phone": {
+    "commit": "68466a03f24da9d4cddbb46f1a0f0907ef3997c2",
+    "tree": "6b1487ddf1d61b76da172789130769a7e0aab8fd",
+    "files": [
+      "android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentTaskSession.kt",
+      "android-app/app/src/test/java/com/fandazi/app/feature/agent/AgentTaskSessionTest.kt",
+      "android-app/maestro/ag03-task-lifecycle-regression.yaml",
+      "android-app/maestro/flows/ag03-pause-before-restart.yaml",
+      "android-app/maestro/flows/ag03-resume-after-restart.yaml",
+      "backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
+    ],
+    "tested_candidate": "509cf4a7243be8fdd35055de93e02b9a53449e53",
+    "tested_non_document_objects_identical": true,
+    "master_unchanged": true
+  },
+  "agent": {
+    "commit": "4c69725da59bad47123e69bbfbd989947315965f",
+    "tree": "4210fc9b001b47b3dcf413b267914e78da85b6da",
+    "files": [
+      "docs/experiments/intent-routing-experiments.md",
+      "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+      "docs/verification/ag03-task-lifecycle/2026-10-13-tl-10-progress.md",
+      "docs/verification/ag03-task-lifecycle/2026-10-14-tl-10-acceptance.md",
+      "docs/verification/ag03-task-lifecycle/tl10-apk-cleanup.json",
+      "docs/verification/ag03-task-lifecycle/tl10-model-path-audit.json",
+      "docs/verification/ag03-task-lifecycle/tl10-online-path-latency.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance-diagnostic-summary.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance-r3-progress.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance-r4-resource-result.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance-r5-progress.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance-r6-progress.json",
+      "docs/verification/ag03-task-lifecycle/tl10-performance.json",
+      "docs/verification/ag03-task-lifecycle/tl10-precision-source-check-final.json",
+      "docs/verification/ag03-task-lifecycle/tl10-precision-source-check.json",
+      "docs/verification/ag03-task-lifecycle/tl10-resource-release.json",
+      "docs/verification/ag03-task-lifecycle/tl10-ui-transport-diagnostic.json",
+      "docs/verification/ag03-task-lifecycle/tl10-ui-verification.json",
+      "tests/run_task_lifecycle_performance.py",
+      "tests/task_control_profile_app.py",
+      "tests/task_ui_proxy_headers.py",
+      "tests/test_task_lifecycle_performance.py",
+      "tests/test_task_ui_proxy_headers.py"
+    ],
+    "tested_candidate": "fe92a5f21c2e5d6d19fbadff0999ef05210bbced",
+    "tested_non_document_objects_identical": true,
+    "master_unchanged": true
+  }
+}
