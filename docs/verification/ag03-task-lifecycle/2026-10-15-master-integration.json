@@ -1,0 +1,176 @@
+{
+  "date": "2026-10-15",
+  "merged_both_masters": true,
+  "explicit_user_approval": "同意合入两个 master",
+  "repositories": {
+    "agent": {
+      "master_before": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "approved_source_merge": "19fc983b9f114f31b40674d6b8c0de712a845688",
+      "initial_merge_full_tree_matched_approved": true,
+      "master_after_code_and_spec_repair": "db8eb2e9aa7ddd822bfff0f3a3d3738766964b5c",
+      "tested_candidate": "ecd968b83b909ef730f5a103f29846b7c394860e",
+      "non_document_objects_verified": 448,
+      "drift": [],
+      "original_untracked_count": 0,
+      "original_untracked_pathset_preserved": true,
+      "incoming_path_collisions": 0
+    },
+    "phone": {
+      "master_before": "0b057716667b183677682e225153b8c513df1ca5",
+      "approved_source_merge": "63c3a9c59f5579af9c134f7acfef8d122ac84c2f",
+      "initial_merge_full_tree_matched_approved": true,
+      "master_after_code_and_spec_repair": "63c3a9c59f5579af9c134f7acfef8d122ac84c2f",
+      "tested_candidate": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+      "non_document_objects_verified": 1179,
+      "drift": [],
+      "original_untracked_count": 9585,
+      "original_untracked_pathset_preserved": true,
+      "incoming_path_collisions": 0
+    }
+  },
+  "first_post_merge_test": {
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests/test_cross_repo_contracts.py",
+      "tests/test_task_lifecycle_protocol.py",
+      "tests/test_task_lifecycle_fixture_contract.py",
+      "tests/test_task_model_transport.py",
+      "-q",
+      "--tb=short",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\pytest-master",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\post-merge.xml"
+    ],
+    "exit_code": 1,
+    "seconds": 12.733554200000071,
+    "tests": {
+      "tests": 104,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "doc_freeze_repair": {
+    "repair_branch_base": "19fc983b9f114f31b40674d6b8c0de712a845688",
+    "repair_commit": "db8eb2e9aa7ddd822bfff0f3a3d3738766964b5c",
+    "repair_master_fast_forward": true,
+    "changes": [
+      "docs/superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md"
+    ],
+    "gold_manifest_unchanged": true,
+    "restored_spec_sha256": "1af650659868e21803cfb8c93b3e88317c0bec6ceef6a317a2f424f57fc52a55",
+    "isolated_104_test": {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "tests/test_cross_repo_contracts.py",
+        "tests/test_task_lifecycle_protocol.py",
+        "tests/test_task_lifecycle_fixture_contract.py",
+        "tests/test_task_model_transport.py",
+        "-q",
+        "-ra",
+        "--tb=short",
+        "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\pytest-doc-repair",
+        "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\doc-repair.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 10.407345300000088,
+      "source_after_unchanged": true,
+      "tests": {
+        "tests": 104,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "isolated_compile": {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "compileall",
+        "-q",
+        "conversation",
+        "intent",
+        "dag",
+        "service",
+        "evaluation"
+      ],
+      "exit_code": 0,
+      "seconds": 0.355425500000365,
+      "source_after_unchanged": true
+    },
+    "master_failed_symptom_recheck": {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "pytest",
+        "tests/test_task_lifecycle_fixture_contract.py::test_spec_and_matrix_are_frozen_separately_from_online_measurement",
+        "-q",
+        "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\pytest-master-final",
+        "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\master-integration\\master-final.xml"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7019594000003053,
+      "tests": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    "master_compile": {
+      "args": [
+        "C:\\Users\\caid0\\anaconda3\\python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "compileall",
+        "-q",
+        "conversation",
+        "intent",
+        "dag",
+        "service",
+        "evaluation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.3152264000000287
+    }
+  },
+  "master_necessary_assets": {
+    "necessary_existing_assets": [
+      {
+        "path": "android-app/app/src/main/assets/sherpa-onnx/sherpa-onnx-paraformer-zh-small-2024-03-09/sherpa-onnx-paraformer-zh-small-2024-03-09/model.int8.onnx",
+        "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec",
+        "created_missing_dependency": true,
+        "existing_file_overwritten": false,
+        "ignored": true
+      },
+      {
+        "path": "android-app/app/src/main/assets/sherpa-onnx/sherpa-onnx-paraformer-zh-small-2024-03-09/sherpa-onnx-paraformer-zh-small-2024-03-09/tokens.txt",
+        "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa",
+        "created_missing_dependency": true,
+        "existing_file_overwritten": false,
+        "ignored": true
+      }
+    ],
+    "original_untracked_preserved": 9585,
+    "untracked_after": 9585,
+    "added_untracked_paths": [],
+    "source": "已验收r2隔离快照中原有两个ASR必要依赖；不新增ASR能力，不进入Git提交"
+  },
+  "reuse": "业务源码/配置/契约/依赖对象与r2相同；冻结规格恢复原摘要。复用1617有效通过/42基线门控skip、479必需0skip、31真实组合、15故障、342/package、Android423/lint/双APK、6300/630性能。原失败和连接根因未证实的限制保留。",
+  "new_apk_built": false,
+  "pushed": false,
+  "deployed": false,
+  "subsequent_changes": "只记录集成结果和共享状态的文档提交"
+}

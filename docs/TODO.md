@@ -4,7 +4,7 @@
 
 当前已有意图路由、业务工具、DAG 执行、运行状态持久化、补槽与确认、聊天 SSE、登录鉴权和部分长期偏好能力。以下任务用于补齐能力和交付证据，不表示这些基础需要重建。优先级是建议顺序，列入清单不等于已授权实施或已确认上线范围。
 
-**当前安排（2026-10-14）：AG01/AG02已合入双仓master；AG03的TL00—TL10已按步骤验收提交。TL09首次120留出及真实链路通过，TL10完成6300/630性能、423项Android/lint/双APK及指定10场景八屏验收。TL11后端完整342项与隔离package通过；最终Agent首轮20失败保留，同冻结完整31项复验通过，必需覆盖1617通过/42基线门控skip；60步骤和精确提交已闭合，用户明确同意双仓合入，待集成结果，AG03尚未完成、未合入master。** [AG03方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md) · [任务拆解](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md) · [二次复核](verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
+**当前安排（2026-10-15）：AG01/AG02/AG03已完成本轮交付并获各次明确授权合入双仓本地master。AG03共60步骤闭合，首次120留出、6300/630性能、Android423及真实八屏有证据；TL11真实31项完整复验及合入后104/原失败1复验通过。42旧基线门控skip和历史失败单列，部署不自动执行。** [AG03方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md) · [任务拆解](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md) · [二次复核](verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
 
 ## 近期任务
 
@@ -33,8 +33,8 @@
 ### AG 03 多轮任务切换与恢复
 
 - [x] 在现有补槽、确认和运行恢复基础上完善任务生命周期。
-- 最新检查点（2026-10-15）：TL11.1–5全部闭合并已精确提交；1617有效通过/42原基线skip、479必需AG03 0skip，首轮20失败及31完整复验保留；用户2026-10-15明确同意合入两个master，待顺序执行集成；见[最终报告](verification/ag03-task-lifecycle/2026-10-15-tl-11-acceptance.md)。
-- 优先级与状态：P1，前置AG01/AG02已合入；基于最新双仓master编制，Agent方案分支`codex/ag03-task-lifecycle`，本轮双仓隔离开发，未修改master。
+- 最新检查点（2026-10-15）：60步骤、精确提交和本次双仓master集成已完成；合入后规格状态行摘要缺陷恢复原文，隔离104全过、master原失败1及编译通过；448/1179非文档对象无漂移，原失败及42基线skip保留；[集成报告](verification/ag03-task-lifecycle/2026-10-15-master-integration.md)。
+- 优先级与状态：P1，前置AG01/AG02已合入；基于最新双仓master编制，Agent方案分支`codex/ag03-task-lifecycle`，本轮已隔离开发、按步骤验收并获本次明确授权合入双仓master。
 - 已明确规则：继续保留task，在途run沿用、推荐结束后跟进新建run；明确插入时原任务暂停、新任务独立；歧义只问一个目标问题；取消只结束未执行流程，不能撤销已提交业务；恢复核对停点/资格并重新准备和确认。最多一个前台、五个暂停任务；只有明确登记返回指令才在查询完成后恢复焦点/展示停点，不自动执行业务。
 - 必须保留：各任务的对象、限制、纠正和未完成事项按task/run/goal隔离；只撤销受影响任务的确认，普通有效确认不误撤销；跨用户/epoch拒绝、结果不明写入先核查，不能重复写入。
 - 实施顺序：TL-00冻结 → TL-01协议 → TL-02目录 → TL-03控制命令 → TL-04工具/确认栅栏 → TL-05检查点恢复 → TL-06输入归属 → TL-07 Android → TL-08并发故障 → TL-09真实模型/链路 → TL-10性能/UI → TL-11交付。涉及新UI的XML开发前需确认对应Figma。
