@@ -197,6 +197,25 @@ def test_trace_changes_preserve_idempotency_but_task_or_action_changes_do_not():
     assert [body["traceId"] for body in bodies] == ["trace-a", "trace-b", "trace-c", "trace-d"]
 
 
+def test_goal_protocol_uses_v21_envelope_and_persisted_goal_fence():
+    """2.3运行必须携带2.1目标围栏；不能落回无目标版本的1.1或2.0工具信封。"""
+    payload, data = tool_case("list_user_orders")
+    client, _, calls = build_client(lambda request: httpx.Response(
+        200, json={"schemaVersion": "2.1", "ok": True, "data": data, "error": None}))
+    fence = {"scope": {"userId": "isolated-user", "sessionId": "isolated-session", "conversationEpoch": "epoch-goal"},
+             "conversationTaskId": "conversation-goal", "runId": "isolated-run", "turnId": "turn-goal",
+             "focusVersion": 2, "taskVersion": 3, "executionGeneration": 1}
+    goal = {"goalRevision": 4, "planRevision": 5, "effectVersion": 2, "goalIds": ["goal-a"]}
+    request = RunRequest(schemaVersion="2.3", userId="isolated-user", sessionId="isolated-session",
+                         traceId="trace-goal", runId="isolated-run", query="查询原订单",
+                         context={"taskAdmission": {"fence": fence}, "goalContext": goal})
+
+    assert asyncio.run(client.invoke("list_user_orders", payload, request, "read-orders", 6)) == data
+    sent = json.loads(calls[0].content)
+    assert calls[0].url.path == "/internal/v2/tools/list_user_orders"
+    assert sent["schemaVersion"] == "2.1" and sent["taskFence"] == fence and sent["goalFence"] == goal
+
+
 @pytest.mark.parametrize("name", ["list_user_orders", *WRITE_TOOLS])
 @pytest.mark.parametrize("failure_kind", ["timeout", "connection"])
 def test_transport_failure_marks_writes_uncertain_without_automatic_retry(name, failure_kind):

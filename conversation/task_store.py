@@ -42,6 +42,16 @@ class TaskStore:
         # 归属解释和新run分类先于Spring任务切换；同requestId持久复用，重试不能重新解释反向改任务。
         self.inputs=Table('agent_task_input_decisions',m,Column('input_key',String(64),primary_key=True),Column('scope_key',String(64),nullable=False),
             Column('request_id',String(100),nullable=False),Column('fingerprint',String(64),nullable=False),Column('result',JSON,nullable=False))
+        # 私有目标活动态与候选分表：候选在Spring ACK前绝不覆盖活动合同，重启后仍可按原摘要补查。
+        self.goal_states=Table('agent_private_goal_states',m,Column('task_key',String(64),primary_key=True),Column('scope_key',String(64),nullable=False),
+            Column('goal_revision',Integer,nullable=False),Column('plan_revision',Integer,nullable=False),Column('effect_version',Integer,nullable=False),
+            Column('goal_contracts',JSON,nullable=False),Column('evidence_refs',JSON,nullable=False),Column('goal_outcomes',JSON,nullable=False),
+            Column('plan_revisions',JSON,nullable=False),Column('recovery_counters',JSON,nullable=False),Column('active_request_id',String(100)),
+            Column('pending_request_id',String(100)))
+        self.goal_candidates=Table('agent_private_goal_candidates',m,Column('request_key',String(64),primary_key=True),
+            Column('request_id',String(100),nullable=False),Column('task_key',String(64),nullable=False),Column('scope_key',String(64),nullable=False),
+            Column('request_hash',String(64),nullable=False),Column('candidate_hash',String(64),nullable=False),Column('expected',JSON,nullable=False),
+            Column('candidate',JSON,nullable=False),Column('state',String(30),nullable=False),Column('receipt',JSON),Column('created_at',DateTime,nullable=False))
         self.metadata=m;m.create_all(self.engine)
 
     def _scope(self,c,scope):
@@ -167,7 +177,8 @@ class TaskStore:
             binding=c.execute(select(self.bindings).where(self.bindings.c.run_id==request.run_id).with_for_update()).mappings().one_or_none()
             if binding is not None and binding['task_key']!=f.task_key:raise TaskConflict('run已属于其他任务')
             snapshot=self._run(c,request.run_id)
-            if snapshot is not None and (snapshot.get('userId')!=request.user_id or snapshot.get('sessionId')!=request.session_id or snapshot.get('contextProtocolVersion')!='2.2' or snapshot.get('status') in {'succeeded','cancelled','failed'}):
+            if snapshot is not None and (snapshot.get('userId')!=request.user_id or snapshot.get('sessionId')!=request.session_id
+                    or snapshot.get('contextProtocolVersion')!=request.schema_version or snapshot.get('status') in {'succeeded','cancelled','failed'}):
                 raise TaskConflict('终态或异主run不能重开')
             values=dict(task_version=f.value['taskVersion'],generation=f.value['executionGeneration'],blocked_command=None,last_run_id=request.run_id)
             # checkpointVersion属于具体run，新跟进run从零开始，旧run历史版本保持不可变。
@@ -178,7 +189,7 @@ class TaskStore:
             if c.execute(select(self.turns.c.turn_id).where(self.turns.c.active_task_key==f.task_key)).first() is not None:raise TaskConflict('任务已有待核查认领')
             if snapshot is None:
                 # 认领与最小待分类检查点/原文同事务；接收后立刻崩溃也能证明尚未发送工具，而不是丢失检查点。
-                shell=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id,intentSchemaVersion='2.0',contextProtocolVersion='2.2',intent=None,
+                shell=dict(runId=request.run_id,userId=request.user_id,sessionId=request.session_id,intentSchemaVersion='2.0',contextProtocolVersion=request.schema_version,intent=None,
                     contextClassificationPending=True,phase='initial',slots={},status='running',query=request.query,conversationSource=copy.deepcopy(source),
                     conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=0)
                 if input_result is not None:
@@ -402,3 +413,137 @@ class TaskStore:
             if old is None:c.execute(self.inbox.insert().values(command_id=raw['commandId'],**values))
             else:c.execute(update(self.inbox).where(self.inbox.c.command_id==raw['commandId']).values(**values))
             return copy.deepcopy(ack)
+
+    def _goal_state_locked(self,c,f):
+        """在已持scope/task锁的事务中初始化并锁定目标活动态；旧任务默认1/1/0但不自动升级协议。"""
+        stmt=insert(self.goal_states).values(task_key=f.task_key,scope_key=f.scope.key,goal_revision=1,plan_revision=1,effect_version=0,
+            goal_contracts=[],evidence_refs=[],goal_outcomes=[],plan_revisions=[],recovery_counters={})
+        c.execute(stmt.on_duplicate_key_update(task_key=stmt.inserted.task_key))
+        return c.execute(select(self.goal_states).where(self.goal_states.c.task_key==f.task_key).with_for_update()).mappings().one()
+
+    @staticmethod
+    def _goal_versions(row):
+        """将数据库列转换为协议字段；字段名固定，调用方不能用缺省最新值绕过CAS。"""
+        return dict(goalRevision=row['goal_revision'],planRevision=row['plan_revision'],effectVersion=row['effect_version'])
+
+    def stage_goal_revision(self,fence,owner,request_id,expected,candidate):
+        """验证来源和三版本后持久化私有候选；短事务内不调用Spring、模型或领域工具。"""
+        if not isinstance(request_id,str) or not request_id or len(request_id)>100:raise TaskConflict('目标请求身份无效')
+        if not isinstance(expected,dict) or set(expected)!={'goalRevision','planRevision','effectVersion'} or any(type(v) is not int or v<0 for v in expected.values()):
+            raise TaskConflict('目标版本无效')
+        if not isinstance(candidate,dict) or set(candidate)!={'goalRevision','planRevision','effectVersion','goalContracts','plan','projection'}:
+            raise TaskConflict('目标候选结构无效')
+        # 公开投影先过2.3 Schema，避免私有候选持久化后才发现无法安全发布。
+        self.contracts.goal_payload('goalProjection',candidate['projection'])
+        candidate_hash=digest(candidate);request_hash=digest(dict(expected=expected,candidate=candidate))
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner);state=self._goal_state_locked(c,f)
+            request_key=digest([f.scope.key,request_id])
+            previous=c.execute(select(self.goal_candidates).where(self.goal_candidates.c.request_key==request_key).with_for_update()).mappings().one_or_none()
+            if previous is not None:
+                if previous['task_key']!=f.task_key or previous['request_hash']!=request_hash:raise TaskConflict('同请求目标候选冲突')
+                return dict(requestId=request_id,candidateHash=previous['candidate_hash'],state=previous['state'],
+                    **{name:previous['candidate'][name] for name in ('goalRevision','planRevision','effectVersion')})
+            if expected!=self._goal_versions(state):raise TaskConflict('目标版本已变化')
+            # 候选只能基于当前业务效果，目标/计划各至多前进一版且至少一个实际变化。
+            proposed={name:candidate[name] for name in ('goalRevision','planRevision','effectVersion')}
+            if (proposed['effectVersion']!=state['effect_version'] or proposed['goalRevision'] not in {state['goal_revision'],state['goal_revision']+1}
+                    or proposed['planRevision'] not in {state['plan_revision'],state['plan_revision']+1}
+                    or (proposed['goalRevision'],proposed['planRevision'])==(state['goal_revision'],state['plan_revision'])):
+                raise TaskConflict('候选目标版本无效')
+            projection=candidate['projection']
+            if (projection['conversationTaskId']!=f.value['conversationTaskId'] or projection['taskVersion']!=f.value['taskVersion']
+                    or any(projection[key]!=proposed[key] for key in ('goalRevision','planRevision','effectVersion'))):
+                raise TaskConflict('公开投影版本或任务归属不符')
+            contracts=candidate['goalContracts']
+            if not isinstance(contracts,list) or not 1<=len(contracts)<=8:raise TaskConflict('目标合同数量无效')
+            goal_ids=[item.get('goalId') for item in contracts if isinstance(item,dict)]
+            outcome_ids=[item.get('goalId') for item in projection['outcomes']]
+            if len(goal_ids)!=len(contracts) or len(set(goal_ids))!=len(goal_ids) or set(goal_ids)!=set(outcome_ids):raise TaskConflict('目标合同与公开结果不一致')
+            # 来源必须属于当前可信epoch；本步至少要求原输入来源一致，后续纠正由AG02来源账本扩展同scope历史引用。
+            trusted=turn['source_evidence'] or {}
+            for contract in contracts:
+                source=contract.get('sourceRef')
+                if (not isinstance(source,dict) or source.get('conversationEpoch')!=f.scope.epoch
+                        or source.get('sourceMessageId')!=trusted.get('sourceMessageId')):raise TaskConflict('目标来源不属于当前可信任务')
+            c.execute(self.goal_candidates.insert().values(request_key=request_key,request_id=request_id,task_key=f.task_key,scope_key=f.scope.key,
+                request_hash=request_hash,candidate_hash=candidate_hash,expected=copy.deepcopy(expected),candidate=copy.deepcopy(candidate),state='pending',created_at=now()))
+            c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(pending_request_id=request_id))
+            return dict(requestId=request_id,candidateHash=candidate_hash,state='pending',**proposed)
+
+    def pending_goal_revision(self,fence,request_id):
+        """按原scope/requestId回读候选摘要；不接受另一任务或账号借同字符串查询。"""
+        f=TaskFence.parse(fence);request_key=digest([f.scope.key,request_id])
+        with self.engine.connect() as c:
+            task=c.execute(select(self.tasks).where(self.tasks.c.task_key==f.task_key)).mappings().one_or_none()
+            row=c.execute(select(self.goal_candidates).where(self.goal_candidates.c.request_key==request_key)).mappings().one_or_none()
+        if task is None or row is None or row['task_key']!=f.task_key or row['scope_key']!=f.scope.key:raise TaskConflict('目标候选不存在')
+        value={name:copy.deepcopy(row[name]) for name in ('request_id','candidate_hash','state','expected','receipt')}
+        return dict(requestId=value['request_id'],candidateHash=value['candidate_hash'],state=value['state'],
+            expected=value['expected'],receipt=value['receipt'])
+
+    def activate_goal_revision(self,fence,owner,receipt):
+        """仅匹配原requestId、候选摘要和三版本的Spring回执；不匹配时持久标记待核查。"""
+        mismatch=False
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner);state=self._goal_state_locked(c,f)
+            request_id=receipt.get('requestId') if isinstance(receipt,dict) else None
+            request_key=digest([f.scope.key,request_id]) if isinstance(request_id,str) else ''
+            row=c.execute(select(self.goal_candidates).where(self.goal_candidates.c.request_key==request_key).with_for_update()).mappings().one_or_none()
+            if row is None or row['task_key']!=f.task_key:raise TaskConflict('目标回执没有原候选')
+            candidate=row['candidate'];expected=row['expected'];proposed={name:candidate[name] for name in ('goalRevision','planRevision','effectVersion')}
+            if row['state']=='active':
+                if digest(row['receipt'])!=digest(receipt):raise TaskConflict('同目标回执冲突')
+                return self._goal_versions(state)
+            valid=(receipt.get('schemaVersion')=='2.3' and receipt.get('state')=='committed'
+                and receipt.get('candidateHash')==row['candidate_hash']
+                and all(receipt.get(name)==proposed[name] for name in ('goalRevision','planRevision','effectVersion'))
+                and self._goal_versions(state)==expected)
+            if not valid:
+                c.execute(update(self.goal_candidates).where(self.goal_candidates.c.request_key==request_key).values(state='needs_attention',receipt=copy.deepcopy(receipt)))
+                mismatch=True
+            else:
+                histories=list(state['plan_revisions'] or []);histories.append(dict(requestId=request_id,planRevision=proposed['planRevision'],plan=candidate['plan']))
+                c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(
+                    goal_revision=proposed['goalRevision'],plan_revision=proposed['planRevision'],effect_version=proposed['effectVersion'],
+                    goal_contracts=copy.deepcopy(candidate['goalContracts']),goal_outcomes=copy.deepcopy(candidate['projection']['outcomes']),
+                    plan_revisions=histories,active_request_id=request_id,pending_request_id=None))
+                c.execute(update(self.goal_candidates).where(self.goal_candidates.c.request_key==request_key).values(state='active',receipt=copy.deepcopy(receipt)))
+        if mismatch:raise TaskConflict('Spring目标回执与原候选不一致')
+        return proposed
+
+    def goal_state(self,fence):
+        """读取私有活动态和待核查状态；返回副本，调用方修改不会绕过数据库CAS。"""
+        f=TaskFence.parse(fence)
+        with self.engine.begin() as c:
+            self._scope(c,f.scope);task=self._task(c,f.task_key)
+            if task is None:raise TaskConflict('目标任务不存在')
+            row=self._goal_state_locked(c,f);pending=None
+            if row['pending_request_id']:
+                key=digest([f.scope.key,row['pending_request_id']])
+                pending=c.execute(select(self.goal_candidates.c.state).where(self.goal_candidates.c.request_key==key)).scalar_one_or_none()
+            return dict(goalRevision=row['goal_revision'],planRevision=row['plan_revision'],effectVersion=row['effect_version'],
+                goalContracts=copy.deepcopy(row['goal_contracts']),evidenceRefs=copy.deepcopy(row['evidence_refs']),
+                goalOutcomes=copy.deepcopy(row['goal_outcomes']),planRevisions=copy.deepcopy(row['plan_revisions']),
+                recoveryCounters=copy.deepcopy(row['recovery_counters']),activeRequestId=row['active_request_id'],
+                pendingRequestId=row['pending_request_id'],pendingState=pending)
+
+    def consume_recovery_round(self,fence,owner,goal_id,limit):
+        """在任务围栏内原子消费一次目标恢复轮；revision变化不删除既有计数。"""
+        if not isinstance(goal_id,str) or not goal_id or type(limit) is not int or limit<=0:raise TaskConflict('恢复预算参数无效')
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner);row=self._goal_state_locked(c,f);counters=dict(row['recovery_counters'] or {})
+            current=counters.get(goal_id,0)
+            if type(current) is not int or current<0:raise TaskConflict('恢复预算数据损坏')
+            if current>=limit:raise TaskConflict('目标恢复预算已耗尽')
+            counters[goal_id]=current+1;c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(recovery_counters=counters))
+            return counters[goal_id]
+
+    def recovery_rounds(self,fence,goal_id):
+        """只读返回持久恢复轮数；缺记录为零，但损坏数据明确拒绝。"""
+        f=TaskFence.parse(fence)
+        with self.engine.connect() as c:row=c.execute(select(self.goal_states.c.recovery_counters).where(self.goal_states.c.task_key==f.task_key,self.goal_states.c.scope_key==f.scope.key)).scalar_one_or_none()
+        if row is None:return 0
+        value=(row or {}).get(goal_id,0)
+        if type(value) is not int or value<0:raise TaskConflict('恢复预算数据损坏')
+        return value

@@ -10,7 +10,7 @@ from service.models import ToolFailure
 
 
 class SpringToolClient:
-    """只访问配置的后端地址和 17 个工具，模型不能指定 URL、用户或幂等键。"""
+    """只访问配置的后端地址、17个模型工具及固定内部管理端点；模型不能指定URL或身份。"""
 
     def __init__(self, base_url, secret, transport=None):
         """注入服务地址与内部密钥；transport 仅用于显式隔离的 HTTP 回归测试。"""
@@ -24,9 +24,12 @@ class SpringToolClient:
                     traceId=request.trace_id, runId=request.run_id, taskId=task_id,
                     actionVersion=action_version, idempotencyKey=f"{request.run_id}:{task_id}:{action_version}", payload=payload)
         # 新任务只能走完整栅栏传输；任何HTTP/结构失败都不会回退无许可的旧v1端点。
-        task_protocol=request.schema_version=='2.2'
+        task_protocol=request.schema_version in {'2.2','2.3'}
+        goal_protocol=request.schema_version=='2.3'
         if task_protocol:
-            body.update(schemaVersion='2.0',taskFence=request.context['taskAdmission']['fence'])
+            body.update(schemaVersion='2.1' if goal_protocol else '2.0',taskFence=request.context['taskAdmission']['fence'])
+            if goal_protocol:
+                body['goalFence']=request.context['goalContext']
             self.contracts.tool_request(name,body)
         token = jwt.encode({"sub": request.user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
         writing = name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}
@@ -39,7 +42,8 @@ class SpringToolClient:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具连接中断，请先查看业务记录确认结果", not writing, writing) from error
         try:
             result = response.json()
-            self.contracts.validate(self.contracts.tools_v2 if task_protocol else self.contracts.tools, {"$ref": "#/commonResult"}, result)
+            document=self.contracts.tools_v21 if goal_protocol else self.contracts.tools_v2 if task_protocol else self.contracts.tools
+            self.contracts.validate(document, {"$ref": "#/commonResult"}, result)
         except (ValueError, TypeError) as error:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具返回不符合约定", not writing, writing) from error
         if not result["ok"]:
@@ -53,3 +57,55 @@ class SpringToolClient:
             # 业务可能已写入但响应字段失真，不能当作普通程序错误丢失“不确定”状态或盲目重试。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具结果不符合契约，请先查看业务记录", not writing, writing) from error
         return result["data"]
+
+    async def commit_goal_revision(self, request, fence, pending, expected, candidate):
+        """提交已在Agent私有库落盘的目标候选；网络失败只允许用同requestId查询或幂等补交。"""
+        body = {
+            "userId": request.user_id, "sessionId": request.session_id,
+            "conversationTaskId": fence["conversationTaskId"], "schemaVersion": "2.3",
+            "requestId": pending["requestId"], "candidateHash": pending["candidateHash"],
+            "expectedGoalRevision": expected["goalRevision"],
+            "expectedPlanRevision": expected["planRevision"],
+            "expectedEffectVersion": expected["effectVersion"],
+            "goalRevision": candidate["goalRevision"], "planRevision": candidate["planRevision"],
+            "projection": candidate["projection"],
+            "taskFence": {name: fence[name] for name in (
+                "conversationTaskId", "taskVersion", "focusVersion", "executionGeneration")},
+        }
+        return await self._goal_revision_request("POST", "", request.user_id, body=body)
+
+    async def read_goal_revision(self, user_id, session_id, task_id, request_id):
+        """只读同一目标修订回执；该操作不创建候选、不推进版本，也不消耗恢复预算。"""
+        params = {"userId": user_id, "sessionId": session_id, "conversationTaskId": task_id}
+        return await self._goal_revision_request("GET", "/" + request_id, user_id, params=params)
+
+    async def _goal_revision_request(self, method, suffix, user_id, *, body=None, params=None):
+        """统一内部JWT、状态和回执结构校验；安全回执允许candidateHash作为两库对账锚点。"""
+        token = jwt.encode({"sub": user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
+        try:
+            async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, timeout=20, trust_env=False) as client:
+                response = await client.request(method, "/internal/v2/task-goals/revisions" + suffix,
+                                                json=body, params=params,
+                                                headers={"Authorization": "Bearer " + token})
+        except httpx.RequestError as error:
+            # Spring可能已经提交，调用方只能凭同一requestId回查；这里不伪造成功或自动生成新请求。
+            raise ToolFailure("DEPENDENCY_UNAVAILABLE", "目标版本连接中断，请查询原请求结果", True, False) from error
+        try:
+            result = response.json()
+        except ValueError as error:
+            raise ToolFailure("DEPENDENCY_UNAVAILABLE", "目标版本返回不符合约定", True, False) from error
+        if not response.is_success:
+            # Spring框架错误页的error可能是字符串；只有受控对象代码可进入分类，不能因错误格式再次抛AttributeError。
+            details = result.get("error") if isinstance(result, dict) else None
+            code = details.get("code", "DEPENDENCY_UNAVAILABLE") if isinstance(details, dict) else "DEPENDENCY_UNAVAILABLE"
+            raise ToolFailure(code, "目标版本请求未提交", code == "DEPENDENCY_UNAVAILABLE", False)
+        required = {"schemaVersion", "requestId", "state", "action", "goalIds", "goalRevision",
+                    "planRevision", "effectVersion", "allowedActions", "candidateHash"}
+        if (not isinstance(result, dict) or set(result) != required or result.get("schemaVersion") != "2.3"
+                or result.get("state") != "committed" or not isinstance(result.get("candidateHash"), str)
+                or len(result["candidateHash"]) != 64):
+            raise ToolFailure("DEPENDENCY_UNAVAILABLE", "目标版本返回不符合约定", True, False)
+        # 去掉内部摘要后按公开2.3 DTO再校验，避免管理端点扩展出未登记恢复字段。
+        public = dict(result);public.pop("candidateHash")
+        self.contracts.goal_payload("goalRecoveryResult", public)
+        return result
