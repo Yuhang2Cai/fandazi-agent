@@ -1,13 +1,28 @@
-"""AG04目标恢复的公开数据模型。
+"""AG04目标恢复的公开数据模型与 Agent 私有判定合同。
 
-本模块只表达跨组件公开的目标版本、结果投影与用户恢复动作。执行键、完整工具响应、
-确认凭证和私有证据记录不得加入这些模型；私有合同与持久化类型由后续步骤单独定义。
+公开模型表达跨组件目标版本、结果投影与用户恢复动作；私有 ``GoalContract`` 和
+``EvidenceRecord`` 只在 Agent 内使用。确认凭证和完整工具响应不得加入公开投影。
 """
 
 from __future__ import annotations
 
-from enum import StrEnum
-from typing import Literal
+from dataclasses import dataclass
+from datetime import datetime
+import re
+from typing import Any, Literal, Mapping
+
+try:
+    # 生产镜像使用 Python 3.12，可直接采用标准 ``StrEnum``；本地既有验收环境仍是 Python 3.10。
+    from enum import StrEnum
+except ImportError:
+    from enum import Enum
+
+    class StrEnum(str, Enum):
+        """为 Python 3.10 提供与标准字符串枚举相同的值和字符串表现，避免本地验收无法导入协议模型。"""
+
+        def __str__(self) -> str:
+            """返回协议值而非枚举成员名，使日志、Pydantic 和新版 Python 的行为一致。"""
+            return self.value
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -49,6 +64,148 @@ class AggregateStatus(StrEnum):
     UNKNOWN_OUTCOME = "unknown_outcome"
     FAILED = "failed"
     CANCELLED = "cancelled"
+
+
+class EvidenceError(StrEnum):
+    """证据采集结果分类；未知写与普通读取失败必须走不同恢复分支。"""
+
+    NONE = "none"
+    TRANSIENT_READ = "transient_read"
+    PERMANENT_READ = "permanent_read"
+    UNKNOWN_WRITE = "unknown_write"
+    REJECTED_WRITE = "rejected_write"
+
+
+@dataclass(frozen=True)
+class GoalScope:
+    """私有目标归属范围；四个字段共同参与证据隔离，不能只按 goalId 匹配。"""
+
+    user_id: str
+    session_id: str
+    epoch: str
+    task_id: str
+
+    def __post_init__(self) -> None:
+        """拒绝空作用域，避免空字符串把不同账号或任务折叠为同一目标。"""
+        if any(not isinstance(value, str) or not value or len(value) > 100 for value in self.__dict__.values()):
+            raise ValueError("目标作用域无效")
+
+
+@dataclass(frozen=True)
+class SourceRef:
+    """目标在可信用户原文中的来源区间；epoch 必须与目标作用域一致。"""
+
+    source_message_id: str
+    conversation_epoch: str
+    start: int
+    end: int
+
+    def __post_init__(self) -> None:
+        """核对来源身份和半开区间，防止模型伪造负数或倒置文本范围。"""
+        if (
+            not isinstance(self.source_message_id, str)
+            or not self.source_message_id
+            or not isinstance(self.conversation_epoch, str)
+            or not self.conversation_epoch
+            or type(self.start) is not int
+            or type(self.end) is not int
+            or self.start < 0
+            or self.end <= self.start
+        ):
+            raise ValueError("目标来源无效")
+
+
+@dataclass(frozen=True)
+class GoalContract:
+    """Agent 私有目标合同；只保存受控判据键和安全约束，不保存可执行表达式。"""
+
+    scope: GoalScope
+    goal_id: str
+    goal_revision: int
+    plan_revision: int
+    effect_version: int
+    execution_generation: int
+    intent: str
+    purpose: str
+    description: str
+    source_ref: SourceRef
+    object_bindings: Mapping[str, Any]
+    constraints: Mapping[str, Any]
+    supersedes: tuple[str, ...]
+    incomplete_items: tuple[str, ...]
+    predicate_id: str
+    expected_effect: str
+    node_ids: tuple[str, ...]
+    cancelled: bool = False
+
+    def __post_init__(self) -> None:
+        """验证合同结构；判据只允许目录式标识，后续策略再核 intent/purpose 组合。"""
+        if not isinstance(self.scope, GoalScope) or not isinstance(self.source_ref, SourceRef):
+            raise ValueError("目标作用域或来源类型无效")
+        if self.source_ref.conversation_epoch != self.scope.epoch:
+            raise ValueError("目标来源不属于当前 epoch")
+        if not isinstance(self.goal_id, str) or not self.goal_id or len(self.goal_id) > 100:
+            raise ValueError("目标身份无效")
+        versions = (self.goal_revision, self.plan_revision, self.execution_generation)
+        if any(type(value) is not int or value < 1 for value in versions) or type(self.effect_version) is not int or self.effect_version < 0:
+            raise ValueError("目标版本无效")
+        if not isinstance(self.intent, str) or not self.intent or not isinstance(self.purpose, str) or not self.purpose:
+            raise ValueError("目标意图或目的无效")
+        if not isinstance(self.description, str) or not self.description or len(self.description) > 240:
+            raise ValueError("目标描述无效")
+        if not isinstance(self.object_bindings, Mapping) or not isinstance(self.constraints, Mapping):
+            raise ValueError("目标对象或限制无效")
+        if not re.fullmatch(r"[a-z][a-z0-9_]{0,79}", self.predicate_id or ""):
+            raise ValueError("目标判据标识无效")
+        if not isinstance(self.expected_effect, str) or not self.expected_effect:
+            raise ValueError("目标预期效果无效")
+        if not self.node_ids or len(self.node_ids) > 8 or len(set(self.node_ids)) != len(self.node_ids):
+            raise ValueError("目标节点归属无效")
+        references = self.node_ids + self.incomplete_items + self.supersedes
+        if any(not isinstance(value, str) or not value for value in references):
+            raise ValueError("目标引用无效")
+        if type(self.cancelled) is not bool:
+            raise ValueError("目标取消状态无效")
+
+
+@dataclass(frozen=True)
+class EvidenceRecord:
+    """一次真实工具或业务回执的私有安全证据；完整响应继续由大结果证据仓保存。"""
+
+    scope: GoalScope
+    goal_id: str
+    node_id: str
+    tool_name: str
+    run_id: str
+    turn_id: str
+    execution_key_hash: str
+    argument_digest: str
+    result_ref: str
+    goal_revision: int
+    execution_generation: int
+    source_revision: int
+    result_revision: int
+    captured_at: datetime
+    facts: Mapping[str, Any]
+    error_class: EvidenceError = EvidenceError.NONE
+    expires_at: datetime | None = None
+
+    def __post_init__(self) -> None:
+        """拒绝缺归属、弱摘要和无时区时间；内容字段仍由固定 predicate 逐项读取。"""
+        identifiers = (self.goal_id, self.node_id, self.tool_name, self.run_id, self.turn_id, self.result_ref)
+        if not isinstance(self.scope, GoalScope) or any(not isinstance(value, str) or not value for value in identifiers):
+            raise ValueError("目标证据归属无效")
+        if not re.fullmatch(r"[0-9a-f]{64}", self.execution_key_hash or "") or not re.fullmatch(r"[0-9a-f]{64}", self.argument_digest or ""):
+            raise ValueError("目标证据摘要无效")
+        versions = (self.goal_revision, self.execution_generation, self.source_revision, self.result_revision)
+        if any(type(value) is not int or value < 1 for value in versions):
+            raise ValueError("目标证据版本无效")
+        if not isinstance(self.captured_at, datetime) or self.captured_at.tzinfo is None:
+            raise ValueError("目标证据时间无效")
+        if self.expires_at is not None and (not isinstance(self.expires_at, datetime) or self.expires_at.tzinfo is None):
+            raise ValueError("目标证据过期时间无效")
+        if not isinstance(self.facts, Mapping) or not isinstance(self.error_class, EvidenceError):
+            raise ValueError("目标证据内容无效")
 
 
 class PublicModel(BaseModel):
