@@ -1,0 +1,49 @@
+{
+  "source": {
+    "agent": {
+      "product_commit": "6af64958d3b2ecc92ea61566b1f90fbc0ee67f1d",
+      "product_tree": "60fdb2e6ee30d3e82621efa2b4d389994d61fada",
+      "tested_candidate": "ecd968b83b909ef730f5a103f29846b7c394860e",
+      "tested_tree": "e00f7db93a58f62e1e779225c8fa0bc5a5cf6346",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "non_document_objects_verified": 448,
+      "drift": []
+    },
+    "phone": {
+      "product_commit": "2e2588c48ed5278008b7f854323c3fe6ac5fcaf7",
+      "product_tree": "1acd7a8ee412972b799d90cb75889c7e88e572e1",
+      "tested_candidate": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+      "tested_tree": "6db73db367be6e1ea968d49197a63bc562633e5f",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "non_document_objects_verified": 1179,
+      "drift": []
+    }
+  },
+  "stable_steps_verified": 60,
+  "committed_sensitive_files_checked": 19,
+  "sensitive_hits": 0,
+  "necessary_assets_verified": [
+    {
+      "root": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "path": "android-app\\app\\src\\main\\assets\\sherpa-onnx\\sherpa-onnx-paraformer-zh-small-2024-03-09\\sherpa-onnx-paraformer-zh-small-2024-03-09\\model.int8.onnx",
+      "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec"
+    },
+    {
+      "root": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "path": "android-app\\app\\src\\main\\assets\\sherpa-onnx\\sherpa-onnx-paraformer-zh-small-2024-03-09\\sherpa-onnx-paraformer-zh-small-2024-03-09\\tokens.txt",
+      "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa"
+    },
+    {
+      "root": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone",
+      "path": "android-app\\app\\src\\main\\assets\\sherpa-onnx\\sherpa-onnx-paraformer-zh-small-2024-03-09\\sherpa-onnx-paraformer-zh-small-2024-03-09\\model.int8.onnx",
+      "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec"
+    },
+    {
+      "root": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone",
+      "path": "android-app\\app\\src\\main\\assets\\sherpa-onnx\\sherpa-onnx-paraformer-zh-small-2024-03-09\\sherpa-onnx-paraformer-zh-small-2024-03-09\\tokens.txt",
+      "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa"
+    }
+  ],
+  "subsequent_changes": "只允许回写报告、计划、共享及合并询问记录，不再修改产品",
+  "masters_merged": false
+}
