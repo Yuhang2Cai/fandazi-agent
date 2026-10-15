@@ -1,0 +1,1352 @@
+{
+  "date": "2026-10-15",
+  "required_coverage_passed": true,
+  "method": "原全量首轮＋同冻结完整31项受影响组合复验，未第二次重复无关全量",
+  "first_full": {
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-ra",
+      "--tb=short",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\pytest-all",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-full.xml"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+    "exit_code": 1,
+    "seconds": 852.2472044000001,
+    "freeze_after_passed": true,
+    "tests": {
+      "tests": 1659,
+      "failures": 20,
+      "errors": 0,
+      "skipped": 42
+    }
+  },
+  "affected_recheck": {
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests/test_task_intent13_production_live.py",
+      "tests/test_task_lifecycle_live.py",
+      "tests/test_task_lifecycle_live_boundaries.py",
+      "tests/test_task_online_profiles_live.py",
+      "-q",
+      "-ra",
+      "--tb=short",
+      "--maxfail=1",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\pytest-affected-recheck-r1",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+    "exit_code": 0,
+    "seconds": 1088.241923,
+    "freeze_after_passed": true,
+    "tests": {
+      "tests": 31,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "coverage": {
+    "tests": 1659,
+    "passed": 1617,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 42
+  },
+  "source": {
+    "agent": {
+      "source": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+      "head": "ecd968b83b909ef730f5a103f29846b7c394860e",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "tree": "e00f7db93a58f62e1e779225c8fa0bc5a5cf6346",
+      "candidate_commit": "ecd968b83b909ef730f5a103f29846b7c394860e",
+      "target": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+      "incremental_files": [
+        "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+        "docs/verification/ag03-task-lifecycle/2026-10-14-tl-11-progress.md"
+      ]
+    },
+    "phone": {
+      "source": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+      "head": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "tree": "6db73db367be6e1ea968d49197a63bc562633e5f",
+      "candidate_commit": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+      "target": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone",
+      "incremental_files": [
+        "backend/src/test/java/com/fandazi/seed/SeedDisabledTest.java",
+        "backend/src/test/java/com/fandazi/seed/SeedSchemaIsolationProbe.java"
+      ]
+    }
+  },
+  "mandatory_ag03_modules": {
+    "test_task_checkpoints": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_classifier_transport": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_context_scope": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_continue_stop": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_control_live_faults": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_control_store": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_execution_fence": {
+      "tests": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_api": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_ownership": {
+      "tests": 77,
+      "passed": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_receipts": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_intent13_matrix": {
+      "tests": 79,
+      "passed": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_intent13_production_live": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_fixture_contract": {
+      "tests": 38,
+      "passed": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_live": {
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_live_boundaries": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_online_freeze": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_online_metrics": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_performance": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_protocol": {
+      "tests": 19,
+      "passed": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_model_transport": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_online_profiles_live": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_revision": {
+      "tests": 40,
+      "passed": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_selected_context": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_selection_scope": {
+      "tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_source_integrity": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_target_reference": {
+      "tests": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_text_fields": {
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_ui_proxy_headers": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_write_reconciliation": {
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "mandatory_ag03_tests": 479,
+  "mandatory_ag03_skips": 0,
+  "baseline_skip_reasons": {
+    "需真实 Spring/MySQL/新 Agent 同时运行": 4,
+    "需显式启用真实新 Agent 进程": 1,
+    "需显式启用实际CAS暂停及第二进程登记": 1,
+    "需显式启用CC-10独占真实服务": 18,
+    "需要显式启用本任务真实传输故障代理": 2,
+    "需独占真实摘要故障入口及本任务进程权限": 1,
+    "需要真实 MySQL 与显式开启的 development 夹具": 7,
+    "需要 Task2 最新 Spring 与真实 MySQL": 2,
+    "需要最新双服务与真实 MySQL": 3,
+    "需要真实开发 Spring/MySQL 及显式错误验证开关": 2,
+    "需要真实新 Agent 模型、规划与持久化": 1
+  },
+  "all_modules": {
+    "test_after_sale_workflow": {
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_agent_service_api": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_agent_service_dag": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_agent_service_e2e_live": {
+      "tests": 4,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4
+    },
+    "test_agent_service_live": {
+      "tests": 1,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "test_agent_service_reads": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_compare_context": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_composite_goal_coverage": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_compound_intent_requests": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_confirmation_time_precision": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_ablation": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_append_efficiency": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_audit_mysql": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_budget": {
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_cas_live": {
+      "tests": 1,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "test_context_control_transaction": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_dag": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_e2e_live": {
+      "tests": 16,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 16
+    },
+    "test_context_e2e_transactions_live": {
+      "tests": 2,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "test_context_empty_indexes": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_evaluation_metrics": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_execution": {
+      "tests": 40,
+      "passed": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_execution_evidence": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_faults_live": {
+      "tests": 2,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "test_context_fixture_contract": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_grounded_filters": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_intent_policy": {
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_intent_rule_matrix": {
+      "tests": 78,
+      "passed": 78,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_interpretation": {
+      "tests": 27,
+      "passed": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_interpretation_contract": {
+      "tests": 21,
+      "passed": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_latency_metrics": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_layers": {
+      "tests": 30,
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_model_metrics": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_model_wiring": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_online_business": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_online_matrix": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_online_projection": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_protocol": {
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_quality_gate": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_quality_repairs": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_routing": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_session": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_summary_restart_live": {
+      "tests": 1,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    "test_context_terminal_batch": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_context_tool_vocabulary": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_conversation_facts": {
+      "tests": 34,
+      "passed": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_conversation_presentation": {
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_conversation_settings": {
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_conversation_store": {
+      "tests": 14,
+      "passed": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_conversation_summary": {
+      "tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_coreference_clarification": {
+      "tests": 18,
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_coreference_earliest_detail": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_coreference_model": {
+      "tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_coreference_rules": {
+      "tests": 30,
+      "passed": 30,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_cross_repo_contracts": {
+      "tests": 34,
+      "passed": 34,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_executor": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_models": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_nodes": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_planner": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_tool_registry": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_dag_validator": {
+      "tests": 18,
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_decision_model_adapter": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_evaluate_intent_experiments": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_evaluation_contract": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_evaluation_goal": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_evaluation_stream": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_group_buying_evaluation": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_group_buying_intent_migration": {
+      "tests": 73,
+      "passed": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_group_buying_read_tools": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent13_fault_paths": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent13_output_contract": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent13_prompt_variants": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent13_protocol": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_architecture_metrics": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_local_rules": {
+      "tests": 24,
+      "passed": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_orchestrator": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_policy": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_router_node": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_intent_template_loader": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_local_exact_corpus": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_local_exact_template_loader": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_local_text_cleaner": {
+      "tests": 18,
+      "passed": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_main_graph_routing": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_memory_policy": {
+      "tests": 26,
+      "passed": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_memory_routes": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_mysql_audit_repository": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_production_rule_gate": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_purchase_workflow": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_reference_occurrences": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_refund_greeting": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_router_fallback_adapter": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_service_mysql_settings": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_single_label_intent": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_spring_tool_client": {
+      "tests": 50,
+      "passed": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_store_without_location": {
+      "tests": 7,
+      "passed": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_synthetic_binding_guard": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task2_fixtures_live": {
+      "tests": 7,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 7
+    },
+    "test_task2_page_data_contract": {
+      "tests": 132,
+      "passed": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task2_page_data_live": {
+      "tests": 2,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    "test_task3_tool_preparation_contract": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task4_browse_live": {
+      "tests": 3,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "test_task8_support_live": {
+      "tests": 3,
+      "passed": 0,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 3
+    },
+    "test_task_checkpoints": {
+      "tests": 8,
+      "passed": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_classifier_transport": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_context_scope": {
+      "tests": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_continue_stop": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_control_live_faults": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_control_store": {
+      "tests": 9,
+      "passed": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_execution_fence": {
+      "tests": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_api": {
+      "tests": 6,
+      "passed": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_ownership": {
+      "tests": 77,
+      "passed": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_input_receipts": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_intent13_matrix": {
+      "tests": 79,
+      "passed": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_intent13_production_live": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_fixture_contract": {
+      "tests": 38,
+      "passed": 38,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_live": {
+      "tests": 10,
+      "passed": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_live_boundaries": {
+      "tests": 3,
+      "passed": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_online_freeze": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_online_metrics": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_performance": {
+      "tests": 15,
+      "passed": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_lifecycle_protocol": {
+      "tests": 19,
+      "passed": 19,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_model_transport": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_online_profiles_live": {
+      "tests": 5,
+      "passed": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_revision": {
+      "tests": 40,
+      "passed": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_selected_context": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_selection_scope": {
+      "tests": 23,
+      "passed": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_source_integrity": {
+      "tests": 13,
+      "passed": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_target_reference": {
+      "tests": 11,
+      "passed": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_text_fields": {
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_ui_proxy_headers": {
+      "tests": 2,
+      "passed": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "test_task_write_reconciliation": {
+      "tests": 12,
+      "passed": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "agent_compile": {
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "compileall",
+      "-q",
+      "conversation",
+      "intent",
+      "dag",
+      "service",
+      "evaluation"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+    "exit_code": 0,
+    "seconds": 0.3740732000001117,
+    "freeze_after_passed": true
+  },
+  "phone_full": {
+    "args": [
+      "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+      "-q",
+      "test"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone\\backend",
+    "exit_code": 0,
+    "seconds": 128.02843180000127,
+    "freeze_after_passed": true,
+    "tests": {
+      "tests": 342,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "phone_package": {
+    "args": [
+      "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+      "-q",
+      "-DskipTests",
+      "package",
+      "dependency:build-classpath",
+      "-Dmdep.includeScope=test",
+      "-Dmdep.outputFile=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\spring-test-classpath.txt"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone\\backend",
+    "exit_code": 0,
+    "seconds": 11.980446699999447,
+    "freeze_after_passed": true
+  },
+  "production_jar": {
+    "passed": true,
+    "jar_sha256": "60427d59870a95b59d96f7b73e9b02e8119bcba3155856d1e6360de4c2c3dec7",
+    "test_fixtures_in_production_jar": false
+  },
+  "model_recovery": {
+    "ready": true,
+    "model_probe": {
+      "http_status": 200,
+      "error_code": null,
+      "has_choices": true,
+      "seconds": 2.5971602999999845
+    },
+    "model_probe_sha256": "a92a8def8a690359424ce88ed2612cb67d2667dbd06556d10be22064f7d6f5b9",
+    "database_restarted": true,
+    "database_pid": 38796,
+    "database_version": "8.0.45",
+    "flush_at_commit": 1,
+    "sync_binlog": 1,
+    "original_datadir_preserved": true,
+    "original_credentials_preserved": true,
+    "freeze_passed": true,
+    "memory_requirement_waived_by_user": true
+  },
+  "reuse": {
+    "passed": true,
+    "phone_changed_files": [
+      "backend/src/test/java/com/fandazi/seed/SeedDisabledTest.java",
+      "backend/src/test/java/com/fandazi/seed/SeedSchemaIsolationProbe.java"
+    ],
+    "production_backend_unchanged": true,
+    "android_subtree_unchanged": true,
+    "agent_non_document_unchanged": true,
+    "android_reuse": "TL10完整423/lint/双APK及已实装e95所有UI，源码/依赖资产/构建参数未改",
+    "performance_reuse": "生产Agent及后台主代码不变，原6300/630与模型路径证据限定复用",
+    "source": {
+      "agent": {
+        "source": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master",
+        "head": "8ab5c5522651728ff995ba55d9b2dc3c3c8be8a6",
+        "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+        "tree": "e00f7db93a58f62e1e779225c8fa0bc5a5cf6346",
+        "candidate_commit": "ecd968b83b909ef730f5a103f29846b7c394860e",
+        "target": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+        "incremental_files": [
+          "docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md",
+          "docs/verification/ag03-task-lifecycle/2026-10-14-tl-11-progress.md"
+        ]
+      },
+      "phone": {
+        "source": "D:\\project\\phone-agent\\.worktrees\\codex\\ag03-task-lifecycle",
+        "head": "68466a03f24da9d4cddbb46f1a0f0907ef3997c2",
+        "master": "0b057716667b183677682e225153b8c513df1ca5",
+        "tree": "6db73db367be6e1ea968d49197a63bc562633e5f",
+        "candidate_commit": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+        "target": "C:\\fdz-build\\ag03-tl09-tl11-r2-phone",
+        "incremental_files": [
+          "backend/src/test/java/com/fandazi/seed/SeedDisabledTest.java",
+          "backend/src/test/java/com/fandazi/seed/SeedSchemaIsolationProbe.java"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "首轮20项失败原样保留；不能声称一次全量全部成功",
+    "连接异常底层根因未证实，复验通过不等于永久网络稳定",
+    "42项原基线环境门控跳过不计通过",
+    "首次120留出不再次消费",
+    "未新测供应商首token或Android帧率；instrumentation仅构建"
+  ],
+  "masters_merged": false
+}

@@ -1,0 +1,136 @@
+{
+  "first_full_result": {
+    "args": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-X",
+      "utf8",
+      "-m",
+      "pytest",
+      "tests",
+      "-q",
+      "-ra",
+      "--tb=short",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\pytest-all",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-full.xml"
+    ],
+    "cwd": "C:\\fdz-build\\ag03-tl09-tl11-r2-agent",
+    "exit_code": 1,
+    "seconds": 852.2472044000001,
+    "freeze_after_passed": true,
+    "tests": {
+      "tests": 1659,
+      "failures": 20,
+      "errors": 0,
+      "skipped": 42
+    }
+  },
+  "passed_tests": 1597,
+  "failed_tests": [
+    {
+      "module": "tests.test_task_intent13_production_live",
+      "test": "test_s18_actual_category_and_read_only_tools[coupon]"
+    },
+    {
+      "module": "tests.test_task_intent13_production_live",
+      "test": "test_s18_actual_category_and_read_only_tools[refund_after_sale]"
+    },
+    {
+      "module": "tests.test_task_intent13_production_live",
+      "test": "test_s18_actual_category_and_read_only_tools[complaint]"
+    },
+    {
+      "module": "tests.test_task_intent13_production_live",
+      "test": "test_s18_actual_category_and_read_only_tools[faq]"
+    },
+    {
+      "module": "tests.test_task_intent13_production_live",
+      "test": "test_s18_actual_category_and_read_only_tools[composite]"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s01_s21_selection_insertion_resume_and_new_run"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s02_s26_refund_reason_survives_read_and_explicit_return"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s05_s15_s22_purchase_revision_old_confirmation_and_payment"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s06_cancel_then_same_purchase_is_new_task"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s08_capacity_rejects_growth_but_allows_swap"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s03_s19_cancel_words_in_complaint_are_business_text"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live",
+      "test": "test_s14_composite_first_write_never_replays_after_resume"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live_boundaries",
+      "test": "test_s04_restart_both_services_preserves_waiting_reason"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live_boundaries",
+      "test": "test_s15_existing_order_payment_requires_new_preparation"
+    },
+    {
+      "module": "tests.test_task_lifecycle_live_boundaries",
+      "test": "test_s22_other_action_words_cannot_confirm_current_purchase"
+    },
+    {
+      "module": "tests.test_task_online_profiles_live",
+      "test": "test_verified_purchase_profile_counts_only_measured_turn"
+    },
+    {
+      "module": "tests.test_task_online_profiles_live",
+      "test": "test_real_refund_reason_is_field_without_lifecycle_control"
+    },
+    {
+      "module": "tests.test_task_online_profiles_live",
+      "test": "test_complaint_subject_is_first_field_without_new_task"
+    },
+    {
+      "module": "tests.test_task_online_profiles_live",
+      "test": "test_quoted_purchase_quantity_revision_never_creates_order"
+    },
+    {
+      "module": "tests.test_task_online_profiles_live",
+      "test": "test_selection_budget_continues_actual_followup"
+    }
+  ],
+  "baseline_skip_reasons": {
+    "需真实 Spring/MySQL/新 Agent 同时运行": 4,
+    "需显式启用真实新 Agent 进程": 1,
+    "需显式启用实际CAS暂停及第二进程登记": 1,
+    "需显式启用CC-10独占真实服务": 18,
+    "需要显式启用本任务真实传输故障代理": 2,
+    "需独占真实摘要故障入口及本任务进程权限": 1,
+    "需要真实 MySQL 与显式开启的 development 夹具": 7,
+    "需要 Task2 最新 Spring 与真实 MySQL": 2,
+    "需要最新双服务与真实 MySQL": 3,
+    "需要真实开发 Spring/MySQL 及显式错误验证开关": 2,
+    "需要真实新 Agent 模型、规划与持久化": 1
+  },
+  "safe_model_exception_types": {
+    "RemoteProtocolError": 1,
+    "ConnectError": 22
+  },
+  "production_transport_synthetic_probe": {
+    "requests": 8,
+    "success": 8,
+    "business_calls": 0,
+    "conclusion": "当前新连接池未复现故障，不能证明历史连接故障已修复或总体质量通过"
+  },
+  "diagnosis": "连接异常集中出现，底层根因尚未证实；不改变业务金标或产品代码",
+  "next": "同冻结完整复验31条真实组合，增加连接级日志，首错停止",
+  "overall_passed": false
+}

@@ -2222,3 +2222,12 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 命令/控制变量：`python .runtime/ag03-task-lifecycle/tl10/ui-r5/run_actual_offline_existing.py`。同APK/源码/账号/scope/原输入与消息，前后只由本任务切换wifi/data；三个Maestro段及原生计数、活动默认网络、网络开关均核对。
 - 实际规模/结果：1个真实scope/原轮次1/消息2；前置展示12.7553120秒、断网冷启及显式重试27.5583247秒、联网只读重试17.2426825秒均0。活动默认网络实际不存在，新输入/工具/业务0，原业务scope不变；原网络1/1恢复，最终冻结核对0。
 - 结论及影响：S16物理断网与恢复验收通过，模型前置失败仍保留；通过使用已有真实历史减少无关模型调用，不削弱失败未知、跨账号和确认资格保护。UI完整指定10场景/八屏报告已写，性能矩阵不重复，APK及资源清理按实际记录闭合。
+
+
+### AG03 TL11 FINAL R2 最终回归与同冻结复验
+
+- 目的：最终精确隔离源闭合，区分首轮全量失败和真实链路完整复验，不再次消费首次120留出。
+- 内容及控制：双仓r2候选、原模型/代理/超时/重试/规格/金标不变；额外只启用连接级私有日志，新合成scope，复验首错停止。用户豁免最低内存门槛，不豁免正确性及性能门槛。
+- 规模及命令：完整pytest tests -q共1659项；tests/test_task_intent13_production_live.py、test_task_lifecycle_live.py、test_task_lifecycle_live_boundaries.py、test_task_online_profiles_live.py完整31项复验。驱动.runtime/ag03-task-lifecycle/tl11/r2/run_final.py agent及recheck_chain_20261015.py。
+- 关键结果：首次852.2472044秒/退出1，1597通过/20失败/0错误/42基线门控跳过；15真实故障通过。31项完整复验1088.2419230秒/退出0、0失败/错误/跳过。1617稳定身份有有效通过证据，必需AG03 0skip；342/package及编译通过。
+- 结论及影响：必需覆盖闭合，不声称一次全量全绿、不把42skip计通过；底层连接根因未证实，不改业务金标或模型阈值。性能仅限定复用TL10 6300/630，不把测试总耗时当模型或产品P95。首次失败、同冻结复验及测量边界见docs/verification/ag03-task-lifecycle/2026-10-15-tl-11-acceptance.md。

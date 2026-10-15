@@ -1,0 +1,170 @@
+{
+  "owned_processes": [
+    {
+      "attempt": "final-live-faults",
+      "role": "spring",
+      "pid": 17124,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "spring",
+      "pid": 18364,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "spring",
+      "pid": 19288,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "spring",
+      "pid": 33640,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "spring",
+      "pid": 20352,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 22160,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 39632,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 13004,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 20184,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 33448,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 27776,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent1",
+      "pid": 25756,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-live-faults",
+      "role": "agent2",
+      "pid": 32692,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain",
+      "role": "spring",
+      "pid": 39032,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain",
+      "role": "agent",
+      "pid": 26396,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain-recheck-r1",
+      "role": "spring",
+      "pid": 1976,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain-recheck-r1",
+      "role": "spring",
+      "pid": 26136,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain-recheck-r1",
+      "role": "agent",
+      "pid": 10100,
+      "original_process_stopped": true
+    },
+    {
+      "attempt": "final-production-chain-recheck-r1",
+      "role": "agent",
+      "pid": 23408,
+      "original_process_stopped": true
+    }
+  ],
+  "owned_ports_free": {
+    "13326": true,
+    "8105": true,
+    "8106": true,
+    "8107": true,
+    "8108": true,
+    "8109": true,
+    "8116": true,
+    "8117": true,
+    "8130": true,
+    "5038": true,
+    "5560": true,
+    "5561": true
+  },
+  "mysql_original_stopped_state_restored": true,
+  "mysql_data_preserved": true,
+  "shared_resources_changed_by_this_task": false,
+  "shared_adb_5037_observed_listening": false,
+  "emulator_started_this_resume": false,
+  "apk": {
+    "new_apk_built": false,
+    "deleted_count": 0,
+    "deleted_bytes": 0,
+    "remaining_owned_count": 2,
+    "retained": [
+      {
+        "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\androidTest\\debug\\app-debug-androidTest.apk",
+        "sha256": "5f5e16106971bdb78ec597c1511727eeee96a35894919df48632c57b45e8a037",
+        "bytes": 554071,
+        "purpose": "AG03 debug配套测试包"
+      },
+      {
+        "path": "D:\\project\\phone-agent\\.worktrees\\fandazi-ai\\ag03-tl09-tl10-r7-phone\\android-app\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+        "sha256": "e95c47b393ad09ee99e18c9daa3c8a3ae0cadfaec74697794716f80a0faa0c11",
+        "bytes": 238454559,
+        "purpose": "AG03 debug应用包"
+      }
+    ],
+    "free_bytes_before": {
+      "C:/": 53407965184,
+      "D:/": 29724786688
+    },
+    "free_bytes_after": {
+      "C:/": 53407965184,
+      "D:/": 29724786688
+    },
+    "space_gain_claimed": false,
+    "temporary_unassigned_count": 249,
+    "scan_error_count": 144,
+    "retained_reason": "临时包归属不明及扫描权限限制保留；本Task未构建/安装/运行Maestro，没有自有临时APK产生记录",
+    "previous_cleanup": "TL10删除4份478017256字节保留原报告，不重复计入TL11"
+  }
+}

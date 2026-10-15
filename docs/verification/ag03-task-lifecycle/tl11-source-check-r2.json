@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "source_identity": {
+    "agent": {
+      "head": "8ab5c5522651728ff995ba55d9b2dc3c3c8be8a6",
+      "master": "58a3314973c611e1482612a1863b5f9d8352afe8",
+      "candidate_commit": "ecd968b83b909ef730f5a103f29846b7c394860e",
+      "candidate_tree": "e00f7db93a58f62e1e779225c8fa0bc5a5cf6346",
+      "non_document_objects_verified": 448,
+      "drift": []
+    },
+    "phone": {
+      "head": "68466a03f24da9d4cddbb46f1a0f0907ef3997c2",
+      "master": "0b057716667b183677682e225153b8c513df1ca5",
+      "candidate_commit": "0cda1b5748a16045cdc5f50de14d5f6ddc7905ad",
+      "candidate_tree": "6db73db367be6e1ea968d49197a63bc562633e5f",
+      "non_document_objects_verified": 1179,
+      "drift": []
+    }
+  },
+  "stable_steps_verified": 60,
+  "sensitive_files_checked": 6,
+  "sensitive_hits": [],
+  "final_agent_full_passed": false,
+  "merged": false
+}
