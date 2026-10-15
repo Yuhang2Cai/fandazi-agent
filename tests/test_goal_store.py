@@ -26,7 +26,7 @@ def test_goal_store_exposes_candidate_ack_and_budget_boundaries():
 
     required = {
         "stage_goal_revision", "pending_goal_revision", "activate_goal_revision",
-        "goal_state", "consume_recovery_round", "recovery_rounds",
+        "goal_state", "consume_recovery_round", "consume_recovery_budget", "recovery_rounds",
     }
     assert required <= set(dir(TaskStore)), "TaskStore尚未提供完整目标候选/ACK/预算边界"
 
@@ -266,6 +266,22 @@ def test_recovery_budget_survives_store_rebuild_and_revision_changes(goal_case):
         case["store"].consume_recovery_round(case["fence"], case["owner"], "goal-store", 3)
     rebuilt = TaskStore(MySqlRunStore(case["engine"]), ConversationStore(case["engine"]))
     assert rebuilt.recovery_rounds(case["fence"], "goal-store") == 3
+
+
+def test_shared_read_budget_is_atomic_and_survives_store_rebuild(goal_case):
+    """GR-S04/S05：共享读取的全部目标预算同事务消费，任一耗尽时不能只推进另一目标。"""
+    from conversation.store import ConversationStore
+    from conversation.task_store import TaskStore
+    from service.state import MySqlRunStore
+
+    case = goal_case
+    keys = ("automatic-read:goal-a:read-stores:" + "a" * 64, "automatic-read:goal-b:read-stores:" + "a" * 64)
+    assert case["store"].consume_recovery_budget(case["fence"], case["owner"], keys, 1) == {keys[0]: 1, keys[1]: 1}
+    with pytest.raises(TaskConflict, match="预算"):
+        case["store"].consume_recovery_budget(case["fence"], case["owner"], keys, 1)
+
+    rebuilt = TaskStore(MySqlRunStore(case["engine"]), ConversationStore(case["engine"]))
+    assert [rebuilt.recovery_rounds(case["fence"], key) for key in keys] == [1, 1]
 
 
 def test_lost_ack_can_be_reconciled_only_with_original_candidate_hash(goal_case):

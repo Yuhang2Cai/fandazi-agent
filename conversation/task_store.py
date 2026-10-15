@@ -557,6 +557,29 @@ class TaskStore:
             counters[goal_id]=current+1;c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(recovery_counters=counters))
             return counters[goal_id]
 
+    def consume_recovery_budget(self,fence,owner,budget_keys,limit):
+        """在一个围栏事务内消费多个恢复预算键，任一耗尽时全部不变。
+
+        共享读取节点可能同时服务多个目标，因此不能逐目标提交后在中途失败。调用方传入
+        已带目标、节点和参数摘要的私有键；这些键只用于计数，不进入公开投影。
+        """
+        keys=tuple(dict.fromkeys(budget_keys))
+        if (not keys or any(not isinstance(key,str) or not key or len(key)>300 for key in keys)
+                or type(limit) is not int or limit<=0):
+            raise TaskConflict('恢复预算参数无效')
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner);row=self._goal_state_locked(c,f);counters=dict(row['recovery_counters'] or {})
+            # 先校验全部当前值，再统一写回；避免共享节点只消费部分目标后留下不可解释的半状态。
+            current={}
+            for key in keys:
+                value=counters.get(key,0)
+                if type(value) is not int or value<0:raise TaskConflict('恢复预算数据损坏')
+                if value>=limit:raise TaskConflict('目标恢复预算已耗尽')
+                current[key]=value
+            for key,value in current.items():counters[key]=value+1
+            c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(recovery_counters=counters))
+            return {key:counters[key] for key in keys}
+
     def recovery_rounds(self,fence,goal_id):
         """只读返回持久恢复轮数；缺记录为零，但损坏数据明确拒绝。"""
         f=TaskFence.parse(fence)

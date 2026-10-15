@@ -5,6 +5,7 @@
 """
 import asyncio
 import copy
+import time
 import uuid
 from contextvars import ContextVar
 from fastapi import HTTPException
@@ -151,6 +152,83 @@ class TaskRuntime:
             actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
             state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
             await self.save(state);return version
+
+    async def prepare_read_retry(self,state,node,tool,payload,decision):
+        """消费持久读取预算并保存新动作版本，成功返回后调用方才可再次访问真实后端。
+
+        参数摘要、目标集合和动作记录必须与首次失败完全一致。预算先于新版本提交；若期间
+        发生暂停、切换或取消，围栏复核会停止执行，已经消费的预算不会因重连而清零。
+        """
+        from goals.recovery import RecoveryDisposition
+        if (decision.disposition!=RecoveryDisposition.RETRY_READ or not decision.requires_new_action_version
+                or tool in WRITES or decision.argument_digest!=digest(payload)):
+            raise TaskConflict('读取恢复裁决与原动作不一致')
+        ctx=self.active()
+        if ctx is None:raise TaskConflict('读取恢复缺少可信任务认领')
+        keys=tuple('automatic-read:'+goal_id+':'+node+':'+decision.argument_digest for goal_id in decision.goal_ids)
+        # Spring许可先复核，随后在本地目标表行锁中一次消费全部关联目标预算。
+        await self.guard()
+        await asyncio.to_thread(self.store.consume_recovery_budget,ctx['fence'],ctx['owner'],keys,decision.retry_limit)
+        async with ctx['action_lock']:
+            await self.guard();actions=state.setdefault('taskActions',{});old=actions.get(node)
+            fingerprint=digest([tool,payload]);generation=ctx['fence']['executionGeneration']
+            if old is None or old.get('tool')!=tool or old.get('fingerprint')!=fingerprint or old.get('outcome') not in {'rejected','reserved'}:
+                raise TaskConflict('原读取动作已变化，不能应用恢复版本')
+            # 新读取必须生成严格更大的动作版本，确保后端收到真实新请求而不是回放首次失败键。
+            version=max(state.get('actionVersion',1),old['version'])+1
+            actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
+            state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
+            await self.save(state);return version
+
+    async def read_retry_status(self,state,node,decision):
+        """读取跨重启预算并持久化自动恢复期限，返回已用次数、耗时和剩余毫秒。
+
+        持久窗口使用 UTC epoch 毫秒用于跨进程恢复；单次进程内的实际等待和第二次调用仍由
+        ``RecoveryDeadline`` 的单调时钟收紧。系统时间回拨只把耗时钳为零，不扩大已保存期限。
+        """
+        from goals.settings import load_goal_settings
+        ctx=self.active()
+        if ctx is None:raise TaskConflict('读取恢复缺少可信任务认领')
+        keys=tuple('automatic-read:'+goal_id+':'+node+':'+decision.argument_digest for goal_id in decision.goal_ids)
+        await self.guard()
+        counts=await asyncio.gather(*(asyncio.to_thread(self.store.recovery_rounds,ctx['fence'],key) for key in keys))
+        now_ms=time.time_ns()//1_000_000;settings=load_goal_settings()['goal_recovery'];total=settings['automatic_recovery_deadline_ms']
+        window_key=digest(['automatic-read-window',node,decision.argument_digest,decision.goal_ids])
+        windows=state.setdefault('goalRecoveryWindows',{});window=windows.get(window_key)
+        if window is None:
+            window=dict(startedAtEpochMs=now_ms,deadlineAtEpochMs=now_ms+total);windows[window_key]=window
+            await self.save(state)
+        if (not isinstance(window,dict) or type(window.get('startedAtEpochMs')) is not int
+                or type(window.get('deadlineAtEpochMs')) is not int
+                or window['deadlineAtEpochMs']-window['startedAtEpochMs']!=total):
+            raise TaskConflict('读取恢复期限数据损坏')
+        # 墙钟回拨时最多恢复到原始总预算，不能得到超过冻结上限的新窗口；前跳则正常耗尽。
+        remaining=min(total,max(0,window['deadlineAtEpochMs']-now_ms));elapsed=total-remaining
+        return max(counts,default=0),elapsed,remaining
+
+    async def reconcile_goal_write(self,state,node,tool):
+        """只读核查原写动作键；committed 收敛原动作，unknown 保持不确定且不保存新键。
+
+        回执只恢复目标判定所需的最小资源/状态，不能伪造原完整工具响应、准备凭证或后继
+        读取字段。账号、task、run、turn 与 epoch 仍由 ``TaskAuthorityClient`` 逐项复核。
+        """
+        from goals.recovery import ReceiptMismatch, normalize_committed_receipt
+        ctx=self.active()
+        if ctx is None or tool not in WRITES:raise TaskConflict('写入核查缺少可信任务或写工具')
+        action=state.get('taskActions',{}).get(node)
+        if (action is None or action.get('tool')!=tool or action.get('outcome')!='uncertain'
+                or type(action.get('version')) is not int or action['version']<=0):
+            raise TaskConflict('原写动作不处于待核查状态')
+        execution_key=ctx['request'].run_id+':'+node+':'+str(action['version'])
+        await self.guard();proof=await self.authority.receipt(ctx['request'],execution_key);await self.guard()
+        try:result=normalize_committed_receipt(tool,execution_key,proof)
+        except ReceiptMismatch as error:raise TaskConflict('原执行回执与写动作不一致') from error
+        if result is None:return None
+        if state.get('inFlightWrite')==node:state.pop('inFlightWrite',None)
+        # 仅当所有历史动作都已离开 uncertain，才清除整轮不确定标记；其他原写仍须继续核查。
+        action['outcome']='committed';action['result']=copy.deepcopy(result)
+        state['uncertain']=any(row.get('outcome')=='uncertain' for row in state.get('taskActions',{}).values())
+        await self.save(state);return result
 
     async def settle_invalidation(self,state):
         """先保存待撤销检查点，再调用固定内部管理入口；原回执重试不会撤销后续新准备。"""

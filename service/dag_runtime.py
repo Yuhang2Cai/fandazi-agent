@@ -3,6 +3,7 @@
 import asyncio
 import json
 import re
+import time
 from dataclasses import asdict
 
 from dag.executor import DAGExecutor
@@ -11,6 +12,7 @@ from dag.tool_adapters import ToolExecutionError
 from dag.tool_registry import ToolRegistry
 from dag.validator import DAGPlanValidator
 from service.models import ToolFailure
+from goals.recovery import RecoveryDeadline, RecoveryDisposition
 
 
 # 写动作只能引用各自准备节点的凭证；不能使用模型编造的值或复用另一动作授权。
@@ -66,23 +68,78 @@ class SpringDagRegistry(ToolRegistry):
         super().__init__(specs=specs)
 
     async def invoke_task(self, task_id, name, arguments):
-        """调用节点并落库；成功检查点只能来自后端，恢复时不重复调用已完成节点。"""
-        try:
-            # 保留白名单校验；未补显示名的新工具也不把内部协议文档泄露到聊天进度中。
-            self.require(name)
-            result = await self.engine._call(self.state, self.request, self.emit, name, arguments,
-                                             PROGRESS_LABELS.get(name, "处理请求"), task_id=task_id)
-        except ToolFailure as error:
-            # 写入不确定信息保存在内部状态；公开 DAG 错误只给稳定码。
+        """调用节点并落库；只读至多重试一次，未知写只核查原执行身份。"""
+        started_ms=time.monotonic_ns()//1_000_000
+
+        async def capture_failure(error):
+            """把一次实际失败覆盖到当前节点证据，并在任何后续恢复动作之前持久化。"""
             self.state["uncertain"] = self.state.get("uncertain", False) or error.uncertain
             if self.goal_runtime is not None:
                 action=self.state.get('taskActions',{}).get(task_id,{})
                 self.goal_runtime.capture_failure(task_id,name,arguments,error_code=error.code,retryable=error.retryable,
                     uncertain=error.uncertain,action_version=action.get('version',self.state.get('actionVersion',1)))
                 self.state['goalEvidenceRefs']=self.goal_runtime.evidence_refs()
-                # 失败同样是完成判定所需证据；必须在DAG聚合和公开停点之前落入原检查点。
                 await self.engine.save(self.state)
-            raise ToolExecutionError(name, error.code, "后端工具未完成") from error
+
+        async def call_backend():
+            """执行同一节点和参数；动作版本由 TaskRuntime 的持久记录决定。"""
+            return await self.engine._call(self.state, self.request, self.emit, name, arguments,
+                                           PROGRESS_LABELS.get(name, "处理请求"), task_id=task_id)
+
+        try:
+            # 保留白名单校验；未补显示名的新工具也不把内部协议文档泄露到聊天进度中。
+            self.require(name)
+            result = await call_backend()
+        except ToolFailure as error:
+            # 失败同样是完成判定所需证据；必须在DAG聚合和公开停点之前落入原检查点。
+            await capture_failure(error)
+            if self.goal_runtime is None:
+                raise ToolExecutionError(name, error.code, "后端工具未完成") from error
+            configured_task_runtime=getattr(self.engine,"task_runtime",None)
+            task_runtime=configured_task_runtime if configured_task_runtime is not None and configured_task_runtime.active() else None
+            if task_runtime is None:
+                raise ToolExecutionError(name, error.code, "后端工具未完成") from error
+
+            # 先读持久次数和期限，再由纯策略裁决；重连不会把 attempts_used 恢复为零。
+            provisional=self.goal_runtime.recover(task_id,name,arguments,error_code=error.code,retryable=error.retryable,
+                uncertain=error.uncertain,elapsed_ms=max(0,(time.monotonic_ns()//1_000_000)-started_ms))
+            if provisional.disposition==RecoveryDisposition.RETRY_READ:
+                attempts,elapsed_ms,remaining_ms=await task_runtime.read_retry_status(self.state,task_id,provisional)
+                decision=self.goal_runtime.recover(task_id,name,arguments,error_code=error.code,retryable=error.retryable,
+                    uncertain=error.uncertain,attempts_used=attempts,elapsed_ms=elapsed_ms)
+            else:
+                decision=provisional;remaining_ms=0
+
+            if decision.disposition==RecoveryDisposition.RETRY_READ and remaining_ms>0:
+                # 单调时钟约束退避和第二次读取；第二次动作版本在真实HTTP之前持久化。
+                deadline=RecoveryDeadline(total_ms=remaining_ms,now_ms=lambda:time.monotonic_ns()//1_000_000)
+                if await deadline.wait(decision.delay_ms):
+                    try:
+                        await task_runtime.prepare_read_retry(self.state,task_id,name,arguments,decision)
+                        # 退避、围栏复核和新动作版本持久化共用同一单调窗口，不能在准备后重置十秒预算。
+                        remaining_after_prepare=deadline.remaining_ms()
+                        if remaining_after_prepare<=0:
+                            raise asyncio.TimeoutError
+                        timeout_seconds=remaining_after_prepare/1000
+                        result=await asyncio.wait_for(call_backend(),timeout=timeout_seconds)
+                    except asyncio.TimeoutError:
+                        repeated=ToolFailure('DEPENDENCY_UNAVAILABLE','自动恢复读取超过总期限',retryable=True)
+                        await capture_failure(repeated)
+                        raise ToolExecutionError(name,repeated.code,'后端工具未完成') from repeated
+                    except ToolFailure as repeated:
+                        await capture_failure(repeated)
+                        raise ToolExecutionError(name,repeated.code,'后端工具未完成') from repeated
+                else:
+                    raise ToolExecutionError(name,error.code,'后端工具未完成') from error
+            elif decision.disposition==RecoveryDisposition.RECHECK_ORIGINAL:
+                # 写入响应丢失只GET原 run/node/version；unknown保持原状态，绝不分配新键或新准备。
+                recovered=await task_runtime.reconcile_goal_write(self.state,task_id,name)
+                if recovered is None:raise ToolExecutionError(name,error.code,'后端工具结果待核查') from error
+                result=recovered
+                await self.emit('progress',dict(stepId=task_id,label=PROGRESS_LABELS.get(name,'处理请求'),stepStatus='succeeded'))
+                await self.emit('tool_result',dict(toolName=name,ok=True,data={'completed':True},error=None))
+            else:
+                raise ToolExecutionError(name, error.code, "后端工具未完成") from error
         if self.goal_runtime is not None:
             action=self.state.get('taskActions',{}).get(task_id,{})
             self.goal_runtime.capture_success(task_id,name,arguments,result,

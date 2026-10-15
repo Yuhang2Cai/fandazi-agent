@@ -7,7 +7,7 @@ from urllib.parse import quote
 import httpx
 import jwt
 from service.contracts import Contracts
-from conversation.tasks import TaskConflict,TaskFenced
+from conversation.tasks import TaskConflict,TaskFenced,digest
 
 
 class TaskAuthorityClient:
@@ -50,7 +50,8 @@ class TaskAuthorityClient:
 
     async def reprepare_payment(self,request,order_id,version):
         """仅确定性恢复处理器调用；绑定原停点/订单、新动作版本，不创建订单或支付。"""
-        raw=dict(schemaVersion='2.2',requestId=request.context['taskAdmission']['fence']['turnId']+'-payment',fence=request.context['taskAdmission']['fence'],orderId=order_id,actionVersion=version)
+        protocol='2.3' if request.schema_version=='2.3' else '2.2'
+        raw=dict(schemaVersion=protocol,requestId=request.context['taskAdmission']['fence']['turnId']+'-payment',fence=request.context['taskAdmission']['fence'],orderId=order_id,actionVersion=version)
         self.contracts.task_payload('taskPaymentPreparationRequest',raw)
         result=await self.call('POST','/internal/v2/task-payments/reprepare',request.user_id,body=raw)
         self.contracts.task_payload('taskPaymentPreparationResult',result);return result
@@ -60,8 +61,22 @@ class TaskAuthorityClient:
         f=request.context['taskAdmission']['fence'];s=f['scope']
         result=await self.call('GET','/internal/v2/task-executions/'+quote(execution_key,safe=''),request.user_id,
             params=dict(userId=request.user_id,sessionId=request.session_id,conversationEpoch=s['conversationEpoch'],conversationTaskId=f['conversationTaskId'],runId=f['runId'],turnId=f['turnId']))
-        if result.get('state') not in {'unknown','committed'} or result.get('conversationTaskId')!=f['conversationTaskId'] or result.get('runId')!=f['runId'] or result.get('turnId')!=f['turnId']:
+        expected_schema='2.3' if getattr(request,'schema_version','2.2')=='2.3' else '2.2'
+        common={'schemaVersion','state','executionKeyHash','conversationTaskId','runId','turnId','resources','summary'}
+        expected_fields=common|({'toolName'} if result.get('state')=='committed' else set())
+        resource_fields={'orderId','voucherId','quoteId'}|(
+            {'refundRequestId','complaintTicketId'} if expected_schema=='2.3' else {'refundId','complaintId'})
+        resources=result.get('resources');summary=result.get('summary')
+        if (set(result)!=expected_fields or result.get('schemaVersion')!=expected_schema
+                or result.get('state') not in {'unknown','committed'}
+                or result.get('executionKeyHash')!=digest(execution_key)
+                or not isinstance(resources,dict) or not set(resources)<=resource_fields
+                or not isinstance(summary,dict) or not set(summary)<={'status','reasonCode'}
+                or result.get('conversationTaskId')!=f['conversationTaskId'] or result.get('runId')!=f['runId'] or result.get('turnId')!=f['turnId']):
             raise TaskConflict('执行回查归属不符')
+        if (result['state']=='unknown' and (resources or result.get('toolName') is not None or set(summary)-{'reasonCode'})):
+            raise TaskConflict('未知执行回查夹带业务结果')
+        if result['state']=='committed' and set(summary)-{'status'}:raise TaskConflict('已提交执行回查夹带非业务状态')
         return result
 
     async def invalidate_preparation(self,request,version,fields):

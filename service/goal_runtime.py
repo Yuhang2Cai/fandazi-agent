@@ -25,6 +25,8 @@ from goals.models import (
     SourceRef,
 )
 from conversation.tasks import digest
+from goals.recovery import RecoveryDecision, RecoveryPolicy, argument_fingerprint
+from goals.settings import load_goal_settings
 
 
 WRITE_TOOLS = frozenset(("create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"))
@@ -267,6 +269,39 @@ class GoalRuntime:
     def _contracts_for(self, node_id: str) -> tuple[GoalContract, ...]:
         """返回节点明确归属的目标；零归属节点不能产生可用于满足目标的证据。"""
         return tuple(contract for contract in self.contracts if node_id in contract.node_ids)
+
+    def recover(
+        self,
+        node_id: str,
+        tool: str,
+        arguments: Mapping[str, Any],
+        *,
+        error_code: str,
+        retryable: bool,
+        uncertain: bool,
+        attempts_used: int = 0,
+        elapsed_ms: int = 0,
+    ) -> RecoveryDecision:
+        """为单个失败节点选择有界恢复动作；不消费预算，也不直接调用工具或原回执接口。"""
+        contracts = self._contracts_for(node_id)
+        if not contracts:
+            raise ValueError("失败节点没有目标归属，不能进入目标恢复")
+        settings = load_goal_settings()["goal_recovery"]
+        policy = RecoveryPolicy(
+            read_retry_limit=settings["read_retry_limit"],
+            retry_delay_ms=settings["retry_delay_ms"],
+            automatic_deadline_ms=settings["automatic_recovery_deadline_ms"],
+        )
+        return policy.decide(
+            tool=tool,
+            goal_ids=tuple(contract.goal_id for contract in contracts),
+            argument_digest=argument_fingerprint(arguments),
+            error_code=error_code,
+            retryable=retryable,
+            uncertain=uncertain,
+            attempts_used=attempts_used,
+            elapsed_ms=elapsed_ms,
+        )
 
     def capture_success(
         self,
