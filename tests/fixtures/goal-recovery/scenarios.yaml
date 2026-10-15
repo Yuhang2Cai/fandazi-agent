@@ -1,0 +1,39 @@
+version: ag04-goal-recovery-r1
+# 本文件是独立验收金标：只描述输入状态与预期，不调用生产判定器生成答案。
+scenarios:
+  - {id: GR-S01, title: 单目标证据完整后满足, expected: satisfied}
+  - {id: GR-S02, title: 计划遗漏用户目标时整图停止, expected: clarify}
+  - {id: GR-S03, title: 两项查询一成一败只恢复失败分支, expected: recoverable}
+  - {id: GR-S04, title: 暂时只读失败至多自动重试一次, expected: satisfied}
+  - {id: GR-S05, title: 只读预算耗尽保持未完成, expected: recoverable}
+  - {id: GR-S06, title: 依赖失败阻断后继但保留独立成功, expected: blocked_dependency}
+  - {id: GR-S07, title: 已提交写不因另一写失败而重放, expected: recoverable}
+  - {id: GR-S08, title: 明确写拒绝后重新准备及确认, expected: waiting_confirmation}
+  - {id: GR-S09, title: 写已提交响应丢失后由原回执收敛, expected: satisfied}
+  - {id: GR-S10, title: 写回执查无记录仍保持待核查, expected: unknown_outcome}
+  - {id: GR-S11, title: 错归属回执拒绝应用, expected: unknown_outcome}
+  - {id: GR-S12, title: 未完成目标纠正只影响依赖闭包, expected: recoverable}
+  - {id: GR-S13, title: 已提交对象不能被原任务改写, expected: failed}
+  - {id: GR-S14, title: 准备过期或价格变化需要新确认, expected: waiting_confirmation}
+  - {id: GR-S15, title: 原订单支付只重准备不重建订单, expected: waiting_confirmation}
+  - {id: GR-S16, title: 申请提交不等于退款到账或投诉解决, expected: unsupported}
+  - {id: GR-S17, title: 查询空结果与寻找符合对象分开判定, expected: waiting_input}
+  - {id: GR-S18, title: 无法验证的限制明确列为未核验, expected: waiting_input}
+  - {id: GR-S19, title: 非法残余图整体拒绝且零执行, expected: failed}
+  - {id: GR-S20, title: 残余模型超时保留原成功事实, expected: recoverable}
+  - {id: GR-S21, title: 恢复请求同体幂等异体冲突, expected: recoverable}
+  - {id: GR-S22, title: 残余计划与旧确认竞争时旧确认失效, expected: waiting_confirmation}
+  - {id: GR-S23, title: 暂停切换取消与恢复竞争受任务围栏裁决, expected: recoverable}
+  - {id: GR-S24, title: 两端版本提交间崩溃只按原请求补查, expected: recoverable}
+  - {id: GR-S25, title: 目标投影轮次与事件同事务, expected: satisfied}
+  - {id: GR-S26, title: 冷启动断网重连只读恢复, expected: recoverable}
+  - {id: GR-S27, title: 跨账号纪元和迟到事件隔离, expected: failed}
+  - {id: GR-S28, title: 老协议开关关闭和混合版本安全拒绝, expected: failed}
+  - {id: GR-S29, title: 十三类目标边界及允许工具完整, expected: satisfied}
+  - {id: GR-S30, title: 共享依赖纠正使全部消费者失效, expected: recoverable}
+  - {id: GR-S31, title: 放弃剩余目标保留已完成结果, expected: cancelled}
+  - {id: GR-S32, title: 公开投影日志和模型输入无私密字段, expected: satisfied}
+  - {id: GR-S33, title: 推荐任务合法跟进新建同任务运行, expected: satisfied}
+  - {id: GR-S34, title: 历史写事实与当前资格分开判断, expected: blocked_dependency}
+  - {id: GR-S35, title: 目标修订与业务提交竞争只有一个有效顺序, expected: recoverable}
+  - {id: GR-S36, title: 目标事件乱序重复丢失时只读重载, expected: recoverable}
