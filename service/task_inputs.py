@@ -19,6 +19,7 @@ from conversation.task_context import project_task_snapshot
 from conversation.session import ContextSession
 from conversation.budget import ModelBudget,load_profile
 from service.auth import verify
+from goals.models import GoalContext
 
 # 归属提示词单独版本化：保持r2阈值/协议/开发金标不变，在线结果不得和旧提示直接混合。
 OWNERSHIP_PROMPT_VERSION='task-ownership-prompt-r8'
@@ -46,7 +47,7 @@ class InputButton(BaseModel):
 class TaskInputRequest(BaseModel):
     """受理前内部请求；directory是公开快照，禁止加入slots、grant或客户端自造工具结果。"""
     model_config=ConfigDict(extra='forbid',strict=True)
-    schemaVersion:Literal['2.2']
+    schemaVersion:Literal['2.2','2.3']
     scope:InputScope
     requestId:str=Field(min_length=1,max_length=100)
     query:str=Field(min_length=1,max_length=4000)
@@ -54,10 +55,16 @@ class TaskInputRequest(BaseModel):
     button:InputButton|None=None
     confirmationVerified:bool=False
     selectedContext:dict|None=None
+    # 只有2.3纠正入口携带三版本与原目标集合；它不包含完成事实、工具名或确认凭证。
+    goalContext:GoalContext|None=None
 
     @model_validator(mode='after')
     def verify_selected_context(self):
         """内部可信证据也需严格类型/版本/唯一列表检查；客户端只能在Spring入口提供最小selectionRef。"""
+        if self.schemaVersion=='2.3' and self.goalContext is None:
+            raise ValueError('2.3任务输入缺少当前目标版本')
+        if self.schemaVersion=='2.2' and self.goalContext is not None:
+            raise ValueError('2.2任务输入不接受目标版本字段')
         if self.selectedContext is None:return self
         from conversation.presentation import SelectionRef,PresentationEvidence
         value=self.selectedContext
@@ -178,7 +185,7 @@ class TaskInputCoordinator:
         front=directory['currentTask'];waiting=front['stopPoint']['awaitingField'] if front else None
         value=await self.interpreter.interpret(payload.query,directory,verified_button=raw['button'],
             verified_confirmation=payload.confirmationVerified,waiting_field=waiting)
-        result=dict(schemaVersion='2.2',requestId=payload.requestId,action=value.action,targetTaskId=value.target_task_id,
+        result=dict(schemaVersion=payload.schemaVersion,requestId=payload.requestId,action=value.action,targetTaskId=value.target_task_id,
             targetTaskVersion=value.target_task_version,newRequest=value.new_request,reasonCode=value.reason,question=value.question,
             intent=None,purpose=None,taskKind=None,focusVersion=directory['focusVersion'],returnTo=None,
             bodySha256=hashlib.sha256(payload.query.encode()).hexdigest(),executionQuerySha256=hashlib.sha256(
@@ -189,7 +196,9 @@ class TaskInputCoordinator:
             # 两候选校验已证明当前目标/版本和置信门槛；纯展示自然表达与审核整句都不属于新业务。
             # 含字段/限制的普通continue仍沿原分类/解释路径，不因“继续”二字吞掉用户的新条件。
             new_run=False
-        if value.action=='revise' and front and front['intent']=='composite' and front['stopPoint']['kind']=='waiting_confirmation':
+        if (payload.schemaVersion=='2.2' and value.action=='revise' and front and front['intent']=='composite'
+                and front['stopPoint']['kind']=='waiting_confirmation'):
+            # 兼容协议没有目标/计划/effect三版本，继续保持原安全拒绝，不能借新实现静默升级旧任务。
             result.update(action='clarify',question='当前复合计划已准备，修改计划请取消当前任务后重新发起。',reasonCode='replan_not_supported')
             new_run=False
         if new_run:

@@ -101,6 +101,39 @@ class TaskRuntime:
         state['goalEvidenceRefs']=runtime.evidence_refs()
         return runtime
 
+    async def apply_goal_revision(self,state,request,candidate,*,request_id,invalidated_node_ids=()):
+        """提交2.3剩余计划候选，并在权威 ACK 后更新本轮目标围栏与私有检查点。
+
+        该方法只接收已经通过 ``ResidualPlanner`` 全量校验的候选。Spring 提交与本地候选
+        激活由 ``GoalRevisionCoordinator`` 按唯一顺序完成；明确冲突、错误摘要或待核查状态
+        都不会修改 ``state``。成功后清除旧确认展示，业务工具只能使用新的三版本围栏。
+        """
+        if request.schema_version!='2.3':raise TaskConflict('旧协议不能提交目标修订')
+        ctx=self.active()
+        if ctx is None:raise TaskConflict('目标修订缺少可信任务认领')
+        current=await asyncio.to_thread(self.store.goal_state,ctx['fence'])
+        expected={name:current[name] for name in ('goalRevision','planRevision','effectVersion')}
+        supplied=request.context.get('goalContext') or {}
+        if any(supplied.get(name)!=value for name,value in expected.items()):
+            raise TaskConflict('目标修订请求版本不是当前活动版本')
+        from service.goal_runtime import GoalRevisionCoordinator
+        coordinator=GoalRevisionCoordinator(self.store,self.authority)
+        receipt=await coordinator.apply(request,ctx['fence'],ctx['owner'],request_id,expected,candidate,state,
+            invalidated_node_ids=invalidated_node_ids)
+        goal_ids=tuple(item['goalId'] for item in candidate['goalContracts'] if not item.get('cancelled',False))
+        request.context['goalContext']=dict(goalRevision=receipt['goalRevision'],planRevision=receipt['planRevision'],
+            effectVersion=receipt['effectVersion'],goalIds=list(goal_ids))
+        # Spring修订事务已经撤销本任务旧grant；本地同时清除旧摘要与确认版本，避免界面旧按钮被再次解释。
+        state['actionVersion']=state.get('actionVersion',1)+1
+        for key in ('prepared','summary','action','waitingTaskId','confirmedTasks','contextConfirmedVersion',
+                'confirmationDealTitle','taskPreparationInvalidation'):
+            state.pop(key,None)
+        state['phase']='initial';state['goalRevisionApplied']=request_id
+        # 本轮曾为旧版本构造的纯协调器已经失效；后续执行必须从激活后的合同重新构造。
+        ctx.pop('goal_runtime',None)
+        await self.save(state)
+        return receipt
+
     async def reconcile_control(self,scope,command_id):
         """只读原执行receipt核实未知写，网络在事务外；成功保存原完成节点后才刷新原ACK。
 

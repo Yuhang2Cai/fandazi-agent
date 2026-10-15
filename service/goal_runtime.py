@@ -7,8 +7,11 @@
 
 from __future__ import annotations
 
+import asyncio
+import copy
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import inspect
 from typing import Any, Callable, Mapping, Sequence
 
 from dag.models import DAGPlan, DAGTaskResult
@@ -30,6 +33,80 @@ from goals.settings import load_goal_settings
 
 
 WRITE_TOOLS = frozenset(("create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"))
+
+
+class GoalRevisionUnknown(RuntimeError):
+    """表示修订 POST 的提交结果未知；只能回查原 requestId，不能直接重发或换身份。"""
+
+
+class GoalRevisionCoordinator:
+    """按“本地候选 → Spring CAS → 本地激活”的唯一顺序提交目标修订。"""
+
+    def __init__(self, store: Any, authority: Any) -> None:
+        """注入私有 TaskStore 与非模型 Spring 管理客户端。"""
+        self.store = store
+        self.authority = authority
+
+    async def apply(
+        self,
+        request: Any,
+        fence: Mapping[str, Any],
+        owner: str,
+        request_id: str,
+        expected: Mapping[str, int],
+        candidate: Mapping[str, Any],
+        state: dict[str, Any],
+        *,
+        invalidated_node_ids: Sequence[str] = (),
+    ) -> Mapping[str, Any]:
+        """提交并激活一个候选；任一 CAS 失败都保持调用前检查点不变。
+
+        HTTP 在两个本地短事务之间执行。仅网络未知会查询同一 ``requestId``；明确冲突
+        直接上抛。活动计划和证据必须在本地候选成功激活后才替换。
+        """
+        pending = await self._call(self.store.stage_goal_revision, fence, owner, request_id, dict(expected), dict(candidate))
+        try:
+            receipt = await self.authority.commit_goal_revision(request, fence, pending, dict(expected), dict(candidate))
+        except GoalRevisionUnknown:
+            receipt = await self.authority.read_goal_revision(
+                request.user_id,
+                request.session_id,
+                fence["conversationTaskId"],
+                request_id,
+            )
+        await self._call(self.store.activate_goal_revision, fence, owner, receipt)
+
+        # 只有本地 CAS 激活成功后才修改内存检查点；异常路径没有半张新图或证据丢失。
+        invalidated = set(invalidated_node_ids)
+        state["plan"] = copy.deepcopy(candidate["plan"])
+        state["completedTasks"] = {
+            key: value for key, value in state.get("completedTasks", {}).items() if key not in invalidated
+        }
+        state["goalEvidenceRefs"] = [
+            row for row in state.get("goalEvidenceRefs", []) if row.get("nodeId") not in invalidated
+        ]
+        projection = candidate["projection"]
+        # 新计划与同版本公开结果在同一内存检查点中落下；TaskRuntime随后一次保存，
+        # 避免进程在ACK后留下“新图+旧目标结果”的可恢复半状态。
+        state["goalOutcomes"] = {
+            "aggregateStatus": projection["aggregateStatus"],
+            "outcomes": copy.deepcopy(projection["outcomes"]),
+        }
+        state["goalRevisionRequestId"] = request_id
+        return receipt
+
+    @staticmethod
+    async def _call(method: Callable[..., Any], *args: Any) -> Any:
+        """兼容生产同步数据库方法与异步测试替身，避免在模块内持锁等待网络。"""
+        # 生产 TaskStore 使用同步 SQLAlchemy；先在线程内完成短事务，不能在事件循环直接调用。
+        # 异步测试替身则保持原协程语义，便于断言本地候选、远端提交和本地激活的严格顺序。
+        if inspect.iscoroutinefunction(method):
+            return await method(*args)
+        value = await asyncio.to_thread(method, *args)
+        # 某些适配器用普通可调用对象返回协程；识别返回值，避免把未等待协程误当事务回执。
+        if inspect.isawaitable(value):
+            return await value
+        return value
 
 
 def _identifier(row: Mapping[str, Any]) -> str | None:
@@ -424,6 +501,13 @@ class GoalRuntime:
                 }
             )
         return rows
+
+    def evidence_records(self) -> tuple[EvidenceRecord, ...]:
+        """返回当前安全证据的不可变快照，供剩余计划计算提交锚点与失效闭包。
+
+        调用方只能读取固定 ``EvidenceRecord``；完整工具响应和确认凭证从未进入该集合。
+        """
+        return tuple(sorted(self._evidence.values(), key=lambda item: (item.goal_id, item.node_id)))
 
     @staticmethod
     def _restore_evidence(raw: Mapping[str, Any]) -> EvidenceRecord:

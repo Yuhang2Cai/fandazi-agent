@@ -4,7 +4,7 @@ import asyncio
 import json
 import re
 import time
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 from dag.executor import DAGExecutor
 from dag.models import DAGGoal, DAGPlan, DAGPlanningRequest, DAGTask, DAGTaskResult, ToolSpec
@@ -277,6 +277,108 @@ def context_plan_evidence(plan,session,policy,query,*,origin_source_id=None):
     return dict(errors=sorted(set(errors)),objects=objects)
 
 
+def _revision_constraints(query):
+    """在已被归属层判定为 revise 后提取少量确定性数值纠正。
+
+    本函数不识别意图、不选择任务，也不从模糊关键词触发业务动作；它只把完整纠正原文中的
+    明确数量或人民币上限映射为合同字段。其他自由文本没有可验证的结构化约束，因此必须
+    澄清，不能把原文占位字段写入合同后再让 Planner 自行解释其含义。
+    """
+    quantity=re.fullmatch(r'\s*(?:数量)?(?:改为|改成|调整为)\s*([1-9][0-9]?|100)\s*份\s*',query)
+    if quantity:return {'quantity':int(quantity.group(1))}
+    budget=re.fullmatch(r'\s*(?:预算|每份预算)?(?:改为|改成|调整为|不超过|控制在)\s*([1-9][0-9]{0,5})\s*元\s*',query)
+    if budget:return {'budget_max_cents':int(budget.group(1))*100}
+    raise ToolFailure('VALIDATION_ERROR','请明确修改数量或人民币预算；其他条件需重新说明字段和范围')
+
+
+def _revision_goal_ids(state,plan):
+    """从实际等待节点或唯一未完成目标确定纠正范围；多目标歧义明确停下。"""
+    waiting=state.get('waitingTaskId')
+    if waiting:
+        task=next((item for item in plan.tasks if item.task_id==waiting),None)
+        if task is not None:return tuple(task.goal_ids)
+    statuses={item.get('goalId'):item.get('status') for item in state.get('goalOutcomes',{}).get('outcomes',[])}
+    unfinished=tuple(goal.goal_id for goal in plan.goals if statuses.get(goal.goal_id) not in {'satisfied','cancelled'})
+    if len(unfinished)==1:return unfinished
+    if not statuses and len(plan.goals)==1:return (plan.goals[0].goal_id,)
+    raise ToolFailure('VALIDATION_ERROR','当前有多个未完成目标，请明确要修改哪一个目标')
+
+
+def _contract_wire(contract):
+    """把强类型私有合同转换为 TaskStore 固定字段；不序列化 scope、凭证或完整证据。"""
+    return dict(goalId=contract.goal_id,intent=contract.intent,purpose=contract.purpose,description=contract.description,
+        sourceRef=dict(sourceMessageId=contract.source_ref.source_message_id,conversationEpoch=contract.source_ref.conversation_epoch,
+            start=contract.source_ref.start,end=contract.source_ref.end),objectBindings=dict(contract.object_bindings),
+        constraints=dict(contract.constraints),supersedes=list(contract.supersedes),incompleteItems=list(contract.incomplete_items),
+        predicateId=contract.predicate_id,expectedEffect=contract.expected_effect,nodeIds=list(contract.node_ids),cancelled=contract.cancelled)
+
+
+def _revision_projection(goal_state,contracts,fence,target_ids,next_goal,next_plan):
+    """保留已完成公开事实，为受影响目标生成同新版本的 pending 结果。"""
+    previous={item.get('goalId'):item for item in goal_state.get('goalOutcomes',[]) if isinstance(item,dict)}
+    outcomes=[];targets=set(target_ids)
+    for contract in contracts:
+        old=previous.get(contract.goal_id,{})
+        changed=contract.goal_id in targets
+        status='cancelled' if contract.cancelled else 'pending' if changed else old.get('status','pending')
+        outcome=dict(goalId=contract.goal_id,description=contract.description,status=status,
+            reasonCode='user_dropped_remaining' if contract.cancelled else 'awaiting_execution' if changed else old.get('reasonCode','awaiting_execution'),
+            resourceSummary=old.get('resourceSummary'),
+            completedConditionLabels=list(old.get('completedConditionLabels',[])),
+            missingConditionLabels=[] if contract.cancelled else list(contract.incomplete_items),
+            allowedActions=[],goalRevision=next_goal,planRevision=next_plan,effectVersion=goal_state['effectVersion'])
+        outcomes.append(outcome)
+    statuses={item['status'] for item in outcomes}
+    aggregate=('all_satisfied' if statuses=={'satisfied'} else 'cancelled' if statuses=={'cancelled'} else
+        'unknown_outcome' if 'unknown_outcome' in statuses else 'partial')
+    return dict(schemaVersion='2.3',conversationTaskId=fence['conversationTaskId'],taskVersion=fence['taskVersion'],
+        goalRevision=next_goal,planRevision=next_plan,effectVersion=goal_state['effectVersion'],aggregateStatus=aggregate,
+        outcomes=outcomes,availableActions=[])
+
+
+async def _revise_composite(engine,state,request,registry,context_session,plan):
+    """完成2.3复合目标纠正；Spring ACK 前不更换计划或执行任何候选节点。"""
+    if engine.task_runtime is None or not engine.task_runtime.active():
+        raise ToolFailure('DEPENDENCY_UNAVAILABLE','目标修订缺少可信任务协调器')
+    old_runtime=await engine.task_runtime.prepare_goal_runtime(state,request,plan)
+    contracts=old_runtime.contracts;evidence=old_runtime.evidence_records();targets=_revision_goal_ids(state,plan)
+    source=request.context.get('conversationSource') or {};source_id=source.get('sourceMessageId');epoch=source.get('conversationEpoch')
+    if not isinstance(source_id,str) or not source_id or not isinstance(epoch,str) or not epoch:
+        raise ToolFailure('VALIDATION_ERROR','目标纠正缺少可信原文来源')
+    from goals.models import SourceRef
+    from goals.residual import GoalCorrection,ResidualPlanError,ResidualPlanner
+    correction=GoalCorrection(SourceRef(source_id,epoch,0,len(request.query)),targets,_revision_constraints(request.query))
+    planner=ResidualPlanner(registry,engine.intent_policy)
+    anchor_ids=tuple(record.node_id for record in evidence if record.tool_name in {
+        'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'} and record.facts.get('receipt_committed') is True)
+    planning_request=DAGPlanningRequest(request.query,request.trace_id,registry.specs(),context_session=context_session,
+        binding_context={key:value for key,value in request.context.items() if key in {'cityCode','selectedStoreId','selectedDealId','latitude','longitude'}})
+    try:
+        residual=await planner.replan(plan,contracts,evidence,correction,
+            lambda:engine.planner.plan_residual(planning_request,plan,tuple(item.goal_id for item in contracts),anchor_ids))
+    except ResidualPlanError as error:
+        # 稳定错误码只存私有拒绝记录；公开文案不回显模型输出、对象或内部节点。
+        state.setdefault('planningRejections',[]).append(dict(attempt=len(state.get('planningRejections',[]))+1,codes=[error.code]))
+        await engine.save(state)
+        raise ToolFailure('VALIDATION_ERROR','修改后的剩余计划不安全，请明确目标或重新发起独立任务') from error
+    active=engine.task_runtime.active();fence=active['fence']
+    goal_state=await asyncio.to_thread(engine.task_runtime.store.goal_state,fence)
+    next_goal=goal_state['goalRevision']+1;next_plan=goal_state['planRevision']+1
+    revised_contracts=tuple(replace(item,goal_revision=next_goal,plan_revision=next_plan,effect_version=goal_state['effectVersion']) for item in residual.contracts)
+    revised_goals=tuple(replace(item,source=request.query) if item.goal_id in set(targets) else item for item in residual.plan.goals)
+    # planId由原turn和候选内容稳定派生；重试同一请求得到同一候选摘要，不创建第二份修订。
+    from conversation.tasks import digest
+    revised_plan=replace(residual.plan,plan_id='residual-'+digest([fence['turnId'],asdict(residual.plan)])[:32],goals=revised_goals)
+    projection=_revision_projection(goal_state,revised_contracts,fence,targets,next_goal,next_plan)
+    candidate=dict(goalRevision=next_goal,planRevision=next_plan,effectVersion=goal_state['effectVersion'],
+        goalContracts=[_contract_wire(item) for item in revised_contracts],plan=asdict(revised_plan),projection=projection)
+    request_id=fence['turnId']+'-goal-revision'
+    await engine.task_runtime.apply_goal_revision(state,request,candidate,request_id=request_id,
+        invalidated_node_ids=residual.invalidated_node_ids)
+    state['goalOutcomes']=dict(aggregateStatus=projection['aggregateStatus'],outcomes=projection['outcomes'])
+    return revised_plan
+
+
 async def execute_composite(engine, state, request, emit,context_session=None):
     """一次重型规划后按拓扑执行；每轮最多确认一个写节点，失败后禁止扩大写入。"""
     registry = SpringDagRegistry(engine, state, request, emit)
@@ -349,6 +451,17 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         await engine.save(state)
     else:
         plan = _restore_plan(state["plan"])
+        # 只有2.3且归属层明确判定 revise 才能进入残余计划；2.2继续沿原安全拒绝。
+        if request.schema_version=='2.3' and state.get('taskInputDecision',{}).get('action')=='revise':
+            revision_id=request.context['taskAdmission']['fence']['turnId']+'-goal-revision'
+            if state.get('goalRevisionApplied')==revision_id:
+                # 本地检查点已确认应用时只恢复新图，不再调用模型或提交第二个requestId。
+                active=engine.task_runtime.active();current=await asyncio.to_thread(engine.task_runtime.store.goal_state,active['fence'])
+                request.context['goalContext']=dict(goalRevision=current['goalRevision'],planRevision=current['planRevision'],
+                    effectVersion=current['effectVersion'],goalIds=[item['goalId'] for item in current['goalContracts'] if not item.get('cancelled',False)])
+                plan=_restore_plan(state['plan'])
+            else:
+                plan=await _revise_composite(engine,state,request,registry,context_session,plan)
         if _validate_authorizations(plan, registry):
             raise ToolFailure("VALIDATION_ERROR", "保存的执行计划不再符合当前工具约束")
         if context_session is not None:

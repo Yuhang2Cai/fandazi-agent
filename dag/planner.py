@@ -10,6 +10,7 @@ import inspect
 import json
 import uuid
 from collections.abc import Mapping
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -52,13 +53,7 @@ class DAGPlanner:
                 不包含订单、地址或工具原始返回。
         """
         prompt = self._build_prompt(request, retry_feedback)
-        if request.context_session is None:
-            response=await self._invoke_model(prompt)
-        else:
-            # 固定模板、十七工具Schema、反馈和真实客户端参数全部在同一预算内核算。
-            wire=request.context_session.render('plan',request.query,
-                {'messages':[{'role':'system','content':prompt}],**self._model._default_params},intent='composite',purpose='mixed')
-            messages=wire.pop('messages');response=await self._model.ainvoke(messages,**wire)
+        response=await self._request_model(request,prompt,'plan')
         payload = self._parse_response(response)
         tasks = self._parse_tasks(payload["tasks"])
 
@@ -71,6 +66,47 @@ class DAGPlanner:
             tasks=tasks,
             goals=self._parse_goals(payload["goals"],context_enabled=request.context_session is not None),
         )
+
+    async def plan_residual(
+        self,
+        request: DAGPlanningRequest,
+        current: DAGPlan,
+        original_goal_ids: tuple[str, ...],
+        committed_anchor_ids: tuple[str, ...],
+    ) -> DAGPlan:
+        """为无法确定性改写的纠正请求生成至多一次剩余图建议。
+
+        输入只含当前已验证计划、原目标身份和提交锚点编号，不包含完整工具结果、执行键或
+        确认凭证。返回值仍只是候选，必须再经过 ``ResidualPlanner`` 的提交屏障与全量校验。
+        """
+        residual_context={
+            'original_goal_ids':list(original_goal_ids),
+            'committed_anchor_ids':list(committed_anchor_ids),
+            'current_plan':asdict(current),
+        }
+        rules=("\n\n这是一次剩余计划修订，只能返回original_goal_ids中的未完成目标。"
+            "committed_anchor_ids中的节点和同工具写不得重放、改名重建或更换业务对象。"
+            "不得删除未完成目标、添加独立目标、跨goal借依赖或扩大工具集合；最多8个活动节点与锚点。"
+            "纠正来源只用于修改相关未执行闭包，已成功事实保持不变。剩余上下文："
+            +json.dumps(residual_context,ensure_ascii=False,separators=(',',':')))
+        prompt=self._build_prompt(request)+rules
+        # 预算配置沿用已验收的重 Planner 传输；残余调用次数由上层独立限制为一次。
+        response=await self._request_model(request,prompt,'plan')
+        payload=self._parse_response(response)
+        return DAGPlan(plan_id=str(uuid.uuid4()),planner_model=self._config['model'],
+            planner_version=self._config['version']+'-residual-r1',tasks=self._parse_tasks(payload['tasks']),
+            # 部分成功后允许只剩一个活动目标；零目标由确定性路径直接闭合，不调用模型。
+            goals=self._parse_goals(payload['goals'],context_enabled=request.context_session is not None,minimum=1))
+
+    async def _request_model(self,request: DAGPlanningRequest,prompt: str,callsite: str) -> Any:
+        """统一原整图与残余图的模型预算、客户端参数和零SDK重试入口。"""
+        if request.context_session is None:
+            return await self._invoke_model(prompt)
+        # 固定模板、十七工具Schema、反馈和真实客户端参数全部在同一预算内核算。
+        wire=request.context_session.render(callsite,request.query,
+            {'messages':[{'role':'system','content':prompt}],**self._model._default_params},intent='composite',purpose='mixed')
+        messages=wire.pop('messages')
+        return await self._model.ainvoke(messages,**wire)
 
     @staticmethod
     def _load_config(path: Path) -> dict[str, Any]:
@@ -275,10 +311,10 @@ class DAGPlanner:
         return tuple(value)
 
     @staticmethod
-    def _parse_goals(value,context_enabled=False):
+    def _parse_goals(value,context_enabled=False,minimum=2):
         """校验两个以上独立目标的来源与处置，不猜测或补齐模型遗漏。"""
-        if not isinstance(value, list) or not 2 <= len(value) <= 8:
-            raise DAGPlannerError("planner_invalid_output", "复合计划必须包含 2 至 8 个真实目标")
+        if not isinstance(value, list) or not minimum <= len(value) <= 8:
+            raise DAGPlannerError("planner_invalid_output", f"计划必须包含 {minimum} 至 8 个真实目标")
         goals = []
         seen = set()
         # 输入校验后逐条构造不可变目标；未解决目标由服务暂停，不当作成功节点。

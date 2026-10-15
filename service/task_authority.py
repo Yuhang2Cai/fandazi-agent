@@ -8,6 +8,8 @@ import httpx
 import jwt
 from service.contracts import Contracts
 from conversation.tasks import TaskConflict,TaskFenced,digest
+from goals.models import GoalRecoveryResult
+from service.goal_runtime import GoalRevisionUnknown
 
 
 class TaskAuthorityClient:
@@ -86,3 +88,65 @@ class TaskAuthorityClient:
         result=await self.call('POST','/internal/v2/task-preparations/invalidate',request.user_id,body=body)
         if result!=dict(schemaVersion='2.2',state='invalidated',actionVersion=version):raise TaskConflict('参数修订回执不一致')
         return result
+
+    async def commit_goal_revision(self,request,fence,pending,expected,candidate):
+        """提交已在本地持久化的候选；传输未知交给协调器按原请求只读补查。
+
+        请求身份、任务围栏、预期版本和候选摘要都来自可信运行状态。模型只能建议计划，
+        不能控制账号、URL、requestId 或 CAS 前置版本。
+        """
+        # 生产认领围栏还包含scope、runId和turnId；Spring目标接口采用严格白名单，
+        # 这里只投影CAS实际使用的四个字段，避免把内部上下文扩散到跨服务协议。
+        fence_fields=('conversationTaskId','taskVersion','focusVersion','executionGeneration')
+        if not isinstance(fence,dict) or any(name not in fence for name in fence_fields):
+            raise TaskConflict('目标修订任务围栏无效')
+        task_fence={name:fence[name] for name in fence_fields}
+        body=dict(userId=request.user_id,sessionId=request.session_id,
+            conversationTaskId=fence['conversationTaskId'],schemaVersion='2.3',requestId=pending['requestId'],
+            candidateHash=pending['candidateHash'],expectedGoalRevision=expected['goalRevision'],
+            expectedPlanRevision=expected['planRevision'],expectedEffectVersion=expected['effectVersion'],
+            goalRevision=candidate['goalRevision'],planRevision=candidate['planRevision'],
+            projection=candidate['projection'],taskFence=task_fence)
+        value=await self._goal_revision_request('POST','',request.user_id,body=body)
+        return self._validate_goal_revision(value,pending)
+
+    async def read_goal_revision(self,user_id,session_id,task_id,request_id):
+        """ACK 丢失后查询同一 requestId；GET 不携带候选正文，也不产生新修订。"""
+        params=dict(userId=user_id,sessionId=session_id,conversationTaskId=task_id)
+        value=await self._goal_revision_request('GET','/'+quote(request_id,safe=''),user_id,params=params)
+        # 回查时摘要必须由Spring原回执返回；协调器随后还会与本地候选做最终匹配。
+        return self._validate_goal_revision(value,dict(requestId=request_id,candidateHash=value.get('candidateHash')))
+
+    async def _goal_revision_request(self,method,suffix,user,*,params=None,body=None):
+        """目标版本专用传输：明确4xx与可能已提交的断线/5xx采用不同异常。"""
+        token=jwt.encode(dict(sub=user,exp=int(time.time())+60),self.secret,algorithm='HS256')
+        try:
+            async with httpx.AsyncClient(base_url=self.base,transport=self.transport,timeout=5,trust_env=False) as client:
+                response=await client.request(method,'/internal/v2/task-goals/revisions'+suffix,
+                    params=params,json=body,headers={'Authorization':'Bearer '+token})
+        except httpx.RequestError as error:
+            # 请求可能已到达并提交，不能当作明确失败后换键重发。
+            raise GoalRevisionUnknown('目标修订传输结果未知') from error
+        if response.status_code in {400,403,404,409}:
+            raise TaskConflict('目标修订被权威服务拒绝')
+        if not response.is_success or len(response.content)>2_000_000:
+            raise GoalRevisionUnknown('目标修订提交结果待核查')
+        try:value=response.json()
+        except ValueError as error:raise GoalRevisionUnknown('目标修订回执无法解析') from error
+        if not isinstance(value,dict):raise GoalRevisionUnknown('目标修订回执结构未知')
+        return value
+
+    @staticmethod
+    def _validate_goal_revision(value,pending):
+        """验证公开恢复结果和私有候选摘要；不匹配不能激活本地计划。"""
+        expected_fields={'schemaVersion','requestId','state','action','goalIds','goalRevision','planRevision',
+            'effectVersion','allowedActions','candidateHash'}
+        if (set(value)!=expected_fields or value.get('requestId')!=pending.get('requestId')
+                or value.get('candidateHash')!=pending.get('candidateHash')):
+            raise TaskConflict('目标修订回执与原候选不一致')
+        public={key:item for key,item in value.items() if key!='candidateHash'}
+        try:GoalRecoveryResult.model_validate(public)
+        except ValueError as error:raise TaskConflict('目标修订回执结构无效') from error
+        if value['state']!='committed' or value['action']!='replan_remaining':
+            raise TaskConflict('目标修订未提交')
+        return value

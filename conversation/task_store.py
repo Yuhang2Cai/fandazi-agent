@@ -478,12 +478,17 @@ class TaskStore:
             goal_ids=[item.get('goalId') for item in contracts if isinstance(item,dict)]
             outcome_ids=[item.get('goalId') for item in projection['outcomes']]
             if len(goal_ids)!=len(contracts) or len(set(goal_ids))!=len(goal_ids) or set(goal_ids)!=set(outcome_ids):raise TaskConflict('目标合同与公开结果不一致')
-            # 来源必须属于当前可信epoch；本步至少要求原输入来源一致，后续纠正由AG02来源账本扩展同scope历史引用。
+            # 初始合同来源必须是当前受理原文；后续修订可原样保留旧合同来源，或把受影响目标改绑到
+            # 当前纠正原文。除此以外的sourceMessageId没有本任务证据，不能由模型或客户端注入。
             trusted=turn['source_evidence'] or {}
+            previous={item.get('goalId'):item for item in (state['goal_contracts'] or []) if isinstance(item,dict)}
             for contract in contracts:
                 source=contract.get('sourceRef')
-                if (not isinstance(source,dict) or source.get('conversationEpoch')!=f.scope.epoch
-                        or source.get('sourceMessageId')!=trusted.get('sourceMessageId')):raise TaskConflict('目标来源不属于当前可信任务')
+                prior=previous.get(contract.get('goalId'),{}).get('sourceRef')
+                current=(isinstance(source,dict) and source.get('conversationEpoch')==f.scope.epoch
+                    and source.get('sourceMessageId')==trusted.get('sourceMessageId'))
+                unchanged=isinstance(prior,dict) and source==prior
+                if not current and not unchanged:raise TaskConflict('目标来源不属于当前可信任务')
             c.execute(self.goal_candidates.insert().values(request_key=request_key,request_id=request_id,task_key=f.task_key,scope_key=f.scope.key,
                 request_hash=request_hash,candidate_hash=candidate_hash,expected=copy.deepcopy(expected),candidate=copy.deepcopy(candidate),state='pending',created_at=now()))
             c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(pending_request_id=request_id))

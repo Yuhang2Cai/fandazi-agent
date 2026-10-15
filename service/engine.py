@@ -1228,7 +1228,11 @@ class RunEngine:
 
     async def _dag(self, state, request, emit,context_session=None):
         """复合请求由独立重型 Planner 规划，具体执行与恢复交给 DAG 服务适配器。"""
-        from service.dag_runtime import execute_composite
         if self.planner is None:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "复合任务规划暂不可用", True)
+        # 目标修订会替换活动图并撤销旧确认，只允许显式2.3三版本围栏；
+        # 即使上游归属回执或持久状态异常，2.2也不能进入残余规划器。
+        if state.get('taskInputDecision',{}).get('action')=='revise' and request.schema_version!='2.3':
+            raise ToolFailure('VALIDATION_ERROR','旧任务协议不支持修改复合计划，请在原版本完成或新建任务')
+        from service.dag_runtime import execute_composite
         await execute_composite(self, state, request, emit,context_session=context_session)

@@ -156,6 +156,7 @@ class DAGPlanValidator:
 
         # 第五步验证每条依赖都指向已声明任务，并单独标记自依赖便于定位模型错误。
         known_ids = set(task_ids)
+        by_id = {task.task_id: task for task in tasks}
         for task in tasks:
             for dependency in task.depends_on:
                 if dependency not in known_ids:
@@ -171,6 +172,15 @@ class DAGPlanValidator:
                         PlanValidationError(
                             "self_dependency",
                             "任务不能依赖自身",
+                            task.task_id,
+                        )
+                    )
+                elif not (set(task.goal_ids) & set(by_id[dependency].goal_ids)):
+                    # 共享读取可以服务多个目标，但完全不相交的目标不能借另一支路的对象、资格或凭证。
+                    errors.append(
+                        PlanValidationError(
+                            "cross_goal_dependency",
+                            "任务不能依赖完全不同目标的节点",
                             task.task_id,
                         )
                     )
