@@ -44,12 +44,12 @@
 ### AG 04 目标完成检查与部分失败恢复
 
 - [ ] 增加业务目标层面的完成判断与受控恢复。
-- 最新检查点（2026-10-15）：GR-00 四步已闭合，双仓从各自最新本地 master 建立 `codex/feat-ag04-goal-recovery`；36 场景、十三类、40 开发/80 留出金标及摘要冻结，夹具契约 3 项、Agent MySQL 基线 64 项、Phone 基线 25 项通过。当前进入 GR-01；设备、真实模型、业务链路、UI 和性能均尚未到适用步骤。
-- 优先级与状态：P1；Agent 基线 `13ae33fb346f76094c73a59e675fc7e96b46aa38`，Android/Spring 基线 `a7a48e1f16b17c3a8e392197fde1f993e5805532`。GR-00 已通过，GR-01—GR-11 待按顺序执行。
+- 最新检查点（2026-10-15）：GR-00、GR-01 共八步已闭合。新 2.3/2.1 契约、严格公开 DTO、双端默认门禁和混合部署矩阵完成；Agent 新旧协议回归 64 项、Spring 33 项及双仓隔离构建通过，JAR 含新契约，原 2.2/2.0 字节未变。当前进入 GR-02；设备、真实模型、目标业务链路、UI 和性能均尚未到适用步骤。
+- 优先级与状态：P1；Agent 基线 `13ae33fb346f76094c73a59e675fc7e96b46aa38`，Android/Spring 基线 `a7a48e1f16b17c3a8e392197fde1f993e5805532`。GR-00—GR-01 已通过，GR-02—GR-11 待按顺序执行。
 - 本轮方案：确定性目标完成检查、有界恢复、仅对未完成部分规划；保留四类事实与十三类门控。已提交写不可重放，未知写只查原结果，新写仍需新准备和确认；退款申请提交不等于到账。新 2.3 运行协议/2.1 工具信封默认关闭，保留原十七工具及旧协议。
-- 实施顺序：GR-00基线/金标 → GR-01契约 → GR-02持久版本 → GR-03完成判定 → GR-04运行接入 → GR-05恢复/核查 → GR-06剩余规划 → GR-07界面/动作 → GR-08并发故障 → GR-09真实模型 → GR-10性能/UI → GR-11交付及合并检查点。共12任务、51步骤，当前4步骤实施完成。
+- 实施顺序：GR-00基线/金标 → GR-01契约 → GR-02持久版本 → GR-03完成判定 → GR-04运行接入 → GR-05恢复/核查 → GR-06剩余规划 → GR-07界面/动作 → GR-08并发故障 → GR-09真实模型 → GR-10性能/UI → GR-11交付及合并检查点。共12任务、51步骤，当前8步骤实施完成。
 - 完成标准：36场景、十三类规则、真实模型/双服务/MySQL、已确认Figma及对应最新APK、质量和性能按[新验收流程](verification/acceptance-workflow.md)验收；每步动作/通过条件/证据已列明，满足条件才复用旧证据，必需验收不得省略。新增六UI状态先确认Figma再开发XML，合入master前仍须当次明确同意。
-- 依据：[AG04技术方案](superpowers/specs/2026-10-15-ag04-goal-recovery-design.md)、[AG04实施计划](superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md)、[GR-00验收](verification/ag04-goal-recovery/gr-00/acceptance.md)。
+- 依据：[AG04技术方案](superpowers/specs/2026-10-15-ag04-goal-recovery-design.md)、[AG04实施计划](superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md)、[GR-00验收](verification/ag04-goal-recovery/gr-00/acceptance.md)、[GR-01验收](verification/ag04-goal-recovery/gr-01/acceptance.md)。
 
 ### AG 05 端到端多轮评测与回归门槛
 

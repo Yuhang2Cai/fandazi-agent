@@ -1,4 +1,4 @@
-# 旧四份契约摘要原值保持，新增2.2及工具2.0权威副本。
+# 历史契约摘要原值保持，新增2.3及工具2.1权威副本。
 schemaVersion: '1.1'
 authority: phone-agent/contracts
 files:
@@ -12,5 +12,9 @@ files:
     sha256: 243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd
   agent-protocol-v2.2.yaml:
     sha256: 4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168
+  agent-protocol-v2.3.yaml:
+    sha256: 4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d
   agent-tools-v2.yaml:
     sha256: 32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5
+  agent-tools-v2.1.yaml:
+    sha256: af100558ddbb14d834c5db5d9cddbb98f48fa8f49f578316cf0d6b7a869e263b

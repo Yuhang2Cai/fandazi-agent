@@ -27,11 +27,14 @@ class Contracts:
         self.protocol = self._load("agent-protocol-v2.yaml", "2.0")
         # 每版完整Schema独立校验；旧客户端不能夹带新任务许可。
         self.protocols = {"2.0": self.protocol, "2.1": self._load("agent-protocol-v2.1.yaml", "2.1"),
-                          "2.2": self._load("agent-protocol-v2.2.yaml", "2.2")}
+                          "2.2": self._load("agent-protocol-v2.2.yaml", "2.2"),
+                          "2.3": self._load("agent-protocol-v2.3.yaml", "2.3")}
         self.tools = self._load("agent-tools-v1.yaml")
         self.tools_v2 = self._load("agent-tools-v2.yaml", "2.0")
-        # 传输升级不得悄悄添加第18个工具或改变已有payload；装配异常直接拒绝启动。
-        if len(self.tools["tools"]) != 17 or self.tools["tools"] != self.tools_v2["tools"]:
+        self.tools_v21 = self._load("agent-tools-v2.1.yaml", "2.1")
+        # 两次传输升级都不得悄悄添加第18个工具或改变已有payload；装配异常直接拒绝启动。
+        if (len(self.tools["tools"]) != 17 or self.tools["tools"] != self.tools_v2["tools"]
+                or self.tools["tools"] != self.tools_v21["tools"]):
             raise RuntimeError("新版工具必须保持原17个业务契约")
         self.by_name = {item["name"]: item for item in self.tools["tools"]}
 
@@ -39,6 +42,9 @@ class Contracts:
     TASK_ENTRIES = frozenset(("taskScope", "taskFence", "turnAdmission", "taskDirectory", "publicTask",
         "taskCommandRequest", "taskCommandView", "taskControlRequest", "controlAck", "taskDecision",
         "turnCompletionRequest", "taskPaymentPreparationRequest", "taskPaymentPreparationResult", "taskEvent"))
+    # 目标入口是公开有限DTO；与2.2任务入口分开，避免旧调用方误用新Schema取得执行资格。
+    GOAL_ENTRIES = frozenset(("goalContext", "goalOutcome", "goalOutcomePayload", "goalProjection",
+                              "goalRecoveryRequest", "goalRecoveryResult"))
 
     def task_payload(self, entry, value):
         """校验固定任务边界结构；身份一致性、版本及授权仍由注册表核验。"""
@@ -46,10 +52,16 @@ class Contracts:
             raise ContractViolation(["taskEntry"])
         self.validate(self.protocols["2.2"], {"$ref": "#/" + entry}, value)
 
+    def goal_payload(self, entry, value):
+        """校验2.3公开目标DTO；结构合法仍不代表恢复动作已获权威受理。"""
+        if entry not in self.GOAL_ENTRIES:
+            raise ContractViolation(["goalEntry"])
+        self.validate(self.protocols["2.3"], {"$ref": "#/" + entry}, value)
+
     def tool_request(self, name, value):
         """先验证版本信封，再复用原payload；2.0工具请求必须携带全部任务栅栏。"""
         version = value.get("schemaVersion") if isinstance(value, dict) else None
-        document = {"1.1": self.tools, "2.0": self.tools_v2}.get(version)
+        document = {"1.1": self.tools, "2.0": self.tools_v2, "2.1": self.tools_v21}.get(version)
         if document is None:
             raise ContractViolation(["schemaVersion"])
         self.validate(document, {"$ref": "#/commonRequest"}, value)

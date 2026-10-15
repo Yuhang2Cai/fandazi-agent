@@ -1,0 +1,15 @@
+# AG04 r1部署参数：默认关闭2.3新任务，所有预算跨重启持久化时继续使用这些上限。
+version: ag04-r1
+goal_recovery:
+  enabled: false
+  read_retry_limit: 1
+  retry_delay_ms: 200
+  retry_after_max_ms: 2000
+  automatic_recovery_deadline_ms: 10000
+  residual_model_attempts: 1
+  residual_model_timeout_ms: 25000
+  recovery_request_deadline_ms: 60000
+  max_recovery_rounds_per_goal: 3
+  max_plan_nodes: 8
+  public_read_ttl_seconds: 60
+  owned_read_ttl_seconds: 15

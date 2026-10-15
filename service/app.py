@@ -25,6 +25,9 @@ def create_app(engine=None, internal_secret=None):
     # 本地模型配置来自忽略的 .env；共享服务身份与 DB 环境优先，不能被文件覆盖。
     load_dotenv(ROOT / ".env", override=False)
     contracts = Contracts()
+    # 配置在监听前严格加载；聊天正文、模型输出或HTTP字段都不能开启2.3新任务。
+    from goals.settings import load_goal_settings
+    goal_settings = load_goal_settings()["goal_recovery"]
     initialization = asyncio.Lock()
 
     async def ensure_engine():
@@ -106,6 +109,10 @@ def create_app(engine=None, internal_secret=None):
             raise HTTPException(403, "内部身份与请求不一致")
         # 2.2由RunEngine权威回读及持久认领，未装配/默认关闭仍明确503，不能降级旧工作流。
         active_engine = await ensure_engine()
+        # 2.3必须同时有Agent开关和目标运行时；关闭时拒绝新执行，不按2.2继续。
+        if request.schema_version == "2.3" and (
+                not goal_settings["enabled"] or getattr(active_engine, "goal_runtime", None) is None):
+            raise HTTPException(503, "目标恢复执行链路尚未启用")
         if request.schema_version=='2.2' and getattr(active_engine,'task_runtime',None) is None:
             raise HTTPException(503,'任务生命周期执行链路尚未启用')
         await active_engine.authorize(request)

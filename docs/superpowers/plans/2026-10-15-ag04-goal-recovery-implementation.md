@@ -116,13 +116,15 @@ assert fixture_catalog.holdout_groups == {"partial": 20, "revision": 20, "ambigu
 
 前置：GR-00。按文件表新增双份2.3/2.1契约、配置，修改加载器、版本模型、Spring资源打包。新增 A `tests/test_goal_protocol.py`；P `AgentGoalProtocolTest.java`、`AgentGoalFeatureGateTest.java`（均在 `backend/src/test/java/com/fandazi/feature/agent/`）。产出目标/结果/恢复DTO及新旧版本矩阵，消费GR-00场景。
 
-- [ ] **GR-01.1** 建立新增字段、未知状态、私有字段、错版本和旧版夹带新字段的定向失败测试。**通过条件：** 失败命中指定协议断言；导入/环境错误不作有效红测。**证据：** 首次JUnit与断言。
+- [x] **GR-01.1** 建立新增字段、未知状态、私有字段、错版本和旧版夹带新字段的定向失败测试。**通过条件：** 失败命中指定协议断言；导入/环境错误不作有效红测。**证据：** 首次JUnit与断言。
 
-- [ ] **GR-01.2** 实现完整Schema选择、2.3支持与默认关闭；工具业务目录逐字段比对原17项。**通过条件：** 新版本严格校验；不通过则启动拒绝/入口拒绝，无宽松降级。**证据：** 定向JUnit、契约摘要。
+- [x] **GR-01.2** 实现完整Schema选择、2.3支持与默认关闭；工具业务目录逐字段比对原17项。**通过条件：** 新版本严格校验；不通过则启动拒绝/入口拒绝，无宽松降级。**证据：** 定向JUnit、契约摘要。
 
-- [ ] **GR-01.3** 跑GR-S28/32；审核所有硬编码2.2分支清单并验证旧载荷和混合服务组合。**通过条件：** 旧协议字节和既有行为未漂移；新任务不进入旧无围栏路径。**证据：** 兼容矩阵、分支影响清单。
+- [x] **GR-01.3** 跑GR-S28/32；审核所有硬编码2.2分支清单并验证旧载荷和混合服务组合。**通过条件：** 旧协议字节和既有行为未漂移；新任务不进入旧无围栏路径。**证据：** 兼容矩阵、分支影响清单。
 
-- [ ] **GR-01.4** ATEST新协议及原 `test_cross_repo_contracts.py/test_task_lifecycle_protocol.py`；PTEST上述两类；ABUILD/PBUILD及闭合。**通过条件：** 通过且JAR有新契约，双仓副本相同；Android未变化可复用其构建。**证据：** gr-01报告、JAR清单、提交。
+- [x] **GR-01.4** ATEST新协议及原 `test_cross_repo_contracts.py/test_task_lifecycle_protocol.py`；PTEST上述两类；ABUILD/PBUILD及闭合。**通过条件：** 通过且JAR有新契约，双仓副本相同；Android未变化可复用其构建。**证据：** gr-01报告、JAR清单、提交。
+
+GR-01 检查点（2026-10-15）：协议/工具红测分别命中显式版本失败；修复 YAML 缩进和测试资源覆盖后，Agent 定向及旧协议回归 64 项、Spring 新旧协议回归 33 项通过。双仓新契约摘要一致，原 2.2/2.0 文件未变；两个冻结候选树隔离构建通过，Spring JAR 含 2.3/2.1。详见 [GR-01验收报告](../../verification/ag04-goal-recovery/gr-01/acceptance.md) 和 [版本分支审计](../../verification/ag04-goal-recovery/gr-01/version-branch-audit.md)。当前进入 GR-02。
 
 
 关键实现约束：`document = protocols[explicit_schema_version]`；未登记版本返回协议错误，不能使用 `protocols.get(version, latest)`。工具契约对比十七项完整业务定义，不只比工具名称。

@@ -40,7 +40,8 @@ PREPARE_TOOLS = {"create_purchase_quote", "prepare_refund", "prepare_complaint"}
 EVENT_TYPES = {"run_started", "intent_decided", "progress", "text_delta", "card", "input_required", "confirmation_required", "tool_result", "run_completed", "error"}
 ERROR_CODES = {"VALIDATION_ERROR", "NOT_FOUND", "FORBIDDEN", "CONFLICT", "EXPIRED", "RATE_LIMITED", "DEPENDENCY_UNAVAILABLE", "INTERNAL_ERROR"}
 CONTRACT_NAMES = ("agent-protocol-v1.yaml", "agent-tools-v1.yaml", "agent-protocol-v2.yaml", "agent-protocol-v2.1.yaml",
-                  "agent-protocol-v2.2.yaml", "agent-tools-v2.yaml")
+                  "agent-protocol-v2.2.yaml", "agent-tools-v2.yaml", "agent-protocol-v2.3.yaml",
+                  "agent-tools-v2.1.yaml")
 
 
 def contract_root() -> Path:
