@@ -113,7 +113,7 @@ def create_app(engine=None, internal_secret=None):
         if request.schema_version == "2.3" and (
                 not goal_settings["enabled"] or getattr(active_engine, "goal_runtime", None) is None):
             raise HTTPException(503, "目标恢复执行链路尚未启用")
-        if request.schema_version=='2.2' and getattr(active_engine,'task_runtime',None) is None:
+        if request.schema_version in {'2.2','2.3'} and getattr(active_engine,'task_runtime',None) is None:
             raise HTTPException(503,'任务生命周期执行链路尚未启用')
         await active_engine.authorize(request)
         queue = asyncio.Queue()

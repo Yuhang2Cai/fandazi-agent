@@ -81,6 +81,25 @@ class TaskRuntime:
         """仅返回当前异步请求可信认领上下文，不向模型或公开事件输出owner。"""
         return self.current.get()
 
+    async def prepare_goal_runtime(self,state,request,plan):
+        """为2.3轮次加载一次活动目标合同；版本或候选未闭合时禁止进入业务节点。
+
+        读取在数据库短事务中完成，随后纯协调器只处理本轮安全证据。恢复证据来自原私有
+        检查点与目标表引用，不从客户端 ``goalContext`` 反向构造已完成事实。
+        """
+        if request.schema_version!='2.3':return None
+        ctx=self.active()
+        if ctx is None:raise TaskConflict('目标运行缺少可信任务认领')
+        if ctx.get('goal_runtime') is not None:return ctx['goal_runtime']
+        from service.goal_runtime import GoalRuntime
+        goal_state=await asyncio.to_thread(self.store.goal_state,ctx['fence'])
+        refs=state.get('goalEvidenceRefs') or goal_state.get('evidenceRefs') or []
+        runtime=GoalRuntime.from_private_state(goal_state,request,plan,evidence_refs=refs)
+        ctx['goal_runtime']=runtime
+        # 证据引用立即绑定到私有检查点，后续每个工具边界覆盖同目标/节点的当前结果。
+        state['goalEvidenceRefs']=runtime.evidence_refs()
+        return runtime
+
     async def reconcile_control(self,scope,command_id):
         """只读原执行receipt核实未知写，网络在事务外；成功保存原完成节点后才刷新原ACK。
 
@@ -205,10 +224,17 @@ class TaskRuntime:
             # 纠正后若先停在其他待填字段，也须在完成响应前撤销旧准备，不能依赖未来一定会调用新工具。
             await self.settle_invalidation(state)
             if not events or events[-1]['eventType'] not in {'run_completed','error','input_required','confirmation_required'}:raise TaskConflict('轮次缺完整停点结果')
-            result=dict(schemaVersion='2.2',runId=request.run_id,traceId=request.trace_id,status=events[-1]['status'],intent=state.get('intent') or 'out_of_scope',events=events)
+            result=dict(schemaVersion=request.schema_version,runId=request.run_id,traceId=request.trace_id,status=events[-1]['status'],intent=state.get('intent') or 'out_of_scope',events=events)
             if result['status']=='failed':result['error']=events[-1]['payload']
-            completion=dict(schemaVersion='2.2',turnId=fence['turnId'],fence=fence,sourceMessageId=request.context['taskAdmission']['sourceMessageId'],result=result)
-            await asyncio.to_thread(self.store.complete,fence,ctx['owner'],completion)
+            completion=dict(schemaVersion=request.schema_version,turnId=fence['turnId'],fence=fence,sourceMessageId=request.context['taskAdmission']['sourceMessageId'],result=result)
+            goal_update=None
+            if request.schema_version=='2.3':
+                # 目标结果事件必须先于最终停点产生，并与私有证据同版本；缺任一项都不能补交完成。
+                goal_events=[event for event in events if event['eventType']=='goal_outcomes']
+                if len(goal_events)!=1 or state.get('goalOutcomes')!=goal_events[0]['payload']:
+                    raise TaskConflict('目标轮次缺少唯一同版本结果')
+                goal_update=dict(evidenceRefs=state.get('goalEvidenceRefs',[]),outcomes=goal_events[0]['payload']['outcomes'])
+            await asyncio.to_thread(self.store.complete,fence,ctx['owner'],completion,goal_update)
             await self._submit(request,completion,emit)
         finally:self.current.reset(token)
 

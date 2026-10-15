@@ -5,10 +5,10 @@ import uuid
 
 
 def make_event(request,contracts,sequence,kind,payload,status='running',plan_id=None):
-    """按可信请求构造唯一事件；2.2补全taskContext，先验证再进入持久完成回执。"""
+    """按可信请求构造唯一事件；任务协议补全taskContext，先验证再进入持久完成回执。"""
     event=dict(schemaVersion=request.schema_version,eventId=str(uuid.uuid4()),eventType=kind,runId=request.run_id,traceId=request.trace_id,sequence=sequence,status=status,payload=payload)
     if plan_id is not None:event['planId']=plan_id
-    if request.schema_version=='2.2':
+    if request.schema_version in {'2.2','2.3'}:
         fence=request.context['taskAdmission']['fence'];event['taskContext']={key:fence[key] for key in ('conversationTaskId','turnId','taskVersion','focusVersion','executionGeneration')}
     contracts.event(event);return event
 
@@ -29,5 +29,5 @@ class EventStream:
         if event['runId']!=self.request.run_id or event['traceId']!=self.request.trace_id or event['sequence']!=self.sequence:raise ValueError('公开事件身份或顺序无效')
         if task_event is not None:self.contracts.event(event)
         self.sequence += 1
-        # MySQL JSON可能重排对象键；新2.2固定顺序保证同一持久事件回放字节稳定，旧版原序列化保持。
-        await self.queue.put((json.dumps(event, ensure_ascii=False, allow_nan=False,sort_keys=self.request.schema_version=='2.2') + "\n").encode("utf-8"))
+        # MySQL JSON可能重排对象键；持久任务协议固定顺序保证同一事件回放字节稳定，旧版原序列化保持。
+        await self.queue.put((json.dumps(event, ensure_ascii=False, allow_nan=False,sort_keys=self.request.schema_version in {'2.2','2.3'}) + "\n").encode("utf-8"))

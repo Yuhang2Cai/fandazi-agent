@@ -50,7 +50,16 @@ class Contracts:
         """校验固定任务边界结构；身份一致性、版本及授权仍由注册表核验。"""
         if entry not in self.TASK_ENTRIES:
             raise ContractViolation(["taskEntry"])
-        self.validate(self.protocols["2.2"], {"$ref": "#/" + entry}, value)
+        # 完整信封按schemaVersion选择；turnAdmission本身没有信封版本，必须使用其固化的protocolVersion。
+        version = value.get("schemaVersion") if isinstance(value, dict) else None
+        if version is None and entry == "turnAdmission" and isinstance(value, dict):
+            version = value.get("protocolVersion")
+        # taskFence/publicTask等嵌套结构在2.3未扩字段，继续按冻结2.2形状校验；目标版本另由goalContext强制核验。
+        if version is None:
+            version = "2.2"
+        if version not in {"2.2", "2.3"}:
+            raise ContractViolation(["schemaVersion"])
+        self.validate(self.protocols[version], {"$ref": "#/" + entry}, value)
 
     def goal_payload(self, entry, value):
         """校验2.3公开目标DTO；结构合法仍不代表恢复动作已获权威受理。"""

@@ -333,6 +333,9 @@ def build_engine():
                 extractor.task_model_invoke=ownership_invoke
                 active.task_inputs=TaskInputCoordinator(active,active.task_controls,OwnershipModel(settings,ownership_invoke))
                 active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled,require_input_decision=True)
+                # RunEngine先于任务组件构造；后挂TaskRuntime时必须同步登记2.3目标协调能力，入口才能严格启用。
+                from service.goal_runtime import GoalRuntime
+                active.goal_runtime=GoalRuntime
     if settings['features']['model_binding']:
         from conversation.quality import validate_release
         from conversation.synthetic_guard import SyntheticBindingGuard

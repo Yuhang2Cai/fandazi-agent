@@ -219,8 +219,8 @@ class TaskStore:
             self.runs.save(snapshot,connection=c);c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(checkpoint_version=task['checkpoint_version']+1))
             return snapshot['checkpointVersion']
 
-    def complete(self,fence,owner,completion):
-        """首次完整结果持久化并释放本地执行占位；HTTP补交失败只读此结果，不重跑业务。"""
+    def complete(self,fence,owner,completion,goal_update=None):
+        """首次完整结果及可选目标结果同事务持久化；HTTP补交失败只读此结果，不重跑业务。"""
         self.contracts.task_payload('turnCompletionRequest',completion)
         with self.engine.begin() as c:
             # 完成已保存后先比原结果，不能因state不再running而要求重跑工作流。
@@ -231,6 +231,24 @@ class TaskStore:
                 return
             f,task,turn=self._guard(c,fence,owner)
             if digest(completion['fence'])!=digest(f.value) or completion['turnId']!=f.value['turnId']:raise TaskConflict('完成许可不符')
+            if goal_update is not None:
+                # 目标证据和公开结果与本地turn完成共用事务；任何版本或身份不符都会整体回滚。
+                if completion.get('schemaVersion')!='2.3' or not isinstance(goal_update,dict) or set(goal_update)!={'evidenceRefs','outcomes'}:
+                    raise TaskConflict('目标完成结构无效')
+                goal_state=self._goal_state_locked(c,f)
+                # 事件流允许在目标结果前后包含卡片或文字；按唯一事件身份查找，不能依赖固定倒数位置。
+                goal_events=[event for event in completion['result']['events'] if event.get('eventType')=='goal_outcomes']
+                expected=goal_events[0]['payload'] if len(goal_events)==1 else None
+                if expected is None or expected.get('outcomes')!=goal_update['outcomes']:
+                    raise TaskConflict('目标完成事件与保存结果不一致')
+                identifiers=[row.get('goalId') for row in goal_update['outcomes'] if isinstance(row,dict)]
+                contracts=goal_state['goal_contracts'] or []
+                if (len(identifiers)!=len(goal_update['outcomes']) or set(identifiers)!={row.get('goalId') for row in contracts}
+                        or any(row.get('goalRevision')!=goal_state['goal_revision'] or row.get('planRevision')!=goal_state['plan_revision']
+                            or row.get('effectVersion')!=goal_state['effect_version'] for row in goal_update['outcomes'])):
+                    raise TaskConflict('目标完成版本或身份不一致')
+                c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(
+                    evidence_refs=copy.deepcopy(goal_update['evidenceRefs']),goal_outcomes=copy.deepcopy(goal_update['outcomes'])))
             c.execute(update(self.turns).where(self.turns.c.turn_id==f.value['turnId']).values(state='completed',completion=copy.deepcopy(completion),active_task_key=None))
 
     def mark_submitted(self,fence,completion):

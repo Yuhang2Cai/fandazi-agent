@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from goals.models import GoalOutcome, GoalRecoveryRequest
 from goals.settings import load_goal_settings
+from conversation.tasks import TaskFence, TurnAdmission
 from service.contracts import ContractViolation, Contracts
 from service.models import RunRequest
 from tests.test_task_lifecycle_protocol import tool_request as v20_tool_request
@@ -84,6 +85,14 @@ def test_v23_request_and_v21_tool_envelope_are_supported() -> None:
     contracts.request(v23_request())
     assert RunRequest.model_validate(v23_request()).schema_version == "2.3"
     contracts.tool_request("search_stores", v21_tool_request())
+
+
+def test_v23_nested_admission_uses_its_persisted_protocol_version() -> None:
+    """2.3许可的嵌套fence没有schemaVersion；解析时必须保留其协议，不能误按2.2拒绝或要求非法字段。"""
+    request = v23_request()
+    admission = request["context"]["taskAdmission"]
+    assert TurnAdmission.parse(admission).value["protocolVersion"] == "2.3"
+    assert TaskFence.parse(admission["fence"]).value["conversationTaskId"] == admission["fence"]["conversationTaskId"]
 
 
 def test_goal_dtos_are_strict_and_reject_private_or_unknown_fields() -> None:

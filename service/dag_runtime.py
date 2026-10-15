@@ -56,6 +56,8 @@ class SpringDagRegistry(ToolRegistry):
     def __init__(self, engine, state, request, emit):
         """不加载历史默认工具；生产可用集合严格等于当前 17 个团购工具。"""
         self.engine, self.state, self.request, self.emit = engine, state, request, emit
+        # 仅2.3在计划与活动合同版本核对后注入；规划阶段和旧协议不能提前登记目标证据。
+        self.goal_runtime = None
         specs = tuple(ToolSpec(name=item["name"], description=item["description"], input_schema=item["input"],
                                output_schema=_resolved_schema(item["output"]["schema"], engine.contracts.tools),
                                risk_level="high_risk" if item["confirmationRequired"] else
@@ -73,7 +75,19 @@ class SpringDagRegistry(ToolRegistry):
         except ToolFailure as error:
             # 写入不确定信息保存在内部状态；公开 DAG 错误只给稳定码。
             self.state["uncertain"] = self.state.get("uncertain", False) or error.uncertain
+            if self.goal_runtime is not None:
+                action=self.state.get('taskActions',{}).get(task_id,{})
+                self.goal_runtime.capture_failure(task_id,name,arguments,error_code=error.code,retryable=error.retryable,
+                    uncertain=error.uncertain,action_version=action.get('version',self.state.get('actionVersion',1)))
+                self.state['goalEvidenceRefs']=self.goal_runtime.evidence_refs()
+                # 失败同样是完成判定所需证据；必须在DAG聚合和公开停点之前落入原检查点。
+                await self.engine.save(self.state)
             raise ToolExecutionError(name, error.code, "后端工具未完成") from error
+        if self.goal_runtime is not None:
+            action=self.state.get('taskActions',{}).get(task_id,{})
+            self.goal_runtime.capture_success(task_id,name,arguments,result,
+                action_version=action.get('version',self.state.get('actionVersion',1)))
+            self.state['goalEvidenceRefs']=self.goal_runtime.evidence_refs()
         self.state.setdefault("completedTasks", {})[task_id] = result
         await self.engine.save(self.state)
         return result
@@ -294,6 +308,12 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         await original_emit(kind, payload, status, plan_id=plan.plan_id)
 
     registry.emit = emit
+    goal_runtime=None
+    if request.schema_version=='2.3':
+        if engine.task_runtime is None or not engine.task_runtime.active():
+            raise ToolFailure('DEPENDENCY_UNAVAILABLE','目标任务缺少可信执行协调器')
+        goal_runtime=await engine.task_runtime.prepare_goal_runtime(state,request,plan)
+        registry.goal_runtime=goal_runtime
     if state.get("phase") == "confirmation":
         if not engine._confirmation_ready(state, request):
             await engine._confirm(state, emit, state["action"], state["summary"])
@@ -309,6 +329,15 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         answers = await _publish_read_results(engine, state, plan, emit)
         if answers:
             await emit("text_delta", {"delta": "\n".join(answers) + "\n"})
+        if goal_runtime is not None:
+            if state.get('uncertain'):
+                # 未知写只能保存私有目标判定并回到原执行键核查；不能发布可恢复输入停点或提交完成。
+                terminal=goal_runtime.evaluate(result.task_results);payload=terminal.payload.public_dump()
+                state['goalEvidenceRefs']=goal_runtime.evidence_refs();state['goalOutcomes']=payload
+                await engine.save(state)
+            else:
+                handled=await _apply_goal_terminal(engine,state,emit,goal_runtime,result.task_results)
+                if handled:return
         raise ToolFailure("DEPENDENCY_UNAVAILABLE", "部分步骤未完成，请先查看已有操作状态，不要重复提交", uncertain=state.get("uncertain", False))
     waiting = next((task for task in plan.tasks if result.task_results[task.task_id].status == "waiting_confirmation"), None)
     if waiting:
@@ -331,6 +360,9 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         state["waitingTaskId"] = waiting.task_id
         # 用公开截止时间检查过期，但凭证始终保存在已完成准备节点的内部输出。
         state["prepared"] = {"confirmationExpiresAt": summary.get("expiresAt")}
+        if goal_runtime is not None:
+            handled=await _apply_goal_terminal(engine,state,emit,goal_runtime,result.task_results)
+            if handled:return
         await engine._confirm(state, emit, waiting.tool, summary)
         return
     messages = await _publish_read_results(engine, state, plan, emit)
@@ -345,7 +377,31 @@ async def execute_composite(engine, state, request, emit,context_session=None):
                            "create_group_buy_order": "订单已创建，请确认是否进行模拟支付。", "pay_mock_order": "模拟支付已完成。"}
         if task.tool in action_messages:
             messages.append(action_messages[task.tool])
+    if goal_runtime is not None:
+        handled=await _apply_goal_terminal(engine,state,emit,goal_runtime,result.task_results)
+        if handled:return
     await engine._finish(state, emit, "\n".join(messages) or "没有查到符合条件的结果。")
+
+
+async def _apply_goal_terminal(engine,state,emit,runtime,node_results):
+    """在任何最终停点前发布并持久化唯一目标结果；返回真表示本方法已经结束本轮。"""
+    terminal=runtime.evaluate(node_results)
+    # 公开序列化统一清理资源摘要内部空字段，同时保留“无摘要”的显式null语义。
+    payload=terminal.payload.public_dump()
+    state['goalEvidenceRefs']=runtime.evidence_refs();state['goalOutcomes']=payload
+    # 检查点先于公开事件，断线重连只能补交同一结果，不能重新调用工具生成另一份结论。
+    await engine.save(state)
+    await emit('goal_outcomes',payload,terminal.run_status)
+    if terminal.run_status=='waiting_input':
+        await engine._pause(state,emit,terminal.stop_field or 'query',terminal.question or '请补充未完成目标所需信息')
+        return True
+    if terminal.run_status=='failed':
+        raise ToolFailure('VALIDATION_ERROR','目标完成条件未满足且当前无法安全恢复')
+    if terminal.run_status=='cancelled':
+        await engine._finish(state,emit,'已保留现有结果并取消剩余目标。','cancelled')
+        return True
+    # waiting_confirmation由调用方继续生成真实确认摘要；succeeded由调用方发布同版本成功说明。
+    return False
 
 
 async def _publish_read_results(engine, state, plan, emit):

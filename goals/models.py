@@ -257,6 +257,21 @@ class GoalOutcomePayload(PublicModel):
     aggregate_status: AggregateStatus = Field(alias="aggregateStatus")
     outcomes: tuple[GoalOutcome, ...] = Field(min_length=1, max_length=8)
 
+    def public_dump(self) -> dict[str, Any]:
+        """生成与冻结2.3 Schema一致的公开字典，同时保留结果摘要的三态语义。
+
+        ``resourceSummary=null`` 表示该目标没有可公开资源，因此必须保留；摘要对象内部
+        没有取到的可选字段则必须省略，不能把 ``null`` 发送给只接受字符串或整数的协议字段。
+        返回值是新字典，清理过程不会修改冻结的 Pydantic 结果对象。
+        """
+        payload = self.model_dump(by_alias=True, mode="json")
+        for outcome in payload["outcomes"]:
+            summary = outcome.get("resourceSummary")
+            if isinstance(summary, dict):
+                # 摘要字段来自固定白名单；这里只删除空值，不扩展任何私有工具结果。
+                outcome["resourceSummary"] = {key: value for key, value in summary.items() if value is not None}
+        return payload
+
 
 class GoalProjection(GoalOutcomePayload):
     """Spring持久化并返回客户端的权威公开投影。"""
