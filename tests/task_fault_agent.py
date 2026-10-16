@@ -7,6 +7,8 @@ import asyncio
 import os
 import json
 import time
+import jwt
+import httpx
 from pathlib import Path
 from fastapi import Header,HTTPException
 from sqlalchemy import create_engine
@@ -90,6 +92,27 @@ def create_fault_app():
                 completion=raw['completion'];await authority.complete(request,completion)
                 await asyncio.to_thread(store.mark_submitted,fence,completion);return dict(submitted=True)
             if op=='load':return await asyncio.to_thread(runs.load,request.run_id)
+            if op=='goal_state':
+                # 只读/初始化当前围栏对应的私有目标活动态，不接受客户端上传版本或结果。
+                return await asyncio.to_thread(store.goal_state,fence)
+            if op=='recovery_budget':
+                # 预算消费仍要求真实owner和活动turn，多个共享键由一个MySQL事务统一提交。
+                return await asyncio.to_thread(store.consume_recovery_budget,fence,raw['owner'],tuple(raw['keys']),int(raw['limit']))
             raise HTTPException(422,'未知夹具操作')
         except (TaskConflict,TaskFenced) as error:raise HTTPException(409,'持久边界冲突或已失效') from error
+
+    @app.post('/internal/v2/agent/gr08-goal-recovery')
+    async def goal_recovery(raw:dict,authorization:str|None=Header(default=None)):
+        """由两个真实 Agent 进程转发同一恢复请求，验证 Spring 跨进程行锁与幂等边界。"""
+        claims=verify(authorization,os.environ['AGENT_INTERNAL_TOKEN'])
+        if claims['sub']!=str(raw.get('userId')):raise HTTPException(403,'目标恢复夹具身份不一致')
+        # 只调用测试 classpath 暴露的真实服务桥；正文不允许选择实现、数据库或伪造成功结果。
+        # Agent 对外入口已经用业务 userId 校验来访者；进入仅存在于测试 classpath 的 Spring
+        # 夹具时改用固定驱动主体，避免把业务身份误当成夹具管理身份并在事务前被拒绝。
+        token=jwt.encode(dict(sub='910000',exp=int(time.time())+60),os.environ['AGENT_INTERNAL_TOKEN'],algorithm='HS256')
+        body=dict(op='goalRecovery',userId=str(raw['userId']),sessionId=raw['sessionId'],taskId=raw['taskId'],request=raw['request'])
+        async with httpx.AsyncClient(base_url=os.environ['SPRING_BOOT_BASE_URL'],timeout=30,trust_env=False) as client:
+            response=await client.post('/internal/v2/task-admissions/tl08-fixture',json=body,headers={'Authorization':'Bearer '+token})
+        if response.status_code>=400:raise HTTPException(response.status_code,'目标恢复权威拒绝')
+        return response.json()
     return app

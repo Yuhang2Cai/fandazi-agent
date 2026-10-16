@@ -27,6 +27,8 @@ class LiveFaultEnvironment:
         self.root=Path(self.config['root']);self.phone=Path(self.config['phone']);self.rt=self.config_path.parent/attempt
         self.rt.mkdir(exist_ok=False);self.records=[];self.processes=[];self.proxies=[]
         assert self.config['database']['port']==13326
+        # 不同验收任务使用独立 Spring 库；未配置时保持 TL-08 原库，避免影响已冻结旧驱动。
+        self.spring_database=self.config.get('spring_database','fandazi_ag03_tl08_r1')
         self.spring_url='http://127.0.0.1:'+str(self.config['spring_port'])
         self.agent_urls=['http://127.0.0.1:'+str(p) for p in self.config['agent_ports']]
         self.client=httpx.Client(timeout=80,trust_env=False)
@@ -49,15 +51,17 @@ class LiveFaultEnvironment:
         cp=os.pathsep.join([str(self.phone/'backend/target/classes'),str(self.phone/'backend/target/test-classes'),
             (self.config_path.parent/'spring-test-classpath.txt').read_text().strip()])
         spring_env={**common,'SERVER_ADDRESS':'127.0.0.1','SERVER_PORT':str(cfg['spring_port']),
-            'DB_URL':'jdbc:mysql://127.0.0.1:13326/fandazi_ag03_tl08_r1?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
+            'DB_URL':'jdbc:mysql://127.0.0.1:13326/'+self.spring_database+'?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
             'SPRING_DATASOURCE_DRIVER_CLASS_NAME':'com.mysql.cj.jdbc.Driver','SPRING_JPA_HIBERNATE_DDL_AUTO':'validate',
             'AGENT_SERVICE_URL':self.control_proxy.url,'AGENT_TASK_LIFECYCLE_ENABLED':'true','AGENT_TASK_RECONCILE_ENABLED':'false',
+            # GR-08 显式开启目标恢复；旧 TL-08 配置缺省关闭，保持原验收输入不变。
+            'AGENT_GOAL_RECOVERY_ENABLED':str(bool(cfg.get('goal_recovery_enabled',False))).lower(),
             'SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE':'8','SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE':'1'}
         self.spring=OwnedTaskProcess('spring',['D:/software/AdroidStudio/jbr/bin/java.exe','-Xms96m','-Xmx384m','-cp',cp,
             'ag03.fixture.TaskFaultFixtureApplication'],self.phone/'backend',spring_env,cfg['spring_port'],self.rt)
         self.processes.append(self.spring);self.spring.start('/api/stores')
         native=self.bridge('database')
-        assert native['database_name']=='fandazi_ag03_tl08_r1' and native['database_version'].startswith('8.'),'真实故障验收必须使用已登记原生MySQL库'
+        assert native['database_name']==self.spring_database and native['database_version'].startswith('8.'),'真实故障验收必须使用已登记原生MySQL库'
         for index,port in enumerate(cfg['agent_ports']):
             agent_env={**common,'SPRING_BOOT_BASE_URL':self.spring_proxy.url,
                 'DB_URL':'jdbc:mysql://127.0.0.1:13326/dianping_intent','AG03_MODEL_GATE_DIR':str(self.rt/('model-gate-agent'+str(index+1))),
@@ -103,12 +107,14 @@ class LiveFaultEnvironment:
 
     def db(self,database):
         """只连接本任务13326受限合成库，禁止生产或外部数据库。"""
-        assert database in {'fandazi_ag03_tl08_r1','dianping_intent'}
+        assert database in {self.spring_database,'dianping_intent'}
         db=self.config['database'];return pymysql.connect(host='127.0.0.1',port=13326,user=db['user'],password=db['password'],
             database=database,charset='utf8mb4',autocommit=True,cursorclass=pymysql.cursors.DictCursor)
 
-    def sql(self,query,args=(),database='fandazi_ag03_tl08_r1'):
+    def sql(self,query,args=(),database=None):
         """驱动只查询或调整明确故障前置；参数绑定避免把合成身份拼成SQL。"""
+        # 默认查询当前任务冻结的 Spring 库；显式 Agent 查询仍只允许固定 dianping_intent。
+        database=database or self.spring_database
         with self.db(database) as connection:
             with connection.cursor() as cursor:
                 cursor.execute(query,args);return cursor.fetchall() if cursor.description else cursor.rowcount
@@ -130,7 +136,8 @@ class LiveFaultEnvironment:
         response=self.client.get(self.spring_url+'/internal/v2/task-admissions/'+fence['turnId'],headers=self.headers(case['userId']),
             params=dict(userId=case['userId'],sessionId=case['sessionId'],conversationEpoch=case['conversationEpoch']))
         response.raise_for_status();authority=response.json()
-        return dict(schemaVersion='2.2',userId=case['userId'],sessionId=case['sessionId'],traceId=authority['traceId'],runId=fence['runId'],
+        # 运行信封沿用权威受理协议；2.3目标任务不能被测试驱动静默降级成2.2。
+        return dict(schemaVersion=admission.get('protocolVersion','2.2'),userId=case['userId'],sessionId=case['sessionId'],traceId=authority['traceId'],runId=fence['runId'],
             query=query or case['query'],context=dict(conversationSource=authority['source'],taskAdmission=admission))
 
     def prime_purchase(self,case):
