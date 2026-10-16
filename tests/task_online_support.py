@@ -6,6 +6,7 @@
 from pathlib import Path
 import hashlib,json,os,sys,time,uuid
 import httpx,jwt,pymysql
+import yaml
 from dotenv import dotenv_values
 from tests.task_process_driver import OwnedTaskProcess
 from conversation.models import ConversationScope
@@ -30,6 +31,8 @@ class OnlineTaskEnvironment:
     def __init__(self,config_path,attempt):
         """读取私有配置并拒绝覆盖已有证据目录；非法端口/库不得连到原环境。"""
         self.config_path=Path(config_path);self.config=json.loads(self.config_path.read_text(encoding='utf-8'))
+        # 真实链路必须模拟与 Android 相同的客户端能力声明；配置关闭时保持 AG03 原始请求字节。
+        self.goal_recovery_enabled=bool(self.config.get('goal_recovery_enabled',False))
         self.rt=self.config_path.parent/attempt;self.rt.mkdir(exist_ok=False);self.processes=[];self.scopes=[]
         self.root=Path(self.config['root']);self.phone=Path(self.config['phone']);self.client=httpx.Client(timeout=180,trust_env=False)
         assert self.config['database']['port']==13326 and self.config['spring_database']=='fandazi_ag03_tl09_r1'
@@ -43,6 +46,9 @@ class OnlineTaskEnvironment:
     def start(self):
         """先启动真实Spring再启动完整生产Agent；缺模型/预算/发布证据或数据库即失败。"""
         cfg=self.config;db=cfg['database'];base=self.config_path.parent
+        # AG04 真实链路显式打开目标恢复发布开关；未配置时保持 AG03 历史默认关闭，
+        # 防止旧验收夹具因新增能力而改变既有协议和预期行为。
+        goal_recovery=str(bool(cfg.get('goal_recovery_enabled',False))).lower()
         model={k:v for k,v in dotenv_values('D:/project/-Demo-master/.env').items() if v is not None}
         common={**os.environ,**model,'DB_USERNAME':db['user'],'DB_PASSWORD':db['password'],'AGENT_INTERNAL_TOKEN':cfg['internal'],
             'JWT_SECRET':cfg['jwt'],'PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Dfile.encoding=UTF-8',
@@ -52,6 +58,7 @@ class OnlineTaskEnvironment:
             'SERVER_PORT':'8117','SERVER_ADDRESS':'127.0.0.1','SPRING_DATASOURCE_DRIVER_CLASS_NAME':'com.mysql.cj.jdbc.Driver',
             'SPRING_JPA_HIBERNATE_DDL_AUTO':'validate','SEED_ENABLED':'false','TASK2_FIXTURES_ENABLED':'false',
             'AGENT_SERVICE_URL':self.agent_url,'AGENT_TASK_LIFECYCLE_ENABLED':'true','AGENT_TASK_RECONCILE_ENABLED':'true',
+            'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_SERVICE_GOAL_RECOVERY_ENABLED':goal_recovery,
             'AGENT_SERVICE_TIMEOUT_MS':'180000','SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE':'16','SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE':'2'}
         spring=OwnedTaskProcess('spring',[cfg['java'],'-Xms128m','-Xmx512m','-cp',cp,'ag03.online.TaskOnlineFixtureApplication'],self.phone/'backend',spring_env,8117,self.rt)
         self.processes.append(spring);spring.start('/api/stores')
@@ -60,7 +67,15 @@ class OnlineTaskEnvironment:
             'TASK_LIFECYCLE_CONFIG':str(base/'task-config.yaml'),'CONVERSATION_SYNTHETIC_ONLY':'1',
             'CONTEXT_SYNTHETIC_SCOPE_FILE':str(base/'synthetic-scopes.json'),'MEMORY_CHROMA_PATH':str(base/'memory-chroma'),
             'MODEL_HTTP_PROXY':os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or '',
-            'PYTHONPATH':os.pathsep.join([str(self.root),cfg['python_deps'],cfg['context_python_deps']]),'AGENT_BUILD_VERSION':'ag03-tl09-production'}
+            'PYTHONPATH':os.pathsep.join([str(self.root),cfg['python_deps'],cfg['context_python_deps']]),
+            'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_BUILD_VERSION':'ag04-gr09-production'}
+        if self.goal_recovery_enabled:
+            # 产品配置默认关闭；验收只翻转 enabled，其余冻结预算从当前候选配置复制，防止私有文件漂移。
+            from goals.settings import load_goal_settings
+            enabled_config=load_goal_settings();enabled_config['goal_recovery']['enabled']=True
+            enabled_path=self.rt/'goal-recovery-enabled.yaml'
+            enabled_path.write_text(yaml.safe_dump(enabled_config,allow_unicode=True,sort_keys=False),encoding='utf-8')
+            agent_env['GOAL_RECOVERY_CONFIG']=str(enabled_path)
         agent=OwnedTaskProcess('agent',[sys.executable,'-m','uvicorn','service.app:create_app','--factory','--host','127.0.0.1','--port','8116'],self.root,agent_env,8116,self.rt)
         self.processes.append(agent);agent.start('/internal/v2/health',self.headers('910000',internal=True))
         database=self.bridge('database');assert database['database_name']==cfg['spring_database'] and database['database_version'].startswith('8.')
@@ -93,8 +108,10 @@ class OnlineTaskEnvironment:
         response.raise_for_status();return response.json()
 
     def message(self,case,text,*,request_id=None,**extra):
-        """一次正式网关消息；不隐藏重试，真实响应仅保留在调用方内存或私有证据。"""
+        """一次正式网关消息；启用 AG04 时声明与产品客户端一致的目标恢复能力。"""
         rid=request_id or str(uuid.uuid4());body=dict(schemaVersion='2.2',requestId=rid,text=text,**extra)
+        # 能力只表达客户端可解析 2.3，不直接决定协议；Spring 和 Agent 开关仍必须同时通过。
+        if self.goal_recovery_enabled:body['clientCapabilities']=['GOAL_RECOVERY_V1']
         response=self.client.post(self.spring_url+'/api/agent/sessions/'+case['sessionId']+'/task-inputs',json=body,headers=self.headers(case['userId']))
         return rid,response
 

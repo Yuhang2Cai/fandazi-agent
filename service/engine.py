@@ -889,6 +889,9 @@ class RunEngine:
         try:
             if task_runtime is not None:await task_runtime.guard()
             result = await self.tools.invoke(name, payload, request, task_id, version)
+            # 2.3工具成功信封携带事务结束时的权威目标版本；必须先同步本地CAS和原认领请求，再做下一次围栏复核。
+            if task_runtime is not None and request.schema_version=='2.3':
+                await task_runtime.synchronize_goal_context(state,request)
             if task_runtime is not None:await task_runtime.guard()
         except ToolFailure as error:
             # 可信后端明确拒绝写入时清除进行中标记；只有响应丢失或结果不确定才保留核查状态。

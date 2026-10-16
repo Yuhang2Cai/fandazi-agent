@@ -2,9 +2,11 @@
 
 from datetime import datetime, timezone
 
-from dag.models import DAGTaskResult
+from types import SimpleNamespace
+
+from dag.models import DAGGoal, DAGPlan, DAGTask, DAGTaskResult
 from goals.models import GoalContract, GoalScope, GoalStatus, RecoveryAction, SourceRef
-from service.goal_runtime import GoalRuntime
+from service.goal_runtime import GoalRuntime, build_initial_goal_contracts
 
 
 NOW = datetime(2026, 10, 16, 2, 0, tzinfo=timezone.utc)
@@ -113,6 +115,17 @@ def test_runtime_restores_serialized_evidence_without_replaying_tool():
     assert "run-runtime:read-a:4" not in repr(serialized)
 
 
+def test_runtime_uses_committed_effect_version_for_new_write_evidence():
+    """工具事务推进效果版本后，本轮合同和随后公开目标结果必须使用同一新版本。"""
+    runtime=GoalRuntime((goal("goal-a","read-a"),),"run-runtime","turn-runtime",now=lambda:NOW)
+    runtime.synchronize_effect_version(1)
+    runtime.capture_success("read-a","search_stores",{"keyword":"火锅"},{"stores":[{"publicId":"store-a"}]},action_version=1)
+    terminal=runtime.evaluate({"read-a":DAGTaskResult("read-a","completed",output={"stores":[]})})
+    assert terminal.payload.outcomes[0].effect_version==1
+    with __import__("pytest").raises(ValueError,match="不连续"):
+        runtime.synchronize_effect_version(3)
+
+
 def test_unknown_write_is_kept_for_original_receipt_check_and_never_becomes_retryable_input():
     """未知写只登记不明结果和原键核查动作，不能被普通可恢复读取分支改成重试或完成。"""
     write_goal = GoalContract(
@@ -151,3 +164,74 @@ def test_unknown_write_is_kept_for_original_receipt_check_and_never_becomes_retr
     assert terminal.payload.outcomes[0].allowed_actions == (RecoveryAction.RECHECK_ORIGINAL,)
     assert terminal.can_finish is False
     assert runtime.evidence_refs()[0]["errorClass"] == "unknown_write"
+
+
+def test_order_write_result_self_contains_stable_object_and_quantity_evidence():
+    """建单请求只携带报价和授权时，已校验回执中的套餐与数量仍必须独立证明原目标完成。"""
+    contract = GoalContract(
+        scope=SCOPE, goal_id="goal-order", goal_revision=2, plan_revision=2, effect_version=0,
+        execution_generation=1, intent="group_buy_order", purpose="purchase", description="购买指定套餐",
+        source_ref=SourceRef("source-runtime", SCOPE.epoch, 0, 6),
+        object_bindings={"deal_id": "deal-runtime"}, constraints={"quantity": 2}, supersedes=(),
+        incomplete_items=("order_created",), predicate_id="order_created", expected_effect="order_created",
+        node_ids=("write-order",),
+    )
+    runtime = GoalRuntime((contract,), "run-runtime", "turn-runtime", now=lambda: NOW)
+    runtime.synchronize_effect_version(1)
+    runtime.capture_success(
+        "write-order", "create_group_buy_order",
+        {"quoteId": "quote-runtime", "confirmationGrantId": "grant-runtime"},
+        {"orderId": "order-runtime", "dealId": "deal-runtime", "quantity": 2, "status": "PENDING_PAYMENT"},
+        action_version=1,
+    )
+
+    terminal = runtime.evaluate({"write-order": DAGTaskResult("write-order", "completed", output={})})
+
+    assert terminal.payload.outcomes[0].status == GoalStatus.SATISFIED
+    assert terminal.payload.outcomes[0].reason_code == "order_created"
+
+
+def test_initial_composite_plan_replaces_only_matching_server_bootstrap_identity():
+    """首次2.3复合规划从可信原文和已校验DAG建立合同；任意客户端目标ID不能借启动路径注入。"""
+    fence = {
+        "scope": {"userId": "user-runtime", "sessionId": "session-runtime", "conversationEpoch": "epoch-runtime"},
+        "conversationTaskId": "task-runtime",
+        "executionGeneration": 1,
+    }
+    request = SimpleNamespace(
+        query="查询门店并购买套餐",
+        context={
+            "taskAdmission": {"fence": fence},
+            "conversationSource": {"sourceMessageId": "source-runtime", "conversationEpoch": "epoch-runtime"},
+            "goalContext": {"goalRevision": 1, "planRevision": 1, "effectVersion": 0,
+                "goalIds": ["bootstrap-task-runtime"]},
+        },
+    )
+    plan = DAGPlan("plan-runtime", "planner", "v1", (
+        DAGTask("read-store", "store_info", "get_store_detail", {"storeId": "store-runtime"}, goal_ids=("goal-store",)),
+        DAGTask("write-order", "group_buy_order", "create_group_buy_order", {"dealId": "deal-runtime", "quantity": 2,
+            "quoteId": "quote-runtime", "confirmationGrantId": "grant-runtime"},
+            depends_on=("read-store",), requires_confirmation=True, goal_ids=("goal-order",)),
+    ), (
+        DAGGoal("goal-store", "查询指定门店", request.query, "planned", "store_info", "query"),
+        DAGGoal("goal-order", "购买指定套餐", request.query, "planned", "group_buy_order", "purchase"),
+    ))
+
+    contracts = build_initial_goal_contracts(
+        {"goalRevision": 1, "planRevision": 1, "effectVersion": 0, "goalContracts": []}, request, plan
+    )
+
+    assert [item.goal_id for item in contracts] == ["goal-store", "goal-order"]
+    assert contracts[0].predicate_id == "requested_store_fields"
+    assert contracts[0].object_bindings == {"store_id": "store-runtime"}
+    assert contracts[1].predicate_id == "order_created"
+    assert contracts[1].object_bindings == {"deal_id": "deal-runtime"}
+    assert contracts[1].constraints == {"quantity": 2}
+    assert contracts[1].node_ids == ("write-order",)
+    assert all(item.goal_revision == 2 and item.plan_revision == 2 for item in contracts)
+
+    request.context["goalContext"]["goalIds"] = ["client-injected"]
+    with __import__("pytest").raises(ValueError, match="启动目标身份"):
+        build_initial_goal_contracts(
+            {"goalRevision": 1, "planRevision": 1, "effectVersion": 0, "goalContracts": []}, request, plan
+        )

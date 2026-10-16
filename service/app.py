@@ -14,6 +14,7 @@ from service.auth import verify
 from service.contracts import Contracts, ContractViolation, ROOT
 from service.models import RunRequest
 from service.streaming import EventStream
+from conversation.tasks import TaskConflict
 
 
 log = logging.getLogger(__name__)
@@ -124,9 +125,10 @@ def create_app(engine=None, internal_secret=None):
             try:
                 await active_engine.execute(request, stream.emit)
             except Exception as error:
-                # 仅结构错误可记录字段路径，其他异常不打印可能含用户输入或密钥的正文。
-                log.error("任务执行异常 runId=%s traceId=%s type=%s paths=%s", request.run_id, request.trace_id,
-                          type(error).__name__, error.paths if isinstance(error, ContractViolation) else ())
+                # 契约路径和 TaskConflict 均是代码定义的安全诊断；其他异常不打印可能含用户输入或密钥的正文。
+                reason=str(error) if isinstance(error,TaskConflict) else None
+                log.error("任务执行异常 runId=%s traceId=%s type=%s paths=%s reason=%s", request.run_id, request.trace_id,
+                          type(error).__name__, error.paths if isinstance(error, ContractViolation) else (), reason)
                 await stream.emit("error", dict(code="INTERNAL_ERROR", message="本次处理未完成，请稍后重试", retryable=False), "failed")
             finally:
                 await queue.put(None)

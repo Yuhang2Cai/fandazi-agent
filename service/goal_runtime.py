@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import asyncio
 import copy
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 import inspect
 from typing import Any, Callable, Mapping, Sequence
@@ -30,9 +30,98 @@ from goals.models import (
 from conversation.tasks import digest
 from goals.recovery import RecoveryDecision, RecoveryPolicy, argument_fingerprint
 from goals.settings import load_goal_settings
+from goals.policy import PREDICATES
 
 
 WRITE_TOOLS = frozenset(("create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"))
+
+# DAG工具参数使用跨服务驼峰字段，私有合同使用稳定业务字段；只转换已审核字段，未知参数原名保留为限制。
+CONTRACT_ARGUMENTS = {
+    "cityCode": "city_code",
+    "maxPriceCents": "budget_max_cents",
+    "storeId": "store_id",
+    "dealId": "deal_id",
+    "orderId": "order_id",
+    "voucherId": "voucher_id",
+}
+OBJECT_ARGUMENTS = frozenset(("store_id", "deal_id", "order_id", "voucher_id"))
+# 报价和确认授权属于一次执行的内部衔接身份，不是用户目标限制；保存到合同会使凭证轮换被误判为目标纠正。
+TRANSIENT_WORKFLOW_ARGUMENTS = frozenset(("quoteId", "confirmationGrantId"))
+
+
+def _requested_store_fields(description: str) -> tuple[str, ...]:
+    """从目标描述中只识别协议已登记的门店字段；没有明确字段时至少核验门店名称。"""
+    fields: list[str] = []
+    for words, field in (("营业时间", "openingHours"), ("地址", "address"), ("电话", "phone"),
+            ("人均", "averageSpendCents"), ("是否营业", "open"), ("品类", "category")):
+        if words in description:
+            fields.append(field)
+    return tuple(fields or ("name",))
+
+
+def build_initial_goal_contracts(goal_state: Mapping[str, Any], request: Any, plan: DAGPlan) -> tuple[GoalContract, ...]:
+    """把首次2.3复合计划转换为私有目标合同，并拒绝客户端伪造的启动身份。
+
+    该步骤只读取已经通过 DAG 校验的计划、Spring 任务围栏和可信原文来源。占位目标只解决
+    “Spring 创建 task 在先、Agent 规划子目标在后”的顺序问题；返回的合同必须在任何工具
+    调用前通过现有目标修订事务提交到双端，不能把占位身份当作业务目标继续执行。
+    """
+    if goal_state.get("goalContracts") or (goal_state.get("goalRevision"), goal_state.get("planRevision"), goal_state.get("effectVersion")) != (1, 1, 0):
+        raise ValueError("首次目标状态不是未初始化版本")
+    fence = request.context["taskAdmission"]["fence"]
+    expected_context = {"goalRevision": 1, "planRevision": 1, "effectVersion": 0,
+        "goalIds": ["bootstrap-" + fence["conversationTaskId"]]}
+    if request.context.get("goalContext") != expected_context:
+        raise ValueError("启动目标身份与服务端任务不一致")
+    source = request.context.get("conversationSource") or {}
+    scope_value = fence["scope"]
+    if source.get("conversationEpoch") != scope_value.get("conversationEpoch") or not isinstance(source.get("sourceMessageId"), str):
+        raise ValueError("启动目标缺少可信原文来源")
+    scope = GoalScope(str(scope_value["userId"]), str(scope_value["sessionId"]), str(scope_value["conversationEpoch"]), str(fence["conversationTaskId"]))
+    goals = tuple(plan.goals)
+    if not goals or len(goals) > 8 or len({item.goal_id for item in goals}) != len(goals):
+        raise ValueError("首次计划目标数量或身份无效")
+    nodes_by_goal: dict[str, list[Any]] = {item.goal_id: [] for item in goals}
+    for task in plan.tasks:
+        for goal_id in task.goal_ids:
+            if goal_id not in nodes_by_goal:
+                raise ValueError("首次计划节点引用未知目标")
+            nodes_by_goal[goal_id].append(task)
+    contracts: list[GoalContract] = []
+    for goal in goals:
+        nodes = nodes_by_goal[goal.goal_id]
+        predicates = PREDICATES.get((goal.intent, goal.purpose), frozenset())
+        if goal.disposition != "planned" or not isinstance(goal.intent, str) or not isinstance(goal.purpose, str) or len(predicates) != 1 or not nodes:
+            raise ValueError("首次计划目标缺少可执行语义")
+        objects: dict[str, Any] = {}
+        constraints: dict[str, Any] = {}
+        for node in nodes:
+            for name, value in node.arguments.items():
+                if name in TRANSIENT_WORKFLOW_ARGUMENTS:
+                    continue
+                contract_name = CONTRACT_ARGUMENTS.get(name, name)
+                if contract_name in OBJECT_ARGUMENTS and isinstance(value, str) and value:
+                    objects[contract_name] = value
+                    # 对象由 object_bindings 独立核验，不能再复制成限制并要求同一回执重复证明。
+                    continue
+                if value is not None:
+                    constraints[contract_name] = value
+        predicate = next(iter(predicates))
+        if predicate in {"store_candidates_match", "deal_candidates_match"}:
+            constraints.setdefault("query_mode", "find_match")
+        if predicate == "requested_store_fields":
+            constraints["requested_fields"] = list(_requested_store_fields(goal.description))
+        if goal.intent == "store_recommendation" and any(node.tool == "list_deal_packages" for node in nodes):
+            constraints["specified_deal_condition"] = True
+        contracts.append(GoalContract(
+            scope=scope, goal_id=goal.goal_id, goal_revision=2, plan_revision=2, effect_version=0,
+            execution_generation=fence["executionGeneration"], intent=goal.intent, purpose=goal.purpose,
+            description=goal.description[:240],
+            source_ref=SourceRef(source["sourceMessageId"], source["conversationEpoch"], 0, len(request.query)),
+            object_bindings=objects, constraints=constraints, supersedes=(), incomplete_items=(predicate,),
+            predicate_id=predicate, expected_effect=predicate, node_ids=tuple(node.task_id for node in nodes),
+        ))
+    return tuple(contracts)
 
 
 class GoalRevisionUnknown(RuntimeError):
@@ -159,12 +248,14 @@ def _verified_constraints(contract: GoalContract, arguments: Mapping[str, Any]) 
 
 def _facts(contract: GoalContract, tool: str, arguments: Mapping[str, Any], result: Mapping[str, Any]) -> dict[str, Any]:
     """把十七类工具响应归一为固定判据事实；未知字段不会穿过该白名单。"""
-    facts: dict[str, Any] = {"verified_constraints": _verified_constraints(contract, arguments)}
-    # 对象既可来自工具参数，也可来自权威结果。合同仍会逐项比较，另一对象不能冒充命中。
+    # 请求参数与已通过工具输出 Schema 的结果都可证明同一稳定限制；只保留与合同完全相等的白名单字段。
+    verified={**_verified_constraints(contract,arguments),**_verified_constraints(contract,result)}
+    facts: dict[str, Any] = {"verified_constraints": verified}
+    # 对象既可来自工具参数，也可来自权威结果。结果只补请求未携带的对象，合同仍逐项比较具体身份。
     object_aliases = {"store_id": "storeId", "deal_id": "dealId", "order_id": "orderId", "voucher_id": "voucherId"}
     objects: dict[str, Any] = {}
     for key, field in object_aliases.items():
-        value = arguments.get(field)
+        value = arguments.get(field) if arguments.get(field) is not None else result.get(field)
         if isinstance(value, str) and value:
             objects[key] = value
     facts["objects"] = objects
@@ -287,6 +378,17 @@ class GoalRuntime:
         for raw in evidence_refs:
             record = self._restore_evidence(raw)
             self._evidence[(record.goal_id, record.node_id)] = record
+
+    def synchronize_effect_version(self, authoritative: int) -> None:
+        """把合同切到Spring刚提交的效果版本；只允许同版本或严格递增一版。"""
+        versions={contract.effect_version for contract in self.contracts}
+        if len(versions)!=1:raise ValueError('目标合同效果版本不一致')
+        current=next(iter(versions))
+        if authoritative==current:return
+        if type(authoritative) is not int or authoritative!=current+1:
+            raise ValueError('目标合同效果版本不连续')
+        # 合同的对象、限制、来源和完成条件保持不变；新证据与本轮公开结果从此使用已提交版本。
+        self.contracts=tuple(replace(contract,effect_version=authoritative) for contract in self.contracts)
 
     @classmethod
     def from_private_state(

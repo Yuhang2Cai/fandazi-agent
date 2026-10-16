@@ -6,9 +6,12 @@
 
 from __future__ import annotations
 
+import asyncio
 import copy
+import hashlib
 import time
 
+import httpx
 import jwt
 import pytest
 from fastapi.testclient import TestClient
@@ -18,6 +21,8 @@ from goals.settings import load_goal_settings
 from conversation.tasks import TaskFence, TurnAdmission
 from service.contracts import ContractViolation, Contracts
 from service.models import RunRequest
+from service.task_authority import TaskAuthorityClient
+from conversation.tasks import TaskConflict
 from tests.test_task_lifecycle_protocol import tool_request as v20_tool_request
 from tests.test_task_lifecycle_protocol import v22_request
 
@@ -93,6 +98,82 @@ def test_v23_nested_admission_uses_its_persisted_protocol_version() -> None:
     admission = request["context"]["taskAdmission"]
     assert TurnAdmission.parse(admission).value["protocolVersion"] == "2.3"
     assert TaskFence.parse(admission["fence"]).value["conversationTaskId"] == admission["fence"]["conversationTaskId"]
+
+
+def _authority_response(request: dict) -> dict:
+    """构造 Spring 内部权威回执；外层仍是 2.2，任务协议和目标版本单独持久化返回。"""
+    return {
+        "schemaVersion": "2.2",
+        "traceId": request["traceId"],
+        "bodySha256": hashlib.sha256(request["query"].encode("utf-8")).hexdigest(),
+        "source": copy.deepcopy(request["context"]["conversationSource"]),
+        "admission": copy.deepcopy(request["context"]["taskAdmission"]),
+        "completedResult": None,
+        "protocolVersion": request["schemaVersion"],
+        "goalContext": copy.deepcopy(request["context"].get("goalContext")),
+    }
+
+
+def _read_authority(request: dict, response: dict) -> dict:
+    """通过受控 MockTransport 调用真实客户端校验，不绕过 HTTP 字段白名单。"""
+    def handler(call: httpx.Request) -> httpx.Response:
+        """内部测试端点只返回指定回执，避免网络和外部服务影响协议断言。"""
+        assert call.url.path.endswith("/internal/v2/task-admissions/synthetic-turn")
+        return httpx.Response(200, json=response)
+
+    client = TaskAuthorityClient(
+        "http://authority.invalid",
+        "synthetic-task-authority-secret-32-characters",
+        httpx.MockTransport(handler),
+    )
+    return asyncio.run(client.admission(RunRequest.model_validate(request)))
+
+
+def test_v23_authority_accepts_persisted_protocol_and_exact_goal_context() -> None:
+    """2.3 运行必须接受 Spring 持久化的任务协议与完全相同目标版本，才能继续真实执行。"""
+    request = v23_request()
+    response = _authority_response(request)
+    assert _read_authority(request, response)["goalContext"] == request["context"]["goalContext"]
+
+
+def test_authority_preserves_explicit_http_conflict_instead_of_masking_it_as_transport_failure() -> None:
+    """权威端明确拒绝必须保留为状态冲突，防止 ``TaskConflict`` 被其 ``ValueError`` 基类再次包装。"""
+    request = RunRequest.model_validate(v23_request())
+
+    def handler(call: httpx.Request) -> httpx.Response:
+        """返回可解析的409，证明客户端不会把服务端拒绝误报为连接或JSON故障。"""
+        return httpx.Response(409, json={"schemaVersion": "2.2", "error": {"code": "CONFLICT"}})
+
+    client = TaskAuthorityClient(
+        "http://authority.invalid",
+        "synthetic-task-authority-secret-32-characters",
+        httpx.MockTransport(handler),
+    )
+    with pytest.raises(TaskConflict, match="权威状态暂不可用"):
+        asyncio.run(client.admission(request))
+
+
+def test_v23_authority_treats_goal_ids_as_an_unordered_identity_set() -> None:
+    """Spring 序列化顺序变化不能误伤同一目标集合；重复或异目标仍由后续拒绝用例覆盖。"""
+    request = v23_request()
+    response = _authority_response(request)
+    response["goalContext"]["goalIds"] = list(reversed(response["goalContext"]["goalIds"]))
+    assert set(_read_authority(request, response)["goalContext"]["goalIds"]) == {"goal-store", "goal-deal"}
+
+
+@pytest.mark.parametrize("fault", ["wrong_protocol", "wrong_goal", "extra_field"])
+def test_v23_authority_rejects_protocol_or_goal_mismatch_and_unknown_fields(fault: str) -> None:
+    """权威回执不能降级协议、替换目标身份或夹带未登记字段，避免跨任务授权。"""
+    request = v23_request()
+    response = _authority_response(request)
+    if fault == "wrong_protocol":
+        response["protocolVersion"] = "2.2"
+    elif fault == "wrong_goal":
+        response["goalContext"]["goalIds"] = ["foreign-goal"]
+    else:
+        response["confirmationGrantId"] = "forged"
+    with pytest.raises(TaskConflict, match="权威"):
+        _read_authority(request, response)
 
 
 def test_goal_dtos_are_strict_and_reject_private_or_unknown_fields() -> None:

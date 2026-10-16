@@ -131,6 +131,29 @@ def test_owned_transport_reuses_connections_and_closes_without_replaying(monkeyp
     assert sent==[{'index':0},{'index':1}] and clients[0].is_closed
 
 
+def test_owned_transport_rotates_bounded_clients_without_retrying_requests(monkeypatch):
+    """连接池达到固定请求上限后轮换，所有原请求仍各发送一次且旧池只在关闭时释放。"""
+    sent=[];clients=[];original=httpx.AsyncClient
+    def receive(request):
+        """记录实际请求序号，证明连接轮换没有重放边界前后的任何请求。"""
+        import json
+        sent.append(json.loads(request.content)['index'])
+        return httpx.Response(200,json={'ok':True})
+    def factory(**kwargs):
+        """每次池轮换创建独立真实客户端，网络层使用合成传输避免访问外部服务。"""
+        value=original(transport=httpx.MockTransport(receive),trust_env=False);clients.append(value);return value
+    monkeypatch.setattr(httpx,'AsyncClient',factory)
+    async def scenario():
+        transport=providers.TaskModelTransport(client_request_limit=2)
+        for index in range(5):
+            assert await transport.response({'index':index},'https://model.example.invalid/v1','synthetic-private')=={'ok':True}
+        # 旧池在仍可能有并发请求时不能提前关闭；统一由服务生命周期安全释放。
+        assert len(clients)==3 and all(not client.is_closed for client in clients)
+        await transport.aclose()
+    asyncio.run(scenario())
+    assert sent==[0,1,2,3,4] and all(client.is_closed for client in clients)
+
+
 def test_app_shutdown_closes_owned_model_transport_once():
     """实际应用生命周期释放模型连接；关闭不调用工具、不发送补偿模型请求，也适用于从未调用模型的服务。"""
     from fastapi.testclient import TestClient

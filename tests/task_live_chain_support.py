@@ -67,7 +67,7 @@ def message(environment,case,text,**extra):
 
 
 def command(environment,case,action,target=None,*,versions=None):
-    """正式五字段按钮控制；默认从权威目录取版本，旧版本负例必须显式传入且不得补新版本。"""
+    """正式五字段按钮控制；202/prepared 后只读原命令直到终态，绝不重发控制动作。"""
     directory=environment.directory(case)
     tasks=[row for row in [directory['currentTask'],*directory['pausedTasks']] if row]
     task=next(row for row in tasks if row['conversationTaskId']==target) if target else directory['currentTask']
@@ -75,8 +75,19 @@ def command(environment,case,action,target=None,*,versions=None):
         expectedTaskVersion=task['taskVersion'],expectedFocusVersion=directory['focusVersion'])
     response=environment.client.post(environment.spring_url+'/api/agent/sessions/'+case['sessionId']+'/task-commands',
         json=body,headers=environment.headers(case['userId']))
-    environment.safe('command-'+body['requestId']+'.json',dict(request=body,http_status=response.status_code,
-        result=response.json() if response.status_code==200 else None))
+    initial_status=response.status_code;initial=response.json() if response.status_code in {200,202} else None;polls=0
+    if initial is not None:
+        # 控制协调器异步提交；轮询固定 commandId 只观察同一请求，不生成新 requestId 或第二次业务副作用。
+        command_id=initial.get('commandId');deadline=time.monotonic()+30
+        while initial.get('state') not in {'committed','aborted','rejected'}:
+            assert isinstance(command_id,str) and command_id,'异步控制缺少固定命令身份'
+            assert time.monotonic()<deadline,'控制命令未在有界时间内进入终态'
+            time.sleep(.025);polls+=1
+            response=environment.client.get(environment.spring_url+'/api/agent/sessions/'+case['sessionId']+
+                '/task-commands/'+command_id,headers=environment.headers(case['userId']))
+            response.raise_for_status();initial=response.json()
+    environment.safe('command-'+body['requestId']+'.json',dict(request=body,initial_http_status=initial_status,
+        final_http_status=response.status_code,polls=polls,result=initial))
     return response
 
 

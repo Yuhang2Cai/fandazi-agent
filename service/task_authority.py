@@ -2,6 +2,7 @@
 
 这些能力不注册为模型工具；URL与身份只来自服务配置/可信受理，失败不回退旧协议。
 """
+import logging
 import time
 from urllib.parse import quote
 import httpx
@@ -10,6 +11,9 @@ from service.contracts import Contracts
 from conversation.tasks import TaskConflict,TaskFenced,digest
 from goals.models import GoalRecoveryResult
 from service.goal_runtime import GoalRevisionUnknown
+
+
+_AUTHORITY_LOG = logging.getLogger("task_authority")
 
 
 class TaskAuthorityClient:
@@ -28,18 +32,55 @@ class TaskAuthorityClient:
             value=response.json()
             if not isinstance(value,dict):raise TaskConflict('权威回执结构无效')
             return value
-        except (httpx.RequestError,ValueError) as error:raise TaskConflict('权威回执暂不可用') from error
+        except TaskConflict:
+            # TaskConflict 继承 ValueError；权威端明确的HTTP/结构冲突必须原样上抛，不能误报成传输故障。
+            raise
+        except (httpx.RequestError,ValueError) as error:
+            # 只记录固定管理路径和异常类型，用于区分连接拒绝、超时与非 JSON 回执；
+            # 请求正文、凭证和底层异常文本都不进入日志。
+            _AUTHORITY_LOG.warning("权威HTTP回执不可用 method=%s path=%s type=%s",method,path,type(error).__name__)
+            raise TaskConflict('权威回执暂不可用') from error
 
     async def admission(self,request):
-        """回读原turn，不受理新输入；原始摘要/来源由Spring持久记录提供。"""
+        """回读原turn，不受理新输入；原始摘要、任务协议和目标版本均以 Spring 持久值为准。"""
         fence=request.context['taskAdmission']['fence'];scope=fence['scope']
         value=await self.call('GET','/internal/v2/task-admissions/'+quote(fence['turnId'],safe=''),request.user_id,
             params=dict(userId=request.user_id,sessionId=request.session_id,conversationEpoch=scope['conversationEpoch']))
+        # 内部 authority 接口沿用 2.2 外层信封；protocolVersion 表示这条任务实际冻结的执行协议，
+        # goalContext 只在 2.3 出现。二者必须和本次 Spring 下发请求逐字段一致，不能由 Agent 猜测升级。
         required={'schemaVersion','traceId','bodySha256','source','admission','completedResult'}
-        if not required.issubset(value) or set(value)-required-{'requestId'} or value['schemaVersion']!='2.2':raise TaskConflict('权威回执字段无效')
+        allowed=required|{'requestId','protocolVersion','goalContext'}
+        if not required.issubset(value) or set(value)-allowed or value['schemaVersion']!='2.2':
+            raise TaskConflict('权威回执字段无效')
         if 'requestId' in value and (not isinstance(value['requestId'],str) or not value['requestId']):raise TaskConflict('权威来源身份无效')
         self.contracts.task_payload('turnAdmission',value['admission'])
         if value['completedResult'] is not None:self.contracts.task_payload('turnCompletionRequest',value['completedResult'])
+        expected_protocol=getattr(request,'schema_version','2.2')
+        persisted_protocol=value.get('protocolVersion',value['admission'].get('protocolVersion'))
+        # 2.3 必须由权威端显式回传完全相同的目标集合和版本；缺失、降级或跨任务目标都立即拒绝。
+        if expected_protocol=='2.3':
+            expected_goal=request.context.get('goalContext')
+            actual_goal=value.get('goalContext');goal_fields={'goalRevision','planRevision','effectVersion','goalIds'}
+            if persisted_protocol!='2.3':raise TaskConflict('权威回执与目标任务协议不一致')
+            if (not isinstance(actual_goal,dict) or set(actual_goal)!=goal_fields or not isinstance(expected_goal,dict)
+                    or set(expected_goal)!=goal_fields):
+                raise TaskConflict('权威目标上下文结构不一致')
+            if any(type(actual_goal[name]) is not int or actual_goal[name]!=expected_goal[name]
+                    for name in ('goalRevision','planRevision','effectVersion')):
+                actual_versions=tuple(actual_goal[name] for name in ('goalRevision','planRevision','effectVersion'))
+                expected_versions=tuple(expected_goal[name] for name in ('goalRevision','planRevision','effectVersion'))
+                # 仅报告非敏感版本整数，便于定位跨服务CAS顺序；目标正文、对象和凭证仍不进日志。
+                raise TaskConflict(f'权威目标版本不一致（权威={actual_versions}，请求={expected_versions}）')
+            actual_ids=actual_goal['goalIds'];expected_ids=expected_goal['goalIds']
+            # goalIds 表达集合而非执行顺序；仍拒绝非字符串、重复、缺失和跨任务替换。
+            if (not isinstance(actual_ids,list) or not isinstance(expected_ids,list)
+                    or any(not isinstance(item,str) or not item for item in actual_ids+expected_ids)
+                    or len(set(actual_ids))!=len(actual_ids) or len(set(expected_ids))!=len(expected_ids)
+                    or set(actual_ids)!=set(expected_ids)):
+                raise TaskConflict('权威目标身份不一致')
+        # 旧任务可兼容尚未增加顶层 protocolVersion 的 2.2 authority，但不得夹带目标上下文。
+        elif persisted_protocol!=expected_protocol or value.get('goalContext') is not None:
+            raise TaskConflict('权威回执与任务协议不一致')
         return value
 
     async def complete(self,request,completion):

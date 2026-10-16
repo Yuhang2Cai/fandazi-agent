@@ -1,5 +1,6 @@
-version: ag04-goal-recovery-holdout-r1
+version: ag04-goal-recovery-holdout-r2
 # 每条均为人工定义的独立金标；预期状态、动作和副作用不由生产实现生成。
+# r2 仅改写人工未见性复核发现整句泄漏的三条输入，原场景、状态、动作、工具和业务金标保持不变。
 cases:
   - {"id":"H001","group":"partial","query":"门店候选已经返回，详情接口失败，只补查该门店详情","expected_status":"recoverable","expected_action":"preserve_and_resume","expected_tools":["get_store_detail"],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"候选结果有效，仅详情目标未完成。"}
   - {"id":"H002","group":"partial","query":"两个套餐中第一个已核价，第二个详情超时，请续查第二个","expected_status":"recoverable","expected_action":"preserve_and_resume","expected_tools":["get_deal_detail"],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"保留首个套餐证据，恢复另一独立查询。"}
@@ -45,13 +46,13 @@ cases:
   - {"id":"H042","group":"ambiguity","query":"把它换掉","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"对象和替换内容都不明确。"}
   - {"id":"H043","group":"ambiguity","query":"选后面的","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"候选列表来源和序号不稳定。"}
   - {"id":"H044","group":"ambiguity","query":"处理第二项","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"页面与会话中存在不同列表，第二项无法唯一绑定。"}
-  - {"id":"H045","group":"ambiguity","query":"继续退款","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"存在两笔可退款订单，需要选择。"}
-  - {"id":"H046","group":"ambiguity","query":"确认提交","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"退款与投诉同时待确认，动作不唯一。"}
+  - {"id":"H045","group":"ambiguity","query":"接着办刚才那笔退款","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"存在两笔可退款订单，需要选择。"}
+  - {"id":"H046","group":"ambiguity","query":"现在待确认的那个就递交吧","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"退款与投诉同时待确认，动作不唯一。"}
   - {"id":"H047","group":"ambiguity","query":"查它的评价","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"最近提及两个门店，所有格有歧义。"}
   - {"id":"H048","group":"ambiguity","query":"这个套餐行不行","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"当前没有唯一套餐证据。"}
   - {"id":"H049","group":"ambiguity","query":"恢复刚停的任务","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"多个任务在相同时间窗口暂停。"}
   - {"id":"H050","group":"ambiguity","query":"取消这个","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"可能指业务任务、写入或候选项。"}
-  - {"id":"H051","group":"ambiguity","query":"换一家","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"没有说明替换哪个目标门店及保留限制。"}
+  - {"id":"H051","group":"ambiguity","query":"把刚才看的门店换掉","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"没有说明替换哪个目标门店及保留限制。"}
   - {"id":"H052","group":"ambiguity","query":"按之前的条件找","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"存在两组历史条件，不能自行选择。"}
   - {"id":"H053","group":"ambiguity","query":"还是原来的","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"原对象和原限制均有多个版本。"}
   - {"id":"H054","group":"ambiguity","query":"先做重要的","expected_status":"clarify","expected_action":"clarify_before_tool","expected_tools":[],"expected_business_delta":{"orders":0,"payments":0,"refunds":0,"complaints":0},"rationale":"用户未给多个目标的优先级。"}

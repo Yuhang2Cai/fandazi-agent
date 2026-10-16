@@ -41,34 +41,61 @@ async def task_model_response(request,base_url,api_key,*,client=None):
         return response.json()
 
 
+TASK_MODEL_CLIENT_REQUEST_LIMIT = 32
+"""单个模型 HTTP 客户端最多承载的请求数；轮换连接池以避开服务端长连接寿命上限。"""
+
+
 class TaskModelTransport:
     """任务归属、指代及2.2类内解释共用有界连接池；应用退出关闭，不保存正文、答案或授权。"""
 
-    def __init__(self):
-        """固定部署专用代理，延迟到首次异步调用创建连接；不初始化网络或触发模型请求。"""
+    def __init__(self, client_request_limit=TASK_MODEL_CLIENT_REQUEST_LIMIT):
+        """固定部署专用代理和单池请求上限，延迟到首次调用建连。
+
+        参数：
+            client_request_limit: 单个客户端接受的原请求数，达到上限后下一次调用换新池。
+        副作用：
+            构造阶段不初始化网络；旧池保留到 ``aclose``，避免关闭仍在执行的并发请求。
+        异常：
+            上限不是正整数时抛出 ``ValueError``，防止部署误配置为无限或逐次异常轮换。
+        """
+        if type(client_request_limit) is not int or client_request_limit <= 0:
+            raise ValueError('任务模型单连接池请求上限必须为正整数')
         self._proxy=os.getenv('MODEL_HTTP_PROXY') or None
         self._client=None
+        self._client_request_limit=client_request_limit
+        self._client_request_count=0
+        self._retired_clients=[]
         self._closed=False
 
     async def response(self,request,base_url,api_key):
         """发送当前调用的原请求并返回JSON；连接/HTTP/解析异常原样交安全澄清，不重试或切端点。"""
         if self._closed:raise RuntimeError('任务模型连接已经关闭')
-        if self._client is None:
+        if self._client is None or self._client_request_count >= self._client_request_limit:
             import httpx
-            # 同一应用事件循环在首次await前完成赋值，并发首次调用也只创建一个连接池。
+            # 轮换只发生在发送下一次明确调用之前；旧池不立即关闭，确保同一事件循环中
+            # 已经捕获旧客户端的并发请求可以自然完成。所有旧池由应用退出统一释放。
+            if self._client is not None:
+                self._retired_clients.append(self._client)
             # 保留120秒空闲连接以覆盖多轮UI交互间隔；连接失效仍由HTTP库正常关闭，不重放模型请求。
             self._client=httpx.AsyncClient(timeout=35,trust_env=False,proxy=self._proxy,
                 limits=httpx.Limits(keepalive_expiry=120))
+            self._client_request_count=0
+        # 计数在网络 await 之前递增，使失败请求也占用连接寿命；失败仍原样上抛，绝不在新池重放。
+        client=self._client
+        self._client_request_count+=1
         # HTTP分阶段超时不能代表整个调用的总预算；连接、响应等待和读体合计也必须在35秒内结束。
         # 超时取消原请求并交上层安全澄清，不在这里重发，也不退回SDK的默认重试通道。
         async with asyncio.timeout(35):
-            return await task_model_response(request,base_url,api_key,client=self._client)
+            return await task_model_response(request,base_url,api_key,client=client)
 
     async def aclose(self):
-        """应用退出时幂等释放唯一连接池；未调用模型时无需建连，关闭后不能重新发送请求。"""
+        """应用退出时幂等释放当前及已轮换连接池；未调用模型时无需建连。"""
         if self._closed:return
         self._closed=True
-        if self._client is not None:await self._client.aclose()
+        # 顺序关闭全部本任务创建的池；列表只存客户端对象，不包含请求、响应、凭据或用户正文。
+        clients=[*self._retired_clients]
+        if self._client is not None:clients.append(self._client)
+        for client in clients:await client.aclose()
 
 
 class ProductionClassifier:

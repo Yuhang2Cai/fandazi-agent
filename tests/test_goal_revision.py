@@ -141,6 +141,18 @@ def test_revision_activation_saves_public_projection_with_the_new_plan():
     assert state["goalOutcomes"] == candidate["projection"]
 
 
+def test_goal_revision_updates_workflow_copy_and_claimed_authority_request() -> None:
+    """偏好注入产生请求副本时，CAS 后的权威复核也必须看到新三版本，防止误判为跨任务修改。"""
+    from conversation.task_control import TaskRuntime
+
+    original = SimpleNamespace(context={"goalContext": {"goalRevision": 1}})
+    workflow = SimpleNamespace(context={"goalContext": {"goalRevision": 1}})
+    updated = {"goalRevision": 2, "planRevision": 2, "effectVersion": 0, "goalIds": ["g1", "g2"]}
+    TaskRuntime._bind_goal_context({"request": original}, workflow, updated)
+    assert original.context["goalContext"] == updated == workflow.context["goalContext"]
+    assert original.context["goalContext"] is not workflow.context["goalContext"]
+
+
 def test_authority_revision_client_binds_original_identity_and_distinguishes_unknown_transport():
     """GR-S24：生产管理客户端固定身份/路径；断线标未知，明确409保持CAS冲突。"""
     import jwt

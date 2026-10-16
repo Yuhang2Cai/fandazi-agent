@@ -21,3 +21,8 @@ docs/verification/context-coreference/cc08-release-r*.json -text whitespace=trai
 # AG03首次留出和原始结果按字节验签，隔离检出不得转换换行导致数据SHA失效。
 tests/fixtures/task-lifecycle-online-r*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
 tests/results/ag03-online-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# AG04 规格和质量夹具按原始字节冻结；强制 LF，确保 Windows 检出、归档和隔离构建使用同一摘要。
+docs/superpowers/specs/2026-10-15-ag04-goal-recovery-design.md text eol=lf
+tests/fixtures/goal-recovery/*.yaml text eol=lf
+tests/fixtures/goal-recovery/manifest.json text eol=lf

@@ -116,9 +116,41 @@ def goal_case():
         "source": source,
         "fence": fence,
         "owner": claim["owner"],
+        "request": request,
         "request_id": "goal-revision-" + suffix,
     }
     engine.dispose()
+
+
+def test_v23_control_can_checkpoint_only_closed_goal_state(goal_case):
+    """2.3运行的活动目标态已落库且无待定候选时可安全暂停，不能被旧2.2硬编码误报缺检查点。"""
+    case=goal_case;request=case["request"]
+    # 生产链路在首次DAG执行前创建目标活动态；测试显式走同一入口，不能用手写数据库行伪造已闭合状态。
+    assert case["store"].goal_state(case["fence"])["pendingRequestId"] is None
+    state={
+        "runId":request.run_id,"userId":request.user_id,"sessionId":request.session_id,
+        "contextProtocolVersion":"2.3","status":"waiting_confirmation","phase":"confirmation",
+        "conversationSource":copy.deepcopy(case["source"]),"completedTasks":{},"taskActions":{},
+    }
+    case["store"].save_checkpoint(case["fence"],case["owner"],state)
+    target={
+        "conversationTaskId":case["fence"]["conversationTaskId"],"runId":request.run_id,
+        "expectedTaskVersion":case["fence"]["taskVersion"]+1,
+        "expectedGeneration":case["fence"]["executionGeneration"]+1,"checkpointRef":request.run_id,
+    }
+    command={
+        "schemaVersion":"2.2","commandId":"goal-control-"+uuid.uuid4().hex,
+        "scope":{"userId":case["scope"].user_id,"sessionId":case["scope"].session_id,
+            "conversationEpoch":case["scope"].epoch},
+        "action":"pause","decision":"apply","focusVersion":1,"targets":[target],
+        "sourceMessageId":case["source"]["sourceMessageId"],
+    }
+
+    ack=case["store"].apply_once(command)
+
+    assert ack["status"]=="checkpoint_saved" and ack["writeOutcome"]=="none",ack
+    saved=case["runs"].load(request.run_id)
+    assert saved["contextProtocolVersion"]=="2.3" and saved["taskControlStop"]["action"]=="pause"
 
 
 def candidate(case: dict) -> dict:
@@ -203,6 +235,22 @@ def test_candidate_is_not_active_until_matching_spring_ack(goal_case):
     after = case["store"].goal_state(case["fence"])
     assert (after["goalRevision"], after["planRevision"], after["effectVersion"]) == (2, 2, 0)
     assert after["pendingRequestId"] is None and after["goalContracts"][0]["goalId"] == "goal-store"
+
+
+def test_tool_success_synchronizes_only_the_next_authoritative_effect(goal_case):
+    """Spring工具成功可把私有效果同步一版；同版幂等，跳版和另一目标集合均拒绝。"""
+    case=goal_case
+    pending=case["store"].stage_goal_revision(case["fence"],case["owner"],case["request_id"],
+        {"goalRevision":1,"planRevision":1,"effectVersion":0},candidate(case))
+    case["store"].activate_goal_revision(case["fence"],case["owner"],receipt(pending))
+    advanced={"goalRevision":2,"planRevision":2,"effectVersion":1,"goalIds":["goal-store"]}
+    assert case["store"].synchronize_goal_effect(case["fence"],case["owner"],advanced)["changed"] is True
+    assert case["store"].goal_state(case["fence"])["effectVersion"]==1
+    assert case["store"].synchronize_goal_effect(case["fence"],case["owner"],advanced)["changed"] is False
+    with pytest.raises(TaskConflict,match="不连续"):
+        case["store"].synchronize_goal_effect(case["fence"],case["owner"],{**advanced,"effectVersion":3})
+    with pytest.raises(TaskConflict,match="活动计划"):
+        case["store"].synchronize_goal_effect(case["fence"],case["owner"],{**advanced,"goalIds":["goal-other"]})
 
 
 def test_same_request_is_idempotent_but_changed_candidate_and_cross_scope_source_fail(goal_case):

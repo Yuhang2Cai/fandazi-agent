@@ -200,12 +200,12 @@ def test_trace_changes_preserve_idempotency_but_task_or_action_changes_do_not():
 def test_goal_protocol_uses_v21_envelope_and_persisted_goal_fence():
     """2.3运行必须携带2.1目标围栏；不能落回无目标版本的1.1或2.0工具信封。"""
     payload, data = tool_case("list_user_orders")
+    goal = {"goalRevision": 4, "planRevision": 5, "effectVersion": 2, "goalIds": ["goal-a"]}
     client, _, calls = build_client(lambda request: httpx.Response(
-        200, json={"schemaVersion": "2.1", "ok": True, "data": data, "error": None}))
+        200, json={"schemaVersion": "2.1", "ok": True, "data": data, "error": None, "goalContext": goal}))
     fence = {"scope": {"userId": "isolated-user", "sessionId": "isolated-session", "conversationEpoch": "epoch-goal"},
              "conversationTaskId": "conversation-goal", "runId": "isolated-run", "turnId": "turn-goal",
              "focusVersion": 2, "taskVersion": 3, "executionGeneration": 1}
-    goal = {"goalRevision": 4, "planRevision": 5, "effectVersion": 2, "goalIds": ["goal-a"]}
     request = RunRequest(schemaVersion="2.3", userId="isolated-user", sessionId="isolated-session",
                          traceId="trace-goal", runId="isolated-run", query="查询原订单",
                          context={"taskAdmission": {"fence": fence}, "goalContext": goal})
@@ -214,6 +214,24 @@ def test_goal_protocol_uses_v21_envelope_and_persisted_goal_fence():
     sent = json.loads(calls[0].content)
     assert calls[0].url.path == "/internal/v2/tools/list_user_orders"
     assert sent["schemaVersion"] == "2.1" and sent["taskFence"] == fence and sent["goalFence"] == goal
+
+
+def test_goal_write_accepts_only_same_or_next_authoritative_effect_version():
+    """业务成功后采用Spring返回版本；跨目标、跳版或倒退都按结果不明处理，不能继续执行。"""
+    payload,data=tool_case("create_group_buy_order")
+    before={"goalRevision":2,"planRevision":2,"effectVersion":0,"goalIds":["goal-order"]}
+    after={**before,"effectVersion":1}
+    client,_,_=build_client(lambda request:httpx.Response(200,json={
+        "schemaVersion":"2.1","ok":True,"data":data,"error":None,"goalContext":after}))
+    fence={"scope":{"userId":"isolated-user","sessionId":"isolated-session","conversationEpoch":"epoch-goal"},
+        "conversationTaskId":"conversation-goal","runId":"isolated-run","turnId":"turn-goal",
+        "focusVersion":2,"taskVersion":3,"executionGeneration":1}
+    request=RunRequest(schemaVersion="2.3",userId="isolated-user",sessionId="isolated-session",
+        traceId="trace-goal",runId="isolated-run",query="确认购买",
+        context={"taskAdmission":{"fence":fence},"goalContext":dict(before)})
+
+    assert asyncio.run(client.invoke("create_group_buy_order",payload,request,"write-order",1))==data
+    assert request.context["goalContext"]==after
 
 
 @pytest.mark.parametrize("name", ["list_user_orders", *WRITE_TOOLS])

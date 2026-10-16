@@ -7,6 +7,7 @@ import asyncio
 import copy
 import time
 import uuid
+from dataclasses import asdict
 from contextvars import ContextVar
 from fastapi import HTTPException
 from conversation.tasks import TaskConflict,TaskFenced,digest
@@ -82,6 +83,18 @@ class TaskRuntime:
         """仅返回当前异步请求可信认领上下文，不向模型或公开事件输出owner。"""
         return self.current.get()
 
+    @staticmethod
+    def _bind_goal_context(ctx,request,value):
+        """同步工作流请求副本与认领原请求的权威目标版本。
+
+        ``RunEngine`` 可能为受控偏好创建请求副本，但任务权威复核始终持有最初认领对象。
+        目标 CAS 成功后两者必须同时前进，值只能来自已经校验的 Spring 回执和本地合同。
+        """
+        request.context['goalContext']=copy.deepcopy(value)
+        claimed=ctx.get('request')
+        if claimed is not None and claimed is not request:
+            claimed.context['goalContext']=copy.deepcopy(value)
+
     async def prepare_goal_runtime(self,state,request,plan):
         """为2.3轮次加载一次活动目标合同；版本或候选未闭合时禁止进入业务节点。
 
@@ -92,14 +105,44 @@ class TaskRuntime:
         ctx=self.active()
         if ctx is None:raise TaskConflict('目标运行缺少可信任务认领')
         if ctx.get('goal_runtime') is not None:return ctx['goal_runtime']
-        from service.goal_runtime import GoalRuntime
+        from service.goal_runtime import GoalRuntime,build_initial_goal_contracts
         goal_state=await asyncio.to_thread(self.store.goal_state,ctx['fence'])
+        if not goal_state.get('goalContracts'):
+            # 首次2.3复合任务先以服务端taskId占位；真实DAG已经完成校验后，必须在任何工具调用前
+            # 通过原候选→Spring CAS→本地激活顺序建立子目标合同，不能拿占位ID登记业务证据。
+            contracts=build_initial_goal_contracts(goal_state,request,plan)
+            from service.dag_runtime import _contract_wire,_revision_projection
+            goal_ids=tuple(item.goal_id for item in contracts);next_goal=goal_state['goalRevision']+1;next_plan=goal_state['planRevision']+1
+            projection=_revision_projection(goal_state,contracts,ctx['fence'],goal_ids,next_goal,next_plan)
+            candidate=dict(goalRevision=next_goal,planRevision=next_plan,effectVersion=goal_state['effectVersion'],
+                goalContracts=[_contract_wire(item) for item in contracts],plan=asdict(plan),projection=projection)
+            await self.apply_goal_revision(state,request,candidate,request_id=ctx['fence']['turnId']+'-goal-bootstrap')
+            goal_state=await asyncio.to_thread(self.store.goal_state,ctx['fence'])
         refs=state.get('goalEvidenceRefs') or goal_state.get('evidenceRefs') or []
         runtime=GoalRuntime.from_private_state(goal_state,request,plan,evidence_refs=refs)
         ctx['goal_runtime']=runtime
         # 证据引用立即绑定到私有检查点，后续每个工具边界覆盖同目标/节点的当前结果。
         state['goalEvidenceRefs']=runtime.evidence_refs()
         return runtime
+
+    async def synchronize_goal_context(self,state,request):
+        """在工具成功后把Spring权威效果版本同步到私有目标态和两份请求。
+
+        工具成功信封已通过2.1 Schema与连续性校验；这里仍以当前认领围栏执行本地CAS。
+        同版本表示幂等结果回读，下一版本表示本次真实业务提交，二者都不能自行推导目标身份。
+        """
+        if request.schema_version!='2.3':return
+        ctx=self.active()
+        if ctx is None:raise TaskConflict('目标效果同步缺少可信任务认领')
+        goal_context=copy.deepcopy(request.context.get('goalContext'))
+        result=await asyncio.to_thread(self.store.synchronize_goal_effect,ctx['fence'],ctx['owner'],goal_context)
+        self._bind_goal_context(ctx,request,goal_context)
+        runtime=ctx.get('goal_runtime')
+        if runtime is not None:runtime.synchronize_effect_version(goal_context['effectVersion'])
+        if result['changed']:
+            # 本轮旧公开状态只更新版本；写节点证据随后由调用方登记，再统一生成新的目标结果。
+            for outcome in state.get('goalOutcomes',{}).get('outcomes',[]):outcome['effectVersion']=goal_context['effectVersion']
+            await self.save(state)
 
     async def apply_goal_revision(self,state,request,candidate,*,request_id,invalidated_node_ids=()):
         """提交2.3剩余计划候选，并在权威 ACK 后更新本轮目标围栏与私有检查点。
@@ -121,8 +164,9 @@ class TaskRuntime:
         receipt=await coordinator.apply(request,ctx['fence'],ctx['owner'],request_id,expected,candidate,state,
             invalidated_node_ids=invalidated_node_ids)
         goal_ids=tuple(item['goalId'] for item in candidate['goalContracts'] if not item.get('cancelled',False))
-        request.context['goalContext']=dict(goalRevision=receipt['goalRevision'],planRevision=receipt['planRevision'],
+        goal_context=dict(goalRevision=receipt['goalRevision'],planRevision=receipt['planRevision'],
             effectVersion=receipt['effectVersion'],goalIds=list(goal_ids))
+        self._bind_goal_context(ctx,request,goal_context)
         # Spring修订事务已经撤销本任务旧grant；本地同时清除旧摘要与确认版本，避免界面旧按钮被再次解释。
         state['actionVersion']=state.get('actionVersion',1)+1
         for key in ('prepared','summary','action','waitingTaskId','confirmedTasks','contextConfirmedVersion',

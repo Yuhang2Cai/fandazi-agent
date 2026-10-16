@@ -53,6 +53,22 @@ class SpringToolClient:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端响应状态不合法", not writing, writing)
         try:
             self.contracts.tool_output(name, result["data"])
+            if goal_protocol:
+                # 2.1成功信封必须带工具事务结束时的权威版本；业务data本身不能承载内部围栏。
+                previous = request.context.get("goalContext")
+                current = result.get("goalContext")
+                fields = {"goalRevision", "planRevision", "effectVersion", "goalIds"}
+                if (not isinstance(previous, dict) or not isinstance(current, dict)
+                        or set(previous) != fields or set(current) != fields
+                        or any(type(current[field]) is not int for field in ("goalRevision", "planRevision", "effectVersion"))
+                        or current["goalRevision"] != previous["goalRevision"]
+                        or current["planRevision"] != previous["planRevision"]
+                        or set(current["goalIds"]) != set(previous["goalIds"])
+                        or current["effectVersion"] not in {previous["effectVersion"], previous["effectVersion"] + 1}
+                        or (not writing and current["effectVersion"] != previous["effectVersion"])):
+                    raise ValueError("目标工具权威版本不连续")
+                # 仅在完整信封和业务输出均通过后更新本轮副本；TaskRuntime随后同步认领原请求和私有目标表。
+                request.context["goalContext"] = dict(current)
         except ValueError as error:
             # 业务可能已写入但响应字段失真，不能当作普通程序错误丢失“不确定”状态或盲目重试。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具结果不符合契约，请先查看业务记录", not writing, writing) from error

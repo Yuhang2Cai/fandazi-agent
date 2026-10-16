@@ -389,7 +389,15 @@ class TaskStore:
                         if prior_ack is None or prior_ack['status'] not in {'checkpoint_saved','aborted'} or generation<=task['generation']:raise TaskConflict('原控制仍未停稳')
                 ref=target['checkpointRef'];state=self._run(c,ref) if ref else None
                 binding=c.execute(select(self.bindings.c.task_key).where(self.bindings.c.run_id==ref)).scalar_one_or_none() if ref else None
-                missing=(target['runId'] is not None and ref!=target['runId']) or (ref is not None and (state is None or binding!=key or state.get('userId')!=scope.user_id or state.get('sessionId')!=scope.session_id or state.get('contextProtocolVersion')!='2.2'))
+                protocol=state.get('contextProtocolVersion') if state is not None else None
+                goal_state=None
+                if protocol=='2.3':
+                    # 2.3 暂停必须同时冻结目标活动态；候选 ACK 未闭合时不能把旧计划标成安全检查点。
+                    goal_state=c.execute(select(self.goal_states).where(self.goal_states.c.task_key==key).with_for_update()).mappings().one_or_none()
+                goal_unready=protocol=='2.3' and (goal_state is None or goal_state['pending_request_id'] is not None)
+                missing=(target['runId'] is not None and ref!=target['runId']) or (ref is not None and (
+                    state is None or binding!=key or state.get('userId')!=scope.user_id or state.get('sessionId')!=scope.session_id
+                    or protocol not in {'2.2','2.3'} or goal_unready))
                 uncertain=state is not None and (state.get('inFlightWrite') or state.get('uncertain'))
                 if missing or uncertain:blocked=True;reason='checkpoint_missing' if missing else 'write_outcome_uncertain'
                 terminal=state is not None and state.get('status') in {'succeeded','cancelled','failed'}
@@ -550,6 +558,37 @@ class TaskStore:
                 goalOutcomes=copy.deepcopy(row['goal_outcomes']),planRevisions=copy.deepcopy(row['plan_revisions']),
                 recoveryCounters=copy.deepcopy(row['recovery_counters']),activeRequestId=row['active_request_id'],
                 pendingRequestId=row['pending_request_id'],pendingState=pending)
+
+    def synchronize_goal_effect(self,fence,owner,authoritative):
+        """按工具成功信封同步Spring已提交的effectVersion，且最多前进一个版本。
+
+        该操作不判断业务成功，也不生成效果；业务事实已经由同一Spring工具事务提交。
+        本地只接受相同目标/计划/目标集合的当前版本或下一版本，避免跨任务响应推进私有状态。
+        """
+        fields={'goalRevision','planRevision','effectVersion','goalIds'}
+        if (not isinstance(authoritative,dict) or set(authoritative)!=fields
+                or any(type(authoritative[name]) is not int or authoritative[name]<0
+                    for name in ('goalRevision','planRevision','effectVersion'))
+                or not isinstance(authoritative['goalIds'],list) or not authoritative['goalIds']
+                or any(not isinstance(item,str) or not item for item in authoritative['goalIds'])
+                or len(set(authoritative['goalIds']))!=len(authoritative['goalIds'])):
+            raise TaskConflict('权威目标效果版本无效')
+        with self.engine.begin() as c:
+            f,task,turn=self._guard(c,fence,owner);row=self._goal_state_locked(c,f)
+            contracts=row['goal_contracts'] or [];goal_ids=[item.get('goalId') for item in contracts if isinstance(item,dict)]
+            if (row['pending_request_id'] is not None or row['goal_revision']!=authoritative['goalRevision']
+                    or row['plan_revision']!=authoritative['planRevision'] or set(goal_ids)!=set(authoritative['goalIds'])):
+                raise TaskConflict('权威目标效果不属于当前活动计划')
+            current=row['effect_version'];target=authoritative['effectVersion']
+            if target==current:return dict(changed=False,**self._goal_versions(row))
+            if target!=current+1:raise TaskConflict('权威目标效果版本不连续')
+            # 既有公开结果仍表达相同目标状态，只统一版本；当前写节点的新结果将在本轮完成时覆盖状态和资源摘要。
+            outcomes=[]
+            for value in row['goal_outcomes'] or []:
+                outcome=copy.deepcopy(value);outcome['effectVersion']=target;outcomes.append(outcome)
+            c.execute(update(self.goal_states).where(self.goal_states.c.task_key==f.task_key).values(
+                effect_version=target,goal_outcomes=outcomes))
+            return dict(changed=True,goalRevision=row['goal_revision'],planRevision=row['plan_revision'],effectVersion=target)
 
     def consume_recovery_round(self,fence,owner,goal_id,limit):
         """在任务围栏内原子消费一次目标恢复轮；revision变化不删除既有计数。"""
