@@ -48,6 +48,7 @@ CLI 测试随后因 `tests.ag05_evaluation.cli` 尚不存在而按预期失败�
 | `tests.acceptance.cli validate` | `status=valid` | `manifest-validate.json` |
 | `tests.acceptance.cli select` | 34 项必需动作全部入选；本步同时修改治理文档，额外保守选择 3 项，共 37 项 | `selection.json` |
 | 分布双遍复核 | 十三类和九行为族覆盖、12 条性能旅程及合成身份前缀均通过 | `distribution.json` |
+| 精确提交 | `89efa8b452a4dad88a23c27e02fc8200eb510b4e` | `test: 冻结 AG05 统一多轮金标` |
 
 证据目录由 Git 排除，正文不包含密钥、真实用户数据或私有配置内容。
 
