@@ -159,6 +159,34 @@ def test_constraint_contract_names_fields_and_provides_unicode_positions():
     assert json.dumps([{'index':index,'character':character} for index,character in enumerate(query)],ensure_ascii=False) in prompt
 
 
+def test_model_cannot_invent_exclusion_from_a_positive_reference():
+    """“参考这家店”没有排除语义时，模型附加的 excluded_entity 候选应被丢弃而非阻塞查询。"""
+    query='参考刚才选中的这家店，再推荐一家相似的川菜馆。'
+    candidate=dict(field='excluded_entity',value='store-a',raw='这家店',start=7,end=10,
+        operation='set',scope='current_run',confidence=1.0)
+    binding=dict(resource_type='store',resource_id='store-a',source_refs=['source-1:2'],excluded=False,
+        provenance='backend_verified')
+    session=ContextSession(snapshot([]),'run',settings(),resolution={'status':'resolved','bindings':[binding]})
+
+    result=validate_interpretation(output(purpose_evidence='再推荐',candidates=[candidate]),query,{},'store_recommendation',session)
+
+    assert result['status']=='ready' and result['candidates']==[]
+    assert result['objects'][0]['resource_id']=='store-a'
+
+
+def test_initial_object_slot_drops_the_redundant_constraint_candidate():
+    """当前原文明示的套餐 ID 已进入对象槽时，重复且错位的 deal_id 候选不能阻塞购买准备。"""
+    query='购买套餐deal-123，数量1份'
+    candidate=dict(field='deal_id',value='deal-123',raw='deal-123',start=5,end=13,
+        operation='set',scope='current_run',confidence=1.0)
+
+    result=interpret(Model(output('purchase',purpose_evidence='购买套餐',slots={'dealId':'deal-123','quantity':1},
+        candidates=[candidate])),query,'group_buy_order')
+
+    assert result['status']=='ready' and result['slots']['dealId']=='deal-123'
+    assert result['objects'][0]['resource_id']=='deal-123' and result['candidates']==[]
+
+
 def test_quantity_candidate_requires_number_and_unit_in_original_span():
     """真实模型曾只选数字2而丢失份数单位；提示必须要求完整证据，校验仍拒绝裸数字。"""
     from conversation.facts import validate_candidate

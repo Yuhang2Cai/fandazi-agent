@@ -117,6 +117,16 @@ def validate_interpretation(value,query,context,intent,session):
         if value['capability_gap'] and purpose not in {'query','explain','chat','unsupported'}:
             return reject('capability_purpose_conflict')
         if not isinstance(value['candidates'],list) or len(value['candidates'])>8 or any(not isinstance(row,dict) for row in value['candidates']):return reject('invalid_candidates')
+        # excluded_entity 只表示用户明确排除的对象。模型若仅凭“参考这家店”“再推荐”
+        # 生成排除候选，会把正向指代错误变成硬澄清；此类没有排除词证据的附加候选
+        # 直接丢弃，真实对象仍由独立解析器绑定，其他候选继续逐条严格校验。
+        candidates=[]
+        for candidate in value['candidates']:
+            raw=candidate.get('raw')
+            if (candidate.get('field')=='excluded_entity' and isinstance(raw,str)
+                    and not any(word in raw for word in ('不要','不选','不看','别','排除','剔除'))):
+                continue
+            candidates.append(copy.deepcopy(candidate))
         conditions=value['unsupported_conditions']
         if not isinstance(conditions,list) or len(conditions)>8 or any(not isinstance(row,str) or not row or row not in query for row in conditions):return reject('unsupported_condition_not_in_query')
         slots=Slots.model_validate(value['slots']).model_dump(exclude_none=True)
@@ -156,9 +166,19 @@ def validate_interpretation(value,query,context,intent,session):
                     # 任务范围继承只证明用户明确选过该查询范围，不冒充完整资源详情核验。
                     provenance=proof.get('provenance','backend_verified') if proof else 'user_explicit',
                     source_refs=copy.deepcopy(proof['source_refs']) if proof else [str(session.current_source_id or 'current')+':0']))
+        # 初次对象 ID 已由 slots→objects 的独立来源校验覆盖，不再把模型重复生成的 *_id set
+        # 候选当作业务限制。这样可避免重复候选的错位 span 阻塞合法查询；replace/remove/exclude、
+        # 带 supersedes 或目标范围候选仍保留，继续承担纠正、撤销和目标隔离语义。
+        object_candidates={'store_id':'store','deal_id':'deal','order_id':'order','voucher_id':'voucher','coupon_id':'coupon'}
+        verified={(row['resource_type'],row['resource_id']) for row in objects}
+        candidates=[candidate for candidate in candidates if not (
+            candidate.get('field') in object_candidates and candidate.get('operation')=='set'
+            and candidate.get('scope')=='current_run' and candidate.get('goal_ref') is None
+            and candidate.get('supersedes') is None
+            and (object_candidates[candidate['field']],candidate.get('value')) in verified)]
         # 自由文本原因/投诉内容必须来自本轮原文；不会把模型改写作为用户授权内容。
         if any(slots.get(field) and slots[field] not in query for field in ('reason','subject','description')):return reject('free_text_not_in_query')
-        return dict(status='ready',purpose=purpose,slots=slots,objects=objects,candidates=copy.deepcopy(value['candidates']),
+        return dict(status='ready',purpose=purpose,slots=slots,objects=objects,candidates=candidates,
             unsupported_conditions=conditions,turn_role=value['turn_role'],purpose_evidence=evidence,
             capability_gap=value['capability_gap'])
     except (ValueError,TypeError,KeyError):return reject('invalid_structure')

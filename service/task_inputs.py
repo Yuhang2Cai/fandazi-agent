@@ -13,7 +13,7 @@ from pydantic import BaseModel,ConfigDict,Field,model_validator
 from fastapi import APIRouter,Header,HTTPException
 from conversation.models import ConversationScope,ConversationEvent,ContextSnapshot,canonical
 from conversation.tasks import TaskConflict,digest,task_contracts
-from conversation.task_interpreter import TaskInterpreter
+from conversation.task_interpreter import Ownership,TaskInterpreter
 from conversation.task_policy import task_kind,same_task_followup
 from conversation.task_context import project_task_snapshot
 from conversation.session import ContextSession
@@ -26,6 +26,17 @@ OWNERSHIP_PROMPT_VERSION='task-ownership-prompt-r8'
 # 高分语义只要求展示原停点时的受控原因；仍须先核验完整候选/原文/当前任务版本。
 # 该标记只减少执行权限，不补字段、不生成确认，也不把自由文本当作本地整句规则。
 DISPLAY_STOP_REASON='show_current_stop'
+
+
+def _has_explicit_background_control(query,action):
+    """核对自由文本是否真的表达恢复或切换后台任务，不识别业务意图。
+
+    精确按钮和审核整句在 ``TaskInterpreter`` 中已先处理；这里仅约束语义模型返回的
+    ``resume``/``switch``。没有继续、恢复、回到或切换等动作证据的整句应按新请求
+    进入十三类分类，不能因为目录里恰好只有一个暂停任务就自动恢复旧交易。
+    """
+    if action not in {'resume','switch'}:return True
+    return any(word in query for word in ('继续','接着','恢复','回到','返回','切换'))
 
 
 class InputScope(BaseModel):
@@ -185,12 +196,25 @@ class TaskInputCoordinator:
         front=directory['currentTask'];waiting=front['stopPoint']['awaitingField'] if front else None
         value=await self.interpreter.interpret(payload.query,directory,verified_button=raw['button'],
             verified_confirmation=payload.confirmationVerified,waiting_field=waiting)
+        if value.action in {'resume','switch'} and raw['button'] is None and not _has_explicit_background_control(payload.query,value.action):
+            # 模型把完整业务查询误当“恢复唯一暂停任务”时，保留整段原文进入原十三类链路；
+            # 后续分类为非业务仍会回到 no_task，分类/解释失败仍澄清，不在这里直接创建任务。
+            value=Ownership('insert',new_request=payload.query,reason='background_control_not_explicit',
+                new_request_end=len(payload.query))
+        elif (value.action=='clarify' and front is None and directory['pausedTasks']
+                and not _has_explicit_background_control(payload.query,'resume')):
+            # 没有前台任务时，暂停目录只应影响明确的继续/恢复/切换请求。完整新业务原文
+            # 若被模型误报为任务引用歧义，仍交十三类分类；真正越界会得到 no_task，
+            # 对象或业务目的不清则在原业务解释层澄清，不能由旧任务标题提前截断。
+            value=Ownership('insert',new_request=payload.query,reason='paused_directory_not_referenced',
+                new_request_end=len(payload.query))
         result=dict(schemaVersion=payload.schemaVersion,requestId=payload.requestId,action=value.action,targetTaskId=value.target_task_id,
             targetTaskVersion=value.target_task_version,newRequest=value.new_request,reasonCode=value.reason,question=value.question,
             intent=None,purpose=None,taskKind=None,focusVersion=directory['focusVersion'],returnTo=None,
             bodySha256=hashlib.sha256(payload.query.encode()).hexdigest(),executionQuerySha256=hashlib.sha256(
                 (value.new_request if value.action=='insert' else payload.query).encode()).hexdigest())
-        new_run=value.action=='insert' or value.action in {'continue','revise'} and front is not None and front['activeRunId'] is None
+        # no_task 也需要十三类分类来区分问候、闲聊和越界；它只写受理回执，不创建业务任务。
+        new_run=value.action in {'insert','no_task'} or value.action in {'continue','revise'} and front is not None and front['activeRunId'] is None
         if value.action=='continue' and (value.reason==DISPLAY_STOP_REASON or
                 value.reason=='reviewed_exact' and payload.query in {'继续','继续当前任务'}):
             # 两候选校验已证明当前目标/版本和置信门槛；纯展示自然表达与审核整句都不属于新业务。
@@ -206,7 +230,7 @@ class TaskInputCoordinator:
                 query=value.new_request if value.action=='insert' else payload.query
                 snapshot=ContextSnapshot(scope=scope)
                 owned=frozenset()
-                if value.action!='insert' and front:
+                if value.action in {'continue','revise'} and front:
                     owned=await asyncio.to_thread(self.store.task_history_runs,scope,front['conversationTaskId'])
                     if owned:
                         # 跟进同样需要原受理来源证明，不把跨任务/控制序号缺口当成缺少本任务原文。
@@ -249,7 +273,9 @@ class TaskInputCoordinator:
                     purpose=interpretation['purpose']
                 kind=task_kind(intent,purpose)
                 if kind is None:
-                    result.update(action='no_task',targetTaskId=None,targetTaskVersion=None,newRequest=None,reasonCode='nonbusiness_or_unsupported')
+                    # 保留真实十三类标签供统一路由、审计和回复选择；无 taskKind 仍不会创建业务任务。
+                    result.update(action='no_task',targetTaskId=None,targetTaskVersion=None,newRequest=None,
+                        reasonCode='nonbusiness_or_unsupported',intent=intent,purpose=purpose,taskKind=None)
                 else:
                     if value.action!='insert' and not same_task_followup(front,intent,purpose,object_source_verified=bool((resolution or {}).get('bindings'))):
                         result.update(action='insert',targetTaskId=None,targetTaskVersion=None,newRequest=query,reasonCode='new_goal_required')

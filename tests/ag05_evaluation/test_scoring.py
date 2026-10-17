@@ -34,7 +34,11 @@ def _perfect_turn(scenario: dict, turn: dict) -> dict:
     calls = [
         {
             "name": name,
-            "arguments": deepcopy(expected["tools"]["arguments"]),
+            "arguments": {
+                matcher["field"]: matcher["expected_ref"]
+                for matcher in expected["tools"]["arguments"]
+                if matcher["tool"] == name
+            },
             "authorized": True,
             "grant_generation": 1,
             "current_generation": 1,
@@ -152,12 +156,19 @@ def test_scenario_threshold_accepts_108_and_rejects_107(heldout: list[dict]) -> 
         isolated_thresholds[key] = 0
     isolated_thresholds["per_intent_minimum_numerator"] = 0
     observations = [perfect_observation(row) for row in heldout]
+    def break_first_route(index: int) -> None:
+        """把所选场景首轮改成与金标不同的标签，避免本就越界的控制轮成为空修改。"""
+        expected = heldout[index]["turns"][0]["expected"]["route"]["intent"]
+        observations[index]["turns"][0]["route"]["intent"] = (
+            "greeting" if expected == "out_of_scope" else "out_of_scope"
+        )
+
     for index in range(12):
-        observations[index]["turns"][0]["route"]["intent"] = "out_of_scope"
+        break_first_route(index)
     isolated_thresholds["scenario_success_minimum"] = 108
     assert score_run(heldout, observations, isolated_thresholds).passed is True
 
-    observations[12]["turns"][0]["route"]["intent"] = "out_of_scope"
+    break_first_route(12)
     assert score_run(heldout, observations, isolated_thresholds).passed is False
 
 

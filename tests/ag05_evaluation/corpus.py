@@ -34,6 +34,18 @@ WRITE_TOOLS = {
     "request_refund",
     "submit_complaint",
 }
+# 这些文本是 Spring/Android 协议中的固定控制动作。切分必须复用同一个按钮语义，不能
+# 为了词面隔离改写成模型可能不识别的另一条自然语言；模板族仍要求跨切分独立。
+PROTOCOL_COMMANDS = {
+    "确认",
+    "确认购买",
+    "确认支付",
+    "确认退款",
+    "确认投诉",
+    "暂停当前任务",
+    "取消当前任务",
+    "恢复当前任务",
+}
 
 
 def _schema() -> dict[str, Any]:
@@ -168,8 +180,16 @@ def validate_bundle(
                 )
             families[family] = split
 
-            # 使用完整多轮文本检测标点/空白变体及高度相似骨架；同切分允许相关训练样例。
-            normalized = _normalize_text("\n".join(turn["content"] for turn in scenario["turns"]))
+            # 使用完整多轮非协议文本检测标点/空白变体及高度相似骨架。纯按钮命令由
+            # 协议固定，不能为了切分隔离改写；其跨切分独立性继续由 template_family 保证。
+            natural_turns = [
+                turn["content"]
+                for turn in scenario["turns"]
+                if turn["content"].strip() not in PROTOCOL_COMMANDS
+            ]
+            if not natural_turns:
+                continue
+            normalized = _normalize_text("\n".join(natural_turns))
             prior = texts.get(normalized)
             if prior is not None and prior[0] != split:
                 raise CorpusValidationError(

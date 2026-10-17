@@ -525,6 +525,26 @@ class RunEngine:
             and state.get('intent')=='group_buy_order' and state.get('contextPurpose')=='purchase' and state.get('phase')=='quantity'
             and state.get('status')=='waiting_input' and request.query.isascii() and request.query.isdecimal() and 1<=int(request.query)<=99)
 
+    @staticmethod
+    def _trusted_parameterless_purpose(state,request):
+        """复用同一原文已持久验证的无参数优惠券目的，条件不完整时返回 ``None``。
+
+        受理层已经用十三类分类和类内解释器核验新任务，并把原文摘要、意图与目的原子保存。
+        本入口仅消除执行阶段对相同原文的第二次随机解释；对象仍由可信账本解析，工具仍经
+        目的策略和 Spring 身份边界核验。任何旧协议、跟进任务、摘要不一致或跨意图结果
+        都继续走原模型，不能借本地快速路径补目的或扩大工具权限。
+        """
+        import hashlib
+        decision=state.get('taskInputDecision') or {}
+        # 目前只有本人优惠券读取/能力边界不需要业务槽位；其他意图仍须解释对象和限制。
+        if (request.schema_version not in {'2.2','2.3'} or state.get('intent')!='coupon'
+                or decision.get('action')!='insert' or decision.get('targetTaskId') is not None
+                or decision.get('intent')!='coupon' or decision.get('purpose') not in {'query','unsupported'}
+                or decision.get('newRequest')!=request.query
+                or decision.get('executionQuerySha256')!=hashlib.sha256(request.query.encode()).hexdigest()):return None
+        return dict(status='ready',purpose=decision['purpose'],purpose_evidence=request.query,turn_role='new_task',
+            slots={},objects=[],unsupported_conditions=[],candidates=[])
+
     async def _interpret_context(self,state,request,emit,session):
         """解释当前目的并保存经原文校验的限制；失败保持等待，不能沿历史写目的兜底。"""
         intent=state['intent']
@@ -538,6 +558,8 @@ class RunEngine:
         result=(dict(status='ready',purpose='purchase',purpose_evidence=request.query,turn_role='answer',slots={'quantity':int(request.query)},
             objects=[],unsupported_conditions=[],candidates=[]) if typed_quantity else self._explicit_quantity_correction(
                 state,request.query,session,allow_short_revision=request.schema_version in {'2.2','2.3'}))
+        # 无参数优惠券目标已在受理事务中核验过；复用同原文回执，避免重复模型出现目的漂移。
+        if result is None:result=self._trusted_parameterless_purpose(state,request)
         text_answer=self._trusted_task_text_answer(state,request,session) if result is None else None
         if text_answer is not None:result=text_answer
         if result is None:result=await self.extractor.interpret(request.query,request.context,intent,session)

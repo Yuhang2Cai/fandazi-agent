@@ -5,6 +5,8 @@ from __future__ import annotations
 from copy import deepcopy
 from pathlib import Path
 
+import pytest
+
 from tests.ag05_evaluation.corpus import load_corpus_bundle
 from tests.ag05_evaluation.live import project_live_scenario, run_live_scenarios
 from tests.ag05_evaluation.live_backend import ProductionLiveBackend
@@ -67,6 +69,300 @@ def test_live_projection_excludes_all_gold_control_fields() -> None:
     assert projected["turns"][0]["content"] == bundle["development"][0]["turns"][0]["content"]
 
 
+def test_live_projection_keeps_only_authoritative_setup_hints() -> None:
+    """真实前置可携带人工冻结的装配提示，但仍不得泄漏业务预期或评分答案。"""
+    bundle, _ = load_corpus_bundle(FIXTURE_ROOT / "manifest.yaml")
+    scenario = deepcopy(bundle["development"][0])
+    scenario["initial_state"]["authoritative_setup"]["notes"] = [
+        "prime_store_selection",
+        "seed_second_store",
+    ]
+
+    projected = project_live_scenario(scenario)
+
+    assert projected["setup_hints"] == ["prime_store_selection", "seed_second_store"]
+    assert _contains_forbidden(projected) is False
+
+
+def test_explicit_confirmation_reuses_actual_public_summary_once() -> None:
+    """第二轮明确确认只发送上一轮真实展示摘要，不能由测试金标伪造授权内容。"""
+
+    class Response:
+        """提供等待确认所需的最小公开响应。"""
+
+        status_code = 200
+        content = b"{}"
+
+        @staticmethod
+        def json():
+            """首轮返回真实候选摘要，第二轮返回成功终态。"""
+            return {"status": "COMPLETED", "events": []}
+
+    class Environment:
+        """记录发往正式消息入口的附加字段。"""
+
+        def __init__(self) -> None:
+            self.calls: list[dict] = []
+
+        def message(self, case, text, request_id=None, **extra):
+            """保存请求并返回固定成功响应。"""
+            self.calls.append({"text": text, "extra": deepcopy(extra)})
+            return request_id, Response()
+
+        @staticmethod
+        def sql(*args, **kwargs):
+            """本测试不需要持久事件。"""
+            return []
+
+        @staticmethod
+        def business(case):
+            """确认测试不产生业务增量。"""
+            return {"orders": 0, "refunds": 0, "complaints": 0}
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.resources = {}
+    backend.selection_ref = None
+    backend.initial_business = {"orders": 0, "refunds": 0, "complaints": 0}
+    backend.baseline = dict(backend.initial_business)
+    backend.known_execution_keys = set()
+    backend.known_event_keys = set()
+    backend.current_projected = {"actors": {"goal_refs": ["goal-1"]}}
+    backend.pending_confirmation = {
+        "taskId": "task-1",
+        "taskVersion": 2,
+        "focusVersion": 3,
+        "summary": {"action": "create_group_buy_order", "resourceId": "deal-1"},
+    }
+    backend._classification_audit = lambda scope, request_id: ("group_buy_order", "audit")
+    backend._wait_control_settled = lambda decision: None
+    backend._run_snapshot = lambda response, target: {}
+    backend._all_context_events = lambda: []
+    backend._execution_rows = lambda: []
+    backend._tool_calls = lambda events, executions: []
+
+    observed = backend.execute_turn({"turn_id": "turn-02", "content": "确认购买"})
+
+    assert backend.environment.calls[0]["extra"] == {
+        "confirmation": {
+            "taskId": "task-1",
+            "taskVersion": 2,
+            "focusVersion": 3,
+            "summary": {"action": "create_group_buy_order", "resourceId": "deal-1"},
+        }
+    }
+    assert observed["confirmation"] == {
+        "required": True,
+        "state": "valid",
+        "invalidation_reason": None,
+    }
+    assert backend.pending_confirmation is None
+
+
+@pytest.mark.parametrize(
+    ("hint", "expected_texts"),
+    [
+        ("prime_purchase_confirmation", ["购买套餐deal-1，数量1份"]),
+        (
+            "prime_refund_confirmation",
+            ["申请退款，券号voucher-1", "因为临时行程变化，无法到店消费"],
+        ),
+        (
+            "prime_complaint_confirmation",
+            [
+                "我要投诉门店store-1",
+                "投诉主题是商家临时取消预约",
+                "投诉正文是商家没有提前通知就取消了预约",
+            ],
+        ),
+    ],
+)
+def test_write_setup_uses_real_messages_and_public_confirmation(
+    hint: str, expected_texts: list[str]
+) -> None:
+    """写场景前置必须走真实消息链到确认停点，不能直接写入 Agent 检查点或 grant。"""
+
+    class Response:
+        """按调用顺序返回字段停点或最终确认停点。"""
+
+        status_code = 200
+        content = b"{}"
+
+        def __init__(self, awaiting: bool) -> None:
+            self.awaiting = awaiting
+
+        def json(self):
+            """最后一轮只公开候选摘要，不返回内部确认授权。"""
+            if not self.awaiting:
+                return {"status": "NEEDS_INPUT"}
+            return {
+                "status": "AWAITING_CONFIRMATION",
+                "candidateCart": {"action": "synthetic-write", "resourceId": "resource-1"},
+            }
+
+    class Environment:
+        """记录前置原文并提供当前公开任务版本。"""
+
+        def __init__(self) -> None:
+            self.texts: list[str] = []
+
+        def message(self, case, text, **extra):
+            """仅最后一条消息形成确认停点。"""
+            self.texts.append(text)
+            return "request", Response(len(self.texts) == len(expected_texts))
+
+        @staticmethod
+        def directory(case):
+            """确认摘要必须绑定公开目录的当前版本。"""
+            return {
+                "focusVersion": 4,
+                "currentTask": {"conversationTaskId": "task-1", "taskVersion": 5},
+            }
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.resources = {"storeId": "store-1", "dealId": "deal-1", "voucherId": "voucher-1"}
+    backend.pending_confirmation = None
+
+    backend._prime_business_stop(hint)
+
+    assert backend.environment.texts == expected_texts
+    assert backend.pending_confirmation == {
+        "taskId": "task-1",
+        "taskVersion": 5,
+        "focusVersion": 4,
+        "summary": {"action": "synthetic-write", "resourceId": "resource-1"},
+    }
+
+
+def test_correction_projection_uses_stable_business_field_reference() -> None:
+    """纠正金标按业务字段比较，不能依赖每次运行都会变化的内部 fact_id。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.resources = {}
+    backend.current_projected = {"actors": {"goal_refs": ["goal-1"]}}
+    snapshot = {
+        "contextConstraints": [
+            {
+                "field": "budget_per_deal_cents",
+                "operation": "replace",
+                "value": 15000,
+                "status": "active",
+                "fact_id": "runtime-random-fact",
+                "supersedes": "another-runtime-random-fact",
+            }
+        ],
+        "goalOutcomes": {"outcomes": [{"status": "satisfied", "missingConditionLabels": []}]},
+    }
+
+    projected = backend._scoring_state(
+        snapshot,
+        {"action": "revise"},
+        {},
+        None,
+        "turn-02",
+        "succeeded",
+        False,
+        [],
+    )
+
+    assert projected["context"]["corrections"] == [
+        {
+            "replaces": "fact:budget_per_deal_cents",
+            "value": 15000,
+            "source_turn": "turn-02",
+            "effect": "replace",
+        }
+    ]
+
+
+def test_tool_result_registers_only_public_resource_identifiers() -> None:
+    """新建订单等返回的公开资源可稳定别名化，确认 grant 和普通 requestId 不得登记。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.resources = {"storeId": "store-1"}
+
+    backend._register_result_resources(
+        {
+            "orderId": "order-1",
+            "voucher": {"voucherId": "voucher-1"},
+            "confirmationGrantId": "secret-grant",
+            "requestId": "transport-request",
+        }
+    )
+
+    assert backend.resources["observedOrderId"] == "order-1"
+    assert backend.resources["observedVoucherId"] == "voucher-1"
+    assert "secret-grant" not in backend.resources.values()
+    assert "transport-request" not in backend.resources.values()
+
+
+def test_deal_context_setup_uses_real_followup_messages() -> None:
+    """限制和纠正前置必须由真实套餐查询建立，预算前置也只能再发正式用户消息。"""
+
+    class Response:
+        """提供成功只读回复。"""
+
+        status_code = 200
+        content = b"{}"
+
+        @staticmethod
+        def json():
+            """只读前置完成后保持可继续停点。"""
+            return {"status": "COMPLETED"}
+
+    class Environment:
+        """记录前置原文。"""
+
+        def __init__(self) -> None:
+            self.texts: list[str] = []
+
+        def message(self, case, text):
+            """每条原文都经过同一个正式消息入口。"""
+            self.texts.append(text)
+            return "request", Response()
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.resources = {"storeId": "store-1"}
+
+    backend._prime_deal_context(include_budget=True)
+
+    assert backend.environment.texts == ["查询门店store-1的团购套餐", "每份200元以内"]
+
+
+def test_store_selection_precedes_purchase_confirmation_setup() -> None:
+    """控制场景若第二轮需要门店选择，应先建选择再建购买停点，确保暂停命中真实前台购买。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    order: list[str] = []
+    backend.case = None
+    backend.current_projected = None
+    backend.pending_confirmation = None
+    backend.environment = type(
+        "Environment",
+        (),
+        {
+            "seed": staticmethod(lambda value: {"userId": 1}),
+            "business": staticmethod(lambda case: {"orders": 0, "refunds": 0, "complaints": 0}),
+        },
+    )()
+    backend._seed_business_fixtures = lambda case: {"storeId": "store", "dealId": "deal"}
+    backend._prime_selection = lambda: order.append("selection")
+    backend._prime_business_stop = lambda hint: order.append(hint)
+    backend._execution_rows = lambda: []
+    backend._all_context_events = lambda: []
+
+    backend.begin_scenario(
+        {
+            "setup_hints": ["prime_purchase_confirmation"],
+            "turns": [{"content": "暂停当前任务"}, {"content": "查询松风食堂的营业时间。"}],
+        }
+    )
+
+    assert order == ["selection", "prime_purchase_confirmation"]
+
+
 def test_live_runner_keeps_order_and_never_mutates_source() -> None:
     """失败或成功均按冻结顺序执行，驱动不能删除、重排或改写原语料。"""
     bundle, _ = load_corpus_bundle(FIXTURE_ROOT / "manifest.yaml")
@@ -78,6 +374,12 @@ def test_live_runner_keeps_order_and_never_mutates_source() -> None:
     ]
     assert source == bundle["development"][:3]
     assert all(_contains_forbidden(value) is False for value in backend.inputs)
+    # 评分元数据只在生产调用结束后由运行器附回观察信封，后端输入仍不含意图或金标。
+    assert report["scenarios"][0]["split"] == source[0]["split"]
+    assert report["scenarios"][0]["intent"] == source[0]["intent"]
+    assert report["scenarios"][0]["behavior_family"] == source[0]["behavior_family"]
+    assert report["scenarios"][0]["actors"] == source[0]["actors"]
+    assert "intent" not in backend.inputs[0]
 
 
 def test_each_turn_is_sent_once_with_original_text() -> None:
@@ -151,6 +453,21 @@ def test_control_route_uses_authoritative_target_task_intent() -> None:
 
     assert observed["intent"] == "group_buy_order"
     assert observed["decision_action"] == "pause"
+
+
+def test_confirmation_route_uses_authoritative_target_task_intent() -> None:
+    """确认文字不产生新业务分类，路由必须沿用真实目标任务的业务意图。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.case = None
+
+    observed = backend._route(
+        {},
+        {"action": "continue", "intent": None, "reasonCode": "verified_confirmation"},
+        "out_of_scope",
+        target_intent="refund_after_sale",
+    )
+
+    assert observed["intent"] == "refund_after_sale"
 
 
 def test_greeting_no_task_reason_is_not_overridden_by_unrelated_audit() -> None:

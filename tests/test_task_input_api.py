@@ -127,3 +127,96 @@ def test_active_task_fewshots_obey_action_specific_span_contract():
         found[result.action]=answer
     assert {'continue','insert'}<=set(found),'缺少活跃选择跟进与新购买的合法示例'
     assert found['continue']['newRequestSpan'] is None
+
+
+def test_no_task_input_still_records_the_real_thirteen_class_intent():
+    """归属层先判为无任务时仍须运行十三类分类，避免带前导语的问候被观测成越界。"""
+    class Store:
+        """只保存本次归属回执；本测试不创建业务任务或读取历史运行。"""
+        saved=None
+        def input_decision(self,*args):return self.saved
+        def save_input_decision(self,scope,request_id,fingerprint,result):self.saved=copy.deepcopy(result);return self.saved
+    store=Store();counts={'classify':0,'interpret':0,'semantic':0}
+    query='继续刚才的话题，你好，请介绍一下你自己。'
+    def classify(text,trace,**kwargs):
+        """返回已冻结的问候类；此分类不创建业务任务或调用工具。"""
+        counts['classify']+=1;return SimpleNamespace(intent='greeting')
+    async def extract(*args):
+        """问候目的应由固定映射产生，不需要类内抽取。"""
+        counts['interpret']+=1;raise AssertionError('问候不得调用类内解释器')
+    async def semantic(text,tasks):
+        """复现真实归属模型把带前导语问候判为 no_task 的结果。"""
+        counts['semantic']+=1;return decision(text,action='no_task')
+    engine=SimpleNamespace(classifier=SimpleNamespace(decide=classify),extractor=SimpleNamespace(interpret=extract),
+        context_settings=settings(),context_resolver=None)
+    coordinator=TaskInputCoordinator(engine,store,semantic)
+    raw=dict(schemaVersion='2.2',scope={'userId':'synthetic-user','sessionId':'synthetic-session','conversationEpoch':'synthetic-epoch'},
+        requestId='input-no-task-greeting',query=query,directory=directory())
+
+    result=asyncio.run(coordinator.interpret(TaskInputRequest.model_validate(raw)))
+
+    assert result['action']=='no_task' and result['intent']=='greeting' and result['purpose']=='chat'
+    assert counts=={'classify':1,'interpret':0,'semantic':1}
+
+
+def test_resume_without_control_evidence_is_reclassified_as_a_new_request():
+    """后台任务不能仅因业务原文相关而被恢复；没有继续语义时应把整句交十三类新请求链路。"""
+    class Store:
+        """保存一次合成回执；新请求路径不读取旧任务私有正文。"""
+        saved=None
+        def input_decision(self,*args):return self.saved
+        def save_input_decision(self,scope,request_id,fingerprint,result):self.saved=copy.deepcopy(result);return self.saved
+    store=Store();query='查询我的团购投诉结果。';counts={'classify':0,'interpret':0,'semantic':0}
+    paused=directory(paused=1,current=False)
+    # 目标任务模拟一个已暂停购买，确保新投诉查询不能沿旧交易恢复。
+    paused['pausedTasks'][0].update(intent='group_buy_order',taskKind='transaction',title='购买合成套餐')
+    async def semantic(text,tasks):
+        """复现模型把明确新查询错误指向唯一暂停任务。"""
+        counts['semantic']+=1;return decision(text,action='resume',target='task-1',version=3)
+    def classify(text,trace,**kwargs):
+        """原十三类分类确认这是投诉查询。"""
+        counts['classify']+=1;return SimpleNamespace(intent='complaint')
+    async def extract(*args):
+        """投诉结果只读目的经类内解释后形成新任务。"""
+        counts['interpret']+=1;return {'status':'ready','purpose':'query'}
+    engine=SimpleNamespace(classifier=SimpleNamespace(decide=classify),extractor=SimpleNamespace(interpret=extract),
+        context_settings=settings(),context_resolver=None)
+    coordinator=TaskInputCoordinator(engine,store,semantic)
+    raw=dict(schemaVersion='2.2',scope={'userId':'synthetic-user','sessionId':'synthetic-session','conversationEpoch':'synthetic-epoch'},
+        requestId='input-no-implicit-resume',query=query,directory=paused)
+
+    result=asyncio.run(coordinator.interpret(TaskInputRequest.model_validate(raw)))
+
+    assert result['action']=='insert' and result['intent']=='complaint' and result['purpose']=='query'
+    assert result['newRequest']==query and result['targetTaskId'] is None
+    assert counts=={'classify':1,'interpret':1,'semantic':1}
+
+
+def test_clarification_without_control_evidence_does_not_bind_a_paused_task():
+    """没有前台任务时，明确 FAQ 不应仅因正文提到订单就被暂停目录吞成任务引用歧义。"""
+    class Store:
+        """保存一次合成回执，不提供旧任务正文。"""
+        saved=None
+        def input_decision(self,*args):return self.saved
+        def save_input_decision(self,scope,request_id,fingerprint,result):self.saved=copy.deepcopy(result);return self.saved
+    query='解释团购订单开票规则。';paused=directory(paused=1,current=False);counts={'classify':0,'interpret':0,'semantic':0}
+    paused['pausedTasks'][0].update(intent='group_buy_order',taskKind='transaction',title='购买合成套餐')
+    async def semantic(text,tasks):
+        """复现归属模型受暂停购买标题干扰而返回澄清。"""
+        counts['semantic']+=1;return decision(text,action='clarify')
+    def classify(text,trace,**kwargs):
+        """原十三类分类确认完整原文属于 FAQ。"""
+        counts['classify']+=1;return SimpleNamespace(intent='faq')
+    async def extract(*args):
+        """沿当前受理契约返回 FAQ 的 explain 目的。"""
+        counts['interpret']+=1;return {'status':'ready','purpose':'explain'}
+    engine=SimpleNamespace(classifier=SimpleNamespace(decide=classify),extractor=SimpleNamespace(interpret=extract),
+        context_settings=settings(),context_resolver=None)
+    coordinator=TaskInputCoordinator(engine,Store(),semantic)
+    raw=dict(schemaVersion='2.2',scope={'userId':'synthetic-user','sessionId':'synthetic-session','conversationEpoch':'synthetic-epoch'},
+        requestId='input-paused-faq',query=query,directory=paused)
+
+    result=asyncio.run(coordinator.interpret(TaskInputRequest.model_validate(raw)))
+
+    assert result['action']=='insert' and result['intent']=='faq' and result['purpose']=='explain'
+    assert result['newRequest']==query and counts=={'classify':1,'interpret':1,'semantic':1}

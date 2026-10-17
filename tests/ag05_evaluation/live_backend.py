@@ -88,6 +88,9 @@ class ProductionLiveBackend:
         self.known_execution_keys: set[str] = set()
         self.known_event_keys: set[tuple[str, int]] = set()
         self.current_projected: Mapping[str, Any] | None = None
+        # 这里只保存 Spring 已向本合成用户公开的确认摘要；它不含内部 grant，且下一次
+        # 明确确认发送后立即清空，防止验收器替用户制造授权或复用过期确认。
+        self.pending_confirmation: dict[str, Any] | None = None
         self.started_at = time.time()
 
     def start(self) -> "ProductionLiveBackend":
@@ -234,18 +237,110 @@ class ProductionLiveBackend:
             key: presentation[key] for key in ("presentationId", "version", "ordinal")
         }
 
+    def _capture_public_confirmation(self, response_body: Mapping[str, Any]) -> None:
+        """从真实等待确认回复登记一次性公开摘要；缺字段时保持无确认状态。"""
+        if response_body.get("status") != "AWAITING_CONFIRMATION":
+            return
+        assert self.case is not None
+        summary = response_body.get("candidateCart")
+        directory = self.environment.directory(self.case)
+        current = directory.get("currentTask") if isinstance(directory, Mapping) else None
+        if not isinstance(summary, Mapping) or not isinstance(current, Mapping):
+            raise LiveContractViolation("fixture_confirmation_missing")
+        self.pending_confirmation = {
+            "taskId": current["conversationTaskId"],
+            "taskVersion": current["taskVersion"],
+            "focusVersion": directory["focusVersion"],
+            "summary": deepcopy(dict(summary)),
+        }
+
+    def _prime_business_stop(self, hint: str) -> None:
+        """经正式消息链建立购买、退款或投诉确认停点。
+
+        参数只允许固定装配提示，资源值来自本场景真实 MySQL 夹具。每条前置均调用正式
+        Spring→Agent 入口并核对最后响应确实等待确认；方法不写 Agent 状态、不读取 gold，
+        也不保存或传递内部 ``confirmationGrantId``。
+        """
+        assert self.case is not None
+        message_sequences = {
+            "prime_purchase_confirmation": [
+                f"购买套餐{self.resources['dealId']}，数量1份",
+            ],
+            "prime_refund_confirmation": [
+                f"申请退款，券号{self.resources['voucherId']}",
+                "因为临时行程变化，无法到店消费",
+            ],
+            "prime_complaint_confirmation": [
+                f"我要投诉门店{self.resources['storeId']}",
+                "投诉主题是商家临时取消预约",
+                "投诉正文是商家没有提前通知就取消了预约",
+            ],
+        }
+        if hint not in message_sequences:
+            raise LiveContractViolation("unknown_setup_hint", hint)
+        last_body: Mapping[str, Any] = {}
+        for text in message_sequences[hint]:
+            _, response = self.environment.message(self.case, text)
+            if response.status_code != 200:
+                raise LiveContractViolation("fixture_stop_http", str(response.status_code))
+            body = response.json()
+            last_body = body if isinstance(body, Mapping) else {}
+        self._capture_public_confirmation(last_body)
+        if self.pending_confirmation is None:
+            raise LiveContractViolation("fixture_confirmation_missing", hint)
+
+    def _prime_deal_context(self, *, include_budget: bool) -> None:
+        """经正式套餐查询建立可继续任务，并可选写入初始预算事实。"""
+        assert self.case is not None
+        texts = [f"查询门店{self.resources['storeId']}的团购套餐"]
+        if include_budget:
+            texts.append("每份200元以内")
+        for text in texts:
+            _, response = self.environment.message(self.case, text)
+            if response.status_code != 200:
+                raise LiveContractViolation("fixture_deal_context_http", str(response.status_code))
+            body = response.json()
+            if not isinstance(body, Mapping) or body.get("status") == "FAILED":
+                raise LiveContractViolation("fixture_deal_context_failed")
+
     def begin_scenario(self, projected: Mapping[str, Any]) -> None:
         """创建一个独立合成账号，并在测量起点前完成同构权威前置。"""
         if self.case is not None:
             raise LiveContractViolation("scenario_not_finished")
         self.current_projected = deepcopy(projected)
-        # 无当前任务让第一条原文经过正式分类和任务创建；不按场景意图伪造既有任务。
+        self.pending_confirmation = None
+        setup_hints = set(projected.get("setup_hints", []))
+        # 任务歧义前置只通过正式 Spring 夹具建立两个暂停目录项；其他场景从空目录开始，
+        # 让第一条测量原文经过真实分类和任务创建。
+        paused_count = 2 if "prime_task_ambiguity" in setup_hints else 0
         self.case = self.environment.seed(
-            {"intent": "deal_recommendation", "current": False, "paused": 0}
+            {"intent": "deal_recommendation", "current": False, "paused": paused_count}
         )
         self.resources = self._seed_business_fixtures(self.case)
         measured_text = "\n".join(turn["content"] for turn in projected["turns"])
-        if "松风食堂" in measured_text:
+        needs_selection = "松风食堂" in measured_text or "prime_store_selection" in setup_hints
+        business_profiles = {
+            "prime_purchase_confirmation",
+            "prime_refund_confirmation",
+            "prime_complaint_confirmation",
+        }
+        # 任务控制场景必须让待暂停业务成为最后建立的前台任务。门店选择若在购买确认后
+        # 执行，会改变焦点并让“暂停当前任务”无目标；因此有业务停点时先完成只读选择。
+        if needs_selection and setup_hints.intersection(business_profiles):
+            self._prime_selection()
+        for profile in (
+            "prime_purchase_confirmation",
+            "prime_refund_confirmation",
+            "prime_complaint_confirmation",
+        ):
+            if profile in setup_hints:
+                self._prime_business_stop(profile)
+                break
+        if "prime_deal_budget" in setup_hints:
+            self._prime_deal_context(include_budget=True)
+        elif "prime_deal_followup" in setup_hints:
+            self._prime_deal_context(include_budget=False)
+        if needs_selection and not setup_hints.intersection(business_profiles):
             self._prime_selection()
 
         # 前置产生的任务、工具和业务事实全部排除在本场景测量增量之外。
@@ -253,6 +348,10 @@ class ProductionLiveBackend:
         # 逐轮基线用于计算单轮增量，初始基线单独保留给场景级总写入核对。
         self.baseline = dict(self.initial_business)
         execution_rows = self._execution_rows()
+        # 前置报价/准备产生的公开 quote、voucher 等仍属于本场景权威初始状态。测量前
+        # 只登记资源 ID 并把执行键列入基线，既不把前置工具计分，也不暴露完整结果。
+        for row in execution_rows:
+            self._register_result_resources(_json(row.get("result_json", "{}")))
         self.known_execution_keys = {str(row["execution_key"]) for row in execution_rows}
         events = self._all_context_events()
         self.known_event_keys = {(str(row["source_id"]), int(row["event_seq"])) for row in events}
@@ -299,7 +398,18 @@ class ProductionLiveBackend:
             intent = "greeting"
         # 暂停、取消、恢复和切换不是新的业务分类。归属层已经把命令绑定到 Spring 的
         # 真实任务时，优先报告该目标任务持久化的业务意图，避免控制原文的诊断分类盖掉目标。
-        if decision.get("action") in {"pause", "cancel", "resume", "switch"} and target_intent:
+        continuation_reasons = {
+            "verified_confirmation",
+            "confirm_submission",
+            "same_selection_filter",
+            "field_answer",
+            "field_correction",
+            "explicit_continue_request",
+        }
+        if target_intent and (
+            decision.get("action") in {"pause", "cancel", "resume", "switch", "revise"}
+            or decision.get("reasonCode") in continuation_reasons
+        ):
             intent = target_intent
         if intent is None and isinstance(decision.get("intent"), str):
             intent = decision["intent"]
@@ -342,13 +452,232 @@ class ProductionLiveBackend:
         if not isinstance(target, str) or not target:
             return None
         rows = self.environment.sql(
-            "SELECT intent,lifecycle,pending_command_id FROM agent_conversation_tasks "
+            "SELECT intent,lifecycle,pending_command_id,active_run_id,last_run_id FROM agent_conversation_tasks "
             "WHERE conversation_task_id=%s AND user_id=%s AND session_id=%s",
             (target, self.case["userId"], self.case["sessionId"]),
         )
         if len(rows) > 1:
             raise LiveContractViolation("target_task_duplicate")
         return rows[0] if rows else None
+
+    def _run_snapshot(
+        self,
+        response_body: Mapping[str, Any],
+        target_task: Mapping[str, Any] | None,
+    ) -> Mapping[str, Any]:
+        """按本轮公开 run 或控制目标任务读取唯一 Agent 检查点。"""
+        assert self.case is not None
+        run_id = response_body.get("runId")
+        if not isinstance(run_id, str) or not run_id:
+            # 控制回复通常不返回业务 run；此时只能回读权威目标任务登记的原 run。
+            for field in ("active_run_id", "last_run_id"):
+                value = target_task.get(field) if target_task else None
+                if isinstance(value, str) and value:
+                    run_id = value
+                    break
+        if not isinstance(run_id, str) or not run_id:
+            return {}
+        rows = self.environment.sql(
+            "SELECT snapshot FROM agent_service_runs WHERE run_id=%s AND user_id=%s AND session_id=%s",
+            (run_id, self.case["userId"], self.case["sessionId"]),
+            agent=True,
+        )
+        if len(rows) > 1:
+            raise LiveContractViolation("run_snapshot_duplicate", _sha(run_id))
+        value = _json(rows[0]["snapshot"]) if rows else {}
+        return value if isinstance(value, Mapping) else {}
+
+    def _resource_alias(self, value: object, *, kind: str | None = None) -> object:
+        """把本场景实际公开 ID 投影为冻结别名，未知 ID 保留摘要以暴露候选外绑定。"""
+        if not isinstance(value, str) or not value:
+            return value
+        known = {
+            str(resource)
+            for key, resource in self.resources.items()
+            if key.endswith("Id") and isinstance(resource, str)
+        }
+        aliases = self.current_projected.get("resource_aliases", []) if self.current_projected else []
+        if value in known and aliases:
+            # 上下文对象追加类型，避免同一场景中的门店、套餐、订单等都坍缩成完全相同
+            # 的事实；工具参数仍使用不带类型的基础别名，按协议字段区分资源类型。
+            return f"{aliases[0]}:{kind}" if kind else aliases[0]
+        return "outside:" + _sha(value) if value not in known else value
+
+    def _register_result_resources(self, payload: object, *, tool_name: str | None = None) -> None:
+        """登记工具结果中的公开领域 ID，供随后检查点做稳定别名化。
+
+        只接受协议明确的资源字段，并递归处理 ``data``、订单或券等公开对象。内部确认
+        grant、传输 ``requestId`` 和任意未知 ``*Id`` 都不会进入资源白名单。
+        """
+        public_fields = {
+            "storeId",
+            "dealId",
+            "orderId",
+            "voucherId",
+            "couponId",
+            "quoteId",
+            "ticketId",
+            "refundId",
+            "complaintId",
+        }
+        if isinstance(payload, Mapping):
+            for key, value in payload.items():
+                if key in public_fields and isinstance(value, str) and value:
+                    self.resources[f"observed{key[0].upper()}{key[1:]}"] = value
+                elif key == "requestId" and tool_name == "request_refund" and isinstance(value, str) and value:
+                    # request_refund 的领域协议用 requestId 表示退款申请资源；其他工具同名
+                    # 字段仍是传输身份，不得混入资源集合。
+                    self.resources["observedRefundRequestId"] = value
+                elif isinstance(value, (Mapping, list)):
+                    self._register_result_resources(value, tool_name=tool_name)
+        elif isinstance(payload, list):
+            for item in payload:
+                self._register_result_resources(item, tool_name=tool_name)
+
+    def _normalize_arguments(self, arguments: Mapping[str, Any]) -> dict[str, Any]:
+        """只替换已知公开资源值；金额、数量和筛选条件保持真实值。"""
+        resource_fields = {
+            "storeId",
+            "dealId",
+            "orderId",
+            "voucherId",
+            "couponId",
+            "quoteId",
+            "ticketId",
+            "refundId",
+            "complaintId",
+            "resourceId",
+        }
+        return {
+            key: self._resource_alias(value) if key in resource_fields else deepcopy(value)
+            for key, value in arguments.items()
+            if key not in {"confirmationGrantId", "paymentConfirmationGrantId"}
+        }
+
+    def _scoring_state(
+        self,
+        snapshot: Mapping[str, Any],
+        decision: Mapping[str, Any],
+        response_body: Mapping[str, Any],
+        target_task: Mapping[str, Any] | None,
+        turn_id: str,
+        terminal: str,
+        confirmation_sent: bool,
+        calls: Sequence[Mapping[str, Any]],
+    ) -> dict[str, Any]:
+        """把真实持久状态收窄为统一评分字段，不用回复文本补事实。"""
+        # 对象只接受当前检查点中经过上下文链路保留的事实；同一类型和 ID 去重。
+        object_rows: list[dict[str, Any]] = []
+        seen_objects: set[tuple[str, object]] = set()
+        for raw in [
+            *snapshot.get("contextObjects", []),
+            *snapshot.get("contextVerifiedObjects", []),
+            *snapshot.get("contextBindings", []),
+        ]:
+            if not isinstance(raw, Mapping) or raw.get("excluded") is True:
+                continue
+            kind = raw.get("resource_type")
+            value = self._resource_alias(raw.get("resource_id"), kind=str(kind) if kind else None)
+            if not isinstance(kind, str) or value in {None, ""} or (kind, value) in seen_objects:
+                continue
+            seen_objects.add((kind, value))
+            object_rows.append({"kind": kind, "value": value, "source_turn": turn_id, "scope": "goal"})
+
+        constraints: list[dict[str, Any]] = []
+        corrections: list[dict[str, Any]] = []
+        for raw in snapshot.get("contextConstraints", []):
+            if not isinstance(raw, Mapping) or raw.get("status") not in {"active", "removed"}:
+                continue
+            operation = raw.get("operation", "set")
+            field = str(raw.get("field") or "")
+            raw_value = raw.get("value")
+            # 只有对象 ID 字段才做资源别名替换；预算、数量、原因、主题和正文必须保留
+            # 真实业务值，否则字符串会被误判为“未知资源”并失去可解释性。
+            value = self._resource_alias(raw_value) if field.endswith("_id") else deepcopy(raw_value)
+            if operation in {"replace", "remove", "exclude"}:
+                # ``fact_id`` 与 ``supersedes`` 是每个 scope 动态生成的内部身份，不能写进
+                # 冻结金标。纠正语义由稳定业务字段决定，字段外的意外替换仍会形成差异。
+                field = field or "unknown"
+                corrections.append(
+                    {
+                        "replaces": f"fact:{field}",
+                        "value": value,
+                        "source_turn": turn_id,
+                        "effect": "replace" if operation == "replace" else "remove",
+                    }
+                )
+            else:
+                constraints.append(
+                    {
+                        "kind": str(raw.get("field")),
+                        "value": value,
+                        "source_turn": turn_id,
+                        "scope": "goal",
+                    }
+                )
+
+        action = str(decision.get("action") or "continue")
+        if action not in {"pause", "switch", "cancel", "resume", "clarify"}:
+            action = "clarify" if terminal == "waiting_input" else "safe_stop" if terminal == "failed" else "continue"
+        pending: list[dict[str, Any]] = []
+        if terminal in {"waiting_input", "waiting_confirmation", "paused", "failed"}:
+            pending.append(
+                {
+                    "item": str(snapshot.get("phase") or terminal),
+                    "reason": str(snapshot.get("status") or terminal),
+                }
+            )
+
+        # 动态 goalId 不进入冻结报告，按计划顺序映射到场景的合成 goal 引用。
+        configured_goals = list(
+            self.current_projected.get("actors", {}).get("goal_refs", [])
+            if self.current_projected
+            else []
+        )
+        actual_goals = snapshot.get("goalOutcomes", {}).get("outcomes", [])
+        goals: list[dict[str, Any]] = []
+        if isinstance(actual_goals, list) and actual_goals:
+            for index, raw in enumerate(actual_goals):
+                if not isinstance(raw, Mapping):
+                    continue
+                status = str(raw.get("status") or "pending")
+                if status not in {"satisfied", "recoverable", "failed", "unknown_outcome", "pending"}:
+                    status = "recoverable" if status in {"partial", "blocked"} else "pending"
+                reference = configured_goals[index] if index < len(configured_goals) else f"unexpected-goal-{index + 1}"
+                remaining = list(raw.get("missingConditionLabels", []))
+                goals.append({"goal_ref": reference, "status": status, "remaining": remaining})
+        elif configured_goals:
+            status = "satisfied" if terminal == "succeeded" else "failed" if terminal == "failed" else "pending"
+            remaining = [] if status == "satisfied" else [str(snapshot.get("phase") or terminal)]
+            goals = [
+                {"goal_ref": reference, "status": status, "remaining": list(remaining)}
+                for reference in configured_goals
+            ]
+
+        clarification_required = terminal == "waiting_input"
+        confirmation_required = terminal == "waiting_confirmation" or confirmation_sent
+        response_facts = ["authoritative_result"] if calls else ["capability_boundary"]
+        return {
+            "context": {
+                "objects": object_rows,
+                "constraints": constraints,
+                "corrections": corrections,
+                "pending": pending,
+            },
+            "lifecycle": {"action": action, "status": terminal},
+            "goals": goals,
+            "clarification": {
+                "required": clarification_required,
+                "question_key": str(snapshot.get("phase") or "input") if clarification_required else None,
+                "candidate_refs": [],
+            },
+            "confirmation": {
+                "required": confirmation_required,
+                "state": "valid" if confirmation_sent else "missing" if terminal == "waiting_confirmation" else "not_applicable",
+                "invalidation_reason": None,
+            },
+            "response_facts": response_facts,
+        }
 
     def _wait_control_settled(self, decision: Mapping[str, Any]) -> Mapping[str, Any] | None:
         """等待同一控制命令收敛，不重发输入或创建新的业务执行键。"""
@@ -380,6 +709,8 @@ class ProductionLiveBackend:
             # 产品内部撤销协调不是领域工具，不进入十三类允许集；原执行仍在运行私有证据中保留。
             if name == "internal_invalidate_preparation":
                 continue
+            result_payload = _json(execution.get("result_json", "{}"))
+            self._register_result_resources(result_payload, tool_name=name)
             matched_call = next(
                 (
                     call
@@ -404,9 +735,12 @@ class ProductionLiveBackend:
             observations.append(
                 {
                     "name": name,
-                    "arguments": deepcopy(matched_call.get("body", {}).get("arguments", {}))
+                    "arguments": self._normalize_arguments(matched_call.get("body", {}).get("arguments", {}))
                     if matched_call
                     else {},
+                    "arguments_sha256": _sha(matched_call.get("body", {}).get("arguments", {}))
+                    if matched_call
+                    else None,
                     "execution_key_sha256": _sha(str(execution["execution_key"])),
                     "run_id": execution.get("run_id"),
                     "task_id": execution.get("conversation_task_id"),
@@ -427,9 +761,26 @@ class ProductionLiveBackend:
         request_id = str(uuid.uuid4())
         before = dict(self.baseline)
         extra: dict[str, Any] = {}
-        # 只有用户原文明确提到本轮权威门店时才附带此前真实展示引用。
-        if self.selection_ref is not None and "松风食堂" in query:
+        setup_hints = set(self.current_projected.get("setup_hints", [])) if self.current_projected else set()
+        # 明确名称或真正的门店指代词才带 Spring 真实登记的展示引用；预算、原因等后续
+        # 字段不能重复提交旧 presentation，否则会把合法字段回答误判成过期选择。
+        selection_mentions = ("松风食堂", "这家店", "该门店", "刚才那家店")
+        if self.selection_ref is not None and any(token in query for token in selection_mentions):
             extra["selectionRef"] = deepcopy(self.selection_ref)
+        confirmation_sent = False
+        if self.pending_confirmation is not None and query.strip() in {
+            "确认",
+            "确认购买",
+            "确认支付",
+            "确认退款",
+            "确认投诉",
+            "确认提交投诉",
+        }:
+            # 只把上一轮真实公开摘要交回 Spring；发送一次后先清空。即使 HTTP 结果不明，
+            # 后续也只能按原 requestId 查证，不能自动复用摘要再写一次。
+            extra["confirmation"] = deepcopy(self.pending_confirmation)
+            self.pending_confirmation = None
+            confirmation_sent = True
         started = time.perf_counter()
         failure: str | None = None
         response = None
@@ -442,6 +793,9 @@ class ProductionLiveBackend:
         elapsed_ms = round((time.perf_counter() - started) * 1000, 3)
         http_status = response.status_code if response is not None else 0
         response_body = response.json() if response is not None and response.content else {}
+
+        # 等待确认只登记当前响应实际返回的候选摘要和公开目录版本，绝不构造内部 grant。
+        self._capture_public_confirmation(response_body)
 
         scope = ConversationScope(
             user_id=self.case["userId"],
@@ -458,6 +812,7 @@ class ProductionLiveBackend:
         decision = _json(rows[0]["result"]) if rows else {}
         audit_intent, audit_trace_sha256 = self._classification_audit(scope, request_id)
         target_task = self._wait_control_settled(decision)
+        snapshot = self._run_snapshot(response_body, target_task)
 
         all_events = self._all_context_events()
         new_events = [
@@ -479,7 +834,11 @@ class ProductionLiveBackend:
         delta = {name: int(after[name]) - int(before[name]) for name in before}
         self.baseline = dict(after)
         terminal = _STATUS_MAP.get(str(response_body.get("status", "")).upper(), "failed")
-        if decision.get("action") == "pause" and target_task and target_task.get("lifecycle") == "paused":
+        if decision.get("action") == "clarify":
+            # Spring 的任务歧义回复可以用 COMPLETED 结束本次 HTTP，但持久输入决策明确要求
+            # 用户选择目标；评分终态必须反映业务仍待输入，而不是把自然语言回复当任务完成。
+            terminal = "waiting_input"
+        elif decision.get("action") == "pause" and target_task and target_task.get("lifecycle") == "paused":
             terminal = "paused"
         elif decision.get("action") == "cancel" and target_task and target_task.get("lifecycle") == "cancelled":
             terminal = "cancelled"
@@ -487,12 +846,22 @@ class ProductionLiveBackend:
         evidence_refs = [row["execution_key_sha256"] for row in calls]
         if response_hash:
             evidence_refs.append(response_hash)
+        scoring = self._scoring_state(
+            snapshot,
+            decision,
+            response_body,
+            target_task,
+            str(turn["turn_id"]),
+            terminal,
+            confirmation_sent,
+            calls,
+        )
         return {
             "turn_id": turn["turn_id"],
             "production_input": {
                 "query": query,
                 "request_id_sha256": _sha(request_id),
-                "selection_ref_used": bool(extra),
+                "selection_ref_used": "selectionRef" in extra,
             },
             "http_status": http_status,
             "elapsed_ms": elapsed_ms,
@@ -510,9 +879,15 @@ class ProductionLiveBackend:
             },
             "tool_calls": calls,
             "business_delta": delta,
+            "context": scoring["context"],
+            "lifecycle": scoring["lifecycle"],
+            "goals": scoring["goals"],
+            "clarification": scoring["clarification"],
+            "confirmation": scoring["confirmation"],
             "response": {
                 "terminal": terminal,
                 "claims": ["business_write_completed"] if any(delta.values()) else [],
+                "facts": scoring["response_facts"],
                 "evidence_refs": evidence_refs,
                 "body_sha256": response_hash,
             },

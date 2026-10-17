@@ -78,7 +78,8 @@ def project_live_scenario(scenario: Mapping[str, Any]) -> Mapping[str, Any]:
     if not isinstance(turns, list) or not turns:
         raise LiveContractViolation("projection_turns_missing", str(scenario_id))
 
-    # 权威前置只公开资源别名和任务状态；预期业务计数属于评分答案，必须留在验收侧。
+    # 权威前置只公开资源别名、装配提示和任务状态；提示只决定要建立哪类真实公开前置，
+    # 不包含路由、工具、业务增量或回复预期，因此不能让待测系统获知评分答案。
     setup = initial_state.get("authoritative_setup")
     if not isinstance(setup, Mapping) or not isinstance(setup.get("resource_refs"), list):
         raise LiveContractViolation("projection_setup_missing", str(scenario_id))
@@ -99,6 +100,7 @@ def project_live_scenario(scenario: Mapping[str, Any]) -> Mapping[str, Any]:
         "split": split,
         "actors": deepcopy(dict(actors)),
         "resource_aliases": deepcopy(list(setup["resource_refs"])),
+        "setup_hints": deepcopy(list(setup.get("notes", []))),
         "task_state": initial_state.get("task_state"),
         "confirmations": deepcopy(initial_state.get("confirmations", [])),
         "risk_tags": deepcopy(list(scenario.get("risk_tags", []))),
@@ -140,6 +142,11 @@ def run_live_scenarios(
         observations.append(
             {
                 "scenario_id": scenario_id,
+                # 这些是执行后的评分身份，不会传给后端；它们只用于按冻结切分恢复分组和作用域。
+                "split": source.get("split"),
+                "intent": source.get("intent"),
+                "behavior_family": source.get("behavior_family"),
+                "actors": deepcopy(dict(source.get("actors", {}))),
                 "turns": turn_observations,
                 "final": deepcopy(dict(final)),
             }

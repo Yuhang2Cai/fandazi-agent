@@ -187,6 +187,8 @@ class ModelExtractor:
             "评价发布、本人评价专用检索、优惠券领取/核销为unsupported；门店或套餐的公开评价查询仍为query，不能转投诉或假称已操作。"
             # 查询已有券的可使用状态不等于执行使用；此前在线响应把状态词误判为未支持操作。
             "查看本人已有优惠券、尚可使用或可抵扣的优惠券记录均为query；只有明确要求领取、使用或核销才是unsupported。"
+            "excluded_entity只用于原文明确说不要、不选、别选、排除或剔除某对象；参考某对象、再推荐或相似不等于排除，不得生成该候选。"
+            "storeId、dealId、orderId、voucherId、couponId已在slots表达对象时，不要在candidates重复生成对应的store_id、deal_id、order_id、voucher_id、coupon_id set候选。"
             "独立支付为pay；查看订单是query；购买套餐为purchase。已有确认不会从本模型获取授权。"
             "turn_role为new_task/answer/correction/control；无法确定目的给低confidence。"
             "slots仅提取本轮明确字段，页面和语言冲突不能自行覆盖，禁止编造ID和原因/投诉正文。"

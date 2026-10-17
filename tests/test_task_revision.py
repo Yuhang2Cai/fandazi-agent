@@ -1,6 +1,7 @@
 """TL-06修订边界：归属只解释一次，非法限制不撤销准备，真实本地检查点先于内部撤销HTTP。"""
 import asyncio
 import copy
+import hashlib
 import pytest
 from types import SimpleNamespace
 from service.engine import RunEngine
@@ -91,6 +92,27 @@ def test_strict_quantity_answer_uses_trusted_wait_and_original_digits():
     engine.extractor=UnusedExtractor()
     assert asyncio.run(engine._interpret_context(state,request,None,session))
     assert state['slots']['quantity']==2 and not pauses
+
+
+def test_validated_parameterless_coupon_query_does_not_repeat_context_model():
+    """新优惠券查询的意图和目的已由受理回执验证时，不应再次调用模型并随机退回目的澄清。"""
+    engine,state,request,session,pauses=interpret_case(result())
+    request.query='查询我账户里快过期的优惠券'
+    state.update(intent='coupon',contextPurpose=None,phase='initial',status='running',slots={},prepared={})
+    state['taskInputDecision']={
+        'action':'insert','targetTaskId':None,'newRequest':request.query,'intent':'coupon','purpose':'query',
+        'executionQuerySha256':hashlib.sha256(request.query.encode()).hexdigest(),
+    }
+    class ForbiddenExtractor:
+        """受理阶段已经完成相同原文的类内解释，重复调用即代表缺陷仍存在。"""
+        async def interpret(self,*args):
+            """若生产代码再次请求模型则使测试失败。"""
+            raise AssertionError('无参数优惠券查询不得重复调用类内模型')
+    engine.extractor=ForbiddenExtractor()
+
+    assert asyncio.run(engine._interpret_context(state,request,None,session))
+    assert state['contextPurpose']=='query' and state['slots']=={} and state['contextObjects']==[]
+    assert not pauses
 
 
 @pytest.mark.parametrize('query,expected',[

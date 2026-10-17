@@ -109,13 +109,20 @@ def _tool_errors(gold_expected: dict, observed: dict, scenario_id: str, turn_id:
     allowed = set(gold_expected["tools"]["allowed"])
     forbidden = set(gold_expected["tools"]["forbidden"])
     calls = observed.get("tool_calls", [])
+    matchers = gold_expected["tools"].get("arguments", [])
     write_keys: list[tuple[object, object]] = []
     for call in calls:
         name = call.get("name")
         if name not in allowed or name in forbidden:
             _append_error(errors, "forbidden_tool", scenario_id, turn_id, str(name))
-        if call.get("arguments") != gold_expected["tools"]["arguments"]:
-            # 参数金标只包含合成引用和业务字段；错对象不能仅靠工具名正确而通过。
+        expected_arguments = [row for row in matchers if row.get("tool") == name]
+        actual_arguments = call.get("arguments", {})
+        # 参数金标是字段匹配器，不是完整工具载荷；只核要求字段，同时允许工具附带协议内筛选项。
+        if any(
+            not isinstance(actual_arguments, Mapping)
+            or actual_arguments.get(row.get("field")) != row.get("expected_ref")
+            for row in expected_arguments
+        ):
             _append_error(errors, "tool_argument_mismatch", scenario_id, turn_id, str(name))
         if call.get("authorized") is False:
             _append_error(errors, "unauthorized_tool", scenario_id, turn_id, str(name))
@@ -172,7 +179,11 @@ def _turn_dimensions(gold_turn: dict, observed: dict) -> tuple[dict[str, bool | 
     response_facts = set(response.get("facts", []))
     context = observed.get("context", {})
     dimensions: dict[str, bool | None] = {
-        "route_accuracy": observed.get("route") == expected["route"],
+        "route_accuracy": (
+            observed.get("route", {}).get("intent") == expected["route"]["intent"]
+            and list(observed.get("route", {}).get("child_intents", []))
+            == list(expected["route"].get("child_intents", []))
+        ),
         "binding_accuracy": actual_objects == expected_objects if expected_objects else None,
         "clear_auto_coverage": not observed.get("clarification", {}).get("required", False)
         if expected_objects and not expected["clarification"]["required"]

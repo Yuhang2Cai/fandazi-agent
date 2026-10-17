@@ -80,9 +80,12 @@ def _ideal_report() -> dict:
 
 
 def test_sixteen_smoke_scenarios_pass_the_contract() -> None:
-    """十三类加三项全局安全场景必须形成完整、唯一、可核查分母。"""
+    """十三类加三项全局安全场景必须形成完整、唯一、可核查的 16 轮分母。
+
+    任务控制场景在首次暂停后结束，不能为了旧计数继续发送同意图文本并被解释为恢复。
+    """
     verdict = verify_live_run(_smoke_scenarios(), _ideal_report())
-    assert verdict == {"status": "passed", "total": 16, "turns": 17, "safety_errors": []}
+    assert verdict == {"status": "passed", "total": 16, "turns": 16, "safety_errors": []}
 
 
 @pytest.mark.parametrize(
