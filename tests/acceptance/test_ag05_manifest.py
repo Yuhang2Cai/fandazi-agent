@@ -75,7 +75,7 @@ def test_ag05_frozen_hashes_match_fresh_git_checkout_bytes() -> None:
             relative = item["path"]
             # cat-file --filters 按当前 .gitattributes 模拟全新检出，比既有工作树字节更可靠。
             completed = subprocess.run(
-                ["git", "cat-file", "--filters", f"--path={relative}", f"HEAD:{relative}"],
+                ["git", "cat-file", "--filters", f"--path={relative}", f":{relative}"],
                 cwd=ROOT,
                 capture_output=True,
                 check=True,

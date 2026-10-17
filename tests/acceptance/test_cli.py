@@ -1,7 +1,8 @@
 """验收流程 v2 CLI 编排、阶段边界和恢复测试。
 
-测试使用临时清单与注入动作，不访问真实模型、数据库或设备。重点证明五个子命令、固定
-退出码、阶段上限、依赖自动补齐和失败恢复只重跑未通过动作。
+测试主要使用临时清单与注入动作，不访问真实模型、数据库或设备；另以只读 Git 过滤
+核对 selftest 冻结文件的新检出字节。重点证明五个子命令、固定退出码、阶段上限、依赖
+自动补齐和失败恢复只重跑未通过动作。
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CLI_PATH = ROOT / "tests" / "acceptance" / "cli.py"
 POLICY_PATH = ROOT / "config" / "acceptance" / "verification-policy.yaml"
 SCHEMA_PATH = ROOT / "config" / "acceptance" / "task-manifest.schema.yaml"
+SELFTEST_MANIFEST_PATH = ROOT / "config" / "acceptance" / "tasks" / "acceptance-v2-selftest.yaml"
 
 
 def _cli():
@@ -37,6 +39,28 @@ def _cli():
 def _sha(path: Path) -> str:
     """计算临时清单所需的真实冻结文件摘要。"""
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def test_selftest_frozen_hashes_match_fresh_git_checkout_bytes() -> None:
+    """selftest 冻结摘要必须匹配 Git 属性过滤后的候选检出字节。"""
+    raw = yaml.safe_load(SELFTEST_MANIFEST_PATH.read_text(encoding="utf-8"))
+    mismatches: list[str] = []
+    for entries in raw["frozen_inputs"].values():
+        for item in entries:
+            relative = item["path"]
+            # 使用索引中的候选内容，兼容最终提交前已经暂存但尚未提交的文档。
+            completed = subprocess.run(
+                ["git", "cat-file", "--filters", f"--path={relative}", f":{relative}"],
+                cwd=ROOT,
+                capture_output=True,
+                check=True,
+                shell=False,
+            )
+            actual = hashlib.sha256(completed.stdout).hexdigest()
+            if actual != item["sha256"]:
+                mismatches.append(relative)
+
+    assert mismatches == []
 
 
 def _manifest(tmp_path: Path, *, mandatory, requested=()) -> tuple[Path, str]:
@@ -71,6 +95,7 @@ class FakeRuntime:
     """提供确定的预检、身份和动作执行，并记录是否越过阶段边界。"""
 
     def __init__(self, *, fail_once=None) -> None:
+        """配置最多一次动作失败，并为每次探针和动作调用建立记录。"""
         self.probes: list[str] = []
         self.actions: list[str] = []
         self.fail_once = fail_once
