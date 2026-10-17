@@ -32,7 +32,7 @@ frozen_inputs:
     - path: docs/superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md
       sha256: c6952854d631352991affd6f91cb5c06b86b39bba7db72f5dd8dbd74fcb3a975
     - path: docs/superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md
-      sha256: 190555d6042813b6b3f1457de2254d4a896cb7e78262e42a82d633487abd22e3
+      sha256: 3de4fbab7a93bc52d4a383e24131b60d9e6716fa38f5195ae242e284b7d55ff6
   contracts:
     - path: config/contracts/manifest.yaml
       sha256: f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e

@@ -123,7 +123,7 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, thresholds, test_drivers]
     parallel_safe: false
     timeout_seconds: 600
-    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    parameters: {test_paths: [tests/ag05_evaluation/test_scoring.py, tests/ag05_evaluation/test_driver_guards.py]}
     required_artifacts: []
   agent.ag05-directed:
     stage: V3
