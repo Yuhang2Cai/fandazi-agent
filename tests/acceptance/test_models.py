@@ -1,13 +1,14 @@
 """验收流程 v2 领域模型和清单加载器测试。
 
 测试使用临时仓库与合成冻结文件，验证加载、摘要、边界和异常信息；
-不会读取私有配置，也不会调用 Git、数据库、模型或设备。
+只在临时目录调用只读 Git 命令，不会读取私有配置或调用数据库、模型和设备。
 """
 
 from __future__ import annotations
 
 import hashlib
 import importlib
+import subprocess
 from pathlib import Path
 from types import MappingProxyType
 
@@ -105,6 +106,105 @@ def test_rejects_frozen_file_digest_mismatch(tmp_path: Path) -> None:
 
     with pytest.raises(models.ManifestError, match="sha256"):
         models.load_task_manifest(manifest_path, schema_copy, models.load_policy(POLICY_PATH))
+
+
+def test_accepts_git_clean_checkout_bytes_after_new_eol_attribute(tmp_path: Path) -> None:
+    """已有工作树仅残留旧行尾时，应按 Git 候选检出字节核对冻结摘要。
+
+    该场景复现 `.gitattributes` 与功能提交一起快进进入旧工作树：索引已要求 LF，
+    但 Git 不会主动重写先前检出的 CRLF 文件。只要 clean filter 判定内容未被实质
+    修改，加载器就应验证索引经当前属性过滤后的候选字节，避免同一提交因工作树
+    创建时间不同而得到不同结论。
+    """
+    models = _models()
+    manifest_path = _write_manifest(tmp_path)
+    schema_copy = tmp_path / "config" / "acceptance" / "task-manifest.schema.yaml"
+    schema_copy.write_bytes(SCHEMA_PATH.read_bytes())
+    specification = tmp_path / "docs" / "spec.md"
+    attributes = tmp_path / ".gitattributes"
+
+    # 先把冻结候选固定为 LF 并写入索引，再把工作区改回语义等价的 CRLF。
+    # Git clean filter 会把两者视为同一候选，原始工作区字节则保持不同。
+    frozen_bytes = "冻结规格\n".encode("utf-8")
+    specification.write_bytes(frozen_bytes)
+    attributes.write_text("docs/spec.md text eol=lf\n", encoding="utf-8", newline="\n")
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "add", ".gitattributes", "docs/spec.md"],
+        cwd=tmp_path,
+        check=True,
+        capture_output=True,
+    )
+    specification.write_bytes("冻结规格\r\n".encode("utf-8"))
+    diff = subprocess.run(
+        ["git", "diff", "--quiet", "--no-ext-diff", "--", "docs/spec.md"],
+        cwd=tmp_path,
+        check=False,
+    )
+    assert diff.returncode == 0, "回归场景必须是 Git 判定干净但原始字节不同"
+
+    payload = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    payload["frozen_inputs"]["specifications"][0]["sha256"] = hashlib.sha256(
+        frozen_bytes
+    ).hexdigest()
+    manifest_path.write_text(
+        yaml.safe_dump(payload, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+
+    manifest = models.load_task_manifest(
+        manifest_path,
+        schema_copy,
+        models.load_policy(POLICY_PATH),
+    )
+    assert manifest.frozen_inputs["specifications"][0].sha256 == hashlib.sha256(
+        frozen_bytes
+    ).hexdigest()
+
+
+def test_rejects_substantive_change_to_tracked_frozen_file(tmp_path: Path) -> None:
+    """受跟踪冻结文件出现正文修改时必须核对工作区字节并拒绝。
+
+    该负例防止旧行尾兼容逻辑无条件读取索引，从而漏掉尚未提交的规格篡改。
+    """
+    models = _models()
+    manifest_path = _write_manifest(tmp_path)
+    schema_copy = tmp_path / "config" / "acceptance" / "task-manifest.schema.yaml"
+    schema_copy.write_bytes(SCHEMA_PATH.read_bytes())
+    specification = tmp_path / "docs" / "spec.md"
+    frozen_bytes = "冻结规格\n".encode("utf-8")
+
+    # 索引和清单共同固定原始规格，随后只修改工作区正文；Git 必须报告实质差异。
+    specification.write_bytes(frozen_bytes)
+    subprocess.run(["git", "init", "--quiet"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "add", "docs/spec.md"],
+        cwd=tmp_path,
+        check=True,
+        capture_output=True,
+    )
+    payload = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    payload["frozen_inputs"]["specifications"][0]["sha256"] = hashlib.sha256(
+        frozen_bytes
+    ).hexdigest()
+    manifest_path.write_text(
+        yaml.safe_dump(payload, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+    specification.write_text("篡改后的规格\n", encoding="utf-8", newline="\n")
+
+    difference = subprocess.run(
+        ["git", "diff", "--quiet", "--no-ext-diff", "--", "docs/spec.md"],
+        cwd=tmp_path,
+        check=False,
+    )
+    assert difference.returncode == 1, "回归场景必须包含 Git 可见的正文修改"
+    with pytest.raises(models.ManifestError, match="候选检出字节"):
+        models.load_task_manifest(
+            manifest_path,
+            schema_copy,
+            models.load_policy(POLICY_PATH),
+        )
 
 
 def test_rejects_missing_frozen_file_with_field_path(tmp_path: Path) -> None:

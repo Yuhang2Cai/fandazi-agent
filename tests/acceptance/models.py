@@ -2,12 +2,14 @@
 
 本模块位于验收驱动目录中，只描述门控自身的数据边界。加载顺序固定为：
 读取 UTF-8 文档、执行 JSON Schema 校验、规范化不可变类型、核对跨字段关系，
-最后验证冻结文件的实际字节摘要。模块不启动外部进程，也不读取密钥值。
+最后验证冻结文件的候选检出字节摘要。为消除既有工作树残留旧行尾造成的假漂移，
+加载器会执行只读 Git 查询；模块不运行验收动作，也不读取密钥值。
 """
 
 from __future__ import annotations
 
 import hashlib
+import subprocess
 from dataclasses import dataclass, field
 from enum import Enum
 from pathlib import Path
@@ -490,6 +492,73 @@ def _resolve_inside(root: Path, relative: str, field_path: str) -> Path:
     return candidate
 
 
+def _read_frozen_candidate_bytes(
+    repository_root: Path,
+    source: Path,
+    relative: str,
+    field_path: str,
+) -> bytes:
+    """读取冻结文件在当前候选中的可复现检出字节。
+
+    参数：仓库根、已验证位于仓库内的文件、正斜杠相对路径和清单字段路径。
+    返回：文件有实质工作区修改或不受 Git 跟踪时返回原始字节；Git 判定干净时
+    返回索引对象经当前属性过滤后的字节，使同一候选不受旧工作树残留行尾影响。
+    异常：文件不可读，或已确认受 Git 跟踪后无法完成只读查询时抛出
+    `ManifestError`；错误只包含字段路径和失败阶段，不回显文件内容。
+    """
+    try:
+        working_bytes = source.read_bytes()
+    except OSError as exc:
+        raise ManifestError(f"{field_path} 冻结文件不可读: {type(exc).__name__}") from exc
+
+    # 临时目录和未初始化 Git 的仓库仍支持原始字节清单。只有确认文件已进入索引，
+    # 才使用后续 Git 结果，避免把 Git 不可用误报为普通摘要漂移。
+    try:
+        tracked = subprocess.run(
+            ["git", "ls-files", "--error-unmatch", "--", relative],
+            cwd=repository_root,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return working_bytes
+    if tracked.returncode != 0:
+        return working_bytes
+
+    # `git diff` 会先应用 clean filter。返回 1 表示正文存在实质修改，此时必须核对
+    # 工作区原始字节，防止未提交的规格或计划绕过冻结；返回 0 也包含仅行尾残留。
+    try:
+        difference = subprocess.run(
+            ["git", "diff", "--quiet", "--no-ext-diff", "--", relative],
+            cwd=repository_root,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ManifestError(f"{field_path} 无法核对 Git 工作区状态") from exc
+    if difference.returncode == 1:
+        return working_bytes
+    if difference.returncode != 0:
+        raise ManifestError(f"{field_path} 无法核对 Git 工作区状态")
+
+    # 干净文件以索引对象为候选来源，再应用当前 `.gitattributes` 的检出过滤。
+    # 这正是全新 worktree 会得到的字节，也能覆盖属性与功能提交同时快进的旧工作树。
+    try:
+        filtered = subprocess.run(
+            ["git", "cat-file", "--filters", f"--path={relative}", f":{relative}"],
+            cwd=repository_root,
+            capture_output=True,
+            check=False,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ManifestError(f"{field_path} 无法读取 Git 候选检出字节") from exc
+    if filtered.returncode != 0:
+        raise ManifestError(f"{field_path} 无法读取 Git 候选检出字节")
+    return filtered.stdout
+
+
 def load_task_manifest(
     path: Path,
     schema_path: Path,
@@ -525,13 +594,20 @@ def load_task_manifest(
             source = _resolve_inside(repository_root, entry["path"], f"{field_path}.path")
             if not source.is_file():
                 raise ManifestError(f"{field_path} 冻结文件不存在: {entry['path']}")
-            actual_sha = hashlib.sha256(source.read_bytes()).hexdigest()
+            relative = entry["path"].replace("\\", "/")
+            candidate_bytes = _read_frozen_candidate_bytes(
+                repository_root,
+                source,
+                relative,
+                field_path,
+            )
+            actual_sha = hashlib.sha256(candidate_bytes).hexdigest()
             if actual_sha != entry["sha256"]:
-                raise ManifestError(f"{field_path}.sha256 与实际字节不一致")
+                raise ManifestError(f"{field_path}.sha256 与候选检出字节不一致")
             normalized_entries.append(
                 FrozenInput(
                     role=role,
-                    path=entry["path"].replace("\\", "/"),
+                    path=relative,
                     sha256=entry["sha256"],
                     denominator=entry.get("denominator"),
                 )
