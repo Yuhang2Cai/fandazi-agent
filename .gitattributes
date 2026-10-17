@@ -33,3 +33,9 @@ docs/verification/acceptance-workflow.md text eol=lf
 docs/superpowers/specs/2026-10-15-ag04-goal-recovery-design.md text eol=lf
 tests/fixtures/goal-recovery/*.yaml text eol=lf
 tests/fixtures/goal-recovery/manifest.json text eol=lf
+
+# AG05 统一场景、门槛和 Schema 按原始字节验签，所有工作树固定使用 LF。
+config/acceptance/ag05-scenario.schema.yaml text eol=lf
+config/acceptance/ag05-thresholds.yaml text eol=lf
+tests/fixtures/ag05-end-to-end/*.yaml text eol=lf
+tests/fixtures/ag05-end-to-end/*.txt text eol=lf

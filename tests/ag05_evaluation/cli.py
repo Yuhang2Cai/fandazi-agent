@@ -1,0 +1,49 @@
+"""AG05 统一验收命令行入口。
+
+当前阶段先提供不接触模型、服务和数据库的 V0 语料校验。后续任务会在同一受版本
+控制入口中增加回放、真实链路、评分和性能子命令，避免任务清单携带任意命令文本。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Sequence
+
+from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    """构造固定子命令和参数；未知参数由 argparse 直接拒绝。"""
+    parser = argparse.ArgumentParser(description="AG05 端到端验收工具")
+    commands = parser.add_subparsers(dest="command", required=True)
+    validate = commands.add_parser("validate", help="校验冻结语料和文件摘要")
+    validate.add_argument("manifest", type=Path, help="统一语料 manifest 路径")
+    return parser
+
+
+def _validate(manifest_path: Path) -> dict[str, object]:
+    """验证原始摘要、Schema、分母和切分隔离并返回稳定摘要。"""
+    bundle, manifest = load_corpus_bundle(manifest_path)
+    summary = validate_bundle(bundle, expected_counts=manifest["counts"])
+    return {
+        "version": manifest["version"],
+        "total": summary.total,
+        "split_counts": dict(summary.split_counts),
+        "status": "passed",
+    }
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """执行指定子命令并将机器可读 JSON 写到标准输出。"""
+    arguments = _build_parser().parse_args(argv)
+    if arguments.command == "validate":
+        # ensure_ascii=False 保留中文错误上下文，sort_keys 固定证据文本顺序。
+        print(json.dumps(_validate(arguments.manifest), ensure_ascii=False, sort_keys=True))
+        return 0
+    raise AssertionError(f"未处理的 AG05 子命令：{arguments.command}")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

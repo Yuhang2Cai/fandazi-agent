@@ -129,6 +129,7 @@ $defs:
       - android_logic
       - android_resources
       - performance_path
+      - ag05_evaluation
       - public_runtime
       - unknown_scope
   action_id:
@@ -163,3 +164,11 @@ $defs:
       - spring.full-regression
       - spring.isolated-build
       - android.full-regression
+      - acceptance.ag05-corpus
+      - acceptance.ag05-driver-guards
+      - agent.ag05-directed
+      - crossrepo.ag05-combination
+      - live.ag05
+      - ui.maestro.ag05
+      - quality.ag05
+      - performance.ag05

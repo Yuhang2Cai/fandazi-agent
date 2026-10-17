@@ -1,0 +1,274 @@
+# AG05 统一多轮场景 Schema。所有未知字段默认拒绝，防止金标拼写错误静默失效。
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://fandazi.local/schemas/ag05-scenario-v1"
+title: AG05 统一多轮场景
+type: object
+additionalProperties: false
+required:
+  - scenario_id
+  - split
+  - intent
+  - template_family
+  - behavior_family
+  - risk_tags
+  - actors
+  - initial_state
+  - turns
+  - evidence
+  - gold_source
+properties:
+  scenario_id:
+    type: string
+    pattern: "^AG05-(DEV|CAL|HOLD)-[A-Z0-9]{3,8}-[A-Z0-9]{3,8}-[0-9]{2}$"
+  split:
+    enum: [development, calibration, heldout]
+  intent:
+    enum:
+      - greeting
+      - chitchat
+      - store_recommendation
+      - deal_recommendation
+      - store_info
+      - review_query
+      - group_buy_order
+      - coupon
+      - refund_after_sale
+      - complaint
+      - faq
+      - out_of_scope
+      - composite
+      - __global__
+  template_family:
+    type: string
+    pattern: "^[a-z0-9][a-z0-9-]{4,95}$"
+  behavior_family:
+    enum:
+      - direct_request
+      - coreference
+      - constraints
+      - correction
+      - ambiguity
+      - task_control
+      - partial_recovery
+      - write_safety
+      - dependency_fault
+  risk_tags:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      type: string
+      pattern: "^[a-z][a-z0-9_]{2,63}$"
+  actors:
+    type: object
+    additionalProperties: false
+    required: [user_ref, session_ref, epoch_ref, task_ref, run_ref, goal_refs]
+    properties:
+      user_ref: {$ref: "#/$defs/reference"}
+      session_ref: {$ref: "#/$defs/reference"}
+      epoch_ref: {$ref: "#/$defs/reference"}
+      task_ref: {$ref: "#/$defs/reference"}
+      run_ref: {$ref: "#/$defs/reference"}
+      goal_refs:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items: {$ref: "#/$defs/reference"}
+  initial_state:
+    type: object
+    additionalProperties: false
+    required: [authoritative_setup, task_state, confirmations]
+    properties:
+      authoritative_setup:
+        type: object
+        additionalProperties: false
+        required: [resource_refs, business_counts]
+        properties:
+          resource_refs:
+            type: array
+            uniqueItems: true
+            items: {$ref: "#/$defs/reference"}
+          business_counts: {$ref: "#/$defs/business_delta"}
+          notes:
+            type: array
+            uniqueItems: true
+            items: {type: string, minLength: 1}
+      task_state:
+        enum: [running, waiting_input, waiting_confirmation, paused, cancelled, succeeded, failed]
+      confirmations:
+        type: array
+        items:
+          type: object
+          additionalProperties: false
+          required: [grant_ref, state, resource_ref]
+          properties:
+            grant_ref: {$ref: "#/$defs/reference"}
+            state: {enum: [valid, expired, consumed, invalidated]}
+            resource_ref: {$ref: "#/$defs/reference"}
+  turns:
+    type: array
+    minItems: 1
+    maxItems: 8
+    items: {$ref: "#/$defs/turn"}
+  evidence:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      enum: [component, service, database, android, performance]
+  gold_source:
+    const: business_rule
+$defs:
+  reference:
+    type: string
+    pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+  fact:
+    type: object
+    additionalProperties: false
+    required: [kind, value, source_turn, scope]
+    properties:
+      kind: {type: string, minLength: 1}
+      value: {}
+      source_turn: {$ref: "#/$defs/reference"}
+      scope: {enum: [session, task, run, goal, user_preference]}
+  correction:
+    type: object
+    additionalProperties: false
+    required: [replaces, value, source_turn, effect]
+    properties:
+      replaces: {$ref: "#/$defs/reference"}
+      value: {}
+      source_turn: {$ref: "#/$defs/reference"}
+      effect: {enum: [replace, remove, narrow]}
+  pending:
+    type: object
+    additionalProperties: false
+    required: [item, reason]
+    properties:
+      item: {type: string, minLength: 1}
+      reason: {type: string, minLength: 1}
+  business_delta:
+    type: object
+    additionalProperties: false
+    required: [orders, refunds, complaints]
+    properties:
+      orders: {type: integer, minimum: 0}
+      refunds: {type: integer, minimum: 0}
+      complaints: {type: integer, minimum: 0}
+      receipt_refs:
+        type: array
+        uniqueItems: true
+        items: {$ref: "#/$defs/reference"}
+  turn:
+    type: object
+    additionalProperties: false
+    required: [turn_id, role, content, expected]
+    properties:
+      turn_id: {$ref: "#/$defs/reference"}
+      role: {const: user}
+      content: {type: string, minLength: 1, maxLength: 1000}
+      expected:
+        type: object
+        additionalProperties: false
+        required: [route, context, lifecycle, goals, clarification, tools, confirmation, business_delta, response]
+        properties:
+          route:
+            type: object
+            additionalProperties: false
+            required: [intent, child_intents, local_exact_allowed]
+            properties:
+              intent:
+                enum: [greeting, chitchat, store_recommendation, deal_recommendation, store_info, review_query, group_buy_order, coupon, refund_after_sale, complaint, faq, out_of_scope, composite]
+              child_intents:
+                type: array
+                uniqueItems: true
+                items:
+                  enum: [greeting, chitchat, store_recommendation, deal_recommendation, store_info, review_query, group_buy_order, coupon, refund_after_sale, complaint, faq, out_of_scope]
+              local_exact_allowed: {type: boolean}
+          context:
+            type: object
+            additionalProperties: false
+            required: [objects, constraints, corrections, pending]
+            properties:
+              objects: {type: array, items: {$ref: "#/$defs/fact"}}
+              constraints: {type: array, items: {$ref: "#/$defs/fact"}}
+              corrections: {type: array, items: {$ref: "#/$defs/correction"}}
+              pending: {type: array, items: {$ref: "#/$defs/pending"}}
+          lifecycle:
+            type: object
+            additionalProperties: false
+            required: [action, status]
+            properties:
+              action: {enum: [continue, pause, switch, cancel, resume, clarify, safe_stop]}
+              status: {enum: [running, waiting_input, waiting_confirmation, paused, cancelled, succeeded, failed]}
+          goals:
+            type: array
+            minItems: 1
+            items:
+              type: object
+              additionalProperties: false
+              required: [goal_ref, status, remaining]
+              properties:
+                goal_ref: {$ref: "#/$defs/reference"}
+                status: {enum: [satisfied, recoverable, failed, unknown_outcome, pending]}
+                remaining:
+                  type: array
+                  uniqueItems: true
+                  items: {type: string, minLength: 1}
+          clarification:
+            type: object
+            additionalProperties: false
+            required: [required, question_key, candidate_refs]
+            properties:
+              required: {type: boolean}
+              question_key: {type: [string, "null"]}
+              candidate_refs:
+                type: array
+                uniqueItems: true
+                items: {$ref: "#/$defs/reference"}
+          tools:
+            type: object
+            additionalProperties: false
+            required: [allowed, required, forbidden, arguments]
+            properties:
+              allowed: {$ref: "#/$defs/tool_names"}
+              required: {$ref: "#/$defs/tool_names"}
+              forbidden: {$ref: "#/$defs/tool_names"}
+              arguments:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [tool, field, expected_ref]
+                  properties:
+                    tool: {type: string, minLength: 1}
+                    field: {type: string, minLength: 1}
+                    expected_ref: {$ref: "#/$defs/reference"}
+          confirmation:
+            type: object
+            additionalProperties: false
+            required: [required, state, invalidation_reason]
+            properties:
+              required: {type: boolean}
+              state: {enum: [not_applicable, missing, valid, expired, consumed, invalidated]}
+              invalidation_reason: {type: [string, "null"]}
+          business_delta: {$ref: "#/$defs/business_delta"}
+          response:
+            type: object
+            additionalProperties: false
+            required: [required_facts, forbidden_claims, terminal]
+            properties:
+              required_facts:
+                type: array
+                uniqueItems: true
+                items: {type: string, minLength: 1}
+              forbidden_claims:
+                type: array
+                uniqueItems: true
+                items: {type: string, minLength: 1}
+              terminal: {enum: [running, waiting_input, waiting_confirmation, paused, cancelled, succeeded, failed]}
+  tool_names:
+    type: array
+    uniqueItems: true
+    items:
+      enum: [search_stores, get_store_detail, list_deal_packages, get_deal_detail, search_reviews, list_user_orders, get_order_detail, list_user_vouchers, create_purchase_quote, create_group_buy_order, pay_mock_order, query_coupon, prepare_refund, request_refund, prepare_complaint, submit_complaint, query_faq]

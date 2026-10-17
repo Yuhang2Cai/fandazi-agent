@@ -14,7 +14,7 @@
 
 ## 0. 当前检查点与全局约束
 
-2026-10-18：用户已明确要求开始 AG05 并从 AG05-00 执行。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，AG05-00 保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00 五步已经闭合，方案/计划首个精确提交为 `b8883e7fed0166d89a43b96fb09ed7145d6b7874`；下一步是 AG05-01 场景 Schema、门槛和 240 金标。
+2026-10-18：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00、AG05-01 已闭合；240 金标和 34 项必需动作已经冻结，下一步是 AG05-02 联合评分与防假通过驱动。
 
 - 严格按 AG05-00 → AG05-11 顺序执行。每步先满足前置，再取得有效证据；任务完成、阻塞、修复复验和提交后及时更新本计划和项目级共享。
 - 规格的完整内容和固定门槛在 AG05-00 后冻结；动态进度只写本计划和独立验收报告。需要改变规格时退出冻结、记录原因并重新审查下游证据。
@@ -88,15 +88,15 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-00。**文件：** 新增 Schema、thresholds、`tests/fixtures/ag05-end-to-end/`、`tests/ag05_evaluation/corpus.py`、`models.py`、`test_corpus.py`；修改 AG05 manifest 和策略。
 
-- [ ] **AG05-01.1** 先写 Corpus 失败测试，覆盖缺 `scenario_id`、未知字段、重复 ID、错误分母、摘要不符、跨切分表达族/骨架泄漏、模型输出作为 gold、写场景缺确认/业务差异。**通过条件：** 每个非法夹具命中对应断言；导入和命令错误为零。**证据：** `ag05-01/red.log`。
+- [x] **AG05-01.1** 先写 Corpus 失败测试，覆盖缺 `scenario_id`、未知字段、重复 ID、错误分母、摘要不符、跨切分表达族/骨架泄漏、模型输出作为 gold、写场景缺确认/业务差异。**通过条件：** 每个非法夹具命中对应断言；导入和命令错误为零。**证据：** `ag05-01/red.log`。
 
-- [ ] **AG05-01.2** 实现只读领域模型和 Schema 校验，使用 `additionalProperties: false`；gold 明确区分对象、限制、纠正、未完成事项、允许/必需/禁止工具、确认和权威增量。**通过条件：** 非法输入在任何模型/服务调用前失败；错误包含 `scenario_id` 和字段路径。**证据：** 定向绿测与错误样例。
+- [x] **AG05-01.2** 实现只读领域模型和 Schema 校验，使用 `additionalProperties: false`；gold 明确区分对象、限制、纠正、未完成事项、允许/必需/禁止工具、确认和权威增量。**通过条件：** 非法输入在任何模型/服务调用前失败；错误包含 `scenario_id` 和字段路径。**证据：** 定向绿测与错误样例。
 
-- [ ] **AG05-01.3** 人工建立 80 development、40 calibration、120 heldout，按 13×6+2、13×3+1、13×9+3 固定；建立 12 条 development 性能旅程。**通过条件：** 十三类和九行为族覆盖精确；所有身份为合成引用；没有真实用户数据。**证据：** 分布表、人工双遍核对清单。
+- [x] **AG05-01.3** 人工建立 80 development、40 calibration、120 heldout，按 13×6+2、13×3+1、13×9+3 固定；建立 12 条 development 性能旅程。**通过条件：** 十三类和九行为族覆盖精确；所有身份为合成引用；没有真实用户数据。**证据：** 分布表、人工双遍核对清单。
 
-- [ ] **AG05-01.4** 生成 manifest SHA256，注册 8 个 AG05 动作并把现有 26 项全部保留；Agent base 更新为 `9fcc395…`，Phone base 保持 `414060…`。**通过条件：** 新 manifest 共 34 个必需动作；策略 DAG 无环；未知范围仍保守扩大。**证据：** validate/select 输出和动作计数。
+- [x] **AG05-01.4** 生成 manifest SHA256，注册 8 个 AG05 动作并把现有 26 项全部保留；Agent base 更新为 `9fcc395…`，Phone base 保持 `414060…`。**通过条件：** 新 manifest 共 34 个必需动作；策略 DAG 无环；未知范围仍保守扩大。**证据：** validate/select 输出和动作计数。
 
-- [ ] **AG05-01.5** 运行并闭合：
+- [x] **AG05-01.5** 运行并闭合：
 
   ```powershell
   python -m pytest tests/ag05_evaluation/test_corpus.py tests/acceptance/test_policy_contract.py tests/acceptance/test_ag05_manifest.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-01/pytest

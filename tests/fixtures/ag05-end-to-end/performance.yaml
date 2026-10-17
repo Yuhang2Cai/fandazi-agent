@@ -1,0 +1,22 @@
+version: ag05-end-to-end-r1
+scenario_ids:
+- AG05-DEV-GRE-DIR-01
+- AG05-DEV-CHA-COR-02
+- AG05-DEV-SREC-CON-03
+- AG05-DEV-DREC-FIX-04
+- AG05-DEV-SINF-AMB-05
+- AG05-DEV-REV-CTL-06
+- AG05-DEV-COU-DIR-01
+- AG05-DEV-REF-COR-02
+- AG05-DEV-COM-CON-03
+- AG05-DEV-FAQ-FIX-04
+- AG05-DEV-OOS-AMB-05
+- AG05-DEV-MIX-CTL-06
+matrix:
+  concurrency:
+  - 1
+  - 5
+  - 20
+  batches: 3
+  warmup_per_cell: 12
+  samples_per_cell: 36

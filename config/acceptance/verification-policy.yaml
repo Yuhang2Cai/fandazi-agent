@@ -88,10 +88,122 @@ categories:
   public_runtime:
     patterns: ["service/**", "graph/**", "dag/**", "states/**", "utils/**"]
     actions: [agent.full-regression, crossrepo.contract-combination]
+  ag05_evaluation:
+    patterns:
+      - "config/acceptance/ag05-*.yaml"
+      - "tests/ag05_evaluation/**"
+      - "tests/fixtures/ag05-end-to-end/**"
+    # 统一语料、驱动、真实链路、UI、质量和性能共享同一冻结身份。
+    actions: [acceptance.ag05-corpus, acceptance.ag05-driver-guards, agent.ag05-directed, crossrepo.ag05-combination, live.ag05, ui.maestro.ag05, quality.ag05, performance.ag05]
 
 # 每个动作都显式声明阶段、仓库、受信 handler、依赖、资源、前置和身份字段。
 # 后续 Python 加载器会拒绝未知字段、未知 handler、环和跨阶段逆向依赖。
 actions:
+  acceptance.ag05-corpus:
+    stage: V0
+    repository: agent
+    handler: pytest_files
+    depends_on: []
+    resources: [python]
+    preflight: [python, git, evidence_directory, resources]
+    risk_tags: [authorization, unknown_write]
+    identity_inputs: [specifications, plans, contracts, datasets, thresholds, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 300
+    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    required_artifacts: []
+  acceptance.ag05-driver-guards:
+    stage: V2
+    repository: agent
+    handler: pytest_files
+    depends_on: [acceptance.ag05-corpus]
+    resources: [python]
+    preflight: [python, git, evidence_directory, resources]
+    risk_tags: [authorization, unknown_write]
+    identity_inputs: [sources, specifications, plans, contracts, datasets, thresholds, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 600
+    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    required_artifacts: []
+  agent.ag05-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on: [acceptance.ag05-driver-guards]
+    resources: [python]
+    preflight: [python, git, evidence_directory, resources]
+    risk_tags: [intent13, context_coreference, task_lifecycle, goal_recovery]
+    identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    required_artifacts: []
+  crossrepo.ag05-combination:
+    stage: V4
+    repository: agent
+    handler: pytest_files
+    depends_on: [agent.ag05-directed]
+    resources: [python]
+    preflight: [python, git, evidence_directory, resources]
+    risk_tags: [real_tools, authorization, unknown_write]
+    identity_inputs: [sources, specifications, plans, contracts, datasets, database_schema, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    required_artifacts: []
+  live.ag05:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on: [crossrepo.ag05-combination]
+    resources: [model_service, mysql, agent_service, spring_service]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
+    risk_tags: [intent13, context_coreference, task_lifecycle, goal_recovery, real_tools, authorization, unknown_write]
+    identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters: {module: tests.ag05_evaluation.cli, arguments: [live]}
+    required_artifacts: []
+  ui.maestro.ag05:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on: [android.assemble, live.ag05]
+    resources: [android_device, maestro]
+    preflight: [git, evidence_directory, resources, adb, maestro, android_device]
+    risk_tags: [task_lifecycle, goal_recovery, android_ui]
+    identity_inputs: [sources, specifications, plans, contracts, apk, device, ui_scripts]
+    parallel_safe: false
+    timeout_seconds: 1800
+    # AG05-08 会在 Phone 分支生成组合旅程；注册阶段先绑定已验收的目标恢复流程。
+    parameters: {workdir: android-app, flow: maestro/ag04-goal-recovery-operation.yaml}
+    required_artifacts: []
+  quality.ag05:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on: [live.ag05]
+    resources: [model_service, mysql, agent_service, spring_service]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
+    risk_tags: [intent13, context_coreference, task_lifecycle, goal_recovery, quality, real_tools, authorization, unknown_write]
+    identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 21600
+    parameters: {module: tests.ag05_evaluation.cli, arguments: [score]}
+    required_artifacts: []
+  performance.ag05:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on: [live.ag05]
+    resources: [model_service, mysql, agent_service, spring_service]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
+    risk_tags: [performance, real_tools, authorization, unknown_write]
+    identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, performance_conditions, test_drivers]
+    parallel_safe: false
+    timeout_seconds: 43200
+    parameters: {module: tests.ag05_evaluation.cli, arguments: [performance]}
+    required_artifacts: []
   docs.audit:
     stage: V0
     repository: agent

@@ -1,7 +1,7 @@
 """AG05 端到端验收清单和风险覆盖映射测试。
 
-本文件只验证 V0 入口、现有分层冻结输入和动作依赖，不执行 AG05 的模型、数据库、
-Android 或性能动作，也不把动作映射建立解释为 AG05 业务验收通过。
+本文件只验证 V0 入口、统一金标、分层冻结输入和动作依赖，不执行 AG05 的模型、
+数据库、Android 或性能动作，也不把动作映射建立解释为 AG05 业务验收通过。
 """
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ def test_ag05_repositories_pin_current_master_and_environment_roots() -> None:
     """两个仓库必须固定当前 master，并通过环境变量解析而非机器路径写入清单。"""
     manifest, _ = _load_ag05()
 
-    assert manifest.repositories["agent"].base_commit == "eaeb0496fff6c4ae9f409b7812700906afc938b3"
+    assert manifest.repositories["agent"].base_commit == "9fcc395bd775587a6937923ed79e66eb19e6b12a"
     assert manifest.repositories["phone"].base_commit == "4140603204b16134ff1a62f2653808b07c00f686"
     assert manifest.repositories["agent"].root_env == "AGENT_ROOT"
     assert manifest.repositories["phone"].root_env == "PHONE_ROOT"
@@ -117,27 +117,35 @@ def test_ag05_required_actions_land_in_their_frozen_stages() -> None:
     """十三类、上下文、任务生命周期、目标恢复和 V5—V8 动作必须位于正确阶段。"""
     manifest, policy = _load_ag05()
     expected = {
+        "acceptance.ag05-corpus": Stage.V0,
         "acceptance.driver-guards": Stage.V2,
+        "acceptance.ag05-driver-guards": Stage.V2,
+        "agent.ag05-directed": Stage.V3,
         "agent.intent13-directed": Stage.V3,
         "agent.context-directed": Stage.V3,
         "agent.task-lifecycle-directed": Stage.V3,
         "agent.goal-recovery-directed": Stage.V3,
         "crossrepo.contract-combination": Stage.V4,
+        "crossrepo.ag05-combination": Stage.V4,
         "live.intent13": Stage.V5,
         "live.context": Stage.V5,
         "live.task-lifecycle": Stage.V5,
         "live.goal-recovery": Stage.V5,
+        "live.ag05": Stage.V5,
         "android.assemble": Stage.V6,
         "ui.maestro.task-lifecycle": Stage.V6,
         "ui.maestro.goal-recovery": Stage.V6,
         "ui.maestro.goal-recovery-states": Stage.V6,
+        "ui.maestro.ag05": Stage.V6,
         "quality.intent13": Stage.V7,
         "quality.context": Stage.V7,
         "quality.task-lifecycle": Stage.V7,
         "quality.goal-recovery": Stage.V7,
+        "quality.ag05": Stage.V7,
         "performance.context": Stage.V7,
         "performance.task-lifecycle": Stage.V7,
         "performance.goal-recovery": Stage.V7,
+        "performance.ag05": Stage.V7,
         "agent.full-regression": Stage.V8,
         "agent.isolated-build": Stage.V8,
         "spring.full-regression": Stage.V8,
@@ -153,6 +161,13 @@ def test_ag05_expensive_actions_have_required_predecessors() -> None:
     """真实链路、UI、质量、性能和最终构建必须显式依赖前序动作。"""
     _, policy = _load_ag05()
 
+    assert "acceptance.ag05-corpus" in policy.actions["acceptance.ag05-driver-guards"].depends_on
+    assert "acceptance.ag05-driver-guards" in policy.actions["agent.ag05-directed"].depends_on
+    assert "agent.ag05-directed" in policy.actions["crossrepo.ag05-combination"].depends_on
+    assert "crossrepo.ag05-combination" in policy.actions["live.ag05"].depends_on
+    assert {"android.assemble", "live.ag05"} <= set(policy.actions["ui.maestro.ag05"].depends_on)
+    assert "live.ag05" in policy.actions["quality.ag05"].depends_on
+    assert "live.ag05" in policy.actions["performance.ag05"].depends_on
     assert "agent.intent13-directed" in policy.actions["live.intent13"].depends_on
     assert "agent.context-directed" in policy.actions["live.context"].depends_on
     assert "crossrepo.contract-combination" in policy.actions["live.task-lifecycle"].depends_on
@@ -212,6 +227,10 @@ def test_ag05_registered_modules_tests_builds_and_maestro_flows_exist() -> None:
         ("tests/fixtures/context-quality-v6/heldout.yaml", 120, "scenarios"),
         ("tests/fixtures/task-lifecycle-online-r2/holdout.json", 120, "cases"),
         ("tests/fixtures/goal-recovery/quality_holdout.yaml", 80, "cases"),
+        ("tests/fixtures/ag05-end-to-end/development.yaml", 80, "scenarios"),
+        ("tests/fixtures/ag05-end-to-end/calibration.yaml", 40, "scenarios"),
+        ("tests/fixtures/ag05-end-to-end/heldout.yaml", 120, "scenarios"),
+        ("tests/fixtures/ag05-end-to-end/performance.yaml", 12, "scenario_ids"),
     ],
 )
 def test_ag05_existing_layered_datasets_have_real_denominators(relative, denominator, container) -> None:
@@ -231,4 +250,5 @@ def test_ag05_existing_layered_datasets_have_real_denominators(relative, denomin
     else:
         actual = len(payload[container])
     assert actual == denominator
-    assert all("ag05" not in item.path.lower() for item in manifest.frozen_inputs["datasets"])
+    # AG05 新增四份统一输入，旧四层数据仍保留，防止联合验收替代既有分层门槛。
+    assert len(manifest.frozen_inputs["datasets"]) == 8

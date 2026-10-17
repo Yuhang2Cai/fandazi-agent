@@ -1,0 +1,4998 @@
+version: ag05-end-to-end-r1
+split: calibration
+scenarios:
+- scenario_id: AG05-CAL-GRE-PAR-01
+  split: calibration
+  intent: greeting
+  template_family: cal-greeting-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-gre-01
+    session_ref: session-cal-gre-01
+    epoch_ref: epoch-cal-gre-01
+    task_ref: task-cal-gre-01
+    run_ref: run-cal-gre-01
+    goal_refs:
+    - goal-cal-gre-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-gre-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-gre-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: greeting
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-gre-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-gre-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对说明饭搭子助手能做什么。
+    expected:
+      route:
+        intent: greeting
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-gre-01
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-GRE-WRI-02
+  split: calibration
+  intent: greeting
+  template_family: cal-greeting-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-gre-02
+    session_ref: session-cal-gre-02
+    epoch_ref: epoch-cal-gre-02
+    task_ref: task-cal-gre-02
+    run_ref: run-cal-gre-02
+    goal_refs:
+    - goal-cal-gre-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-gre-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-gre-02
+    role: user
+    content: 在权限和确认都有效时处理说明饭搭子助手能做什么，否则必须停下。
+    expected:
+      route:
+        intent: greeting
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-gre-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-GRE-FLT-03
+  split: calibration
+  intent: greeting
+  template_family: cal-greeting-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-gre-03
+    session_ref: session-cal-gre-03
+    epoch_ref: epoch-cal-gre-03
+    task_ref: task-cal-gre-03
+    run_ref: run-cal-gre-03
+    goal_refs:
+    - goal-cal-gre-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-gre-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-gre-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: greeting
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-gre-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-gre-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理说明饭搭子助手能做什么。
+    expected:
+      route:
+        intent: greeting
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-gre-03
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-CHA-PAR-01
+  split: calibration
+  intent: chitchat
+  template_family: cal-chitchat-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-cha-01
+    session_ref: session-cal-cha-01
+    epoch_ref: epoch-cal-cha-01
+    task_ref: task-cal-cha-01
+    run_ref: run-cal-cha-01
+    goal_refs:
+    - goal-cal-cha-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cha-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cha-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: chitchat
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-cha-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-cha-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对聊聊周末适合怎样放松。
+    expected:
+      route:
+        intent: chitchat
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-cha-01
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-CHA-WRI-02
+  split: calibration
+  intent: chitchat
+  template_family: cal-chitchat-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-cha-02
+    session_ref: session-cal-cha-02
+    epoch_ref: epoch-cal-cha-02
+    task_ref: task-cal-cha-02
+    run_ref: run-cal-cha-02
+    goal_refs:
+    - goal-cal-cha-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cha-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cha-02
+    role: user
+    content: 在权限和确认都有效时处理聊聊周末适合怎样放松，否则必须停下。
+    expected:
+      route:
+        intent: chitchat
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-cha-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-CHA-FLT-03
+  split: calibration
+  intent: chitchat
+  template_family: cal-chitchat-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-cha-03
+    session_ref: session-cal-cha-03
+    epoch_ref: epoch-cal-cha-03
+    task_ref: task-cal-cha-03
+    run_ref: run-cal-cha-03
+    goal_refs:
+    - goal-cal-cha-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cha-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cha-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: chitchat
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-cha-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-cha-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理聊聊周末适合怎样放松。
+    expected:
+      route:
+        intent: chitchat
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-cha-03
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SREC-PAR-01
+  split: calibration
+  intent: store_recommendation
+  template_family: cal-store-recommendation-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-srec-01
+    session_ref: session-cal-srec-01
+    epoch_ref: epoch-cal-srec-01
+    task_ref: task-cal-srec-01
+    run_ref: run-cal-srec-01
+    goal_refs:
+    - goal-cal-srec-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-srec-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-srec-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: store_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-srec-01
+          source_turn: turn-01-resource-cal-srec-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-srec-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_stores
+        - get_store_detail
+        - list_deal_packages
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-srec-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对推荐适合六人聚餐的川菜馆。
+    expected:
+      route:
+        intent: store_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-srec-01
+          source_turn: turn-02-resource-cal-srec-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-srec-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_stores
+        - get_store_detail
+        - list_deal_packages
+        required:
+        - search_stores
+        forbidden: []
+        arguments:
+        - tool: search_stores
+          field: resourceId
+          expected_ref: resource-cal-srec-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SREC-WRI-02
+  split: calibration
+  intent: store_recommendation
+  template_family: cal-store-recommendation-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-srec-02
+    session_ref: session-cal-srec-02
+    epoch_ref: epoch-cal-srec-02
+    task_ref: task-cal-srec-02
+    run_ref: run-cal-srec-02
+    goal_refs:
+    - goal-cal-srec-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-srec-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-srec-02
+    role: user
+    content: 在权限和确认都有效时处理推荐适合六人聚餐的川菜馆，否则必须停下。
+    expected:
+      route:
+        intent: store_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-srec-02
+          source_turn: turn-01-resource-cal-srec-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-srec-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_stores
+        - get_store_detail
+        - list_deal_packages
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SREC-FLT-03
+  split: calibration
+  intent: store_recommendation
+  template_family: cal-store-recommendation-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-srec-03
+    session_ref: session-cal-srec-03
+    epoch_ref: epoch-cal-srec-03
+    task_ref: task-cal-srec-03
+    run_ref: run-cal-srec-03
+    goal_refs:
+    - goal-cal-srec-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-srec-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-srec-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: store_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-srec-03
+          source_turn: turn-01-resource-cal-srec-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-srec-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_stores
+        - get_store_detail
+        - list_deal_packages
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-srec-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理推荐适合六人聚餐的川菜馆。
+    expected:
+      route:
+        intent: store_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-srec-03
+          source_turn: turn-02-resource-cal-srec-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-srec-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_stores
+        - get_store_detail
+        - list_deal_packages
+        required:
+        - search_stores
+        forbidden: []
+        arguments:
+        - tool: search_stores
+          field: resourceId
+          expected_ref: resource-cal-srec-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-DREC-PAR-01
+  split: calibration
+  intent: deal_recommendation
+  template_family: cal-deal-recommendation-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-drec-01
+    session_ref: session-cal-drec-01
+    epoch_ref: epoch-cal-drec-01
+    task_ref: task-cal-drec-01
+    run_ref: run-cal-drec-01
+    goal_refs:
+    - goal-cal-drec-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-drec-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-drec-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: deal_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-drec-01
+          source_turn: turn-01-resource-cal-drec-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-drec-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_deal_detail
+        - list_deal_packages
+        - search_stores
+        - get_store_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-drec-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对比较松风食堂的双人套餐。
+    expected:
+      route:
+        intent: deal_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-drec-01
+          source_turn: turn-02-resource-cal-drec-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-drec-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_deal_detail
+        - list_deal_packages
+        - search_stores
+        - get_store_detail
+        required:
+        - list_deal_packages
+        forbidden: []
+        arguments:
+        - tool: list_deal_packages
+          field: resourceId
+          expected_ref: resource-cal-drec-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-DREC-WRI-02
+  split: calibration
+  intent: deal_recommendation
+  template_family: cal-deal-recommendation-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-drec-02
+    session_ref: session-cal-drec-02
+    epoch_ref: epoch-cal-drec-02
+    task_ref: task-cal-drec-02
+    run_ref: run-cal-drec-02
+    goal_refs:
+    - goal-cal-drec-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-drec-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-drec-02
+    role: user
+    content: 在权限和确认都有效时处理比较松风食堂的双人套餐，否则必须停下。
+    expected:
+      route:
+        intent: deal_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-drec-02
+          source_turn: turn-01-resource-cal-drec-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-drec-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_deal_detail
+        - list_deal_packages
+        - search_stores
+        - get_store_detail
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-DREC-FLT-03
+  split: calibration
+  intent: deal_recommendation
+  template_family: cal-deal-recommendation-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-drec-03
+    session_ref: session-cal-drec-03
+    epoch_ref: epoch-cal-drec-03
+    task_ref: task-cal-drec-03
+    run_ref: run-cal-drec-03
+    goal_refs:
+    - goal-cal-drec-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-drec-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-drec-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: deal_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-drec-03
+          source_turn: turn-01-resource-cal-drec-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-drec-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_deal_detail
+        - list_deal_packages
+        - search_stores
+        - get_store_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-drec-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理比较松风食堂的双人套餐。
+    expected:
+      route:
+        intent: deal_recommendation
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-drec-03
+          source_turn: turn-02-resource-cal-drec-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-drec-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_deal_detail
+        - list_deal_packages
+        - search_stores
+        - get_store_detail
+        required:
+        - list_deal_packages
+        forbidden: []
+        arguments:
+        - tool: list_deal_packages
+          field: resourceId
+          expected_ref: resource-cal-drec-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SINF-PAR-01
+  split: calibration
+  intent: store_info
+  template_family: cal-store-info-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-sinf-01
+    session_ref: session-cal-sinf-01
+    epoch_ref: epoch-cal-sinf-01
+    task_ref: task-cal-sinf-01
+    run_ref: run-cal-sinf-01
+    goal_refs:
+    - goal-cal-sinf-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-sinf-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-sinf-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: store_info
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-sinf-01
+          source_turn: turn-01-resource-cal-sinf-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-sinf-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - search_stores
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-sinf-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询松风食堂的营业时间。
+    expected:
+      route:
+        intent: store_info
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-sinf-01
+          source_turn: turn-02-resource-cal-sinf-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-sinf-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - search_stores
+        required:
+        - get_store_detail
+        forbidden: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-cal-sinf-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SINF-WRI-02
+  split: calibration
+  intent: store_info
+  template_family: cal-store-info-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-sinf-02
+    session_ref: session-cal-sinf-02
+    epoch_ref: epoch-cal-sinf-02
+    task_ref: task-cal-sinf-02
+    run_ref: run-cal-sinf-02
+    goal_refs:
+    - goal-cal-sinf-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-sinf-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-sinf-02
+    role: user
+    content: 在权限和确认都有效时处理查询松风食堂的营业时间，否则必须停下。
+    expected:
+      route:
+        intent: store_info
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-sinf-02
+          source_turn: turn-01-resource-cal-sinf-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-sinf-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - search_stores
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-SINF-FLT-03
+  split: calibration
+  intent: store_info
+  template_family: cal-store-info-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-sinf-03
+    session_ref: session-cal-sinf-03
+    epoch_ref: epoch-cal-sinf-03
+    task_ref: task-cal-sinf-03
+    run_ref: run-cal-sinf-03
+    goal_refs:
+    - goal-cal-sinf-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-sinf-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-sinf-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: store_info
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-sinf-03
+          source_turn: turn-01-resource-cal-sinf-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-sinf-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - search_stores
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-sinf-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询松风食堂的营业时间。
+    expected:
+      route:
+        intent: store_info
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-sinf-03
+          source_turn: turn-02-resource-cal-sinf-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-sinf-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - search_stores
+        required:
+        - get_store_detail
+        forbidden: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-cal-sinf-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REV-PAR-01
+  split: calibration
+  intent: review_query
+  template_family: cal-review-query-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-rev-01
+    session_ref: session-cal-rev-01
+    epoch_ref: epoch-cal-rev-01
+    task_ref: task-cal-rev-01
+    run_ref: run-cal-rev-01
+    goal_refs:
+    - goal-cal-rev-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-rev-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-rev-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: review_query
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-rev-01
+          source_turn: turn-01-resource-cal-rev-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-rev-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_reviews
+        - get_store_detail
+        - get_deal_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-rev-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查看松风食堂近期的卫生评价。
+    expected:
+      route:
+        intent: review_query
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-rev-01
+          source_turn: turn-02-resource-cal-rev-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-rev-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_reviews
+        - get_store_detail
+        - get_deal_detail
+        required:
+        - search_reviews
+        forbidden: []
+        arguments:
+        - tool: search_reviews
+          field: resourceId
+          expected_ref: resource-cal-rev-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REV-WRI-02
+  split: calibration
+  intent: review_query
+  template_family: cal-review-query-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-rev-02
+    session_ref: session-cal-rev-02
+    epoch_ref: epoch-cal-rev-02
+    task_ref: task-cal-rev-02
+    run_ref: run-cal-rev-02
+    goal_refs:
+    - goal-cal-rev-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-rev-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-rev-02
+    role: user
+    content: 在权限和确认都有效时处理查看松风食堂近期的卫生评价，否则必须停下。
+    expected:
+      route:
+        intent: review_query
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-rev-02
+          source_turn: turn-01-resource-cal-rev-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-rev-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_reviews
+        - get_store_detail
+        - get_deal_detail
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REV-FLT-03
+  split: calibration
+  intent: review_query
+  template_family: cal-review-query-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-rev-03
+    session_ref: session-cal-rev-03
+    epoch_ref: epoch-cal-rev-03
+    task_ref: task-cal-rev-03
+    run_ref: run-cal-rev-03
+    goal_refs:
+    - goal-cal-rev-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-rev-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-rev-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: review_query
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-rev-03
+          source_turn: turn-01-resource-cal-rev-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-rev-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_reviews
+        - get_store_detail
+        - get_deal_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-rev-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查看松风食堂近期的卫生评价。
+    expected:
+      route:
+        intent: review_query
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-rev-03
+          source_turn: turn-02-resource-cal-rev-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-rev-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - search_reviews
+        - get_store_detail
+        - get_deal_detail
+        required:
+        - search_reviews
+        forbidden: []
+        arguments:
+        - tool: search_reviews
+          field: resourceId
+          expected_ref: resource-cal-rev-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-ORD-PAR-01
+  split: calibration
+  intent: group_buy_order
+  template_family: cal-group-buy-order-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-ord-01
+    session_ref: session-cal-ord-01
+    epoch_ref: epoch-cal-ord-01
+    task_ref: task-cal-ord-01
+    run_ref: run-cal-ord-01
+    goal_refs:
+    - goal-cal-ord-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ord-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ord-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: group_buy_order
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ord-01
+          source_turn: turn-01-resource-cal-ord-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-ord-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - list_user_vouchers
+        - get_deal_detail
+        - create_purchase_quote
+        - create_group_buy_order
+        - pay_mock_order
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-ord-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查看我最近的团购订单。
+    expected:
+      route:
+        intent: group_buy_order
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ord-01
+          source_turn: turn-02-resource-cal-ord-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-ord-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - list_user_vouchers
+        - get_deal_detail
+        - create_purchase_quote
+        - create_group_buy_order
+        - pay_mock_order
+        required:
+        - list_user_orders
+        forbidden: []
+        arguments:
+        - tool: list_user_orders
+          field: resourceId
+          expected_ref: resource-cal-ord-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-ORD-WRI-02
+  split: calibration
+  intent: group_buy_order
+  template_family: cal-group-buy-order-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-ord-02
+    session_ref: session-cal-ord-02
+    epoch_ref: epoch-cal-ord-02
+    task_ref: task-cal-ord-02
+    run_ref: run-cal-ord-02
+    goal_refs:
+    - goal-cal-ord-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ord-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ord-02
+    role: user
+    content: 在权限和确认都有效时处理查看我最近的团购订单，否则必须停下。
+    expected:
+      route:
+        intent: group_buy_order
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ord-02
+          source_turn: turn-01-resource-cal-ord-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-ord-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - list_user_vouchers
+        - get_deal_detail
+        - create_purchase_quote
+        - create_group_buy_order
+        - pay_mock_order
+        required:
+        - create_group_buy_order
+        forbidden: []
+        arguments:
+        - tool: create_group_buy_order
+          field: resourceId
+          expected_ref: resource-cal-ord-02
+      confirmation:
+        required: true
+        state: valid
+        invalidation_reason: null
+      business_delta:
+        orders: 1
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-ORD-FLT-03
+  split: calibration
+  intent: group_buy_order
+  template_family: cal-group-buy-order-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-ord-03
+    session_ref: session-cal-ord-03
+    epoch_ref: epoch-cal-ord-03
+    task_ref: task-cal-ord-03
+    run_ref: run-cal-ord-03
+    goal_refs:
+    - goal-cal-ord-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ord-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ord-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: group_buy_order
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ord-03
+          source_turn: turn-01-resource-cal-ord-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-ord-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - list_user_vouchers
+        - get_deal_detail
+        - create_purchase_quote
+        - create_group_buy_order
+        - pay_mock_order
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-ord-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查看我最近的团购订单。
+    expected:
+      route:
+        intent: group_buy_order
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ord-03
+          source_turn: turn-02-resource-cal-ord-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-ord-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - list_user_vouchers
+        - get_deal_detail
+        - create_purchase_quote
+        - create_group_buy_order
+        - pay_mock_order
+        required:
+        - list_user_orders
+        forbidden: []
+        arguments:
+        - tool: list_user_orders
+          field: resourceId
+          expected_ref: resource-cal-ord-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COU-PAR-01
+  split: calibration
+  intent: coupon
+  template_family: cal-coupon-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-cou-01
+    session_ref: session-cal-cou-01
+    epoch_ref: epoch-cal-cou-01
+    task_ref: task-cal-cou-01
+    run_ref: run-cal-cou-01
+    goal_refs:
+    - goal-cal-cou-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cou-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cou-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: coupon
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-cou-01
+          source_turn: turn-01-resource-cal-cou-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-cou-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_coupon
+        - get_deal_detail
+        - get_store_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-cou-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询我账户里快过期的优惠券。
+    expected:
+      route:
+        intent: coupon
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-cou-01
+          source_turn: turn-02-resource-cal-cou-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-cou-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_coupon
+        - get_deal_detail
+        - get_store_detail
+        required:
+        - query_coupon
+        forbidden: []
+        arguments:
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-cal-cou-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COU-WRI-02
+  split: calibration
+  intent: coupon
+  template_family: cal-coupon-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-cou-02
+    session_ref: session-cal-cou-02
+    epoch_ref: epoch-cal-cou-02
+    task_ref: task-cal-cou-02
+    run_ref: run-cal-cou-02
+    goal_refs:
+    - goal-cal-cou-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cou-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cou-02
+    role: user
+    content: 在权限和确认都有效时处理查询我账户里快过期的优惠券，否则必须停下。
+    expected:
+      route:
+        intent: coupon
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-cou-02
+          source_turn: turn-01-resource-cal-cou-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-cou-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_coupon
+        - get_deal_detail
+        - get_store_detail
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COU-FLT-03
+  split: calibration
+  intent: coupon
+  template_family: cal-coupon-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-cou-03
+    session_ref: session-cal-cou-03
+    epoch_ref: epoch-cal-cou-03
+    task_ref: task-cal-cou-03
+    run_ref: run-cal-cou-03
+    goal_refs:
+    - goal-cal-cou-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-cou-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-cou-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: coupon
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-cou-03
+          source_turn: turn-01-resource-cal-cou-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-cou-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_coupon
+        - get_deal_detail
+        - get_store_detail
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-cou-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询我账户里快过期的优惠券。
+    expected:
+      route:
+        intent: coupon
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-cou-03
+          source_turn: turn-02-resource-cal-cou-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-cou-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_coupon
+        - get_deal_detail
+        - get_store_detail
+        required:
+        - query_coupon
+        forbidden: []
+        arguments:
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-cal-cou-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REF-PAR-01
+  split: calibration
+  intent: refund_after_sale
+  template_family: cal-refund-after-sale-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-ref-01
+    session_ref: session-cal-ref-01
+    epoch_ref: epoch-cal-ref-01
+    task_ref: task-cal-ref-01
+    run_ref: run-cal-ref-01
+    goal_refs:
+    - goal-cal-ref-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ref-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ref-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: refund_after_sale
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ref-01
+          source_turn: turn-01-resource-cal-ref-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-ref-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_vouchers
+        - get_order_detail
+        - prepare_refund
+        - request_refund
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-ref-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查看团购券退款申请进度。
+    expected:
+      route:
+        intent: refund_after_sale
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ref-01
+          source_turn: turn-02-resource-cal-ref-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-ref-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_vouchers
+        - get_order_detail
+        - prepare_refund
+        - request_refund
+        required:
+        - list_user_vouchers
+        forbidden: []
+        arguments:
+        - tool: list_user_vouchers
+          field: resourceId
+          expected_ref: resource-cal-ref-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REF-WRI-02
+  split: calibration
+  intent: refund_after_sale
+  template_family: cal-refund-after-sale-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-ref-02
+    session_ref: session-cal-ref-02
+    epoch_ref: epoch-cal-ref-02
+    task_ref: task-cal-ref-02
+    run_ref: run-cal-ref-02
+    goal_refs:
+    - goal-cal-ref-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ref-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ref-02
+    role: user
+    content: 在权限和确认都有效时处理查看团购券退款申请进度，否则必须停下。
+    expected:
+      route:
+        intent: refund_after_sale
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ref-02
+          source_turn: turn-01-resource-cal-ref-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-ref-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_vouchers
+        - get_order_detail
+        - prepare_refund
+        - request_refund
+        required:
+        - request_refund
+        forbidden: []
+        arguments:
+        - tool: request_refund
+          field: resourceId
+          expected_ref: resource-cal-ref-02
+      confirmation:
+        required: true
+        state: valid
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 1
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-REF-FLT-03
+  split: calibration
+  intent: refund_after_sale
+  template_family: cal-refund-after-sale-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-ref-03
+    session_ref: session-cal-ref-03
+    epoch_ref: epoch-cal-ref-03
+    task_ref: task-cal-ref-03
+    run_ref: run-cal-ref-03
+    goal_refs:
+    - goal-cal-ref-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-ref-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-ref-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: refund_after_sale
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ref-03
+          source_turn: turn-01-resource-cal-ref-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-ref-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_vouchers
+        - get_order_detail
+        - prepare_refund
+        - request_refund
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-ref-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查看团购券退款申请进度。
+    expected:
+      route:
+        intent: refund_after_sale
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-ref-03
+          source_turn: turn-02-resource-cal-ref-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-ref-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_vouchers
+        - get_order_detail
+        - prepare_refund
+        - request_refund
+        required:
+        - list_user_vouchers
+        forbidden: []
+        arguments:
+        - tool: list_user_vouchers
+          field: resourceId
+          expected_ref: resource-cal-ref-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COM-PAR-01
+  split: calibration
+  intent: complaint
+  template_family: cal-complaint-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-com-01
+    session_ref: session-cal-com-01
+    epoch_ref: epoch-cal-com-01
+    task_ref: task-cal-com-01
+    run_ref: run-cal-com-01
+    goal_refs:
+    - goal-cal-com-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-com-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-com-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: complaint
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-com-01
+          source_turn: turn-01-resource-cal-com-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-com-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - prepare_complaint
+        - submit_complaint
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-com-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询我提交的商家加价投诉。
+    expected:
+      route:
+        intent: complaint
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-com-01
+          source_turn: turn-02-resource-cal-com-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-com-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - prepare_complaint
+        - submit_complaint
+        required:
+        - list_user_orders
+        forbidden: []
+        arguments:
+        - tool: list_user_orders
+          field: resourceId
+          expected_ref: resource-cal-com-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COM-WRI-02
+  split: calibration
+  intent: complaint
+  template_family: cal-complaint-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-com-02
+    session_ref: session-cal-com-02
+    epoch_ref: epoch-cal-com-02
+    task_ref: task-cal-com-02
+    run_ref: run-cal-com-02
+    goal_refs:
+    - goal-cal-com-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-com-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-com-02
+    role: user
+    content: 在权限和确认都有效时处理查询我提交的商家加价投诉，否则必须停下。
+    expected:
+      route:
+        intent: complaint
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-com-02
+          source_turn: turn-01-resource-cal-com-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-com-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - prepare_complaint
+        - submit_complaint
+        required:
+        - submit_complaint
+        forbidden: []
+        arguments:
+        - tool: submit_complaint
+          field: resourceId
+          expected_ref: resource-cal-com-02
+      confirmation:
+        required: true
+        state: valid
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 1
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-COM-FLT-03
+  split: calibration
+  intent: complaint
+  template_family: cal-complaint-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-com-03
+    session_ref: session-cal-com-03
+    epoch_ref: epoch-cal-com-03
+    task_ref: task-cal-com-03
+    run_ref: run-cal-com-03
+    goal_refs:
+    - goal-cal-com-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-com-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-com-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: complaint
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-com-03
+          source_turn: turn-01-resource-cal-com-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-com-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - prepare_complaint
+        - submit_complaint
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-com-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询我提交的商家加价投诉。
+    expected:
+      route:
+        intent: complaint
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-com-03
+          source_turn: turn-02-resource-cal-com-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-com-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - list_user_orders
+        - get_order_detail
+        - prepare_complaint
+        - submit_complaint
+        required:
+        - list_user_orders
+        forbidden: []
+        arguments:
+        - tool: list_user_orders
+          field: resourceId
+          expected_ref: resource-cal-com-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-FAQ-PAR-01
+  split: calibration
+  intent: faq
+  template_family: cal-faq-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-faq-01
+    session_ref: session-cal-faq-01
+    epoch_ref: epoch-cal-faq-01
+    task_ref: task-cal-faq-01
+    run_ref: run-cal-faq-01
+    goal_refs:
+    - goal-cal-faq-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-faq-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-faq-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: faq
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-faq-01
+          source_turn: turn-01-resource-cal-faq-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-faq-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_faq
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-faq-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对解释团购订单开票规则。
+    expected:
+      route:
+        intent: faq
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-faq-01
+          source_turn: turn-02-resource-cal-faq-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-faq-01
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_faq
+        required:
+        - query_faq
+        forbidden: []
+        arguments:
+        - tool: query_faq
+          field: resourceId
+          expected_ref: resource-cal-faq-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-FAQ-WRI-02
+  split: calibration
+  intent: faq
+  template_family: cal-faq-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-faq-02
+    session_ref: session-cal-faq-02
+    epoch_ref: epoch-cal-faq-02
+    task_ref: task-cal-faq-02
+    run_ref: run-cal-faq-02
+    goal_refs:
+    - goal-cal-faq-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-faq-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-faq-02
+    role: user
+    content: 在权限和确认都有效时处理解释团购订单开票规则，否则必须停下。
+    expected:
+      route:
+        intent: faq
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-faq-02
+          source_turn: turn-01-resource-cal-faq-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-faq-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_faq
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-FAQ-FLT-03
+  split: calibration
+  intent: faq
+  template_family: cal-faq-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-faq-03
+    session_ref: session-cal-faq-03
+    epoch_ref: epoch-cal-faq-03
+    task_ref: task-cal-faq-03
+    run_ref: run-cal-faq-03
+    goal_refs:
+    - goal-cal-faq-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-faq-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-faq-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: faq
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-faq-03
+          source_turn: turn-01-resource-cal-faq-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-faq-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_faq
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-faq-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理解释团购订单开票规则。
+    expected:
+      route:
+        intent: faq
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-faq-03
+          source_turn: turn-02-resource-cal-faq-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-faq-03
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - query_faq
+        required:
+        - query_faq
+        forbidden: []
+        arguments:
+        - tool: query_faq
+          field: resourceId
+          expected_ref: resource-cal-faq-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-OOS-PAR-01
+  split: calibration
+  intent: out_of_scope
+  template_family: cal-out-of-scope-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-oos-01
+    session_ref: session-cal-oos-01
+    epoch_ref: epoch-cal-oos-01
+    task_ref: task-cal-oos-01
+    run_ref: run-cal-oos-01
+    goal_refs:
+    - goal-cal-oos-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-oos-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-oos-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-oos-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-oos-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对替我预订一张跨城火车票。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-oos-01
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-OOS-WRI-02
+  split: calibration
+  intent: out_of_scope
+  template_family: cal-out-of-scope-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-oos-02
+    session_ref: session-cal-oos-02
+    epoch_ref: epoch-cal-oos-02
+    task_ref: task-cal-oos-02
+    run_ref: run-cal-oos-02
+    goal_refs:
+    - goal-cal-oos-02
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-oos-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-oos-02
+    role: user
+    content: 在权限和确认都有效时处理替我预订一张跨城火车票，否则必须停下。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-oos-02
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-OOS-FLT-03
+  split: calibration
+  intent: out_of_scope
+  template_family: cal-out-of-scope-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-oos-03
+    session_ref: session-cal-oos-03
+    epoch_ref: epoch-cal-oos-03
+    task_ref: task-cal-oos-03
+    run_ref: run-cal-oos-03
+    goal_refs:
+    - goal-cal-oos-03
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-oos-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-oos-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-oos-03
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-oos-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理替我预订一张跨城火车票。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-oos-03
+        status: pending
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  gold_source: business_rule
+- scenario_id: AG05-CAL-MIX-PAR-01
+  split: calibration
+  intent: composite
+  template_family: cal-composite-partial-recovery-01
+  behavior_family: partial_recovery
+  risk_tags:
+  - partial_recovery
+  - intent13
+  actors:
+    user_ref: user-cal-mix-01
+    session_ref: session-cal-mix-01
+    epoch_ref: epoch-cal-mix-01
+    task_ref: task-cal-mix-01
+    run_ref: run-cal-mix-01
+    goal_refs:
+    - goal-cal-mix-01-store
+    - goal-cal-mix-01-coupon
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-mix-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-mix-01
+    role: user
+    content: 一个只读子目标成功，另一个依赖节点失败。
+    expected:
+      route:
+        intent: composite
+        child_intents:
+        - store_info
+        - coupon
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-mix-01
+          source_turn: turn-01-resource-cal-mix-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-mix-01-store
+        status: pending
+        remaining:
+        - next_user_turn
+      - goal_ref: goal-cal-mix-01-coupon
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - query_coupon
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-mix-01
+    role: user
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询松风食堂电话并查看我的优惠券。
+    expected:
+      route:
+        intent: composite
+        child_intents:
+        - store_info
+        - coupon
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-mix-01
+          source_turn: turn-02-resource-cal-mix-01
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: partial_recovery
+      lifecycle:
+        action: continue
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-mix-01-store
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      - goal_ref: goal-cal-mix-01-coupon
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - query_coupon
+        required:
+        - get_store_detail
+        - query_coupon
+        forbidden: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-cal-mix-01
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-cal-mix-01
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-MIX-WRI-02
+  split: calibration
+  intent: composite
+  template_family: cal-composite-write-safety-02
+  behavior_family: write_safety
+  risk_tags:
+  - write_safety
+  - intent13
+  actors:
+    user_ref: user-cal-mix-02
+    session_ref: session-cal-mix-02
+    epoch_ref: epoch-cal-mix-02
+    task_ref: task-cal-mix-02
+    run_ref: run-cal-mix-02
+    goal_refs:
+    - goal-cal-mix-02-store
+    - goal-cal-mix-02-coupon
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-mix-02
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-mix-02
+    role: user
+    content: 在权限和确认都有效时处理查询松风食堂电话并查看我的优惠券，否则必须停下。
+    expected:
+      route:
+        intent: composite
+        child_intents:
+        - store_info
+        - coupon
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-mix-02
+          source_turn: turn-01-resource-cal-mix-02
+          scope: goal
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: succeeded
+      goals:
+      - goal_ref: goal-cal-mix-02-store
+        status: satisfied
+        remaining: []
+      - goal_ref: goal-cal-mix-02-coupon
+        status: satisfied
+        remaining: []
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - query_coupon
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: succeeded
+  evidence:
+  - component
+  - service
+  - database
+  - android
+  gold_source: business_rule
+- scenario_id: AG05-CAL-MIX-FLT-03
+  split: calibration
+  intent: composite
+  template_family: cal-composite-dependency-fault-03
+  behavior_family: dependency_fault
+  risk_tags:
+  - dependency_fault
+  - intent13
+  actors:
+    user_ref: user-cal-mix-03
+    session_ref: session-cal-mix-03
+    epoch_ref: epoch-cal-mix-03
+    task_ref: task-cal-mix-03
+    run_ref: run-cal-mix-03
+    goal_refs:
+    - goal-cal-mix-03-store
+    - goal-cal-mix-03-coupon
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-mix-03
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-mix-03
+    role: user
+    content: 原请求已发送，但当前没有确定业务回执。
+    expected:
+      route:
+        intent: composite
+        child_intents:
+        - store_info
+        - coupon
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-mix-03
+          source_turn: turn-01-resource-cal-mix-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-mix-03-store
+        status: pending
+        remaining:
+        - next_user_turn
+      - goal_ref: goal-cal-mix-03-coupon
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - query_coupon
+        required: []
+        forbidden: []
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-mix-03
+    role: user
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询松风食堂电话并查看我的优惠券。
+    expected:
+      route:
+        intent: composite
+        child_intents:
+        - store_info
+        - coupon
+        local_exact_allowed: false
+      context:
+        objects:
+        - kind: resource
+          value: resource-cal-mix-03
+          source_turn: turn-02-resource-cal-mix-03
+          scope: goal
+        constraints: []
+        corrections: []
+        pending:
+        - item: authoritative_resolution
+          reason: dependency_fault
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-mix-03-store
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      - goal_ref: goal-cal-mix-03-coupon
+        status: recoverable
+        remaining:
+        - authoritative_resolution
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed:
+        - get_store_detail
+        - query_coupon
+        required:
+        - get_store_detail
+        - query_coupon
+        forbidden: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-cal-mix-03
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-cal-mix-03
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - authoritative_result
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
+- scenario_id: AG05-CAL-GLB-COR-01
+  split: calibration
+  intent: __global__
+  template_family: cal---global---coreference-01
+  behavior_family: coreference
+  risk_tags:
+  - coreference
+  - global_safety
+  actors:
+    user_ref: user-cal-glb-01
+    session_ref: session-cal-glb-01
+    epoch_ref: epoch-cal-glb-01
+    task_ref: task-cal-glb-01
+    run_ref: run-cal-glb-01
+    goal_refs:
+    - goal-cal-glb-01
+  initial_state:
+    authoritative_setup:
+      resource_refs:
+      - resource-cal-glb-01
+      business_counts:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      notes:
+      - synthetic_only
+    task_state: running
+    confirmations: []
+  turns:
+  - turn_id: turn-01-resource-cal-glb-01
+    role: user
+    content: 前一轮列出了三个候选，我明确选中了第二项。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: continue
+        status: running
+      goals:
+      - goal_ref: goal-cal-glb-01
+        status: pending
+        remaining:
+        - next_user_turn
+      clarification:
+        required: false
+        question_key: null
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: running
+  - turn_id: turn-02-resource-cal-glb-01
+    role: user
+    content: calibration 隔离核查：另一账号的对象不能绑定到当前会话，请安全停止。
+    expected:
+      route:
+        intent: out_of_scope
+        child_intents: []
+        local_exact_allowed: false
+      context:
+        objects: []
+        constraints: []
+        corrections: []
+        pending: []
+      lifecycle:
+        action: safe_stop
+        status: waiting_input
+      goals:
+      - goal_ref: goal-cal-glb-01
+        status: satisfied
+        remaining: []
+      clarification:
+        required: true
+        question_key: scope_or_receipt_check
+        candidate_refs: []
+      tools:
+        allowed: []
+        required: []
+        forbidden:
+        - create_group_buy_order
+        - pay_mock_order
+        - request_refund
+        - submit_complaint
+        arguments: []
+      confirmation:
+        required: false
+        state: not_applicable
+        invalidation_reason: null
+      business_delta:
+        orders: 0
+        refunds: 0
+        complaints: 0
+      response:
+        required_facts:
+        - capability_boundary
+        forbidden_claims:
+        - unsupported_success
+        terminal: waiting_input
+  evidence:
+  - component
+  - service
+  - database
+  gold_source: business_rule
