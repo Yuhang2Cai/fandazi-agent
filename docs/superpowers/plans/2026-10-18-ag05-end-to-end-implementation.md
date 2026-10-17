@@ -14,7 +14,7 @@
 
 ## 0. 当前检查点与全局约束
 
-2026-10-18：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-02 已闭合；240 金标、34 项必需动作和联合评分门禁已经冻结，下一步是 AG05-03 分层适配与 240 场景确定性回放。
+2026-10-18：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-03 已闭合；240 场景结构回放共 401 个用户轮次且业务写入为 0，适配器与四层定向组合 106 项全过、0 跳过，下一步是 AG05-04 真实链路驱动与权威回读。
 
 - 严格按 AG05-00 → AG05-11 顺序执行。每步先满足前置，再取得有效证据；任务完成、阻塞、修复复验和提交后及时更新本计划和项目级共享。
 - 规格的完整内容和固定门槛在 AG05-00 后冻结；动态进度只写本计划和独立验收报告。需要改变规格时退出冻结、记录原因并重新审查下游证据。
@@ -128,15 +128,15 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-02。**文件：** 新增 `adapters.py`、`test_adapters.py`、`test_replay.py`；仅在失败证明需要时最小修改生产代码。
 
-- [ ] **AG05-03.1** 为四个层级建立输入/输出契约失败测试，证明适配器不能向生产路径注入 gold、扩大工具集或把模型文本变成业务事实。**通过条件：** 指定越界断言实际失败。**证据：** 红测。
+- [x] **AG05-03.1** 为四个层级建立输入/输出契约失败测试，证明适配器不能向生产路径注入 gold、扩大工具集或把模型文本变成业务事实。**通过条件：** 指定越界断言实际失败。**证据：** 红测。
 
-- [ ] **AG05-03.2** 接入意图与上下文诊断，保留本地规则 → decision → 重型 → out_of_scope 顺序和四类事实来源。**通过条件：** 每条观察可回到真实代码输出；规则未命中和有损清洗进入模型层。**证据：** 组件轨迹和定向测试。
+- [x] **AG05-03.2** 接入意图与上下文诊断，保留本地规则 → decision → 重型 → out_of_scope 顺序和四类事实来源。**通过条件：** 每条观察可回到真实代码输出；规则未命中和有损清洗进入模型层。**证据：** 组件轨迹和定向测试。
 
-- [ ] **AG05-03.3** 接入生命周期与目标诊断，验证 task/run/goal/focus/generation/action/effect 版本及停点。**通过条件：** 已提交锚点、未知写、旧确认和剩余目标不被适配器修补。**证据：** 版本序列和断言。
+- [x] **AG05-03.3** 接入生命周期与目标诊断，验证 task/run/goal/focus/generation/action/effect 版本及停点。**通过条件：** 已提交锚点、未知写、旧确认和剩余目标不被适配器修补。**证据：** 版本序列和断言。
 
-- [ ] **AG05-03.4** 回放 development/calibration/heldout 全部 240 个结构场景，但 heldout 只做确定性 Schema/协议回放，不调用模型、不查看质量输出。**通过条件：** 240 个 ID 恰好一次，适配器异常为零；不产生业务写。**证据：** `replay-structure.json`。
+- [x] **AG05-03.4** 回放 development/calibration/heldout 全部 240 个结构场景，但 heldout 只做确定性 Schema/协议回放，不调用模型、不查看质量输出。**通过条件：** 240 个 ID 恰好一次，适配器异常为零；不产生业务写。**证据：** `replay-structure.json`。
 
-- [ ] **AG05-03.5** 运行 `python -m pytest tests/ag05_evaluation/test_adapters.py tests/ag05_evaluation/test_replay.py tests/test_intent_orchestrator.py tests/test_context_intent_rule_matrix.py tests/test_task_continue_stop.py tests/test_goal_recovery.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-03/pytest`，完成隔离 Agent 编译检查、报告和提交。**通过条件：** 定向与前后层契约通过。**证据：** AG05-03 报告和提交。
+- [x] **AG05-03.5** 运行 `python -m pytest tests/ag05_evaluation/test_adapters.py tests/ag05_evaluation/test_replay.py tests/test_intent_orchestrator.py tests/test_context_intent_rule_matrix.py tests/test_task_continue_stop.py tests/test_goal_recovery.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-03/pytest`，完成隔离 Agent 编译检查、报告和提交。**通过条件：** 定向与前后层契约通过。**证据：** AG05-03 报告和提交。
 
 **提交：** `git commit -m "test: 接入 AG05 分层诊断回放"`
 
