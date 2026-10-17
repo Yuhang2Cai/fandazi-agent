@@ -267,7 +267,7 @@ AV2-05 检查点（2026-10-17）：10 项红测均在调用阶段命中预检模
 
 **前置：** AV2-05。**文件：** 新增 `tests/acceptance/evidence.py`、`tests/acceptance/test_evidence.py`、`tests/acceptance/test_driver_guards.py`；修改 `models.py`。
 
-- [ ] **AV2-06.1** 为原子写入、七种状态、复用引用、失败分类、修复复验和最终闭合建立失败测试。`pending/blocked/failed`、候选不一致、缺命令退出码、失败未闭合或必需动作缺失时，`finalize_evidence` 必须拒绝通过。
+- [x] **AV2-06.1** 为原子写入、七种状态、复用引用、失败分类、修复复验和最终闭合建立失败测试。`pending/blocked/failed`、候选不一致、缺命令退出码、失败未闭合或必需动作缺失时，`finalize_evidence` 必须拒绝通过。
 
   ```python
   """任何必需动作证据不足都不能生成通过结论。"""
@@ -278,17 +278,19 @@ AV2-05 检查点（2026-10-17）：10 项红测均在调用阶段命中预检模
           finalize_evidence(manifest(), selection(), index, empty_failure_ledger())
   ```
 
-- [ ] **AV2-06.2** 建立 V2 驱动自测，故意构造漏样本、错对象、错工具、越权、重复写入、错误证据复用和命令错误；每个用例只在指定原因码出现时通过，不能仅断言“抛了异常”。
+- [x] **AV2-06.2** 建立 V2 驱动自测，故意构造漏样本、错对象、错工具、越权、重复写入、错误证据复用和命令错误；每个用例只在指定原因码出现时通过，不能仅断言“抛了异常”。
 
-- [ ] **AV2-06.3** 运行 `python -m pytest tests/acceptance/test_evidence.py tests/acceptance/test_driver_guards.py -q` 并保存首次指定失败。
+- [x] **AV2-06.3** 运行 `python -m pytest tests/acceptance/test_evidence.py tests/acceptance/test_driver_guards.py -q` 并保存首次指定失败。
 
-- [ ] **AV2-06.4** 实现 UTF-8 临时文件 + `os.replace` 原子保存、`manifest.json/preflight.json/selection.json/evidence-index.json/failure-ledger.json/final-summary.json` 固定结构、复用来源链和失败 supersedes 关系。通过状态只接受 `new_run/reused_exact/reused_unaffected` 且需结果验证成功。
+- [x] **AV2-06.4** 实现 UTF-8 临时文件 + `os.replace` 原子保存、`manifest.json/preflight.json/selection.json/evidence-index.json/failure-ledger.json/final-summary.json` 固定结构、复用来源链和失败 supersedes 关系。通过状态只接受 `new_run/reused_exact/reused_unaffected` 且需结果验证成功。
 
-- [ ] **AV2-06.5** 实现 `finalize_evidence` 五维汇总：需求符合性、代码质量、实际运行、源码可构建性、适用性能。它只读取结构化字段和动作验证结果，不搜索日志中的 `passed` 字符串，也不执行 Git 提交、合并、推送或部署。
+- [x] **AV2-06.5** 实现 `finalize_evidence` 五维汇总：需求符合性、代码质量、实际运行、源码可构建性、适用性能。它只读取结构化字段和动作验证结果，不搜索日志中的 `passed` 字符串，也不执行 Git 提交、合并、推送或部署。
 
-- [ ] **AV2-06.6** 运行两个测试文件及 `test_fingerprint.py`。**通过条件：** 故意错误全部被正确原因码阻塞；修复证据只替代其声明的失败；最终汇总不泄漏输入正文。**证据：** JUnit、负例证据目录。
+- [x] **AV2-06.6** 运行两个测试文件及 `test_fingerprint.py`。**通过条件：** 故意错误全部被正确原因码阻塞；修复证据只替代其声明的失败；最终汇总不泄漏输入正文。**证据：** JUnit、负例证据目录。
 
-- [ ] **AV2-06.7** 精确提交。**提交：** `git commit -m "feat: 建立验收证据索引与闭合门禁"`。
+- [x] **AV2-06.7** 精确提交。**提交：** `git commit -m "feat: 建立验收证据索引与闭合门禁"`。
+
+AV2-06 检查点（2026-10-17）：28 项红测均在调用阶段命中证据模块缺失；实现 UTF-8 临时文件与 `os.replace` 原子写入、七状态序列化、动作唯一登记、复用身份和来源链、失败追加与精确 supersedes、五维结构化闭合以及六个固定顶层证据文件。漏样本、错对象、错工具、越权、重复写、错误身份和命令错误分别命中指定原因码；证据/门禁/身份组合 39 项通过，门控全套 85 项通过，负例样例位于 `.runtime/acceptance/av2-06/negative-evidence/`。
 
 ## AV2-07 CLI 编排与恢复（V0—V8）
 

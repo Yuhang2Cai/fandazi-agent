@@ -255,6 +255,7 @@ class FailureRecord:
     category: str
     reason_code: str
     entered_test_body: bool
+    # 新失败默认保持开放；只有通过且动作匹配的复验证据才能填写替代关系。
     superseded_by: str | None = None
 
 
