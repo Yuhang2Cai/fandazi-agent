@@ -106,6 +106,18 @@ def project_live_scenario(scenario: Mapping[str, Any]) -> Mapping[str, Any]:
         "risk_tags": deepcopy(list(scenario.get("risk_tags", []))),
         "turns": projected_turns,
     }
+    business_profiles = {
+        "prime_purchase_confirmation",
+        "prime_refund_confirmation",
+        "prime_complaint_confirmation",
+    }
+    if business_profiles.intersection(projected["setup_hints"]):
+        # 真实前置任务与随后测量的新目标属于不同身份。前置目标别名只由公开 task_ref
+        # 确定性派生，不读取任一轮 expected，也不透露路由、工具或通过条件。
+        task_ref = projected["actors"].get("task_ref")
+        if not isinstance(task_ref, str) or not task_ref.startswith("task-"):
+            raise LiveContractViolation("projection_setup_task_ref_invalid", str(scenario_id))
+        projected["setup_goal_ref"] = "goal-" + task_ref.removeprefix("task-")
     if _contains_forbidden_key(projected):
         raise LiveContractViolation("gold_in_projection", str(scenario_id))
     return projected

@@ -277,6 +277,60 @@ def test_correction_projection_uses_stable_business_field_reference() -> None:
     ]
 
 
+def test_controlled_setup_uses_its_own_goal_reference() -> None:
+    """暂停前置购买任务时应报告前置目标，不能把随后复合查询的两个目标误记为待确认。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.resources = {}
+    backend.current_projected = {
+        "actors": {"goal_refs": ["goal-store", "goal-coupon"]},
+        "setup_goal_ref": "goal-purchase",
+    }
+    snapshot = {"phase": "confirmation", "status": "waiting_confirmation"}
+
+    projected = backend._scoring_state(
+        snapshot,
+        {"action": "pause"},
+        {},
+        {"intent": "group_buy_order"},
+        "turn-01",
+        "paused",
+        False,
+        [],
+    )
+
+    assert projected["goals"] == [
+        {"goal_ref": "goal-purchase", "status": "pending", "remaining": ["confirmation"]}
+    ]
+
+
+def test_context_events_are_sorted_after_scope_filtered_read() -> None:
+    """事件顺序由小结果集内存排序恢复，不能让 MySQL 为含 JSON 的累计表申请大排序缓冲。"""
+
+    class Environment:
+        """返回同一合成 scope 的乱序事件，模拟数据库未承诺的物理行顺序。"""
+
+        @staticmethod
+        def sql(query, args, *, agent=False):
+            """确认查询仍绑定当前账号/会话，并故意返回乱序轮次。"""
+            assert "WHERE s.user_id=%s AND s.session_id=%s" in query
+            assert "ORDER BY" not in query and agent is True and args == ("1", "session")
+            # PyMySQL 的 DictCursor.fetchall 返回 tuple；测试保持真实返回类型，防止驱动
+            # 假定结果可原地排序而只在替身 list 上通过。
+            return (
+                {"source_id": "second", "turn_seq": 2, "event_seq": 0, "event": "{}"},
+                {"source_id": "first-b", "turn_seq": 1, "event_seq": 1, "event": "{}"},
+                {"source_id": "first-a", "turn_seq": 1, "event_seq": 0, "event": "{}"},
+            )
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session"}
+
+    rows = backend._all_context_events()
+
+    assert [row["source_id"] for row in rows] == ["first-a", "first-b", "second"]
+
+
 def test_tool_result_registers_only_public_resource_identifiers() -> None:
     """新建订单等返回的公开资源可稳定别名化，确认 grant 和普通 requestId 不得登记。"""
     backend = ProductionLiveBackend.__new__(ProductionLiveBackend)

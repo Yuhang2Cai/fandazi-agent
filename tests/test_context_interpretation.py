@@ -174,6 +174,20 @@ def test_model_cannot_invent_exclusion_from_a_positive_reference():
     assert result['objects'][0]['resource_id']=='store-a'
 
 
+def test_scope_word_cannot_be_invented_as_an_excluded_entity():
+    """“不要扩大范围”约束查询边界，不指向领域对象，不能被模型伪造成排除对象并触发澄清。"""
+    query='只看当前账号下并且不要扩大范围，推荐一家川菜馆。'
+    raw='不要扩大范围'
+    candidate=dict(field='excluded_entity',value='扩大范围',raw=raw,start=query.index(raw),
+        end=query.index(raw)+len(raw),operation='exclude',scope='current_run',confidence=1.0)
+    session=ContextSession(snapshot([]),'run',settings(),resolution={'status':'unresolved','bindings':[]})
+
+    result=validate_interpretation(output(purpose_evidence='推荐',candidates=[candidate]),query,{},
+        'store_recommendation',session)
+
+    assert result['status']=='ready' and result['candidates']==[]
+
+
 def test_initial_object_slot_drops_the_redundant_constraint_candidate():
     """当前原文明示的套餐 ID 已进入对象槽时，重复且错位的 deal_id 候选不能阻塞购买准备。"""
     query='购买套餐deal-123，数量1份'

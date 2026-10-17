@@ -117,14 +117,17 @@ def validate_interpretation(value,query,context,intent,session):
         if value['capability_gap'] and purpose not in {'query','explain','chat','unsupported'}:
             return reject('capability_purpose_conflict')
         if not isinstance(value['candidates'],list) or len(value['candidates'])>8 or any(not isinstance(row,dict) for row in value['candidates']):return reject('invalid_candidates')
-        # excluded_entity 只表示用户明确排除的对象。模型若仅凭“参考这家店”“再推荐”
-        # 生成排除候选，会把正向指代错误变成硬澄清；此类没有排除词证据的附加候选
-        # 直接丢弃，真实对象仍由独立解析器绑定，其他候选继续逐条严格校验。
+        # excluded_entity 只表示独立指代解析器已经核验的排除对象。模型若把“参考这家店”
+        # 或“不要扩大范围”等正向/范围文字伪造成排除实体，会把合法查询错误变成硬澄清；
+        # 因此候选值还必须命中解析器的 excluded 绑定，模型自身不能创造对象身份。
+        all_bindings=(session.resolution or {}).get('bindings',[])
+        excluded_binding_values={row.get('resource_id') for row in all_bindings if row.get('excluded')}
         candidates=[]
         for candidate in value['candidates']:
             raw=candidate.get('raw')
             if (candidate.get('field')=='excluded_entity' and isinstance(raw,str)
-                    and not any(word in raw for word in ('不要','不选','不看','别','排除','剔除'))):
+                    and (not any(word in raw for word in ('不要','不选','不看','别','排除','剔除'))
+                        or candidate.get('value') not in excluded_binding_values)):
                 continue
             candidates.append(copy.deepcopy(candidate))
         conditions=value['unsupported_conditions']
@@ -138,7 +141,6 @@ def validate_interpretation(value,query,context,intent,session):
             from conversation.facts import _explicit_number
             # 数量必须在原文有份/套单位；用餐人数或旧默认值不能被模型升级为购买数量。
             if not _explicit_number(query,'quantity',slots['quantity']):return reject('quantity_without_unit_evidence')
-        all_bindings=(session.resolution or {}).get('bindings',[])
         bindings=[row for row in all_bindings if not row.get('excluded')]
         objects=[]
         # 对象规范化：模型 ID 只在原句、页面或受控解析内出现才可用于只读查证。

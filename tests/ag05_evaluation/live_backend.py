@@ -172,12 +172,15 @@ class ProductionLiveBackend:
         """读取当前合成 scope 的完整会话事件，调用方再按新增主键筛选本轮。"""
         assert self.case is not None
         rows = self.environment.sql(
-            "SELECT e.source_id,e.event_seq,e.event FROM conversation_events e "
+            "SELECT e.source_id,e.turn_seq,e.event_seq,e.event FROM conversation_events e "
             "JOIN conversation_scopes s ON e.scope_key=s.scope_key "
-            "WHERE s.user_id=%s AND s.session_id=%s ORDER BY e.turn_seq,e.event_seq",
+            "WHERE s.user_id=%s AND s.session_id=%s",
             (self.case["userId"], self.case["sessionId"]),
             agent=True,
         )
+        # 单个合成 scope 的结果很小；在 Python 中恢复协议顺序，避免低内存 MySQL 对累计
+        # 事件表及 JSON 列建立排序临时缓冲。查询仍由账号、会话和 scope 索引先行隔离。
+        rows = sorted(rows, key=lambda row: (int(row["turn_seq"]), int(row["event_seq"])))
         return [
             {"source_id": row["source_id"], "event_seq": row["event_seq"], "event": _json(row["event"])}
             for row in rows
@@ -649,9 +652,14 @@ class ProductionLiveBackend:
         elif configured_goals:
             status = "satisfied" if terminal == "succeeded" else "failed" if terminal == "failed" else "pending"
             remaining = [] if status == "satisfied" else [str(snapshot.get("phase") or terminal)]
+            # 暂停/取消真实前置交易时，目标属于 authoritative setup，而不是随后待测的
+            # 新复合目标。别名由投影层从 task_ref 确定性派生，不读取该轮金标。
+            setup_goal = self.current_projected.get("setup_goal_ref") if self.current_projected else None
+            references = ([setup_goal] if action in {"pause", "cancel", "resume", "switch"}
+                and target_task is not None and isinstance(setup_goal, str) else configured_goals)
             goals = [
                 {"goal_ref": reference, "status": status, "remaining": list(remaining)}
-                for reference in configured_goals
+                for reference in references
             ]
 
         clarification_required = terminal == "waiting_input"
