@@ -378,9 +378,9 @@ AV2-08 检查点（2026-10-17）：确认 Agent master 为 `eaeb0496fff6c4ae9f40
 
 - [x] **AV2-09.7** 精确提交最终文档和报告，核对 `git diff master...HEAD --stat`、提交列表、敏感扫描和工作区状态。**提交：** `git commit -m "docs: 闭合验收流程 v2 实施与验收"`。
 
-- [ ] **AV2-09.8** 向用户报告全部实际结果、失败修复、复用项、AG05 尚未执行项和精确提交号，并询问是否将 `codex/acceptance-workflow-v2` 合入 `master`。**通过条件：** 只有收到对本次合并的明确同意才执行合并；历史授权不沿用。
+- [x] **AV2-09.8** 向用户报告全部实际结果、失败修复、复用项、AG05 尚未执行项和精确提交号，并询问是否将 `codex/acceptance-workflow-v2` 合入 `master`。**通过条件：** 只有收到对本次合并的明确同意才执行合并；历史授权不沿用。
 
-AV2-09 隔离检查点（2026-10-17）：前两个临时快照分别暴露 AG05 旧计划、selftest 规格/流程在全新 Windows worktree 中被 `core.autocrlf` 改写，导致原始字节摘要失效；9 项测试失败和 `validate` 退出码 2 均作为驱动失败保留，未计通过。补齐三份冻结文件的 `eol=lf` 属性并新增 AG05/selftest 新检出摘要测试后，提交差异审查又发现 5 个测试文件末尾多空行，清理后重新固定候选。最终候选 `450eb36718bd9c7eb2ff44c56258d54bde353267` 在独立 worktree 中完成依赖导入、`compileall`、109 项测试和两轮 selftest：首轮 4 项新运行，次轮 4 项全部复用，所有命令退出 0。通过证据位于 `.runtime/acceptance/final/isolation/passing-450eb36/`；后续仅有本检查点和报告中的候选身份更新，按普通进度文档规则核对差异、链接及证据映射。
+AV2-09 隔离检查点（2026-10-17）：前两个临时快照分别暴露 AG05 旧计划、selftest 规格/流程在全新 Windows worktree 中被 `core.autocrlf` 改写，导致原始字节摘要失效；9 项测试失败和 `validate` 退出码 2 均作为驱动失败保留，未计通过。补齐三份冻结文件的 `eol=lf` 属性并新增 AG05/selftest 新检出摘要测试后，提交差异审查又发现 5 个测试文件末尾多空行，清理后重新固定候选。最终候选 `450eb36718bd9c7eb2ff44c56258d54bde353267` 在独立 worktree 中完成依赖导入、`compileall`、109 项测试和两轮 selftest：首轮 4 项新运行，次轮 4 项全部复用，所有命令退出 0。通过证据位于 `.runtime/acceptance/final/isolation/passing-450eb36/`；后续仅有本检查点和报告中的候选身份更新，按普通进度文档规则核对差异、链接及证据映射。用户已在收到最终结果及精确提交号后明确确认本次合入 `master`。
 
 ## 3. 规格验收标准到任务的映射
 
