@@ -180,7 +180,7 @@ AV2-02 检查点（2026-10-17）：6 项红测命中执行器缺失；实现七�
 
 **前置：** AV2-02。**文件：** 新增 `tests/acceptance/selection.py`、`tests/acceptance/test_selection.py`；修改 `verification-policy.yaml`。
 
-- [ ] **AV2-03.1** 为纯文档、冻结规格、共享夹具、Agent 逻辑、协议/Schema、Android 资源、性能路径、删除和未知文件建立表驱动失败测试。必须断言：自动选择只扩大；`mandatory_actions` 始终保留；未知或冲突路径触发相关仓最终全量及跨仓组合。
+- [x] **AV2-03.1** 为纯文档、冻结规格、共享夹具、Agent 逻辑、协议/Schema、Android 资源、性能路径、删除和未知文件建立表驱动失败测试。必须断言：自动选择只扩大；`mandatory_actions` 始终保留；未知或冲突路径触发相关仓最终全量及跨仓组合。
 
   ```python
   """未知源码无法证明无影响，因此必须落入保守动作集合。"""
@@ -193,15 +193,17 @@ AV2-02 检查点（2026-10-17）：6 项红测命中执行器缺失；实现七�
       assert result.expansion_reasons["agent.full-regression"] == "unknown_scope"
   ```
 
-- [ ] **AV2-03.2** 运行 `python -m pytest tests/acceptance/test_selection.py -q` 并保存首次失败；每个参数化用例必须报告路径、预期类别和缺失动作。
+- [x] **AV2-03.2** 运行 `python -m pytest tests/acceptance/test_selection.py -q` 并保存首次失败；每个参数化用例必须报告路径、预期类别和缺失动作。
 
-- [ ] **AV2-03.3** 实现 `read_git_changes`，使用 `git diff --name-status -z` 读取新增、修改、删除和重命名；不解析人类可读日志。实现规范化 POSIX 路径和多类别并集。
+- [x] **AV2-03.3** 实现 `read_git_changes`，使用 `git diff --name-status -z` 读取新增、修改、删除和重命名；不解析人类可读日志。实现规范化 POSIX 路径和多类别并集。
 
-- [ ] **AV2-03.4** 实现 `select_actions`：`mandatory ∪ requested ∪ category actions ∪ dependency closure`；按 V 阶段、策略声明顺序稳定排序。文档进度只选择文档审计；冻结规格和验收标准归入规则变更，不走普通文档捷径。
+- [x] **AV2-03.4** 实现 `select_actions`：`mandatory ∪ requested ∪ category actions ∪ dependency closure`；按 V 阶段、策略声明顺序稳定排序。文档进度只选择文档审计；冻结规格和验收标准归入规则变更，不走普通文档捷径。
 
-- [ ] **AV2-03.5** 运行定向测试，并用真实分支执行 `python -m tests.acceptance.cli` 尚不可用前的 Python 小脚本调用 `read_git_changes`，核对方案提交只被识别为冻结规格/计划文档。**通过条件：** 结果确定、无漏文件、无缩小必需项。**证据：** `selection-unit.json`。
+- [x] **AV2-03.5** 运行定向测试，并用真实分支执行 `python -m tests.acceptance.cli` 尚不可用前的 Python 小脚本调用 `read_git_changes`，核对方案提交只被识别为冻结规格/计划文档。**通过条件：** 结果确定、无漏文件、无缩小必需项。**证据：** `selection-unit.json`。
 
-- [ ] **AV2-03.6** 精确提交。**提交：** `git commit -m "feat: 按变更保守选择验收动作"`。
+- [x] **AV2-03.6** 精确提交。**提交：** `git commit -m "feat: 按变更保守选择验收动作"`。
+
+AV2-03 检查点（2026-10-17）：14 项红测命中选择器缺失；实现 NUL 分隔 Git 差异、重命名旧/新路径、多类别并集、删除/未知保守扩大、必需/请求/人工类别并集和稳定依赖闭包。14 项全过；真实分支从基线到候选读取 11 个变更，确定识别 `documentation_progress/frozen_governance/acceptance_driver`，选择四个门控自身动作。
 
 ## AV2-04 证据身份与失效判断（V0—V8 公共能力）
 
