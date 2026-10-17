@@ -6,6 +6,7 @@ Android 或性能动作，也不把动作映射建立解释为 AG05 业务验收
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import subprocess
@@ -63,6 +64,28 @@ def test_ag05_repositories_pin_current_master_and_environment_roots() -> None:
         manifest, {"AGENT_ROOT": str(ROOT), "PHONE_ROOT": str(PHONE_ROOT)}
     )
     assert roots == {"agent": ROOT.resolve(), "phone": PHONE_ROOT.resolve()}
+
+
+def test_ag05_frozen_hashes_match_fresh_git_checkout_bytes() -> None:
+    """冻结摘要必须匹配 Git 属性过滤后的检出字节，防止新 worktree 因行尾漂移失败。"""
+    raw = yaml.safe_load(MANIFEST_PATH.read_text(encoding="utf-8"))
+    mismatches: list[str] = []
+    for entries in raw["frozen_inputs"].values():
+        for item in entries:
+            relative = item["path"]
+            # cat-file --filters 按当前 .gitattributes 模拟全新检出，比既有工作树字节更可靠。
+            completed = subprocess.run(
+                ["git", "cat-file", "--filters", f"--path={relative}", f"HEAD:{relative}"],
+                cwd=ROOT,
+                capture_output=True,
+                check=True,
+                shell=False,
+            )
+            actual = hashlib.sha256(completed.stdout).hexdigest()
+            if actual != item["sha256"]:
+                mismatches.append(relative)
+
+    assert mismatches == []
 
 
 def test_ag05_manifest_has_required_risk_coverage() -> None:

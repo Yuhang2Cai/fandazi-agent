@@ -25,6 +25,8 @@ categories:
     actions: [docs.audit]
   frozen_governance:
     patterns:
+      # Git 文本属性会改变冻结输入的检出字节，属于验收身份规则的一部分。
+      - ".gitattributes"
       - "AGENTS.md"
       - "docs/superpowers/specs/**"
       - "docs/superpowers/plans/**"

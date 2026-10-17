@@ -40,6 +40,7 @@ def _manifest(*, mandatory=(), requested=(), categories=()):
     ("path", "expected_category", "expected_action"),
     [
         ("docs/TODO.md", "documentation_progress", "docs.audit"),
+        (".gitattributes", "frozen_governance", "acceptance.combination"),
         ("docs/superpowers/specs/new.md", "frozen_governance", "acceptance.combination"),
         ("intent/orchestrator.py", "intent_routing", "agent.intent13-directed"),
         ("conversation/session.py", "context_coreference", "agent.context-directed"),
