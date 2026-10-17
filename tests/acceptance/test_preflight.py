@@ -43,6 +43,7 @@ class ProbeSet:
     """记录实际调用的测试探针，并允许按名称覆盖结构化返回。"""
 
     def __init__(self, overrides=None) -> None:
+        """保存按探针名提供的测试返回，并初始化调用顺序记录。"""
         self.calls: list[str] = []
         self.overrides = dict(overrides or {})
 

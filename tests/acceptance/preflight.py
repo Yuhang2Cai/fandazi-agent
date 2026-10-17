@@ -124,6 +124,7 @@ def _sanitize_details(name: str, details: Any, context: RuntimeContext) -> Mappi
     secrets = _secret_values(context)
 
     def sanitize(value: Any) -> Any:
+        """递归保留安全字段和 JSON 类型，同时移除敏感键及已知凭证值。"""
         if isinstance(value, Mapping):
             result: dict[str, Any] = {}
             for key, item in value.items():

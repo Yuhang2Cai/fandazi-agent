@@ -126,6 +126,7 @@ def test_policy_has_fixed_stages_statuses_and_acyclic_dependencies() -> None:
     active: set[str] = set()
 
     def visit(action_id: str) -> None:
+        """遍历完整策略依赖图，防止任一动作形成递归环。"""
         if action_id in active:
             raise AssertionError(f"动作依赖存在环: {action_id}")
         if action_id in visited:
@@ -159,6 +160,7 @@ def test_policy_cycle_fixture_would_be_rejected() -> None:
     visited: set[str] = set()
 
     def visit(action_id: str) -> None:
+        """模拟运行期依赖展开，并在共享依赖形成环时中止。"""
         if action_id in active:
             raise ValueError("dependency_cycle")
         if action_id in visited:

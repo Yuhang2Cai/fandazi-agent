@@ -100,3 +100,11 @@ AV00—AV08 继续作为治理检查点；V0—V8 是其机器可读展开，用
 每个候选的本地证据固定写入 `.runtime/acceptance/{task-id}/`，包含清单、预检、选择、证据索引、失败台账、命令、日志、动作产物和最终摘要。目录由 Git 忽略；结构化记录只保留密钥环境变量名和存在性，不保存值或私有配置正文。
 
 任务 YAML 不接受 shell 字符串，只能引用 `config/acceptance/verification-policy.yaml` 中的稳定动作 ID。自动选择可以根据 Git 差异、共享依赖和未知范围扩大动作集合，不能移除 `mandatory_actions`。低可用内存只披露，不设固定 2GB 门槛；资源读数非法、实际 OOM、请求错误及既定性能门槛失败仍阻塞。
+
+## 流程 v2 实现入口（2026-10-17）
+
+流程 v2 已提供版本化 Schema、动作策略、清单模型、差异选择、证据身份、依赖预检、证据索引、失败台账、五维闭合和 CLI 编排。实现文件位于 `config/acceptance/` 与 `tests/acceptance/`；门控自身使用 `config/acceptance/tasks/acceptance-v2-selftest.yaml`，新任务应复制清单结构并按实际规格冻结输入，不能直接修改 selftest 冒充业务清单。
+
+每代动作记录按不可变 `evidence_id` 写入证据目录的 `records/`。复用前和最终闭合时都必须沿 `source_evidence_id` 追到同动作、同身份、已验证且退出码为零的 `new_run`；旧格式记录、缺文件、损坏、断链或候选不一致时拒绝复用并重跑相关动作。第一次运行可执行全部已选动作，输入身份不变的第二次运行才允许登记 `reused_exact` 或 `reused_unaffected`。
+
+AG05 的结构化入口为 `config/acceptance/tasks/ag05-end-to-end.yaml`，当前登记 26 个必需动作。该清单只证明已有 AG01—AG04 能力对应到 V2—V8 动作；AG05 统一多轮金标、唯一场景编号以及质量和性能门槛仍须在 AG05 技术方案中冻结，之后才能执行完整业务验收。实现范围、实际结果和未执行边界见 [流程 v2 实现验收报告](acceptance-workflow-v2/2026-10-17-implementation-acceptance.md)。

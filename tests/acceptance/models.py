@@ -363,6 +363,7 @@ def _validate_dependency_graph(actions: Mapping[str, ActionPolicy]) -> None:
     active: set[str] = set()
 
     def visit(action_id: str) -> None:
+        """深度遍历动作依赖，并在当前递归栈中发现环时立即拒绝策略。"""
         if action_id in active:
             raise ManifestError(f"动作依赖环: {action_id}")
         if action_id in visited:

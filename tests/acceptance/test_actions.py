@@ -40,10 +40,12 @@ class _FakeSubprocess:
     """记录执行参数并返回预设结果；任何调用都不会进入系统 shell。"""
 
     def __init__(self, result: _Completed | BaseException | None = None) -> None:
+        """保存预设子进程结果，并初始化本测试实例的调用记录。"""
         self.result = result or _Completed()
         self.calls: list[SimpleNamespace] = []
 
     def __call__(self, argv, **kwargs):
+        """记录参数数组和运行选项，再返回结果或抛出预设异常。"""
         self.calls.append(SimpleNamespace(argv=tuple(argv), **kwargs))
         if isinstance(self.result, BaseException):
             raise self.result

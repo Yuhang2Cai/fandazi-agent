@@ -13,7 +13,7 @@ frozen_inputs:
   plans:
     # 项目级验收流程是 selftest 的稳定执行契约；动态实施进度不进入动作身份。
     - path: docs/verification/acceptance-workflow.md
-      sha256: a4fbba8e594ff04dc9c76fb411f06aeb6c819acd37caf92f686748d92e97f6e3
+      sha256: ec2522e3b01d35559a2e81ea496c95d36ee643c319ed9f1b4284f871f403f123
   contracts: []
   datasets: []
 change_categories: []
