@@ -15,6 +15,81 @@ from tests.test_coreference_rules import snapshot,entity
 from conversation.models import ConversationEvent
 
 
+def test_single_goal_of_resource_type_can_use_current_verified_selection():
+    """复合请求只有一个门店目标时，可把本轮已核验页面选择绑定到该目标。"""
+    from conversation.resolver import resolve
+    from tests.test_coreference_rules import presentation
+
+    query = '查询松风食堂电话并查看优惠券'
+    snap = snapshot([entity('store', 'store-a')], [presentation(ids=('store-a',))])
+    resolution = resolve(
+        query,
+        snap,
+        {'presentationId': 'list-a', 'version': 1, 'ordinal': 1},
+        source_id='current-source',
+    )
+    session = ContextSession(
+        snap,
+        'run',
+        settings(),
+        current_source_id='current-source',
+        resolution=resolution,
+    )
+    goals = (
+        DAGGoal('store', '查门店电话', '查询松风食堂电话', 'planned', 'store_info', 'query'),
+        DAGGoal('coupon', '查看优惠券', '查看优惠券', 'planned', 'coupon', 'query'),
+    )
+    value = DAGPlan(
+        'plan',
+        'synthetic',
+        'context-r1',
+        (
+            DAGTask('detail', 'store_info', 'get_store_detail', {'storeId': 'store-a'}, goal_ids=('store',)),
+            DAGTask('coupons', 'coupon', 'query_coupon', {}, goal_ids=('coupon',)),
+        ),
+        goals,
+    )
+
+    result = dag_runtime.context_plan_evidence(value, session, IntentPolicy.load(), query)
+
+    assert result['errors'] == []
+    assert {(row['goal_ref'], row['resource_id']) for row in result['objects']} == {('store', 'store-a')}
+
+
+def test_current_selection_never_spreads_across_two_same_type_goals():
+    """复合请求有两个门店目标时，页面选择不能同时替两个目标提供对象证明。"""
+    from conversation.resolver import resolve
+    from tests.test_coreference_rules import presentation
+
+    query = '查询甲店电话并查询乙店地址'
+    snap = snapshot([entity('store', 'store-a')], [presentation(ids=('store-a',))])
+    resolution = resolve(
+        query,
+        snap,
+        {'presentationId': 'list-a', 'version': 1, 'ordinal': 1},
+        source_id='current-source',
+    )
+    session = ContextSession(snap, 'run', settings(), current_source_id='current-source', resolution=resolution)
+    goals = (
+        DAGGoal('first', '查甲店', '查询甲店电话', 'planned', 'store_info', 'query'),
+        DAGGoal('second', '查乙店', '查询乙店地址', 'planned', 'store_info', 'query'),
+    )
+    value = DAGPlan(
+        'plan',
+        'synthetic',
+        'context-r1',
+        (
+            DAGTask('first-detail', 'store_info', 'get_store_detail', {'storeId': 'store-a'}, goal_ids=('first',)),
+            DAGTask('second-detail', 'store_info', 'get_store_detail', {'storeId': 'store-a'}, goal_ids=('second',)),
+        ),
+        goals,
+    )
+
+    result = dag_runtime.context_plan_evidence(value, session, IntentPolicy.load(), query)
+
+    assert 'goal_object_mismatch' in result['errors']
+
+
 @pytest.mark.parametrize('explicit',[False,True])
 def test_task_purchase_goal_cannot_add_unrequested_payment_node(explicit):
     """只要求购买和投诉时不能插入支付停点；明确支付的原目标仍须原凭证链及单独确认。"""

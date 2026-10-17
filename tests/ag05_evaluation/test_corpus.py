@@ -198,6 +198,15 @@ def test_gold_source_cannot_be_model_output() -> None:
         validate_bundle(_bundle(scenario), expected_counts=None)
 
 
+def test_scenario_rejects_mojibake_replacement_characters() -> None:
+    """用户输入出现 Unicode 替换字符时必须拒绝，防止乱码语料进入真实模型验收。"""
+    scenario = _valid_scenario()
+    scenario["turns"][0]["content"] = "��ֱ�Ӵ�����˵����������������ʲô��"
+
+    with pytest.raises(CorpusValidationError, match="mojibake_content"):
+        validate_bundle(_bundle(scenario), expected_counts=None)
+
+
 def test_frozen_ag05_corpus_has_exact_distribution_and_unique_ids() -> None:
     """正式夹具必须满足 80/40/120、十三类和九行为族的冻结分布。"""
     assert FIXTURE_ROOT.is_dir(), "尚未建立 AG05 统一场景目录"
@@ -213,8 +222,35 @@ def test_frozen_ag05_corpus_has_exact_distribution_and_unique_ids() -> None:
 def test_frozen_manifest_hashes_match_raw_bytes() -> None:
     """manifest 必须绑定 Schema、门槛和三份语料的原始字节。"""
     _, manifest = load_corpus_bundle(FIXTURE_ROOT / "manifest.yaml")
-    assert manifest["version"] == "ag05-end-to-end-r1"
+    assert manifest["version"] == "ag05-end-to-end-r2"
     assert manifest["counts"] == {"development": 80, "calibration": 40, "heldout": 120}
+
+
+def test_frozen_smoke_inputs_have_executable_business_meaning() -> None:
+    """冒烟语料必须建立真实可执行状态，不能用虚构前情或混合控制/业务命令充当场景。"""
+    bundle, manifest = load_corpus_bundle(FIXTURE_ROOT / "manifest.yaml")
+    rows = {row["scenario_id"]: row for row in bundle["development"]}
+    smoke_ids = [
+        value.strip()
+        for value in (FIXTURE_ROOT / "smoke-ids.txt").read_text(encoding="utf-8").splitlines()
+        if value.strip()
+    ]
+    smoke = [rows[identifier] for identifier in smoke_ids]
+
+    greeting = next(row for row in smoke if row["intent"] == "greeting")
+    refund = next(row for row in smoke if row["intent"] == "refund_after_sale")
+    complaint = next(row for row in smoke if row["intent"] == "complaint")
+    control = next(row for row in smoke if row["behavior_family"] == "task_control")
+    globals_ = [row for row in smoke if row["intent"] == "__global__"]
+
+    assert manifest["version"] == "ag05-end-to-end-r2"
+    assert greeting["turns"][0]["content"] == "你好，请介绍一下你自己。"
+    assert "退款申请进度" in refund["turns"][0]["content"]
+    assert complaint["turns"][0]["expected"]["tools"]["required"] == []
+    assert control["turns"][0]["content"] == "购买松风食堂双人套餐一份"
+    assert control["turns"][0]["expected"]["response"]["terminal"] == "waiting_input"
+    assert control["turns"][1]["content"] == "暂停当前任务"
+    assert all(len(row["turns"]) == 1 for row in globals_)
 
 
 def test_validate_cli_reports_the_frozen_denominators() -> None:

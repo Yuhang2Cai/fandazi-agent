@@ -33,6 +33,46 @@ PROGRESS_LABELS = {
     "query_coupon": "查询本人优惠券", "query_faq": "查询平台帮助", "submit_complaint": "提交投诉",
 }
 
+# 只有这些页面字段允许进入重模型规划上下文；其余请求字段可能包含凭证或持久化状态。
+PLANNER_CONTEXT_FIELDS = {"cityCode", "selectedStoreId", "selectedDealId", "latitude", "longitude"}
+
+# 会话解析器使用资源类型保存已验证对象，规划器则使用页面字段名；该映射是两者之间的最小桥接合同。
+PLANNER_BINDING_FIELDS = {"store": "selectedStoreId", "deal": "selectedDealId"}
+
+
+def _trusted_binding_context(request_context, bindings):
+    """构造复合规划可见的可信对象上下文。
+
+    参数 ``request_context`` 是当前页面随本轮请求提供的上下文，显式页面对象具有最高优先级。
+    参数 ``bindings`` 是上下文解析器已经完成身份和作用域核验的对象绑定。历史绑定只有在同一资源
+    类型恰好剩一个未排除对象时才会补入，避免多对象场景由运行时静默替用户选择。
+
+    返回值只包含规划白名单字段，不携带来源事件、用户身份、凭证或其他内部状态。
+    """
+    # 先复制当前页面明确提供的白名单字段，防止历史焦点覆盖用户正在查看的对象。
+    context = {
+        key: value for key, value in request_context.items()
+        if key in PLANNER_CONTEXT_FIELDS
+    }
+
+    # 每种资源分别收集有效标识；重复来源指向同一对象时仍视为唯一对象。
+    for resource_type, field_name in PLANNER_BINDING_FIELDS.items():
+        if context.get(field_name):
+            continue
+        resource_ids = {
+            item.get("resource_id")
+            for item in bindings
+            if isinstance(item, dict)
+            and item.get("resource_type") == resource_type
+            and item.get("excluded") is not True
+            and isinstance(item.get("resource_id"), str)
+            and item.get("resource_id")
+        }
+        # 只有唯一候选才可成为规划参数；零个或多个候选都交给规划/澄清流程处理。
+        if len(resource_ids) == 1:
+            context[field_name] = next(iter(resource_ids))
+    return context
+
 
 def _resolved_schema(value, document, path=()):
     """展开本地 JSON Schema 引用，Planner 只看该工具实际结构，不重复复制整份 17 工具文档。"""
@@ -229,6 +269,32 @@ def context_plan_evidence(plan,session,policy,query,*,origin_source_id=None):
             expected_types=INTENT_RESOURCE_TYPES.get(goal.intent,()),goal_ref=goal.goal_id)
         if resolution['status'] in {'ambiguous','missing','conflict'}:errors.append('goal_reference_unresolved')
         objects.extend({**row,'goal_ref':goal.goal_id,'provenance':'backend_verified'} for row in resolution['bindings'] if not row.get('excluded'))
+    # 当前请求携带的 selectionRef 已由 Spring 和会话解析器共同核验。模型把公开名称写成
+    # 内部 ID 时，逐目标子句可能不再含“这家”等代词；此时只允许把一种资源绑定给唯一需要
+    # 该资源类型的目标。若同类目标超过一个则不分配，继续由对象不匹配门禁拒绝并要求澄清。
+    current_resolution = session.resolution if isinstance(session.resolution, dict) else {}
+    if current_resolution.get('status') == 'resolved':
+        for binding in current_resolution.get('bindings', []):
+            resource_type = binding.get('resource_type') if isinstance(binding, dict) else None
+            resource_id = binding.get('resource_id') if isinstance(binding, dict) else None
+            if (binding.get('excluded') is True or not isinstance(resource_type, str)
+                    or not isinstance(resource_id, str) or not resource_id):
+                continue
+            # 绑定只能证明实际把同一 ID 作为参数使用的目标；某意图“可能使用门店”不足以
+            # 获得页面对象。例如无参优惠券查询与门店详情同图时，门店只属于详情目标。
+            parameter_fields = {field for field, kind in OBJECT_FIELDS.items() if kind == resource_type}
+            consuming_goal_ids = {goal_id for task in plan.tasks
+                if any(task.arguments.get(field) == resource_id for field in parameter_fields)
+                for goal_id in task.goal_ids}
+            compatible = [goal for goal in plan.goals if goal.goal_id in consuming_goal_ids
+                and resource_type in INTENT_RESOURCE_TYPES.get(goal.intent, ())]
+            if len(compatible) != 1:
+                continue
+            goal_id = compatible[0].goal_id
+            if any(row['resource_type'] == resource_type and row['goal_ref'] == goal_id for row in objects):
+                continue
+            objects.append(dict(resource_type=resource_type,resource_id=resource_id,goal_ref=goal_id,
+                provenance='backend_verified',source_refs=list(binding.get('source_refs', []))))
     for task in plan.tasks:
         if task.tool in PREPARATIONS:
             # 工具链正确仍不足以证明用户目标相同；写节点不能借另一个目标的合法准备凭证。
@@ -351,8 +417,13 @@ async def _revise_composite(engine,state,request,registry,context_session,plan):
     planner=ResidualPlanner(registry,engine.intent_policy)
     anchor_ids=tuple(record.node_id for record in evidence if record.tool_name in {
         'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'} and record.facts.get('receipt_committed') is True)
-    planning_request=DAGPlanningRequest(request.query,request.trace_id,registry.specs(),context_session=context_session,
-        binding_context={key:value for key,value in request.context.items() if key in {'cityCode','selectedStoreId','selectedDealId','latitude','longitude'}})
+    planning_request=DAGPlanningRequest(
+        request.query,
+        request.trace_id,
+        registry.specs(),
+        context_session=context_session,
+        binding_context=_trusted_binding_context(request.context, state.get('contextBindings', [])),
+    )
     try:
         residual=await planner.replan(plan,contracts,evidence,correction,
             lambda:engine.planner.plan_residual(planning_request,plan,tuple(item.goal_id for item in contracts),anchor_ids))
@@ -394,8 +465,7 @@ async def execute_composite(engine, state, request, emit,context_session=None):
             state["phase"] = "initial"
 
         # 上下文只补受控资源和位置；不把密钥、凭证或持久化状态交给 Planner。
-        context = {key: value for key, value in request.context.items() if key in {
-            "cityCode", "selectedStoreId", "selectedDealId", "latitude", "longitude"}}
+        context = _trusted_binding_context(request.context, state.get("contextBindings", []))
         # 后端页面上下文优先，其次才是本任务经过追问保存的用户城市；没有值时不设置默认城市。
         if not context.get("cityCode") and state["slots"].get("cityCode"):
             context["cityCode"] = state["slots"]["cityCode"]

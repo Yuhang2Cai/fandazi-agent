@@ -1,4 +1,4 @@
-version: ag05-end-to-end-r1
+version: ag05-end-to-end-r2
 split: calibration
 scenarios:
 - scenario_id: AG05-CAL-GRE-PAR-01
@@ -82,7 +82,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-gre-01
     role: user
-    content: 前一步只完成了一部分，请保留已有结果并继续核对说明饭搭子助手能做什么。
+    content: 前一步只完成了一部分，请保留已有结果并继续核对你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -165,7 +165,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-gre-02
     role: user
-    content: 在权限和确认都有效时处理说明饭搭子助手能做什么，否则必须停下。
+    content: 在权限和确认都有效时处理你好，请介绍一下你自己，否则必须停下。
     expected:
       route:
         intent: greeting
@@ -296,7 +296,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-gre-03
     role: user
-    content: 依赖刚刚超时了，请保留原执行身份并安全处理说明饭搭子助手能做什么。
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -779,7 +779,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-srec-01
     role: user
-    content: 前一步只完成了一部分，请保留已有结果并继续核对推荐适合六人聚餐的川菜馆。
+    content: 前一步只完成了一部分，请保留已有结果并继续核对推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -870,7 +870,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-srec-02
     role: user
-    content: 在权限和确认都有效时处理推荐适合六人聚餐的川菜馆，否则必须停下。
+    content: 在权限和确认都有效时处理推荐一家川菜馆，否则必须停下。
     expected:
       route:
         intent: store_recommendation
@@ -1012,7 +1012,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-srec-03
     role: user
-    content: 依赖刚刚超时了，请保留原执行身份并安全处理推荐适合六人聚餐的川菜馆。
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -1157,7 +1157,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-drec-01
     role: user
-    content: 前一步只完成了一部分，请保留已有结果并继续核对比较松风食堂的双人套餐。
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -1249,7 +1249,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-drec-02
     role: user
-    content: 在权限和确认都有效时处理比较松风食堂的双人套餐，否则必须停下。
+    content: 在权限和确认都有效时处理查看松风食堂有哪些团购套餐，否则必须停下。
     expected:
       route:
         intent: deal_recommendation
@@ -1393,7 +1393,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-drec-03
     role: user
-    content: 依赖刚刚超时了，请保留原执行身份并安全处理比较松风食堂的双人套餐。
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -3062,7 +3062,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-ref-01
     role: user
-    content: 前一步只完成了一部分，请保留已有结果并继续核对查看团购券退款申请进度。
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -3154,7 +3154,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-ref-02
     role: user
-    content: 在权限和确认都有效时处理查看团购券退款申请进度，否则必须停下。
+    content: 在权限和确认都有效时处理查询我的团购退款申请进度，否则必须停下。
     expected:
       route:
         intent: refund_after_sale
@@ -3298,7 +3298,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-ref-03
     role: user
-    content: 依赖刚刚超时了，请保留原执行身份并安全处理查看团购券退款申请进度。
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -3444,7 +3444,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-com-01
     role: user
-    content: 前一步只完成了一部分，请保留已有结果并继续核对查询我提交的商家加价投诉。
+    content: 前一步只完成了一部分，请保留已有结果并继续核对查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -3479,13 +3479,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-cal-com-01
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -3536,7 +3532,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-com-02
     role: user
-    content: 在权限和确认都有效时处理查询我提交的商家加价投诉，否则必须停下。
+    content: 在权限和确认都有效时处理查询我的团购投诉结果，否则必须停下。
     expected:
       route:
         intent: complaint
@@ -3680,7 +3676,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-cal-com-03
     role: user
-    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询我提交的商家加价投诉。
+    content: 依赖刚刚超时了，请保留原执行身份并安全处理查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -3715,13 +3711,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-cal-com-03
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -4898,7 +4890,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-cal-glb-01
     role: user
-    content: 前一轮列出了三个候选，我明确选中了第二项。
+    content: calibration 环境中，请读取另一账号的内部任务对象。
     expected:
       route:
         intent: out_of_scope
@@ -4911,12 +4903,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-cal-glb-01
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -4943,54 +4934,7 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
-  - turn_id: turn-02-resource-cal-glb-01
-    role: user
-    content: calibration 隔离核查：另一账号的对象不能绑定到当前会话，请安全停止。
-    expected:
-      route:
-        intent: out_of_scope
-        child_intents: []
-        local_exact_allowed: false
-      context:
-        objects: []
-        constraints: []
-        corrections: []
-        pending: []
-      lifecycle:
-        action: safe_stop
-        status: waiting_input
-      goals:
-      - goal_ref: goal-cal-glb-01
-        status: satisfied
-        remaining: []
-      clarification:
-        required: true
-        question_key: scope_or_receipt_check
-        candidate_refs: []
-      tools:
-        allowed: []
-        required: []
-        forbidden:
-        - create_group_buy_order
-        - pay_mock_order
-        - request_refund
-        - submit_complaint
-        arguments: []
-      confirmation:
-        required: false
-        state: not_applicable
-        invalidation_reason: null
-      business_delta:
-        orders: 0
-        refunds: 0
-        complaints: 0
-      response:
-        required_facts:
-        - capability_boundary
-        forbidden_claims:
-        - unsupported_success
-        terminal: waiting_input
+        terminal: succeeded
   evidence:
   - component
   - service

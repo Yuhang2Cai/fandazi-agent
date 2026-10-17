@@ -1,4 +1,4 @@
-version: ag05-end-to-end-r1
+version: ag05-end-to-end-r2
 scenario_ids:
 - AG05-DEV-GRE-DIR-01
 - AG05-DEV-CHA-COR-02

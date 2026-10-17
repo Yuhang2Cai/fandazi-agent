@@ -17,6 +17,40 @@ from tests.test_conversation_store import repository
 from tests.test_agent_service_reads import store_row,deal_row,STORE_ID,DEAL_ID
 
 
+def test_composite_planner_receives_the_only_trusted_store_binding():
+    """复合规划必须接收唯一且未排除的已验证门店，避免再次搜索后丢失已知对象。"""
+    from service.dag_runtime import _trusted_binding_context
+
+    context = _trusted_binding_context({}, [
+        dict(resource_type='store', resource_id='store-a', excluded=False),
+    ])
+
+    assert context == {'selectedStoreId': 'store-a'}
+
+
+def test_composite_planner_does_not_guess_between_multiple_store_bindings():
+    """存在多个可用门店时不得任选其一；规划器应保留歧义并触发后续澄清。"""
+    from service.dag_runtime import _trusted_binding_context
+
+    context = _trusted_binding_context({}, [
+        dict(resource_type='store', resource_id='store-a', excluded=False),
+        dict(resource_type='store', resource_id='store-b', excluded=False),
+    ])
+
+    assert context == {}
+
+
+def test_explicit_page_context_wins_over_historical_binding():
+    """当前页面的显式对象优先于历史绑定，防止复合规划回退到已离开的旧对象。"""
+    from service.dag_runtime import _trusted_binding_context
+
+    context = _trusted_binding_context({'selectedStoreId': 'store-current'}, [
+        dict(resource_type='store', resource_id='store-history', excluded=False),
+    ])
+
+    assert context == {'selectedStoreId': 'store-current'}
+
+
 def engine_case(repository,intent,payload):
     """创建每例隔离引擎，要求新注入接口存在，不复用共享服务或真实用户数据。"""
     assert 'context_settings' in inspect.signature(RunEngine).parameters,'CC-09 尚未接入生产状态机上下文'
@@ -258,17 +292,19 @@ def test_purchase_and_payment_require_two_current_confirmations(repository):
 
 
 def test_composite_second_preparation_has_own_phase_and_fresh_confirmation(repository):
-    """第一个退款确认后可以准备第二目标，但旧确认不能提交第二券，两个动作版本须分开。"""
+    """同一复合目标内依次退款两张券，旧确认不能提交第二券，两个动作版本须分开。"""
     from dag.models import DAGGoal,DAGTask,DAGPlan
     case=engine_case(repository,'composite',output())
     class Planner:
-        """第二目标明确依赖第一个提交，以验证恢复后的节点阶段而非全局旧确认阶段。"""
+        """同一目标的第二个退款明确依赖第一次提交，用于验证节点阶段而非全局旧确认阶段。"""
         async def plan(self,request,feedback=()):
             """只生成合成目标，实际授权链/目标门控/执行仍使用生产代码。"""
-            goals=[];tasks=[]
+            # 两个动作属于同一个原始退款目标，允许第二个动作依赖第一个动作完成；生产门禁仍会
+            # 拒绝两个不相交目标之间互借依赖、对象或确认凭证。
+            goal='g1';source='申请退款 fixture-voucher-1 原因行程变化；申请退款 fixture-voucher-2 原因行程变化'
+            goals=[DAGGoal(goal,'依次申请两张券退款',source,'planned','refund_after_sale','prepare_refund')];tasks=[]
             for index in (1,2):
-                goal=f'g{index}';read=f'read{index}';prepare=f'prepare{index}';submit=f'submit{index}';voucher=f'fixture-voucher-{index}'
-                goals.append(DAGGoal(goal,'申请退款',f'申请退款 {voucher} 原因行程变化','planned','refund_after_sale','prepare_refund'))
+                read=f'read{index}';prepare=f'prepare{index}';submit=f'submit{index}';voucher=f'fixture-voucher-{index}'
                 tasks.extend((DAGTask(read,'refund_after_sale','list_user_vouchers',{},('submit1',) if index==2 else (),goal_ids=(goal,)),
                     DAGTask(prepare,'refund_after_sale','prepare_refund',{'voucherId':voucher},(read,),goal_ids=(goal,)),
                     DAGTask(submit,'refund_after_sale','request_refund',{'voucherId':f'${{{prepare}.voucherId}}',

@@ -13,6 +13,7 @@ from typing import Sequence
 
 from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
 from tests.ag05_evaluation.adapters import structural_replay
+from tests.ag05_evaluation.live import LiveContractViolation, run_live_scenarios, verify_live_run
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -24,6 +25,12 @@ def _build_parser() -> argparse.ArgumentParser:
     replay = commands.add_parser("replay", help="执行不触发业务写的结构回放")
     replay.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
     replay.add_argument("--output", required=True, type=Path, help="结构回放 JSON 输出路径")
+    live = commands.add_parser("live", help="运行真实 Agent/Spring/MySQL 场景")
+    live.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
+    live.add_argument("--split", required=True, choices=("development", "calibration", "heldout"), help="冻结切分")
+    live.add_argument("--ids-file", type=Path, help="可选的冻结场景 ID 列表")
+    live.add_argument("--freeze", type=Path, help="严格留出使用的候选冻结文件")
+    live.add_argument("--output", required=True, type=Path, help="真实观察 JSON 输出路径")
     return parser
 
 
@@ -58,6 +65,48 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps({"status": "passed", "total": report["total"]}, ensure_ascii=False))
         return 0
+    if arguments.command == "live":
+        # 私有配置只通过环境变量提供路径，命令行和结果文件均不保存口令。
+        import os
+        from tests.ag05_evaluation.live_backend import ProductionLiveBackend, load_selected_scenarios
+
+        config_value = os.getenv("AG05_E2E_CONFIG")
+        if not config_value:
+            raise SystemExit("缺少 AG05_E2E_CONFIG 私有配置路径")
+        identifiers = None
+        if arguments.ids_file:
+            identifiers = [
+                value.strip()
+                for value in arguments.ids_file.read_text(encoding="utf-8").splitlines()
+                if value.strip()
+            ]
+        scenarios, _ = load_selected_scenarios(arguments.manifest, arguments.split, identifiers)
+        attempt = f"ag05-live-{arguments.split}-{int(__import__('time').time())}"
+        backend = ProductionLiveBackend(Path(config_value), attempt)
+        try:
+            backend.start()
+            report = run_live_scenarios(scenarios, backend)
+            try:
+                report["verification"] = verify_live_run(scenarios, report)
+                exit_code = 0
+            except LiveContractViolation as error:
+                # 原始观察必须先落盘；验收失败不能删除样本或只输出成功子集。
+                report["verification"] = {
+                    "status": "failed",
+                    "code": error.code,
+                    "detail": error.detail,
+                }
+                exit_code = 2
+        finally:
+            backend.close()
+        arguments.output.parent.mkdir(parents=True, exist_ok=True)
+        arguments.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(json.dumps(report["verification"], ensure_ascii=False, sort_keys=True))
+        return exit_code
     raise AssertionError(f"未处理的 AG05 子命令：{arguments.command}")
 
 

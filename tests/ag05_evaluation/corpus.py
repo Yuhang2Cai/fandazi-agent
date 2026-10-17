@@ -95,6 +95,14 @@ def _validate_scenario(scenario: object, split: str, validator: jsonschema.Draft
     if scenario["split"] != split:
         raise CorpusValidationError(f"split_mismatch:{scenario['scenario_id']}:{scenario['split']}:{split}")
 
+    # U+FFFD 表示文本在错误字符集解码时已有字节不可逆丢失。此类输入即使结构和摘要都合法，
+    # 也不能代表人工冻结的自然语言，因此必须在模型调用之前拒绝，而不是把路由失败算作模型误差。
+    for turn in scenario["turns"]:
+        if "\ufffd" in turn["content"]:
+            raise CorpusValidationError(
+                f"mojibake_content:{scenario['scenario_id']}:{turn['turn_id']}"
+            )
+
     # 写工具必须同时冻结确认和可观察业务增量，避免把“调用成功”当成业务完成。
     for turn in scenario["turns"]:
         expected = turn["expected"]

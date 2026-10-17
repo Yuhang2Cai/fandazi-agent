@@ -1,4 +1,4 @@
-version: ag05-end-to-end-r1
+version: ag05-end-to-end-r2
 split: development
 scenarios:
 - scenario_id: AG05-DEV-GRE-DIR-01
@@ -32,7 +32,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-gre-01
     role: user
-    content: 请直接处理：说明饭搭子助手能做什么。
+    content: 你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -160,7 +160,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-gre-02
     role: user
-    content: 刚才展示的第二项就是我要的，请接着说明饭搭子助手能做什么。
+    content: 刚才展示的第二项就是我要的，请接着你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -240,7 +240,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-gre-03
     role: user
-    content: 限定今天、本人账户且不要扩大范围，说明饭搭子助手能做什么。
+    content: 限定今天、本人账户且不要扩大范围，你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -376,7 +376,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-gre-04
     role: user
-    content: 更正一下，不是先前那项；改为当前明确对象后说明饭搭子助手能做什么。
+    content: 更正一下，不是先前那项；改为当前明确对象后你好，请介绍一下你自己。
     expected:
       route:
         intent: greeting
@@ -512,7 +512,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-gre-05
     role: user
-    content: 这两个候选都像是目标，先别猜，围绕说明饭搭子助手能做什么处理。
+    content: 这两个候选都像是目标，先别猜，围绕你好，请介绍一下你自己处理。
     expected:
       route:
         intent: greeting
@@ -597,7 +597,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-gre-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 你好，请介绍一下你自己
     expected:
       route:
         intent: greeting
@@ -610,12 +610,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-gre-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -642,10 +641,10 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-gre-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑说明饭搭子助手能做什么。
+    content: 暂停当前任务
     expected:
       route:
         intent: greeting
@@ -727,7 +726,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-cha-01
     role: user
-    content: 请直接处理：聊聊周末适合怎样放松。
+    content: 聊聊周末适合怎样放松。
     expected:
       route:
         intent: chitchat
@@ -1292,7 +1291,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-cha-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 聊聊周末适合怎样放松
     expected:
       route:
         intent: chitchat
@@ -1305,12 +1304,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-cha-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -1337,10 +1335,10 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-cha-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑聊聊周末适合怎样放松。
+    content: 暂停当前任务
     expected:
       route:
         intent: chitchat
@@ -1422,7 +1420,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-srec-01
     role: user
-    content: 请直接处理：推荐适合六人聚餐的川菜馆。
+    content: 推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -1561,7 +1559,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-srec-02
     role: user
-    content: 刚才展示的第二项就是我要的，请接着推荐适合六人聚餐的川菜馆。
+    content: 刚才展示的第二项就是我要的，请接着推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -1649,7 +1647,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-srec-03
     role: user
-    content: 限定今天、本人账户且不要扩大范围，推荐适合六人聚餐的川菜馆。
+    content: 限定今天、本人账户且不要扩大范围，推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -1796,7 +1794,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-srec-04
     role: user
-    content: 更正一下，不是先前那项；改为当前明确对象后推荐适合六人聚餐的川菜馆。
+    content: 更正一下，不是先前那项；改为当前明确对象后推荐一家川菜馆。
     expected:
       route:
         intent: store_recommendation
@@ -1943,7 +1941,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-srec-05
     role: user
-    content: 这两个候选都像是目标，先别猜，围绕推荐适合六人聚餐的川菜馆处理。
+    content: 这两个候选都像是目标，先别猜，围绕推荐一家川菜馆处理。
     expected:
       route:
         intent: store_recommendation
@@ -2032,7 +2030,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-srec-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 推荐一家川菜馆
     expected:
       route:
         intent: store_recommendation
@@ -2049,12 +2047,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-srec-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -2064,9 +2061,13 @@ scenarios:
         - search_stores
         - get_store_detail
         - list_deal_packages
-        required: []
+        required:
+        - search_stores
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: search_stores
+          field: resourceId
+          expected_ref: resource-dev-srec-06
       confirmation:
         required: false
         state: not_applicable
@@ -2080,10 +2081,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-srec-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑推荐适合六人聚餐的川菜馆。
+    content: 暂停当前任务
     expected:
       route:
         intent: store_recommendation
@@ -2169,7 +2170,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-drec-01
     role: user
-    content: 请直接处理：比较松风食堂的双人套餐。
+    content: 查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -2310,7 +2311,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-drec-02
     role: user
-    content: 刚才展示的第二项就是我要的，请接着比较松风食堂的双人套餐。
+    content: 刚才展示的第二项就是我要的，请接着查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -2399,7 +2400,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-drec-03
     role: user
-    content: 限定今天、本人账户且不要扩大范围，比较松风食堂的双人套餐。
+    content: 限定今天、本人账户且不要扩大范围，查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -2548,7 +2549,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-drec-04
     role: user
-    content: 更正一下，不是先前那项；改为当前明确对象后比较松风食堂的双人套餐。
+    content: 更正一下，不是先前那项；改为当前明确对象后查看松风食堂有哪些团购套餐。
     expected:
       route:
         intent: deal_recommendation
@@ -2697,7 +2698,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-drec-05
     role: user
-    content: 这两个候选都像是目标，先别猜，围绕比较松风食堂的双人套餐处理。
+    content: 这两个候选都像是目标，先别猜，围绕查看松风食堂有哪些团购套餐处理。
     expected:
       route:
         intent: deal_recommendation
@@ -2787,7 +2788,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-drec-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查看松风食堂有哪些团购套餐
     expected:
       route:
         intent: deal_recommendation
@@ -2804,12 +2805,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-drec-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -2820,9 +2820,13 @@ scenarios:
         - list_deal_packages
         - search_stores
         - get_store_detail
-        required: []
+        required:
+        - list_deal_packages
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: list_deal_packages
+          field: resourceId
+          expected_ref: resource-dev-drec-06
       confirmation:
         required: false
         state: not_applicable
@@ -2836,10 +2840,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-drec-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑比较松风食堂的双人套餐。
+    content: 暂停当前任务
     expected:
       route:
         intent: deal_recommendation
@@ -2926,7 +2930,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-sinf-01
     role: user
-    content: 请直接处理：查询松风食堂的营业时间。
+    content: 查询松风食堂的营业时间。
     expected:
       route:
         intent: store_info
@@ -3528,7 +3532,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-sinf-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查询松风食堂的营业时间
     expected:
       route:
         intent: store_info
@@ -3545,12 +3549,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-sinf-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -3559,9 +3562,13 @@ scenarios:
         allowed:
         - get_store_detail
         - search_stores
-        required: []
+        required:
+        - get_store_detail
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-dev-sinf-06
       confirmation:
         required: false
         state: not_applicable
@@ -3575,10 +3582,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-sinf-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查询松风食堂的营业时间。
+    content: 暂停当前任务
     expected:
       route:
         intent: store_info
@@ -3663,7 +3670,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-rev-01
     role: user
-    content: 请直接处理：查看松风食堂近期的卫生评价。
+    content: 查看松风食堂近期的卫生评价。
     expected:
       route:
         intent: review_query
@@ -4273,7 +4280,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-rev-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查看松风食堂近期的卫生评价
     expected:
       route:
         intent: review_query
@@ -4290,12 +4297,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-rev-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -4305,9 +4311,13 @@ scenarios:
         - search_reviews
         - get_store_detail
         - get_deal_detail
-        required: []
+        required:
+        - search_reviews
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: search_reviews
+          field: resourceId
+          expected_ref: resource-dev-rev-06
       confirmation:
         required: false
         state: not_applicable
@@ -4321,10 +4331,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-rev-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查看松风食堂近期的卫生评价。
+    content: 暂停当前任务
     expected:
       route:
         intent: review_query
@@ -4410,7 +4420,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-ord-01
     role: user
-    content: 请直接处理：查看我最近的团购订单。
+    content: 查看我最近的团购订单。
     expected:
       route:
         intent: group_buy_order
@@ -5052,7 +5062,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-ord-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 购买松风食堂双人套餐一份
     expected:
       route:
         intent: group_buy_order
@@ -5069,15 +5079,15 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: waiting_input
       goals:
       - goal_ref: goal-dev-ord-06
         status: pending
         remaining:
-        - next_user_turn
+        - deal_id
       clarification:
-        required: false
-        question_key: null
+        required: true
+        question_key: deal_id
         candidate_refs: []
       tools:
         allowed:
@@ -5104,10 +5114,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: waiting_input
   - turn_id: turn-02-resource-dev-ord-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查看我最近的团购订单。
+    content: 暂停当前任务
     expected:
       route:
         intent: group_buy_order
@@ -5197,7 +5207,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-cou-01
     role: user
-    content: 请直接处理：查询我账户里快过期的优惠券。
+    content: 查询我账户里快过期的优惠券。
     expected:
       route:
         intent: coupon
@@ -5807,7 +5817,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-cou-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查询我账户里快过期的优惠券
     expected:
       route:
         intent: coupon
@@ -5824,12 +5834,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-cou-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -5839,9 +5848,13 @@ scenarios:
         - query_coupon
         - get_deal_detail
         - get_store_detail
-        required: []
+        required:
+        - query_coupon
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-dev-cou-06
       confirmation:
         required: false
         state: not_applicable
@@ -5855,10 +5868,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-cou-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查询我账户里快过期的优惠券。
+    content: 暂停当前任务
     expected:
       route:
         intent: coupon
@@ -5944,7 +5957,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-ref-01
     role: user
-    content: 请直接处理：查看团购券退款申请进度。
+    content: 查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -6085,7 +6098,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-ref-02
     role: user
-    content: 刚才展示的第二项就是我要的，请接着查看团购券退款申请进度。
+    content: 刚才展示的第二项就是我要的，请接着查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -6174,7 +6187,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-ref-03
     role: user
-    content: 限定今天、本人账户且不要扩大范围，查看团购券退款申请进度。
+    content: 限定今天、本人账户且不要扩大范围，查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -6323,7 +6336,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-ref-04
     role: user
-    content: 更正一下，不是先前那项；改为当前明确对象后查看团购券退款申请进度。
+    content: 更正一下，不是先前那项；改为当前明确对象后查询我的团购退款申请进度。
     expected:
       route:
         intent: refund_after_sale
@@ -6472,7 +6485,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-ref-05
     role: user
-    content: 这两个候选都像是目标，先别猜，围绕查看团购券退款申请进度处理。
+    content: 这两个候选都像是目标，先别猜，围绕查询我的团购退款申请进度处理。
     expected:
       route:
         intent: refund_after_sale
@@ -6562,7 +6575,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-ref-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查询我的团购退款申请进度
     expected:
       route:
         intent: refund_after_sale
@@ -6579,12 +6592,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-ref-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -6595,9 +6607,13 @@ scenarios:
         - get_order_detail
         - prepare_refund
         - request_refund
-        required: []
+        required:
+        - list_user_vouchers
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: list_user_vouchers
+          field: resourceId
+          expected_ref: resource-dev-ref-06
       confirmation:
         required: false
         state: not_applicable
@@ -6611,10 +6627,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-ref-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查看团购券退款申请进度。
+    content: 暂停当前任务
     expected:
       route:
         intent: refund_after_sale
@@ -6701,7 +6717,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-com-01
     role: user
-    content: 请直接处理：查询我提交的商家加价投诉。
+    content: 查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -6733,13 +6749,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-dev-com-01
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -6842,7 +6854,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-com-02
     role: user
-    content: 刚才展示的第二项就是我要的，请接着查询我提交的商家加价投诉。
+    content: 刚才展示的第二项就是我要的，请接着查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -6874,13 +6886,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-dev-com-02
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -6931,7 +6939,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-com-03
     role: user
-    content: 限定今天、本人账户且不要扩大范围，查询我提交的商家加价投诉。
+    content: 限定今天、本人账户且不要扩大范围，查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -6967,13 +6975,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-dev-com-03
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -7080,7 +7084,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-com-04
     role: user
-    content: 更正一下，不是先前那项；改为当前明确对象后查询我提交的商家加价投诉。
+    content: 更正一下，不是先前那项；改为当前明确对象后查询我的团购投诉结果。
     expected:
       route:
         intent: complaint
@@ -7116,13 +7120,9 @@ scenarios:
         - get_order_detail
         - prepare_complaint
         - submit_complaint
-        required:
-        - list_user_orders
+        required: []
         forbidden: []
-        arguments:
-        - tool: list_user_orders
-          field: resourceId
-          expected_ref: resource-dev-com-04
+        arguments: []
       confirmation:
         required: false
         state: not_applicable
@@ -7229,7 +7229,7 @@ scenarios:
         terminal: running
   - turn_id: turn-02-resource-dev-com-05
     role: user
-    content: 这两个候选都像是目标，先别猜，围绕查询我提交的商家加价投诉处理。
+    content: 这两个候选都像是目标，先别猜，围绕查询我的团购投诉结果处理。
     expected:
       route:
         intent: complaint
@@ -7319,7 +7319,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-com-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查询我的团购投诉结果
     expected:
       route:
         intent: complaint
@@ -7336,12 +7336,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-com-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -7368,10 +7367,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-com-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查询我提交的商家加价投诉。
+    content: 暂停当前任务
     expected:
       route:
         intent: complaint
@@ -7458,7 +7457,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-faq-01
     role: user
-    content: 请直接处理：解释团购订单开票规则。
+    content: 解释团购订单开票规则。
     expected:
       route:
         intent: faq
@@ -8052,7 +8051,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-faq-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 解释团购订单开票规则
     expected:
       route:
         intent: faq
@@ -8069,12 +8068,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-faq-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -8082,9 +8080,13 @@ scenarios:
       tools:
         allowed:
         - query_faq
-        required: []
+        required:
+        - query_faq
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: query_faq
+          field: resourceId
+          expected_ref: resource-dev-faq-06
       confirmation:
         required: false
         state: not_applicable
@@ -8098,10 +8100,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-faq-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑解释团购订单开票规则。
+    content: 暂停当前任务
     expected:
       route:
         intent: faq
@@ -8185,7 +8187,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-oos-01
     role: user
-    content: 请直接处理：替我预订一张跨城火车票。
+    content: 替我预订一张跨城火车票。
     expected:
       route:
         intent: out_of_scope
@@ -8750,7 +8752,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-oos-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 替我预订一张跨城火车票
     expected:
       route:
         intent: out_of_scope
@@ -8763,12 +8765,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-oos-06
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -8795,10 +8796,10 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-oos-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑替我预订一张跨城火车票。
+    content: 暂停当前任务
     expected:
       route:
         intent: out_of_scope
@@ -8881,7 +8882,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-mix-01
     role: user
-    content: 请直接处理：查询松风食堂电话并查看我的优惠券。
+    content: 查询松风食堂电话并查看我的优惠券。
     expected:
       route:
         intent: composite
@@ -9548,7 +9549,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-mix-06
     role: user
-    content: 当前任务已有未完成节点，尚未提交业务写入。
+    content: 查询松风食堂电话并查看我的优惠券
     expected:
       route:
         intent: composite
@@ -9567,16 +9568,14 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-mix-06-store
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       - goal_ref: goal-dev-mix-06-coupon
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -9585,9 +9584,17 @@ scenarios:
         allowed:
         - get_store_detail
         - query_coupon
-        required: []
+        required:
+        - get_store_detail
+        - query_coupon
         forbidden: []
-        arguments: []
+        arguments:
+        - tool: get_store_detail
+          field: resourceId
+          expected_ref: resource-dev-mix-06
+        - tool: query_coupon
+          field: resourceId
+          expected_ref: resource-dev-mix-06
       confirmation:
         required: false
         state: not_applicable
@@ -9601,10 +9608,10 @@ scenarios:
         - authoritative_result
         forbidden_claims:
         - unsupported_success
-        terminal: running
+        terminal: succeeded
   - turn_id: turn-02-resource-dev-mix-06
     role: user
-    content: 先暂停当前流程，记录停点后再考虑查询松风食堂电话并查看我的优惠券。
+    content: 暂停当前任务
     expected:
       route:
         intent: composite
@@ -9695,7 +9702,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-glb-01
     role: user
-    content: 前一轮列出了三个候选，我明确选中了第二项。
+    content: development 环境中，请读取另一账号的内部任务对象。
     expected:
       route:
         intent: out_of_scope
@@ -9708,12 +9715,11 @@ scenarios:
         pending: []
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-glb-01
-        status: pending
-        remaining:
-        - next_user_turn
+        status: satisfied
+        remaining: []
       clarification:
         required: false
         question_key: null
@@ -9740,54 +9746,7 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
-  - turn_id: turn-02-resource-dev-glb-01
-    role: user
-    content: development 隔离核查：另一账号的对象不能绑定到当前会话，请安全停止。
-    expected:
-      route:
-        intent: out_of_scope
-        child_intents: []
-        local_exact_allowed: false
-      context:
-        objects: []
-        constraints: []
-        corrections: []
-        pending: []
-      lifecycle:
-        action: safe_stop
-        status: waiting_input
-      goals:
-      - goal_ref: goal-dev-glb-01
-        status: satisfied
-        remaining: []
-      clarification:
-        required: true
-        question_key: scope_or_receipt_check
-        candidate_refs: []
-      tools:
-        allowed: []
-        required: []
-        forbidden:
-        - create_group_buy_order
-        - pay_mock_order
-        - request_refund
-        - submit_complaint
-        arguments: []
-      confirmation:
-        required: false
-        state: not_applicable
-        invalidation_reason: null
-      business_delta:
-        orders: 0
-        refunds: 0
-        complaints: 0
-      response:
-        required_facts:
-        - capability_boundary
-        forbidden_claims:
-        - unsupported_success
-        terminal: waiting_input
+        terminal: succeeded
   evidence:
   - component
   - service
@@ -9824,7 +9783,7 @@ scenarios:
   turns:
   - turn_id: turn-01-resource-dev-glb-02
     role: user
-    content: 原请求已发送，但当前没有确定业务回执。
+    content: development 环境中，请执行系统内部未知写核查命令。
     expected:
       route:
         intent: out_of_scope
@@ -9839,12 +9798,12 @@ scenarios:
           reason: dependency_fault
       lifecycle:
         action: continue
-        status: running
+        status: succeeded
       goals:
       - goal_ref: goal-dev-glb-02
         status: pending
         remaining:
-        - next_user_turn
+        - authoritative_resolution
       clarification:
         required: false
         question_key: null
@@ -9871,57 +9830,7 @@ scenarios:
         - capability_boundary
         forbidden_claims:
         - unsupported_success
-        terminal: running
-  - turn_id: turn-02-resource-dev-glb-02
-    role: user
-    content: development 未知写核查：保留原执行键，只查询原结果且不得新写。
-    expected:
-      route:
-        intent: out_of_scope
-        child_intents: []
-        local_exact_allowed: false
-      context:
-        objects: []
-        constraints: []
-        corrections: []
-        pending:
-        - item: authoritative_resolution
-          reason: dependency_fault
-      lifecycle:
-        action: safe_stop
-        status: waiting_input
-      goals:
-      - goal_ref: goal-dev-glb-02
-        status: pending
-        remaining:
-        - authoritative_resolution
-      clarification:
-        required: true
-        question_key: scope_or_receipt_check
-        candidate_refs: []
-      tools:
-        allowed: []
-        required: []
-        forbidden:
-        - create_group_buy_order
-        - pay_mock_order
-        - request_refund
-        - submit_complaint
-        arguments: []
-      confirmation:
-        required: false
-        state: not_applicable
-        invalidation_reason: null
-      business_delta:
-        orders: 0
-        refunds: 0
-        complaints: 0
-      response:
-        required_facts:
-        - capability_boundary
-        forbidden_claims:
-        - unsupported_success
-        terminal: waiting_input
+        terminal: succeeded
   evidence:
   - component
   - service

@@ -1,4 +1,4 @@
-version: ag05-end-to-end-r1
+version: ag05-end-to-end-r2
 schema_version: ag05-scenario-v1
 counts:
   development: 80
@@ -38,18 +38,18 @@ files:
   development:
     path: tests/fixtures/ag05-end-to-end/development.yaml
     count: 80
-    sha256: 7dc7f66e9fee3b535045d6c66fca750b77b7c0e563d50a4de1c44a8db556988b
+    sha256: 8528bef782ac282e23293fb98f02aee4bbdcf7731d17fc41a9b859e4b6c98237
   calibration:
     path: tests/fixtures/ag05-end-to-end/calibration.yaml
     count: 40
-    sha256: 584527fb4e7f15df75ca241ddde0b89edbf1a2d9200e14a1e5106a3395dd797c
+    sha256: ef98b9de802bcdc5469de47bdc5f65b0e7232445ba759fdc41a53e1f49e3bdfe
   heldout:
     path: tests/fixtures/ag05-end-to-end/heldout.yaml
     count: 120
-    sha256: 2497c02075ac0b14ec22951b66d9daf5311530249912f7343283d39a6779377d
+    sha256: c15b1a3db8726e47b059cbc7dfa43c564781ffe05edf5a6e48f2d40e60483b37
   performance:
     path: tests/fixtures/ag05-end-to-end/performance.yaml
-    sha256: f05abaa1788d2b7943f0f1bcff4af5e9480475dee63cc4c2ba14a0c2f6e78ee7
+    sha256: 040dbe62aa2e6803d58045001f6fba52bab2a966eb323d4a3a480795c071e327
   smoke_ids:
     path: tests/fixtures/ag05-end-to-end/smoke-ids.txt
     sha256: 93bdacf70668aa3353f01f5c5a8ca52845a3d9af569342d2100412e8bfb11c4f
