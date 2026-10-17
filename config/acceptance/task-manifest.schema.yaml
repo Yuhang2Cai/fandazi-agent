@@ -150,6 +150,7 @@ $defs:
       - android.assemble
       - ui.maestro.task-lifecycle
       - ui.maestro.goal-recovery
+      - ui.maestro.goal-recovery-states
       - quality.intent13
       - quality.context
       - quality.task-lifecycle

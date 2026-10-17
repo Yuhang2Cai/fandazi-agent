@@ -333,9 +333,9 @@ AV2-07 检查点（2026-10-17）：7 项 CLI 红测均命中入口缺失；实�
 
 **前置：** AV2-07；只建立 AG05 入口，不宣称 AG05 业务验收通过。**文件：** 新增 `config/acceptance/tasks/ag05-end-to-end.yaml`、`tests/acceptance/test_ag05_manifest.py`；修改 `verification-policy.yaml`。
 
-- [ ] **AV2-08.1** 核对 Agent `master` 与 Android/Spring `master` 的实际 SHA、根环境变量和已有 AG01—AG04 测试/运行器/马斯特罗流。若 master 已变化，先记录新 SHA 和差异，不沿用本计划中的旧值。**通过条件：** 每个仓库基线可解析且工作树来源清楚。**证据：** `source-start.json`。
+- [x] **AV2-08.1** 核对 Agent `master` 与 Android/Spring `master` 的实际 SHA、根环境变量和已有 AG01—AG04 测试/运行器/马斯特罗流。若 master 已变化，先记录新 SHA 和差异，不沿用本计划中的旧值。**通过条件：** 每个仓库基线可解析且工作树来源清楚。**证据：** `source-start.json`。
 
-- [ ] **AV2-08.2** 建立清单覆盖失败测试，要求十三类、上下文/指代、切换暂停取消恢复、目标部分失败、真实工具与权限、未知写入、Android、质量、性能、双仓构建和最终回归都有稳定动作 ID；动作必须落在正确 V 阶段并有前置依赖。
+- [x] **AV2-08.2** 建立清单覆盖失败测试，要求十三类、上下文/指代、切换暂停取消恢复、目标部分失败、真实工具与权限、未知写入、Android、质量、性能、双仓构建和最终回归都有稳定动作 ID；动作必须落在正确 V 阶段并有前置依赖。
 
   ```python
   """AG05 清单必须覆盖所有既有能力层，不能只跑最终 pytest 全量。"""
@@ -350,13 +350,15 @@ AV2-07 检查点（2026-10-17）：7 项 CLI 红测均命中入口缺失；实�
       }
   ```
 
-- [ ] **AV2-08.3** 在策略中登记 AG05 使用的实际动作：V2 驱动保护；V3 的 `agent.intent13/context/task-lifecycle/goal-recovery`；V4 的跨模块及跨仓契约；V5 的四组现有在线运行器和真实工具/权限/未知写核查；V6 的 Android 构建、AG03/AG04 Maestro；V7 的现有质量与性能驱动；V8 的 Agent 全量、Spring 全量/打包、Android 单测/lint/构建和隔离源码闭合。动作参数只放受信策略，不放任务清单。
+- [x] **AV2-08.3** 在策略中登记 AG05 使用的实际动作：V2 驱动保护；V3 的 `agent.intent13/context/task-lifecycle/goal-recovery`；V4 的跨模块及跨仓契约；V5 的四组现有在线运行器和真实工具/权限/未知写核查；V6 的 Android 构建、AG03/AG04 Maestro；V7 的现有质量与性能驱动；V8 的 Agent 全量、Spring 全量/打包、Android 单测/lint/构建和隔离源码闭合。动作参数只放受信策略，不放任务清单。
 
-- [ ] **AV2-08.4** 创建可通过 V0 校验的 AG05 清单，固定 AG01—AG04 已有方案、计划、契约和数据集的真实 SHA256/分母、两个仓库基线、必需动作及 `.runtime/acceptance/ag05-end-to-end`。清单元数据明确这些是“既有分层回归输入”；尚未形成的 AG05 统一多轮金标不得伪造摘要或分母，须在 AG05 规格任务中作为新增冻结输入后才允许完整运行。
+- [x] **AV2-08.4** 创建可通过 V0 校验的 AG05 清单，固定 AG01—AG04 已有方案、计划、契约和数据集的真实 SHA256/分母、两个仓库基线、必需动作及 `.runtime/acceptance/ag05-end-to-end`。清单元数据明确这些是“既有分层回归输入”；尚未形成的 AG05 统一多轮金标不得伪造摘要或分母，须在 AG05 规格任务中作为新增冻结输入后才允许完整运行。
 
-- [ ] **AV2-08.5** 运行 `python -m pytest tests/acceptance/test_ag05_manifest.py tests/acceptance/test_policy_contract.py -q`，再运行 `validate` 和 `select`。**通过条件：** 清单与动作映射校验通过，选择结果覆盖所有风险且不启动外部动作；另以结构化 `future_required_inputs` 报告 AG05 统一多轮金标、固定门槛和新场景编号尚待其规格冻结。该缺口不影响门控工具交付，也不能计作 AG05 业务通过。**证据：** 覆盖矩阵、选择结果和未来输入清单。
+- [x] **AV2-08.5** 运行 `python -m pytest tests/acceptance/test_ag05_manifest.py tests/acceptance/test_policy_contract.py -q`，再运行 `validate` 和 `select`。**通过条件：** 清单与动作映射校验通过，选择结果覆盖所有风险且不启动外部动作；另以结构化 `future_required_inputs` 报告 AG05 统一多轮金标、固定门槛和新场景编号尚待其规格冻结。该缺口不影响门控工具交付，也不能计作 AG05 业务通过。**证据：** 覆盖矩阵、选择结果和未来输入清单。
 
-- [ ] **AV2-08.6** 精确提交。**提交：** `git commit -m "config: 建立 AG05 验收动作映射"`。
+- [x] **AV2-08.6** 精确提交。**提交：** `git commit -m "config: 建立 AG05 验收动作映射"`。
+
+AV2-08 检查点（2026-10-17）：确认 Agent master 为 `eaeb0496fff6c4ae9f409b7812700906afc938b3`，phone Android/Spring master 为 `4140603204b16134ff1a62f2653808b07c00f686`；phone 仅存在任务外未跟踪内容，本任务只读核对。9 项清单红测命中 AG05 清单缺失；首次绿测又发现策略引用了不存在的 AG04 Maestro 文件，已按 phone master 的实际“执行操作”和“六状态”两条流程拆成两个必需动作并纳入 Android 最终回归依赖。最终清单固定 8 份 AG01—AG04 规格/计划、3 份契约、4 份既有分层数据（120/120/120/80）和 26 个必需动作；定向 19 项、门控全套 101 项通过，`validate/select` 均退出 0 且未启动外部动作。覆盖矩阵、来源和未来输入缺口位于 `.runtime/acceptance/ag05-end-to-end/`；AG05 统一多轮金标、固定门槛和新场景编号仍待 AG05 规格冻结，未计作业务通过。
 
 ## AV2-09 综合验收、文档同步与合并检查点（V0—V8 工具自身）
 

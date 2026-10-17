@@ -1,0 +1,89 @@
+# AG05 端到端验收入口：固定 AG01—AG04 已有分层输入和完整动作覆盖。
+# 本文件建立动作映射，不表示 AG05 统一多轮金标、门槛或业务验收已经完成。
+schema_version: acceptance-v2
+task_id: ag05-end-to-end
+repositories:
+  agent:
+    root_env: AGENT_ROOT
+    base_commit: eaeb0496fff6c4ae9f409b7812700906afc938b3
+  phone:
+    # Android 与 Spring 位于同一 phone-agent 仓库，二者共享这一固定 master。
+    root_env: PHONE_ROOT
+    base_commit: 4140603204b16134ff1a62f2653808b07c00f686
+frozen_inputs:
+  specifications:
+    - path: docs/superpowers/specs/2026-10-10-intent13-b2-master-integration-design.md
+      sha256: 23c17057e5a01eb79cafdcd5e17052971169a7a4fc932cdd57461de3bce28997
+    - path: docs/superpowers/specs/2026-10-10-context-coreference-design.md
+      sha256: d726bbb31ce1928c23413709b23c88c37d096d267bd337b9489ccf48eb288f52
+    - path: docs/superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md
+      sha256: a9e4d98c65dcd87de6051003e7f3ea65264eae96e6107a567543bea5c86771e7
+    - path: docs/superpowers/specs/2026-10-15-ag04-goal-recovery-design.md
+      sha256: d9596d592f024af37c811400166210a74f4dc3914a13a8d231b2d1d91a2450e1
+  plans:
+    - path: docs/superpowers/plans/2026-10-10-intent13-b2-master-integration.md
+      sha256: d7466e9a1cf47fd1c6697972647f2cd36c13a28c482b3dd061303c6fab66c8a1
+    - path: docs/superpowers/plans/2026-10-10-context-coreference-implementation.md
+      sha256: 6880c3623df975f50afdf8877cd42d79ed4d4cf1c2bc8889e3611fa32970d4c6
+    - path: docs/superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md
+      sha256: 4b7623afe334e13b0541e96b91569d10b0b0f0f8dc68c3efa8684a60a485d677
+    - path: docs/superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md
+      sha256: c6952854d631352991affd6f91cb5c06b86b39bba7db72f5dd8dbd74fcb3a975
+  contracts:
+    - path: config/contracts/manifest.yaml
+      sha256: f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e
+    - path: config/contracts/agent-tools-v2.1.yaml
+      sha256: 4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2
+    - path: config/contracts/agent-protocol-v2.3.yaml
+      sha256: 4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d
+  datasets:
+    # 仅登记已经冻结并实际使用过的四层回归输入；AG05 统一金标仍待规格任务冻结。
+    - path: tests/fixtures/intent13-r2-heldout.yaml
+      sha256: 89153d17912c8755106a798203d7bb89ec928fd171ecd1811c793eac190b3a55
+      denominator: 120
+    - path: tests/fixtures/context-quality-v6/heldout.yaml
+      sha256: 6908cdc2cc88d5fa23727abe1f4947cde971f862972a8e18af34b0a76637a175
+      denominator: 120
+    - path: tests/fixtures/task-lifecycle-online-r2/holdout.json
+      sha256: 655a611ab7bfe71e624aa15b8d8789ecb75334fd7bc6030a93a0f542b62d98e0
+      denominator: 120
+    - path: tests/fixtures/goal-recovery/quality_holdout.yaml
+      sha256: 2f2dacc59596c46a932b76744e36d02d6376a7186fc8ce8432d6b1907ceb2997
+      denominator: 80
+change_categories: []
+mandatory_actions:
+  # V2：先证明验收驱动能拦截指定错误。
+  - acceptance.driver-guards
+  # V3：四层能力的最小充分定向验证。
+  - agent.intent13-directed
+  - agent.context-directed
+  - agent.task-lifecycle-directed
+  - agent.goal-recovery-directed
+  # V4：前后节点和双仓协议组合。
+  - crossrepo.contract-combination
+  # V5：四组现有真实模型、工具、服务、权限和未知写入链路。
+  - live.intent13
+  - live.context
+  - live.task-lifecycle
+  - live.goal-recovery
+  # V6：Android 构建及 AG03/AG04 已确认界面流程。
+  - android.assemble
+  - ui.maestro.task-lifecycle
+  - ui.maestro.goal-recovery
+  - ui.maestro.goal-recovery-states
+  # V7：固定分母质量和性能实测。
+  - quality.intent13
+  - quality.context
+  - quality.task-lifecycle
+  - quality.goal-recovery
+  - performance.context
+  - performance.task-lifecycle
+  - performance.goal-recovery
+  # V8：Agent、Spring、Android 的最终全量与隔离构建。
+  - agent.full-regression
+  - agent.isolated-build
+  - spring.full-regression
+  - spring.isolated-build
+  - android.full-regression
+requested_actions: []
+evidence_root: .runtime/acceptance/ag05-end-to-end

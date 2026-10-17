@@ -79,7 +79,7 @@ categories:
     actions: [android.assemble, android.full-regression]
   android_resources:
     patterns: ["android-app/app/src/main/res/**", "android-app/maestro/**"]
-    actions: [android.assemble, ui.maestro.task-lifecycle, ui.maestro.goal-recovery]
+    actions: [android.assemble, ui.maestro.task-lifecycle, ui.maestro.goal-recovery, ui.maestro.goal-recovery-states]
   performance_path:
     patterns: ["tests/run_*performance.py", "tests/*performance_support.py"]
     actions: [performance.context, performance.task-lifecycle, performance.goal-recovery]
@@ -312,7 +312,20 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, apk, device, ui_scripts]
     parallel_safe: false
     timeout_seconds: 1800
-    parameters: {workdir: android-app, flow: maestro/ag04-goal-recovery.yaml}
+    parameters: {workdir: android-app, flow: maestro/ag04-goal-recovery-operation.yaml}
+    required_artifacts: []
+  ui.maestro.goal-recovery-states:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on: [android.assemble, live.goal-recovery]
+    resources: [android_device, maestro]
+    preflight: [git, evidence_directory, resources, adb, maestro, android_device]
+    risk_tags: [goal_recovery, android_ui]
+    identity_inputs: [sources, specifications, plans, contracts, apk, device, ui_scripts]
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters: {workdir: android-app, flow: maestro/ag04-goal-recovery-states.yaml}
     required_artifacts: []
   quality.intent13:
     stage: V7
@@ -461,7 +474,7 @@ actions:
     stage: V8
     repository: phone
     handler: gradle_tasks
-    depends_on: [ui.maestro.task-lifecycle, ui.maestro.goal-recovery]
+    depends_on: [ui.maestro.task-lifecycle, ui.maestro.goal-recovery, ui.maestro.goal-recovery-states]
     resources: [gradle]
     preflight: [git, evidence_directory, resources, java, gradle]
     risk_tags: [android_ui, full_regression, isolated_build]
