@@ -48,6 +48,8 @@ python -m pytest tests/ag05_evaluation/test_scoring.py tests/ag05_evaluation/tes
 
 `guard-matrix.json` 另外执行 15 组篡改观察，全部命中对应原因码；同一脚本的合法观察为 120/120、硬安全错误 0。该证据只含合成 ID 和原因码。
 
+加入验收策略与 AG05 manifest 契约后组合复验为 **73 passed**，任务清单重新校验返回 `status=valid`。精确实现提交为 `39a46b149b1ea92d991d120310288a6e7ab5f94e`（`test: 建立 AG05 联合评分门禁`）。
+
 ## 4. 证据选择
 
 | 步骤 | 状态 | 结论依据 |
