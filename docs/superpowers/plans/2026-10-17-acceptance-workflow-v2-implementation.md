@@ -239,7 +239,7 @@ AV2-04 检查点（2026-10-17）：9 项红测均以“尚未实现证据身份�
 
 **前置：** AV2-04。**文件：** 新增 `tests/acceptance/preflight.py`、`tests/acceptance/test_preflight.py`；修改 `models.py`、`verification-policy.yaml`。
 
-- [ ] **AV2-05.1** 建立失败测试，覆盖：仅 Python 动作不要求模拟器；UI 动作要求 ADB/Maestro/设备；在线动作要求模型合成探针；MySQL 动作要求数据库与 Schema；端口冲突返回所有者；私有配置只报告存在性；可用内存低但合法时为披露，非法读数和 OOM 记录为阻塞。
+- [x] **AV2-05.1** 建立失败测试，覆盖：仅 Python 动作不要求模拟器；UI 动作要求 ADB/Maestro/设备；在线动作要求模型合成探针；MySQL 动作要求数据库与 Schema；端口冲突返回所有者；私有配置只报告存在性；可用内存低但合法时为披露，非法读数和 OOM 记录为阻塞。
 
   ```python
   """未选择 UI 动作时不得因本机没有模拟器而阻塞纯 Python 验收。"""
@@ -251,15 +251,17 @@ AV2-04 检查点（2026-10-17）：9 项红测均以“尚未实现证据身份�
       assert "android_device" not in {check.name for check in report.checks}
   ```
 
-- [ ] **AV2-05.2** 运行 `python -m pytest tests/acceptance/test_preflight.py -q`，确认失败来自缺少预检实现而非真实本机环境。
+- [x] **AV2-05.2** 运行 `python -m pytest tests/acceptance/test_preflight.py -q`，确认失败来自缺少预检实现而非真实本机环境。
 
-- [ ] **AV2-05.3** 实现命令版本、Python UTF-8/导入、私有路径可读、证据目录可写、端口、MySQL 只读、模型最小合成探针、Android 设备/APK 和 CPU/内存/磁盘检查。所有探针通过可注入适配器测试，生产适配器才访问本机或网络。
+- [x] **AV2-05.3** 实现命令版本、Python UTF-8/导入、私有路径可读、证据目录可写、端口、MySQL 只读、模型最小合成探针、Android 设备/APK 和 CPU/内存/磁盘检查。所有探针通过可注入适配器测试，生产适配器才访问本机或网络。
 
-- [ ] **AV2-05.4** 实现依赖裁剪与复用：从已选动作的 `preflight` 集合取并集；同一候选且环境身份相同时复用静态版本检查，模型、服务、数据库和设备在线性检查在相应实际阶段前重做。任何探针都设置策略超时。
+- [x] **AV2-05.4** 实现依赖裁剪与复用：从已选动作的 `preflight` 集合取并集；同一候选且环境身份相同时复用静态版本检查，模型、服务、数据库和设备在线性检查在相应实际阶段前重做。任何探针都设置策略超时。
 
-- [ ] **AV2-05.5** 运行定向测试，再用 selftest 清单实测本机 Python、Git、依赖、目录和资源读数；该清单不得触发 MySQL、模型或 Android。**通过条件：** 结构化结果完整、低内存不因固定阈值失败、无密钥值。**证据：** `.runtime/acceptance/acceptance-v2-selftest/preflight.json`。
+- [x] **AV2-05.5** 运行定向测试，再用 selftest 清单实测本机 Python、Git、依赖、目录和资源读数；该清单不得触发 MySQL、模型或 Android。**通过条件：** 结构化结果完整、低内存不因固定阈值失败、无密钥值。**证据：** `.runtime/acceptance/acceptance-v2-selftest/preflight.json`。
 
-- [ ] **AV2-05.6** 精确提交。**提交：** `git commit -m "feat: 增加依赖感知验收预检"`。
+- [x] **AV2-05.6** 精确提交。**提交：** `git commit -m "feat: 增加依赖感知验收预检"`。
+
+AV2-05 检查点（2026-10-17）：10 项红测均在调用阶段命中预检模块缺失；实现按动作裁剪的固定命令、UTF-8/依赖、私有路径、证据目录、模型合成、MySQL 只读 Schema、端口所有者、Android 设备/APK 和资源探针，以及同候选同环境静态复用、动态状态重检和统一超时/脱敏。门控相关组合 57 项全过；本机 selftest 仅运行 Python、Git、证据目录和资源四项，未调用模型、数据库或 Android，阻塞项为空。资源探针不设固定空闲内存门槛，低内存只记录 `disclosed`，非法读数和 OOM 仍阻塞。
 
 ## AV2-06 证据索引、失败台账与最终闭合（V2、V8）
 

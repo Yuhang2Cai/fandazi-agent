@@ -227,7 +227,7 @@ actions:
     handler: python_module
     depends_on: [agent.intent13-directed]
     resources: [model_service]
-    preflight: [python, git, evidence_directory, resources, model_service]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service]
     risk_tags: [intent13, real_tools]
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, test_drivers]
     parallel_safe: false
@@ -240,7 +240,7 @@ actions:
     handler: python_module
     depends_on: [agent.context-directed]
     resources: [model_service, mysql]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql]
     risk_tags: [context_coreference, real_tools]
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -253,7 +253,7 @@ actions:
     handler: python_module
     depends_on: [crossrepo.contract-combination]
     resources: [model_service, mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
     risk_tags: [task_lifecycle, real_tools, authorization, unknown_write]
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -266,7 +266,7 @@ actions:
     handler: python_module
     depends_on: [crossrepo.contract-combination]
     resources: [model_service, mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
     risk_tags: [goal_recovery, real_tools, authorization, unknown_write]
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -320,7 +320,7 @@ actions:
     handler: python_module
     depends_on: [live.intent13]
     resources: [model_service]
-    preflight: [python, git, evidence_directory, resources, model_service]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service]
     risk_tags: [intent13, quality]
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, test_drivers]
     parallel_safe: false
@@ -333,7 +333,7 @@ actions:
     handler: python_module
     depends_on: [live.context]
     resources: [model_service, mysql]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql]
     risk_tags: [context_coreference, quality]
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -346,7 +346,7 @@ actions:
     handler: python_module
     depends_on: [live.task-lifecycle]
     resources: [model_service, mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
     risk_tags: [task_lifecycle, quality]
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -359,7 +359,7 @@ actions:
     handler: python_module
     depends_on: [live.goal-recovery]
     resources: [model_service, mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, model_service, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, model_service, mysql, java, ports]
     risk_tags: [goal_recovery, quality]
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
@@ -372,7 +372,7 @@ actions:
     handler: python_module
     depends_on: [live.context]
     resources: [mysql, agent_service]
-    preflight: [python, git, evidence_directory, resources, mysql, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, mysql, ports]
     risk_tags: [context_coreference, performance]
     identity_inputs: [sources, specifications, plans, datasets, database_schema, performance_conditions, test_drivers]
     parallel_safe: false
@@ -385,7 +385,7 @@ actions:
     handler: python_module
     depends_on: [live.task-lifecycle]
     resources: [mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, mysql, java, ports]
     risk_tags: [task_lifecycle, performance]
     identity_inputs: [sources, specifications, plans, datasets, database_schema, performance_conditions, test_drivers]
     parallel_safe: false
@@ -398,7 +398,7 @@ actions:
     handler: python_module
     depends_on: [live.goal-recovery]
     resources: [mysql, agent_service, spring_service]
-    preflight: [python, git, evidence_directory, resources, mysql, java, ports]
+    preflight: [python, git, evidence_directory, resources, private_config, mysql, java, ports]
     risk_tags: [goal_recovery, performance]
     identity_inputs: [sources, specifications, plans, datasets, database_schema, performance_conditions, test_drivers]
     parallel_safe: false
