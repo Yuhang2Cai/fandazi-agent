@@ -136,7 +136,13 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, test_drivers]
     parallel_safe: false
     timeout_seconds: 1800
-    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    parameters:
+      test_paths:
+        - tests/ag05_evaluation/test_corpus.py
+        - tests/ag05_evaluation/test_scoring.py
+        - tests/ag05_evaluation/test_driver_guards.py
+        - tests/ag05_evaluation/test_adapters.py
+        - tests/ag05_evaluation/test_replay.py
     required_artifacts: []
   crossrepo.ag05-combination:
     stage: V4
@@ -149,7 +155,7 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 1800
-    parameters: {test_paths: [tests/ag05_evaluation/test_corpus.py]}
+    parameters: {test_paths: [tests/ag05_evaluation/test_replay.py, tests/test_cross_repo_contracts.py]}
     required_artifacts: []
   live.ag05:
     stage: V5

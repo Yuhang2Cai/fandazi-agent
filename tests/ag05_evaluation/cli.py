@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Sequence
 
 from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
+from tests.ag05_evaluation.adapters import structural_replay
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -20,6 +21,9 @@ def _build_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
     validate = commands.add_parser("validate", help="校验冻结语料和文件摘要")
     validate.add_argument("manifest", type=Path, help="统一语料 manifest 路径")
+    replay = commands.add_parser("replay", help="执行不触发业务写的结构回放")
+    replay.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
+    replay.add_argument("--output", required=True, type=Path, help="结构回放 JSON 输出路径")
     return parser
 
 
@@ -41,6 +45,18 @@ def main(argv: Sequence[str] | None = None) -> int:
     if arguments.command == "validate":
         # ensure_ascii=False 保留中文错误上下文，sort_keys 固定证据文本顺序。
         print(json.dumps(_validate(arguments.manifest), ensure_ascii=False, sort_keys=True))
+        return 0
+    if arguments.command == "replay":
+        bundle, manifest = load_corpus_bundle(arguments.manifest)
+        validate_bundle(bundle, expected_counts=manifest["counts"])
+        report = structural_replay(bundle)
+        arguments.output.parent.mkdir(parents=True, exist_ok=True)
+        arguments.output.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+        print(json.dumps({"status": "passed", "total": report["total"]}, ensure_ascii=False))
         return 0
     raise AssertionError(f"未处理的 AG05 子命令：{arguments.command}")
 
