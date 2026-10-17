@@ -152,7 +152,7 @@ AV2-01 检查点（2026-10-17）：6 项有效红测均命中领域模型缺失�
 
 **前置：** AV2-01。**文件：** 新增 `tests/acceptance/actions.py`、`tests/acceptance/test_actions.py`；按需要修改 `models.py` 和策略动作元数据。
 
-- [ ] **AV2-02.1** 建立失败测试，证明任务清单不能注入命令，动作参数中的 `;`、`|`、反引号和 `$()` 只作为单个普通参数传递，未登记 handler 拒绝，超时被分类，环境中的密码值在命令记录和日志中被替换为 `[REDACTED]`。
+- [x] **AV2-02.1** 建立失败测试，证明任务清单不能注入命令，动作参数中的 `;`、`|`、反引号和 `$()` 只作为单个普通参数传递，未登记 handler 拒绝，超时被分类，环境中的密码值在命令记录和日志中被替换为 `[REDACTED]`。
 
   ```python
   """执行器必须使用参数数组；恶意文本不能变成第二条命令。"""
@@ -164,15 +164,17 @@ AV2-01 检查点（2026-10-17）：6 项有效红测均命中领域模型缺失�
       assert result.exit_code == 0
   ```
 
-- [ ] **AV2-02.2** 运行 `python -m pytest tests/acceptance/test_actions.py -q` 并保存指定失败；测试双不允许真正启动外部服务或写业务数据库。
+- [x] **AV2-02.2** 运行 `python -m pytest tests/acceptance/test_actions.py -q` 并保存指定失败；测试双不允许真正启动外部服务或写业务数据库。
 
-- [ ] **AV2-02.3** 实现受信 handler：`python_module`、`pytest_files`、`maven_tests`、`maven_package`、`gradle_tasks`、`maestro_flow` 和 `internal_check`。每个 builder 只接收策略允许的结构化参数，返回 `tuple[str, ...]`；生产执行统一使用 `subprocess.run(argv, shell=False, cwd=..., timeout=..., check=False)`。
+- [x] **AV2-02.3** 实现受信 handler：`python_module`、`pytest_files`、`maven_tests`、`maven_package`、`gradle_tasks`、`maestro_flow` 和 `internal_check`。每个 builder 只接收策略允许的结构化参数，返回 `tuple[str, ...]`；生产执行统一使用 `subprocess.run(argv, shell=False, cwd=..., timeout=..., check=False)`。
 
-- [ ] **AV2-02.4** 实现资源互斥、超时、开始/结束时间、退出码、脱敏 argv、日志文件和所需产物验证。日志脱敏使用本轮声明的 secret 环境变量值集合；结构化命令记录只保存 secret 名称及是否存在。
+- [x] **AV2-02.4** 实现资源互斥、超时、开始/结束时间、退出码、脱敏 argv、日志文件和所需产物验证。日志脱敏使用本轮声明的 secret 环境变量值集合；结构化命令记录只保存 secret 名称及是否存在。
 
-- [ ] **AV2-02.5** 运行 `python -m pytest tests/acceptance/test_actions.py tests/acceptance/test_models.py -q`。**通过条件：** 注入、未登记动作、超时、非零退出和缺产物均有确定分类；成功结果包含脱敏命令和证据路径。**证据：** JUnit、临时命令记录。
+- [x] **AV2-02.5** 运行 `python -m pytest tests/acceptance/test_actions.py tests/acceptance/test_models.py -q`。**通过条件：** 注入、未登记动作、超时、非零退出和缺产物均有确定分类；成功结果包含脱敏命令和证据路径。**证据：** JUnit、临时命令记录。
 
-- [ ] **AV2-02.6** 精确提交。**提交：** `git commit -m "feat: 增加安全验收动作注册表"`。
+- [x] **AV2-02.6** 精确提交。**提交：** `git commit -m "feat: 增加安全验收动作注册表"`。
+
+AV2-02 检查点（2026-10-17）：6 项红测命中执行器缺失；实现七类固定 handler、参数字段白名单、仓库/工作目录边界、`shell=False` 参数数组、资源锁、超时/非零分类、密钥脱敏和必需产物校验。定向组合 12 项全过，危险文本只作为单个参数进入测试双，未启动真实外部服务。
 
 ## AV2-03 Git 差异分类与动作选择（V0）
 
