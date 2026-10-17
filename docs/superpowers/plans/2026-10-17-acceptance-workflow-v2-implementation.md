@@ -89,9 +89,9 @@ CLI 退出码固定为：`0` 成功，`2` 清单/策略/参数错误，`3` 前�
 
 **前置：** 已确认方案及当前分支检查点。**文件：** 新增 `docs/verification/acceptance-workflow.md`、`config/acceptance/task-manifest.schema.yaml`、`config/acceptance/verification-policy.yaml`、`tests/acceptance/__init__.py`、`tests/acceptance/test_policy_contract.py`。
 
-- [ ] **AV2-00.1** 将项目级共享的 AV00—AV08 原文纳入分支，追加“AV 与 V 的映射、命令入口、结构化产物、退出码和 2GB 门槛取消”章节；不得删减真实链路、UI、性能、隔离构建或合并授权要求。**通过条件：** 原有九个 AV 编号及不可省项可逐条对应；新章节不改历史事实。**证据：** 文档差异和条款映射表。
+- [x] **AV2-00.1** 将项目级共享的 AV00—AV08 原文纳入分支，追加“AV 与 V 的映射、命令入口、结构化产物、退出码和 2GB 门槛取消”章节；不得删减真实链路、UI、性能、隔离构建或合并授权要求。**通过条件：** 原有九个 AV 编号及不可省项可逐条对应；新章节不改历史事实。**证据：** 文档差异和条款映射表。
 
-- [ ] **AV2-00.2** 先写 Schema/策略失败测试，覆盖缺 `task_id`、数据集缺 `denominator`、未知动作、动作依赖环、未登记阶段和任务清单内出现 `command`。测试核心如下：
+- [x] **AV2-00.2** 先写 Schema/策略失败测试，覆盖缺 `task_id`、数据集缺 `denominator`、未知动作、动作依赖环、未登记阶段和任务清单内出现 `command`。测试核心如下：
 
   ```python
   """故意构造非法清单，证明 V0 会在任何外部动作前失败。"""
@@ -108,13 +108,15 @@ CLI 退出码固定为：`0` 成功，`2` 清单/策略/参数错误，`3` 前�
           jsonschema.validate(manifest, schema)
   ```
 
-- [ ] **AV2-00.3** 运行 `python -m pytest tests/acceptance/test_policy_contract.py -q` 并保存首次失败。**通过条件：** 失败明确指向 Schema/策略文件缺失或指定约束未实现；收集/导入错误为零。**证据：** `.runtime/acceptance/av2-00/red.log`。
+- [x] **AV2-00.3** 运行 `python -m pytest tests/acceptance/test_policy_contract.py -q` 并保存首次失败。**通过条件：** 失败明确指向 Schema/策略文件缺失或指定约束未实现；收集/导入错误为零。**证据：** `.runtime/acceptance/av2-00/red.log`。
 
-- [ ] **AV2-00.4** 编写两个 YAML。Schema 对对象使用 `additionalProperties: false`；冻结文档要求 `path/sha256`，数据集额外要求正整数 `denominator`；动作 ID 只允许策略中已注册值。策略明确 `V0`—`V8` 顺序、七种证据状态、动作依赖、资源、前置依赖和身份输入。任务 YAML 不提供 shell、工作目录或环境变量值。
+- [x] **AV2-00.4** 编写两个 YAML。Schema 对对象使用 `additionalProperties: false`；冻结文档要求 `path/sha256`，数据集额外要求正整数 `denominator`；动作 ID 只允许策略中已注册值。策略明确 `V0`—`V8` 顺序、七种证据状态、动作依赖、资源、前置依赖和身份输入。任务 YAML 不提供 shell、工作目录或环境变量值。
 
-- [ ] **AV2-00.5** 运行同一测试并执行 `python -c "import yaml,jsonschema;print('acceptance-dependencies-ok')"`。**通过条件：** 测试全过、依赖可导入、策略 DAG 无环、所有类别引用已登记动作。**证据：** `green.log` 与解析后的动作/类别计数。
+- [x] **AV2-00.5** 运行同一测试并执行 `python -c "import yaml,jsonschema;print('acceptance-dependencies-ok')"`。**通过条件：** 测试全过、依赖可导入、策略 DAG 无环、所有类别引用已登记动作。**证据：** `green.log` 与解析后的动作/类别计数。
 
-- [ ] **AV2-00.6** 复核中文注释和文档映射，精确提交。**提交：** `git commit -m "docs: 版本化验收流程 v2 契约"`。**完成条件：** 仅本任务文件进入提交，提交树可重读。
+- [x] **AV2-00.6** 复核中文注释和文档映射，精确提交。**提交：** `git commit -m "docs: 版本化验收流程 v2 契约"`。**完成条件：** 仅本任务文件进入提交，提交树可重读。
+
+AV2-00 检查点（2026-10-17）：有效红测为 10 项指定失败，均指向 Schema/策略尚未实现；首轮绿测发现数据集 `allOf` 误拒绝 `denominator`，改为显式对象后 10 项全过，PyYAML/jsonschema 导入通过。基线全量另有 1 项已知旧失败和 pytest 默认临时目录权限错误，均与本任务增量分列，后续使用任务专用 `--basetemp`。
 
 ## AV2-01 领域模型与清单加载器（V0）
 
