@@ -1,10 +1,10 @@
 # 饭搭子项目待完善任务清单
 
-更新日期：2026-10-15。共享范围：Agent、Spring 后端、Android 及项目验收。此文件是项目待办入口，各会话接续工作时先核对本清单及对应规格、实际代码和最新验收报告。
+更新日期：2026-10-18。共享范围：Agent、Spring 后端、Android 及项目验收。此文件是项目待办入口，各会话接续工作时先核对本清单及对应规格、实际代码和最新验收报告。
 
 当前已有意图路由、业务工具、DAG 执行、运行状态持久化、补槽与确认、聊天 SSE、登录鉴权和部分长期偏好能力。以下任务用于补齐能力和交付证据，不表示这些基础需要重建。优先级是建议顺序，列入清单不等于已授权实施或已确认上线范围。
 
-**当前安排（2026-10-15）：AG01/AG02/AG03已完成本轮交付并获各次明确授权合入双仓本地master。AG03共60步骤闭合，首次120留出、6300/630性能、Android423及真实八屏有证据；TL11真实31项完整复验及合入后104/原失败1复验通过。42旧基线门控skip和历史失败单列，部署不自动执行。** [AG03方案](superpowers/specs/2026-10-12-ag03-task-lifecycle-design.md) · [任务拆解](superpowers/plans/2026-10-12-ag03-task-lifecycle-implementation.md) · [二次复核](verification/ag03-task-lifecycle/2026-10-12-design-review-r2.md)。
+**当前安排（2026-10-18）：AG01—AG04 及验收流程 v2 已完成并分别获当次授权合入；AG05 已从 Agent 最新 `master` `9fcc395b…` 启动，当前执行 AG05-00 技术方案、固定门槛和任务拆解。Phone `master` `41406032…` 在 AG05-00 保持只读。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [项目级验收流程](verification/acceptance-workflow.md)。
 
 ## 近期任务
 
@@ -45,21 +45,22 @@
 
 ### AG 04 目标完成检查与部分失败恢复
 
-- [ ] 增加业务目标层面的完成判断与受控恢复。
-- 最新检查点（2026-10-15）：GR-00、GR-01 共八步已闭合。新 2.3/2.1 契约、严格公开 DTO、双端默认门禁和混合部署矩阵完成；Agent 新旧协议回归 64 项、Spring 33 项及双仓隔离构建通过，JAR 含新契约，原 2.2/2.0 字节未变。当前进入 GR-02；设备、真实模型、目标业务链路、UI 和性能均尚未到适用步骤。
-- 优先级与状态：P1；Agent 基线 `13ae33fb346f76094c73a59e675fc7e96b46aa38`，Android/Spring 基线 `a7a48e1f16b17c3a8e392197fde1f993e5805532`。GR-00—GR-01 已通过，GR-02—GR-11 待按顺序执行。
-- 本轮方案：确定性目标完成检查、有界恢复、仅对未完成部分规划；保留四类事实与十三类门控。已提交写不可重放，未知写只查原结果，新写仍需新准备和确认；退款申请提交不等于到账。新 2.3 运行协议/2.1 工具信封默认关闭，保留原十七工具及旧协议。
-- 实施顺序：GR-00基线/金标 → GR-01契约 → GR-02持久版本 → GR-03完成判定 → GR-04运行接入 → GR-05恢复/核查 → GR-06剩余规划 → GR-07界面/动作 → GR-08并发故障 → GR-09真实模型 → GR-10性能/UI → GR-11交付及合并检查点。共12任务、51步骤，当前8步骤实施完成。
+- [x] 增加业务目标层面的完成判断与受控恢复。
+- 最新检查点（2026-10-17）：GR-00—GR-11全部闭合，累计完成51/51步。最终树为Agent `f847ecd9…1469`、Phone `ca4b7ea7…7824`；Agent精确树1617通过/159既有门控跳过，Phone/Spring 83类380项、真实MySQL并发、JAR与Schema入包通过，Android 437项、lint及双APK构建通过。用户取消固定空闲内存门槛继续生效；五维复核、敏感扫描、精确提交、资源清理和合并后冒烟全部通过。
+- 优先级与状态：P1，已完成并合入双仓 `master`；Agent master 为 `eaeb0496fff6c4ae9f409b7812700906afc938b3`，Phone/Spring master 为 `4140603204b16134ff1a62f2653808b07c00f686`。合并后 Agent 125项、Phone 12项定向冒烟全过，提交树、规格和契约摘要与冻结记录一致。
+- 本轮方案：确定性目标完成检查、有界恢复、仅对未完成部分规划；保留四类事实与十三类门控。已提交写不可重放，未知写只查原结果，新写仍需新准备和确认；退款申请提交不等于到账。新2.3运行协议/2.1工具信封默认关闭，保留原十七工具及旧协议。
+- 实施顺序：GR-00基线/金标 → GR-01契约 → GR-02持久版本 → GR-03完成判定 → GR-04运行接入 → GR-05恢复/核查 → GR-06剩余规划 → GR-07界面/动作 → GR-08并发故障 → GR-09真实模型 → GR-10性能/UI → GR-11交付及合并检查点。共12任务、51步骤，现已全部完成；性能、当前APK真实UI、业务回读、测量边界、最终全量/构建、五维报告、精确提交、资源清理及双仓合并均已闭合。
 - 完成标准：36场景、十三类规则、真实模型/双服务/MySQL、已确认Figma及对应最新APK、质量和性能按[新验收流程](verification/acceptance-workflow.md)验收；每步动作/通过条件/证据已列明，满足条件才复用旧证据，必需验收不得省略。新增六UI状态先确认Figma再开发XML，合入master前仍须当次明确同意。
-- 依据：[AG04技术方案](superpowers/specs/2026-10-15-ag04-goal-recovery-design.md)、[AG04实施计划](superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md)、[GR-00验收](verification/ag04-goal-recovery/gr-00/acceptance.md)、[GR-01验收](verification/ag04-goal-recovery/gr-01/acceptance.md)。
+- 依据：[AG04技术方案](superpowers/specs/2026-10-15-ag04-goal-recovery-design.md)、[AG04实施计划](superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md)、[r1规划复核](verification/ag04-goal-recovery/2026-10-15-planning-review-r1.md)、[AG04 r1界面确认稿](ui-design/ag04-goal-recovery-r1.md)、[GR-00验收](verification/ag04-goal-recovery/gr-00/acceptance.md)、[GR-01验收](verification/ag04-goal-recovery/gr-01/acceptance.md)、[GR-02验收](verification/ag04-goal-recovery/gr-02/acceptance.md)、[GR-03验收](verification/ag04-goal-recovery/gr-03/acceptance.md)、[GR-04验收](verification/ag04-goal-recovery/gr-04/acceptance.md)、[GR-05验收](verification/ag04-goal-recovery/gr-05/acceptance.md)、[GR-06验收](verification/ag04-goal-recovery/gr-06/acceptance.md)、[GR-07阶段验收](verification/ag04-goal-recovery/gr-07/acceptance.md)、[GR-08阶段验收](verification/ag04-goal-recovery/gr-08/acceptance.md)、[GR-09阶段验收](verification/ag04-goal-recovery/gr-09/acceptance.md)、[GR-10阶段验收](verification/ag04-goal-recovery/gr-10/acceptance.md)。
 
 ### AG 05 端到端多轮评测与回归门槛
 
 - [ ] 把路由、上下文、执行和回复纳入同一套可重复评测。
-- 优先级与状态：P1，尚未开始 AG05 业务实施。验收流程 v2 及 AG05 的 26 个必需动作映射已经完成并获授权合入 Agent `master`；合入后既有工作树兼容修复为 `ab13d46`，111 项门控全量及精确隔离 selftest 通过。该映射覆盖十三类意图、上下文与指代、任务生命周期、目标恢复、真实工具与权限、未知写入、Android、质量、性能、双仓隔离构建及最终回归，只建立可执行入口，不代表 AG05 业务验收通过。
-- 开工前必须补齐并冻结：统一多轮金标及唯一场景编号、开发/调参/留出集边界、路由/对象解析/目标完成/副作用的固定门槛、质量与性能分母，以及歧义、纠正、任务切换、部分失败、会话隔离和模型异常的预期结果。冻结后再运行完整 V0—V8，不能把 AG01—AG04 的分层历史结果拼接成 AG05 通过结论。
+- 优先级与状态：P1，AG05-00 进行中。Agent 从最新本地 `master` `9fcc395bd775587a6937923ed79e66eb19e6b12a` 创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，本阶段未建分支也未修改。验收流程 v2 现有 26 项动作入口有效，但 Agent 基线仍是旧值；AG05-01 将在统一金标完成后原子更新为 34 项必需动作。
+- AG05-00 已冻结推荐方案：统一场景图 + 分层诊断 + 真实端到端复验。数据固定为 development 80、calibration 40、heldout 120；每个场景用唯一 ID 串起十三类意图、对象/限制/纠正/未完成事项、任务/目标状态、工具、确认、权威业务差异和回复。固定质量门槛、硬安全零错误门槛及性能矩阵均已写入方案；AG01—AG04 历史结果只能分层回归，不能拼接成 AG05 联合通过。
+- 实施顺序：AG05-00 基线/方案/计划 → AG05-01 Schema/240 金标 → AG05-02 联合评分与防假通过 → AG05-03 分层回放 → AG05-04 真实链路驱动 → AG05-05 开发/校准/冻结 → AG05-06 严格留出 → AG05-07 权限/并发/崩溃/未知写 → AG05-08 Android/UI → AG05-09 四层回归 → AG05-10 性能 → AG05-11 V0—V8 最终闭合与合并检查点，共 12 个任务、61 个稳定步骤。
 - 完成标准：保存可复现命令、源码/配置/数据/环境身份、首次失败与复验、真实模型/工具/服务/数据库业务回读、对应 APK 的 Maestro 与 Figma 对照、质量/性能实测和双仓精确源码隔离闭合；所有必需项有有效证据且无开放阻塞。模型及提示词实验仍统一登记到实验记录。
-- 入口与依据：[验收流程 v2 技术方案](superpowers/specs/2026-10-17-acceptance-workflow-v2-design.md)、[实施计划](superpowers/plans/2026-10-17-acceptance-workflow-v2-implementation.md)、[项目级验收流程](verification/acceptance-workflow.md)、[实现验收报告](verification/acceptance-workflow-v2/2026-10-17-implementation-acceptance.md)；机器清单为 `config/acceptance/tasks/ag05-end-to-end.yaml`。
+- 入口与依据：[AG05技术方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md)、[AG05实施计划](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md)、[验收流程 v2 技术方案](superpowers/specs/2026-10-17-acceptance-workflow-v2-design.md)、[项目级验收流程](verification/acceptance-workflow.md)；机器清单当前为 `config/acceptance/tasks/ag05-end-to-end.yaml`，AG05-01 前仍只表示既有动作入口。
 
 ## 工程与运行保障
 
