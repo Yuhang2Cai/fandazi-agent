@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from tests.ag05_evaluation.corpus import load_corpus_bundle
-from tests.ag05_evaluation.live import project_live_scenario, run_live_scenarios
+from tests.ag05_evaluation.live import LiveContractViolation, project_live_scenario, run_live_scenarios
 from tests.ag05_evaluation.live_backend import ProductionLiveBackend
 
 
@@ -434,6 +434,39 @@ def test_live_runner_keeps_order_and_never_mutates_source() -> None:
     assert report["scenarios"][0]["behavior_family"] == source[0]["behavior_family"]
     assert report["scenarios"][0]["actors"] == source[0]["actors"]
     assert "intent" not in backend.inputs[0]
+
+
+def test_live_runner_checkpoints_completed_observations_before_environment_interruption() -> None:
+    """长批次在外部前置失败时必须保留此前观察和当前场景，防止异常退出丢掉全部证据。"""
+    bundle, _ = load_corpus_bundle(FIXTURE_ROOT / "manifest.yaml")
+    source = deepcopy(bundle["development"][:3])
+    checkpoints: list[dict] = []
+
+    class InterruptingBackend(RecordingBackend):
+        """第二个场景在测量前模拟真实外部依赖阻塞，不伪造任何成功观察。"""
+
+        def begin_scenario(self, projected):
+            """首场景正常执行，第二场景抛出固定驱动错误。"""
+            if len(self.inputs) == 1:
+                raise LiveContractViolation("fixture_dependency_unavailable")
+            super().begin_scenario(projected)
+
+    with pytest.raises(LiveContractViolation, match="fixture_dependency_unavailable"):
+        run_live_scenarios(source, InterruptingBackend(), checkpoint=checkpoints.append)
+
+    interrupted = checkpoints[-1]
+    assert interrupted["status"] == "interrupted"
+    assert interrupted["progress"] == {
+        "completed": 1,
+        "total": 3,
+        "current_scenario_id": source[1]["scenario_id"],
+        "stage": "begin_scenario",
+    }
+    assert interrupted["interruption"] == {
+        "type": "LiveContractViolation",
+        "code": "fixture_dependency_unavailable",
+    }
+    assert [row["scenario_id"] for row in interrupted["scenarios"]] == [source[0]["scenario_id"]]
 
 
 def test_each_turn_is_sent_once_with_original_text() -> None:

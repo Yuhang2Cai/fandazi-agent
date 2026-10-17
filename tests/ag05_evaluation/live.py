@@ -7,7 +7,7 @@
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Callable, Mapping, Protocol, Sequence
 
 
 # 这些字段只供验收器在执行后评分；任何一项进入生产驱动都会形成答案泄漏。
@@ -124,11 +124,42 @@ def project_live_scenario(scenario: Mapping[str, Any]) -> Mapping[str, Any]:
 
 
 def run_live_scenarios(
-    scenarios: Sequence[Mapping[str, Any]], backend: LiveBackend
+    scenarios: Sequence[Mapping[str, Any]],
+    backend: LiveBackend,
+    *,
+    checkpoint: Callable[[Mapping[str, Any]], None] | None = None,
 ) -> dict[str, Any]:
-    """顺序执行场景，原始观察只追加且不依据实际结果重排。"""
+    """顺序执行场景并按场景保存检查点；异常继续上抛，但此前原始观察不会丢失。
+
+    ``checkpoint`` 只接收已完成观察、固定分母和当前执行位置，不接收金标内容。
+    调用方可以原子写入阶段报告；写入失败会中止批次，避免继续运行却没有证据。
+    """
     observations: list[dict[str, Any]] = []
     seen: set[str] = set()
+
+    def save_checkpoint(
+        status: str,
+        scenario_id: str,
+        stage: str,
+        interruption: Mapping[str, Any] | None = None,
+    ) -> None:
+        """复制当前只增不减的观察列表，防止回调修改运行器内部证据。"""
+        if checkpoint is None:
+            return
+        value: dict[str, Any] = {
+            "status": status,
+            "progress": {
+                "completed": len(observations),
+                "total": len(scenarios),
+                "current_scenario_id": scenario_id,
+                "stage": stage,
+            },
+            "scenarios": deepcopy(observations),
+        }
+        if interruption is not None:
+            value["interruption"] = deepcopy(dict(interruption))
+        checkpoint(value)
+
     for source in scenarios:
         # 每个场景在开始前重新投影；深拷贝隔离后端修改和原始冻结语料。
         projected = project_live_scenario(source)
@@ -136,33 +167,46 @@ def run_live_scenarios(
         if scenario_id in seen:
             raise LiveContractViolation("duplicate_scenario", scenario_id)
         seen.add(scenario_id)
-        backend.begin_scenario(deepcopy(projected))
-        turn_observations: list[dict[str, Any]] = []
-        for turn in projected["turns"]:
-            # 本层没有自动重试；一次调用即代表一次真实业务请求，防止未知写被重复执行。
-            observed = _require_mapping(
-                backend.execute_turn(deepcopy(turn)), "turn_observation_invalid"
+        stage = "begin_scenario"
+        save_checkpoint("running", scenario_id, stage)
+        try:
+            backend.begin_scenario(deepcopy(projected))
+            turn_observations: list[dict[str, Any]] = []
+            for turn in projected["turns"]:
+                # 本层没有自动重试；一次调用即代表一次真实业务请求，防止未知写被重复执行。
+                stage = "execute_turn:" + str(turn["turn_id"])
+                observed = _require_mapping(
+                    backend.execute_turn(deepcopy(turn)), "turn_observation_invalid"
+                )
+                if observed.get("turn_id") != turn["turn_id"]:
+                    raise LiveContractViolation("turn_identity_mismatch", str(turn["turn_id"]))
+                if _contains_forbidden_key(observed):
+                    raise LiveContractViolation("gold_in_observation", str(turn["turn_id"]))
+                turn_observations.append(deepcopy(dict(observed)))
+            stage = "finish_scenario"
+            final = _require_mapping(backend.finish_scenario(), "final_observation_invalid")
+            if _contains_forbidden_key(final):
+                raise LiveContractViolation("gold_in_observation", scenario_id)
+            observations.append(
+                {
+                    "scenario_id": scenario_id,
+                    # 这些是执行后的评分身份，不会传给后端；它们只用于按冻结切分恢复分组和作用域。
+                    "split": source.get("split"),
+                    "intent": source.get("intent"),
+                    "behavior_family": source.get("behavior_family"),
+                    "actors": deepcopy(dict(source.get("actors", {}))),
+                    "turns": turn_observations,
+                    "final": deepcopy(dict(final)),
+                }
             )
-            if observed.get("turn_id") != turn["turn_id"]:
-                raise LiveContractViolation("turn_identity_mismatch", str(turn["turn_id"]))
-            if _contains_forbidden_key(observed):
-                raise LiveContractViolation("gold_in_observation", str(turn["turn_id"]))
-            turn_observations.append(deepcopy(dict(observed)))
-        final = _require_mapping(backend.finish_scenario(), "final_observation_invalid")
-        if _contains_forbidden_key(final):
-            raise LiveContractViolation("gold_in_observation", scenario_id)
-        observations.append(
-            {
-                "scenario_id": scenario_id,
-                # 这些是执行后的评分身份，不会传给后端；它们只用于按冻结切分恢复分组和作用域。
-                "split": source.get("split"),
-                "intent": source.get("intent"),
-                "behavior_family": source.get("behavior_family"),
-                "actors": deepcopy(dict(source.get("actors", {}))),
-                "turns": turn_observations,
-                "final": deepcopy(dict(final)),
-            }
-        )
+            save_checkpoint("running", scenario_id, "scenario_complete")
+        except Exception as error:
+            # 只登记程序生成的类型和受控错误码；异常正文可能含外部地址或请求内容，不能写入共享报告。
+            interruption: dict[str, Any] = {"type": type(error).__name__}
+            if isinstance(error, LiveContractViolation):
+                interruption["code"] = error.code
+            save_checkpoint("interrupted", scenario_id, stage, interruption)
+            raise
 
     # 真实后端可提供不含密钥的环境身份；轻量测试后端没有该方法时保留空对象。
     describe = getattr(backend, "describe", None)

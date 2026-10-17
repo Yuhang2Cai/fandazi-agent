@@ -9,12 +9,24 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-from typing import Sequence
+from typing import Mapping, Sequence
 
 from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
 from tests.ag05_evaluation.adapters import structural_replay
 from tests.ag05_evaluation.artifacts import build_candidate_freeze, score_live_file
 from tests.ag05_evaluation.live import LiveContractViolation, run_live_scenarios, verify_live_run
+
+
+def _write_json(path: Path, value: dict[str, object]) -> None:
+    """原子写入机器证据；进程中断时保留上一份完整 JSON，不留下半截报告。"""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    temporary.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    temporary.replace(path)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -96,19 +108,62 @@ def main(argv: Sequence[str] | None = None) -> int:
         scenarios, corpus_manifest = load_selected_scenarios(arguments.manifest, arguments.split, identifiers)
         attempt = f"ag05-live-{arguments.split}-{int(__import__('time').time())}"
         backend = ProductionLiveBackend(Path(config_value), attempt)
+        # 语料身份在运行前固定；检查点和最终报告使用同一绑定，不能在异常后另选切分。
+        try:
+            manifest_value = arguments.manifest.resolve().relative_to(Path.cwd().resolve()).as_posix()
+        except ValueError:
+            manifest_value = arguments.manifest.resolve().as_posix()
+        corpus = {
+            "manifest": manifest_value,
+            "version": corpus_manifest["version"],
+            "split": arguments.split,
+        }
+        latest_checkpoint: dict[str, object] | None = None
+
+        def persist_checkpoint(value: Mapping[str, object]) -> None:
+            """每个场景边界原子保存原始观察；只附加环境身份和冻结语料版本。"""
+            nonlocal latest_checkpoint
+            checkpoint = dict(value)
+            checkpoint["environment"] = dict(backend.describe())
+            checkpoint["corpus"] = dict(corpus)
+            latest_checkpoint = checkpoint
+            _write_json(arguments.output, checkpoint)
+
         try:
             backend.start()
-            report = run_live_scenarios(scenarios, backend)
-            # 报告绑定语料版本和切分，评分命令不能另选金标；manifest 保存仓库相对路径便于复算。
-            try:
-                manifest_value = arguments.manifest.resolve().relative_to(Path.cwd().resolve()).as_posix()
-            except ValueError:
-                manifest_value = arguments.manifest.resolve().as_posix()
-            report["corpus"] = {
-                "manifest": manifest_value,
-                "version": corpus_manifest["version"],
-                "split": arguments.split,
+            report = run_live_scenarios(scenarios, backend, checkpoint=persist_checkpoint)
+        except Exception as error:
+            # 外部服务或驱动异常不能吞掉已完成观察，也不能把异常正文、URL 或请求内容写入报告。
+            report = dict(latest_checkpoint or {
+                "status": "interrupted",
+                "environment": {},
+                "corpus": dict(corpus),
+                "progress": {
+                    "completed": 0,
+                    "total": len(scenarios),
+                    "current_scenario_id": None,
+                    "stage": "backend_start",
+                },
+                "scenarios": [],
+            })
+            report["status"] = "interrupted"
+            interruption = dict(report.get("interruption", {}))
+            interruption.setdefault("type", type(error).__name__)
+            if isinstance(error, LiveContractViolation):
+                interruption.setdefault("code", error.code)
+            report["interruption"] = interruption
+            progress = report.get("progress", {})
+            position = progress.get("current_scenario_id") if isinstance(progress, dict) else None
+            stage = progress.get("stage") if isinstance(progress, dict) else None
+            reason = interruption.get("code") or interruption["type"]
+            report["verification"] = {
+                "status": "failed",
+                "code": "execution_interrupted",
+                "detail": f"{position or 'unknown'}:{stage or 'unknown'}:{reason}",
             }
+            exit_code = 2
+        else:
+            report["corpus"] = dict(corpus)
             try:
                 report["verification"] = verify_live_run(scenarios, report)
                 exit_code = 0
@@ -122,12 +177,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 exit_code = 2
         finally:
             backend.close()
-        arguments.output.parent.mkdir(parents=True, exist_ok=True)
-        arguments.output.write_text(
-            json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
-            encoding="utf-8",
-            newline="\n",
-        )
+        _write_json(arguments.output, report)
         print(json.dumps(report["verification"], ensure_ascii=False, sort_keys=True))
         return exit_code
     if arguments.command == "score":
