@@ -1,0 +1,25 @@
+# 验收门控自身的 V2—V4 清单；不声明模型、数据库、服务、Android 或性能动作。
+schema_version: acceptance-v2
+task_id: acceptance-v2-selftest
+repositories:
+  agent:
+    # CLI 从环境变量解析当前隔离工作树，清单不保存机器绝对路径。
+    root_env: AGENT_ROOT
+    base_commit: eaeb0496fff6c4ae9f409b7812700906afc938b3
+frozen_inputs:
+  specifications:
+    - path: docs/superpowers/specs/2026-10-17-acceptance-workflow-v2-design.md
+      sha256: 9348dc861ef9a9b462ad6da6ed68fd853f5fe2616847b09c5efd1ee12f3c55f1
+  plans:
+    # 项目级验收流程是 selftest 的稳定执行契约；动态实施进度不进入动作身份。
+    - path: docs/verification/acceptance-workflow.md
+      sha256: a4fbba8e594ff04dc9c76fb411f06aeb6c819acd37caf92f686748d92e97f6e3
+  contracts: []
+  datasets: []
+change_categories: []
+mandatory_actions:
+  - acceptance.driver-guards
+  - acceptance.directed
+  - acceptance.combination
+requested_actions: []
+evidence_root: .runtime/acceptance/acceptance-v2-selftest

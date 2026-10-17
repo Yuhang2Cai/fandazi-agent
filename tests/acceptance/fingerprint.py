@@ -156,11 +156,10 @@ def _expand_path(root: Path, raw_path: str) -> tuple[str, ...]:
     if path.is_file():
         return (relative,)
     if path.is_dir():
-        return tuple(
-            item.relative_to(root).as_posix()
-            for item in sorted(path.rglob("*"))
-            if item.is_file()
-        )
+        # 目录动作只纳入 Git 跟踪源文件；运行产生的 __pycache__、JUnit 或临时产物
+        # 不属于候选源码，若纳入会导致动作自己执行后立刻使证据身份失效。
+        prefix = relative.rstrip("/") + "/"
+        return tuple(item for item in _iter_tracked_paths(root) if item.startswith(prefix))
     # 已审核动作引用缺失文件通常说明仓库结构变化，必须在身份阶段明确阻塞。
     raise ManifestError(f"动作相关路径不存在: {relative}")
 

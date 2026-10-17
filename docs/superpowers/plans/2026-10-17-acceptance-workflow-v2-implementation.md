@@ -296,7 +296,7 @@ AV2-06 检查点（2026-10-17）：28 项红测均在调用阶段命中证据模
 
 **前置：** AV2-06。**文件：** 新增 `tests/acceptance/cli.py`、`tests/acceptance/test_cli.py`、`config/acceptance/tasks/acceptance-v2-selftest.yaml`；修改策略动作注册。
 
-- [ ] **AV2-07.1** 为五个子命令和固定退出码建立失败测试。覆盖：`validate` 不启动动作；`select` 不访问服务；`run --through V4` 不执行 V5；`run --actions` 自动补依赖但拒绝未选/未知动作；失败后再次运行只恢复未通过且身份仍匹配的动作；`finalize` 不完整返回 5。
+- [x] **AV2-07.1** 为五个子命令和固定退出码建立失败测试。覆盖：`validate` 不启动动作；`select` 不访问服务；`run --through V4` 不执行 V5；`run --actions` 自动补依赖但拒绝未选/未知动作；失败后再次运行只恢复未通过且身份仍匹配的动作；`finalize` 不完整返回 5。
 
   ```python
   """阶段上限必须阻止昂贵阶段越界执行。"""
@@ -307,13 +307,13 @@ AV2-06 检查点（2026-10-17）：28 项红测均在调用阶段命中证据模
       assert "V5" not in result.executed_stages
   ```
 
-- [ ] **AV2-07.2** 运行 `python -m pytest tests/acceptance/test_cli.py -q`，保存红测；测试使用临时仓库和假动作，不调用真实模型、数据库或设备。
+- [x] **AV2-07.2** 运行 `python -m pytest tests/acceptance/test_cli.py -q`，保存红测；测试使用临时仓库和假动作，不调用真实模型、数据库或设备。
 
-- [ ] **AV2-07.3** 使用 argparse 实现 `validate/preflight/select/run/finalize`，公共参数为实际清单路径和可选 `--policy`。输出只打印 JSON 摘要及安全证据路径；详细日志写证据目录。
+- [x] **AV2-07.3** 使用 argparse 实现 `validate/preflight/select/run/finalize`，公共参数为实际清单路径和可选 `--policy`。输出只打印 JSON 摘要及安全证据路径；详细日志写证据目录。
 
-- [ ] **AV2-07.4** 实现运行顺序：加载/校验 → 解析仓库 → 选择 → 本轮前置 → 身份/复用 → 顺序执行 → 验证产物 → 原子登记。相同资源默认串行；只在策略明确 `parallel_safe: true` 且资源集合不相交时允许并行，首版 CLI 默认不开并行开关。
+- [x] **AV2-07.4** 实现运行顺序：加载/校验 → 解析仓库 → 选择 → 本轮前置 → 身份/复用 → 顺序执行 → 验证产物 → 原子登记。相同资源默认串行；只在策略明确 `parallel_safe: true` 且资源集合不相交时允许并行，首版 CLI 默认不开并行开关。
 
-- [ ] **AV2-07.5** 创建 selftest 清单，只登记门控自身的 V2 驱动负例、V3 定向测试和 V4 模块组合，不声明外部服务。依次实测：
+- [x] **AV2-07.5** 创建 selftest 清单，只登记门控自身的 V2 驱动负例、V3 定向测试和 V4 模块组合，不声明外部服务。依次实测：
 
   ```text
   python -m tests.acceptance.cli validate config/acceptance/tasks/acceptance-v2-selftest.yaml
@@ -325,7 +325,9 @@ AV2-06 检查点（2026-10-17）：28 项红测均在调用阶段命中证据模
 
   **通过条件：** 五条命令退出 0；证据目录结构完整；同身份第二次运行记录有效复用而不重复执行动作。
 
-- [ ] **AV2-07.6** 运行 `python -m pytest tests/acceptance -q`，再精确提交。**提交：** `git commit -m "feat: 提供验收流程 v2 命令入口"`。
+- [x] **AV2-07.6** 运行 `python -m pytest tests/acceptance -q`，再精确提交。**提交：** `git commit -m "feat: 提供验收流程 v2 命令入口"`。
+
+AV2-07 检查点（2026-10-17）：7 项 CLI 红测均命中入口缺失；实现五个 argparse 子命令和退出码 0/2/3/4/5，阶段/动作裁剪在预检前完成，动作子集自动补依赖，逐动作保存命令、身份、证据索引和失败台账，同身份恢复只重跑未通过动作。门控全套 92 项通过；selftest 五条真实命令全部退出 0，实际选择 `docs.audit` 及 V2—V4 三个门控动作且未请求外部服务，首次运行四项，第二次运行四项全部按身份复用、零动作重复执行，最终五维适用项通过。证据位于 `.runtime/acceptance/acceptance-v2-selftest/`。
 
 ## AV2-08 AG05 动作清单与覆盖映射（V0）
 
