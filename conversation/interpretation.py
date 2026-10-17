@@ -24,11 +24,11 @@ def exact_task_selection_filter(query,context,intent,session):
         return None
     current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
     if len(current)!=1 or current[0].body.get('text')!=query:return None
-    # 仅完整正向每份/每套上限表达：连接词取固定枚举，不跨分句、不吞购买或其他新目标。
+    # 仅完整正向每份/每套上限表达：连接词和单个句末标点取固定枚举，不跨分句、不吞购买或其他新目标。
     # 本地只解释已知任务内的数值字段，一级意图和对象来源仍由前置真实查询证明约束。
     match=re.fullmatch(r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'
         r'(?P<upper>控制在|上限(?:为|是)?|不超过|不高于|最多(?:花)?)?'
-        r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元(?P<ending>以内|以下)?',query)
+        r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元(?P<ending>以内|以下)?[。！？!?]?',query)
     if match is None or not (match['upper'] or match['ending']):return None
     # 十进制直接换算为分，避免二进制浮点误差；零额和超出固定格式交原校验澄清。
     amount=Decimal(match['amount'])

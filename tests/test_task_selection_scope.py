@@ -58,9 +58,9 @@ def test_legacy_session_does_not_gain_task_followup_scope():
 
 
 @pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999),
-    ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000)])
+    ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000),('每份200元以内。',20000)])
 def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,cents):
-    """已知选择范围的整句金额是确定字段，防止模型反复把150元的结束位置算成5。"""
+    """已知选择范围的整句金额含常用句末标点时仍是确定字段，防止金额位置依赖模型猜测。"""
     import asyncio
     from service.providers import ModelExtractor
     from tests.test_context_interpretation import Model,output
