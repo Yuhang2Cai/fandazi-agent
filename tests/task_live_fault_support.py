@@ -14,6 +14,7 @@ import uuid
 import httpx
 import jwt
 import pymysql
+import yaml
 from dotenv import dotenv_values
 from tests.task_fault_proxy import TaskFaultProxy
 from tests.task_process_driver import OwnedTaskProcess
@@ -26,7 +27,8 @@ class LiveFaultEnvironment:
         self.config_path=Path(config_path).resolve();self.config=json.loads(self.config_path.read_text(encoding='utf-8'))
         self.root=Path(self.config['root']);self.phone=Path(self.config['phone']);self.rt=self.config_path.parent/attempt
         self.rt.mkdir(exist_ok=False);self.records=[];self.processes=[];self.proxies=[]
-        assert self.config['database']['port']==13326
+        # 历史 TL-08 使用 13326；AG04 正式性能使用本任务独立 13336，其他端口一律拒绝。
+        assert self.config['database']['port'] in {13326,13336}
         # 不同验收任务使用独立 Spring 库；未配置时保持 TL-08 原库，避免影响已冻结旧驱动。
         self.spring_database=self.config.get('spring_database','fandazi_ag03_tl08_r1')
         self.spring_url='http://127.0.0.1:'+str(self.config['spring_port'])
@@ -36,6 +38,10 @@ class LiveFaultEnvironment:
     def headers(self,user='910000'):
         """专用短期HS256只绑定当前合成账号；不输出令牌或放入进程命令行。"""
         return {'Authorization':'Bearer '+jwt.encode(dict(sub=str(user),exp=int(time.time())+60),self.config['internal'],algorithm='HS256')}
+
+    def user_headers(self,user):
+        """为公开产品 API 签发旧式短期用户 JWT；仅绑定本轮合成账号，不附加或伪造登录会话。"""
+        return {'Authorization':'Bearer '+jwt.encode(dict(sub=str(user),exp=int(time.time())+60),self.config['jwt'],algorithm='HS256')}
 
     def start(self):
         """先代理与真实Spring，再串行启动双Agent，避免初次建表DDL并发影响测试时序。"""
@@ -48,10 +54,12 @@ class LiveFaultEnvironment:
             'JWT_SECRET':cfg['jwt'],'JAVA_TOOL_OPTIONS':'-Dfile.encoding=UTF-8','SEED_ENABLED':'false','TASK2_FIXTURES_ENABLED':'false',
             'NO_PROXY':'127.0.0.1,localhost','no_proxy':'127.0.0.1,localhost'}
         # 产品resources先于测试目录，防止测试application.yml中的H2/create-drop覆盖真实MySQL部署。
+        # 性能验收会把私有配置复制到独立证据目录；classpath 来源显式固定后，不因配置文件搬迁改变候选依赖。
+        classpath_file=Path(cfg.get('classpath_file') or self.config_path.parent/'spring-test-classpath.txt')
         cp=os.pathsep.join([str(self.phone/'backend/target/classes'),str(self.phone/'backend/target/test-classes'),
-            (self.config_path.parent/'spring-test-classpath.txt').read_text().strip()])
+            classpath_file.read_text().strip()])
         spring_env={**common,'SERVER_ADDRESS':'127.0.0.1','SERVER_PORT':str(cfg['spring_port']),
-            'DB_URL':'jdbc:mysql://127.0.0.1:13326/'+self.spring_database+'?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
+            'DB_URL':'jdbc:mysql://127.0.0.1:'+str(db['port'])+'/'+self.spring_database+'?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
             'SPRING_DATASOURCE_DRIVER_CLASS_NAME':'com.mysql.cj.jdbc.Driver','SPRING_JPA_HIBERNATE_DDL_AUTO':'validate',
             'AGENT_SERVICE_URL':self.control_proxy.url,'AGENT_TASK_LIFECYCLE_ENABLED':'true','AGENT_TASK_RECONCILE_ENABLED':'false',
             # GR-08 显式开启目标恢复；旧 TL-08 配置缺省关闭，保持原验收输入不变。
@@ -62,12 +70,26 @@ class LiveFaultEnvironment:
         self.processes.append(self.spring);self.spring.start('/api/stores')
         native=self.bridge('database')
         assert native['database_name']==self.spring_database and native['database_version'].startswith('8.'),'真实故障验收必须使用已登记原生MySQL库'
+        # Agent 目标开关由同一份冻结生产配置派生，只翻转 enabled；环境变量本身不能绕过配置校验。
+        goal_enabled=bool(cfg.get('goal_recovery_enabled',False))
+        goal_config=None
+        if goal_enabled:
+            from goals.settings import load_goal_settings
+            value=load_goal_settings();value['goal_recovery']['enabled']=True
+            goal_config=self.rt/'goal-recovery-enabled.yaml'
+            goal_config.write_text(yaml.safe_dump(value,allow_unicode=True,sort_keys=False),encoding='utf-8')
         for index,port in enumerate(cfg['agent_ports']):
+            # 历史配置没有显式依赖路径时保持原回退；新性能配置必须冻结两个实际目录。
+            python_deps=cfg.get('python_deps') or str(self.root/'.runtime/ag03-task-lifecycle/infra/pydeps')
+            context_deps=cfg.get('context_python_deps') or 'C:/Users/caid0/.codex/worktrees/context-coreference/-Demo-master/.runtime/context-coreference/python-deps'
             agent_env={**common,'SPRING_BOOT_BASE_URL':self.spring_proxy.url,
-                'DB_URL':'jdbc:mysql://127.0.0.1:13326/dianping_intent','AG03_MODEL_GATE_DIR':str(self.rt/('model-gate-agent'+str(index+1))),
-                'PYTHONPATH':os.pathsep.join([str(self.root),str(self.root/'.runtime/ag03-task-lifecycle/infra/pydeps'),
-                    'C:/Users/caid0/.codex/worktrees/context-coreference/-Demo-master/.runtime/context-coreference/python-deps']),
-                'AGENT_BUILD_VERSION':'ag03-tl08-control-storage-test'}
+                'DB_URL':'jdbc:mysql://127.0.0.1:'+str(db['port'])+'/dianping_intent','AG03_MODEL_GATE_DIR':str(self.rt/('model-gate-agent'+str(index+1))),
+                # 测试启动器原先固定 TL-08 的 13326；显式端口确保 AG04 连接自己的 13336 数据库。
+                'AGENT_TEST_DB_PORT':str(db['port']),
+                'PYTHONPATH':os.pathsep.join([str(self.root),python_deps,context_deps]),
+                'AGENT_GOAL_RECOVERY_ENABLED':str(goal_enabled).lower(),
+                'AGENT_BUILD_VERSION':cfg.get('agent_build_version','ag03-tl08-control-storage-test')}
+            if goal_config is not None:agent_env['GOAL_RECOVERY_CONFIG']=str(goal_config)
             process=OwnedTaskProcess('agent'+str(index+1),[sys.executable,'-m','uvicorn','tests.task_fault_agent:create_fault_app','--factory',
                 '--host','127.0.0.1','--port',str(port)],self.root,agent_env,port,self.rt)
             self.processes.append(process);process.start('/internal/v2/health')
@@ -81,9 +103,11 @@ class LiveFaultEnvironment:
         response=self.client.post(self.spring_url+'/internal/v2/task-admissions/tl08-fixture',json=body,headers=self.headers())
         response.raise_for_status();return response.json()
 
-    def seed(self,kind='switch'):
-        """每例创建新合成scope，登记公开ID；私有创建信封仅保存在内存。"""
-        case=self.bridge('seed',kind=kind);case['baseline']=self.counts(case)
+    def seed(self,kind='switch',capture_baseline=True):
+        """每例创建新合成scope；通常逐例计前值，长性能准备可改为稍后批量查询。"""
+        case=self.bridge('seed',kind=kind)
+        # 普通故障验收保持原逐例前值；性能驱动只延后读取，不假定零值或跳过数据库核查。
+        if capture_baseline:case['baseline']=self.counts(case)
         self.records.append(dict(userId=case['userId'],sessionId=case['sessionId'],conversationEpoch=case['conversationEpoch'],kind=kind))
         return case
 
@@ -106,9 +130,9 @@ class LiveFaultEnvironment:
         return self.client.post(self.agent_urls[index]+'/internal/v2/agent/task-controls',json=wire,headers=self.headers(case['userId']))
 
     def db(self,database):
-        """只连接本任务13326受限合成库，禁止生产或外部数据库。"""
+        """只连接配置中已登记的本机受限合成库，禁止生产、外部端口或任意库名。"""
         assert database in {self.spring_database,'dianping_intent'}
-        db=self.config['database'];return pymysql.connect(host='127.0.0.1',port=13326,user=db['user'],password=db['password'],
+        db=self.config['database'];return pymysql.connect(host='127.0.0.1',port=db['port'],user=db['user'],password=db['password'],
             database=database,charset='utf8mb4',autocommit=True,cursorclass=pymysql.cursors.DictCursor)
 
     def sql(self,query,args=(),database=None):

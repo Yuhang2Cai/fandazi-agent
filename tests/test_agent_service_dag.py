@@ -29,11 +29,24 @@ class Planner:
     async def plan(self, request, retry_feedback=()):
         """记录模型所见工具，禁止依赖旧外卖注册表。"""
         self.calls.append(request)
-        # 合成夹具按测试中已明确的业务类别建立目标关联；不使用生产 Planner 推导预期。
+        # 合成夹具先按测试中已明确的业务类别建立目标关联；不使用生产 Planner 推导预期。
         labels = tuple(dict.fromkeys(task.intent for task in self.tasks))
         goals = tuple(DAGGoal(f"g{index}", "合成明确目标：" + label, "合成测试原文", "planned") for index, label in enumerate(labels))
         references = {label: goals[index].goal_id for index, label in enumerate(labels)}
         tasks = tuple(replace(task, goal_ids=(references[task.intent],)) for task in self.tasks)
+        by_id = {task.task_id: task for task in tasks}
+        # 测试中的下游节点会消费直接上游的事实，因此同时关联上游目标；未知依赖仍留给真实 Validator 拒绝。
+        # 这里只补直接生产者的目标即可形成安全交集，不把所有目标复制到无关节点，仍能检查支路隔离。
+        tasks = tuple(
+            replace(
+                task,
+                goal_ids=tuple(dict.fromkeys((
+                    *task.goal_ids,
+                    *(goal_id for dependency in task.depends_on if dependency in by_id for goal_id in by_id[dependency].goal_ids),
+                ))),
+            )
+            for task in tasks
+        )
         return DAGPlan("fixture-plan", "test-boundary", "2", tasks, goals)
 
 

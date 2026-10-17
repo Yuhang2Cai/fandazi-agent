@@ -45,11 +45,23 @@ class RealModelReturnGate:
         return decision
 
 
+def _configured_database_port():
+    """读取测试驱动登记的本机端口；缺省兼容 TL-08，只允许两个已隔离的任务数据库。"""
+    try:
+        port = int(os.environ.get('AGENT_TEST_DB_PORT', '13326'))
+    except ValueError as error:
+        raise RuntimeError('测试数据库端口必须是整数') from error
+    if port not in {13326, 13336}:
+        raise RuntimeError('测试数据库端口未登记')
+    return port
+
+
 def create_fault_app():
     """从驱动环境装配真实本库及Spring权威；缺配置即失败，不用内存或SQLite兜底。"""
     from sqlalchemy.engine import URL
+    # TL-08 历史验收继续使用 13326；AG04 由父驱动显式传入独立 13336，避免静默连接旧库。
     engine=create_engine(URL.create('mysql+pymysql',username=os.environ['DB_USERNAME'],password=os.environ['DB_PASSWORD'],
-        host='127.0.0.1',port=13326,database='dianping_intent',query={'charset':'utf8mb4'}),pool_pre_ping=True)
+        host='127.0.0.1',port=_configured_database_port(),database='dianping_intent',query={'charset':'utf8mb4'}),pool_pre_ping=True)
     runs=MySqlRunStore(engine);store=TaskStore(runs,ConversationStore(engine))
     authority=TaskAuthorityClient(os.environ['SPRING_BOOT_BASE_URL'],os.environ['AGENT_INTERNAL_TOKEN'])
     # 已有确认检查点无需再分类；新输入分类使用真实生产分类器并在返回后受闸门控制。

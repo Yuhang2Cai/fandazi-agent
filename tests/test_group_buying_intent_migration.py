@@ -368,9 +368,9 @@ def test_composite_store_and_deal_plan_preserves_dependency_and_labels():
         "推荐门店，再比较这家门店的团购套餐", "composite-trace",
         (store_spec, deal_spec),
     )
-    # 引用必须声明依赖；两个任务分别保留新版目标名称，避免旧标签在子任务中复活。
+    # 引用必须声明依赖；门店读取同时服务门店推荐和套餐比较，两个目标才能安全共享该真实对象。
     model = HeavyModel({"goals":[{"goal_id":"g1","description":"查门店","source":"推荐门店","disposition":"planned"},{"goal_id":"g2","description":"查套餐","source":"比较套餐","disposition":"planned"}], "tasks": [
-        {"goal_ids":["g1"], "task_id": "store", "intent": "store_recommendation", "tool": "migration_store", "arguments": {}},
+        {"goal_ids":["g1","g2"], "task_id": "store", "intent": "store_recommendation", "tool": "migration_store", "arguments": {}},
         {"goal_ids":["g2"], "task_id": "deal", "intent": "deal_recommendation", "tool": "migration_deal",
          "arguments": {"storeId": "${store.storeId}"}, "depends_on": ["store"]},
     ]})
@@ -382,4 +382,5 @@ def test_composite_store_and_deal_plan_preserves_dependency_and_labels():
     # 结果构造后的真实图校验覆盖类型、引用和依赖，不执行业务工具或产生写副作用。
     assert DAGPlanValidator().validate(plan, registry).valid
     assert [task.intent for task in plan.tasks] == ["store_recommendation", "deal_recommendation"]
+    assert plan.tasks[0].goal_ids == ("g1", "g2")
     assert plan.tasks[1].depends_on == ("store",)
