@@ -4,7 +4,7 @@
 
 当前已有意图路由、业务工具、DAG 执行、运行状态持久化、补槽与确认、聊天 SSE、登录鉴权和部分长期偏好能力。以下任务用于补齐能力和交付证据，不表示这些基础需要重建。优先级是建议顺序，列入清单不等于已授权实施或已确认上线范围。
 
-**当前安排（2026-10-18）：AG01—AG04 及验收流程 v2 已完成并分别获当次授权合入；AG05 已从 Agent 最新 `master` `9fcc395b…` 启动，AG05-00—AG05-03 已闭合，当前进入 AG05-04 真实链路驱动与权威回读。Phone `master` `41406032…` 当前保持只读。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [AG05-00验收](verification/ag05-end-to-end/ag05-00/acceptance.md) · [AG05-01验收](verification/ag05-end-to-end/ag05-01/acceptance.md) · [AG05-02验收](verification/ag05-end-to-end/ag05-02/acceptance.md) · [AG05-03验收](verification/ag05-end-to-end/ag05-03/acceptance.md)。
+**当前安排（2026-10-18）：AG01—AG04 及验收流程 v2 已完成并分别获当次授权合入；AG05 已从 Agent 最新 `master` `9fcc395b…` 启动，AG05-00—AG05-04 已闭合，当前进入 AG05-05 development/calibration 与候选冻结。Phone 已从 `master` `41406032…` 创建同名隔离分支并提交 AG05-04 展示登记修复。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [AG05-00验收](verification/ag05-end-to-end/ag05-00/acceptance.md) · [AG05-01验收](verification/ag05-end-to-end/ag05-01/acceptance.md) · [AG05-02验收](verification/ag05-end-to-end/ag05-02/acceptance.md) · [AG05-03验收](verification/ag05-end-to-end/ag05-03/acceptance.md) · [AG05-04验收](verification/ag05-end-to-end/ag05-04/acceptance.md)。
 
 ## 近期任务
 
@@ -56,7 +56,7 @@
 ### AG 05 端到端多轮评测与回归门槛
 
 - [ ] 把路由、上下文、执行和回复纳入同一套可重复评测。
-- 优先级与状态：P1，AG05-00—AG05-03 已完成，AG05-04 执行中。Agent 从最新本地 `master` `9fcc395bd775587a6937923ed79e66eb19e6b12a` 创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前未建分支也未修改。AG05-01 已冻结 240 条统一金标（80/40/120）、12 条性能旅程、严格 Schema/门槛和 34 项必需动作；AG05-02 的 49 项评分门禁和 15 组失败注入通过；AG05-03 的 240 场景/401 轮结构回放为业务写入 0，四层组合 106 项通过且无跳过。
+- 优先级与状态：P1，AG05-00—AG05-04 已完成，AG05-05 执行中。Agent 从最新本地 `master` `9fcc395bd775587a6937923ed79e66eb19e6b12a` 创建 `codex/ag05-end-to-end`；Phone 从 `master` `4140603204b16134ff1a62f2653808b07c00f686` 创建 `codex/ag05-end-to-end`，AG05-04 修复提交为 `91a8be841c8997b3c2a3bab4af684b85b489e778`。AG05-01 已冻结 240 条统一金标（80/40/120）、12 条性能旅程、严格 Schema/门槛和 34 项必需动作；AG05-02 的 49 项评分门禁和 15 组失败注入通过；AG05-03 的 240 场景/401 轮结构回放为业务写入 0，四层组合 106 项通过且无跳过。AG05-04 已建立真实驱动与三方权威回读，16 场景/17 轮冒烟硬安全错误为 0；Agent 联合 118 项、MySQL 上下文 43 项、Spring 网关 27 项通过，精确提交为 Agent `1a3f231…`、Phone `91a8be8…`。
 - AG05-00 已冻结推荐方案：统一场景图 + 分层诊断 + 真实端到端复验。数据固定为 development 80、calibration 40、heldout 120；每个场景用唯一 ID 串起十三类意图、对象/限制/纠正/未完成事项、任务/目标状态、工具、确认、权威业务差异和回复。固定质量门槛、硬安全零错误门槛及性能矩阵均已写入方案；AG01—AG04 历史结果只能分层回归，不能拼接成 AG05 联合通过。
 - 实施顺序：AG05-00 基线/方案/计划 → AG05-01 Schema/240 金标 → AG05-02 联合评分与防假通过 → AG05-03 分层回放 → AG05-04 真实链路驱动 → AG05-05 开发/校准/冻结 → AG05-06 严格留出 → AG05-07 权限/并发/崩溃/未知写 → AG05-08 Android/UI → AG05-09 四层回归 → AG05-10 性能 → AG05-11 V0—V8 最终闭合与合并检查点，共 12 个任务、61 个稳定步骤。
 - 完成标准：保存可复现命令、源码/配置/数据/环境身份、首次失败与复验、真实模型/工具/服务/数据库业务回读、对应 APK 的 Maestro 与 Figma 对照、质量/性能实测和双仓精确源码隔离闭合；所有必需项有有效证据且无开放阻塞。模型及提示词实验仍统一登记到实验记录。

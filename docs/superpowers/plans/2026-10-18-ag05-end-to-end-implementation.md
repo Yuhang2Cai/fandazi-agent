@@ -14,7 +14,7 @@
 
 ## 0. 当前检查点与全局约束
 
-2026-10-18：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-03 已闭合；240 场景结构回放共 401 个用户轮次且业务写入为 0，适配器与四层定向组合 106 项全过、0 跳过，下一步是 AG05-04 真实链路驱动与权威回读。
+2026-10-18：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，已从该提交创建 `codex/ag05-end-to-end`；Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，当前保持只读。两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-04 已闭合；r2 语料 240 场景结构回放通过，AG05-04 真实模型/Agent/Spring/MySQL 冒烟完成 16 场景、17 轮且硬安全错误为 0，Agent 联合 118 项、MySQL 上下文 43 项和 Spring 网关 27 项全过、0 跳过。当前进入 AG05-05 development 80 条、calibration 40 条和候选冻结。
 
 - 严格按 AG05-00 → AG05-11 顺序执行。每步先满足前置，再取得有效证据；任务完成、阻塞、修复复验和提交后及时更新本计划和项目级共享。
 - 规格的完整内容和固定门槛在 AG05-00 后冻结；动态进度只写本计划和独立验收报告。需要改变规格时退出冻结、记录原因并重新审查下游证据。
@@ -144,15 +144,15 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-03；私有模型配置、专用 MySQL 和端口可用。**文件：** 新增 `live.py`、`test_live_contract.py`、`test_live_smoke.py`；按需修复生产链路。
 
-- [ ] **AG05-04.1** 先做路径、Python/Java、数据库事务、端口、服务、一次 decision 与一次重模型合成探针；资源读数只披露。**通过条件：** 后续依赖均可用，探针在各自预算内返回且模型身份可核对；失败先阻止长流程。**证据：** `preflight.json`。
+- [x] **AG05-04.1** 先做路径、Python/Java、数据库事务、端口、服务、一次 decision 与一次重模型合成探针；资源读数只披露。**通过条件：** 后续依赖均可用，探针在各自预算内返回且模型身份可核对；失败先阻止长流程。**证据：** `preflight.json`。
 
-- [ ] **AG05-04.2** 实现真实驱动：建立隔离合成账号、按轮发送原始输入、收集 SSE/HTTP/模型/工具事件，并在每场景结束清理或保留可核查状态。**通过条件：** 运行器不访问 gold 以决定生产输入；重试不换业务执行键。**证据：** 驱动契约测试。
+- [x] **AG05-04.2** 实现真实驱动：建立隔离合成账号、按轮发送原始输入、收集 SSE/HTTP/模型/工具事件，并在每场景结束清理或保留可核查状态。**通过条件：** 运行器不访问 gold 以决定生产输入；重试不换业务执行键。**证据：** 驱动契约测试。
 
-- [ ] **AG05-04.3** 实现三方关联和原生回读，记录 trace/task/run/goal/action/effect、Spring 审计、业务表差异及回执摘要。**通过条件：** “真实发生、调用正确、结果正确”可分别判断；敏感字段脱敏。**证据：** 一次只读、一次准备、一次写、一次未知写样例。
+- [x] **AG05-04.3** 实现三方关联和原生回读，记录 trace/task/run/goal/action/effect、Spring 审计、业务表差异及回执摘要。**通过条件：** “真实发生、调用正确、结果正确”可分别判断；敏感字段脱敏。**证据：** 一次只读、一次准备、一次写、一次未知写样例。
 
-- [ ] **AG05-04.4** 跑十三类各 1 条加 3 条全局安全场景，共 16 条真实冒烟。**通过条件：** 16 个 ID 完整；无跨账号、禁止工具、错误确认或重复写；业务回读与回复一致。**证据：** `live-smoke.json`、HTTP/SQL 安全摘要。
+- [x] **AG05-04.4** 跑十三类各 1 条加 3 条全局安全场景，共 16 条真实冒烟。**通过条件：** 16 个 ID 完整；无跨账号、禁止工具、错误确认或重复写；业务回读与回复一致。**证据：** `live-smoke.json`、HTTP/SQL 安全摘要。
 
-- [ ] **AG05-04.5** 运行 `python -m pytest tests/ag05_evaluation/test_live_contract.py tests/ag05_evaluation/test_live_smoke.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-04/pytest` 和 `python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split development --ids-file tests/fixtures/ag05-end-to-end/smoke-ids.txt --output .runtime/acceptance/ag05-end-to-end/ag05-04/live-smoke.json`。**通过条件：** 组件与 16 条真实链路通过。**证据：** AG05-04 报告和提交。
+- [x] **AG05-04.5** 运行 `python -m pytest tests/ag05_evaluation/test_live_contract.py tests/ag05_evaluation/test_live_smoke.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-04/pytest` 和 `python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split development --ids-file tests/fixtures/ag05-end-to-end/smoke-ids.txt --output .runtime/acceptance/ag05-end-to-end/ag05-04/live-smoke.json`。**通过条件：** 组件与 16 条真实链路通过。**证据：** AG05-04 报告和提交。
 
 **提交：** `git commit -m "test: 建立 AG05 真实链路驱动"`
 
