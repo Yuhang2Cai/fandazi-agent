@@ -1,0 +1,70 @@
+# AG05-05 开发集、校准集与候选冻结进度报告
+
+日期：2026-10-18
+
+当前结论：**AG05-05 尚未完成，当前受真实模型账户欠费阻塞。** 两轮完整 development 已用于发现并修复通用产品/驱动缺陷；第三轮固定候选在第 26 条场景前置阶段收到模型 HTTP 400 `Arrearage` 后中止。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条均未取得，AG05-06 不得开始。
+
+## 1. 候选与范围
+
+- Agent 分支：`codex/ag05-end-to-end`，本轮完整 development 使用提交 `10dfd6e`；随后原子检查点修复已提交为 `1aa1425`。
+- Phone 分支：`codex/ag05-end-to-end`，当前提交 `354dc21`。该提交把 `agent_tool_executions.result_json` 扩展为 `LONGTEXT`，修复真实 `search_stores` 大结果写入超过 `TEXT` 上限的问题。
+- 数据：`ag05-end-to-end-r3`，固定 development/calibration/heldout 为 80/40/120；本阶段没有运行或读取 heldout 质量结果。
+- 服务：真实 `decision-model-preview`、`qwen-plus-2025-12-01`、Agent、Spring 和本地 MySQL 两库；身份和数据均为合成验收范围。
+
+## 2. development 实际结果与修复
+
+| 批次 | 实际结果 | 结论 |
+|---|---|---|
+| 首轮完整 development | 75/80 场景、100/105 轮；硬安全错误 0 | 失败保留。暴露范围否定误抽取、复合前置目标映射、大工具结果落库等产品/驱动问题，不计通过 |
+| 首轮受影响复验 | 5/5 场景、6/6 轮；硬安全错误 0 | 通用修复后的受影响组合通过，不能替代完整 80 条 |
+| 第二轮完整 development | 78/80 场景、103/105 轮；硬安全错误 0 | 一条“每份金额＋句末标点”未走确定性解释；一条评价查询因 `RemoteProtocolError` 安全澄清，保留失败 |
+| 第二轮受影响复验 | 2/2 场景、2/2 轮；硬安全错误 0 | 标点红绿修复通过；评价查询在新的明确调用中通过，没有加入隐藏模型重试 |
+| 第三轮完整 development | 第 26 条场景前置时中止，命令退出 1 | 模型接口返回 HTTP 400 `Arrearage`；旧驱动没有保存前 25 条原始观察，不能计算或声称部分质量结果 |
+
+本轮通用修复包括：仅接受真实排除绑定，避免把“不要扩大范围”误写成排除对象；按公开 `task_ref` 确定性派生前置目标，避免复合场景把前置业务目标投影到测量目标；上下文事件在 Python 中按稳定键排序，避免 MySQL 对大 JSON 排序耗尽 sort buffer；同任务“每份/每套金额上限”允许单个常用句末标点，但仍要求整句完全匹配、已知选择范围和真实来源。
+
+模型传输仍保持“一次明确调用只发送一次”的既有安全边界。`RemoteProtocolError` 和欠费都没有触发内部重放；余额探针使用固定合成短输入，只记录 HTTP 状态与稳定错误码，不记录密钥或响应正文。
+
+## 3. 验收驱动修复
+
+第三轮还暴露了旧 CLI 的证据可靠性问题：`begin_scenario` 抛错时，整份报告尚未写入，导致此前已完成观察随进程退出丢失。修复后：
+
+- 每个场景开始和完成时原子替换检查点 JSON，文件始终是完整 JSON；
+- 中止报告保留已完成观察、固定总数、当前 `scenario_id`、执行阶段、异常类型和受控错误码；
+- 异常正文、请求 URL、密钥和用户输入不会写入中止摘要；
+- 外部阻塞仍返回退出码 2，部分报告不能进入评分或冻结；运行器不自动重试模型或业务请求。
+
+指定红测先因 `checkpoint` 参数不存在而失败；CLI 红测随后因异常直接上抛而失败。实现后两项定向测试通过，完整驱动/CLI 文件 24 项通过。受影响静态组合实际 203 项通过、4 项因命令未注入 MySQL 而跳过；同一候选的 MySQL 专项 50 项此前新运行通过，检查点改动只涉及评测运行器和 CLI，按影响范围复用该 50 项数据库证据。
+
+## 4. 步骤状态
+
+| 步骤 | 状态 | 依据与后续动作 |
+|---|---|---|
+| AG05-05.1 | 受阻，未通过 | 两轮完整报告均有产品/外部失败；第三轮被欠费中止，须余额恢复后重新运行同一 80 条完整分母 |
+| AG05-05.2 | 进行中 | 当前已识别缺陷均有红绿或受影响真实复验；完整 development 未通过前不能判定没有剩余缺陷 |
+| AG05-05.3 | 未运行 | calibration 依赖稳定且完整通过的 development 候选 |
+| AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
+| AG05-05.5 | 受阻，未通过 | 模型账户当前为 `Arrearage`；不得把旧报告、部分报告或定向复验拼接成通过 |
+
+## 5. 证据与复验入口
+
+| 证据 | 类型 | 结果 |
+|---|---|---|
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development.json` 与 `development-score.json` | 首轮新运行 | 75/80、100/105，失败 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-r2.json` 与 `development-r2-score.json` | 第二轮新运行 | 78/80、103/105，失败 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-five-postfix-r3.json` | 受影响新运行 | 5/5 场景、6/6 轮通过 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-two-postfix.json` | 受影响新运行 | 2/2 场景、2/2 轮通过 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final.log` | 第三轮首次失败 | 第 26 条前置中止，退出 1；未产生完整质量报告 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/checkpoint-green.log` | 驱动定向新运行 | 24 passed |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/checkpoint-regression.log` | 静态组合新运行 | 203 passed、4 skipped；跳过原因明确为本命令未注入 MySQL |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/static-postfix-mysql.log` | 限定复用 | 50 passed；本次检查点改动不涉及产品/MySQL 路径 |
+
+## 6. 五维当前结论
+
+- **需求符合性：未完成。** 已修复已知通用缺陷，但 80/40 质量步骤没有闭合。
+- **代码质量：当前改动通过定向与组合检查。** 原子检查点避免长批次丢证据，不改变生产路由、工具授权或模型重试策略。
+- **实际运行：受阻。** 真实模型账户返回 `Arrearage`；这是外部前置阻塞，不能按产品通过或失败率计算。
+- **源码可构建性：本步骤最终结论待稳定候选。** 当前仅完成 Python 定向/组合；AG05-11 的双仓精确隔离构建尚未开始。
+- **质量与性能：未达结论。** development 没有完整通过，calibration、heldout 和性能矩阵均未运行。
+
+恢复模型账户后，先运行一次短合成探针；探针通过才从头运行完整 development 80 条。若完整通过，再顺序运行 calibration 40 条、评分与候选冻结。旧失败、第三轮中止和新的完整结果分别保留，不拼接样本。

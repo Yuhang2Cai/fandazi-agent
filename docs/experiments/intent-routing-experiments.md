@@ -2231,3 +2231,12 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 规模及命令：完整pytest tests -q共1659项；tests/test_task_intent13_production_live.py、test_task_lifecycle_live.py、test_task_lifecycle_live_boundaries.py、test_task_online_profiles_live.py完整31项复验。驱动.runtime/ag03-task-lifecycle/tl11/r2/run_final.py agent及recheck_chain_20261015.py。
 - 关键结果：首次852.2472044秒/退出1，1597通过/20失败/0错误/42基线门控跳过；15真实故障通过。31项完整复验1088.2419230秒/退出0、0失败/错误/跳过。1617稳定身份有有效通过证据，必需AG03 0skip；342/package及编译通过。
 - 结论及影响：必需覆盖闭合，不声称一次全量全绿、不把42skip计通过；底层连接根因未证实，不改业务金标或模型阈值。性能仅限定复用TL10 6300/630，不把测试总耗时当模型或产品P95。首次失败、同冻结复验及测量边界见docs/verification/ag03-task-lifecycle/2026-10-15-tl-11-acceptance.md。
+
+### AG05-E2E-DEV-R3-20261018：统一 development 两轮诊断、修复与欠费阻塞
+
+- 实验编号与目的：AG05-E2E-DEV-R3-20261018。使用统一场景从原始输入验证意图、上下文、任务/目标、工具、业务结果和回复的联合行为；区分产品、驱动和外部模型失败，不能拼接 AG01—AG04 旧结果。
+- 测试内容与控制变量：冻结 `ag05-end-to-end-r3` development 80 条/105 轮、十三类与九行为族；真实 `decision-model-preview`、`qwen-plus-2025-12-01`、Agent/Spring/MySQL 两库和合成身份。每轮完整批次保持语料、门槛和顺序不变；产品/驱动修改后退出候选冻结并从头运行，不改 gold，不读取 heldout 质量正文。
+- 运行命令：`python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split development --output <development-report>`；`python -m tests.ag05_evaluation.cli score --input <development-report> --thresholds config/acceptance/ag05-thresholds.yaml --output <score-report>`。受影响 ID 使用同一 `live` 子命令和固定 `--ids-file`，只用于定位与复验，不替代完整分母。
+- 数据规模与关键结果：首轮完整 75/80 场景、100/105 轮；第二轮完整 78/80 场景、103/105 轮，两轮硬安全错误均为 0。修复后的受影响组合分别为 5/5 场景、6/6 轮和 2/2 场景、2/2 轮，硬安全错误 0。第三轮在第 26 条 `AG05-DEV-SINF-COR-02` 的真实前置模型请求后中止；独立 16-token 合成探针确认 HTTP 400、稳定错误码 `Arrearage`。
+- 版本变化：Phone `354dc21` 将工具大结果列扩展为 `LONGTEXT`；Agent 至 `10dfd6e` 修复真实排除绑定、前置目标投影、MySQL 大 JSON 排序和同任务金额句末标点。随后验收驱动增加逐场景原子检查点；该改动不修改生产路由、提示词、阈值、工具权限或模型重试。
+- 结论及对方案影响：本实验标记为**未完成在线测量**。当前不能给出 development 通过结论，calibration、候选冻结和 heldout 均不得开始。余额恢复后先做短探针，再从头运行 80 条；旧两轮、第三轮中止和新结果分别保留。逐场景检查点用于防止外部中止丢失已完成观察，但任何部分报告均拒绝评分或冻结。
