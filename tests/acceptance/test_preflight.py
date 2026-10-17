@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import importlib
 import json
+import time
+from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType, SimpleNamespace
 
@@ -171,15 +173,13 @@ def test_private_config_probe_never_serializes_secret_content(tmp_path: Path) ->
             "private_config": {
                 "status": "passed",
                 "blocking": False,
-                "details": {"path": "D:/project/-Demo-master/.env", "exists": True, "readable": True},
+                "details": {"path": "<private-config>/.env", "exists": True, "readable": True},
             }
         }
     )
     policy = load_policy(POLICY_PATH)
     action = policy.actions["live.intent13"]
     # 单元测试用副本补入私有配置探针，验证通用运行器的脱敏边界。
-    from dataclasses import replace
-
     policy_actions = dict(policy.actions)
     policy_actions[action.action_id] = replace(
         action, preflight=action.preflight + ("private_config",)
@@ -273,4 +273,33 @@ def test_changed_environment_identity_disables_static_reuse(tmp_path: Path) -> N
     )
 
     assert "python" in second_probes.calls
+
+
+def test_probe_timeout_returns_blocking_without_waiting_for_slow_adapter(tmp_path: Path) -> None:
+    """探针超过策略超时后主流程必须及时返回阻塞，慢线程不能拖住命令退出。"""
+    probes = ProbeSet()
+    context = _context(tmp_path, probes)
+
+    def slow_probe(_name, _context):
+        """模拟无法及时返回的外部探针。"""
+        time.sleep(0.5)
+        return {"status": "passed", "blocking": False, "details": {}}
+
+    context = replace(
+        context,
+        adapters=MappingProxyType(
+            {
+                **dict(context.adapters),
+                "preflight_probe": slow_probe,
+                "preflight_timeout_seconds": 0.01,
+            }
+        ),
+    )
+    started = time.perf_counter()
+    report = _preflight().run_preflight(_selection("acceptance.driver-guards"), context)
+    elapsed = time.perf_counter() - started
+
+    assert elapsed < 0.2
+    assert report.blocking_failures == ("python", "git", "evidence_directory", "resources")
+    assert all(check.details["reason"] == "probe_timeout" for check in report.checks)
 

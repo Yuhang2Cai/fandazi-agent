@@ -255,6 +255,40 @@ def test_finalize_generates_five_dimensions_from_structured_records() -> None:
     assert summary.incomplete_actions == ()
 
 
+def test_quality_action_is_requirement_evidence_not_performance_evidence() -> None:
+    """质量正确率属于需求符合性；没有性能动作时不能写成适用性能通过。"""
+    record = _record("quality.goal-recovery")
+    summary = _evidence().finalize_evidence(
+        _manifest(record.action_id), _selection(record.action_id), _index(record), FailureLedger(())
+    )
+
+    assert summary.dimensions["requirement_compliance"] == "passed"
+    assert summary.dimensions["applicable_performance"] == "not_applicable"
+
+
+def test_reuse_source_chain_requires_persisted_verified_record(tmp_path: Path) -> None:
+    """复用来源必须能沿 records 目录追到已验证新运行，缺记录或断链均阻塞。"""
+    evidence = _evidence()
+    source = _record(action_id="action", evidence_id="source", identity_id="same")
+    current = _record(
+        action_id="action",
+        status=EvidenceStatus.REUSED_EXACT,
+        evidence_id="current",
+        identity_id="same",
+        exit_code=None,
+        source="source",
+    )
+    index = _index(current)
+    records_root = tmp_path / "records"
+    records_root.mkdir()
+
+    with pytest.raises(FinalizationError, match="source"):
+        evidence.verify_reuse_sources(index, records_root)
+
+    evidence.write_json_atomic(records_root / "source.json", source)
+    evidence.verify_reuse_sources(index, records_root)
+
+
 def test_snapshot_writes_fixed_documents_without_input_body(tmp_path: Path) -> None:
     """固定证据文件结构只保存安全字段，不应复制用户请求或密钥正文。"""
     evidence = _evidence()

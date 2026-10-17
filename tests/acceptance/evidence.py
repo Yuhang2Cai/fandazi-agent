@@ -218,7 +218,7 @@ def _required_actions(manifest: Any, selection: SelectionResult) -> tuple[str, .
 def _dimension_members(action_id: str) -> tuple[str, ...]:
     """按动作语义映射五维报告；一个动作可同时支持多个维度。"""
     dimensions: list[str] = []
-    if any(marker in action_id for marker in ("directed", "combination", "intent13", "context")):
+    if any(marker in action_id for marker in ("directed", "combination", "intent13", "context")) or action_id.startswith("quality."):
         dimensions.append("requirement_compliance")
     if action_id.startswith("acceptance.") or "full-regression" in action_id:
         dimensions.append("code_quality")
@@ -226,9 +226,70 @@ def _dimension_members(action_id: str) -> tuple[str, ...]:
         dimensions.append("actual_runtime")
     if any(marker in action_id for marker in ("isolated-build", "assemble", "full-regression")):
         dimensions.append("source_buildability")
-    if action_id.startswith("performance.") or action_id.startswith("quality."):
+    if action_id.startswith("performance."):
         dimensions.append("applicable_performance")
     return tuple(dimensions)
+
+
+def _record_from_json(raw: Mapping[str, Any]) -> EvidenceRecord:
+    """把持久化 JSON 恢复为证据记录，并由枚举拒绝未知状态。"""
+    return EvidenceRecord(
+        evidence_id=str(raw["evidence_id"]),
+        action_id=str(raw["action_id"]),
+        status=EvidenceStatus(raw["status"]),
+        candidate_id=str(raw["candidate_id"]),
+        identity_id=str(raw["identity_id"]),
+        verified=bool(raw["verified"]),
+        command_exit_code=raw.get("command_exit_code"),
+        source_evidence_id=raw.get("source_evidence_id"),
+        reason=raw.get("reason"),
+        artifacts=tuple(raw.get("artifacts", ())),
+    )
+
+
+def persist_evidence_record(records_root: Path, record: EvidenceRecord) -> None:
+    """按不可变 evidence_id 保存一代动作记录，供后续复用链追溯。"""
+    path = Path(records_root) / f"{record.evidence_id}.json"
+    if path.exists():
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        if _record_from_json(existing) != record:
+            raise FinalizationError(f"证据 ID 已存在且内容冲突: {record.evidence_id}")
+        return
+    write_json_atomic(path, record)
+
+
+def verify_reuse_sources(index: EvidenceIndex, records_root: Path) -> None:
+    """逐条验证复用来源链最终落到已验证的新运行。
+
+    每一代必须保持相同动作和动作身份；缺文件、环、未验证状态或非零新运行都会阻塞。
+    """
+    root = Path(records_root)
+    for current in index.records.values():
+        if current.status not in {EvidenceStatus.REUSED_EXACT, EvidenceStatus.REUSED_UNAFFECTED}:
+            continue
+        source_id = current.source_evidence_id
+        seen = {current.evidence_id}
+        while source_id:
+            if source_id in seen:
+                raise FinalizationError(f"复用来源链存在环: {source_id}")
+            seen.add(source_id)
+            path = root / f"{source_id}.json"
+            if not path.is_file():
+                raise FinalizationError(f"复用来源记录不存在: {source_id}")
+            try:
+                source = _record_from_json(json.loads(path.read_text(encoding="utf-8")))
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                raise FinalizationError(f"复用来源记录无效: {source_id}") from exc
+            if source.evidence_id != source_id:
+                raise FinalizationError(f"复用来源 ID 不一致: {source_id}")
+            if source.action_id != current.action_id or source.identity_id != current.identity_id:
+                raise FinalizationError(f"复用来源身份不一致: {source_id}")
+            _validate_passing_record(source)
+            if source.status == EvidenceStatus.NEW_RUN:
+                break
+            source_id = source.source_evidence_id
+        else:
+            raise FinalizationError(f"复用来源链未落到新运行: {current.evidence_id}")
 
 
 def finalize_evidence(

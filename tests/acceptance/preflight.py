@@ -10,11 +10,12 @@ from __future__ import annotations
 import hashlib
 import os
 import platform
+import queue
 import shutil
 import subprocess
 import sys
+import threading
 import uuid
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeoutError
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Callable, Mapping
@@ -487,7 +488,9 @@ def _service_probe(name: str, context: RuntimeContext) -> Mapping[str, Any]:
     if not url:
         return {"status": "failed", "blocking": True, "details": {"reason": "url_missing"}}
     try:
-        response = httpx.get(url, timeout=8, trust_env=False)
+        # 显式关闭代理继承，确保本地健康检查不会被系统代理改写目标。
+        with httpx.Client(timeout=8, trust_env=False) as client:
+            response = client.get(url)
         passed = 200 <= response.status_code < 300
         return {
             "status": "passed" if passed else "failed",
@@ -534,18 +537,28 @@ def _invoke_probe(
 ) -> PreflightCheck:
     """在策略超时内调用探针，并验证、脱敏其结构化返回。"""
     timeout = float(context.adapters.get("preflight_timeout_seconds", 30))
-    executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix=f"preflight-{name}")
-    future = executor.submit(probe, name, context)
-    try:
-        raw = future.result(timeout=timeout)
-    except FutureTimeoutError:
-        future.cancel()
+    outcome: queue.Queue[tuple[str, Any]] = queue.Queue(maxsize=1)
+
+    def call_probe() -> None:
+        """在守护线程中调用探针，把返回或异常传回主线程。"""
+        try:
+            outcome.put(("result", probe(name, context)))
+        except BaseException as exc:
+            outcome.put(("error", exc))
+
+    # Python 不能安全终止任意线程；守护线程可保证超时探针不阻止 CLI 退出。
+    worker = threading.Thread(target=call_probe, name=f"preflight-{name}", daemon=True)
+    worker.start()
+    worker.join(timeout)
+    if worker.is_alive():
         raw = {"status": "failed", "blocking": True, "details": {"reason": "probe_timeout"}}
-    except Exception as exc:
-        raw = {"status": "failed", "blocking": True, "details": _safe_error(exc)}
-    finally:
-        # 等待超时的外部线程无法安全强杀；关闭执行器但不阻塞主验收流程。
-        executor.shutdown(wait=False, cancel_futures=True)
+    else:
+        kind, value = outcome.get_nowait()
+        raw = (
+            value
+            if kind == "result"
+            else {"status": "failed", "blocking": True, "details": _safe_error(value)}
+        )
 
     if not isinstance(raw, Mapping):
         raise ManifestError(f"预检 {name} 返回值必须是对象")

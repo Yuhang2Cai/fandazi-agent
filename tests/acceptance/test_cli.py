@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import importlib
+import json
 import os
 import subprocess
 import uuid
@@ -199,11 +200,52 @@ def test_failed_run_resumes_only_unpassed_action_with_same_identity(tmp_path: Pa
     assert second.exit_code == 0
     assert second_runtime.actions == ["acceptance.directed"]
     assert second.summary["reused_actions"] == ["acceptance.driver-guards"]
+    evidence_root = Path(second.summary["evidence_root"])
+    current_index = json.loads((evidence_root / "evidence-index.json").read_text("utf-8"))
+    reused = current_index["records"]["acceptance.driver-guards"]
+    assert (evidence_root / "records" / f"{reused['source_evidence_id']}.json").is_file()
+
+
+def test_missing_persisted_source_forces_rerun_instead_of_broken_reuse(tmp_path: Path) -> None:
+    """旧版或损坏证据没有持久来源时必须重跑，不能继续生成断链复用。"""
+    manifest, _ = _manifest(tmp_path, mandatory=("acceptance.driver-guards",))
+    first_runtime = FakeRuntime()
+    first = _invoke(["run", "--through", "V4"], manifest, first_runtime)
+    assert first.exit_code == 0
+    evidence_root = Path(first.summary["evidence_root"])
+    index = json.loads((evidence_root / "evidence-index.json").read_text("utf-8"))
+    evidence_id = index["records"]["acceptance.driver-guards"]["evidence_id"]
+    (evidence_root / "records" / f"{evidence_id}.json").unlink()
+
+    second_runtime = FakeRuntime()
+    second = _invoke(["run", "--through", "V4"], manifest, second_runtime)
+
+    assert second.exit_code == 0
+    assert second_runtime.actions == ["acceptance.driver-guards"]
+    assert second.summary["reused_actions"] == []
 
 
 def test_finalize_incomplete_returns_fixed_exit_code_five(tmp_path: Path) -> None:
     """没有完整证据时 finalize 必须返回 5，不能生成通过摘要。"""
     manifest, _ = _manifest(tmp_path, mandatory=("acceptance.driver-guards",))
+
+    result = _invoke(["finalize"], manifest, FakeRuntime())
+
+    assert result.exit_code == 5
+    assert result.summary["status"] == "incomplete"
+
+
+def test_finalize_rejects_index_from_old_candidate(tmp_path: Path) -> None:
+    """即使记录内部一致，旧候选索引也不能证明当前 HEAD 通过。"""
+    manifest, _ = _manifest(tmp_path, mandatory=("acceptance.driver-guards",))
+    runtime = FakeRuntime()
+    run_result = _invoke(["run", "--through", "V4"], manifest, runtime)
+    assert run_result.exit_code == 0
+    path = Path(run_result.summary["evidence_root"]) / "evidence-index.json"
+    payload = json.loads(path.read_text("utf-8"))
+    payload["candidate_id"] = "0" * 40
+    payload["records"]["acceptance.driver-guards"]["candidate_id"] = "0" * 40
+    path.write_text(json.dumps(payload), encoding="utf-8")
 
     result = _invoke(["finalize"], manifest, FakeRuntime())
 

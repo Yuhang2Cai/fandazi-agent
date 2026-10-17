@@ -7,6 +7,8 @@ Android 或性能动作，也不把动作映射建立解释为 AG05 业务验收
 from __future__ import annotations
 
 import json
+import os
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -16,7 +18,26 @@ from tests.acceptance.models import Stage, load_policy, load_task_manifest, reso
 
 
 ROOT = Path(__file__).resolve().parents[2]
-PHONE_ROOT = Path(r"D:\project\phone-agent")
+
+
+def _phone_root() -> Path:
+    """从环境或 Git 公共目录解析 phone 仓库，避免固化本机绝对路径。"""
+    configured = os.environ.get("PHONE_ROOT")
+    if configured:
+        return Path(configured).resolve()
+    common = subprocess.run(
+        ["git", "rev-parse", "--git-common-dir"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        check=True,
+        shell=False,
+    ).stdout.strip()
+    return (Path(common).resolve().parent.parent / "phone-agent").resolve()
+
+
+PHONE_ROOT = _phone_root()
 POLICY_PATH = ROOT / "config" / "acceptance" / "verification-policy.yaml"
 SCHEMA_PATH = ROOT / "config" / "acceptance" / "task-manifest.schema.yaml"
 MANIFEST_PATH = ROOT / "config" / "acceptance" / "tasks" / "ag05-end-to-end.yaml"

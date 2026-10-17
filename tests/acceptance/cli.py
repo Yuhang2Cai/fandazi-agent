@@ -23,7 +23,9 @@ from tests.acceptance.evidence import (
     append_failure,
     decide_reuse,
     finalize_evidence,
+    persist_evidence_record,
     supersede_failure,
+    verify_reuse_sources,
     write_json_atomic,
 )
 from tests.acceptance.fingerprint import build_evidence_identity, freeze_component
@@ -466,6 +468,40 @@ def _close_action_failures(
     return result
 
 
+def _has_traceable_reuse_source(
+    context: RuntimeContext,
+    source_record: EvidenceRecord,
+) -> bool:
+    """确认候选复用来源已经持久化，且整条来源链可追溯到真实新运行。
+
+    旧版运行只在 ``evidence-index.json`` 保存最新记录，没有按 ``evidence_id`` 留存历史。
+    这类记录仍可帮助恢复状态，但不能继续作为复用依据；返回 ``False`` 会让调用方安全重跑
+    当前动作，随后生成完整的新证据链。损坏、身份不一致和断链也采用同一保守策略。
+    """
+    # 构造一条仅用于校验的复用记录，让统一验证器从候选来源开始检查全部祖先。
+    probe = EvidenceRecord(
+        evidence_id=f"reuse-probe-{source_record.evidence_id}",
+        action_id=source_record.action_id,
+        status=EvidenceStatus.REUSED_EXACT,
+        candidate_id=context.candidate_id,
+        identity_id=source_record.identity_id,
+        verified=True,
+        command_exit_code=None,
+        source_evidence_id=source_record.evidence_id,
+        artifacts=source_record.artifacts,
+    )
+    probe_index = EvidenceIndex(
+        context.manifest.task_id,
+        context.candidate_id,
+        MappingProxyType({source_record.action_id: probe}),
+    )
+    try:
+        verify_reuse_sources(probe_index, context.evidence_root / "records")
+    except FinalizationError:
+        return False
+    return True
+
+
 def _run_actions(
     context: RuntimeContext,
     execution_selection: SelectionResult,
@@ -500,7 +536,7 @@ def _run_actions(
         identity = _identity_for_action(action, context)
         source_record = previous_index.records.get(action_id)
         source_identity = previous_identities.get(action_id)
-        if source_record and source_identity:
+        if source_record and source_identity and _has_traceable_reuse_source(context, source_record):
             decision = decide_reuse(source_record, source_identity, identity)
         else:
             decision = None
@@ -522,6 +558,7 @@ def _run_actions(
             index = _replace_record(index, record, context.candidate_id)
             identities[action_id] = identity
             ledger = _close_action_failures(ledger, action_id, record)
+            persist_evidence_record(context.evidence_root / "records", record)
             _write_run_state(context, index, identities, ledger)
             continue
 
@@ -542,6 +579,7 @@ def _run_actions(
         )
         index = _replace_record(index, record, context.candidate_id)
         identities[action_id] = identity
+        persist_evidence_record(context.evidence_root / "records", record)
         write_json_atomic(context.evidence_root / "commands" / f"{evidence_id}.json", result)
         if passed:
             ledger = _close_action_failures(ledger, action_id, record)
@@ -689,6 +727,9 @@ def _command_finalize(context: RuntimeContext) -> CliResult:
             context.candidate_id,
         )
         ledger = _load_ledger(context.evidence_root / "failure-ledger.json")
+        if index.candidate_id != context.candidate_id:
+            raise FinalizationError("evidence-index candidate 与当前候选不一致")
+        verify_reuse_sources(index, context.evidence_root / "records")
         summary = finalize_evidence(context.manifest, selection, index, ledger)
     except (OSError, ValueError, KeyError, TypeError, FinalizationError) as exc:
         return CliResult(
