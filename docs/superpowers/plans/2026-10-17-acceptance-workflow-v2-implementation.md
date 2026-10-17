@@ -209,7 +209,7 @@ AV2-03 检查点（2026-10-17）：14 项红测命中选择器缺失；实现 NU
 
 **前置：** AV2-03。**文件：** 新增 `tests/acceptance/fingerprint.py`、`tests/acceptance/test_fingerprint.py`；修改 `models.py` 和策略身份字段。
 
-- [ ] **AV2-04.1** 建立失败测试，覆盖同身份、不同候选但相关输入不变、源码变化、规格变化、数据/分母变化、模型/提示词/阈值变化、驱动变化、APK/设备变化和仅进度文档变化。比较结果必须列出具体失效字段。
+- [x] **AV2-04.1** 建立失败测试，覆盖同身份、不同候选但相关输入不变、源码变化、规格变化、数据/分母变化、模型/提示词/阈值变化、驱动变化、APK/设备变化和仅进度文档变化。比较结果必须列出具体失效字段。
 
   ```python
   """数据内容或固定分母任一变化都必须拒绝质量证据复用。"""
@@ -223,15 +223,17 @@ AV2-03 检查点（2026-10-17）：14 项红测命中选择器缺失；实现 NU
       )
   ```
 
-- [ ] **AV2-04.2** 运行 `python -m pytest tests/acceptance/test_fingerprint.py -q`，保存红测和参数化失败标识。
+- [x] **AV2-04.2** 运行 `python -m pytest tests/acceptance/test_fingerprint.py -q`，保存红测和参数化失败标识。
 
-- [ ] **AV2-04.3** 实现文件原始字节 SHA256、工作树 Git blob、规范化 JSON 摘要、工具版本摘要和动作相关字段选择。身份对象同时保存 `candidate_id` 与 `action_identity_id`，前者区分候选，后者用于证明未受影响复用。
+- [x] **AV2-04.3** 实现文件原始字节 SHA256、工作树 Git blob、规范化 JSON 摘要、工具版本摘要和动作相关字段选择。身份对象同时保存 `candidate_id` 与 `action_identity_id`，前者区分候选，后者用于证明未受影响复用。
 
-- [ ] **AV2-04.4** 实现 `compare_identity`：同候选且动作身份相同为 `reused_exact`；候选不同但动作身份相同为 `reused_unaffected`；任一相关字段变化拒绝并返回排序稳定的字段名。动态在线状态不纳入长期身份，而由本轮 preflight 单独验证。
+- [x] **AV2-04.4** 实现 `compare_identity`：同候选且动作身份相同为 `reused_exact`；候选不同但动作身份相同为 `reused_unaffected`；任一相关字段变化拒绝并返回排序稳定的字段名。动态在线状态不纳入长期身份，而由本轮 preflight 单独验证。
 
-- [ ] **AV2-04.5** 运行 `python -m pytest tests/acceptance/test_fingerprint.py tests/acceptance/test_selection.py -q`。**通过条件：** 所有失效矩阵通过；普通进度文档不使产品动作身份变化，冻结规格变化会使相关身份变化。**证据：** JUnit 与比较样例 JSON。
+- [x] **AV2-04.5** 运行 `python -m pytest tests/acceptance/test_fingerprint.py tests/acceptance/test_selection.py -q`。**通过条件：** 所有失效矩阵通过；普通进度文档不使产品动作身份变化，冻结规格变化会使相关身份变化。**证据：** JUnit 与比较样例 JSON。
 
-- [ ] **AV2-04.6** 精确提交。**提交：** `git commit -m "feat: 建立验收证据身份与失效规则"`。
+- [x] **AV2-04.6** 精确提交。**提交：** `git commit -m "feat: 建立验收证据身份与失效规则"`。
+
+AV2-04 检查点（2026-10-17）：9 项红测均以“尚未实现证据身份模块”进入测试调用阶段；实现原始字节 SHA256、工作树 Git blob、规范化 JSON、动作相关路径选择、冻结输入与运行身份强校验，以及字段级稳定差异。补齐规格和测试驱动显式失效用例后，指纹与选择器组合 25 项全过；JUnit 和比较样例位于 `.runtime/acceptance/av2-04/`，模型、数据分母、APK、设备等变化均不可复用，仅候选变化且动作相关输入不变时允许 `reused_unaffected`。
 
 ## AV2-05 依赖感知环境预检（V1）
 
