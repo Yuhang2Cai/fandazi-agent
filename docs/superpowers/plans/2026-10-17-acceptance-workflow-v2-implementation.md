@@ -122,7 +122,7 @@ AV2-00 检查点（2026-10-17）：有效红测为 10 项指定失败，均指�
 
 **前置：** AV2-00。**文件：** 新增 `tests/acceptance/models.py`、`tests/acceptance/test_models.py`。
 
-- [ ] **AV2-01.1** 为枚举、不可变数据类、UTF-8 YAML 加载、环境根目录解析和跨字段校验建立失败测试。覆盖重复动作、未知仓库、空 SHA、数据集分母零、根环境变量缺失和证据目录逃出 `.runtime/acceptance/`。
+- [x] **AV2-01.1** 为枚举、不可变数据类、UTF-8 YAML 加载、环境根目录解析和跨字段校验建立失败测试。覆盖重复动作、未知仓库、空 SHA、数据集分母零、根环境变量缺失和证据目录逃出 `.runtime/acceptance/`。
 
   ```python
   """根路径只从命名环境变量解析，清单不能携带机器绝对路径。"""
@@ -136,15 +136,17 @@ AV2-00 检查点（2026-10-17）：有效红测为 10 项指定失败，均指�
       assert roots == {"agent": tmp_path.resolve()}
   ```
 
-- [ ] **AV2-01.2** 运行 `python -m pytest tests/acceptance/test_models.py -q`，确认失败命中 `tests.acceptance.models` 缺失或指定校验，不把 YAML 语法错误当作业务断言。保存红测。
+- [x] **AV2-01.2** 运行 `python -m pytest tests/acceptance/test_models.py -q`，确认失败命中 `tests.acceptance.models` 缺失或指定校验，不把 YAML 语法错误当作业务断言。保存红测。
 
-- [ ] **AV2-01.3** 实现 `Stage`、`EvidenceStatus`、`RepositorySpec`、`FrozenInput`、`ActionPolicy`、`TaskManifest`、`VerificationPolicy`、`ChangedPath`、`SelectionResult`、`RuntimeContext`、`CommandResult`、`EvidenceIdentity`、`IdentityComparison`、`PreflightCheck`、`PreflightReport`、`EvidenceRecord`、`EvidenceIndex`、`FailureRecord`、`FailureLedger`、`ReuseDecision` 和 `FinalSummary` 不可变类型，以及 `ManifestError`、`ExecutionError`、`FinalizationError` 三类边界异常；所有集合在加载后规范化为 tuple/frozenset，路径使用 `Path.resolve()` 并检查边界。
+- [x] **AV2-01.3** 实现 `Stage`、`EvidenceStatus`、`RepositorySpec`、`FrozenInput`、`ActionPolicy`、`TaskManifest`、`VerificationPolicy`、`ChangedPath`、`SelectionResult`、`RuntimeContext`、`CommandResult`、`EvidenceIdentity`、`IdentityComparison`、`PreflightCheck`、`PreflightReport`、`EvidenceRecord`、`EvidenceIndex`、`FailureRecord`、`FailureLedger`、`ReuseDecision` 和 `FinalSummary` 不可变类型，以及 `ManifestError`、`ExecutionError`、`FinalizationError` 三类边界异常；所有集合在加载后规范化为 tuple/frozenset，路径使用 `Path.resolve()` 并检查边界。
 
-- [ ] **AV2-01.4** 实现 `load_policy/load_task_manifest/resolve_repository_roots`。先由 jsonschema 校验原始对象，再校验动作引用、依赖 DAG、仓库引用、SHA256 格式和冻结路径存在性；异常统一为含字段路径的 `ManifestError`，不包含配置正文。
+- [x] **AV2-01.4** 实现 `load_policy/load_task_manifest/resolve_repository_roots`。先由 jsonschema 校验原始对象，再校验动作引用、依赖 DAG、仓库引用、SHA256 格式和冻结路径存在性；异常统一为含字段路径的 `ManifestError`，不包含配置正文。
 
-- [ ] **AV2-01.5** 运行 `python -m pytest tests/acceptance/test_models.py tests/acceptance/test_policy_contract.py -q`。**通过条件：** 所有正反例通过；异常只显示字段名、路径和原因。**证据：** JUnit 与 `green.log`。
+- [x] **AV2-01.5** 运行 `python -m pytest tests/acceptance/test_models.py tests/acceptance/test_policy_contract.py -q`。**通过条件：** 所有正反例通过；异常只显示字段名、路径和原因。**证据：** JUnit 与 `green.log`。
 
-- [ ] **AV2-01.6** 精确提交。**提交：** `git commit -m "feat: 建立验收任务模型与清单校验"`。
+- [x] **AV2-01.6** 精确提交。**提交：** `git commit -m "feat: 建立验收任务模型与清单校验"`。
+
+AV2-01 检查点（2026-10-17）：6 项有效红测均命中领域模型缺失；实现不可变模型、策略 DAG/阶段校验、Schema 包装、冻结文件真实摘要和环境根解析。首轮绿测发现测试构造同时触发跨阶段逆向依赖，调整为同阶段自环后 16 项全过；没有访问外部服务或私有配置。
 
 ## AV2-02 固定动作注册表与安全执行器（V1—V8 公共能力）
 
