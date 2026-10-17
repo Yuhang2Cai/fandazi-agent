@@ -319,4 +319,3 @@ def test_snapshot_writes_fixed_documents_without_input_body(tmp_path: Path) -> N
     }
     combined = "".join(path.read_text("utf-8") for path in tmp_path.glob("*.json"))
     assert secret not in combined
-

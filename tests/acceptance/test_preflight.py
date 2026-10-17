@@ -303,4 +303,3 @@ def test_probe_timeout_returns_blocking_without_waiting_for_slow_adapter(tmp_pat
     assert elapsed < 0.2
     assert report.blocking_failures == ("python", "git", "evidence_directory", "resources")
     assert all(check.details["reason"] == "probe_timeout" for check in report.checks)
-

@@ -289,4 +289,3 @@ def test_manifest_error_returns_two(tmp_path: Path) -> None:
 
     assert result.exit_code == 2
     assert result.summary["status"] == "invalid"
-

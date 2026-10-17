@@ -232,4 +232,3 @@ def test_ag05_existing_layered_datasets_have_real_denominators(relative, denomin
         actual = len(payload[container])
     assert actual == denominator
     assert all("ag05" not in item.path.lower() for item in manifest.frozen_inputs["datasets"])
-

@@ -50,4 +50,3 @@ def test_expected_failure_requires_entering_test_body() -> None:
         evidence.require_test_body(False, 0)
 
     assert caught.value.reason_code == "command_error"
-
