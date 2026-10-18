@@ -571,18 +571,17 @@ def test_greeting_no_task_reason_is_not_overridden_by_unrelated_audit() -> None:
     assert observed["intent"] == "greeting"
 
 
-def test_selection_fixture_queries_the_exact_seeded_store_id() -> None:
-    """展示前置必须查询本场景刚创建的门店 ID，不能依赖同名目录和模型筛选随机性。"""
-    captured: list[str] = []
+def test_selection_fixture_registers_the_exact_seeded_store_without_model_routing() -> None:
+    """展示前置应由已鉴权夹具登记精确门店，不能让模型分类波动决定评测能否开始。"""
+    captured: list[tuple[str, dict[str, object]]] = []
 
-    class Response:
-        """返回带真实展示引用形状的最小 HTTP 响应。"""
-
-        status_code = 200
+    class Environment:
+        """记录测试桥参数，并返回产品展示服务生成的公开引用形状。"""
 
         @staticmethod
-        def json():
-            """卡片身份与本场景资源一致。"""
+        def bridge(operation, **values):
+            """模拟已鉴权测试桥；返回值不含意图、金标或业务成功计数。"""
+            captured.append((operation, values))
             return {
                 "cards": [
                     {
@@ -593,15 +592,6 @@ def test_selection_fixture_queries_the_exact_seeded_store_id() -> None:
                 ]
             }
 
-    class Environment:
-        """只记录前置发送的正式原文。"""
-
-        @staticmethod
-        def message(case, text):
-            """返回一次成功详情卡，不模拟评分或业务写入。"""
-            captured.append(text)
-            return "request", Response()
-
     backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
     backend.environment = Environment()
     backend.case = {"userId": 1, "sessionId": "session"}
@@ -609,5 +599,10 @@ def test_selection_fixture_queries_the_exact_seeded_store_id() -> None:
 
     backend._prime_selection()
 
-    assert captured == ["查询门店 store-seeded 的详情"]
+    assert captured == [
+        (
+            "presentation",
+            {"userId": "1", "sessionId": "session", "resourceId": "store-seeded"},
+        )
+    ]
     assert backend.resources["selectedStoreId"] == "store-seeded"

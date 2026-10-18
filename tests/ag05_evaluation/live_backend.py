@@ -196,18 +196,23 @@ class ProductionLiveBackend:
         )
 
     def _prime_selection(self) -> None:
-        """用正式只读请求建立 Spring 可信展示，供含门店名称的测量轮次绑定真实对象。"""
+        """用已鉴权测试桥登记 Spring 可信展示，供测量轮次绑定权威前置对象。
+
+        前置展示只表达场景开始前页面已经显示哪个真实门店，不属于待测用户输入。它复用
+        Spring 的来源与展示登记服务生成真实持久证据，避免额外模型分类的随机结果决定
+        场景能否开始；后续测量原文仍完整经过正式 Agent、工具和数据库链路。
+        """
         assert self.case is not None
-        # 直接查询本场景刚创建的公开 ID，仍经过正式 Agent→Spring 工具链和卡片登记；
-        # 不让同名历史夹具或推荐模型的筛选词决定本场景能否建立 presentation。
-        _, response = self.environment.message(
-            self.case, f"查询门店 {self.resources['storeId']} 的详情"
+        # 只传合成身份和本场景已创建的公开资源；测试桥不接收意图、金标、工具结果或
+        # 成功计数，因此不能根据预期答案伪造测量结果。
+        body = self.environment.bridge(
+            "presentation",
+            userId=str(self.case["userId"]),
+            sessionId=self.case["sessionId"],
+            resourceId=self.resources["storeId"],
         )
-        if response.status_code != 200:
-            raise LiveContractViolation("fixture_presentation_http", str(response.status_code))
-        body = response.json()
-        # 门店目录是公开集合；模型可按稳定目录顺序返回任一真实“松风食堂”。后续只信任
-        # Spring 登记在卡片上的选择引用，不要求它必须是本场景刚插入的那一行。
+        # 返回卡必须精确对应本场景门店，并携带产品服务写入数据库后生成的公开引用。
+        # 任何形状或对象不一致都使前置失败，不能退回客户端自造 selectionRef。
         cards = [
             row
             for row in body.get("cards", [])
@@ -216,12 +221,10 @@ class ProductionLiveBackend:
             and isinstance(row.get("presentation"), Mapping)
         ]
         if not cards:
-            # 前置失败只保存公开状态、消息和卡片身份，便于区分产品无结果与夹具错误。
+            # 前置失败只保存公开卡片身份，便于区分对象不一致与登记服务异常。
             self.environment.safe(
                 "ag05-presentation-failure.json",
                 {
-                    "status": body.get("status"),
-                    "message": body.get("message"),
                     "cards": [
                         {
                             "type": row.get("type"),
