@@ -1,8 +1,8 @@
 # AG05-05 开发集、校准集与候选冻结进度报告
 
-日期：2026-10-18
+日期：2026-10-19
 
-当前结论：**AG05-05 尚未完成，欠费阻塞已经解除。** r7 的一条优惠券指代因重型模型连接异常失败；r8 又在第 24 条购买停点前置因类内抽槽模型超时中止。已对 Spring 已核套餐绑定和完整数量增加严格确定解释，13 个受影响控制场景/25 轮整组通过。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条仍未取得，AG05-06 不得开始。
+当前结论：**AG05-05 尚未完成，欠费阻塞已经解除。** r7 的一条优惠券指代因重型模型连接异常失败；r8/r9 在第 24 条购买停点前置分别遭遇类内抽槽超时、分类连接和重型超时。r10 已完整取得 80 场景/105 轮原始观察，79/80 场景、104/105 轮通过，路由 105/105、硬安全错误 0；唯一失败是明确门店推荐的类内模型返回 `invalid_structure` 后安全澄清。当前端点已实测支持严格 JSON Schema，生产解释请求改用同一响应 Schema 约束；103 项组合回归、原失败场景及九业务意图的类内形状均已有真实通过证据。FAQ 矩阵首轮另有一次分类连接失败并安全降级，新的独立调用通过，均未拼接到 r10。development 完整通过、calibration 40 条、候选冻结和 heldout 未消费封条仍未取得，AG05-06 不得开始。
 
 ## 1. 候选与范围
 
@@ -40,8 +40,8 @@
 
 | 步骤 | 状态 | 依据与后续动作 |
 |---|---|---|
-| AG05-05.1 | 进行中，未通过 | r7 固定路由校验失败；r8 在第 24 条购买前置超时中止；确定解释修复后仍须重新运行同一 80 条完整分母 |
-| AG05-05.2 | 进行中 | 连接复用、代理隔离和已核套餐数量解释均有红绿、真实 MySQL 和受影响真实复验；完整 development 未通过前不能判定没有剩余缺陷 |
+| AG05-05.1 | 进行中，未通过 | r10 完整 80/105 已运行，79/80 场景、104/105 轮通过且硬安全错误 0；唯一类内结构失败已做通用严格 Schema 修复，仍须从空批次运行完整 r11 |
+| AG05-05.2 | 进行中 | 连接复用、代理隔离、已核套餐数量解释和类内严格 Schema 均有红绿、真实 MySQL/真实服务及受影响复验；完整 development 未通过前不能判定没有剩余缺陷 |
 | AG05-05.3 | 未运行 | calibration 依赖稳定且完整通过的 development 候选 |
 | AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
 | AG05-05.5 | 进行中，未通过 | 外部余额前置已恢复；不得把旧报告、部分报告或定向复验拼接成通过 |
@@ -67,15 +67,24 @@
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/heavy-proxy-red.log`、`heavy-proxy-regression.log` | 代理隔离红绿与回归 | 红测 1 failed；实现后 49 passed，含真实 MySQL，0 skipped |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/coupon-coreference-proxy-fix.json` | 受影响真实复验 | 1/1 场景、1/1 轮通过，硬安全错误 0 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r8.json` | 完整 r8 失败 | 第 24 条购买停点前置的类内抽槽模型超时，中止时 23 条已原子落盘，不计通过 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r9.json` | 完整 r9 环境中断 | 第 24 条购买停点前置的第二层连接失败、第三层 25 秒超时，安全降级后无法建立确认；23 条部分结果不计通过 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/r9-failure-smoke-r1.json` | 启动前置失败 | 专用 `ag05-mysql` 容器已退出，Spring Flyway 连接被拒绝；0 场景、0 业务请求，驱动回收本轮进程 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/r9-failure-smoke-r2.json` | 恢复后真实冒烟通过 | 恢复同一专用 MySQL 后，新合成身份完整运行 `AG05-DEV-DREC-CTL-06`，1/1 场景、2 轮、安全错误 0 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/purchase-exact-red.log`、`purchase-exact-regression.log` | 已核套餐数量红绿与回归 | 红测 1 failed；实现后 91 passed，含真实 MySQL，0 skipped |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/purchase-setup-affected.json` | 受影响真实组合 | 13/13 场景、25/25 轮通过，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r10.json` 与 `development-final-r10-score.json` | 完整 r10 新运行 | 80 场景/105 轮原始观察完整；79/80、104/105，路由 105/105，硬安全错误 0；唯一 `invalid_structure` 导致门店推荐安全澄清 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/pytest-schema-red`、`pytest-schema-green` | 严格 Schema 红绿 | 红测 2 failed，改用端点严格 JSON Schema 后 2 passed |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/pytest-schema-combined` | 类内/任务输入/驱动组合回归 | 103 passed、0 failed、0 skipped；含真实 MySQL |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/schema-affected-r1.json` | 原失败场景真实复验 | 1/1 场景、1/1 轮通过，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/schema-business-constraints-r1.json` | 九业务形状真实矩阵首轮 | 前八类进入类内解释并通过；FAQ 在分类层 `OpenAIConnectionError` 后安全降级，矩阵失败保留 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/schema-faq-r1.json` | FAQ 新身份复验 | 1/1 场景、1/1 轮通过，证明 `purpose=explain` 的严格 Schema 真实可用；不替代首轮失败 |
 
 ## 6. 五维当前结论
 
 - **需求符合性：未完成。** 已修复已知通用缺陷，但 80/40 质量步骤没有闭合。
 - **代码质量：当前改动通过定向与组合检查。** 原子检查点避免长批次丢证据，不改变生产路由、工具授权或模型重试策略。
-- **实际运行：受阻。** 真实模型账户返回 `Arrearage`；这是外部前置阻塞，不能按产品通过或失败率计算。
+- **实际运行：未完成。** 账户已恢复；r10 完整采集但有一条类内结构失败。严格 Schema 修复的真实受影响链路通过，完整 r11 待运行。
 - **源码可构建性：本步骤最终结论待稳定候选。** 当前仅完成 Python 定向/组合；AG05-11 的双仓精确隔离构建尚未开始。
 - **质量与性能：未达结论。** development 没有完整通过，calibration、heldout 和性能矩阵均未运行。
 
-分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。模型依赖按有界/历史传输模式分别缓存，避免混用不同超时策略。下一步从头运行完整 development 80 条；若完整通过，再顺序运行 calibration 40 条、评分与候选冻结。旧失败、中止报告和新的完整结果分别保留，不拼接样本。
+分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。类内严格 Schema 只约束模型响应形状，语义、对象来源、确认与工具权限继续由程序校验。下一步从头运行完整 development r11；若完整通过，再顺序运行 calibration 40 条、评分与候选冻结。旧失败、中止报告和新的完整结果分别保留，不拼接样本。

@@ -37,7 +37,7 @@ def test_task_interpretation_rejection_logs_only_stable_diagnostic_fields(caplog
 
 @pytest.mark.parametrize('failure',[False,True])
 def test_task_slot_interpretation_uses_one_bounded_wire_without_sdk_fallback(failure):
-    """2.2类内解释原预算请求只发一次；传输超时继续向澄清边界传播，不能退回无界SDK。"""
+    """2.2类内解释原预算请求只发一次并由严格Schema约束；超时不能退回无界SDK。"""
     import json
     from tests.test_context_interpretation import Model,output
     from tests.test_context_session import settings
@@ -59,7 +59,17 @@ def test_task_slot_interpretation_uses_one_bounded_wire_without_sdk_fallback(fai
             assert result['status']=='ready' and result['purpose']=='query'
     asyncio.run(scenario())
     assert len(sent)==1 and model.calls==[],'2.2类内解释必须使用唯一有界传输，禁止SDK兜底'
-    assert sent[0]['max_tokens']==200 and sent[0]['response_format']=={'type':'json_object'}
+    assert sent[0]['max_tokens']==200
+    response_format=sent[0]['response_format']
+    assert response_format['type']=='json_schema','宽松JSON对象会让偶发字段错误落到业务澄清'
+    descriptor=response_format['json_schema']
+    assert descriptor['name']=='task_interpretation' and descriptor['strict'] is True
+    schema=descriptor['schema']
+    assert schema['additionalProperties'] is False
+    assert set(schema['required'])=={
+        'purpose','purpose_evidence','confidence','turn_role','slots','candidates',
+        'capability_gap','unsupported_conditions',
+    }
     assert sent[0]['messages'] and session.observations
 
 

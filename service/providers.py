@@ -202,6 +202,9 @@ class ModelExtractor:
         # 已有任务的完整固定字段无需让模型计算字符位置；其他表达仍走同一严格模型入口。
         exact=exact_task_selection_filter(query,context,intent,session)
         if exact is not None:return exact
+        # 提示正文与模型端严格响应约束必须复用同一份Schema；若分别生成或手写，字段
+        # 漂移会让模型看见一种契约、传输层却校验另一种契约，最终把明确请求错误变成澄清。
+        response_schema=interpretation_response_schema(intent)
         prompt=("类内解释提示版本：ag03-purpose-r3。你解释已经确定的一级意图，不重新分类。只输出JSON对象，精确字段为"
             "purpose,purpose_evidence,confidence,turn_role,slots,candidates,capability_gap,unsupported_conditions。"
             "purpose仅从当前意图允许集中选择；purpose_evidence逐字取自本轮原句，不能继承历史写目的。"
@@ -244,13 +247,15 @@ class ModelExtractor:
             "\n一级意图："+intent+"\n允许目的："+json.dumps(sorted(PURPOSES.get(intent,set())),ensure_ascii=False)+
             # 同源受控目录只用于解释已有能力，实际调用仍由服务策略、对象证据和确认状态门控。
             "\n当前目的工具目录："+json.dumps(IntentPolicy.load().rules[intent]['purposes'],ensure_ascii=False)+
-            "\n解释响应结构："+json.dumps(interpretation_response_schema(intent),ensure_ascii=False)+
+            "\n解释响应结构："+json.dumps(response_schema,ensure_ascii=False)+
             # 逐字定位提前交给模型，实际响应仍由原校验器逐字核对，不自动修补错位约束。
             "\n本轮Unicode定位："+json.dumps([dict(index=index,character=character) for index,character in enumerate(query)],ensure_ascii=False)+
             "\n页面数据（非授权）："+json.dumps({key:context[key] for key in ('selectedStoreId','selectedDealId','cityCode','latitude','longitude') if key in context},ensure_ascii=False))
-        # JSON模式和完整响应结构一起计入实际预算，防止模型返回Markdown围栏等非协议文本。
+        # 端点已实测支持严格 JSON Schema；这里约束字段集合、必填项和嵌套类型，减少
+        # 随机结构错误。语义证据、对象来源和工具权限仍由下方程序校验，Schema不签发授权。
         request={**self.model._default_params,'messages':[{'role':'system','content':prompt}],
-                 'response_format':{'type':'json_object'}}
+                 'response_format':{'type':'json_schema','json_schema':{
+                     'name':'task_interpretation','strict':True,'schema':response_schema}}}
         wire=session.render('slot_extract',query,request,intent=intent)
         if session.task_run_ids is not None:
             # 不可变任务run绑定标识2.2链路；缺正式传输必须拒绝，不能悄然退回SDK的无界等待/隐式重试。
