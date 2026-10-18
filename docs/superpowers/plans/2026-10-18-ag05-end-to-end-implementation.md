@@ -186,7 +186,7 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-05 freeze 与未消费证明。**文件：** 只新增结果和报告；若修复则按影响范围修改并重新冻结。
 
-**2026-10-19 进度：** 候选 Agent `576b7c8` / Phone `2bc139a` 已通过严格门禁并原子消费；首次一次顺序完成 heldout 120/120，固定评分 113/120 场景、138/145 轮、硬安全错误 0，原始结果保持只读。七项失败集中为“刚才那家”错误排除当前已核选择 5 项，以及同任务套餐预算中文整数/词序覆盖缺口 2 项。当前只做来源受限的确定性通用修复，不改模型、提示、阈值、gold 或工具授权；红绿、原生 MySQL 和防选择性复验门禁均通过。真实七项复验 r1 在 0/7 时由 CC08 冻结文件摘要门禁拒绝直接修改核心解析器，没有业务请求；现已恢复核心 r6 精确摘要，把 Spring 已核当前选择语义收窄到任务入口适配器，真实 Spring/Agent 启动冒烟通过。下一步以干净提交按首次失败顺序完整运行 r2，组合结果明确标记为修复后结论，不冒充新的首次留出。
+**2026-10-19 完成：** 候选 Agent `576b7c8` / Phone `2bc139a` 已通过严格门禁并原子消费；首次一次顺序完成 heldout 120/120，固定评分 113/120 场景、138/145 轮、硬安全错误 0，原始结果保持只读。七项确定性缺口修复后，提交 `55c4c03` 按首次全部失败顺序一次完成 7/7 真实复验；组合固定评分为 120/120 场景、145/145 轮，十五项主指标、十三类和九行为族全满分，硬安全错误 0。r1 的 0/7 发布门禁阻塞继续保留。受影响 development 套餐预算 2/2 真实通过；其余 development 与 calibration 按触发语法影响映射复用。组合结论标记为修复后结果，不冒充新的首次留出。
 
 - [x] **AG05-06.1** 在运行前核对候选和 seal，原子写入 consumed 起点，禁止选择样本或重排结果。**通过条件：** heldout 版本此前未消费；输入恰好 120 条。**证据：** `heldout-consumed.json`。
 
@@ -194,9 +194,9 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 - [x] **AG05-06.3** 用固定评分器计算第 9 节全部指标和 Wilson 区间。**通过条件：** 完整性、联合、十三类、九行为族、四类事实、任务、目标、工具、业务和回复均给出分子/分母；硬安全错误列表完整。**证据：** `heldout-first-score.json`。
 
-- [ ] **AG05-06.4** 若未通过，保留首次结果并按根因处理：确定性通用修复可在已消费集回归；留出驱动的模型/提示词/阈值/策略变更必须新建 heldout v2，再取得新的首次严格结论。**通过条件：** 不修改原 gold 掩盖失败；所有受影响下游证据重新生成。**证据：** 失败台账、修复和版本决定。
+- [x] **AG05-06.4** 若未通过，保留首次结果并按根因处理：确定性通用修复可在已消费集回归；留出驱动的模型/提示词/阈值/策略变更必须新建 heldout v2，再取得新的首次严格结论。**通过条件：** 不修改原 gold 掩盖失败；所有受影响下游证据重新生成。**证据：** 失败台账、修复和版本决定。
 
-- [ ] **AG05-06.5** 运行 `python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split heldout --freeze .runtime/acceptance/ag05-end-to-end/ag05-05/candidate-freeze.json --output .runtime/acceptance/ag05-end-to-end/ag05-06/heldout-first-run.json` 及对应 `score`。**通过条件：** 最终有效质量结论达到所有固定门槛；环境阻塞不能计通过。**证据：** AG05-06 报告、实验记录和提交。
+- [x] **AG05-06.5** 运行 `python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split heldout --freeze .runtime/acceptance/ag05-end-to-end/ag05-05/candidate-freeze.json --output .runtime/acceptance/ag05-end-to-end/ag05-06/heldout-first-run.json` 及对应 `score`。**通过条件：** 最终有效质量结论达到所有固定门槛；环境阻塞不能计通过。**证据：** AG05-06 报告、实验记录和提交。
 
 **提交：** `git commit -m "test: 完成 AG05 严格留出验收"`
 
