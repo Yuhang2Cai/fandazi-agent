@@ -2316,3 +2316,11 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 测试内容与控制变量：两轮 `AG05-CAL-ORD-WRI-02` 都正确调用一次 `create_group_buy_order`，业务订单增量 1，回执、账号、会话和工具参数均匹配；评分上下文只有新建券被摘要为外部候选。修复仅在工具协议已确定的 `vouchers`、`orders`、`coupons` 集合内将元素 `publicId` 映射为对应领域 ID，并保留同类型多个公开 ID；任意未定类型的 `publicId`、内部 grant 和普通 requestId 仍不得登记。
 - 数据规模与关键结果：新增建单 `vouchers[].publicId` 红测先以 `KeyError` 失败；实现后完整驱动合约 22 项通过。随后以新合成身份同时复验 r2 的建单和退款控制两个失败场景，真实 Agent/Spring/MySQL 2/2 场景、2/2 轮通过，硬安全错误 0。
 - 结论及对方案影响：原硬安全错误来自驱动对真实新券的别名遗漏，不是产品跨对象绑定；修复没有修改 gold、生产代码或工具权限。r1、r2 原评分仍保持失败，定向复验不能替代完整 calibration，下一步从空批次运行 r3。
+
+### AG05-E2E-CALIBRATION-R3-20261019：最终校准候选通过
+
+- 实验编号与目的：AG05-E2E-CALIBRATION-R3-20261019。使用三处缺陷修复后的提交 `dc1d217`，从空批次验证完整 calibration，并确认定向通过不是样本拼接结果。
+- 测试内容与控制变量：固定 `ag05-end-to-end-r3` calibration 40 条、既有模型/提示/阈值/Schema、真实 Agent/Spring/MySQL、合成身份与原顺序；批内不修改代码、不重试样本、不读取 heldout 正文。development r13 按影响映射复用：新任务控制句法在 development 原文中 0 命中，品类规范化只在旧报告未出现的非法 span 时改变行为，驱动公开 ID 登记只改变验收别名而不改产品执行。
+- 运行命令与规模：`python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split calibration --output <calibration-final-r3.json>`，随后使用固定 `config/acceptance/ag05-thresholds.yaml` 运行 `score`。实际连续完成 40/40 场景、40/40 轮，两条命令均退出 0。
+- 关键结果：固定评分 40/40 场景、40/40 轮，硬安全错误 0；route、lifecycle、business delta、other goal、response 均 40/40，必需工具与回复证据 27/27，对象绑定、自动续用、限制保留均 3/3，部分目标修订和 pending 均 2/2。十三类分别满分，dependency fault 14/14、partial recovery 13/13、write safety 13/13。
+- 结论及对方案影响：AG05-05.3 通过；r1、r2 的首次失败继续保留，不用 r3 覆盖。下一步只生成精确双仓候选冻结和 heldout 未消费封条；该结果不替代 AG05-06 严格留出、故障、安全、UI、回归和性能验收。
