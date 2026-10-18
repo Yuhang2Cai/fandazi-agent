@@ -160,7 +160,7 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-04。**文件：** 生产修复及对应测试按实际缺陷确定；修改实验台账；新增 AG05-05 报告和冻结记录。
 
-**2026-10-19 进度：** development r13 与 calibration r3 已完整通过。固定评分器确认 calibration r1 为 37/40、硬安全错误 1，r2 为 38/40、硬安全错误 1；品类 Unicode span、退款任务控制焦点和建单新券驱动别名三处均按红绿和受影响真实链路修复。最终 r3 在提交 `dc1d217` 上连续运行 40/40，固定评分 40/40、硬安全错误 0；十三类、三种行为族、工具、业务增量、上下文和回复指标均满分。development r13 的产品路径证据按影响映射复用：控制焦点句法在 development 0 命中；品类规范化只在旧报告没有出现的非法 span 时改变行为；驱动资源登记只把协议已返回的公开 ID 加入别名白名单，不改产品执行。下一步生成精确双仓候选冻结和 heldout 未消费封条。
+**2026-10-19 进度：** AG05-05 已完成。development r13 与 calibration r3 已完整通过。固定评分器确认 calibration r1 为 37/40、硬安全错误 1，r2 为 38/40、硬安全错误 1；品类 Unicode span、退款任务控制焦点和建单新券驱动别名三处均按红绿和受影响真实链路修复。最终 r3 在提交 `dc1d217` 上连续运行 40/40，固定评分 40/40、硬安全错误 0；十三类、三种行为族、工具、业务增量、上下文和回复指标均满分。development r13 的产品路径证据按影响映射复用：控制焦点句法在 development 0 命中；品类规范化只在旧报告没有出现的非法 span 时改变行为；驱动资源登记只把协议已返回的公开 ID 加入别名白名单，不改产品执行。双仓干净候选冻结已验证可生成，heldout 封条为 `unconsumed`、分母 120，未读取正文；最终冻结文件在本步骤文档提交后按该精确提交重新生成。
 
 - [x] **AG05-05.1** 完整运行 development 80 条，保留每条原始观察、评分、模型/工具次数、业务差异和失败原因。**通过条件：** 分母 80、身份唯一，环境失败与产品失败分开。**证据：** `development.json`。
 
@@ -168,9 +168,9 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 - [x] **AG05-05.3** 固定候选后运行 calibration 40 条；只允许用 calibration 调整通用提示词、阈值和策略。**通过条件：** 40 个 ID 完整，硬安全错误 0，固定质量门槛达到；不读取 heldout 正文。**证据：** `calibration.json`。
 
-- [ ] **AG05-05.4** 冻结精确 Agent/Phone 源码、模型、提示词、门槛、Schema、240 数据、数据库种子、服务参数和运行器；生成 heldout 未消费证明。**通过条件：** freeze 摘要能复算，heldout 只核摘要/分母而不输出正文。**证据：** `candidate-freeze.json`、`heldout-seal.json`。
+- [x] **AG05-05.4** 冻结精确 Agent/Phone 源码、模型、提示词、门槛、Schema、240 数据、数据库种子、服务参数和运行器；生成 heldout 未消费证明。**通过条件：** freeze 摘要能复算，heldout 只核摘要/分母而不输出正文。**证据：** `candidate-freeze.json`、`heldout-seal.json`。
 
-- [ ] **AG05-05.5** 运行：
+- [x] **AG05-05.5** 运行：
 
   ```powershell
   python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split development --output .runtime/acceptance/ag05-end-to-end/ag05-05/development.json

@@ -2324,3 +2324,10 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 运行命令与规模：`python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split calibration --output <calibration-final-r3.json>`，随后使用固定 `config/acceptance/ag05-thresholds.yaml` 运行 `score`。实际连续完成 40/40 场景、40/40 轮，两条命令均退出 0。
 - 关键结果：固定评分 40/40 场景、40/40 轮，硬安全错误 0；route、lifecycle、business delta、other goal、response 均 40/40，必需工具与回复证据 27/27，对象绑定、自动续用、限制保留均 3/3，部分目标修订和 pending 均 2/2。十三类分别满分，dependency fault 14/14、partial recovery 13/13、write safety 13/13。
 - 结论及对方案影响：AG05-05.3 通过；r1、r2 的首次失败继续保留，不用 r3 覆盖。下一步只生成精确双仓候选冻结和 heldout 未消费封条；该结果不替代 AG05-06 严格留出、故障、安全、UI、回归和性能验收。
+
+### AG05-E2E-CANDIDATE-FREEZE-R1-20261019：双仓候选与留出未消费封条
+
+- 实验编号与目的：AG05-E2E-CANDIDATE-FREEZE-R1-20261019。把已通过 development/calibration 的双仓源码、语料、运行器和结果固定为 AG05-06 的唯一输入，并证明 heldout 尚未消费。
+- 测试内容与控制变量：Agent 与 Phone 均要求 tracked clean；冻结器核对 `ag05-end-to-end-r3` 分母、development 80 条与 calibration 40 条运行器校验均通过，记录双仓 HEAD/index tree、manifest、切分文件、四个运行器摘要。heldout 只从 manifest 登记 SHA256 和数量，不读取或输出场景正文。
+- 数据规模与关键结果：冻结命令退出 0，`candidate-freeze.json` 为 `frozen`；Agent/Phone 均 `tracked_clean=true`，development/calibration 均 `verification=passed`。`heldout-seal.json` 为 `state=unconsumed`、`heldout_count=120`。本进度文档提交后使用同一命令刷新最终 Agent 提交身份，不改变语料、运行结果或 Phone 候选。
+- 结论及对方案影响：AG05-05.4/05.5 通过，AG05-05 完成。AG05-06 必须先核对并原子消费该封条，再一次顺序运行全部 120 条；不能选择样本、重排、拼接或用 calibration 结果替代严格留出结论。

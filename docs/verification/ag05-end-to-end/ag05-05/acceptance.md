@@ -2,7 +2,7 @@
 
 日期：2026-10-19
 
-当前结论：**AG05-05 的质量切分已通过，候选冻结待生成。** development r13 为 80/80 场景、105/105 轮；最终 calibration r3 连续运行 40/40，固定评分 40/40、硬安全错误 0，十三类和三种行为族均满分。r1、r2 的原失败评分继续保留；品类 span、退款控制焦点和建单新券驱动别名均完成红绿、组合与受影响真实复验。当前没有读取 heldout 质量正文；`candidate-freeze.json` 和 `heldout-seal.json` 尚未生成。
+当前结论：**AG05-05 已完成。** development r13 为 80/80 场景、105/105 轮；最终 calibration r3 连续运行 40/40，固定评分 40/40、硬安全错误 0，十三类和三种行为族均满分。r1、r2 的原失败评分继续保留；品类 span、退款控制焦点和建单新券驱动别名均完成红绿、组合与受影响真实复验。双仓干净候选冻结已通过，heldout 未消费封条为 `unconsumed`、分母 120；没有读取或输出 heldout 质量正文。
 
 ## 1. 候选与范围
 
@@ -49,8 +49,8 @@
 | AG05-05.1 | 已通过 | r13 完整 80/80 场景、105/105 轮；固定评分器通过，硬安全错误 0 |
 | AG05-05.2 | 已通过 | 首次失败、红绿、组合、隔离 MySQL、真实受影响复验及完整 r13 均可追溯；未改 gold、阈值或工具授权 |
 | AG05-05.3 | 已通过 | calibration r3 连续 40/40，固定评分 40/40，硬安全错误 0；没有读取 heldout 正文 |
-| AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
-| AG05-05.5 | 进行中，未通过 | 外部余额前置已恢复；不得把旧报告、部分报告或定向复验拼接成通过 |
+| AG05-05.4 | 已通过 | 双仓 tracked clean，development/calibration 报告均通过；heldout 封条仅含版本、分母和摘要，状态 `unconsumed` |
+| AG05-05.5 | 已通过 | development 80/80、calibration 40/40、固定评分和冻结命令均退出 0；旧失败批次未拼接 |
 
 ## 5. 证据与复验入口
 
@@ -100,13 +100,15 @@
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-r2-failures-affected-r1.json` | r2 两个失败点真实复验 | 建单新券与退款控制 2/2 场景、2/2 轮通过，硬安全错误 0 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-final-r3.json` 与 `calibration-final-r3-score.json` | 最终 calibration 候选 | 连续 40/40，固定评分 40/40，硬安全错误 0；十三类与三种行为族满分 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/development-r13-reuse-impact.json` | development 证据复用核对 | 控制焦点句法命中 0；品类与驱动改动影响边界已固定，产品执行不受影响 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/candidate-freeze.json` | 双仓候选冻结 | Agent/Phone tracked clean，development/calibration 均绑定通过；最终文件在文档提交后刷新精确提交身份 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/heldout-seal.json` | 严格留出未消费封条 | `state=unconsumed`、`heldout_count=120`；只登记摘要，不输出正文 |
 
 ## 6. 五维当前结论
 
-- **需求符合性：质量切分完成。** development 80 条和 calibration 40 条已闭合；候选冻结和 heldout 尚未完成。
+- **需求符合性：本步骤完成。** development 80 条、calibration 40 条和候选冻结均已闭合；heldout 留给 AG05-06 首次严格验收。
 - **代码质量：当前改动通过定向与组合检查。** 控制焦点只接受锚定完整句法，不改变工具授权、业务解释或模型重试策略；审计仍保存完整原文。
 - **实际运行：development 与 calibration 已通过。** r3 连续 40/40，固定评分全部通过；r1、r2 失败仍可追溯。
-- **源码可构建性：本步骤最终结论待稳定候选。** 当前仅完成 Python 定向/组合；AG05-11 的双仓精确隔离构建尚未开始。
-- **质量与性能：开发/校准质量门禁通过。** heldout 和性能矩阵均未运行，不能据此给出最终质量或性能结论。
+- **源码可构建性：候选身份已冻结。** 本步骤 Python 定向/组合通过；双仓最终精确隔离构建仍按计划在 AG05-11 执行。
+- **质量与性能：开发/校准质量门禁通过。** heldout 尚未消费，性能矩阵尚未运行，不能据此给出最终质量或性能结论。
 
-分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。品类位置重算只接受只读、首次 set、唯一同值原文，不触碰对象、纠正和交易字段。任务控制焦点只把原文连续后缀交给分类模型，完整原文继续进入审计和任务会话。development r13 的复用已按源码影响核对：控制焦点在 development 原文中 0 命中；品类修复只处理旧运行不存在的非法 span；驱动别名补全不改产品行为。下一步生成候选冻结和 heldout 未消费封条。旧失败和新结果分别保留，不拼接样本。
+分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。品类位置重算只接受只读、首次 set、唯一同值原文，不触碰对象、纠正和交易字段。任务控制焦点只把原文连续后缀交给分类模型，完整原文继续进入审计和任务会话。development r13 的复用已按源码影响核对：控制焦点在 development 原文中 0 命中；品类修复只处理旧运行不存在的非法 span；驱动别名补全不改产品行为。下一步按封条首次消费 heldout 120 条。旧失败和新结果分别保留，不拼接样本。
