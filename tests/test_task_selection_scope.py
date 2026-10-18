@@ -80,6 +80,16 @@ def purchase_selection_session(text='购买这个套餐，数量1份', *, verifi
         task_run_ids=frozenset({'current'}))
 
 
+def task_query_session(text):
+    """构造只有本轮可信原文的2.2任务会话，用于验证类内只读目的不会借历史生成对象。"""
+    event=ConversationEvent(source_id='current',turn_seq=1,event_seq=0,run_id='current',trace_id='trace',kind='user',body={'text':text})
+    snapshot=ContextSnapshot(scope=ConversationScope(user_id='synthetic',session_id='session',epoch='epoch'),version=1,events=(event,))
+    resolution=dict(status='not_needed',bindings=[],mentions=[],candidates=[],clarification=None,
+        contextVersion=1,resolverVersion='synthetic',reasonCode='no_reference')
+    return ContextSession(snapshot,'current',settings(window_tokens=64000),current_source_id='current',resolution=resolution,
+        task_run_ids=frozenset({'current'}))
+
+
 def test_exact_selected_deal_purchase_uses_verified_binding_without_slot_model():
     """已核套餐加完整数量是确定购买准备，不能因抽槽模型超时丢失待确认状态。"""
     import asyncio
@@ -112,6 +122,43 @@ def test_uncertain_selected_deal_purchase_keeps_slot_model_validation(text,verif
         return response.content
     asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(
         text,{},'group_buy_order',purchase_selection_session(text,verified=verified)))
+    assert len(model.calls)==1
+
+
+@pytest.mark.parametrize('intent,text',[('complaint','继续刚才的话题，查询我的团购投诉结果。'),
+    ('complaint','查看我之前提交的团购投诉状态'),('complaint','查一下投诉处理进度'),
+    ('refund_after_sale','查询我的团购退款申请进度'),('refund_after_sale','帮我查看团购退款处理状态'),
+    ('refund_after_sale','查一下退款结果。')])
+def test_exact_after_sale_status_query_uses_read_only_purpose_without_model(intent,text):
+    """已确定售后意图下的完整状态查询只固定只读目的，避免外部模型超时把能力边界错误变成任务失败。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    model=Model(output('prepare_complaint' if intent=='complaint' else 'prepare_refund',purpose_evidence=text))
+    async def invoke(wire):
+        """确定语法未命中时记录模型调用，红测据此暴露只读目的仍依赖外部服务。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    result=asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(
+        text,{},intent,task_query_session(text)))
+    assert result['status']=='ready' and result['purpose']=='query' and model.calls==[]
+    assert result['slots']=={} and result['objects']==[] and result['candidates']==[]
+
+
+@pytest.mark.parametrize('intent,text',[('complaint','提交这份投诉'),('complaint','查询投诉结果后直接提交新投诉'),
+    ('refund_after_sale','申请团购退款'),('refund_after_sale','查询退款状态并立即申请退款')])
+def test_after_sale_write_or_mixed_request_keeps_strict_model_validation(intent,text):
+    """提交、申请或读写混合表达不得命中只读快捷路径，确认和写工具授权继续由严格模型及服务端控制。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    purpose='prepare_complaint' if intent=='complaint' else 'prepare_refund'
+    model=Model(output(purpose,purpose_evidence=text))
+    async def invoke(wire):
+        """使用合成响应证明非只读表达仍实际进入既有模型解释路径。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(text,{},intent,task_query_session(text)))
     assert len(model.calls)==1
 
 

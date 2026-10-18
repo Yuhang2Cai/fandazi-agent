@@ -11,10 +11,10 @@ from conversation.models import validate_public
 
 
 def exact_task_selection_filter(query,context,intent,session):
-    """解析已核选择上的完整购买数量或同任务每份上限，未命中时交原模型。
+    """解析确定的售后只读目的、已核选择购买数量或同任务每份上限，未命中时交原模型。
 
-    仅用于2.2已核展示或已有任务范围；不识别一级意图、不支持拼接指令，不处理
-    自由文本或裸金额。确定字段仍交原解释/事实校验器，不能生成确认或执行授权。
+    仅用于2.2已确定一级意图、已核展示或已有任务范围；不重新分类、不支持拼接指令，
+    不处理自由文本或裸金额。确定结果仍交原解释/事实校验器，不能生成确认或执行授权。
     """
     import re
     from decimal import Decimal
@@ -22,6 +22,22 @@ def exact_task_selection_filter(query,context,intent,session):
     if session.task_run_ids is None or session.snapshot.source_gap:return None
     current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
     if len(current)!=1 or current[0].body.get('text')!=query:return None
+
+    # 投诉/退款的完整状态查询在一级意图已确定后只表达只读目的。使用有限动词、所属短语、
+    # 业务名词和状态结尾的整句语法；提交、申请或读写混合句无法整句匹配，继续走严格模型。
+    read_targets={
+        'complaint':r'(?:团购)?投诉(?:处理)?(?:结果|状态|进度)',
+        'refund_after_sale':r'(?:团购)?退款(?:申请|处理)?(?:结果|状态|进度|资格|到哪一步)',
+    }
+    target=read_targets.get(intent)
+    if target is not None:
+        read_query=re.fullmatch(r'(?:(?:继续(?:刚才|之前)的话题)[，,])?(?:帮我)?(?:查询|查看|查一下|查)'
+            r'(?:我(?:的|之前提交的)|之前提交的)?'+target+r'[。！？!?]?',query)
+        if read_query is not None:
+            # 这里只固定query和当前原句证据；投诉能力缺口由真实执行路径说明，不能伪造工单结果。
+            value=dict(purpose='query',purpose_evidence=query,confidence=1.0,turn_role='new_task',slots={},
+                candidates=[],capability_gap=True,unsupported_conditions=[])
+            return validate_interpretation(value,query,context,intent,session)
 
     # Spring 已重查展示引用后，解析器会给“这个套餐”绑定唯一套餐。只有固定整句和1—99
     # 份数量进入确定路径；附加支付、其他对象、越界数量或缺绑定均继续由严格模型验证。
