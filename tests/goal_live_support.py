@@ -61,8 +61,13 @@ class GoalLiveEnvironment(LiveFaultEnvironment):
         accepted=self.bridge('admit',case,input=dict(requestId='gr08-budget-'+case['sessionId'],body='恢复合成共享读取',
             taskId=task['conversationTaskId'],taskVersion=task['taskVersion'],focusVersion=directory['focusVersion'],executable=True))
         request=self.request(case,accepted,query='恢复合成共享读取')
-        claimed=self.storage(case,'claim',request,agent=0).json();owner=claimed['owner']
-        assert claimed['disposition']=='claimed' and owner
+        claim_response=self.storage(case,'claim',request,agent=0)
+        # 先区分 HTTP 边界拒绝与合法 claim 结果；缺少 owner 时报告实际 disposition，避免
+        # KeyError 抹掉“已有执行者”或“许可失效”等可定位状态。
+        detail=claim_response.json().get('detail') if claim_response.status_code!=200 else None
+        assert claim_response.status_code==200, f"目标预算认领失败：http={claim_response.status_code}，detail={detail}"
+        claimed=claim_response.json();owner=claimed.get('owner')
+        assert claimed.get('disposition')=='claimed' and owner, f"目标预算未取得唯一 owner：{claimed.get('disposition')}"
         initial=self.storage(case,'goal_state',request,agent=0).json()
         consumed=self.storage(case,'recovery_budget',request,agent=0,owner=owner,
             keys=['goal-read:shared-read:fixed-digest'],limit=2).json()

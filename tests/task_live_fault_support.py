@@ -161,8 +161,16 @@ class LiveFaultEnvironment:
             params=dict(userId=case['userId'],sessionId=case['sessionId'],conversationEpoch=case['conversationEpoch']))
         response.raise_for_status();authority=response.json()
         # 运行信封沿用权威受理协议；2.3目标任务不能被测试驱动静默降级成2.2。
-        return dict(schemaVersion=admission.get('protocolVersion','2.2'),userId=case['userId'],sessionId=case['sessionId'],traceId=authority['traceId'],runId=fence['runId'],
-            query=query or case['query'],context=dict(conversationSource=authority['source'],taskAdmission=admission))
+        protocol=admission.get('protocolVersion','2.2')
+        context=dict(conversationSource=authority['source'],taskAdmission=admission)
+        if protocol=='2.3':
+            # 目标围栏只能来自同一次 Spring 权威回读；测试不能沿 seed 投影自行拼版本，也不能
+            # 省略 goalContext 后绕开 Agent 对四字段结构与值的逐项校验。
+            goal=authority.get('goalContext');required={'goalRevision','planRevision','effectVersion','goalIds'}
+            assert isinstance(goal,dict) and set(goal)==required,'2.3 受理缺少权威目标上下文'
+            context['goalContext']=goal
+        return dict(schemaVersion=protocol,userId=case['userId'],sessionId=case['sessionId'],traceId=authority['traceId'],runId=fence['runId'],
+            query=query or case['query'],context=context)
 
     def prime_purchase(self,case):
         """只建立真实已展示且明确确认的购买停点，后续使用产品RunEngine实际建单/持久完成。"""

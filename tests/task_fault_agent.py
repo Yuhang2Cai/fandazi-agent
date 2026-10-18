@@ -111,7 +111,10 @@ def create_fault_app():
                 # 预算消费仍要求真实owner和活动turn，多个共享键由一个MySQL事务统一提交。
                 return await asyncio.to_thread(store.consume_recovery_budget,fence,raw['owner'],tuple(raw['keys']),int(raw['limit']))
             raise HTTPException(422,'未知夹具操作')
-        except (TaskConflict,TaskFenced) as error:raise HTTPException(409,'持久边界冲突或已失效') from error
+        except (TaskConflict,TaskFenced) as error:
+            # 该入口仅绑定本机验收端口；返回固定异常类型与服务端原因，便于区分许可、版本和
+            # 重复认领问题。原因文本由产品存储层常量产生，不包含请求正文、凭证或数据库密钥。
+            raise HTTPException(409,{'reasonCode':type(error).__name__,'message':str(error)}) from error
 
     @app.post('/internal/v2/agent/gr08-goal-recovery')
     async def goal_recovery(raw:dict,authorization:str|None=Header(default=None)):
