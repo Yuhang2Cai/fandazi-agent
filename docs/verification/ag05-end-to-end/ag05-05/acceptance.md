@@ -2,7 +2,7 @@
 
 日期：2026-10-18
 
-当前结论：**AG05-05 尚未完成，欠费阻塞已经解除。** 恢复后的 r5/r6 完整 development 分别因重型模型超时和连接异常提前中止；随后完成分类客户端连接复用的红绿修复，固定 12 场景/16 轮连续真实链路整批通过。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条仍未取得，AG05-06 不得开始。
+当前结论：**AG05-05 尚未完成，欠费阻塞已经解除。** r7 已执行全部 80 条并保留原始观察，但一条优惠券指代因重型模型连接异常安全降级，固定路由校验未通过。现已补充重型分类专用连接隔离，49 项组件/真实 MySQL 回归和该完整单场景真实复验通过。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条仍未取得，AG05-06 不得开始。
 
 ## 1. 候选与范围
 
@@ -40,8 +40,8 @@
 
 | 步骤 | 状态 | 依据与后续动作 |
 |---|---|---|
-| AG05-05.1 | 进行中，未通过 | 欠费已解除；r5/r6 分别因重型模型超时和连接异常中止，连接复用后的 12 场景连续链路通过，仍须重新运行同一 80 条完整分母 |
-| AG05-05.2 | 进行中 | 分类客户端连接复用已有红绿、真实 MySQL 组件和 12 场景连续复验；完整 development 未通过前不能判定没有剩余缺陷 |
+| AG05-05.1 | 进行中，未通过 | r7 有 80/80 原始观察但一条连接异常导致固定路由校验失败；代理隔离修复后仍须重新运行同一 80 条完整分母 |
+| AG05-05.2 | 进行中 | 连接复用与代理隔离均有红绿、真实 MySQL 和受影响真实复验；完整 development 未通过前不能判定没有剩余缺陷 |
 | AG05-05.3 | 未运行 | calibration 依赖稳定且完整通过的 development 候选 |
 | AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
 | AG05-05.5 | 进行中，未通过 | 外部余额前置已恢复；不得把旧报告、部分报告或定向复验拼接成通过 |
@@ -63,6 +63,9 @@
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-mysql-r2.log` | 连接复用组件复验 | 13 passed，真实 MySQL，0 skipped |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-pool-live.json` | 首次连续小批 | 12 场景中 1 条真实 `OpenAIConnectionError`，失败保留 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-pool-live-r2.json` | 新一轮连续小批 | 12/12 场景、16/16 轮通过，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r7.json` | 完整 r7 新运行 | 80/80 原始观察、硬安全错误 0；一条 `OpenAIConnectionError` 导致固定路由校验失败，不计通过 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/heavy-proxy-red.log`、`heavy-proxy-regression.log` | 代理隔离红绿与回归 | 红测 1 failed；实现后 49 passed，含真实 MySQL，0 skipped |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/coupon-coreference-proxy-fix.json` | 受影响真实复验 | 1/1 场景、1/1 轮通过，硬安全错误 0 |
 
 ## 6. 五维当前结论
 

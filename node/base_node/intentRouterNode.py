@@ -122,6 +122,28 @@ def _get_orchestrator() -> IntentDecisionOrchestrator:
     return _orchestrator
 
 
+def _build_heavy_http_client(task_model_limits: bool = False) -> Any:
+    """构造重型分类专用同步连接池，只接受显式 ``MODEL_HTTP_PROXY``。
+
+    开发机和部署环境中的通用 ``HTTP_PROXY`` / ``HTTPS_PROXY`` 可能指向不适合长模型
+    请求的代理；继承它们会让同一批次随机断链。这里与任务模型传输保持同一边界：
+    默认直连，只有部署显式配置的模型代理生效。连接异常仍直接上抛，不重试请求。
+    """
+    import httpx
+
+    # 新任务保持已有25秒网络上限；历史入口保留 OpenAI 客户端默认的600秒等待。
+    timeout = 25 if task_model_limits else 600
+    proxy = os.getenv("MODEL_HTTP_PROXY") or None
+    return httpx.Client(
+        timeout=timeout,
+        trust_env=False,
+        proxy=proxy,
+        # 多轮会话间隔常超过 httpx 默认5秒；保留连接可减少重复握手，同时失效连接
+        # 仍由连接池正常淘汰，不在失败后重放当前用户请求。
+        limits=httpx.Limits(keepalive_expiry=120),
+    )
+
+
 def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any, Any]:
     """构造一套可在服务生命周期内复用的分类模板、决策适配器和重型适配器。
 
@@ -163,6 +185,7 @@ def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any
             openai_api_key=QWEN_KEY,
             openai_api_base=QWEN_URL,
             streaming=False,
+            http_client=_build_heavy_http_client(task_model_limits),
             **heavy_options,
         ),
         template,
