@@ -40,8 +40,9 @@ def exact_task_selection_filter(query,context,intent,session):
     # 金额快捷路径必须有同任务成功查询范围，不能把任意新任务金额变成已知选择限制。
     if intent!='deal_recommendation' or (session.resolution or {}).get('reasonCode')!='same_task_query_scope':return None
     # 仅完整正向每份/每套上限表达：连接词和单个句末标点取固定枚举，不跨分句、不吞购买或其他新目标。
-    # 本地只解释已知任务内的数值字段，一级意图和对象来源仍由前置真实查询证明约束。
-    match=re.fullmatch(r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'
+    # 明确纠正前缀也是有限语法；它只在下方找到同run唯一旧事实时生效，不能把“改成”静默降级为首次设置。
+    match=re.fullmatch(r'(?P<correction>(?:把)?(?:预算|价格)(?:改成|改为|调整为|调整成))?'
+        r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'
         r'(?P<upper>控制在|上限(?:为|是)?|不超过|不高于|最多(?:花)?)?'
         r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元(?P<ending>以内|以下)?[。！？!?]?',query)
     if match is None or not (match['upper'] or match['ending']):return None
@@ -49,7 +50,8 @@ def exact_task_selection_filter(query,context,intent,session):
     amount=Decimal(match['amount'])
     if amount<=0:return None
     prior=[row for row in session.facts(intent)['constraints'] if row.get('field')=='budget_per_deal_cents']
-    if len(prior)>1:return None
+    # 多个旧事实无法确定替换目标；明确纠正文案又没有旧事实时也必须交严格模型澄清。
+    if len(prior)>1 or (match['correction'] and not prior):return None
     candidate=dict(field='budget_per_deal_cents',value=int(amount*100),raw=query,start=0,end=len(query),
         operation='replace' if prior else 'set',scope='current_run',confidence=1.0)
     if prior:candidate['supersedes']=prior[0]['fact_id']

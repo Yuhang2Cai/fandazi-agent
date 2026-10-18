@@ -6,14 +6,21 @@ from conversation.interpretation import validate_interpretation
 from tests.test_context_session import settings
 
 
-def selection_session(fault=None,text='每份150元以内'):
-    """构造公开合成历史；旧查询明确指定门店，当前仅补预算，夹带另任务的不同门店。"""
+def selection_session(fault=None,text='每份150元以内',prior_budget=None):
+    """构造公开合成历史；可选旧预算用于验证同一任务内的明确纠正语义。"""
     def event(source,seq,kind,body,run='old'):
         return ConversationEvent(source_id=source,turn_seq=1 if run=='old' else 2,event_seq=seq,run_id=run,trace_id='trace',kind=kind,body=body)
     events=[event('original',0,'user',{'text':'查询门店store-a的团购套餐'}),
         event('original',1,'tool_call',dict(intent='deal_recommendation',purpose='query',tool_name='list_deal_packages',arguments={'storeId':'store-a'})),
         event('original',2,'tool_result',dict(tool_name='list_deal_packages',validated=True,tool_call_refs=['original:1'],data={'deals':[]})),
         event('current',0,'user',{'text':text},'current')]
+    if prior_budget is not None:
+        # 旧预算通过真实用户/限制事件重放产生；测试不直接注入投影结果，避免绕过生产事实校验。
+        prior_text=f'每份{prior_budget // 100}元以内'
+        prior_events=[event('prior-budget',0,'user',{'text':prior_text},'current'),
+            event('prior-budget',1,'constraint',{'candidate':dict(field='budget_per_deal_cents',value=prior_budget,
+                raw=prior_text,start=0,end=len(prior_text),operation='set',scope='current_run',confidence=1.0)},'current')]
+        events[-1:-1]=prior_events
     gap=False;allowed={'old','current'}
     if fault=='foreign':allowed={'current'}
     elif fault=='failed':events[2]=events[2].model_copy(update={'body':{**events[2].body,'validated':False}})
@@ -28,7 +35,8 @@ def selection_session(fault=None,text='每份150元以内'):
             event('second',1,'tool_call',dict(intent='deal_recommendation',purpose='query',tool_name='list_deal_packages',arguments={'storeId':'store-b'})),
             event('second',2,'tool_result',dict(tool_name='list_deal_packages',validated=True,tool_call_refs=['second:1'],data={'deals':[]}))])
     elif fault=='explicit_new':events[3]=events[3].model_copy(update={'body':{'text':'查询门店704b0b20-bb99-43b8-85f2-214a79fb13d7的套餐'}})
-    snapshot=ContextSnapshot(scope=ConversationScope(user_id='synthetic',session_id='session',epoch='epoch'),version=8,events=tuple(events),source_gap=gap)
+    snapshot=ContextSnapshot(scope=ConversationScope(user_id='synthetic',session_id='session',epoch='epoch'),version=8,
+        events=tuple(events),source_gap=gap)
     resolution=dict(status='not_needed',bindings=[],mentions=[],candidates=[],clarification=None,contextVersion=8,resolverVersion='synthetic',reasonCode='no_reference')
     return ContextSession(snapshot,'current',settings(window_tokens=64000),current_source_id='current',resolution=resolution,task_run_ids=allowed)
 
@@ -127,6 +135,45 @@ def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,
     candidate=result['candidates'][0]
     fact=validate_candidate(text,candidate,'current:0',(),(),())
     assert fact['status']=='active' and fact['value']==cents and candidate['end']==len(text)
+
+
+@pytest.mark.parametrize('text,cents',[('预算改成每份150元以内。',15000),('把预算改为每套120.50元以下',12050),
+    ('价格调整为每份99元以内',9900)])
+def test_exact_per_deal_budget_correction_replaces_the_single_current_fact(text,cents):
+    """明确纠正前缀只能替换同一任务的唯一旧预算，防止模型波动丢失已知限制或产生并存冲突。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    from conversation.facts import validate_candidate
+    model=Model(output(purpose_evidence=text))
+    session=selection_session(text=text,prior_budget=20000)
+    async def invoke(wire):
+        """确定语法未命中时保留模型调用记录，使红测准确暴露缺失的纠正规则。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    result=asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(text,{},'deal_recommendation',session))
+    assert result['status']=='ready' and model.calls==[]
+    candidate=result['candidates'][0]
+    existing=session.facts('deal_recommendation')['constraints']
+    assert len(existing)==1 and candidate['operation']=='replace' and candidate['supersedes']==existing[0]['fact_id']
+    fact=validate_candidate(text,candidate,'current:0',existing,(),())
+    assert fact['status']=='active' and fact['value']==cents
+
+
+def test_explicit_budget_correction_without_a_current_fact_keeps_model_validation():
+    """缺少可回查旧事实时，“改成”不能降级为首次设置，避免把不明纠正目标静默写入当前任务。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    text='预算改成每份150元以内。'
+    model=Model(output(purpose_evidence=text))
+    async def invoke(wire):
+        """使用合成响应验证请求仍交模型和事实校验器处理，不触发本地替换快捷路径。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(
+        text,{},'deal_recommendation',selection_session(text=text)))
+    assert len(model.calls)==1
 
 
 @pytest.mark.parametrize('text',['150元以内','人均150元以内','每份0元以内','每份150.001元以内','每份150元以上','每份150元以内，顺便购买','不要每份150元以内'])
