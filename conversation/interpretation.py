@@ -10,6 +10,34 @@ from service.models import Slots
 from conversation.models import validate_public
 
 
+def _exact_deal_budget(query):
+    """匹配完整单份/单套预算上限句，返回金额分值及是否为显式纠正。
+
+    三种固定次序覆盖“预算改为每份…”，“把单份预算改为…”和“套餐单份预算…”。
+    每个分支都锚定整句、单位、上限词和句末标点；附加购买、第二目标、下限或裸金额
+    均不命中，继续进入原严格模型校验。
+    """
+    import re
+    from conversation.facts import budget_amount_cents
+    amount=r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?|[零一二两三四五六七八九十百千万]{1,16})'
+    unit=r'(?:(?:每|单)(?:份|套)(?:套餐)?|套餐单(?:份|套))'
+    budget=r'(?:的)?(?:预算|价格)?'
+    upper=r'(?P<upper>控制在|上限(?:为|是)?|不超过|不高于|最多(?:花)?)?'
+    ending=r'(?P<ending>以内|以下)?[。！？!?]?'
+    correction=r'(?:改成|改为|调整为|调整成)'
+    patterns=(
+        (r'(?:把)?(?:预算|价格)'+correction+unit+budget+upper+amount+r'元'+ending,True),
+        (r'(?:把)?'+unit+r'(?:的)?(?:预算|价格)'+correction+upper+amount+r'元'+ending,True),
+        (unit+budget+upper+amount+r'元'+ending,False),
+    )
+    for pattern,is_correction in patterns:
+        match=re.fullmatch(pattern,query)
+        if match is None or not (match['upper'] or match['ending']):continue
+        cents=budget_amount_cents(match['amount'])
+        if cents is not None:return cents,is_correction
+    return None
+
+
 def exact_task_selection_filter(query,context,intent,session):
     """解析确定的售后只读目的、已核选择购买数量或同任务每份上限，未命中时交原模型。
 
@@ -17,7 +45,6 @@ def exact_task_selection_filter(query,context,intent,session):
     不处理自由文本或裸金额。确定结果仍交原解释/事实校验器，不能生成确认或执行授权。
     """
     import re
-    from decimal import Decimal
     # 两种确定路径都必须属于2.2任务会话，且本轮原句在当前可信来源中完整出现。
     if session.task_run_ids is None or session.snapshot.source_gap:return None
     current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
@@ -59,20 +86,15 @@ def exact_task_selection_filter(query,context,intent,session):
 
     # 金额快捷路径必须有同任务成功查询范围，不能把任意新任务金额变成已知选择限制。
     if intent!='deal_recommendation' or (session.resolution or {}).get('reasonCode')!='same_task_query_scope':return None
-    # 仅完整正向每份/每套上限表达：连接词和单个句末标点取固定枚举，不跨分句、不吞购买或其他新目标。
-    # 明确纠正前缀也是有限语法；它只在下方找到同run唯一旧事实时生效，不能把“改成”静默降级为首次设置。
-    match=re.fullmatch(r'(?P<correction>(?:把)?(?:预算|价格)(?:改成|改为|调整为|调整成))?'
-        r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'
-        r'(?P<upper>控制在|上限(?:为|是)?|不超过|不高于|最多(?:花)?)?'
-        r'(?P<amount>(?:0|[1-9][0-9]{0,6})(?:\.[0-9]{1,2})?)元(?P<ending>以内|以下)?[。！？!?]?',query)
-    if match is None or not (match['upper'] or match['ending']):return None
-    # 十进制直接换算为分，避免二进制浮点误差；零额和超出固定格式交原校验澄清。
-    amount=Decimal(match['amount'])
-    if amount<=0:return None
+    # 完整句法负责单位、上限词和词序，金额转换保持十进制精度并拒绝非法中文数字。
+    # 未命中不会局部提取金额，也不会改变原模型、置信门槛或工具授权策略。
+    parsed=_exact_deal_budget(query)
+    if parsed is None:return None
+    cents,is_correction=parsed
     prior=[row for row in session.facts(intent)['constraints'] if row.get('field')=='budget_per_deal_cents']
     # 多个旧事实无法确定替换目标；明确纠正文案又没有旧事实时也必须交严格模型澄清。
-    if len(prior)>1 or (match['correction'] and not prior):return None
-    candidate=dict(field='budget_per_deal_cents',value=int(amount*100),raw=query,start=0,end=len(query),
+    if len(prior)>1 or (is_correction and not prior):return None
+    candidate=dict(field='budget_per_deal_cents',value=cents,raw=query,start=0,end=len(query),
         operation='replace' if prior else 'set',scope='current_run',confidence=1.0)
     if prior:candidate['supersedes']=prior[0]['fact_id']
     # 只固定明确的只读目的/字段，不携带任何交易确认；对象仍由已有来源绑定及后续工具核查。

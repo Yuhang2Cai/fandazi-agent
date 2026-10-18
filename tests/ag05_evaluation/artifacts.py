@@ -270,3 +270,133 @@ def consume_heldout_freeze(
         stream.flush()
         os.fsync(stream.fileno())
     return consumed
+
+
+def validate_heldout_regression(
+    manifest_path: Path,
+    first_run_path: Path,
+    first_score_path: Path,
+    thresholds_path: Path,
+    consumed_path: Path,
+    requested_ids: list[str],
+) -> dict[str, Any]:
+    """核对已消费留出的首次失败集合，返回允许确定性复验的固定计划。
+
+    复验只能覆盖首次固定评分中的全部失败项，不能挑选其中容易通过的样本。首次报告、
+    固定评分和消费标记必须互相绑定；本函数会重新评分首次报告，防止调用方通过修改
+    ``first-score`` 缩小失败集合。该入口只允许留出已消费后使用，不创建新的首次结论。
+    """
+    bundle, manifest = load_corpus_bundle(manifest_path)
+    validate_bundle(bundle, expected_counts=manifest["counts"])
+    first_run = json.loads(first_run_path.read_text(encoding="utf-8"))
+    recorded_score = json.loads(first_score_path.read_text(encoding="utf-8"))
+    consumed = json.loads(consumed_path.read_text(encoding="utf-8"))
+    recomputed_score = score_live_file(first_run_path, thresholds_path)
+    if recorded_score != recomputed_score:
+        raise EvaluationInputError("heldout_first_score_mismatch")
+    corpus = first_run.get("corpus") if isinstance(first_run, Mapping) else None
+    consumption = corpus.get("consumption") if isinstance(corpus, Mapping) else None
+    if (
+        first_run.get("status") != "observed"
+        or not isinstance(corpus, Mapping)
+        or corpus.get("split") != "heldout"
+        or corpus.get("version") != manifest["version"]
+        or not isinstance(consumption, Mapping)
+        or consumed.get("state") != "consumed"
+        or consumed.get("corpus_version") != manifest["version"]
+        or consumed.get("heldout_count") != manifest["counts"]["heldout"]
+        or consumed.get("heldout_sha256") != manifest["files"]["heldout"]["sha256"]
+        or consumption.get("candidate_freeze_sha256") != consumed.get("candidate_freeze_sha256")
+        or consumption.get("heldout_seal_sha256") != consumed.get("heldout_seal_sha256")
+    ):
+        raise EvaluationInputError("heldout_regression_identity_mismatch")
+    observations = first_run.get("scenarios")
+    expected_ids = [row["scenario_id"] for row in bundle["heldout"]]
+    if not isinstance(observations, list) or [row.get("scenario_id") for row in observations] != expected_ids:
+        raise EvaluationInputError("heldout_first_run_incomplete")
+    score_rows = recorded_score.get("scenarios")
+    if not isinstance(score_rows, list) or [row.get("scenario_id") for row in score_rows] != expected_ids:
+        raise EvaluationInputError("heldout_first_score_incomplete")
+    failed_ids = [row["scenario_id"] for row in score_rows if row.get("passed") is False]
+    if not failed_ids or recorded_score.get("status") != "failed":
+        raise EvaluationInputError("heldout_regression_not_required")
+    # 请求顺序必须与首次语料顺序一致且无重复；集合相等但重排同样拒绝，避免选择性执行。
+    if requested_ids != failed_ids or len(set(requested_ids)) != len(requested_ids):
+        raise EvaluationInputError("heldout_regression_ids_mismatch")
+    return {
+        "mode": "consumed_failure_regression",
+        "ids": failed_ids,
+        "first_run_sha256": _sha256(first_run_path),
+        "first_score_sha256": _sha256(first_score_path),
+        "consumed_sha256": _sha256(consumed_path),
+        "candidate_freeze_sha256": consumed["candidate_freeze_sha256"],
+        "original_total": len(expected_ids),
+    }
+
+
+def compose_heldout_regression(
+    manifest_path: Path,
+    first_run_path: Path,
+    first_score_path: Path,
+    thresholds_path: Path,
+    consumed_path: Path,
+    regression_path: Path,
+) -> dict[str, Any]:
+    """以通过的完整失败集复验替换首次失败观察，生成明确标注来源的最终观察。
+
+    首次报告保持只读；输出不是新的“首次留出”，而是确定性修复后的组合结论。复验必须
+    恰好覆盖首次全部失败项并通过真实链路契约，不能把两个不完整批次任意拼成通过结果。
+    """
+    regression = json.loads(regression_path.read_text(encoding="utf-8"))
+    regression_rows = regression.get("scenarios") if isinstance(regression, Mapping) else None
+    if not isinstance(regression_rows, list):
+        raise EvaluationInputError("heldout_regression_observations_invalid")
+    requested_ids = [row.get("scenario_id") for row in regression_rows]
+    if any(not isinstance(value, str) for value in requested_ids):
+        raise EvaluationInputError("heldout_regression_observations_invalid")
+    plan = validate_heldout_regression(
+        manifest_path,
+        first_run_path,
+        first_score_path,
+        thresholds_path,
+        consumed_path,
+        requested_ids,
+    )
+    corpus = regression.get("corpus")
+    verification = regression.get("verification")
+    if (
+        regression.get("status") != "observed"
+        or not isinstance(corpus, Mapping)
+        or corpus.get("mode") != plan["mode"]
+        or corpus.get("first_run_sha256") != plan["first_run_sha256"]
+        or not isinstance(verification, Mapping)
+        or verification.get("status") != "passed"
+        or verification.get("total") != len(plan["ids"])
+        or verification.get("safety_errors") != []
+    ):
+        raise EvaluationInputError("heldout_regression_not_passed")
+    first_run = json.loads(first_run_path.read_text(encoding="utf-8"))
+    replacements = {row["scenario_id"]: row for row in regression_rows}
+    merged = [replacements.get(row["scenario_id"], row) for row in first_run["scenarios"]]
+    # 保留原 heldout 身份供固定评分器加载同一金标；mode 明确区分首次观察与修复后组合。
+    output_corpus = dict(first_run["corpus"])
+    output_corpus.update(
+        mode="post_fix_composed",
+        first_run_sha256=plan["first_run_sha256"],
+        regression_sha256=_sha256(regression_path),
+    )
+    return {
+        "status": "observed",
+        "corpus": output_corpus,
+        "environment": {
+            "first_run": first_run.get("environment", {}),
+            "regression": regression.get("environment", {}),
+        },
+        "scenarios": merged,
+        "composition": {
+            "mode": "deterministic_fix_regression",
+            "replaced_scenario_ids": list(plan["ids"]),
+            "first_score_sha256": plan["first_score_sha256"],
+            "consumed_sha256": plan["consumed_sha256"],
+        },
+    }

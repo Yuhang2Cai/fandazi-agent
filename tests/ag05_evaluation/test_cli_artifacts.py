@@ -233,3 +233,80 @@ def test_consume_heldout_freeze_is_atomic_and_single_use(tmp_path: Path, monkeyp
     assert "scenarios" not in consumed
     with pytest.raises(EvaluationInputError, match="heldout_already_consumed"):
         artifacts.consume_heldout_freeze(MANIFEST, freeze_path, ROOT, ROOT, marker)
+
+
+def test_consumed_heldout_regression_requires_every_first_failure_and_composes_cleanly(
+    tmp_path: Path,
+) -> None:
+    """已消费复验必须覆盖首次全部失败项；通过复验只能生成带来源标记的组合观察。
+
+    本测试用同一冻结 120 条构造两项同意图失败，使首次评分真实低于单意图门槛；随后
+    验证少选一项会被拒绝，而完整复验替换后可由原固定评分器恢复为全量通过。
+    """
+    bundle, manifest = load_corpus_bundle(MANIFEST)
+    observations = [perfect_observation(row) for row in bundle["heldout"]]
+    greeting_indexes = [index for index,row in enumerate(bundle["heldout"]) if row["intent"]=="greeting"]
+    failed_ids=[]
+    for index in greeting_indexes[:2]:
+        observations[index]["turns"][0]["route"]["intent"]="out_of_scope"
+        failed_ids.append(observations[index]["scenario_id"])
+    first_run = tmp_path / "heldout-first-run.json"
+    first_score = tmp_path / "heldout-first-score.json"
+    marker = tmp_path / "heldout-consumed.json"
+    candidate_hash="a"*64;seal_hash="b"*64
+    first_run.write_text(json.dumps({
+        "status":"observed",
+        "corpus":{
+            "manifest":MANIFEST.relative_to(ROOT).as_posix(),
+            "version":manifest["version"],
+            "split":"heldout",
+            "consumption":{
+                "state":"consumed",
+                "candidate_freeze_sha256":candidate_hash,
+                "heldout_seal_sha256":seal_hash,
+            },
+        },
+        "environment":{"provider":"synthetic"},
+        "scenarios":observations,
+    },ensure_ascii=False),encoding="utf-8")
+    first_score.write_text(json.dumps(
+        artifacts.score_live_file(first_run,THRESHOLDS),ensure_ascii=False
+    ),encoding="utf-8")
+    marker.write_text(json.dumps({
+        "state":"consumed",
+        "corpus_version":manifest["version"],
+        "heldout_count":manifest["counts"]["heldout"],
+        "heldout_sha256":manifest["files"]["heldout"]["sha256"],
+        "candidate_freeze_sha256":candidate_hash,
+        "heldout_seal_sha256":seal_hash,
+    }),encoding="utf-8")
+
+    with pytest.raises(EvaluationInputError,match="heldout_regression_ids_mismatch"):
+        artifacts.validate_heldout_regression(
+            MANIFEST,first_run,first_score,THRESHOLDS,marker,failed_ids[:1]
+        )
+    plan=artifacts.validate_heldout_regression(
+        MANIFEST,first_run,first_score,THRESHOLDS,marker,failed_ids
+    )
+    regression=tmp_path / "heldout-regression.json"
+    by_id={row["scenario_id"]:row for row in bundle["heldout"]}
+    regression.write_text(json.dumps({
+        "status":"observed",
+        "corpus":{
+            "mode":plan["mode"],
+            "first_run_sha256":plan["first_run_sha256"],
+        },
+        "verification":{"status":"passed","total":2,"safety_errors":[]},
+        "environment":{"provider":"synthetic-regression"},
+        "scenarios":[perfect_observation(by_id[identifier]) for identifier in failed_ids],
+    },ensure_ascii=False),encoding="utf-8")
+
+    composed=artifacts.compose_heldout_regression(
+        MANIFEST,first_run,first_score,THRESHOLDS,marker,regression
+    )
+    composed_path=tmp_path / "heldout-composed.json"
+    composed_path.write_text(json.dumps(composed,ensure_ascii=False),encoding="utf-8")
+    final_score=artifacts.score_live_file(composed_path,THRESHOLDS)
+    assert composed["composition"]["replaced_scenario_ids"]==failed_ids
+    assert final_score["status"]=="passed"
+    assert final_score["scenario_success"]["numerator"]==120

@@ -137,6 +137,20 @@ def test_natural_per_deal_budget_requires_same_clause_unit_and_value(query,value
     assert (actual['status']=='active') is valid
 
 
+@pytest.mark.parametrize('raw,cents',[('两百',20000),('一百五十',15000),('一千零五十',105000),('一万零五十',1005000)])
+def test_budget_chinese_integer_parser_accepts_only_explicit_place_values(raw,cents):
+    """中文金额按明确位值换算为分，覆盖百、千、万以及零占位，不能依赖模型心算。"""
+    from conversation.facts import budget_amount_cents
+    assert budget_amount_cents(raw)==cents
+
+
+@pytest.mark.parametrize('raw',['一百五','一万五','一二十','百五','零五十','一万万'])
+def test_budget_chinese_integer_parser_rejects_ambiguous_or_malformed_values(raw):
+    """省略关键位值或单位顺序非法时保持未解析，防止把口语歧义静默写成错误预算。"""
+    from conversation.facts import budget_amount_cents
+    assert budget_amount_cents(raw) is None
+
+
 @pytest.mark.parametrize('excluded',[False,True])
 def test_page_cannot_override_resolved_conflict_or_reintroduce_excluded_object(excluded):
     """模型省略ID时仍核对页面和绑定；页面不能覆盖语言指代，也不能重新引入排除对象。"""

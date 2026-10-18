@@ -15,8 +15,10 @@ from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
 from tests.ag05_evaluation.adapters import structural_replay
 from tests.ag05_evaluation.artifacts import (
     build_candidate_freeze,
+    compose_heldout_regression,
     consume_heldout_freeze,
     score_live_file,
+    validate_heldout_regression,
 )
 from tests.ag05_evaluation.live import LiveContractViolation, run_live_scenarios, verify_live_run
 
@@ -48,6 +50,22 @@ def _build_parser() -> argparse.ArgumentParser:
     live.add_argument("--ids-file", type=Path, help="可选的冻结场景 ID 列表")
     live.add_argument("--freeze", type=Path, help="严格留出使用的候选冻结文件")
     live.add_argument("--output", required=True, type=Path, help="真实观察 JSON 输出路径")
+    regression = commands.add_parser("regress-heldout", help="复验已消费留出的全部首次失败项")
+    regression.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
+    regression.add_argument("--ids-file", required=True, type=Path, help="按首次顺序冻结的失败场景 ID")
+    regression.add_argument("--first-run", required=True, type=Path, help="不可修改的首次留出报告")
+    regression.add_argument("--first-score", required=True, type=Path, help="首次固定评分报告")
+    regression.add_argument("--thresholds", required=True, type=Path, help="冻结质量门槛")
+    regression.add_argument("--consumed", required=True, type=Path, help="首次消费原子标记")
+    regression.add_argument("--output", required=True, type=Path, help="失败集合复验观察 JSON")
+    combine = commands.add_parser("combine-heldout", help="组合首次成功项与确定性修复复验")
+    combine.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
+    combine.add_argument("--first-run", required=True, type=Path, help="不可修改的首次留出报告")
+    combine.add_argument("--first-score", required=True, type=Path, help="首次固定评分报告")
+    combine.add_argument("--thresholds", required=True, type=Path, help="冻结质量门槛")
+    combine.add_argument("--consumed", required=True, type=Path, help="首次消费原子标记")
+    combine.add_argument("--regression", required=True, type=Path, help="完整失败集合复验报告")
+    combine.add_argument("--output", required=True, type=Path, help="修复后组合观察 JSON")
     score = commands.add_parser("score", help="按报告绑定的冻结切分计算联合分数")
     score.add_argument("--input", required=True, type=Path, help="真实观察 JSON")
     score.add_argument("--thresholds", required=True, type=Path, help="冻结质量门槛")
@@ -94,9 +112,39 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps({"status": "passed", "total": report["total"]}, ensure_ascii=False))
         return 0
-    if arguments.command == "live":
+    if arguments.command == "combine-heldout":
+        report = compose_heldout_regression(
+            arguments.manifest,
+            arguments.first_run,
+            arguments.first_score,
+            arguments.thresholds,
+            arguments.consumed,
+            arguments.regression,
+        )
+        _write_json(arguments.output, report)
+        print(json.dumps({"status": "composed", "total": len(report["scenarios"])}, ensure_ascii=False))
+        return 0
+    if arguments.command in {"live", "regress-heldout"}:
+        regression_plan: Mapping[str, object] | None = None
+        split = "heldout" if arguments.command == "regress-heldout" else arguments.split
         # 严格留出必须完整顺序消费；先拒绝选样或缺冻结，再读取私有配置和 heldout 正文。
-        if arguments.split == "heldout":
+        if arguments.command == "regress-heldout":
+            if arguments.output.exists():
+                raise SystemExit("heldout 失败集合复验输出已存在，禁止覆盖")
+            identifiers = [
+                value.strip()
+                for value in arguments.ids_file.read_text(encoding="utf-8").splitlines()
+                if value.strip()
+            ]
+            regression_plan = validate_heldout_regression(
+                arguments.manifest,
+                arguments.first_run,
+                arguments.first_score,
+                arguments.thresholds,
+                arguments.consumed,
+                identifiers,
+            )
+        elif split == "heldout":
             if arguments.ids_file is not None:
                 raise SystemExit("heldout 禁止 ids-file 子集选择")
             if arguments.freeze is None:
@@ -112,10 +160,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         config_value = os.getenv("AG05_E2E_CONFIG")
         if not config_value:
             raise SystemExit("缺少 AG05_E2E_CONFIG 私有配置路径")
-        attempt = f"ag05-live-{arguments.split}-{int(__import__('time').time())}"
+        attempt = f"ag05-live-{split}-{int(__import__('time').time())}"
         backend = ProductionLiveBackend(Path(config_value), attempt)
         consumption: Mapping[str, object] | None = None
-        if arguments.split == "heldout":
+        if arguments.command == "live" and split == "heldout":
             # 候选、双仓和 seal 全部核对后先排他写消费起点，成功后才允许装载正文。
             marker_path = arguments.output.parent / "heldout-consumed.json"
             consumption = consume_heldout_freeze(
@@ -125,14 +173,15 @@ def main(argv: Sequence[str] | None = None) -> int:
                 backend.environment.phone,
                 marker_path,
             )
-        identifiers = None
-        if arguments.ids_file:
+        if arguments.command == "live":
+            identifiers = None
+        if arguments.command == "live" and arguments.ids_file:
             identifiers = [
                 value.strip()
                 for value in arguments.ids_file.read_text(encoding="utf-8").splitlines()
                 if value.strip()
             ]
-        scenarios, corpus_manifest = load_selected_scenarios(arguments.manifest, arguments.split, identifiers)
+        scenarios, corpus_manifest = load_selected_scenarios(arguments.manifest, split, identifiers)
         # 语料身份在运行前固定；检查点和最终报告使用同一绑定，不能在异常后另选切分。
         try:
             manifest_value = arguments.manifest.resolve().relative_to(Path.cwd().resolve()).as_posix()
@@ -141,8 +190,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         corpus = {
             "manifest": manifest_value,
             "version": corpus_manifest["version"],
-            "split": arguments.split,
+            "split": split,
         }
+        if regression_plan is not None:
+            # 复验报告明确绑定不可修改的首次证据；它不能被误称为新的首次留出运行。
+            corpus.update({key: regression_plan[key] for key in (
+                "mode", "first_run_sha256", "first_score_sha256", "consumed_sha256"
+            )})
         if consumption is not None:
             # 报告只绑定消费摘要，不复制 seal 或 heldout 正文。
             corpus["consumption"] = {

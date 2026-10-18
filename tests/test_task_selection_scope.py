@@ -164,9 +164,10 @@ def test_after_sale_write_or_mixed_request_keeps_strict_model_validation(intent,
 
 
 @pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999),
-    ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000),('每份200元以内。',20000)])
+    ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000),('每份200元以内。',20000),
+    ('套餐单份预算不超过两百元。',20000),('单套价格最多花一千零五十元',105000)])
 def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,cents):
-    """已知选择范围的整句金额含常用句末标点时仍是确定字段，防止金额位置依赖模型猜测。"""
+    """已知选择范围的整句金额、常见单位次序和中文整数仍确定解析，防止字符位置依赖模型猜测。"""
     import asyncio
     from service.providers import ModelExtractor
     from tests.test_context_interpretation import Model,output
@@ -186,7 +187,7 @@ def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,
 
 
 @pytest.mark.parametrize('text,cents',[('预算改成每份150元以内。',15000),('把预算改为每套120.50元以下',12050),
-    ('价格调整为每份99元以内',9900)])
+    ('价格调整为每份99元以内',9900),('把单份预算调整为一百五十元以内。',15000)])
 def test_exact_per_deal_budget_correction_replaces_the_single_current_fact(text,cents):
     """明确纠正前缀只能替换同一任务的唯一旧预算，防止模型波动丢失已知限制或产生并存冲突。"""
     import asyncio

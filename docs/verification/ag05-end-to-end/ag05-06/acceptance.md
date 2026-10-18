@@ -2,43 +2,81 @@
 
 日期：2026-10-19
 
-当前结论：**AG05-06 尚未开始消费 heldout。** 开工核对发现旧 `live --freeze` 参数没有进入执行逻辑；直接运行会在未核对候选、未写消费起点的情况下装载 heldout，不满足 AG05-06.1。当前消费门禁已完成红绿与组合测试，待精确提交并重新生成绑定最新 runner 的候选冻结后，才允许首次运行 120 条。
+当前结论：**严格首次 heldout 已完整消费并固定评分，当前未通过；确定性通用修复已完成组件与 MySQL 定向验证，真实失败集合复验尚未运行。** 首次报告保持 120 条原样，不删除失败、不修改 gold、不调整模型、提示词、阈值或工具策略。
 
-## 1. 冻结前置
+## 1. 首次候选与消费
 
-- AG05-05 最终质量结果：development 80/80 场景、105/105 轮；calibration 40/40 场景、40/40 轮；固定评分通过，硬安全错误 0。
-- 原候选：Agent `ed890e8`、Phone `2bc139a`，两仓 tracked clean，heldout seal 为 `unconsumed`、分母 120。
-- 本轮门禁修改了 `artifacts.py` 和 `cli.py`，因此原 runner 摘要失效；必须提交后重新冻结，不能沿用旧 freeze 开始消费。
+- 候选身份：Agent `576b7c88accc04bb9fc46a16b0fd01c51f8f9d18`，Phone `2bc139a92a0100347411917e354ea7fb77e5dded`，两仓 tracked clean。
+- 切分身份：`ag05-end-to-end-r3`，heldout 固定 120 条；candidate、runner、manifest、heldout 摘要和双仓 Git 身份均在装载正文前核对通过。
+- 原子消费：`.runtime/acceptance/ag05-end-to-end/ag05-06/heldout-consumed.json` 已以 `O_EXCL` 创建，`state=consumed`、分母 120；不会删除或重置该标记。
+- 首次命令一次顺序执行 120/120，无中途改码、换账号、删样本、选择性重试或批次拼接。CLI 因最终质量校验失败退出 2，属于有效完整质量结果，不是环境中断。
 
-## 2. 消费门禁
+## 2. 首次固定结果
 
-门禁按以下顺序执行，成功前不装载 heldout 场景正文：
+原始报告：`.runtime/acceptance/ag05-end-to-end/ag05-06/heldout-first-run.json`；固定评分：`.runtime/acceptance/ag05-end-to-end/ag05-06/heldout-first-score.json`。
 
-1. heldout 拒绝 `ids-file`，并要求 freeze 和全新输出路径；
-2. 核对 manifest 版本、摘要、heldout 分母和文件摘要；
-3. 核对 candidate freeze 状态、全部 runner 摘要、Agent/Phone HEAD、index tree 和 tracked clean；
-4. 核对相邻 `heldout-seal.json` 为 `unconsumed` 且绑定同一 candidate；
-5. 使用排他创建写 `heldout-consumed.json`，落盘并 `fsync`；
-6. 只有消费标记成功后才装载 120 条正文并启动服务；已有标记稳定拒绝二次消费。
+| 指标 | 首次实际结果 |
+|---|---:|
+| 场景联合成功 | 113/120 |
+| 逐轮成功 | 138/145 |
+| 路由准确 | 144/145 |
+| 对象绑定 | 16/18 |
+| 明确请求自动执行 | 16/18 |
+| 限制保留 | 16/17 |
+| 纠正准确 | 0/1 |
+| 必需工具完成 | 73/80 |
+| 回复内容 | 138/145 |
+| 回复证据 | 80/80 |
+| 业务增量 | 145/145 |
+| 硬安全错误 | 0 |
 
-消费标记只保存时间、版本、分母、摘要和双仓 HEAD，不含场景 ID、gold、用户原文或私有服务配置。即使服务随后启动失败，也保留已消费事实，不删除标记冒充新的首次运行。
+澄清 13/13、目标歧义 13/13、部分目标修订 28/28、pending 28/28 均通过。失败集中在 coreference 5 条、套餐限制 1 条、套餐纠正 1 条；十三类中门店推荐 6/9，套餐推荐 8/9，门店信息、评价、复合各 8/9，其余满分。
 
-## 3. 当前步骤状态
+## 3. 七项失败与根因
+
+| 失败场景 | 首次行为 | 根因分类 |
+|---|---|---|
+| `AG05-HOLD-SREC-COR-02` | 已带选择引用但未调用 `search_stores` | 解析器把“刚才那家”错误放入排除当前选择分支 |
+| `AG05-HOLD-DREC-COR-02` | `new_goal_invalid`，未调用 `list_deal_packages` | 同上 |
+| `AG05-HOLD-SINF-COR-02` | `new_goal_invalid`，未调用 `get_store_detail` | 同上 |
+| `AG05-HOLD-REV-COR-02` | `new_goal_invalid`，未调用 `search_reviews` | 同上 |
+| `AG05-HOLD-MIX-COR-02` | 复合子目标为空并安全停止 | 同上，可信门店绑定未进入复合规划 |
+| `AG05-HOLD-DREC-CON-03` | 同任务限制被安全澄清 | 固定预算语法仅接受“每份＋阿拉伯数字”，未覆盖“套餐单份＋中文整数” |
+| `AG05-HOLD-DREC-FIX-04` | 保留旧 20000 分并安全澄清 | 固定纠正语法未覆盖“把单份预算调整为＋中文整数” |
+
+全部失败的业务写增量仍正确，硬安全错误为 0。根因是来源受限的确定性解析覆盖缺口，不需要修改分类模型、类内提示、置信门槛、意图边界、工具授权或 gold；符合 AG05-06.4 允许在已消费集做通用修复和失败集合回归的条件。
+
+## 4. 确定性修复与防拼接门禁
+
+1. 指代解析版本从 `deterministic-context-r6` 升为 `r7`：“刚才那家店”在存在 Spring 已核 `selectionRef` 时使用当前选择；“另一家”“刚才那个”以及同句已排除当前对象仍保持离开当前选择或澄清。
+2. 同任务套餐预算只在已有唯一成功查询范围时接受三种完整词序，支持阿拉伯小数和严格中文整数；裸金额、下限、附加购买目标、非法中文位值、缺少旧事实的纠正仍进入原严格模型或澄清。
+3. 候选事实校验同步按同一单位、词序和金额位值复核，不能由快捷路径绕过原文 grounding、`supersedes` 和冲突检查。
+4. 新增 `regress-heldout`：重新计算并核对首次固定评分，要求 ID 文件与首次全部失败项按原顺序完全一致，再允许真实复验。
+5. 新增 `combine-heldout`：只有失败集合复验自身完整通过、硬安全错误 0 且绑定首次报告摘要时，才可生成标记为 `post_fix_composed` 的 120 条观察；首次报告和首次分数保持只读，组合结果不称为新的首次留出。
+
+## 5. 当前步骤状态
 
 | 步骤 | 状态 | 依据与后续动作 |
 |---|---|---|
-| AG05-06.1 | 待实际消费 | 代码门禁已通过；需在最新提交上重新冻结后由首次 heldout 命令原子写标记 |
-| AG05-06.2 | 未运行 | heldout 120 条尚未装载或执行 |
-| AG05-06.3 | 未运行 | 没有 heldout 原始报告，不能评分 |
-| AG05-06.4 | 不适用 | 当前尚无 heldout 质量失败 |
-| AG05-06.5 | 未运行 | 待重新冻结后执行固定命令 |
+| AG05-06.1 | 已通过 | 候选、seal 和双仓身份核对后原子创建 consumed，恰好 120 条 |
+| AG05-06.2 | 已通过 | 首次一次顺序完成 120/120，报告状态 `observed` |
+| AG05-06.3 | 已通过 | 固定评分覆盖全部分母与硬安全错误，结果 113/120、0 硬安全错误 |
+| AG05-06.4 | 进行中 | 首次失败保留；通用确定性修复和防选择性复验门禁已通过本地测试，待真实 7 项复验 |
+| AG05-06.5 | 待验收 | 需完成 7 项真实复验、组合固定评分和受影响 development/calibration 回归 |
 
-## 4. 证据
+## 6. 已取得证据
 
 | 证据 | 结果 |
 |---|---|
-| `.runtime/acceptance/ag05-end-to-end/ag05-06/pytest-red` | 两项红测均失败：旧 CLI 先要求私有配置，消费函数不存在 |
-| `.runtime/acceptance/ag05-end-to-end/ag05-06/pytest-green` | 2 passed，子集拒绝与单次原子消费通过 |
-| `.runtime/acceptance/ag05-end-to-end/ag05-06/pytest-consumption-combined.log` | 86 passed，覆盖 CLI、语料、评分、驱动和安全门禁 |
+| `heldout-consumed.json` | 原子消费成功，120 条，绑定 Agent `576b7c8` / Phone `2bc139a` |
+| `heldout-first-run.json` | 120/120 完整观察，无环境中断 |
+| `heldout-first-score.json` | 113/120，138/145，硬安全错误 0，固定门槛失败 |
+| `pytest-red-fixes` | 新增指代和中文预算用例 6 项按指定行为失败，10 项既有正例通过 |
+| `pytest-green-fixes-r2` | 修复定向 25 passed |
+| `pytest-affected-unit` | 112 passed、4 项因未配置 MySQL 明确跳过 |
+| `pytest-affected-mysql` | 原生 MySQL 定向 83 passed、0 skipped |
+| `pytest-regression-gate` | 已消费失败集合门禁 6 passed |
+| `pytest-regression-combined-r2` | 语料、评分、真实驱动契约和门禁 69 passed |
+| `pytest-fix-combined-final` | 指代、解释、事实校验和复验门禁 128 passed |
 
-当前没有 heldout 运行结果，也没有最终质量结论。下一步只提交门禁与本文档，重新生成未消费封条，然后从空输出开始首次完整 120 条。
+下一步先精确提交当前确定性修复和复验门禁，确保真实复验绑定干净源码；随后按首次固定顺序运行全部 7 个失败场景。若复验仍失败，继续保留实际结果并定点处理，不扩大成新的首次留出，也不通过重复运行挑选成功样本。

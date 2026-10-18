@@ -34,6 +34,57 @@ INTENT_FIELDS={"greeting":set(),"chitchat":{"topic","tone"},"out_of_scope":set()
     "complaint":{"order_id","store_id","subject","description"},"composite":INTEGER_FIELDS|TEXT_FIELDS}
 
 
+def budget_amount_cents(raw):
+    """把严格金额词法转换为分；支持十进制阿拉伯数字和常用中文整数。
+
+    参数 ``raw`` 必须是金额中的纯数字部分。返回正整数分值；非法连续数字、单位倒序、
+    重复“万”、零额或超过原七位元上限时返回 ``None``。调用方仍须先核对预算口径、
+    单位和完整原文，不能只凭本函数的数值结果生成业务限制。
+    """
+    if not isinstance(raw,str) or not raw:return None
+    if raw.isascii():
+        try:value=Decimal(raw)
+        except InvalidOperation:return None
+        cents=value*100
+        # 保持原规则的两位小数和七位整数边界，避免静默四舍五入或扩大可接受范围。
+        if value<=0 or value>=10_000_000 or cents!=cents.to_integral_value():return None
+        return int(cents)
+    digits={'零':0,'一':1,'二':2,'两':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9}
+    units={'十':10,'百':100,'千':1000}
+    total=section=number=0;last_unit=10_000;pending_digit=False;zero_separator=False;seen_wan=False
+    for character in raw:
+        if character in digits:
+            digit=digits[character]
+            # 中文整数不接受“一二”式连续数码；零只充当单位之间的占位符。
+            if pending_digit:return None
+            if digit==0:
+                if section==0 and total==0 or zero_separator:return None
+                zero_separator=True;number=0;pending_digit=False
+            else:
+                number=digit;pending_digit=True
+            continue
+        if character in units:
+            unit=units[character]
+            # 同一万段内单位必须严格递减；只有段首“十”允许省略前导“一”。
+            if unit>=last_unit:return None
+            if not pending_digit:
+                if unit!=10 or section!=0 or zero_separator:return None
+                number=1
+            section+=number*unit;number=0;pending_digit=False;zero_separator=False;last_unit=unit
+            continue
+        if character=='万':
+            # “万”只允许出现一次，且前段必须形成非零整数；后段重新按千百十递减。
+            if seen_wan or section+number<=0:return None
+            total=(section+number)*10_000;section=number=0;pending_digit=False;zero_separator=False
+            last_unit=10_000;seen_wan=True;continue
+        return None
+    # “一百五”“一万五”存在 105/150、10005/15000 歧义，严格证据只接受带零占位
+    # 或继续写明十/百/千单位的形式；单个中文数字仍是明确整数。
+    if pending_digit and (section>0 or total>0) and last_unit>10 and not zero_separator:return None
+    value=total+section+number
+    return value*100 if 0<value<10_000_000 else None
+
+
 def public_copy(value):
     """递归去除明确私有键，完整保留其他公开正文；不使用字符串截断生成假的业务事实。"""
     if isinstance(value,dict):return {key:public_copy(item) for key,item in value.items() if key not in PRIVATE_KEYS}
@@ -98,7 +149,7 @@ def _explicit_number(raw,field,value,prior=None):
     此处只检查候选字段证据，不识别意图。省略预算口径时仅合法纠正的已知目标可
     继承原口径；首次“预算80”保持未解析。中文人数/份数覆盖一至九十九。
     """
-    number=r"(\d+(?:\.\d{1,2})?|[一二两三四五六七八九十]+)"
+    number=r"(\d+(?:\.\d{1,2})?|[零一二两三四五六七八九十百千万]+)"
     amount_prefix={"budget_per_person_cents":r"人均","budget_total_cents":r"总(?:预算|价|费用)",
                    "budget_per_deal_cents":r"每(?:份|套)(?:预算|价格)?"}
     if field in amount_prefix:
@@ -107,16 +158,28 @@ def _explicit_number(raw,field,value,prior=None):
             # 本轮自然预算实际被拒：每份与金额之间含“套餐的预算控制在”等确定连接词。
             # 只扩展同一口径的有限语法，不使用任意文本通配，不能跨逗号或总预算取别处金额；
             # 仍要求明确每份/每套、同一原文数值、元单位及下游元分一致校验，不识别业务意图。
-            pattern=(r"每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?\s*"
-                r"(?:控制在|上限(?:为|是)?|(?:要)?(?:不超过|不高于|低于)|最多(?:花)?|改成|改为|为|是|≤)?\s*"
-                +number+r"\s*元")
-    else:pattern=number+(r"\s*(?:个)?人" if field=="party_size" else r"\s*(?:份|套)")
-    matches=re.findall(pattern,raw)
+            unit=r"(?:(?:每|单)(?:份|套)(?:套餐)?|套餐单(?:份|套))"
+            upper=r"(?:控制在|上限(?:为|是)?|(?:要)?(?:不超过|不高于|低于)|最多(?:花)?|为|是|≤)?"
+            correction=r"(?:改成|改为|调整为|调整成)"
+            patterns=(
+                r"(?:把)?(?:预算|价格)"+correction+unit+r"(?:的)?(?:预算|价格)?\s*"+upper+r"\s*"+number+r"\s*元",
+                r"(?:把)?"+unit+r"(?:的)?(?:预算|价格)"+correction+r"\s*"+upper+r"\s*"+number+r"\s*元",
+                unit+r"(?:的)?(?:预算|价格)?\s*"+upper+r"\s*"+number+r"\s*元",
+            )
+            matches=[match for candidate in patterns for match in re.findall(candidate,raw)]
+        else:matches=re.findall(pattern,raw)
+    else:
+        pattern=number+(r"\s*(?:个)?人" if field=="party_size" else r"\s*(?:份|套)")
+        matches=re.findall(pattern,raw)
     if not matches and prior is not None and field in amount_prefix:
         matches=re.findall(r"改(?:成|为)\s*"+number+r"\s*元",raw)
     digits={"一":1,"二":2,"两":2,"三":3,"四":4,"五":5,"六":6,"七":7,"八":8,"九":9}
     for match in matches:
         try:
+            if field in amount_prefix:
+                cents=budget_amount_cents(match)
+                if cents==value:return True
+                continue
             if match.isascii():parsed=Decimal(match)
             elif "十" in match:
                 left,_,right=match.partition("十")
@@ -124,7 +187,7 @@ def _explicit_number(raw,field,value,prior=None):
                 if match.count("十")!=1 or (left and left not in digits) or (right and right not in digits):continue
                 parsed=Decimal(digits.get(left,1)*10+digits.get(right,0))
             else:parsed=Decimal(digits.get(match,-1))
-            if parsed*(100 if field in amount_prefix else 1)==value:return True
+            if parsed==value:return True
         except InvalidOperation:continue
     return False
 
