@@ -11,19 +11,34 @@ from conversation.models import validate_public
 
 
 def exact_task_selection_filter(query,context,intent,session):
-    """解析同任务已知范围的完整每份金额上限，返回严格解释或None交原模型。
+    """解析已核选择上的完整购买数量或同任务每份上限，未命中时交原模型。
 
-    仅用于2.2已有选择范围的字段补充；不识别一级意图、不支持拼接指令，不处理
-    自由文本或裸金额。Unicode位置由完整匹配直接产生，仍交原解释/事实校验器。
+    仅用于2.2已核展示或已有任务范围；不识别一级意图、不支持拼接指令，不处理
+    自由文本或裸金额。确定字段仍交原解释/事实校验器，不能生成确认或执行授权。
     """
     import re
     from decimal import Decimal
-    # 输入校验：必须有服务端task绑定、完整来源和同任务原查询范围，不能扩大到旧2.1。
-    if (intent!='deal_recommendation' or session.task_run_ids is None or session.snapshot.source_gap
-            or (session.resolution or {}).get('reasonCode')!='same_task_query_scope'):
-        return None
+    # 两种确定路径都必须属于2.2任务会话，且本轮原句在当前可信来源中完整出现。
+    if session.task_run_ids is None or session.snapshot.source_gap:return None
     current=[row for row in session.snapshot.events if row.kind=='user' and row.source_id==session.current_source_id]
     if len(current)!=1 or current[0].body.get('text')!=query:return None
+
+    # Spring 已重查展示引用后，解析器会给“这个套餐”绑定唯一套餐。只有固定整句和1—99
+    # 份数量进入确定路径；附加支付、其他对象、越界数量或缺绑定均继续由严格模型验证。
+    purchase=re.fullmatch(r'购买这个套餐，数量(?P<quantity>[1-9][0-9]?)份[。！？!?]?',query)
+    if intent=='group_buy_order' and purchase is not None:
+        bindings=[row for row in (session.resolution or {}).get('bindings',[])
+            if not row.get('excluded') and row.get('resource_type')=='deal'
+            and isinstance(row.get('start'),int) and isinstance(row.get('end'),int)
+            and query[row['start']:row['end']]=='这个套餐']
+        if len(bindings)!=1:return None
+        # 这里只准备购买目的和显式数量；套餐对象由下方统一来源校验从已核绑定投影。
+        value=dict(purpose='purchase',purpose_evidence=query,confidence=1.0,turn_role='new_task',
+            slots={'quantity':int(purchase['quantity'])},candidates=[],capability_gap=False,unsupported_conditions=[])
+        return validate_interpretation(value,query,context,intent,session)
+
+    # 金额快捷路径必须有同任务成功查询范围，不能把任意新任务金额变成已知选择限制。
+    if intent!='deal_recommendation' or (session.resolution or {}).get('reasonCode')!='same_task_query_scope':return None
     # 仅完整正向每份/每套上限表达：连接词和单个句末标点取固定枚举，不跨分句、不吞购买或其他新目标。
     # 本地只解释已知任务内的数值字段，一级意图和对象来源仍由前置真实查询证明约束。
     match=re.fullmatch(r'每(?:份|套)(?:套餐)?(?:的)?(?:预算|价格)?'

@@ -57,6 +57,56 @@ def test_legacy_session_does_not_gain_task_followup_scope():
     assert legacy.resolution['bindings']==[]
 
 
+def purchase_selection_session(text='购买这个套餐，数量1份', *, verified=True):
+    """构造 Spring 已核展示引用对应的当前套餐绑定；不包含价格、确认或执行授权。"""
+    event=ConversationEvent(source_id='current',turn_seq=1,event_seq=0,run_id='current',trace_id='trace',kind='user',body={'text':text})
+    snapshot=ContextSnapshot(scope=ConversationScope(user_id='synthetic',session_id='session',epoch='epoch'),version=1,events=(event,))
+    bindings=[]
+    if verified:
+        start=text.index('这个套餐');end=start+len('这个套餐')
+        bindings=[dict(mention='这个套餐',start=start,end=end,entity_key='deal:deal-1',resource_type='deal',
+            resource_id='deal-1',source_refs=['presentation-source'],goal_ref=None,excluded=False)]
+    resolution=dict(status='resolved' if verified else 'missing',bindings=bindings,mentions=[],candidates=[],clarification=None,
+        contextVersion=1,resolverVersion='synthetic',reasonCode='verified_selection' if verified else 'missing_selection')
+    return ContextSession(snapshot,'current',settings(window_tokens=64000),current_source_id='current',resolution=resolution,
+        task_run_ids=frozenset({'current'}))
+
+
+def test_exact_selected_deal_purchase_uses_verified_binding_without_slot_model():
+    """已核套餐加完整数量是确定购买准备，不能因抽槽模型超时丢失待确认状态。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    text='购买这个套餐，数量1份'
+    model=Model(output('purchase',purpose_evidence=text,slots={'quantity':1}))
+    async def invoke(wire):
+        """若确定路径未命中则记录模型调用，使红测由业务断言失败。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    result=asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(
+        text,{},'group_buy_order',purchase_selection_session(text)))
+    assert result['status']=='ready' and result['purpose']=='purchase' and model.calls==[]
+    assert result['slots']=={'quantity':1,'dealId':'deal-1'}
+    assert result['objects'][0]['resource_id']=='deal-1'
+
+
+@pytest.mark.parametrize('text,verified',[('购买这个套餐，数量1份，顺便支付',True),('购买这个套餐，数量100份',True),
+    ('购买这个套餐，数量1份',False)])
+def test_uncertain_selected_deal_purchase_keeps_slot_model_validation(text,verified):
+    """附加写动作、越界数量或缺少已核绑定时仍走严格模型，不能扩大确定路径。"""
+    import asyncio
+    from service.providers import ModelExtractor
+    from tests.test_context_interpretation import Model,output
+    model=Model(output('purchase',purpose_evidence=text,slots={}))
+    async def invoke(wire):
+        """使用合成响应证明未命中分支，不调用在线模型。"""
+        response=await model.ainvoke(wire['messages'],**{key:value for key,value in wire.items() if key!='messages'})
+        return response.content
+    asyncio.run(ModelExtractor(model,task_model_invoke=invoke).interpret(
+        text,{},'group_buy_order',purchase_selection_session(text,verified=verified)))
+    assert len(model.calls)==1
+
+
 @pytest.mark.parametrize('text,cents',[('每份150元以内',15000),('每份150.50元以内',15050),('每份0.5元以内',50),('每份999.99元以内',99999),
     ('每份套餐的预算控制在200元以内',20000),('每套套餐预算上限是180元',18000),('每份200元以内。',20000)])
 def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,cents):
