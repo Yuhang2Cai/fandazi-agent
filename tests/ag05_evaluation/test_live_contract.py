@@ -163,7 +163,6 @@ def test_explicit_confirmation_reuses_actual_public_summary_once() -> None:
 @pytest.mark.parametrize(
     ("hint", "expected_texts"),
     [
-        ("prime_purchase_confirmation", ["购买套餐deal-1，数量1份"]),
         (
             "prime_refund_confirmation",
             ["申请退款，券号voucher-1", "因为临时行程变化，无法到店消费"],
@@ -235,6 +234,76 @@ def test_write_setup_uses_real_messages_and_public_confirmation(
         "focusVersion": 4,
         "summary": {"action": "synthetic-write", "resourceId": "resource-1"},
     }
+
+
+def test_purchase_setup_uses_a_real_deal_presentation_and_natural_request() -> None:
+    """购买前置应引用 Spring 登记的真实套餐，避免动态 UUID 文案干扰正式意图分类。"""
+    calls: list[tuple[str, dict[str, object]]] = []
+
+    class Response:
+        """返回正式链路产生的等待确认公开摘要。"""
+
+        status_code = 200
+
+        @staticmethod
+        def json():
+            """只公开候选摘要，不暴露确认 grant。"""
+            return {
+                "status": "AWAITING_CONFIRMATION",
+                "candidateCart": {"action": "create_group_buy_order", "resourceId": "quote-1"},
+            }
+
+    class Environment:
+        """模拟已鉴权展示桥和一次正式用户输入。"""
+
+        @staticmethod
+        def bridge(operation, **values):
+            """返回产品展示服务生成的套餐引用形状。"""
+            calls.append((operation, values))
+            return {
+                "cards": [
+                    {
+                        "type": "deal",
+                        "resourceId": "deal-1",
+                        "presentation": {"presentationId": "deal-p", "version": 1, "ordinal": 1},
+                    }
+                ]
+            }
+
+        @staticmethod
+        def message(case, text, **extra):
+            """记录实际发送的自然原文及服务端引用。"""
+            calls.append((text, extra))
+            return "request", Response()
+
+        @staticmethod
+        def directory(case):
+            """确认摘要必须绑定正式链路新建的当前任务版本。"""
+            return {
+                "focusVersion": 4,
+                "currentTask": {"conversationTaskId": "task-1", "taskVersion": 5},
+            }
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.resources = {"dealId": "deal-1"}
+    backend.pending_confirmation = None
+
+    backend._prime_business_stop("prime_purchase_confirmation")
+
+    assert calls == [
+        (
+            "presentation",
+            {"userId": "1", "sessionId": "session", "resourceId": "deal-1", "resourceType": "deal"},
+        ),
+        (
+            "购买这个套餐，数量1份",
+            {"selectionRef": {"presentationId": "deal-p", "version": 1, "ordinal": 1}},
+        ),
+    ]
+    assert backend.resources["selectedDealId"] == "deal-1"
+    assert backend.pending_confirmation is not None
 
 
 def test_correction_projection_uses_stable_business_field_reference() -> None:
@@ -602,7 +671,12 @@ def test_selection_fixture_registers_the_exact_seeded_store_without_model_routin
     assert captured == [
         (
             "presentation",
-            {"userId": "1", "sessionId": "session", "resourceId": "store-seeded"},
+            {
+                "userId": "1",
+                "sessionId": "session",
+                "resourceId": "store-seeded",
+                "resourceType": "store",
+            },
         )
     ]
     assert backend.resources["selectedStoreId"] == "store-seeded"

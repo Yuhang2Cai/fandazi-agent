@@ -169,6 +169,12 @@ class TaskInterpreter:
         # 类型快捷路径只接受完整数量整数；自由文本、ID、金额口径或附加指令不走此分支。
         if current and waiting_field=='quantity' and query.isascii() and query.isdecimal() and 1<=int(query)<=99:
             return Ownership('continue',current['conversationTaskId'],current['taskVersion'],reason='strict_quantity')
+        # 目录中没有当前任务和暂停任务时不存在“这句话属于哪个任务”的歧义。此处只跳过
+        # 任务归属模型，并把未经改写的完整原文交给后续十三类意图分类；不会提前决定业务
+        # 意图、调用工具或写入状态。审核控制整句已经在上方处理，因此“继续/暂停/取消”等
+        # 无目标请求仍会澄清，不能借空目录快捷路径创建伪业务任务。
+        if current is None and not directory['pausedTasks']:
+            return Ownership('insert',new_request=query,reason='empty_directory',new_request_end=len(query))
         if self.semantic is None:return self._clarify(rows,'semantic_unavailable')
         try:raw=await self.semantic(query,copy.deepcopy(directory))
         except Exception as error:

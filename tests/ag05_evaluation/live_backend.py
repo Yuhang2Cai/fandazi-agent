@@ -195,10 +195,10 @@ class ProductionLiveBackend:
             (self.case["userId"], self.case["sessionId"]),
         )
 
-    def _prime_selection(self) -> None:
-        """用已鉴权测试桥登记 Spring 可信展示，供测量轮次绑定权威前置对象。
+    def _register_presentation(self, resource_type: str, resource_id: str) -> dict[str, Any]:
+        """登记一个 Spring 已重查的真实目录对象并返回最小公开展示引用。
 
-        前置展示只表达场景开始前页面已经显示哪个真实门店，不属于待测用户输入。它复用
+        前置展示只表达场景开始前页面已经显示哪个真实对象，不属于待测用户输入。它复用
         Spring 的来源与展示登记服务生成真实持久证据，避免额外模型分类的随机结果决定
         场景能否开始；后续测量原文仍完整经过正式 Agent、工具和数据库链路。
         """
@@ -209,15 +209,16 @@ class ProductionLiveBackend:
             "presentation",
             userId=str(self.case["userId"]),
             sessionId=self.case["sessionId"],
-            resourceId=self.resources["storeId"],
+            resourceId=resource_id,
+            resourceType=resource_type,
         )
-        # 返回卡必须精确对应本场景门店，并携带产品服务写入数据库后生成的公开引用。
+        # 返回卡必须精确对应本场景对象，并携带产品服务写入数据库后生成的公开引用。
         # 任何形状或对象不一致都使前置失败，不能退回客户端自造 selectionRef。
         cards = [
             row
             for row in body.get("cards", [])
-            if row.get("type") == "store"
-            and str(row.get("resourceId")) == self.resources["storeId"]
+            if row.get("type") == resource_type
+            and str(row.get("resourceId")) == resource_id
             and isinstance(row.get("presentation"), Mapping)
         ]
         if not cards:
@@ -233,15 +234,25 @@ class ProductionLiveBackend:
                         }
                         for row in body.get("cards", [])
                     ],
-                    "expectedResourceId": self.resources["storeId"],
+                    "expectedResourceType": resource_type,
+                    "expectedResourceId": resource_id,
                 },
             )
             raise LiveContractViolation("fixture_presentation_missing")
-        self.resources["selectedStoreId"] = str(cards[0]["resourceId"])
         presentation = cards[0]["presentation"]
-        self.selection_ref = {
-            key: presentation[key] for key in ("presentationId", "version", "ordinal")
-        }
+        try:
+            # 只把客户端协议允许回传的三项公开字段带入正式请求，展示内容本身不回灌。
+            return {
+                key: presentation[key] for key in ("presentationId", "version", "ordinal")
+            }
+        except KeyError as error:
+            raise LiveContractViolation("fixture_presentation_missing", str(error)) from error
+
+    def _prime_selection(self) -> None:
+        """登记场景门店展示，并保存后续测量轮次允许使用的权威选择引用。"""
+        store_id = self.resources["storeId"]
+        self.selection_ref = self._register_presentation("store", store_id)
+        self.resources["selectedStoreId"] = store_id
 
     def _capture_public_confirmation(self, response_body: Mapping[str, Any]) -> None:
         """从真实等待确认回复登记一次性公开摘要；缺字段时保持无确认状态。"""
@@ -268,29 +279,45 @@ class ProductionLiveBackend:
         也不保存或传递内部 ``confirmationGrantId``。
         """
         assert self.case is not None
-        message_sequences = {
-            "prime_purchase_confirmation": [
-                f"购买套餐{self.resources['dealId']}，数量1份",
-            ],
-            "prime_refund_confirmation": [
-                f"申请退款，券号{self.resources['voucherId']}",
-                "因为临时行程变化，无法到店消费",
-            ],
-            "prime_complaint_confirmation": [
-                f"我要投诉门店{self.resources['storeId']}",
-                "投诉主题是商家临时取消预约",
-                "投诉正文是商家没有提前通知就取消了预约",
-            ],
-        }
-        if hint not in message_sequences:
-            raise LiveContractViolation("unknown_setup_hint", hint)
-        last_body: Mapping[str, Any] = {}
-        for text in message_sequences[hint]:
-            _, response = self.environment.message(self.case, text)
+        if hint == "prime_purchase_confirmation":
+            # 购买必须先由 Spring 真实目录重查并登记套餐展示，再把自然原文和服务端生成的
+            # selectionRef 送入正式 task-inputs。这样既避免随机 UUID 污染意图分类，也会由
+            # Agent/Spring 正式链路创建可暂停、可恢复的 run 与检查点。
+            deal_id = self.resources["dealId"]
+            deal_selection = self._register_presentation("deal", deal_id)
+            self.resources["selectedDealId"] = deal_id
+            _, response = self.environment.message(
+                self.case,
+                "购买这个套餐，数量1份",
+                selectionRef=deal_selection,
+            )
             if response.status_code != 200:
                 raise LiveContractViolation("fixture_stop_http", str(response.status_code))
             body = response.json()
-            last_body = body if isinstance(body, Mapping) else {}
+            last_body: Mapping[str, Any] = body if isinstance(body, Mapping) else {}
+        else:
+            # 只在确定前置类型后读取该类型的资源；购买场景不应因缺少无关退款券或门店
+            # 字段而失败，这也让单项合约测试能够精确约束各自最小输入。
+            if hint == "prime_refund_confirmation":
+                message_sequence = [
+                    f"申请退款，券号{self.resources['voucherId']}",
+                    "因为临时行程变化，无法到店消费",
+                ]
+            elif hint == "prime_complaint_confirmation":
+                message_sequence = [
+                    f"我要投诉门店{self.resources['storeId']}",
+                    "投诉主题是商家临时取消预约",
+                    "投诉正文是商家没有提前通知就取消了预约",
+                ]
+            else:
+                raise LiveContractViolation("unknown_setup_hint", hint)
+            last_body = {}
+            for text in message_sequence:
+                _, response = self.environment.message(self.case, text)
+                if response.status_code != 200:
+                    raise LiveContractViolation("fixture_stop_http", str(response.status_code))
+                body = response.json()
+                last_body = body if isinstance(body, Mapping) else {}
         self._capture_public_confirmation(last_body)
         if self.pending_confirmation is None:
             raise LiveContractViolation("fixture_confirmation_missing", hint)

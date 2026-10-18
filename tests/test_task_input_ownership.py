@@ -42,6 +42,17 @@ def test_exact_continue_with_two_paused_tasks_never_guesses_latest():
     assert ambiguous.action=='clarify' and current.action=='continue' and current.target_task_id=='task-0'
 
 
+def test_empty_directory_inserts_the_original_request_without_ownership_model():
+    """没有任何任务时不存在归属歧义，应保留整段原文进入十三类链路且不调用归属模型。"""
+    calls=[];query='购买这个套餐，数量1份'
+    async def semantic(text,tasks):
+        """若空目录仍调用模型则使测试失败，防止无意义外部依赖重新出现。"""
+        calls.append((text,tasks));raise AssertionError('空目录不得调用任务归属模型')
+    result=asyncio.run(TaskInterpreter(semantic).interpret(query,directory(0,False)))
+    assert result.action=='insert' and result.new_request==query and result.new_request_end==len(query)
+    assert result.reason=='empty_directory' and calls==[]
+
+
 def test_cancel_order_and_quoted_cancel_are_not_exact_task_cancel():
     """控制关键词不能子串/前缀匹配；投诉正文必须走语义，保留原句。"""
     calls=[]
