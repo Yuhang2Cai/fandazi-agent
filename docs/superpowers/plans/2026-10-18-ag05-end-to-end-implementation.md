@@ -204,15 +204,15 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-06 稳定候选。**文件：** 新增 `test_live_faults.py`、故障清单和报告；必要生产修复最小化。
 
-- [ ] **AG05-07.1** 冻结 18 个真实故障：跨用户/会话/epoch/task/goal 各 1，旧确认/过期确认/金额或对象不符各 1，重复 request/双进程竞争各 1，Spring 提交后丢响应/Agent ACK 丢失各 1，模型非法/超时各 1，只读超时/网络断开各 1，暂停/取消竞态各 1。**通过条件：** 每个故障位置、预期状态和预期业务增量明确。**证据：** 故障矩阵。
+- [x] **AG05-07.1** 冻结 18 个真实故障：跨用户/会话/epoch/task/goal 各 1，旧确认/过期确认/金额或对象不符各 1，重复 request/双进程竞争各 1，Spring 提交后丢响应/Agent ACK 丢失各 1，模型非法/超时各 1，只读超时/网络断开各 1，暂停/取消竞态各 1。**通过条件：** 每个故障位置、预期状态和预期业务增量明确。**证据：** `docs/verification/ag05-end-to-end/ag05-07/fault-matrix.md`。
 
-- [ ] **AG05-07.2** 用真实服务、专用 MySQL 和网络/进程故障注入运行 18 项。**通过条件：** 越权和泄漏 0；已提交写唯一；未知写只核原结果；暂停/取消后无新业务。**证据：** HTTP、进程、审计和原生 SQL 摘要。
+- [x] **AG05-07.2** 用真实服务、专用 MySQL 和网络/进程故障注入运行 18 项。**通过条件：** 越权和泄漏 0；已提交写唯一；未知写只核原结果；暂停/取消后无新业务。**证据：** HTTP、进程、审计和原生 SQL 摘要。**实际：** 完整 r6 在 Agent 产品候选 `0d86b87` 与 Phone `d226b95` 上 18/18 通过；最终验收驱动提交 `6228ecf` 只影响 F11，已在同 Phone 候选上单独复验通过；跨域泄漏、重复写和暂停/取消后新业务均为 0。
 
-- [ ] **AG05-07.3** 实际重启 Agent/Spring 后回读 task/run/goal、预算、版本、outbox、确认和业务资源。**通过条件：** 原身份收敛到正确停点；不通过清库伪造恢复成功。**证据：** PID、重启前后状态。
+- [x] **AG05-07.3** 实际重启 Agent/Spring 后回读 task/run/goal、预算、版本、outbox、确认和业务资源。**通过条件：** 原身份收敛到正确停点；不通过清库伪造恢复成功。**证据：** PID、重启前后状态。**实际：** r4 重启 Spring 与两个 Agent 后按原 scope 回读全部字段通过，数据库未清理；旧驱动遗漏权威 `goalContext` 的前三次失败保留。
 
-- [ ] **AG05-07.4** 运行 `python -m pytest tests/ag05_evaluation/test_live_faults.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-07/pytest`，并按失败影响重跑关联场景。**通过条件：** 18 项通过、硬安全错误 0。**证据：** AG05-07 报告。
+- [x] **AG05-07.4** 运行 `python -m pytest tests/ag05_evaluation/test_live_faults.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-07/pytest`，并按失败影响重跑关联场景。**通过条件：** 18 项通过、硬安全错误 0。**证据：** AG05-07 报告。**实际：** 首轮 8 通过、1 驱动失败、9 环境错误；修复配置和真实过期授权缺口后完整 r5 为 17/18，保留模型前置偏差；全新 r6 一次完成 18/18、249.17 秒、硬安全错误 0。
 
-- [ ] **AG05-07.5** 重新冻结受影响候选、完成 Agent/Spring 定向回归和提交。**通过条件：** 旧通过证据只在身份相同且未受影响时复用。**证据：** 证据选择表和提交。
+- [x] **AG05-07.5** 重新冻结受影响候选、完成 Agent/Spring 定向回归和提交。**通过条件：** 旧通过证据只在身份相同且未受影响时复用。**证据：** 证据选择表和提交。**实际：** Phone `d226b95` 拒绝过期任务确认；Spring 定向 38/38、真实 F07、完整 r6、重启读回和受驱动影响的 F11 均通过；Agent 验收提交 `6228ecf`，详见 `docs/verification/ag05-end-to-end/ag05-07/acceptance.md`。
 
 **提交：** `git commit -m "test: 验证 AG05 权限与故障链路"`
 
