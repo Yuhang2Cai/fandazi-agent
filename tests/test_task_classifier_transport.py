@@ -4,10 +4,38 @@
 第三项使用本任务原生MySQL夹具核对受理入口接线和持久决策；不调用真实模型或
 领域业务工具。组件结果不代表在线模型准确率，真实模型结果由TL09另行记录。
 """
-import asyncio,inspect,sys
+import asyncio,inspect,sys,time
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 import httpx,pytest
 from tests.task_test_support import task_case
+
+
+def test_production_classifier_reuses_one_model_dependency_set_per_transport_mode(monkeypatch):
+    """同一服务的并发分类应按传输模式复用客户端，同时保持新旧超时策略隔离。"""
+    from sqlalchemy import create_engine
+    from node.base_node import intentRouterNode as factory
+    from service.providers import ProductionClassifier
+
+    calls=[]
+    def build(task_model_limits=False):
+        """放大并发首次初始化窗口，并为每种模式返回可按身份核对的依赖对象。"""
+        calls.append(task_model_limits);time.sleep(0.02)
+        return object(),object(),object()
+    monkeypatch.setattr(factory,'_build_model_dependencies',build,raising=False)
+    classifier=ProductionClassifier(create_engine('sqlite://'))
+
+    # 八个同时到达的 2.2 受理只能建立一套有限时、无重试客户端，不能各自重新握手。
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        bounded=list(pool.map(lambda _:classifier._classification_dependencies(True),range(8)))
+    assert calls==[True]
+    assert all(value is bounded[0] for value in bounded)
+
+    # 历史入口使用另一套默认传输依赖；它自身也在服务生命周期内只初始化一次。
+    legacy_first=classifier._classification_dependencies(False)
+    legacy_second=classifier._classification_dependencies(False)
+    assert calls==[True,False]
+    assert legacy_first is legacy_second and legacy_first is not bounded[0]
 
 
 @pytest.mark.parametrize('task_limits',[True,False])

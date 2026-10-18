@@ -4,6 +4,7 @@ import asyncio
 import copy
 import json
 import os
+import threading
 
 from sqlalchemy.orm import Session
 from sqlalchemy import create_engine, make_url
@@ -102,8 +103,32 @@ class ProductionClassifier:
     """每次分类使用独立审计 Session，避免并发复用 ORM 会话和第一层临时失败原因。"""
 
     def __init__(self, engine):
-        """保留线程安全连接池，不保存跨请求的 SQLAlchemy Session。"""
+        """保留线程安全数据库及模型连接池，不保存跨请求正文、结果或 SQLAlchemy Session。"""
         self.engine = engine
+        # 新任务有界传输与历史默认传输具有不同超时/重试参数，必须分别缓存。互斥锁只
+        # 保护首次构造，不包住网络调用；并发请求仍各自发送一次独立模型请求。
+        self._classification_models = {}
+        self._classification_models_lock = threading.Lock()
+
+    def _classification_dependencies(self, task_model_limits):
+        """按传输模式返回服务生命周期共享的模型依赖，不共享审计会话或分类结果。
+
+        参数为真时返回 2.2/2.3 有界、无重试客户端；为假时返回历史默认客户端。并发
+        首次访问通过锁只创建一套对象，后续只复用底层连接池，异常仍由编排器安全兜底。
+        """
+        mode = bool(task_model_limits)
+        # 常用路径先无锁读取已经完成构造的不可变三元组，避免给每次分类增加锁竞争。
+        dependencies = self._classification_models.get(mode)
+        if dependencies is not None:
+            return dependencies
+        with self._classification_models_lock:
+            dependencies = self._classification_models.get(mode)
+            if dependencies is None:
+                from node.base_node.intentRouterNode import _build_model_dependencies
+
+                dependencies = _build_model_dependencies(mode)
+                self._classification_models[mode] = dependencies
+        return dependencies
 
     def decide(self, query, trace_id, context_supplier=None):
         """复用三层入口及十三类单问题；仅本地未命中才延迟读取上下文，保持原门槛。"""
@@ -128,9 +153,12 @@ class ProductionClassifier:
         approval = os.getenv("LOCAL_RULE_APPROVAL_PATH")
         gate = ProductionRuleGate(LocalRuleClassifier(), root / "config/local_exact_intents.yaml",
                                   Path(approval) if approval else None)
+        # 模型依赖先按模式取得服务级实例；每次请求仍在下方新建审计 Session 和本地规则
+        # 门控，避免跨请求共享失败原因、事务或用户输入。
+        model_dependencies = self._classification_dependencies(task_model_limits)
         with Session(self.engine) as session:
             router = _build_orchestrator(audit_repository=MySqlAuditRepository(session), local_classifier=gate,
-                task_model_limits=task_model_limits)
+                task_model_limits=task_model_limits, model_dependencies=model_dependencies)
             return (router.decide(query, trace_id) if context_supplier is None
                     else router.decide(query, trace_id,context_supplier=context_supplier))
 

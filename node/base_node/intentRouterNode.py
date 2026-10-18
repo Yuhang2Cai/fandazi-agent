@@ -122,31 +122,30 @@ def _get_orchestrator() -> IntentDecisionOrchestrator:
     return _orchestrator
 
 
-def _build_orchestrator(
-    audit_repository: Any | None = None,
-    confidence_threshold: float | None = None,
-    local_classifier: Any | None = None,
-    task_model_limits: bool = False,
-) -> IntentDecisionOrchestrator:
-    """根据环境组装原三层分类；task_model_limits仅缩短2.2受理的网络等待与重试。
+def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any, Any]:
+    """构造一套可在服务生命周期内复用的分类模板、决策适配器和重型适配器。
 
-    旧节点、实验及2.0/2.1调用默认不传该标记，保留原客户端配置。新任务传输
-    异常仍按既有第二层到第三层、最后out_of_scope兜底，不改标签、提示或阈值。
+    参数 ``task_model_limits`` 只选择已有的新任务有界传输或历史默认传输。返回对象不
+    缓存用户输入、模型响应或审计会话；复用仅让底层 HTTP 客户端继续使用连接池。每次
+    ``classify`` 仍发送一次当前原请求，超时和连接异常也不会在本函数中自动重试。
     """
-    # 统一读取 YAML，确保节点与离线测试使用同一版本和同一套阈值。
+    # 模板与两个模型适配器必须作为同一组创建，避免运行期间配置变化让快、重模型看到
+    # 不同标签目录。服务装配会分别缓存有界和历史两组，不能混用各自超时策略。
     project_root = Path(__file__).resolve().parents[2]
     template = load_intent_template(project_root / "config" / "intent_templates.yaml")
 
-    # 第二层使用 TypeSafe 决策模型，只有在真正执行请求时才检查 API 配置。
+    # 第二层使用 TypeSafe 决策模型；构造客户端本身不发送请求，真实调用发生在 classify。
     from typesafe_sdk import TypeSafeClient
 
     # 新受理曾在网关110秒返回后继续分类数分钟；SDK隐藏重试不能延长本轮任务受理。
     # 超时为网络阶段等待上限，不冒充完整多模型请求的端到端总时限。
-    decision_options={};heavy_options={}
+    decision_options = {}
+    heavy_options = {}
     if task_model_limits:
         from typesafe_sdk import RetryPolicy
-        decision_options=dict(timeout=8,retry=RetryPolicy(max_retries=0))
-        heavy_options=dict(timeout=25,max_retries=0)
+
+        decision_options = dict(timeout=8, retry=RetryPolicy(max_retries=0))
+        heavy_options = dict(timeout=25, max_retries=0)
     decision_client = TypeSafeClient(
         api_key=os.environ["DASHSCOPE_API_KEY"],
         base_url="https://ws-9h27jfsn38izuj2y.cn-beijing.maas.aliyuncs.com/compatible-mode",
@@ -154,7 +153,7 @@ def _build_orchestrator(
     )
     decision_model = DecisionModelAdapter(decision_client, template)
 
-    # 第三层复用现有的 Qwen 兼容模型，但改由统一 JSON 适配器解析细粒度意图。
+    # 第三层复用现有 Qwen 兼容模型和严格 JSON 适配器；共享实例只复用连接，不复用答案。
     from langchain_openai import ChatOpenAI
 
     fallback_model = RouterFallbackAdapter(
@@ -168,6 +167,29 @@ def _build_orchestrator(
         ),
         template,
     )
+    return template, decision_model, fallback_model
+
+
+def _build_orchestrator(
+    audit_repository: Any | None = None,
+    confidence_threshold: float | None = None,
+    local_classifier: Any | None = None,
+    task_model_limits: bool = False,
+    model_dependencies: tuple[Any, Any, Any] | None = None,
+) -> IntentDecisionOrchestrator:
+    """根据环境组装原三层分类；task_model_limits仅缩短2.2受理的网络等待与重试。
+
+    旧节点、实验及2.0/2.1调用默认不传该标记，保留原客户端配置。新任务传输
+    异常仍按既有第二层到第三层、最后out_of_scope兜底，不改标签、提示或阈值。
+    ``model_dependencies`` 仅供生产服务复用同模式连接；省略时保持离线调用原装配行为。
+    """
+    if model_dependencies is None:
+        template, decision_model, fallback_model = _build_model_dependencies(task_model_limits)
+    else:
+        # 注入必须是完整同源三元组，禁止只换某一层后让提示词、模型或传输边界漂移。
+        if not isinstance(model_dependencies, tuple) or len(model_dependencies) != 3:
+            raise ValueError("分类模型依赖必须包含模板、决策适配器和重型适配器")
+        template, decision_model, fallback_model = model_dependencies
 
     if audit_repository is None:
         # 审计会话采用短生命周期连接，具体数据库异常由编排器降级为 audit_error。

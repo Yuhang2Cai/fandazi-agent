@@ -2,7 +2,7 @@
 
 日期：2026-10-18
 
-当前结论：**AG05-05 尚未完成，当前受真实模型账户欠费阻塞。** 两轮完整 development 已用于发现并修复通用产品/驱动缺陷；第三轮固定候选在第 26 条场景前置阶段收到模型 HTTP 400 `Arrearage` 后中止。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条均未取得，AG05-06 不得开始。
+当前结论：**AG05-05 尚未完成，欠费阻塞已经解除。** 恢复后的 r5/r6 完整 development 分别因重型模型超时和连接异常提前中止；随后完成分类客户端连接复用的红绿修复，固定 12 场景/16 轮连续真实链路整批通过。development 80 条完整通过、calibration 40 条、候选冻结和 heldout 未消费封条仍未取得，AG05-06 不得开始。
 
 ## 1. 候选与范围
 
@@ -40,11 +40,11 @@
 
 | 步骤 | 状态 | 依据与后续动作 |
 |---|---|---|
-| AG05-05.1 | 受阻，未通过 | 两轮完整报告均有产品/外部失败；第三轮被欠费中止，须余额恢复后重新运行同一 80 条完整分母 |
-| AG05-05.2 | 进行中 | 当前已识别缺陷均有红绿或受影响真实复验；完整 development 未通过前不能判定没有剩余缺陷 |
+| AG05-05.1 | 进行中，未通过 | 欠费已解除；r5/r6 分别因重型模型超时和连接异常中止，连接复用后的 12 场景连续链路通过，仍须重新运行同一 80 条完整分母 |
+| AG05-05.2 | 进行中 | 分类客户端连接复用已有红绿、真实 MySQL 组件和 12 场景连续复验；完整 development 未通过前不能判定没有剩余缺陷 |
 | AG05-05.3 | 未运行 | calibration 依赖稳定且完整通过的 development 候选 |
 | AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
-| AG05-05.5 | 受阻，未通过 | 模型账户当前为 `Arrearage`；不得把旧报告、部分报告或定向复验拼接成通过 |
+| AG05-05.5 | 进行中，未通过 | 外部余额前置已恢复；不得把旧报告、部分报告或定向复验拼接成通过 |
 
 ## 5. 证据与复验入口
 
@@ -58,6 +58,11 @@
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/checkpoint-green.log` | 驱动定向新运行 | 24 passed |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/checkpoint-regression.log` | 静态组合新运行 | 203 passed、4 skipped；跳过原因明确为本命令未注入 MySQL |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/static-postfix-mysql.log` | 限定复用 | 50 passed；本次检查点改动不涉及产品/MySQL 路径 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r5.json`、`development-final-r6.json` | 账户恢复后的完整批次失败 | 分别在第 23、11 条场景前置中止；原始检查点保留，不能评分或拼接 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-pool-red.log` | 连接复用红测 | 1 failed；生产分类器尚未提供服务级依赖复用 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-mysql-r2.log` | 连接复用组件复验 | 13 passed，真实 MySQL，0 skipped |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-pool-live.json` | 首次连续小批 | 12 场景中 1 条真实 `OpenAIConnectionError`，失败保留 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/classifier-pool-live-r2.json` | 新一轮连续小批 | 12/12 场景、16/16 轮通过，硬安全错误 0 |
 
 ## 6. 五维当前结论
 
@@ -67,4 +72,4 @@
 - **源码可构建性：本步骤最终结论待稳定候选。** 当前仅完成 Python 定向/组合；AG05-11 的双仓精确隔离构建尚未开始。
 - **质量与性能：未达结论。** development 没有完整通过，calibration、heldout 和性能矩阵均未运行。
 
-恢复模型账户后，先运行一次短合成探针；探针通过才从头运行完整 development 80 条。若完整通过，再顺序运行 calibration 40 条、评分与候选冻结。旧失败、第三轮中止和新的完整结果分别保留，不拼接样本。
+分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。模型依赖按有界/历史传输模式分别缓存，避免混用不同超时策略。下一步从头运行完整 development 80 条；若完整通过，再顺序运行 calibration 40 条、评分与候选冻结。旧失败、中止报告和新的完整结果分别保留，不拼接样本。
