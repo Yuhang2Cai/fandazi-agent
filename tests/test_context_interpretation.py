@@ -188,6 +188,38 @@ def test_scope_word_cannot_be_invented_as_an_excluded_entity():
     assert result['status']=='ready' and result['candidates']==[]
 
 
+def test_unique_category_text_recomputes_only_the_grounded_span():
+    """只读品类原文和值完全相同且仅出现一次时，程序应重算半开区间，避免模型按错误字符制式造成无意义澄清。"""
+    from conversation.facts import validate_candidate
+    query='帮我找一家适合聚餐的川菜店，不要执行任何写入。'
+    candidate=dict(field='category',value='川菜',raw='川菜',start=10,end=13,
+        operation='set',scope='current_run',confidence=.95)
+    session=ContextSession(snapshot([]),'run',settings(),resolution={'status':'not_needed','bindings':[]})
+
+    result=validate_interpretation(output(purpose_evidence='帮我找',candidates=[candidate]),query,{},
+        'store_recommendation',session)
+
+    normalized=result['candidates'][0]
+    assert (normalized['start'],normalized['end'])==(query.index('川菜'),query.index('川菜')+len('川菜'))
+    assert validate_candidate(query,normalized,'source:0',[])['status']=='active'
+
+
+@pytest.mark.parametrize('query,operation',[('川菜和川菜都可以','set'),('把品类改成川菜','replace')])
+def test_ambiguous_or_corrective_category_span_is_never_recomputed(query,operation):
+    """重复原文或纠正操作必须保留严格下标与目标事实要求，不能借唯一位置修复绕过歧义或 supersedes 校验。"""
+    from conversation.facts import validate_candidate
+    candidate=dict(field='category',value='川菜',raw='川菜',start=0,end=3,
+        operation=operation,scope='current_run',confidence=.99)
+    session=ContextSession(snapshot([]),'run',settings(),resolution={'status':'not_needed','bindings':[]})
+
+    result=validate_interpretation(output(purpose_evidence=query,candidates=[candidate]),query,{},
+        'store_recommendation',session)
+
+    retained=result['candidates'][0]
+    assert (retained['start'],retained['end'])==(0,3)
+    assert validate_candidate(query,retained,'source:0',[])['reason']=='invalid_span'
+
+
 def test_initial_object_slot_drops_the_redundant_constraint_candidate():
     """当前原文明示的套餐 ID 已进入对象槽时，重复且错位的 deal_id 候选不能阻塞购买准备。"""
     query='购买套餐deal-123，数量1份'

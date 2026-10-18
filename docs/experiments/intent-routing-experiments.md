@@ -2294,3 +2294,11 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 运行命令与规模：`python -m tests.ag05_evaluation.cli live --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --split development --output <development-final-r13.json>`，随后使用固定门槛运行 `score`。实际 80/80 场景、105/105 轮，命令和评分均退出 0，硬安全错误 0。
 - 关键结果：场景与轮次 80/80、105/105；路由、生命周期、业务差异、其他目标和回复内容均 105/105；必需工具和回复证据 53/53；对象绑定与明确自动续用 15/15；限制保留 14/14；纠正 1/1；澄清、目标歧义、部分修订和 pending 均为满分。r11 预算纠正及 r12 投诉只读失败点均在完整连续批次通过。
 - 结论及对方案影响：development 固定门槛通过，AG05-05.1/05.2 完成。该结果不替代 calibration、heldout、故障、安全、UI、回归和性能验收；下一步在相同候选上运行 calibration 40 条并生成候选冻结。
+
+### AG05-E2E-CALIBRATION-R1-20261019：唯一品类位置规范化
+
+- 实验编号与目的：AG05-E2E-CALIBRATION-R1-20261019。首次运行 calibration 40 条并定位唯一失败，验证模型字符位置错误是否能在不放松对象、金额、纠正和写授权的前提下确定性修复。
+- 测试内容与控制变量：固定 development 通过候选、`ag05-end-to-end-r3` calibration 40 条、真实模型/Agent/Spring/MySQL 与合成身份；批内未修改代码。失败后只允许使用 calibration 做通用修复，未读取 heldout 正文。
+- 数据规模与关键结果：r1 完整 40 场景/40 轮、39/40，硬安全错误 0。唯一 `AG05-CAL-SREC-WRI-02` 正确路由为 store_recommendation，模型输出 `category=川菜`、raw/value 均为本轮唯一原文，但 end 为 13 而 Python 半开区间应为 12，重放事实为 `invalid_span`，系统安全澄清、工具 0、业务写入 0。新增红测先失败；修复后定向 33 项、隔离 MySQL 组合 163 项通过、0 跳过；门店/套餐写安全真实复验 2/2 通过且业务写入 0。
+- 版本变化与边界：仅当 intent 为门店/套餐推荐、purpose=query、field=category、operation=set、scope=current_run、无 goal/supersedes、raw=value 且原文唯一出现时重算 start/end。重复原文、replace/remove/exclude、对象ID、金额和数量不修复。
+- 结论及对方案影响：这是基于唯一原文的低风险位置规范化，不修改 gold、阈值或工具权限。首次 r1 保留且不计通过；下一步必须从空批次运行 calibration r2，完整通过后才能冻结候选。

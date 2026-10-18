@@ -162,7 +162,16 @@ def validate_interpretation(value,query,context,intent,session):
                     and (not any(word in raw for word in ('不要','不选','不看','别','排除','剔除'))
                         or candidate.get('value') not in excluded_binding_values)):
                 continue
-            candidates.append(copy.deepcopy(candidate))
+            normalized=copy.deepcopy(candidate)
+            # 品类是只读推荐过滤条件；模型若按字节或闭区间给错位置，但 raw/value 是本轮唯一同一子串，
+            # 程序可安全重算Python Unicode半开区间。重复原文、纠正、目标范围和其他字段仍保持严格拒绝。
+            if (intent in {'store_recommendation','deal_recommendation'} and purpose=='query'
+                    and candidate.get('field')=='category' and candidate.get('operation')=='set'
+                    and candidate.get('scope')=='current_run' and candidate.get('goal_ref') is None
+                    and candidate.get('supersedes') is None and isinstance(raw,str) and raw
+                    and candidate.get('value')==raw and query.count(raw)==1):
+                normalized['start']=query.index(raw);normalized['end']=normalized['start']+len(raw)
+            candidates.append(normalized)
         conditions=value['unsupported_conditions']
         if not isinstance(conditions,list) or len(conditions)>8 or any(not isinstance(row,str) or not row or row not in query for row in conditions):return reject('unsupported_condition_not_in_query')
         slots=Slots.model_validate(value['slots']).model_dump(exclude_none=True)
