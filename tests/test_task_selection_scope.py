@@ -186,6 +186,33 @@ def test_exact_per_deal_budget_uses_fixed_field_and_raw_span_without_model(text,
     assert fact['status']=='active' and fact['value']==cents and candidate['end']==len(text)
 
 
+@pytest.mark.parametrize('query',['刚才那家店每天几点营业','列出刚才那家店的套餐','找一下刚才那家的评论'])
+def test_task_current_store_reference_uses_verified_spring_selection(query):
+    """任务入口的“刚才那家店”使用 Spring 当前选择，同时不改写核心 CC08 历史引用策略。"""
+    from conversation.task_context import resolve_task_context
+    from tests.test_coreference_rules import snapshot,presentation
+    snap=snapshot([], [presentation()])
+    selected={'presentationId':'list-a','version':1,'ordinal':1}
+
+    result=resolve_task_context(query,snap,selected)
+
+    assert result['status']=='resolved'
+    assert [row['resource_id'] for row in result['bindings']]==['store-a']
+
+
+@pytest.mark.parametrize('query',['不要刚才那家店，换一家','刚才那家店和另一家比较','刚才那家店不是我要的'])
+def test_task_current_store_adapter_does_not_override_exclusion_or_multiple_references(query):
+    """否定、比较和多引用继续沿核心规则澄清，页面选择不能覆盖用户的离开当前对象要求。"""
+    from conversation.task_context import resolve_task_context
+    from tests.test_coreference_rules import snapshot,presentation
+    snap=snapshot([], [presentation()])
+    selected={'presentationId':'list-a','version':1,'ordinal':1}
+
+    result=resolve_task_context(query,snap,selected)
+
+    assert result['status'] in {'missing','ambiguous'}
+
+
 @pytest.mark.parametrize('text,cents',[('预算改成每份150元以内。',15000),('把预算改为每套120.50元以下',12050),
     ('价格调整为每份99元以内',9900),('把单份预算调整为一百五十元以内。',15000)])
 def test_exact_per_deal_budget_correction_replaces_the_single_current_fact(text,cents):

@@ -8,6 +8,52 @@ from conversation.projection import project_facts
 from conversation.tasks import TaskConflict
 
 
+def resolve_task_context(query,snapshot,selection=None,**options):
+    """执行核心解析，并收窄处理任务入口中已核页面选择的“刚才那家店”。
+
+    核心 CC08 解析策略把“刚才那家”用于离开当前焦点寻找历史对象，已经绑定独立发布
+    证据，不能由后续任务开发直接改写。本适配只服务任务输入通道的 Spring ``selectionRef``：
+    原句恰有一个完整门店回指、没有否定或其他引用，且引用能在本轮唯一展示中解析到
+    门店时，把它解释为客户端刚刚选择的当前门店。冲突、排除、无 ordinal、过期版本、
+    多引用和非门店选择全部保留核心结果，不扩展模型或工具权限。
+    """
+    import copy
+    import re
+    from conversation.presentation import SelectionRef,select
+    from conversation.resolver import resolve,verified_candidates
+    result=resolve(query,snapshot,selection,**options)
+    if selection is None or result.get('status')=='conflict':return result
+    matches=list(re.finditer(r'刚才那家(?:店)?',query))
+    # 仅单一完整回指适用；核心检测到其他指代时不得用页面选择覆盖实际歧义。
+    mentions=result.get('mentions',[])
+    if len(matches)!=1 or len(mentions)!=1:return result
+    match=matches[0]
+    # 否定既可能位于指代前，也可能位于同一短句后；整段检查避免“不是我要的”被当正选。
+    left=max((query.rfind(mark,0,match.start()) for mark in '，,。；;！？!?'),default=-1)+1
+    right=min((position for mark in '，,。；;！？!?' if (position:=query.find(mark,match.end()))!=-1),default=len(query))
+    clause=query[left:right]
+    if any(word in clause for word in ('不要','不是','不选','别选','排除')):return result
+    try:
+        reference=SelectionRef.model_validate(selection)
+        if reference.ordinal is None:return result
+        linked=[row for row in snapshot.presentations
+            if row['presentationId']==reference.presentationId and row['version']==reference.version]
+        if len(linked)!=1:return result
+        chosen=select(linked[0],selection)
+        candidates={row['entity_key']:row for row in verified_candidates(snapshot)}
+        selected=candidates.get(chosen['resource_type']+':'+chosen['resource_id'])
+        if selected is None or selected['resource_type']!='store':return result
+    except (ValueError,KeyError,TypeError):return result
+    binding=dict(mention=match.group(),start=match.start(),end=match.end(),entity_key=selected['entity_key'],
+        resource_type='store',resource_id=selected['resource_id'],source_refs=list(selected['source_refs']),
+        goal_ref=options.get('goal_ref'),excluded=False)
+    resolved=copy.deepcopy(result)
+    resolved.update(status='resolved',bindings=[binding],mentions=[dict(mention=match.group(),start=match.start(),
+        end=match.end(),status='resolved',reasonCode='task_current_selection_reference')],
+        candidates=[copy.deepcopy(selected)],clarification=None,reasonCode='task_current_selection_reference')
+    return resolved
+
+
 def project_task_snapshot(snapshot,run_id,run_ids,*,source_receipts=None):
     """返回同任务公开快照；先隔离原始事件再重建，避免同资源ID被外任务覆盖后泄漏。
 

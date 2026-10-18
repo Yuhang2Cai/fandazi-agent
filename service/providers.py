@@ -359,13 +359,13 @@ def build_engine():
     task_settings=load_task_settings(settings);task_enabled=task_settings['task_lifecycle']['enabled']
     # 只有显式合成采集配置才创建新表；默认关闭时原部署不增加真实用户会话历史。
     conversation_store=ConversationStore(engine) if settings["features"]["collect_events"] else None
-    from conversation.resolver import resolve
+    from conversation.task_context import resolve_task_context
     from conversation.intent_policy import IntentPolicy
     from conversation.budget import load_profile
     # 新语义只在显式合成部署开启；load_settings已核验入口预算及模型绑定质量门槛。
     injected=settings['features']['inject_context']
     active=RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
-        conversation_store=conversation_store,context_resolver=resolve if settings['features']['deterministic_binding'] else None,
+        conversation_store=conversation_store,context_resolver=resolve_task_context if settings['features']['deterministic_binding'] else None,
         context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
     # 新任务与指代通道共享进程连接资源；旧分类SDK、业务HTTP和默认关闭路径不改变。
     if settings['features']['model_binding'] or (task_enabled and injected):

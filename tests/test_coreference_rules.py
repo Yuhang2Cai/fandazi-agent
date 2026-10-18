@@ -92,22 +92,6 @@ def test_direct_id_and_page_choice_conflict_but_list_association_does_not_overri
     assert result['status']=='resolved' and result['bindings'][0]['resource_id']=='store-b'
 
 
-@pytest.mark.parametrize('query',['刚才那家店每天几点营业','列出刚才那家店的套餐','找一下刚才那家的评论'])
-def test_recent_store_reference_uses_verified_current_selection(api,query):
-    """“刚才那家”应回指本轮携带的已核页面选择，不能被误当成“另一家”而排除当前对象。
-
-    该测试只使用服务端展示证据和最小 ``selectionRef``；没有选择引用时仍由原有候选与
-    澄清规则处理，避免根据“刚才”一词猜测最近完成的工具结果。
-    """
-    snap=snapshot([], [presentation()])
-    selected={'presentationId':'list-a','version':1,'ordinal':1}
-
-    result=api.resolve(query,snap,selected)
-
-    assert result['status']=='resolved'
-    assert [row['resource_id'] for row in result['bindings']]==['store-a']
-
-
 def test_coupon_and_order_generic_pronoun_remains_ambiguous(api):
     """看过订单与优惠券后不能把它自动变成团购券，也不能用最近完成时间选对象。"""
     snap=snapshot([entity('order','order-a'),entity('coupon','coupon-a')])

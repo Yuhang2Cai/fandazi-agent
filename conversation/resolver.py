@@ -9,7 +9,7 @@ from conversation.presentation import SelectionRef,PresentationEvidence,select,a
 
 
 # 版本与输出一起记录，供影子评测和检查点核对；修改解析策略必须更新版本。
-RESOLVER_VERSION='deterministic-context-r7'
+RESOLVER_VERSION='deterministic-context-r6'
 # 这些词只定位引用及对象类型，不给原句分类或选择业务工具。
 _TYPED={'这家店':('store',),'那家店':('store',),'这家':('store',),'那家':('store',),
     '刚才那家':('store',),'另一家':('store',),'这份套餐':('deal',),'那个套餐':('deal',),'这个套餐':('deal',),
@@ -192,11 +192,8 @@ def resolve(query,snapshot,selection=None,*,source_id=None,expected_types=(),goa
                 proof=matching[0];key=proof['resourceType']+':'+proof['orderedIds'][number-1]
                 row=by_key.get(key);candidates=[row] if row is not None and row['resource_id'] not in excluded_ids else []
             else:candidates=[];reason='missing_list_or_ordinal'
-        elif text in {'刚才那个','另一家'} or (text=='刚才那家' and selected is not None
-                and selected['resource_id'] in excluded_ids):
-            # “另一家”和泛指“刚才那个”明确要求离开当前选择；同句已经排除当前门店后，
-            # “刚才那家”也不能重新选回被排除对象。普通“刚才那家店”则在下一个分支
-            # 使用 Spring 已核验的当前页面选择，不能把自然回指误解为寻找另一历史对象。
+        elif text in {'刚才那家','刚才那个','另一家'}:
+            # 明确回到另一历史对象时不沿用当前选择；多个历史余项仍需澄清。
             if selected is not None:candidates=[row for row in candidates if row['entity_key']!=selected['entity_key']]
         elif (not negative and any(word in prefix for word in ('最早','最初','第一次','一开始','起初'))
                 and any(word in prefix for word in ('单独','查询','查过','打开'))):
