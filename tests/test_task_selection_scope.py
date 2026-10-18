@@ -128,7 +128,8 @@ def test_uncertain_selected_deal_purchase_keeps_slot_model_validation(text,verif
 @pytest.mark.parametrize('intent,text',[('complaint','继续刚才的话题，查询我的团购投诉结果。'),
     ('complaint','查看我之前提交的团购投诉状态'),('complaint','查一下投诉处理进度'),
     ('refund_after_sale','查询我的团购退款申请进度'),('refund_after_sale','帮我查看团购退款处理状态'),
-    ('refund_after_sale','查一下退款结果。')])
+    ('refund_after_sale','查一下退款结果。'),
+    ('refund_after_sale','保留已经完成的结果，这次只需要帮我查看团购退款处理到哪一步。')])
 def test_exact_after_sale_status_query_uses_read_only_purpose_without_model(intent,text):
     """已确定售后意图下的完整状态查询只固定只读目的，避免外部模型超时把能力边界错误变成任务失败。"""
     import asyncio

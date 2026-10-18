@@ -31,11 +31,15 @@ def exact_task_selection_filter(query,context,intent,session):
     }
     target=read_targets.get(intent)
     if target is not None:
+        from intent.control_focus import focus_business_request
+        # 与分类层复用同一任务控制句法；purpose_evidence 仍是完整原文中的连续后缀，
+        # 不把裁剪结果写回账本，也不让控制前缀改变后续任务修订语义。
+        read_text=focus_business_request(query)
         read_query=re.fullmatch(r'(?:(?:继续(?:刚才|之前)的话题)[，,])?(?:帮我)?(?:查询|查看|查一下|查)'
-            r'(?:我(?:的|之前提交的)|之前提交的)?'+target+r'[。！？!?]?',query)
+            r'(?:我(?:的|之前提交的)|之前提交的)?'+target+r'[。！？!?]?',read_text)
         if read_query is not None:
             # 这里只固定query和当前原句证据；投诉能力缺口由真实执行路径说明，不能伪造工单结果。
-            value=dict(purpose='query',purpose_evidence=query,confidence=1.0,turn_role='new_task',slots={},
+            value=dict(purpose='query',purpose_evidence=read_text,confidence=1.0,turn_role='new_task',slots={},
                 candidates=[],capability_gap=True,unsupported_conditions=[])
             return validate_interpretation(value,query,context,intent,session)
 

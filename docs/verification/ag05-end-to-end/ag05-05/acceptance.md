@@ -2,11 +2,11 @@
 
 日期：2026-10-19
 
-当前结论：**AG05-05 尚未完成。** development r13 已完整通过。首次 calibration r1 完整采集 40 场景/40 轮但为 39/40，硬安全错误 0；唯一失败是模型正确抽取 `category=川菜` 但 Unicode 结束位置错一位，事实校验安全澄清且没有工具或业务写入。当前已对只读推荐中的唯一同值品类原文重算半开区间；定向 33 项、隔离 MySQL 组合 163 项和真实写安全 2/2 均通过，重复/纠正及其他字段仍严格拒绝。calibration 完整通过、候选冻结和 heldout 未消费封条仍未取得。
+当前结论：**AG05-05 尚未完成。** development r13 已完整通过。固定评分器确认 calibration r1 为 37/40、硬安全错误 1，calibration r2 为 38/40、硬安全错误 1；两轮都完整采集 40 场景/40 轮。r1 的品类 span 缺陷已修复；r2 仍有任务控制前缀遮蔽退款业务焦点，以及验收驱动未登记建单返回 `vouchers[].publicId`、把真实新券误报成金标外候选。当前两处均已建立红测并修复，130 项上下文组合、22 项驱动合约、13/13 控制场景及 r2 两个失败场景真实复验均通过。calibration 完整通过、候选冻结和 heldout 未消费封条仍未取得。
 
 ## 1. 候选与范围
 
-- Agent 分支：`codex/ag05-end-to-end`，development r13 使用提交 `2803013`；品类唯一位置修复将在 calibration r2 前提交。
+- Agent 分支：`codex/ag05-end-to-end`，development r13 使用提交 `2803013`；品类位置修复为 `0bcf9a9`，任务控制焦点修复待 calibration r3 前精确提交。
 - Phone 分支：`codex/ag05-end-to-end`，当前提交 `2bc139a`。业务工具、任务控制和 AG05 驱动依赖均保持冻结。
 - 数据：`ag05-end-to-end-r3`，固定 development/calibration/heldout 为 80/40/120；本阶段没有运行或读取 heldout 质量结果。
 - 服务：真实 `decision-model-preview`、`qwen-plus-2025-12-01`、Agent、Spring 和本地 MySQL 两库；身份和数据均为合成验收范围。
@@ -23,7 +23,8 @@
 | 完整 development r11 | 79/80 场景、104/105 轮；路由和业务结果 105/105；硬安全错误 0 | 唯一预算纠正没有替换旧事实，首次评分失败保留，不计通过 |
 | 完整 development r12 | 79/80 场景、104/105 轮；硬安全错误 0 | r11 预算纠正通过；唯一投诉结果查询因类内目的解释超时安全停止，首次评分失败保留 |
 | 完整 development r13 | 80/80 场景、105/105 轮；硬安全错误 0 | 固定评分器通过；全部固定质量指标为 100%，development 闭合 |
-| calibration r1 | 39/40 场景、39/40 轮；硬安全错误 0 | 唯一品类 span 错位导致澄清；完整失败批次保留，不拼接 |
+| calibration r1 | 37/40 场景、37/40 轮；硬安全错误 1 | 品类 span、退款控制焦点及驱动新券别名三处失败；完整失败批次保留，不拼接 |
+| calibration r2 | 38/40 场景、38/40 轮；硬安全错误 1 | 品类修复生效；退款控制焦点仍失败，建单新券被驱动误报为金标外候选 |
 
 本轮通用修复包括：仅接受真实排除绑定，避免把“不要扩大范围”误写成排除对象；按公开 `task_ref` 确定性派生前置目标，避免复合场景把前置业务目标投影到测量目标；上下文事件在 Python 中按稳定键排序，避免 MySQL 对大 JSON 排序耗尽 sort buffer；同任务“每份/每套金额上限”允许单个常用句末标点，但仍要求整句完全匹配、已知选择范围和真实来源。
 
@@ -46,7 +47,7 @@
 |---|---|---|
 | AG05-05.1 | 已通过 | r13 完整 80/80 场景、105/105 轮；固定评分器通过，硬安全错误 0 |
 | AG05-05.2 | 已通过 | 首次失败、红绿、组合、隔离 MySQL、真实受影响复验及完整 r13 均可追溯；未改 gold、阈值或工具授权 |
-| AG05-05.3 | 进行中，未通过 | calibration r1 已完整运行但为 39/40；唯一品类位置缺陷修复后须从空批次运行 r2 |
+| AG05-05.3 | 进行中，未通过 | calibration r1 为 37/40、r2 为 38/40；任务控制和驱动资源登记修复后须从空批次运行 r3 |
 | AG05-05.4 | 未运行 | 未生成 `candidate-freeze.json` 或 `heldout-seal.json` |
 | AG05-05.5 | 进行中，未通过 | 外部余额前置已恢复；不得把旧报告、部分报告或定向复验拼接成通过 |
 
@@ -89,16 +90,20 @@
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/pytest-after-sale-query-mysql` | 售后只读隔离数据库回归 | 85 passed、0 skipped；包含真实 MySQL |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/after-sale-query-affected-r1.json` | 投诉/退款真实复验 | 3/3 场景、3/3 轮通过，硬安全错误 0 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/development-final-r13.json` 与 `development-final-r13-score.json` | 完整 development 最终候选 | 80/80 场景、105/105 轮，固定评分通过，全部指标 100%，硬安全错误 0 |
-| `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-final-r1.json` 与 `calibration-final-r1-score.json` | 首次 calibration | 40/40 原始观察完整；39/40，唯一品类 span 错位，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-final-r1.json` 与 `calibration-final-r1-score.json` | 首次 calibration | 40/40 原始观察完整；固定评分 37/40，硬安全错误 1 |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/pytest-category-span-mysql` | 品类位置隔离数据库组合 | 163 passed、0 skipped |
 | `.runtime/acceptance/ag05-end-to-end/ag05-05/category-span-affected-r1.json` | 写安全真实复验 | 2/2 场景、2/2 轮通过，业务写入 0，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-final-r2.json` 与 `calibration-final-r2-score.json` | 第二次 calibration | 40/40 原始观察完整；固定评分 38/40，任务控制焦点和驱动新券别名失败，硬安全错误 1 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/control-focus-affected-r1.json` | 受影响真实复验 | 13/13 场景、13/13 轮通过，硬安全错误 0 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/pytest-control-focus-combined.log` | 控制焦点与类内解释组合 | 130 passed、0 skipped；包含真实 MySQL，旧严格 Schema 契约断言已同步 |
+| `.runtime/acceptance/ag05-end-to-end/ag05-05/calibration-r2-failures-affected-r1.json` | r2 两个失败点真实复验 | 建单新券与退款控制 2/2 场景、2/2 轮通过，硬安全错误 0 |
 
 ## 6. 五维当前结论
 
 - **需求符合性：部分完成。** development 80 条已闭合；calibration、冻结和 heldout 尚未完成。
-- **代码质量：当前改动通过定向与组合检查。** 原子检查点避免长批次丢证据，不改变生产路由、工具授权或模型重试策略。
-- **实际运行：development 已通过，calibration 待重跑。** r1 为 39/40；受影响真实复验通过，完整 r2 待运行。
+- **代码质量：当前改动通过定向与组合检查。** 控制焦点只接受锚定完整句法，不改变工具授权、业务解释或模型重试策略；审计仍保存完整原文。
+- **实际运行：development 已通过，calibration 待重跑。** r1 为 37/40、r2 为 38/40；最新受影响真实复验 13/13 和 2/2 均通过，完整 r3 待运行。
 - **源码可构建性：本步骤最终结论待稳定候选。** 当前仅完成 Python 定向/组合；AG05-11 的双仓精确隔离构建尚未开始。
-- **质量与性能：未达结论。** development 没有完整通过，calibration、heldout 和性能矩阵均未运行。
+- **质量与性能：未达最终结论。** development 已通过；calibration 尚未通过，heldout 和性能矩阵均未运行。
 
-分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。品类位置重算只接受只读、首次 set、唯一同值原文，不触碰对象、纠正和交易字段。下一步从空批次运行 calibration r2、评分与候选冻结。旧失败和新结果分别保留，不拼接样本。
+分类连接改动没有缓存用户正文或模型响应，也没有重放失败请求；每次分类仍使用新的规则门控和 MySQL 审计会话。品类位置重算只接受只读、首次 set、唯一同值原文，不触碰对象、纠正和交易字段。任务控制焦点只把原文连续后缀交给分类模型，完整原文继续进入审计和任务会话。下一步从空批次运行 calibration r3、评分与候选冻结。旧失败和新结果分别保留，不拼接样本。

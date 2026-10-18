@@ -19,11 +19,13 @@ class FakeClassifier:
     result: ModelDecision | None = None
     error: Exception | None = None
     calls: int = 0
+    last_query: str | None = None
     failure_reason: str = "exact_rule_miss"
 
     def classify(self, query: str) -> ModelDecision | None:
         """记录一次调用后返回结果或抛出预设异常。"""
         self.calls += 1
+        self.last_query = query
         if self.error:
             raise self.error
         return self.result
@@ -172,4 +174,40 @@ def test_local_failure_reason_is_preserved_for_second_layer(orchestrator_fakes):
 
     assert decision.source == "decision_model"
     assert decision.fallback_reason == "lossy_cleanup"
+
+
+def test_task_control_prefix_only_focuses_model_and_preserves_original_audit(orchestrator_fakes):
+    """本地整句未命中后，任务控制前缀不应遮蔽退款目标；审计仍必须保存完整原句。"""
+    original='保留已经完成的结果，这次只需要帮我查看团购退款处理到哪一步。'
+    orchestrator_fakes.decision_model.result=model_result('refund_after_sale',.91)
+
+    decision=orchestrator_fakes.orchestrator.decide(original)
+
+    assert decision.intent=='refund_after_sale'
+    assert orchestrator_fakes.local.last_query==original
+    assert orchestrator_fakes.decision_model.last_query=='帮我查看团购退款处理到哪一步。'
+    assert orchestrator_fakes.audit.decisions[0][1]==original
+
+
+def test_task_control_focus_is_shared_by_fast_and_heavy_models(orchestrator_fakes):
+    """快模型低置信度进入重型时，两层必须分类同一业务焦点，不能在兜底重新混入控制前缀。"""
+    original='请保留此前完成的事项，现在只要查看我的优惠券。'
+    orchestrator_fakes.decision_model.result=model_result('out_of_scope',.51)
+    orchestrator_fakes.fallback_model.result=model_result('coupon',.9)
+
+    decision=orchestrator_fakes.orchestrator.decide(original)
+
+    assert decision.intent=='coupon'
+    assert orchestrator_fakes.decision_model.last_query=='查看我的优惠券。'
+    assert orchestrator_fakes.fallback_model.last_query=='查看我的优惠券。'
+
+
+@pytest.mark.parametrize('query',['保留已经完成的结果，这次只需要','先保留结果，然后查询退款','查询退款，保留已经完成的结果'])
+def test_incomplete_or_nonleading_control_text_is_not_removed(orchestrator_fakes,query):
+    """缺少业务焦点、非审核结构或位于句尾的控制文字保持原样，避免任意子串裁剪改变意图。"""
+    orchestrator_fakes.decision_model.result=model_result('refund_after_sale',.9)
+
+    orchestrator_fakes.orchestrator.decide(query)
+
+    assert orchestrator_fakes.decision_model.last_query==query
 

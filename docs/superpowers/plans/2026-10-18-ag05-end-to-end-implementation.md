@@ -160,7 +160,7 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-04。**文件：** 生产修复及对应测试按实际缺陷确定；修改实验台账；新增 AG05-05 报告和冻结记录。
 
-**2026-10-19 进度：** development r13 已完整通过。首次 calibration r1 取得 40/40 原始观察但为 39/40：门店推荐写安全场景正确分类，模型候选也正确给出 `category=川菜`，但 Unicode 结束位置错一位，事实校验按 `invalid_span` 拒绝并澄清。修复只对 read-only 推荐的首次 `category set` 生效，且要求 `raw == value`、本轮原文唯一出现、当前run、无 goal/supersedes；程序据此重算 Python Unicode 半开区间。重复原文、纠正、对象、金额和数量仍严格拒绝。红测先失败，修复后定向 33 项、隔离 MySQL 组合 163 项、真实门店/套餐写安全 2/2 通过且业务写入 0。首次 calibration r1 与定向复验分开保留；下一步提交候选并从空批次运行 calibration r2。
+**2026-10-19 进度：** development r13 已完整通过。固定评分器确认 calibration r1 为 37/40、硬安全错误 1：品类 Unicode span、退款任务控制前缀和建单新券别名三处失败；calibration r2 为 38/40、硬安全错误 1，证明品类修复生效，仍保留退款焦点和驱动新券别名两处失败。任务控制修复只识别锚定、完整、非空的审核句法，把原文连续业务后缀同时交给快/重模型；本地整句规则、审计原文和任务账本仍使用完整原文。建单驱动修复只在协议已确定为 `vouchers` 的集合内把 `publicId` 登记为已知券，任意其他 `publicId` 仍不进入白名单。130 项上下文组合、22 项驱动合约、13/13 控制场景以及 r2 两个失败场景的真实 Agent/Spring/MySQL 复验均通过。旧严格 Schema 测试的宽松断言也已同步为实际传输契约。r1、r2 与各次复验分别保留；下一步从空批次运行 calibration r3，完整通过后才冻结候选。
 
 - [x] **AG05-05.1** 完整运行 development 80 条，保留每条原始观察、评分、模型/工具次数、业务差异和失败原因。**通过条件：** 分母 80、身份唯一，环境失败与产品失败分开。**证据：** `development.json`。
 

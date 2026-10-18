@@ -11,6 +11,7 @@ from typing import Any
 
 from intent.models import IntentDecision, ModelDecision
 from intent.policy import DecisionPolicy
+from intent.control_focus import focus_business_request
 from utils.logger_handler import logger
 
 
@@ -99,11 +100,17 @@ class IntentDecisionOrchestrator:
                 from conversation.session import ContextUnavailable
                 raise ContextUnavailable('所需上下文暂不可用，请重新选择对象') from error
 
+        # 第一层始终核对完整原句；只有未命中后，才把锚定任务控制前缀后的连续业务子句
+        # 交给两层模型。审计、任务管理和最终解释仍使用 query，不能把焦点冒充用户原文。
+        model_query=focus_business_request(query)
+        if model_query!=query:
+            logger.info('任务控制前缀已隔离 trace_id=%s focus_length=%s',resolved_trace_id,len(model_query))
+
         # 第二层负责快速细粒度判断；模型异常和非法结果都转成稳定回退原因。
         try:
             logger.info("第二层决策模型开始匹配 trace_id=%s", resolved_trace_id)
-            decision_result = (self._decision_model.classify(query) if context is None
-                               else self._decision_model.classify(query,context=context))
+            decision_result = (self._decision_model.classify(model_query) if context is None
+                               else self._decision_model.classify(model_query,context=context))
             if decision_result is None:
                 raise ValueError("决策模型返回空结果")
             accepted, policy_reason = self._policy.evaluate(decision_result)
@@ -153,8 +160,8 @@ class IntentDecisionOrchestrator:
                 resolved_trace_id,
                 fallback_reason,
             )
-            fallback_result = (self._fallback_model.classify(query) if context is None
-                               else self._fallback_model.classify(query,context=context))
+            fallback_result = (self._fallback_model.classify(model_query) if context is None
+                               else self._fallback_model.classify(model_query,context=context))
             if fallback_result is None:
                 raise ValueError("重型模型返回空结果")
             logger.info(

@@ -420,6 +420,22 @@ def test_tool_result_registers_only_public_resource_identifiers() -> None:
     assert "transport-request" not in backend.resources.values()
 
 
+def test_created_order_registers_voucher_public_id_from_typed_collection() -> None:
+    """建单结果的 vouchers[].publicId 必须登记为券资源，避免真实新券被误报为外部候选。"""
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.resources = {"dealId": "deal-1"}
+
+    backend._register_result_resources(
+        {
+            "orderId": "order-1",
+            "vouchers": [{"publicId": "voucher-created-1", "status": "UNPAID"}],
+        },
+        tool_name="create_group_buy_order",
+    )
+
+    assert backend.resources["observedVoucherId"] == "voucher-created-1"
+
+
 def test_deal_context_setup_uses_real_followup_messages() -> None:
     """限制和纠正前置必须由真实套餐查询建立，预算前置也只能再发正式用户消息。"""
 

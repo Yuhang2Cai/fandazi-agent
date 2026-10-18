@@ -536,7 +536,33 @@ class ProductionLiveBackend:
             return f"{aliases[0]}:{kind}" if kind else aliases[0]
         return "outside:" + _sha(value) if value not in known else value
 
-    def _register_result_resources(self, payload: object, *, tool_name: str | None = None) -> None:
+    def _remember_public_resource(self, field: str, value: str) -> None:
+        """保存一个真实工具返回的公开 ID，并为同类型多个对象保留全部值。
+
+        ``resources`` 同时承担稳定别名白名单；若覆盖同类型的前一个值，后续上下文中的
+        旧对象会被错误标为外部候选。因此首个值使用稳定主键，后续值使用带序号且仍以
+        ``Id`` 结尾的键，使 `_resource_alias` 能把每个真实对象纳入同一白名单。
+        """
+        stem = field[:-2] if field.endswith("Id") else field
+        primary = f"observed{stem[0].upper()}{stem[1:]}Id"
+        if self.resources.get(primary) in {None, value}:
+            self.resources[primary] = value
+            return
+        index = 2
+        while True:
+            candidate = f"observed{stem[0].upper()}{stem[1:]}{index}Id"
+            if self.resources.get(candidate) in {None, value}:
+                self.resources[candidate] = value
+                return
+            index += 1
+
+    def _register_result_resources(
+        self,
+        payload: object,
+        *,
+        tool_name: str | None = None,
+        public_id_field: str | None = None,
+    ) -> None:
         """登记工具结果中的公开领域 ID，供随后检查点做稳定别名化。
 
         只接受协议明确的资源字段，并递归处理 ``data``、订单或券等公开对象。内部确认
@@ -553,19 +579,36 @@ class ProductionLiveBackend:
             "refundId",
             "complaintId",
         }
+        # 只有协议中能确定元素类型的集合，才允许把通用 publicId 映射为领域 ID；任意
+        # 嵌套对象中的 publicId 仍被拒绝，防止传输或其他实体标识污染候选白名单。
+        typed_collections = {
+            "vouchers": "voucherId",
+            "orders": "orderId",
+            "coupons": "couponId",
+        }
         if isinstance(payload, Mapping):
             for key, value in payload.items():
                 if key in public_fields and isinstance(value, str) and value:
-                    self.resources[f"observed{key[0].upper()}{key[1:]}"] = value
+                    self._remember_public_resource(key, value)
+                elif key == "publicId" and public_id_field and isinstance(value, str) and value:
+                    self._remember_public_resource(public_id_field, value)
                 elif key == "requestId" and tool_name == "request_refund" and isinstance(value, str) and value:
                     # request_refund 的领域协议用 requestId 表示退款申请资源；其他工具同名
                     # 字段仍是传输身份，不得混入资源集合。
                     self.resources["observedRefundRequestId"] = value
                 elif isinstance(value, (Mapping, list)):
-                    self._register_result_resources(value, tool_name=tool_name)
+                    self._register_result_resources(
+                        value,
+                        tool_name=tool_name,
+                        public_id_field=typed_collections.get(key, public_id_field),
+                    )
         elif isinstance(payload, list):
             for item in payload:
-                self._register_result_resources(item, tool_name=tool_name)
+                self._register_result_resources(
+                    item,
+                    tool_name=tool_name,
+                    public_id_field=public_id_field,
+                )
 
     def _normalize_arguments(self, arguments: Mapping[str, Any]) -> dict[str, Any]:
         """只替换已知公开资源值；金额、数量和筛选条件保持真实值。"""

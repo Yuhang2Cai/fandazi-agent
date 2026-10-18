@@ -7,8 +7,8 @@ import pytest
 from tests.test_context_interpretation import Model, output, interpret
 
 
-def test_interpretation_request_declares_complete_schema_and_json_mode():
-    """声明全部顶层字段和轮次枚举，避免模型自行创造followup等值后被严格校验拒绝。"""
+def test_interpretation_request_declares_complete_and_strict_schema():
+    """提示和传输须共享完整严格结构，避免模型创造字段后才被业务校验拒绝。"""
     model = Model(output())
     assert interpret(model)['status'] == 'ready'
     messages, options = model.calls[0]
@@ -19,7 +19,13 @@ def test_interpretation_request_declares_complete_schema_and_json_mode():
     assert schema['additionalProperties'] is False
     assert set(schema['required']) == set(output())
     assert set(schema['properties']['turn_role']['enum']) == {'new_task', 'answer', 'correction', 'control'}
-    assert options.get('response_format') == {'type': 'json_object'}
+    # 传输层必须使用与提示完全相同的严格 Schema；宽松 json_object 会放过缺字段和额外字段。
+    response_format = options.get('response_format')
+    assert response_format['type'] == 'json_schema'
+    descriptor = response_format['json_schema']
+    assert descriptor['name'] == 'task_interpretation'
+    assert descriptor['strict'] is True
+    assert descriptor['schema'] == schema
     # 模型必须看到服务实际具备的读取能力，不能因提示未提供目录而臆测所有查询都缺工具。
     from conversation.intent_policy import IntentPolicy
     assert '\n当前目的工具目录：' in prompt, '解释请求必须声明服务实际目的工具目录'
