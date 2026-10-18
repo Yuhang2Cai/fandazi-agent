@@ -2331,3 +2331,10 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 测试内容与控制变量：Agent 与 Phone 均要求 tracked clean；冻结器核对 `ag05-end-to-end-r3` 分母、development 80 条与 calibration 40 条运行器校验均通过，记录双仓 HEAD/index tree、manifest、切分文件、四个运行器摘要。heldout 只从 manifest 登记 SHA256 和数量，不读取或输出场景正文。
 - 数据规模与关键结果：冻结命令退出 0，`candidate-freeze.json` 为 `frozen`；Agent/Phone 均 `tracked_clean=true`，development/calibration 均 `verification=passed`。`heldout-seal.json` 为 `state=unconsumed`、`heldout_count=120`。本进度文档提交后使用同一命令刷新最终 Agent 提交身份，不改变语料、运行结果或 Phone 候选。
 - 结论及对方案影响：AG05-05.4/05.5 通过，AG05-05 完成。AG05-06 必须先核对并原子消费该封条，再一次顺序运行全部 120 条；不能选择样本、重排、拼接或用 calibration 结果替代严格留出结论。
+
+### AG05-E2E-HELDOUT-CONSUMPTION-GATE-R1-20261019：严格留出原子消费门禁
+
+- 实验编号与目的：AG05-E2E-HELDOUT-CONSUMPTION-GATE-R1-20261019。开工验证 `live --freeze` 是否真实约束 heldout 首次运行，防止参数只存在于帮助文本而未进入执行。
+- 测试内容与控制变量：在不读取 heldout 正文、不启动私有服务的条件下，检查 CLI 控制流、候选摘要和封条。红测要求 heldout 子集在读取私有配置前被拒绝，并要求同一消费标记只能排他创建一次。实现同时核对 manifest、heldout 摘要、五个 runner 文件、双仓 HEAD/index tree/tracked clean 和 seal 绑定；消费标记不保存逐例内容。
+- 数据规模与关键结果：两项红测先分别因旧 CLI 先报私有配置缺失、消费函数不存在而失败；实现后定向 2 项通过。CLI artifact、live contract、driver guard、scoring、corpus 组合共 86 项通过，0 失败、0 跳过。
+- 结论及对方案影响：旧 freeze 参数没有提供实际消费保证，属于验收驱动阻塞；修复不改产品、gold、门槛或模型配置。由于 runner 摘要变化，旧 candidate freeze 不得用于 heldout，必须在提交后重新冻结为 `unconsumed`，随后才能首次装载并顺序运行 120 条。

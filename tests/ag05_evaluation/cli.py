@@ -13,7 +13,11 @@ from typing import Mapping, Sequence
 
 from tests.ag05_evaluation.corpus import load_corpus_bundle, validate_bundle
 from tests.ag05_evaluation.adapters import structural_replay
-from tests.ag05_evaluation.artifacts import build_candidate_freeze, score_live_file
+from tests.ag05_evaluation.artifacts import (
+    build_candidate_freeze,
+    consume_heldout_freeze,
+    score_live_file,
+)
 from tests.ag05_evaluation.live import LiveContractViolation, run_live_scenarios, verify_live_run
 
 
@@ -91,6 +95,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps({"status": "passed", "total": report["total"]}, ensure_ascii=False))
         return 0
     if arguments.command == "live":
+        # 严格留出必须完整顺序消费；先拒绝选样或缺冻结，再读取私有配置和 heldout 正文。
+        if arguments.split == "heldout":
+            if arguments.ids_file is not None:
+                raise SystemExit("heldout 禁止 ids-file 子集选择")
+            if arguments.freeze is None:
+                raise SystemExit("heldout 必须提供 candidate freeze")
+            if arguments.output.exists():
+                raise SystemExit("heldout 首次运行输出已存在，禁止覆盖")
+        elif arguments.freeze is not None:
+            raise SystemExit("candidate freeze 只允许用于 heldout")
         # 私有配置只通过环境变量提供路径，命令行和结果文件均不保存口令。
         import os
         from tests.ag05_evaluation.live_backend import ProductionLiveBackend, load_selected_scenarios
@@ -98,6 +112,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         config_value = os.getenv("AG05_E2E_CONFIG")
         if not config_value:
             raise SystemExit("缺少 AG05_E2E_CONFIG 私有配置路径")
+        attempt = f"ag05-live-{arguments.split}-{int(__import__('time').time())}"
+        backend = ProductionLiveBackend(Path(config_value), attempt)
+        consumption: Mapping[str, object] | None = None
+        if arguments.split == "heldout":
+            # 候选、双仓和 seal 全部核对后先排他写消费起点，成功后才允许装载正文。
+            marker_path = arguments.output.parent / "heldout-consumed.json"
+            consumption = consume_heldout_freeze(
+                arguments.manifest,
+                arguments.freeze,
+                backend.environment.root,
+                backend.environment.phone,
+                marker_path,
+            )
         identifiers = None
         if arguments.ids_file:
             identifiers = [
@@ -106,8 +133,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if value.strip()
             ]
         scenarios, corpus_manifest = load_selected_scenarios(arguments.manifest, arguments.split, identifiers)
-        attempt = f"ag05-live-{arguments.split}-{int(__import__('time').time())}"
-        backend = ProductionLiveBackend(Path(config_value), attempt)
         # 语料身份在运行前固定；检查点和最终报告使用同一绑定，不能在异常后另选切分。
         try:
             manifest_value = arguments.manifest.resolve().relative_to(Path.cwd().resolve()).as_posix()
@@ -118,6 +143,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             "version": corpus_manifest["version"],
             "split": arguments.split,
         }
+        if consumption is not None:
+            # 报告只绑定消费摘要，不复制 seal 或 heldout 正文。
+            corpus["consumption"] = {
+                "state": consumption["state"],
+                "candidate_freeze_sha256": consumption["candidate_freeze_sha256"],
+                "heldout_seal_sha256": consumption["heldout_seal_sha256"],
+            }
         latest_checkpoint: dict[str, object] | None = None
 
         def persist_checkpoint(value: Mapping[str, object]) -> None:

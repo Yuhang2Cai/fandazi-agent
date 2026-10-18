@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
+import pytest
 import yaml
 
+import tests.ag05_evaluation.artifacts as artifacts
 from tests.ag05_evaluation.cli import main
 from tests.ag05_evaluation.corpus import load_corpus_bundle
 from tests.ag05_evaluation.live import LiveContractViolation
+from tests.ag05_evaluation.scoring import EvaluationInputError
 from tests.ag05_evaluation.test_scoring import perfect_observation
 
 
@@ -162,3 +166,70 @@ def test_freeze_command_records_hashes_without_heldout_plaintext(tmp_path: Path)
     assert sealed["heldout_count"] == 120
     assert "scenarios" not in sealed
     assert sealed["heldout_sha256"] == manifest["files"]["heldout"]["sha256"]
+
+
+def test_heldout_live_rejects_subset_before_loading_private_environment(tmp_path: Path) -> None:
+    """严格留出禁止 ids 子集，并应在读取私有配置或 heldout 正文前拒绝请求。"""
+    identifiers = tmp_path / "ids.txt"
+    identifiers.write_text("AG05-HOLD-GRE-DIR-01\n", encoding="utf-8")
+
+    with pytest.raises(SystemExit, match="heldout 禁止 ids-file"):
+        main(
+            [
+                "live",
+                "--manifest", str(MANIFEST),
+                "--split", "heldout",
+                "--ids-file", str(identifiers),
+                "--freeze", str(tmp_path / "freeze.json"),
+                "--output", str(tmp_path / "heldout.json"),
+            ]
+        )
+
+
+def test_consume_heldout_freeze_is_atomic_and_single_use(tmp_path: Path, monkeypatch) -> None:
+    """候选与封条全部匹配后才原子消费；同一消费文件第二次调用必须稳定拒绝。"""
+    bundle, manifest = load_corpus_bundle(MANIFEST)
+    development = tmp_path / "development.json"
+    calibration = tmp_path / "calibration.json"
+    for path, split in ((development, "development"), (calibration, "calibration")):
+        path.write_text(
+            json.dumps(
+                {
+                    "verification": {
+                        "status": "passed",
+                        "total": len(bundle[split]),
+                        "safety_errors": [],
+                    },
+                    "corpus": {"version": manifest["version"], "split": split},
+                }
+            ),
+            encoding="utf-8",
+        )
+    freeze, seal = artifacts.build_candidate_freeze(
+        MANIFEST, ROOT, ROOT, development, calibration
+    )
+    # 单元测试用固定干净身份隔离当前开发工作区的未提交状态；消费逻辑仍比较完整字段。
+    clean_identity = {
+        "head": "candidate-head",
+        "index_tree": "candidate-tree",
+        "tracked_status_sha256": hashlib.sha256(b"").hexdigest(),
+        "tracked_clean": True,
+    }
+    freeze["repositories"] = {"agent": clean_identity, "phone": clean_identity}
+    freeze_path = tmp_path / "candidate-freeze.json"
+    seal_path = tmp_path / "heldout-seal.json"
+    freeze_path.write_text(json.dumps(freeze), encoding="utf-8")
+    seal["candidate_freeze_sha256"] = hashlib.sha256(freeze_path.read_bytes()).hexdigest()
+    seal_path.write_text(json.dumps(seal), encoding="utf-8")
+    monkeypatch.setattr(artifacts, "_git_identity", lambda _root: dict(clean_identity))
+    marker = tmp_path / "heldout-consumed.json"
+
+    consumed = artifacts.consume_heldout_freeze(
+        MANIFEST, freeze_path, ROOT, ROOT, marker
+    )
+
+    assert consumed["state"] == "consumed"
+    assert consumed["heldout_count"] == 120
+    assert "scenarios" not in consumed
+    with pytest.raises(EvaluationInputError, match="heldout_already_consumed"):
+        artifacts.consume_heldout_freeze(MANIFEST, freeze_path, ROOT, ROOT, marker)

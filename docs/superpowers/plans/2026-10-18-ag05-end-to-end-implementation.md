@@ -186,6 +186,8 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-05 freeze 与未消费证明。**文件：** 只新增结果和报告；若修复则按影响范围修改并重新冻结。
 
+**2026-10-19 进度：** 开工核查发现旧 `live --freeze` 仅解析参数，没有实际校验候选或写消费起点，故未读取 heldout 正文、未开始 120 条。当前已补充严格门禁：heldout 禁止 `ids-file` 且必须提供 freeze；核对 manifest、heldout 摘要、runner、Agent/Phone 干净 Git 身份和未消费 seal；以 `O_EXCL` 排他创建 `heldout-consumed.json` 后才装载场景。红测 2 项先失败，实现后门禁定向 2 项和语料/评分/驱动组合 86 项通过。下一步提交门禁、重新生成绑定最新运行器的候选和未消费封条，然后一次顺序运行 120 条。
+
 - [ ] **AG05-06.1** 在运行前核对候选和 seal，原子写入 consumed 起点，禁止选择样本或重排结果。**通过条件：** heldout 版本此前未消费；输入恰好 120 条。**证据：** `heldout-consumed.json`。
 
 - [ ] **AG05-06.2** 一次顺序运行完整 heldout 120 条，不因失败删样本、换账号结果或拼接批次。**通过条件：** 120 个唯一 ID 均有终态或明确环境阻塞；原始结果只追加。**证据：** `heldout-first-run.json`、运行日志和业务摘要。

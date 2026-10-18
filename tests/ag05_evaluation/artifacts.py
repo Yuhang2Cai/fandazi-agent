@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 from typing import Any, Mapping
@@ -17,11 +19,23 @@ from tests.ag05_evaluation.scoring import EvaluationInputError, score_run
 
 
 ROOT = Path(__file__).resolve().parents[2]
+RUNNER_PATHS = (
+    "tests/ag05_evaluation/live.py",
+    "tests/ag05_evaluation/live_backend.py",
+    "tests/ag05_evaluation/scoring.py",
+    "tests/ag05_evaluation/artifacts.py",
+    "tests/ag05_evaluation/cli.py",
+)
 
 
 def _sha256(path: Path) -> str:
     """计算证据文件原始字节摘要，不读取或复制文件中的敏感正文。"""
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _runner_hashes() -> dict[str, str]:
+    """返回所有参与留出装载、采集、评分与冻结的受控代码摘要。"""
+    return {relative: _sha256(ROOT / relative) for relative in RUNNER_PATHS}
 
 
 def _metric_payload(metric: RateMetric) -> dict[str, Any]:
@@ -156,15 +170,7 @@ def build_candidate_freeze(
         },
         "files": files,
         "runs": {"development": development, "calibration": calibration},
-        "runner": {
-            relative: _sha256(ROOT / relative)
-            for relative in (
-                "tests/ag05_evaluation/live.py",
-                "tests/ag05_evaluation/live_backend.py",
-                "tests/ag05_evaluation/scoring.py",
-                "tests/ag05_evaluation/cli.py",
-            )
-        },
+        "runner": _runner_hashes(),
     }
     seal = {
         "state": "unconsumed",
@@ -174,3 +180,93 @@ def build_candidate_freeze(
         "manifest_sha256": freeze["manifest_sha256"],
     }
     return freeze, seal
+
+
+def consume_heldout_freeze(
+    manifest_path: Path,
+    freeze_path: Path,
+    agent_root: Path,
+    phone_root: Path,
+    marker_path: Path,
+) -> dict[str, Any]:
+    """核对候选与未消费封条，并以排他文件创建记录 heldout 首次消费起点。
+
+    本函数只读取 manifest、摘要文件和 Git 身份，不装载 heldout 场景正文。排他创建
+    一旦成功即代表该候选已经消费；即使随后服务启动失败，也不能删除标记后冒充新的
+    首次运行。返回值不包含逐例 ID、gold、用户原文或私有服务配置。
+    """
+    if marker_path.exists():
+        raise EvaluationInputError("heldout_already_consumed")
+    if not freeze_path.is_file():
+        raise EvaluationInputError("candidate_freeze_missing")
+    seal_path = freeze_path.with_name("heldout-seal.json")
+    if not seal_path.is_file():
+        raise EvaluationInputError("heldout_seal_missing")
+
+    # manifest 只读取版本、分母和文件摘要；heldout.yaml 在原子消费成功前不会打开。
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    freeze = json.loads(freeze_path.read_text(encoding="utf-8"))
+    seal = json.loads(seal_path.read_text(encoding="utf-8"))
+    if not isinstance(manifest, Mapping) or not isinstance(freeze, Mapping) or not isinstance(seal, Mapping):
+        raise EvaluationInputError("heldout_freeze_structure_invalid")
+    heldout_file = manifest.get("files", {}).get("heldout")
+    heldout_count = manifest.get("counts", {}).get("heldout")
+    if not isinstance(heldout_file, Mapping) or not isinstance(heldout_count, int):
+        raise EvaluationInputError("heldout_manifest_invalid")
+    manifest_sha256 = _sha256(manifest_path)
+    freeze_sha256 = _sha256(freeze_path)
+    if freeze.get("status") != "frozen" or freeze.get("manifest_sha256") != manifest_sha256:
+        raise EvaluationInputError("candidate_freeze_identity_mismatch")
+    if freeze.get("corpus_version") != manifest.get("version"):
+        raise EvaluationInputError("candidate_corpus_version_mismatch")
+    frozen_heldout = freeze.get("files", {}).get("heldout")
+    if not isinstance(frozen_heldout, Mapping) or frozen_heldout.get("sha256") != heldout_file.get("sha256"):
+        raise EvaluationInputError("candidate_heldout_hash_mismatch")
+    if freeze.get("runner") != _runner_hashes():
+        raise EvaluationInputError("candidate_runner_mismatch")
+
+    repositories = freeze.get("repositories")
+    if not isinstance(repositories, Mapping):
+        raise EvaluationInputError("candidate_repositories_missing")
+    for name, root in (("agent", agent_root), ("phone", phone_root)):
+        frozen_identity = repositories.get(name)
+        current_identity = _git_identity(root)
+        if not isinstance(frozen_identity, Mapping) or frozen_identity.get("tracked_clean") is not True:
+            raise EvaluationInputError("candidate_repository_not_clean", name)
+        if dict(frozen_identity) != current_identity:
+            raise EvaluationInputError("candidate_repository_mismatch", name)
+
+    if (
+        seal.get("state") != "unconsumed"
+        or seal.get("candidate_freeze_sha256") != freeze_sha256
+        or seal.get("manifest_sha256") != manifest_sha256
+        or seal.get("corpus_version") != manifest.get("version")
+        or seal.get("heldout_count") != heldout_count
+        or seal.get("heldout_sha256") != heldout_file.get("sha256")
+    ):
+        raise EvaluationInputError("heldout_seal_mismatch")
+
+    consumed = {
+        "state": "consumed",
+        "consumed_at": datetime.now(timezone.utc).isoformat(),
+        "corpus_version": manifest["version"],
+        "heldout_count": heldout_count,
+        "heldout_sha256": heldout_file["sha256"],
+        "manifest_sha256": manifest_sha256,
+        "candidate_freeze_sha256": freeze_sha256,
+        "heldout_seal_sha256": _sha256(seal_path),
+        "agent_head": repositories["agent"]["head"],
+        "phone_head": repositories["phone"]["head"],
+    }
+    marker_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(consumed, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    try:
+        # O_EXCL 是并发消费的最终边界；任何已有文件都拒绝覆盖或重置首次状态。
+        descriptor = os.open(marker_path, os.O_WRONLY | os.O_CREAT | os.O_EXCL)
+    except FileExistsError as error:
+        raise EvaluationInputError("heldout_already_consumed") from error
+    with os.fdopen(descriptor, "w", encoding="utf-8", newline="\n") as stream:
+        stream.write(payload)
+        stream.flush()
+        os.fsync(stream.fileno())
+    return consumed
