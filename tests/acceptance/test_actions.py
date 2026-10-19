@@ -77,6 +77,8 @@ def test_runner_never_uses_shell_and_keeps_metacharacters_literal(tmp_path: Path
     action = replace(
         policy.actions["live.intent13"],
         parameters=MappingProxyType({"module": "tests.safe_echo", "arguments": (text,)}),
+        # 本测试只验证 argv 与 shell 边界，业务产物由分层动作自己的测试覆盖。
+        required_artifacts=(),
     )
     fake = _FakeSubprocess()
 
@@ -149,6 +151,23 @@ def test_secret_values_are_redacted_from_argv_and_log(tmp_path: Path) -> None:
     log = Path(result.stdout_path).read_text(encoding="utf-8")
     assert secret not in log
     assert log == "token=[REDACTED]\n"
+
+
+def test_runner_injects_current_action_evidence_context(tmp_path: Path) -> None:
+    """业务驱动必须收到本动作的证据根、动作编号和候选编号，才能生成可追溯产物。"""
+    actions = _actions()
+    policy = load_policy(POLICY_PATH)
+    action = policy.actions["quality.context"]
+    fake = _FakeSubprocess()
+    context = _context(tmp_path, action, fake)
+
+    actions.run_registered_action(action, context)
+
+    # 这些值由受信执行器生成，任务清单和外部环境不能伪造另一个动作的证据归属。
+    environment = fake.calls[0].env
+    assert environment["ACCEPTANCE_EVIDENCE_ROOT"] == str(context.evidence_root.resolve())
+    assert environment["ACCEPTANCE_ACTION_ID"] == "quality.context"
+    assert environment["ACCEPTANCE_CANDIDATE_ID"] == "candidate-a"
 
 
 def test_missing_required_artifact_turns_zero_exit_into_failure(tmp_path: Path) -> None:

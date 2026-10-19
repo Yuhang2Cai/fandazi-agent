@@ -41,7 +41,8 @@ def test_fallback_parses_fine_grained_json(fallback_template):
     result = RouterFallbackAdapter(llm, fallback_template).classify("申请退款并投诉门店")
     assert result.intent == "composite" and result.confidence == .86
     assert not hasattr(result, "is_composite")
-    assert "composite" in llm.prompts[0]
+    # 生产调用现在按 system/user 角色传输；目录仍必须出现在实际消息集合中。
+    assert "composite" in str(llm.prompts[0])
 
 
 @pytest.mark.parametrize(

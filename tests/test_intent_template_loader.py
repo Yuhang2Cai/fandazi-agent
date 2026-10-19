@@ -14,7 +14,8 @@ def test_project_template_contains_all_intents():
     """当前团购模板保留完整十三类与既有阈值，防止迁移时丢失边界样例。"""
     template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
 
-    assert template.version == "group-buying-intent13-goals-v3"
+    # v4 在重型模型标签目录后增加通用终态复核；十三类名称和原阈值保持不变。
+    assert template.version == "group-buying-intent13-goals-v4"
     assert len(template.intents) == 13
     assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10
@@ -23,6 +24,28 @@ def test_project_template_contains_all_intents():
     assert all(len(item.positive_examples) >= 6 for item in template.intents)
     assert all(len(item.negative_examples) >= 3 for item in template.intents)
     assert all(len(item.boundary_examples) >= 2 for item in template.intents)
+
+
+def test_order_detail_ownership_boundary_is_explicit():
+    """订单关联字段仍归订单详情，防止资源定位和字段读取被拆成两个独立目标。"""
+    template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
+    order = next(item for item in template.intents if item.name == "group_buy_order")
+    coupon = next(item for item in template.intents if item.name == "coupon")
+
+    assert "订单关联的抵扣、用券或支付字段仍属于订单详情" in order.description
+    assert "查看订单已经使用的抵扣信息" in order.positive_examples
+    assert "查询某笔订单已经使用的优惠券" in coupon.negative_examples
+    assert "先定位资源再读取它的关联字段仍是一个详情查询" in template.models["fallback"].boundary_checklist
+
+
+def test_shared_boundary_checklist_reaches_decision_model():
+    """快模型也必须接收同一终态复核，避免高置信度误判在重型层之前被接受。"""
+    template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
+    instructions = template.to_choice_question()["instructions"]
+
+    assert "最终边界复核" in instructions
+    assert "同一种查询或操作作用于多个对象" in instructions
+    assert "可支持目标与独立范围外目标并列" in instructions
 
 
 def test_loader_rejects_missing_intent(tmp_path):

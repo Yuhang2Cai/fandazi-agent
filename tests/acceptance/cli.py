@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -58,6 +59,23 @@ EXIT_PREFLIGHT_BLOCKED = 3
 EXIT_ACTION_FAILED = 4
 EXIT_INCOMPLETE = 5
 
+# 运行身份只允许验收指纹模块认识的非密字段；配置文件不能顺带成为凭证容器。
+_RUNTIME_IDENTITY_FIELDS = frozenset(
+    {
+        "model",
+        "prompt",
+        "thresholds",
+        "database_schema",
+        "dependencies",
+        "build_tools",
+        "apk",
+        "device",
+        "ui_scripts",
+        "performance_conditions",
+    }
+)
+_SENSITIVE_IDENTITY_FRAGMENTS = ("password", "secret", "token", "api_key", "apikey", "credential")
+
 
 @dataclass(frozen=True)
 class CliResult:
@@ -65,6 +83,57 @@ class CliResult:
 
     exit_code: int
     summary: Mapping[str, Any]
+
+
+def _contains_sensitive_identity_key(value: Any) -> bool:
+    """递归检查身份元数据键名，避免把密码、令牌或凭证正文写入证据索引。"""
+    if isinstance(value, Mapping):
+        for key, item in value.items():
+            lowered = str(key).lower()
+            if any(fragment in lowered for fragment in _SENSITIVE_IDENTITY_FRAGMENTS):
+                return True
+            if _contains_sensitive_identity_key(item):
+                return True
+    elif isinstance(value, (list, tuple)):
+        return any(_contains_sensitive_identity_key(item) for item in value)
+    return False
+
+
+def _runtime_adapters_from_environment(
+    environ: Mapping[str, str],
+    adapters: Mapping[str, Any],
+) -> Mapping[str, Any]:
+    """为真实 CLI 从受信 JSON 装载非密运行身份，同时保留测试或调用方显式适配器。
+
+    参数：当前进程环境和调用方适配器。
+    返回：可交给 ``RuntimeContext`` 的新适配器映射。
+    异常：文件缺失、结构非法、未知身份字段或敏感键名时抛出 ``ManifestError``。
+    """
+    merged = dict(adapters)
+    raw_path = environ.get("ACCEPTANCE_IDENTITY_CONFIG", "").strip()
+    if not raw_path or "identity_values" in merged:
+        return MappingProxyType(merged)
+
+    path = Path(raw_path).resolve()
+    try:
+        payload_bytes = path.read_bytes()
+        document = json.loads(payload_bytes.decode("utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ManifestError("运行身份配置不可读或不是 UTF-8 JSON") from exc
+    if not isinstance(document, Mapping) or not document:
+        raise ManifestError("运行身份配置必须是非空对象")
+    unknown = set(map(str, document)) - _RUNTIME_IDENTITY_FIELDS
+    if unknown:
+        raise ManifestError(f"运行身份配置包含未知字段: {','.join(sorted(unknown))}")
+    if _contains_sensitive_identity_key(document):
+        raise ManifestError("运行身份配置包含敏感字段")
+
+    # 先复用正式规范化器验证值类型；证据只保存规范化后的非密元数据和配置摘要。
+    merged["identity_values"] = freeze_component(document)
+    environment_identity = dict(merged.get("environment_identity_values", {}))
+    environment_identity["identity_config_sha256"] = hashlib.sha256(payload_bytes).hexdigest()
+    merged["environment_identity_values"] = MappingProxyType(environment_identity)
+    return MappingProxyType(merged)
 
 
 def _default_policy_path() -> Path:
@@ -766,7 +835,12 @@ def invoke(
     parser = build_parser()
     try:
         args = parser.parse_args(list(argv))
-        context = _load_runtime(args, environ or os.environ, adapters or {})
+        effective_environ = environ or os.environ
+        effective_adapters = _runtime_adapters_from_environment(
+            effective_environ,
+            adapters or {},
+        )
+        context = _load_runtime(args, effective_environ, effective_adapters)
         if args.command == "validate":
             return _command_validate(context)
         if args.command == "select":

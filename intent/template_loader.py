@@ -125,7 +125,18 @@ def _load_models(raw: Any) -> dict[str, ModelPrompt]:
         if not isinstance(value, str) or not value.strip():
             raise ValueError("fallback 的 output_instructions 必须为非空文本")
         output_instructions = value.strip()
+    # 最终复核是业务提示的一部分；旧模板可以省略，现行模板一旦声明就必须是非空文本。
+    boundary_checklist = None
+    if "boundary_checklist" in fallback:
+        value = fallback["boundary_checklist"]
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError("fallback 的 boundary_checklist 必须为非空文本")
+        boundary_checklist = value.strip()
     return {
         "decision": ModelPrompt(instructions=decision["instructions"].strip()),
-        "fallback": ModelPrompt(system_prompt=fallback["system_prompt"].strip(), output_instructions=output_instructions),
+        "fallback": ModelPrompt(
+            system_prompt=fallback["system_prompt"].strip(),
+            boundary_checklist=boundary_checklist,
+            output_instructions=output_instructions,
+        ),
     }

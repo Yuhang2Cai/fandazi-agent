@@ -352,8 +352,9 @@ actions:
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, test_drivers]
     parallel_safe: false
     timeout_seconds: 1800
-    parameters: {module: tests.run_intent13_r2, arguments: []}
-    required_artifacts: []
+    # AG05 驱动从执行器注入的证据根读取固定路径，并运行当前候选 120 条第一批回归。
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, intent13, --mode, execute]}
+    required_artifacts: [artifacts/ag05-09/intent13-execution.json]
   live.context:
     stage: V5
     repository: agent
@@ -365,8 +366,9 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 3600
-    parameters: {module: tests.run_context_online_matrix, arguments: []}
-    required_artifacts: []
+    # context 仅在策略字节身份完全一致时复制首次 120 条结果，并明确登记为限定复用。
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, context, --mode, execute]}
+    required_artifacts: [artifacts/ag05-09/context-execution.json]
   live.task-lifecycle:
     stage: V5
     repository: agent
@@ -378,8 +380,8 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 5400
-    parameters: {module: tests.run_task_lifecycle_online, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, task-lifecycle, --mode, execute]}
+    required_artifacts: [artifacts/ag05-09/task-lifecycle-execution.json]
   live.goal-recovery:
     stage: V5
     repository: agent
@@ -391,8 +393,8 @@ actions:
     identity_inputs: [sources, specifications, plans, contracts, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 5400
-    parameters: {module: tests.run_goal_recovery_online, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, goal-recovery, --mode, execute]}
+    required_artifacts: [artifacts/ag05-09/goal-recovery-execution.json]
   android.assemble:
     stage: V6
     repository: phone
@@ -458,8 +460,8 @@ actions:
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, test_drivers]
     parallel_safe: false
     timeout_seconds: 3600
-    parameters: {module: tests.run_intent13_r2, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, intent13, --mode, verify]}
+    required_artifacts: [artifacts/ag05-09/intent13-quality.json]
   quality.context:
     stage: V7
     repository: agent
@@ -471,8 +473,8 @@ actions:
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 5400
-    parameters: {module: tests.run_context_coreference_evaluation, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, context, --mode, verify]}
+    required_artifacts: [artifacts/ag05-09/context-quality.json]
   quality.task-lifecycle:
     stage: V7
     repository: agent
@@ -484,8 +486,8 @@ actions:
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 7200
-    parameters: {module: tests.run_task_lifecycle_online, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, task-lifecycle, --mode, verify]}
+    required_artifacts: [artifacts/ag05-09/task-lifecycle-quality.json]
   quality.goal-recovery:
     stage: V7
     repository: agent
@@ -497,8 +499,8 @@ actions:
     identity_inputs: [sources, specifications, plans, datasets, model, prompt, thresholds, database_schema, test_drivers]
     parallel_safe: false
     timeout_seconds: 7200
-    parameters: {module: tests.run_goal_recovery_online, arguments: []}
-    required_artifacts: []
+    parameters: {module: tests.ag05_evaluation.layered_quality, arguments: [--layer, goal-recovery, --mode, verify]}
+    required_artifacts: [artifacts/ag05-09/goal-recovery-quality.json]
   performance.context:
     stage: V7
     repository: agent

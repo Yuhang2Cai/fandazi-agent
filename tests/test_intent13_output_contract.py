@@ -42,7 +42,55 @@ def test_configured_contract_reaches_actual_model_input(tmp_path):
     model = CapturedModel('{"intent":"composite","confidence":0.9,"scores":{"composite":0.9,"faq":0.1}}')
     result = RouterFallbackAdapter(model, template).classify("查询两个独立结果")
     assert result.intent == "composite"
-    assert "最终标签必须出现在最高候选位置" in model.prompt
+    assert "最终标签必须出现在最高候选位置" in model.prompt[0]["content"]
+
+
+def test_heavy_prompt_places_terminal_result_checklist_next_to_user_message(tmp_path):
+    """重型分类前必须再次核终态结果，防止长目录稀释单目标与复合目标边界。
+
+    检查表只描述可泛化的判定步骤：前置取证应并入终态目标，同类批量仍是单目标，
+    无可信指代不得补对象，轻量陪伴写作属于闲聊。测试同时锁定检查表位于标签目录之后、
+    用户原文之前，避免后续新增目录时再次把关键边界推离待分类消息。
+    """
+    template = template_with_output(tmp_path, "只输出合法 JSON。")
+    model = CapturedModel('{"intent":"chitchat","confidence":0.9,"scores":{"chitchat":0.9}}')
+
+    RouterFallbackAdapter(model, template).classify("测试合成请求")
+
+    prompt = model.prompt[0]["content"]
+    assert prompt.index("最终边界复核") > prompt.index("可选意图")
+    assert "为终态结果定位、核验或补齐必要对象" in prompt
+    assert "同一种查询或操作作用于多个对象" in prompt
+    assert "缺少可信上下文的指代" in prompt
+    assert "祝福、鼓励、简单创意文字" in prompt
+
+
+def test_output_shape_example_does_not_prime_a_business_label(tmp_path):
+    """格式示意不得把某个真实标签写成高分答案，防止结构说明改变业务分类倾向。"""
+    template = load_intent_template(ROOT / "config/intent_templates.yaml")
+    model = CapturedModel('{"intent":"store_info","confidence":0.9,"scores":{"store_info":0.9}}')
+
+    RouterFallbackAdapter(model, template).classify("查询两个对象的同一种门店信息")
+
+    # 只检查 system 角色中的输出契约；用户原文已在独立 user 角色中传输。
+    output_contract = model.prompt[0]["content"]
+    assert '"intent": "composite"' not in output_contract
+    assert '"intent":"<一个允许入口标签>"' in output_contract
+    assert '"scores":{"<同一个所选标签>"' in output_contract
+
+
+def test_heavy_rules_and_user_query_use_separate_chat_roles(tmp_path):
+    """分类规则必须使用 system 角色，原始用户消息必须单独使用 user 角色。"""
+    template = load_intent_template(ROOT / "config/intent_templates.yaml")
+    model = CapturedModel('{"intent":"group_buy_order","confidence":0.9,"scores":{"group_buy_order":0.9}}')
+
+    RouterFallbackAdapter(model, template).classify("先核验必要对象，再完成同一个最终目标")
+
+    assert isinstance(model.prompt, list)
+    assert [message["role"] for message in model.prompt] == ["system", "user"]
+    assert "最终边界复核" in model.prompt[0]["content"]
+    assert "先核验必要对象" not in model.prompt[0]["content"]
+    assert model.prompt[1]["content"] == "先核验必要对象，再完成同一个最终目标"
 
 
 @pytest.mark.parametrize("value", [None, "", "  ", 7, {"intent": "composite"}])

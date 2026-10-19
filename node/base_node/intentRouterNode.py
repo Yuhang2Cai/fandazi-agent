@@ -181,7 +181,9 @@ def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any
     fallback_model = RouterFallbackAdapter(
         ChatOpenAI(
             model=QWEN_NAME,
-            temperature=0.1,
+            # 十三类入口是离散决策，同一原文必须稳定复现；关闭采样可避免单目标与
+            # composite 在重复批次间漂移。回复和规划模型继续使用各自独立温度。
+            temperature=0,
             openai_api_key=QWEN_KEY,
             openai_api_base=QWEN_URL,
             streaming=False,

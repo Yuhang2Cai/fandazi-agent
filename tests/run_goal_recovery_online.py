@@ -34,6 +34,25 @@ from tests.goal_case_support import GoalOnlineModel, expanded_profiles
 from tests.goal_online_metrics import score_goal_records
 
 
+def holdout_execution_role(*, split: str, role: str, has_freeze: bool) -> bool:
+    """校验留出执行角色，并返回本次是否必须创建首次消费锁。
+
+    已消费留出允许用于稳定候选的诊断回归，但必须显式标记为
+    ``diagnostic_replay``，防止报告把后续复验误写成首次盲测。
+    """
+    if split == "development":
+        if role != "first_use":
+            raise ValueError("开发分区不支持 diagnostic_replay")
+        return False
+    if role == "first_use":
+        if not has_freeze:
+            raise ValueError("首次留出必须先提供冻结文件")
+        return True
+    if role == "diagnostic_replay":
+        return False
+    raise ValueError("未知留出执行角色")
+
+
 def load_split(manifest_path: Path, split: str) -> tuple[dict[str, Any], list[dict]]:
     """核 manifest 版本、文件名、字节摘要和双分区结构，任何变化都早于模型调用失败。"""
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -109,9 +128,12 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     if args.output.exists():
         raise FileExistsError("禁止覆盖既有在线质量结果")
-    if args.split == "holdout":
-        if args.freeze is None:
-            raise ValueError("首次留出必须先提供冻结文件")
+    needs_lock = holdout_execution_role(
+        split=args.split,
+        role=args.holdout_role,
+        has_freeze=args.freeze is not None,
+    )
+    if needs_lock:
         from tests.freeze_goal_recovery import verify_freeze
 
         verify_freeze(args.freeze, args.manifest, config_path)
@@ -185,6 +207,7 @@ async def run(args: argparse.Namespace) -> dict[str, Any]:
     result: dict[str, Any] = {
         "version": manifest["version"],
         "split": args.split,
+        "heldout_role": args.holdout_role,
         "completed": len(observations),
         "total": len(cases),
         "data_sha256": manifest["sha256"][manifest[f"{args.split}File"]],
@@ -210,6 +233,12 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--freeze", type=Path)
     parser.add_argument("--config", type=Path)
+    parser.add_argument(
+        "--holdout-role",
+        choices=("first_use", "diagnostic_replay"),
+        default="first_use",
+        help="首次消费或已消费留出诊断复验；诊断复验不创建首次消费锁。",
+    )
     args = parser.parse_args()
     result = asyncio.run(run(args))
     metrics = result.get("metrics")

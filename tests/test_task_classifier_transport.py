@@ -112,7 +112,8 @@ def test_task_classifier_limits_sdk_wait_and_hidden_retry_without_changing_fallb
     else:
         assert 'timeout' not in observed['decision'] and 'retry' not in observed['decision']
         assert 'timeout' not in observed['heavy'] and 'max_retries' not in observed['heavy']
-    assert observed['heavy']['temperature']==0.1 and observed['heavy']['streaming'] is False
+    # 分类任务采用确定性采样；相同候选不能因生成温度在单目标与 composite 间漂移。
+    assert observed['heavy']['temperature']==0 and observed['heavy']['streaming'] is False
     assert observed['heavy']['http_client'] is heavy_http
 
 

@@ -73,6 +73,8 @@ class ModelPrompt:
 
     instructions: str | None = None
     system_prompt: str | None = None
+    # 最终边界复核位于完整标签目录之后、用户原文之前，避免长目录稀释关键判定顺序。
+    boundary_checklist: str | None = None
     # 第三层输出说明独立于业务定义，便于只修格式的消融；缺省时保留旧模板兼容。
     output_instructions: str | None = None
 
@@ -100,6 +102,11 @@ class IntentTemplate:
         instructions = self.models["decision"].instructions
         if not instructions:
             raise ValueError("decision 模型缺少 instructions")
+        # 快、重模型共享同一份终态复核，避免快模型在高置信度误判后提前结束路由。
+        # 复核只从已校验模板读取，不在适配器或 SDK 装配层维护第二套业务规则。
+        shared_checklist = self.models["fallback"].boundary_checklist
+        if shared_checklist:
+            instructions = f"{instructions}\n\n最终边界复核：\n{shared_checklist}"
         return {
             "type": "choice",
             "instructions": instructions,

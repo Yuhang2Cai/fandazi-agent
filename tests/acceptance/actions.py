@@ -249,6 +249,11 @@ def run_registered_action(action: ActionPolicy, context: RuntimeContext) -> Comm
     environment = os.environ.copy()
     environment.update(context.environ)
     environment["PYTHONUTF8"] = "1"
+    # 业务驱动只能把产物写入当前候选的证据目录；由执行器覆盖这些字段，避免调用方
+    # 借外部环境把结果登记到其他动作或其他候选，后续验收驱动可据此构造稳定路径。
+    environment["ACCEPTANCE_EVIDENCE_ROOT"] = str(context.evidence_root.resolve())
+    environment["ACCEPTANCE_ACTION_ID"] = action.action_id
+    environment["ACCEPTANCE_CANDIDATE_ID"] = context.candidate_id
     secrets = _secret_values(context.environ)
     started_at = _utc_now()
     timed_out = False

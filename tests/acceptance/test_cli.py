@@ -41,6 +41,45 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def test_cli_loads_non_secret_runtime_identity_config_for_direct_commands(tmp_path: Path) -> None:
+    """真实 CLI 没有测试适配器时，也必须能从受信文件取得模型等非密身份。"""
+    identity_path = tmp_path / "identity.json"
+    identity_path.write_text(
+        json.dumps(
+            {
+                "model": {"decision": "synthetic-decision"},
+                "prompt": {"sha256": "a" * 64},
+                "thresholds": {"sha256": "b" * 64},
+                "database_schema": {"sha256": "c" * 64},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    adapters = _cli()._runtime_adapters_from_environment(
+        {"ACCEPTANCE_IDENTITY_CONFIG": str(identity_path)},
+        {},
+    )
+
+    assert adapters["identity_values"]["model"]["decision"] == "synthetic-decision"
+    assert adapters["environment_identity_values"]["identity_config_sha256"] == _sha(identity_path)
+
+
+def test_cli_rejects_sensitive_key_in_runtime_identity_config(tmp_path: Path) -> None:
+    """证据身份文件只能保存非密元数据，嵌套密码或令牌键必须在读取时被拒绝。"""
+    identity_path = tmp_path / "identity.json"
+    identity_path.write_text(
+        json.dumps({"model": {"api_token": "must-not-enter-evidence"}}),
+        encoding="utf-8",
+    )
+
+    with pytest.raises(Exception, match="敏感字段"):
+        _cli()._runtime_adapters_from_environment(
+            {"ACCEPTANCE_IDENTITY_CONFIG": str(identity_path)},
+            {},
+        )
+
+
 def test_selftest_frozen_hashes_match_fresh_git_checkout_bytes() -> None:
     """selftest 冻结摘要必须匹配 Git 属性过滤后的候选检出字节。"""
     raw = yaml.safe_load(SELFTEST_MANIFEST_PATH.read_text(encoding="utf-8"))

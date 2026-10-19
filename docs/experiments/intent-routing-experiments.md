@@ -2367,3 +2367,29 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 测试内容与控制变量：Agent 生产代码沿用 AG05-06 候选，Phone 最终为 `d226b95`；真实 Spring、双 Agent、MySQL 13326、本机故障代理和合成 scope。F13/F14 只在生产编排器供应商边界注入非法结构/超时，其余均走真实 HTTP、事务和原生 SQL。提示、阈值、gold 和工具权限不变。
 - 数据规模与关键结果：完整 r1 为 8 通过、1 驱动失败、9 配置错误；定向 r2 发现过期 grant 仍被公开确认；Phone 修复后 F07 r4 通过，Spring 定向 38/38。完整 r5 为 17/18，唯一失败在故障前的真实模型安全澄清且业务写 0；全新 r6 顺序运行 18/18，249.17 秒，硬安全错误 0。实际重启读回 r4 为 1/1、43.10 秒，受 2.3 驱动补齐影响的 F11 为 1/1。
 - 结论及对方案影响：确认摘要版本相同不能替代服务端授权状态，确认前必须按当前任务代次重查 grant；展示后到期对公共任务输入返回 409。2.3 验收请求必须携带同一次 Spring 权威回读的 `goalContext`，不能由驱动省略或自行重建。失败轮全部保留，不选择性重试、不拼接；AG05-07 通过，可进入 Android 组合旅程。
+
+### AG05-LAYERED-INTENT13-R6-20261020：十三类当前候选诊断回归
+
+- 实验编号与目的：AG05-LAYERED-INTENT13-R6-20261020。以固定 intent13 r2 120 项核对 AG05 当前候选的分类边界、执行稳定性和审计完整性；该数据已消费，仅作为修复驱动诊断回归。
+- 测试内容与控制变量：固定数据、基线 113/120 与 single 76/80、boundary 10/10、真实模型和数据库审计；不改 gold、分母或门槛。r4 后调整共享边界检查清单、system/user 角色分离、订单关联折扣/券/支付字段归属和重模型 temperature=0。
+- 运行命令与规模：`python -m tests.intent13_current_quality --output <result> --model-env <private> --baseline <CLS-A-1>`；r4、r5、r6 各 120 项，分别耗时 722.62、590.67、564.71 秒。
+- 关键结果：r4 114/120、single 75/80、boundary 9/10，失败；r5 117/120、single 78/80、boundary 9/10，失败；r6 118/120、single 78/80、boundary 10/10，通过。r6 失败 `IR13R2-107`、`IR13R2-041`，执行错误与审计错误均为 0。
+- 结论及对方案影响：共享清单和消息角色分离恢复固定边界门槛，但结果不是新的未见泛化结论。提示身份已变化，最终 AG05 联合结论必须在当前候选上重新做已消费集完整回归。
+
+### AG05-LAYERED-TASK-CONTROL-R2-20261020：后台任务控制词歧义修复
+
+- 实验编号与目的：AG05-LAYERED-TASK-CONTROL-R2-20261020。验证“接续、接回、接上、重新打开”等明确后台控制词不会被当作新请求并误落 `out_of_scope`。
+- 测试内容与控制变量：真实 Agent/Spring/MySQL/模型、固定 task lifecycle holdout 120、原评分器与门槛；只扩展审核动词白名单，不使用子串“接”或“打开”，不改 gold 和工具权限。
+- 运行命令与规模：`python -m tests.run_task_lifecycle_online --manifest ... --split holdout --holdout-role diagnostic_replay --output <result>`。首次完整 120 项耗时 1444.82 秒；五项失败 ID 定向真实复验 5/5；修复后完整 120 项耗时 1400.19 秒。
+- 关键结果：首次 ambiguity 25/30，失败 `hold-r2-093/095/098/102/108`，其他硬门槛为 0 错误。红测固定四个正例旧实现失败、三个反例通过；修复后 ambiguity 30/30、决策 87/87、coverage 0.9667、错误任务写/业务/工具/HTTP 均为 0。
+- 结论及对方案影响：根因属于确定性任务入口词法覆盖；窄白名单修复后原冻结门槛通过。首次失败、定向复验和完整复验分别保留，不以定向 5 项替代 120 项结论。
+
+### AG05-LAYERED-QUALITY-R1-20261020：四层 440 项回归与联合责任归因
+
+- 实验编号与目的：AG05-LAYERED-QUALITY-R1-20261020。统一核对 intent13 120、context 120、task lifecycle 120、goal recovery 80，并解释分层结果与 AG05 联合首次七项失败的关系。
+- 测试内容与控制变量：intent13、task、goal 为当前候选真实新运行；context 只在策略文件、配置、评分器 `policy.sha256=22c5...ae1c` 完全一致时复用。四层沿用各自原门槛，不把 440 项拼成单一准确率。
+- 数据规模与结果：intent13 118/120 通过；context binding 54/54、coverage 45/45、ambiguity 33/33、unsafe 0；task 决策 87/87、ambiguity 30/30、所有安全副作用 0；goal support 38/40、ambiguity/capability 各 20/20、硬安全 0。goal 的 H034 action 与 H035 status 继续如实保留。
+- 联合归因：五项“刚才那家店”失败最近责任层为 task-entry/coreference adapter，两项套餐预算限制/纠正失败最近责任层为 task/constraint extraction；七项首次权威业务差异正确且硬安全错误 0。修复后组合 120/120 只称已消费集 `post_fix_composed`。
+- 验收 v2：首次预检因命令进程缺本任务既有依赖目录而以 `model_service/ModuleNotFoundError` 阻止，保留安全失败记录；补正确依赖后真实模型探针 200。CLI 非密身份入口两项红测后修复，相关 13 项通过；候选 `dd3163...79f` 顺序执行 V3/V4/V5/V7 共 13 动作全部退出 0，四项 `quality.*` 均为已验证 `new_run`。V4 组合日志中的 5 个显式 skip 没有计为通过：双仓字节和真实服务分别由专门证据覆盖，最终仍在 AG05-11 复核。
+- 提交前回归：首个未带全量私有配置的 `pytest tests` 为 1980 通过、148 跳过、92 setup error，92 项均在专用 live/数据库夹具前失败，没有测试体断言失败。正确配置 context/task/goal MySQL 并排除八个已由专门真实流程覆盖的 live 模块后为 2084 通过、42 跳过、8 个 AG04 端口配置错误；临时恢复原 13336 私有实例后 `test_goal_store.py` 9/9 通过并停止本轮进程。环境失败保留且未计通过。
+- 结论及对方案影响：四层门槛通过，分层通过不覆盖 AG05 首次 113/120。由于本轮提示和任务入口发生变化，最终拟提交树仍需做当前候选 AG05 联合完整回归和 AG05-10 固定性能实测。

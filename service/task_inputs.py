@@ -36,7 +36,12 @@ def _has_explicit_background_control(query,action):
     进入十三类分类，不能因为目录里恰好只有一个暂停任务就自动恢复旧交易。
     """
     if action not in {'resume','switch'}:return True
-    return any(word in query for word in ('继续','接着','恢复','回到','返回','切换'))
+    # 这里只登记人工审核过的后台控制动词，不使用“接”“打开”等宽泛词根。后者会把
+    # “连接商家网络”或“打开订单详情”误当成恢复授权，反而允许目录影响普通业务查询。
+    reviewed_control_verbs=(
+        '继续','接着','接续','接回','接上','恢复','回到','返回','切换','重新打开',
+    )
+    return any(word in query for word in reviewed_control_verbs)
 
 
 class InputScope(BaseModel):

@@ -7,7 +7,12 @@ import pytest
 from tests.task_test_support import task_case
 from tests.test_task_input_ownership import directory,decision
 from tests.test_context_session import settings
-from service.task_inputs import TaskInputCoordinator,TaskInputRequest,OwnershipModel
+from service.task_inputs import (
+    OwnershipModel,
+    TaskInputCoordinator,
+    TaskInputRequest,
+    _has_explicit_background_control,
+)
 from service.app import create_app
 import jwt
 import time
@@ -190,6 +195,74 @@ def test_resume_without_control_evidence_is_reclassified_as_a_new_request():
     assert result['action']=='insert' and result['intent']=='complaint' and result['purpose']=='query'
     assert result['newRequest']==query and result['targetTaskId'] is None
     assert counts=={'classify':1,'interpret':1,'semantic':1}
+
+
+@pytest.mark.parametrize(
+    "query",
+    (
+        "接续暂停列表中的办理",
+        "把暂停工作接回当前办理",
+        "将保留的事项重新接上",
+        "重新打开暂存区里的流程",
+    ),
+)
+def test_reviewed_background_control_verbs_preserve_ambiguous_clarification(query):
+    """受审核的恢复同义表达必须保留任务归属澄清，不能降成十三类新请求。
+
+    场景来自多个暂停任务下的真实回归：归属层已经判定目标不唯一时，协调器只应检查
+    原文是否明确表达后台控制，不能因为动词词表缺项而绕过安全澄清。
+    """
+    assert _has_explicit_background_control(query, "resume") is True
+
+
+@pytest.mark.parametrize(
+    "query",
+    (
+        "连接商家的无线网络",
+        "打开团购订单详情",
+        "查询我的投诉处理结果",
+    ),
+)
+def test_business_queries_do_not_gain_background_control_evidence(query):
+    """普通连接、打开和查询表达不构成恢复授权，避免扩大后台任务控制权限。"""
+    assert _has_explicit_background_control(query, "resume") is False
+
+
+def test_explicit_resume_wording_keeps_ownership_clarification_without_classifying_new_goal():
+    """归属模型已判多暂停任务歧义时，明确恢复原文不得再进入十三类分类。"""
+    class Store:
+        """只保存一次合成归属回执；该路径不读取任务正文或创建业务 run。"""
+        saved=None
+        def input_decision(self,*args):return self.saved
+        def save_input_decision(self,scope,request_id,fingerprint,result):self.saved=copy.deepcopy(result);return self.saved
+
+    async def semantic(text,tasks):
+        """模拟模型高分选择第一项；解释器应按多候选来源门禁把它收窄为澄清。"""
+        return decision(text,action='resume',target='task-1',version=3)
+
+    def classify(*args,**kwargs):
+        """目标歧义已在归属层闭合，调用十三类分类表示协调器错误降级。"""
+        raise AssertionError('明确后台恢复歧义不得按新业务重新分类')
+
+    engine=SimpleNamespace(
+        classifier=SimpleNamespace(decide=classify),
+        extractor=SimpleNamespace(interpret=None),
+        context_settings=settings(),
+        context_resolver=None,
+    )
+    paused=directory(paused=2,current=False)
+    raw=dict(
+        schemaVersion='2.2',
+        scope={'userId':'synthetic-user','sessionId':'synthetic-session','conversationEpoch':'synthetic-epoch'},
+        requestId='input-explicit-ambiguous-resume',
+        query='接续暂停列表中的办理',
+        directory=paused,
+    )
+
+    result=asyncio.run(TaskInputCoordinator(engine,Store(),semantic).interpret(TaskInputRequest.model_validate(raw)))
+
+    assert result['action']=='clarify' and result['targetTaskId'] is None
+    assert result['reasonCode'] in {'ambiguous_paused_reference','ambiguous_paused_task_reference','ambiguous_resume_target'}
 
 
 def test_clarification_without_control_evidence_does_not_bind_a_paused_task():

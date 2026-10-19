@@ -32,7 +32,7 @@ frozen_inputs:
     - path: docs/superpowers/plans/2026-10-15-ag04-goal-recovery-implementation.md
       sha256: c6952854d631352991affd6f91cb5c06b86b39bba7db72f5dd8dbd74fcb3a975
     - path: docs/superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md
-      sha256: c91be271179bf0d6a07ba8edfeebb79c4c673304565900d9c1cd129639189a07
+      sha256: 809733b6c7e5721a36985d231041bc7c9bd704f79636dc1a266874b5d88c8cc3
   contracts:
     - path: config/contracts/manifest.yaml
       sha256: f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e
@@ -45,9 +45,9 @@ frozen_inputs:
     - path: config/acceptance/ag05-thresholds.yaml
       sha256: 49e03e21a686109ba232b2222a1d57316ab5543f104f45e4add8db202dbfb809
     - path: tests/fixtures/ag05-end-to-end/manifest.yaml
-      sha256: e92fed2098b807d2cf02ba96f35925ffa252fff6d3f6ebdfd5b0d98702360056
+      sha256: c5ca4a89a4779d57abcd319016ad890ec6bf28ada83790387e685f9796bb039f
     - path: tests/fixtures/ag05-end-to-end/smoke-ids.txt
-      sha256: 93bdacf70668aa3353f01f5c5a8ca52845a3d9af569342d2100412e8bfb11c4f
+      sha256: 1756478816e804ac1b4d86e3553bdc8cceb6fa7213f04d51cbf927f46dd1ceda
   datasets:
     # 旧四层回归输入继续保留，AG05 统一语料另行固定，二者不能互相替代。
     - path: tests/fixtures/intent13-r2-heldout.yaml
@@ -63,16 +63,16 @@ frozen_inputs:
       sha256: 2f2dacc59596c46a932b76744e36d02d6376a7186fc8ce8432d6b1907ceb2997
       denominator: 80
     - path: tests/fixtures/ag05-end-to-end/development.yaml
-      sha256: 8528bef782ac282e23293fb98f02aee4bbdcf7731d17fc41a9b859e4b6c98237
+      sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
       denominator: 80
     - path: tests/fixtures/ag05-end-to-end/calibration.yaml
-      sha256: ef98b9de802bcdc5469de47bdc5f65b0e7232445ba759fdc41a53e1f49e3bdfe
+      sha256: d671490a96a6efab1b72b1b92bad77060369905c42bce56f7f0e5be2019d346a
       denominator: 40
     - path: tests/fixtures/ag05-end-to-end/heldout.yaml
-      sha256: c15b1a3db8726e47b059cbc7dfa43c564781ffe05edf5a6e48f2d40e60483b37
+      sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
       denominator: 120
     - path: tests/fixtures/ag05-end-to-end/performance.yaml
-      sha256: 040dbe62aa2e6803d58045001f6fba52bab2a966eb323d4a3a480795c071e327
+      sha256: 9bcd5fd626e983204096e43ccda5a8991fb4e680fefc922b8e8dffe265f70a52
       denominator: 12
 change_categories: []
 mandatory_actions:

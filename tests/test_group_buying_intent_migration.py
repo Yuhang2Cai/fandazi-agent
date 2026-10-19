@@ -139,7 +139,8 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
     assert fast.intent == slow.intent == intent
     assert tuple(INTENT_NAMES) == EXPECTED_INTENTS
     assert get_args(IntentName) == EXPECTED_INTENTS
-    assert template.version == "group-buying-intent13-goals-v3"
+    # v4 只强化重型终态复核及角色隔离，十三类目录和决策模型契约保持一致。
+    assert template.version == "group-buying-intent13-goals-v4"
     assert len(client.calls) == 1
     request = client.calls[0]
     assert request["model"] == "decision-model-preview"
@@ -147,8 +148,10 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
     assert tuple(request["questions"]["intent"]["criteria"]) == EXPECTED_INTENTS
     assert "团购" in request["state"]
     assert request["state"].endswith("未审核的团购测试输入")
-    assert all(f"- {label}:" in heavy.prompts[0] for label in EXPECTED_INTENTS)
-    assert all(f"- {label}:" not in heavy.prompts[0] for label in LEGACY_INTENTS)
+    # 重型请求按 system/user 角色分离后，仍从实际消息集合核对新旧标签目录。
+    rendered_heavy_request = str(heavy.prompts[0])
+    assert all(f"- {label}:" in rendered_heavy_request for label in EXPECTED_INTENTS)
+    assert all(f"- {label}:" not in rendered_heavy_request for label in LEGACY_INTENTS)
 
 
 @pytest.mark.parametrize("intent", LEGACY_INTENTS)
