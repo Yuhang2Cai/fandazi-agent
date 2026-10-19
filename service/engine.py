@@ -793,8 +793,10 @@ class RunEngine:
             source_id=request.context['conversationSource']['sourceMessageId'],
             relevant=state['intent'] not in {'greeting','chitchat','faq','out_of_scope'})
         proposed=session.resolution if session is not None else None
-        if proposed is not None and proposed.get('model_calls')==1 and resolution['status']!='conflict':
+        if (proposed is not None and proposed.get('model_calls')==1 and resolution['status']!='conflict'
+                and resolution.get('reasonCode')!='task_self_owned_collection'):
             # 新限制可能追加工作版本；复用前重新核对身份、来源和排除，不能复活刚被纠正的对象。
+            # “我的订单/优惠券”已由任务适配层确定为本人集合，不能再被候选模型覆盖成上一轮对象澄清。
             catalog={row['entity_key']:row for row in verified_candidates(snapshot)}
             excluded_now={row.get('value') for row in snapshot.constraints if row.get('status')=='active' and row.get('field')=='excluded_entity'}
             valid=all((candidate:=catalog.get(row['entity_key'])) is not None and

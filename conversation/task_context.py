@@ -3,9 +3,17 @@
 依赖原AG02事实投影；不读私有检查点、不复制准备凭证、不修改原账本。允许集合只能
 由TaskStore完整scope绑定提供，客户端或模型的taskId/goal字符串不能扩大召回范围。
 """
+import copy
+import re
+
 from conversation.models import ContextSnapshot
 from conversation.projection import project_facts
 from conversation.tasks import TaskConflict
+
+
+# 本人资源集合属于新查询范围，不指向上一轮候选。该规则只在核心解析没有发现任何
+# 具体指代时标记结果；“我的订单里那个”等已识别回指仍走原候选消歧链路。
+_SELF_OWNED_COLLECTION=re.compile(r'我的(?:团购订单|订单|团购券|优惠券|退款申请|退款|投诉记录|投诉|评价)')
 
 
 def resolve_task_context(query,snapshot,selection=None,**options):
@@ -17,11 +25,15 @@ def resolve_task_context(query,snapshot,selection=None,**options):
     门店时，把它解释为客户端刚刚选择的当前门店。冲突、排除、无 ordinal、过期版本、
     多引用和非门店选择全部保留核心结果，不扩展模型或工具权限。
     """
-    import copy
-    import re
     from conversation.presentation import SelectionRef,select
     from conversation.resolver import resolve,verified_candidates
     result=resolve(query,snapshot,selection,**options)
+    if (selection is None and result.get('status')=='not_needed' and not result.get('mentions')
+            and not result.get('bindings') and _SELF_OWNED_COLLECTION.search(query)):
+        # reasonCode 只供任务执行层拒绝候选模型的错误覆盖；不改变核心 CC08 冻结策略，
+        # 也不推断订单、券、退款或投诉的具体业务意图与工具权限。
+        result=copy.deepcopy(result)
+        result['reasonCode']='task_self_owned_collection'
     if selection is None or result.get('status')=='conflict':return result
     matches=list(re.finditer(r'刚才那家(?:店)?',query))
     # 仅单一完整回指适用；核心检测到其他指代时不得用页面选择覆盖实际歧义。

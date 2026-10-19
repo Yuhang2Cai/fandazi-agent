@@ -59,6 +59,34 @@ def test_task_reference_ambiguity_still_stops_before_business():
     assert pauses==['reference']
 
 
+def test_self_owned_order_collection_does_not_bind_previous_deal_candidate():
+    """“我的订单”是本人集合查询，候选模型不能把它改成上一轮套餐的对象澄清。
+
+    该测试复现 AG05 Android 链路：受理模型返回了候选缺失，但任务确定性解析确认原文
+    没有具体回指。此时必须继续订单列表读取，不能暂停并要求用户选择旧套餐。
+    """
+
+    from conversation.task_context import resolve_task_context
+    from tests.test_coreference_rules import entity,snapshot
+
+    engine,state,request,session,pauses=interpret_case(result())
+    state.update(phase='initial',status='running',slots={'operation':'query'},prepared={})
+    request.query='先查下我的订单'
+    request.context={'conversationSource':{'sourceMessageId':'synthetic-source'}}
+    session.snapshot=snapshot([entity(kind='deal',identifier='deal-a')])
+    session.resolution=dict(status='missing',bindings=[],candidates=[],clarification='请明确引用的对象。',
+        reasonCode='validated_candidate_model',model_calls=1)
+    engine.context_resolver=resolve_task_context
+
+    async def current_snapshot(*_args):
+        """返回包含上一轮套餐的可信公开快照。"""
+        return session.snapshot
+
+    engine._context_snapshot=current_snapshot
+    assert not asyncio.run(engine._handle_context_reference(state,request,None,session=session))
+    assert pauses==[] and state.get('contextClarification') is None
+
+
 def test_pending_revision_is_persisted_and_settled_before_fresh_action(task_case):
     """真实Agent MySQL：撤销HTTP前可读待撤销标记；成功去重后才分配新准备动作键。"""
     from conversation.task_control import TaskRuntime
