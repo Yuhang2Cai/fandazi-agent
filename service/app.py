@@ -75,9 +75,11 @@ def create_app(engine=None, internal_secret=None):
                 # 租约保留在数据库；取消不会推进覆盖边界，下一进程到期后接续。
                 summary_task.cancel();tasks.append(summary_task)
             await asyncio.gather(*tasks, return_exceptions=True)
-            # 模型连接池随服务关闭，避免多次启动或测试生命周期泄漏连接；关闭不发送任何模型/工具请求。
-            transport=getattr(application.state.engine,'task_model_transport',None)
-            if transport is not None:await transport.aclose()
+            # 两类模型连接池都随服务关闭，避免多次启动或测试生命周期泄漏旧代理连接；
+            # 关闭仅释放 HTTP 资源，不发送模型、工具或业务补偿请求。
+            for attribute in ('task_model_transport','shared_model_transport'):
+                transport=getattr(application.state.engine,attribute,None)
+                if transport is not None:await transport.aclose()
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.engine = engine

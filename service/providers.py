@@ -46,6 +46,49 @@ TASK_MODEL_CLIENT_REQUEST_LIMIT = 32
 """单个模型 HTTP 客户端最多承载的请求数；轮换连接池以避开服务端长连接寿命上限。"""
 
 
+class SharedModelTransport:
+    """Planner、抽槽、摘要和记忆抽取共用的 OpenAI 兼容连接资源。
+
+    该传输只接受部署显式设置的 ``MODEL_HTTP_PROXY``，不继承桌面或宿主机通用代理。
+    同步和异步客户端分别交给 ``ChatOpenAI``，服务关闭时由 ``aclose`` 统一释放；类本身
+    不发送、缓存或重试模型请求，因此不会改变调用正文、模型参数和业务授权语义。
+    """
+
+    def __init__(self):
+        """按固定网络边界建立两类连接池；构造阶段不发请求，配置非法由 httpx 抛出。"""
+        import httpx
+
+        proxy = os.getenv("MODEL_HTTP_PROXY") or None
+        # 与历史 OpenAI 客户端的默认等待上限保持一致，只改变代理继承与连接复用方式。
+        common = {
+            "timeout": 600,
+            "trust_env": False,
+            "proxy": proxy,
+            "limits": httpx.Limits(keepalive_expiry=120),
+        }
+        self.http_client = httpx.Client(**common)
+        self.http_async_client = httpx.AsyncClient(**common)
+        self._closed = False
+
+    def model_options(self):
+        """返回 ``ChatOpenAI`` 的显式客户端参数，不暴露代理地址、密钥或请求内容。"""
+        return {
+            "http_client": self.http_client,
+            "http_async_client": self.http_async_client,
+        }
+
+    async def aclose(self):
+        """幂等释放同步和异步连接池；关闭动作不触发模型请求或业务补偿。"""
+        if self._closed:
+            return
+        self._closed = True
+        # 即使同步池关闭异常，也要尝试释放异步池；异常继续交应用生命周期记录。
+        try:
+            self.http_client.close()
+        finally:
+            await self.http_async_client.aclose()
+
+
 class TaskModelTransport:
     """任务归属、指代及2.2类内解释共用有界连接池；应用退出关闭，不保存正文、答案或授权。"""
 
@@ -339,7 +382,17 @@ def build_engine():
     engine = create_engine(service_database_url(DB_URL, DB_USERNAME, DB_PASSWORD), pool_pre_ping=True,
                            pool_recycle=1800, connect_args={"connect_timeout": 3})
     store = MySqlRunStore(engine)
-    model = ChatOpenAI(model=QWEN_NAME, api_key=QWEN_KEY, base_url=QWEN_URL, temperature=0, streaming=False)
+    # 共享执行模型覆盖 Planner、抽槽、摘要和记忆抽取；统一显式客户端后，宿主机
+    # HTTP_PROXY/HTTPS_PROXY 不会把长请求送入未经部署批准的桌面代理。
+    shared_model_transport = SharedModelTransport()
+    model = ChatOpenAI(
+        model=QWEN_NAME,
+        api_key=QWEN_KEY,
+        base_url=QWEN_URL,
+        temperature=0,
+        streaming=False,
+        **shared_model_transport.model_options(),
+    )
     tools = SpringToolClient(os.environ.get("SPRING_BOOT_BASE_URL", "http://127.0.0.1:8080"), os.environ["AGENT_INTERNAL_TOKEN"])
     from pathlib import Path
     from langchain_community.embeddings import DashScopeEmbeddings
@@ -367,6 +420,8 @@ def build_engine():
     active=RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
         conversation_store=conversation_store,context_resolver=resolve_task_context if settings['features']['deterministic_binding'] else None,
         context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
+    # 应用生命周期持有该资源，保证重复启动验收服务不会遗留连接到旧代理或旧端点。
+    active.shared_model_transport=shared_model_transport
     # 新任务与指代通道共享进程连接资源；旧分类SDK、业务HTTP和默认关闭路径不改变。
     if settings['features']['model_binding'] or (task_enabled and injected):
         active.task_model_transport=TaskModelTransport()

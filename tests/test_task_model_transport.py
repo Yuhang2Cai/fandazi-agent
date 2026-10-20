@@ -5,6 +5,44 @@ import pytest
 from service import providers
 
 
+@pytest.mark.parametrize('proxy',[None,'http://127.0.0.1:7897'])
+def test_shared_execution_model_transport_ignores_generic_proxy_and_closes(monkeypatch,proxy):
+    """Planner、抽槽和摘要共用模型只能读取专用代理，并在服务退出时释放两类客户端。
+
+    该回归覆盖 AG05 性能 r14：分类已成功后，DAG Planner 曾继承桌面通用代理并稳定
+    断链。测试只核对连接装配和生命周期，不发送模型请求，也不把合成结果当在线证据。
+    """
+    created=[];closed=[]
+    class SyncClient:
+        """记录同步客户端参数，模拟 OpenAI SDK 持有的同步连接池。"""
+        def __init__(self,**kwargs):created.append(('sync',kwargs))
+        def close(self):closed.append('sync')
+    class AsyncClient:
+        """记录异步客户端参数，模拟 Planner 实际使用的异步连接池。"""
+        def __init__(self,**kwargs):created.append(('async',kwargs))
+        async def aclose(self):closed.append('async')
+    monkeypatch.setattr(httpx,'Client',SyncClient)
+    monkeypatch.setattr(httpx,'AsyncClient',AsyncClient)
+    monkeypatch.setenv('HTTP_PROXY','http://generic-proxy.example.invalid:9000')
+    monkeypatch.setenv('HTTPS_PROXY','http://generic-proxy.example.invalid:9000')
+    if proxy is None:monkeypatch.delenv('MODEL_HTTP_PROXY',raising=False)
+    else:monkeypatch.setenv('MODEL_HTTP_PROXY',proxy)
+
+    assert hasattr(providers,'SharedModelTransport'),'共享执行模型尚未隔离通用代理'
+    transport=providers.SharedModelTransport()
+    options=transport.model_options()
+    assert options=={
+        'http_client':transport.http_client,
+        'http_async_client':transport.http_async_client,
+    }
+    assert [kind for kind,_ in created]==['sync','async']
+    for _,kwargs in created:
+        assert kwargs['trust_env'] is False and kwargs['proxy']==proxy
+        assert kwargs['timeout']==600 and kwargs['limits'].keepalive_expiry==120
+    asyncio.run(transport.aclose());asyncio.run(transport.aclose())
+    assert closed==['sync','async'],'连接池必须幂等关闭且不能泄漏到下一轮验收'
+
+
 @pytest.mark.parametrize('invalid',[True,False])
 def test_task_interpretation_rejection_logs_only_stable_diagnostic_fields(caplog,invalid):
     """非法状态须留下可关联拒绝码，不能泄漏用户原文或模型材料；合法结果不记拒绝。
@@ -176,6 +214,25 @@ def test_app_shutdown_closes_owned_model_transport_once():
     with TestClient(create_app(engine=SimpleNamespace(task_model_transport=Transport()),internal_secret='synthetic-secret')):
         assert closed==[]
     assert closed==[True],'应用退出必须关闭唯一模型传输资源'
+
+
+def test_app_shutdown_closes_task_and_shared_model_transports_once():
+    """应用退出须同时释放任务专用池和共享执行池，避免验收重启后遗留旧代理连接。"""
+    from fastapi.testclient import TestClient
+    from types import SimpleNamespace
+    from service.app import create_app
+    closed=[]
+    class Transport:
+        """按名称记录幂等关闭；测试不建立模型、工具或数据库连接。"""
+        def __init__(self,name):self.name=name
+        async def aclose(self):closed.append(self.name)
+    engine=SimpleNamespace(
+        task_model_transport=Transport('task'),
+        shared_model_transport=Transport('shared'),
+    )
+    with TestClient(create_app(engine=engine,internal_secret='synthetic-secret')):
+        assert closed==[]
+    assert closed==['task','shared'],'两个模型传输都必须随同一应用生命周期关闭一次'
 
 
 @pytest.mark.parametrize('fail_first',[False,True])
