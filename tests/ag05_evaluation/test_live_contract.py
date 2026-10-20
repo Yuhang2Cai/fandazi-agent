@@ -17,6 +17,27 @@ ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_ROOT = ROOT / "tests" / "fixtures" / "ag05-end-to-end"
 
 
+def test_model_proxy_is_inherited_only_from_explicit_model_setting() -> None:
+    """真实验收只能继承模型专用代理，不能把桌面通用 HTTPS 代理强制用于模型。"""
+    # 指定断言先锁定本次缺失的装配边界，避免 AttributeError 被误当成有效红测。
+    assert hasattr(task_online_support, "model_proxy_environment"), (
+        "启动器缺少模型专用代理装配"
+    )
+    resolver = task_online_support.model_proxy_environment
+
+    # 桌面通用代理可能只适用于浏览器；产品模型传输已明确关闭隐式环境代理。
+    assert resolver({"HTTPS_PROXY": "http://127.0.0.1:7897"}) == {
+        "MODEL_HTTP_PROXY": ""
+    }
+    # 只有运维显式配置 MODEL_HTTP_PROXY 时，验收子进程才应使用同一专用代理。
+    assert resolver(
+        {
+            "HTTPS_PROXY": "http://127.0.0.1:7897",
+            "MODEL_HTTP_PROXY": "http://model-proxy.example.invalid:9000",
+        }
+    ) == {"MODEL_HTTP_PROXY": "http://model-proxy.example.invalid:9000"}
+
+
 def test_local_rule_approval_is_exported_only_from_existing_private_file(tmp_path: Path) -> None:
     """审批路径必须指向现存私有文件；缺省配置保持生产影子模式，错误路径立即失败。"""
     approval = tmp_path / "local-rule-approval.json"

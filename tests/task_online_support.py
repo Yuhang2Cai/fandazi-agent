@@ -5,6 +5,7 @@
 """
 from pathlib import Path
 import hashlib,json,os,sys,threading,time,uuid
+from collections.abc import Mapping
 import httpx,jwt,pymysql
 import yaml
 from dotenv import dotenv_values
@@ -54,6 +55,24 @@ def local_rule_approval_environment(config):
     return {'LOCAL_RULE_APPROVAL_PATH':str(resolved)}
 
 
+def model_proxy_environment(environment: Mapping[str, str]) -> dict[str, str]:
+    """只把显式模型代理装配到真实验收子进程。
+
+    参数 ``environment`` 是合并父进程与私有 ``.env`` 后的启动环境。返回值始终包含
+    ``MODEL_HTTP_PROXY``：显式配置时沿用其去除首尾空白后的值，未配置时返回空串。
+    桌面 ``HTTPS_PROXY``/``HTTP_PROXY`` 可能仅适用于浏览器或本地转发器，不能被推断成
+    模型专用代理；产品模型传输也以该显式变量为唯一代理入口。
+    """
+    raw_proxy = environment.get('MODEL_HTTP_PROXY')
+    if raw_proxy is None:
+        # 空串会覆盖调用端可能残留的同名值，同时保持产品“无专用代理即直连”的语义。
+        return {'MODEL_HTTP_PROXY':''}
+    if not isinstance(raw_proxy,str):
+        # subprocess 环境只能接受字符串；提前报错可避免把非法部署误判成模型故障。
+        raise ValueError('MODEL_HTTP_PROXY 必须是字符串')
+    return {'MODEL_HTTP_PROXY':raw_proxy.strip()}
+
+
 class OnlineTaskEnvironment:
     """本轮独占8116/8117及独立Spring库；每个样本新scope，实际业务和任务变化可回查。"""
     def __init__(self,config_path,attempt):
@@ -99,7 +118,8 @@ class OnlineTaskEnvironment:
             'SPRING_BOOT_BASE_URL':self.spring_url,'CONVERSATION_CONTEXT_CONFIG':str(base/'context-config.yaml'),
             'TASK_LIFECYCLE_CONFIG':str(base/'task-config.yaml'),'CONVERSATION_SYNTHETIC_ONLY':'1',
             'CONTEXT_SYNTHETIC_SCOPE_FILE':str(base/'synthetic-scopes.json'),'MEMORY_CHROMA_PATH':str(base/'memory-chroma'),
-            'MODEL_HTTP_PROXY':os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or '',
+            # 验收与产品保持同一代理边界：只有显式模型代理可进入模型传输，通用桌面代理不转换。
+            **model_proxy_environment(common),
             'PYTHONPATH':os.pathsep.join([str(self.root),cfg['python_deps'],cfg['context_python_deps']]),
             'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_BUILD_VERSION':'ag04-gr09-production',
             **local_rule_approval_environment(cfg)}

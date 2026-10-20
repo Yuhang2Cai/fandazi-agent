@@ -8,7 +8,7 @@ import copy,hashlib,json,os,sys,threading,time,uuid
 import httpx,jwt,pymysql
 from dotenv import dotenv_values
 from sqlalchemy import create_engine,URL,MetaData,Table,select,insert
-from tests.task_online_support import OnlineTaskEnvironment
+from tests.task_online_support import OnlineTaskEnvironment,model_proxy_environment
 from tests.task_process_driver import OwnedTaskProcess
 
 
@@ -69,7 +69,9 @@ class TaskPerformanceEnvironment(OnlineTaskEnvironment):
             'SPRING_BOOT_BASE_URL':self.spring_url,'CONVERSATION_CONTEXT_CONFIG':str(base/'context-config.yaml'),
             'TASK_LIFECYCLE_CONFIG':str(base/('task-on.yaml' if self.enabled else 'task-off.yaml')),
             'CONVERSATION_SYNTHETIC_ONLY':'1','CONTEXT_SYNTHETIC_SCOPE_FILE':str(base/'synthetic-scopes.json'),
-            'MEMORY_CHROMA_PATH':str(base/'memory-chroma'),'MODEL_HTTP_PROXY':os.environ.get('HTTPS_PROXY') or '',
+            'MEMORY_CHROMA_PATH':str(base/'memory-chroma'),
+            # 历史性能夹具也遵循生产传输边界，不能把桌面通用代理转换成模型专用代理。
+            **model_proxy_environment(common),
             'PYTHONPATH':os.pathsep.join([str(self.root),cfg['python_deps'],cfg['context_python_deps']]),
             'AGENT_BUILD_VERSION':'ag03-tl10-fixed-performance'}
         agent=OwnedTaskProcess('agent',[sys.executable,'-m','uvicorn','service.app:create_app','--factory','--host','127.0.0.1','--port','8116'],self.root,agent_env,8116,self.rt)
