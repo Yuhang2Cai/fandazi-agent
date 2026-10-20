@@ -15,6 +15,8 @@ from pathlib import Path
 import pytest
 
 from tests.ag05_evaluation import performance
+from tests.ag05_evaluation import live as live_module
+from tests.ag05_evaluation import live_backend as live_backend_module
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -169,6 +171,75 @@ def _sample(
         # 独立旅程判定。下面的破坏性用例会验证缺失或错误值一定阻塞正式评分。
         "journey_verification": {"status": "passed", "failure_codes": []},
     }
+
+
+def test_phase_consumes_stateful_fixture_before_preparing_the_next_sample(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    """并发一时必须逐样本前置并立即消费，防止确认或写许可在全批预置后过期。"""
+    events: list[tuple[str, str]] = []
+
+    class FakeBackend:
+        """只记录性能驱动调用顺序；不启动服务，也不伪造业务成功。"""
+
+        def __init__(self, *_args: object, **_kwargs: object) -> None:
+            self.scenario_id = ""
+
+        def begin_performance_journey(self, _driver: str, projected: dict[str, object]) -> None:
+            """登记前置时刻，供测试证明后一个前置不会抢在当前消费之前发生。"""
+            self.scenario_id = str(projected["scenario_id"])
+            events.append(("prepare", self.scenario_id))
+
+    def execute(
+        planned: performance.PlannedSample,
+        _source: dict[str, object],
+        _backend: FakeBackend,
+    ) -> dict[str, object]:
+        """记录消费顺序，并返回只含样本身份的测试结果。"""
+        events.append(("execute", planned.scenario_id))
+        return {"sample_id": planned.sample_id}
+
+    monkeypatch.setattr(live_backend_module, "ProductionLiveBackend", FakeBackend)
+    monkeypatch.setattr(live_module, "project_live_scenario", lambda source: source)
+    monkeypatch.setattr(performance, "_execute_special_prepared_sample", execute)
+    planned = [
+        performance.PlannedSample("sample-a", "scenario-a", "write_confirmation", "write_confirmation", 1, "sample"),
+        performance.PlannedSample("sample-b", "scenario-b", "write_confirmation", "write_confirmation", 1, "sample"),
+    ]
+    scenarios = {
+        "scenario-a": {"scenario_id": "scenario-a"},
+        "scenario-b": {"scenario_id": "scenario-b"},
+    }
+
+    rows = performance._run_phase(planned, scenarios, object(), tmp_path / "private.json", 1)
+
+    assert [row["sample_id"] for row in rows] == ["sample-a", "sample-b"]
+    assert events == [
+        ("prepare", "scenario-a"),
+        ("execute", "scenario-a"),
+        ("prepare", "scenario-b"),
+        ("execute", "scenario-b"),
+    ]
+
+
+def test_sample_failure_gate_counts_verification_and_journey_failures_without_exceptions() -> None:
+    """权威核对失败即使没有 Python 异常也必须停止当前性能批次。"""
+    verification_failed = _sample("sample-v", "scenario-v", "local_rule", 1, "sample")
+    verification_failed["verification"] = {
+        "status": "failed",
+        "safety_errors": ["business_result_mismatch"],
+    }
+    journey_failed = _sample("sample-j", "scenario-j", "write_confirmation", 1, "sample")
+    journey_failed["journey_verification"] = {
+        "status": "failed",
+        "failure_codes": ["journey_trace_mismatch"],
+    }
+
+    assert hasattr(performance, "_sample_failed"), "性能驱动缺少统一样本失败门禁"
+    assert performance._sample_failed(verification_failed) is True
+    assert performance._sample_failed(journey_failed) is True
+    assert performance._sample_failed(_sample("sample-p", "scenario-p", "local_rule", 1, "sample")) is False
 
 
 def test_manifest_freezes_twelve_distinct_runtime_journey_types() -> None:

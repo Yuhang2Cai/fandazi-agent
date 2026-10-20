@@ -14,7 +14,7 @@
 
 ## 0. 当前检查点与全局约束
 
-2026-10-20：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，两个仓库均从对应提交创建 `codex/ag05-end-to-end`；两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-09 已闭合：AG05-08 的 Android/Figma/真实组合旅程通过；AG05-09 完成 440 项四层质量回归、首次失败修复复验、七项联合责任归因和验收 v2 四项质量动作。当前 Agent 候选基于 `bcb2f54`，Phone 为 `849d35f`；下一步为 AG05-10 固定性能矩阵。
+2026-10-20：用户已明确要求按顺序执行完 AG05。Agent `master` 为 `9fcc395bd775587a6937923ed79e66eb19e6b12a`，Phone `master` 为 `4140603204b16134ff1a62f2653808b07c00f686`，两个仓库均从对应提交创建 `codex/ag05-end-to-end`；两个仓库都没有配置 remote，因此“最新 master”仅指实际核验的本地分支。AG05-00—AG05-09 已闭合：AG05-08 的 Android/Figma/真实组合旅程通过；AG05-09 完成 440 项四层质量回归、首次失败修复复验、七项联合责任归因和验收 v2 四项质量动作。AG05-10 已闭合三组既有固定矩阵和控制/候选冒烟；统一矩阵 r3 暴露性能驱动状态前置与失败计数缺陷，已完成红绿修复和真实状态型 8/8 定向复验，正固定新候选后重跑完整矩阵。
 
 - 严格按 AG05-00 → AG05-11 顺序执行。每步先满足前置，再取得有效证据；任务完成、阻塞、修复复验和提交后及时更新本计划和项目级共享。
 - 规格的完整内容和固定门槛在 AG05-00 后冻结；动态进度只写本计划和独立验收报告。需要改变规格时退出冻结、记录原因并重新审查下游证据。
@@ -39,7 +39,7 @@
 | 新增 | `tests/ag05_evaluation/scoring.py` | 路由、四类事实、任务、目标、工具、业务和回复评分 |
 | 新增 | `tests/ag05_evaluation/adapters.py` | 层 B 分层适配器；不得改变生产输入或生成金标 |
 | 新增 | `tests/ag05_evaluation/live.py` | 层 C 真实服务驱动、关联证据和权威回读 |
-| 新增 | `tests/ag05_evaluation/performance.py` | 统一在线性能矩阵和 master/候选配对比较 |
+| 新增 | `tests/ag05_evaluation/performance.py` | 统一在线性能矩阵和 AG05-09 控制/AG05-10 候选配对比较 |
 | 新增 | `tests/ag05_evaluation/cli.py` | `validate/replay/live/score/performance` 入口 |
 | 新增 | `tests/ag05_evaluation/test_*.py` | Corpus、评分、驱动防错、适配和故障定向测试 |
 | 条件新增 | `D:/project/phone-agent/android-app/maestro/ag05-end-to-end.yaml` | 只组合现有 UI 的 AG05 真实旅程 |
@@ -252,15 +252,23 @@ python -m tests.acceptance.cli validate config/acceptance/tasks/ag05-end-to-end.
 
 **前置：** AG05-09；模型、服务和数据库冒烟通过。**文件：** `performance.py`、`test_performance_contract.py`、性能结果和报告；必要性能修复最小化。
 
-- [ ] **AG05-10.1** 先验证性能驱动能拦截缺样本、错并发、少批次、删除慢样本、不同条件拼接、错误副作用、无效资源读数和固定门槛失败。**通过条件：** 指定错误均失败。**证据：** 红测和驱动绿测。
+**2026-10-20 进度：** 性能驱动首轮 9 项契约和真实 master/candidate 单旅程冒烟通过；正式 r1 在 master/C1/B1 的 12 条预热中出现 3 条固定金标失败，按首次失败不重试停止，36 条正式样本未运行。失败分别为优惠券必需工具缺失、FAQ 外部重模型连接失败后路由降级、复合任务调用金标外工具，原始结果不覆盖、不拼接。诊断评分器另暴露中断时丢弃已完成 cell 的错误/资源事实，指定红测命中后修复，当前 10 项契约通过。既有矩阵复用审计确认 task/context/goal 调用路径均受候选影响；task r6 的 63/63 组和 goal r1 的 36/36 组已完整通过。context r1 在 C1 两批触发阻塞；第一次红绿修复将原子取消 SELECT 从 4 次降到 3 次，r2 的 C1 通过但 C5 两批回退 `+26.77% / +68.38%`。第二次红绿修复把 scope/序号/事件/摘要合并读取，B2/full 均降为 2 次 SELECT/请求；r3 的 C1 三批通过，但 C5 第 1、3 批仍回退 `+17.35% / +27.30%`，按规则在 18 组、1,800 正式样本处停止。读取入口调整还使旧 CAS 验收适配器失效；入口契约红测命中后已改挂 `prepare_append`，真实 MySQL 组合 35/35 通过。 r3 批次顺序复核发现 B2 两次首位、full 两次末位，与两批阻塞方向重合；顺序红测命中后改为三阶循环轮换，每个方案三批内各占一次首/中/末位，13 项驱动契约通过，准备以 `control-http-sse-r5` 写 r4 新输出复验，原门槛和分母不变。 r4 的 C1 三批通过，但 C5 前两批仍回退 `+31.25% / +24.67%`，15 组、1,500 正式样本后停止，确认并非单纯顺序偏差。当前 Spring 出口指定红测把无卡片取消的 JPA 语句从 6 条降到 3 条，4 项原子性/失效/越权/预算测试通过；须先做真实 MySQL 分段诊断，再决定 r5。逐项核对又确认现有 `performance.yaml` 只冻结 12 个 ID，没有证明本地规则、部分失败、只读恢复、写确认和未知写核查等十二类实际轨迹；AG05-10.1/10.3 因此仍在修复，不能用标签或旧分层结果冒充统一矩阵通过。详见 [AG05-10 报告](../../verification/ag05-end-to-end/ag05-10/acceptance.md)。
 
-- [ ] **AG05-10.2** 完成既有 context/task/goal 三组固定矩阵的新运行或严格证据复用。**通过条件：** 1/5/20、10+100、3 批和既有门槛完整；低内存只披露。**证据：** 原始批次和复用理由。
+**2026-10-20 后续进度：** Spring/Agent 继续按真实链路减少冗余读和锁竞争后，context r9 已完整通过 27/27 组、2,700 正式请求和 270 预热请求；C5、C20 各只有一批 full 相对 B2 的 P95 超过 10%，未触发冻结的“两批回退”条件。统一性能清单现已显式冻结十二种 `journey_type`、development 身份、实际驱动和必要原文覆盖，评分器从观察核对真实来源/工具/恢复/确认/未知写/复合轨迹；性能契约 13 项、在线驱动契约 27 项通过。真实十二旅程冒烟 r2 为 10/12，其余十种实际轨迹通过；快模型旅程更换为不命中本地整句规则且在统一上下文下超过固定门槛的原文后，定向 r5 已通过。当前唯一剩余前置是 `ProductionRuleGate` 要求对 `config/local_exact_intents.yaml` 当前 SHA256 `a1a6488398f046dc2ab5660e4aad14b6f1d94f5d72a49b345f692b538503a42b` 取得人类审批；缺审批时问候按设计保留 `router_fallback` 来源，不能冒充 `local_rule`。正式 18-cell 矩阵在取得审批并复验本地规则前不启动，既有 gold、阈值和分母均未修改。
 
-- [ ] **AG05-10.3** 交替运行 master 控制和候选的 AG05 在线矩阵：12 旅程、1/5/20、每批 12 预热 + 36 正式、3 批。**通过条件：** 每个 cell 分母完整，错误/硬安全为 0，不删慢样本。**证据：** `ag05-performance.json`。
+**2026-10-20 控制基线修订：** 用户已批准上述规则摘要，私有审批文件经生产门禁核对通过；本地规则单项冒烟和当前候选十二旅程 r3 均通过。双仓性能候选提交为 Agent `845c416`、Phone/Spring `1dd17b0`。正式 r2 在旧 `master` 控制的首个 C1/B1 完成 12 条预热后为 7 条通过、5 个计数错误并另有一条轨迹失败，36 条正式样本未运行；失败包括旧 master 缺路由来源、缺恢复夹具能力、购买准备仍澄清和复合工具越界，均早于 AG05-09 已验收功能，不能形成十二旅程零错误的性能控制。按规格治理退出冻结，控制纠正为性能优化前的 AG05-09 候选：Agent `4e4e61c`、Phone/Spring `849d35f`，共同本地 ref `ag05-performance-control`。gold、阈值、样本分母和候选不变；先用该控制完成十二旅程冒烟，再从新输出重跑正式矩阵，旧 master r1/r2 保留。
+
+**2026-10-20 正式 r3 与驱动修复：** 修订控制冒烟 12/12 后，r3 从新输出运行。control/C1/B1 的 12 条预热和 36 条正式样本全部执行，但正式样本中的写确认与未知写各 3 条权威核对失败；旧驱动仅统计 `error_type`，因此错误摘要错误显示为 0。candidate/C1/B1 还出现一条真实 `RemoteProtocolError`，意图已正确识别为 `store_info`，远端上下文模型断连后安全停止且未调用工具。原 r3 不覆盖、不拼接。两项指定红测证明驱动先预置全批状态再测量、且权威失败不触发中断；修复为每个并发工位前置后立即测量，并统一检查异常、业务验证、旅程证据及副作用。性能契约 16/16 通过；真实状态型定向批次 2 条预热、6 条正式全部通过，确认写入、未知写原键回读和唯一执行均符合。下一步提交新候选，并从完整矩阵第一个 cell 使用新输出重跑。
+
+- [x] **AG05-10.1** 先验证性能驱动能拦截缺样本、错并发、少批次、删除慢样本、不同条件拼接、错误副作用、无效资源读数和固定门槛失败。**通过条件：** 指定错误均失败。**证据：** 性能契约 13 项、在线驱动契约 27 项，十二旅程实际轨迹门禁。
+
+- [x] **AG05-10.2** 完成既有 context/task/goal 三组固定矩阵的新运行或严格证据复用。**结果：** task r6 63/63、goal r1 36/36、context r9 27/27 组均按 1/5/20、10+100、3 批完整通过；低内存只披露，旧失败与修复链完整保留。**通过条件：** 1/5/20、10+100、3 批和既有门槛完整；低内存只披露。**证据：** 原始批次、摘要与 AG05-10 报告。
+
+- [ ] **AG05-10.3** 交替运行 AG05-09 冻结控制和 AG05-10 候选的在线矩阵：12 旅程、1/5/20、每批 12 预热 + 36 正式、3 批。**当前进度：** 控制/候选十二旅程冒烟均为 12/12；正式 r3 暴露状态前置与失败漏计，原失败保留，驱动已红绿修复并完成状态型真实 8/8 定向复验，待新候选提交后从第一个 cell 重跑。**通过条件：** 每个 cell 分母完整，错误/硬安全为 0，不删慢样本。**证据：** `ag05-performance.json`。
 
 - [ ] **AG05-10.4** 按第 10 节判定首内容、终态和相对回退，报告调用数、usage、RSS、CPU 和副作用。**通过条件：** 绝对及相对门槛全部通过；外部阻塞单列。**证据：** `performance-score.json`。
 
-- [ ] **AG05-10.5** 运行 `python -m pytest tests/ag05_evaluation/test_performance_contract.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-10/pytest` 和 `python -m tests.ag05_evaluation.cli performance --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --control-ref master --candidate-ref HEAD --output .runtime/acceptance/ag05-end-to-end/ag05-10/ag05-performance.json`，修复后只重跑受影响矩阵。**通过条件：** 性能结论有效。**证据：** AG05-10 报告、实验台账和提交。
+- [ ] **AG05-10.5** 运行 `python -m pytest tests/ag05_evaluation/test_performance_contract.py -q -ra --basetemp .runtime/acceptance/ag05-end-to-end/ag05-10/pytest` 和 `python -m tests.ag05_evaluation.cli performance --manifest tests/fixtures/ag05-end-to-end/manifest.yaml --control-ref ag05-performance-control --candidate-ref HEAD --output .runtime/acceptance/ag05-end-to-end/ag05-10/ag05-performance.json`，修复后只重跑受影响矩阵。**通过条件：** 性能结论有效。**证据：** AG05-10 报告、实验台账和提交。
 
 **提交：** `git commit -m "test: 完成 AG05 固定性能验收"`
 

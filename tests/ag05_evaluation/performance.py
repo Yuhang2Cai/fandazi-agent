@@ -1351,6 +1351,37 @@ def _failed_preparation_sample(planned: PlannedSample, error: Exception) -> dict
     }
 
 
+def _sample_failed(sample: Mapping[str, Any]) -> bool:
+    """统一判断原始性能样本是否失败，不能只依赖是否抛出 Python 异常。
+
+    真实 HTTP 可以正常返回，但权威业务回读、工具唯一执行或旅程轨迹仍可能不符合
+    冻结标准。三类证据任一缺失或失败都应阻止后续昂贵 cell，避免把 409、安全核对
+    失败等结果误记为零错误。
+    """
+    if sample.get("error_type"):
+        return True
+    verification = sample.get("verification")
+    if (
+        not isinstance(verification, Mapping)
+        or verification.get("status") != "passed"
+        or verification.get("safety_errors") != []
+    ):
+        return True
+    journey = sample.get("journey_verification")
+    if (
+        not isinstance(journey, Mapping)
+        or journey.get("status") != "passed"
+        or journey.get("failure_codes") != []
+    ):
+        return True
+    side_effects = sample.get("side_effects")
+    return (
+        not isinstance(side_effects, Mapping)
+        or side_effects.get("authority_verified") is not True
+        or side_effects.get("unexpected") != []
+    )
+
+
 def _run_phase(
     planned_rows: Sequence[PlannedSample],
     scenarios: Mapping[str, Mapping[str, Any]],
@@ -1358,14 +1389,17 @@ def _run_phase(
     config_path: Path,
     concurrency: int,
 ) -> list[dict[str, Any]]:
-    """并发准备独立 scope，再以同一并发上限运行旅程；排队时间不混入单样本耗时。"""
+    """在每个并发工位内依次完成前置与测量，排队和前置时间不混入样本耗时。
+
+    确认摘要、任务 fence 和写许可都具有时效或状态约束。若先为全批样本建立前置、
+    再统一执行，后面的真实测量会消费已经等待数分钟的状态。每个工位因此必须在自己
+    的前置成功后立即测量；不同工位仍按冻结并发数并行，且每个样本仍使用独立账号。
+    """
     from tests.ag05_evaluation.live import project_live_scenario
     from tests.ag05_evaluation.live_backend import ProductionLiveBackend
 
-    prepared: list[tuple[PlannedSample, Mapping[str, Any], Any] | dict[str, Any]] = []
-
-    def prepare(planned: PlannedSample) -> tuple[PlannedSample, Mapping[str, Any], Any] | dict[str, Any]:
-        """为一个样本建立独立后端状态；共享服务，不共享账号、任务或基线。"""
+    def run_one(planned: PlannedSample) -> dict[str, Any]:
+        """建立一个独立 scope 后立即消费；任何前置或测量失败都只记录一次。"""
         source = scenarios[planned.scenario_id]
         backend = ProductionLiveBackend(
             config_path,
@@ -1374,24 +1408,15 @@ def _run_phase(
         )
         try:
             backend.begin_performance_journey(planned.driver, project_live_scenario(source))
-            return planned, source, backend
         except Exception as error:  # noqa: BLE001 - 前置失败形成固定样本，不做隐式重试。
             return _failed_preparation_sample(planned, error)
-
-    with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="ag05-prepare") as executor:
-        prepared = list(executor.map(prepare, planned_rows))
-
-    def execute(value: tuple[PlannedSample, Mapping[str, Any], Any] | dict[str, Any]) -> dict[str, Any]:
-        """执行已准备样本；前置失败记录直接返回且不会补做第二次。"""
-        if isinstance(value, dict):
-            return value
-        planned, source, backend = value
+        # 两个执行器都在内部开始计时，因此本函数中的权威前置和线程排队仍不计入性能。
         if planned.driver == "live_scenario":
             return _execute_prepared_sample(planned, source, backend)
         return _execute_special_prepared_sample(planned, source, backend)
 
-    with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="ag05-measure") as executor:
-        return list(executor.map(execute, prepared))
+    with ThreadPoolExecutor(max_workers=concurrency, thread_name_prefix="ag05-sample") as executor:
+        return list(executor.map(run_one, planned_rows))
 
 
 def _load_performance_scenarios(manifest_path: Path, specification: PerformanceSpecification) -> dict[str, Mapping[str, Any]]:
@@ -1487,7 +1512,7 @@ def run_online_performance(
                 variant.config_path,
                 planned.concurrency,
             )
-            if not any(row.get("error_type") for row in warmups):
+            if not any(_sample_failed(row) for row in warmups):
                 samples = _run_phase(
                     planned.samples,
                     scenarios,
@@ -1529,7 +1554,7 @@ def run_online_performance(
                     "batch": planned.batch,
                     "warmups": len(warmups),
                     "samples": len(samples),
-                    "errors": sum(bool(row.get("error_type")) for row in [*warmups, *samples]),
+                    "errors": sum(_sample_failed(row) for row in [*warmups, *samples]),
                     "minimum_available_bytes": min(
                         (row["available_bytes"] for row in resources), default=None
                     ),
@@ -1554,7 +1579,7 @@ def run_online_performance(
             interrupted is not None
             or len(warmups) != 12
             or len(samples) != 36
-            or any(row.get("error_type") for row in [*warmups, *samples])
+            or any(_sample_failed(row) for row in [*warmups, *samples])
         ):
             # 没有抛出外层异常、但样本验证失败时也写稳定中断类型，避免最终报告只有
             # “分母不足”而无法区分真实样本失败和进程被外部终止。
