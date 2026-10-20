@@ -59,11 +59,56 @@ class ConversationStore:
         self.metadata=metadata
         metadata.create_all(engine)
 
-    def append_events(self,scope,events,expected_version,*,connection=None):
+    def _read_append_material(self,connection,scope,source_id=None):
+        """一次读取追加所需的 scope、原事件和摘要段，并可计算指定来源的下个序号。
+
+        返回值只在当前活动事务内有效；调用方随后仍须执行带版本条件的 UPDATE，不能把本次
+        一致性读取当成写锁或授权。把三类记录放进 UNION ALL，避免正常控制轮分别读取同一
+        scope 的版本、来源序号和历史材料。
+        """
+        statement=union_all(
+            select(self.events.c.source_id,self.events.c.event_seq,self.events.c.fingerprint,
+                self.events.c.event.label('payload'),literal('event').label('record_kind'),
+                literal(None).label('scope_version'),literal(None).label('scope_active'))
+                .where(self.events.c.scope_key==scope.key),
+            select(literal(None),literal(None),literal(None),self.summary_segments.c.segment,
+                literal('summary'),literal(None),literal(None))
+                .where(self.summary_segments.c.scope_key==scope.key),
+            select(literal(None),literal(None),literal(None),literal(None),literal('scope'),
+                self.scopes.c.version,self.scopes.c.active)
+                .where(self.scopes.c.scope_key==scope.key))
+        current=None;existing=[];segments=[];highest=0
+        for row in connection.execute(statement).mappings():
+            if row['record_kind']=='scope':
+                current=dict(version=row['scope_version'],active=bool(row['scope_active']))
+            elif row['record_kind']=='event':
+                existing.append(dict(source_id=row['source_id'],event_seq=row['event_seq'],
+                    fingerprint=row['fingerprint'],event=row['payload']))
+                if source_id is not None and row['source_id']==source_id:highest=max(highest,row['event_seq'])
+            else:
+                segments.append(row['payload'])
+        return dict(scope_key=scope.key,source_id=source_id,scope=current,existing=tuple(existing),
+            segments=tuple(segments),next_seq=highest+1,_connection=connection)
+
+    def prepare_append(self,scope,source_id,*,connection):
+        """在调用方事务内冻结一次追加材料，供同连接构造事件后直接执行条件 CAS。
+
+        参数 ``connection`` 必须属于当前账本且已开启事务；``source_id`` 只用于计算派生事件
+        序号。返回对象不得跨事务或跨 scope 复用，``append_events`` 会再次校验这些边界。
+        """
+        if connection is None or connection.engine is not self.engine or not connection.in_transaction():
+            raise ValueError('追加准备需要同引擎的活动事务')
+        scope=ConversationScope.model_validate(scope)
+        if not isinstance(source_id,str) or not source_id or len(source_id)>100:
+            raise ValueError('追加来源身份无效')
+        return self._read_append_material(connection,scope,source_id)
+
+    def append_events(self,scope,events,expected_version,*,connection=None,preparation=None):
         """原子追加并CAS；可复用同引擎的调用方事务，让控制状态与公开事实一起提交或回滚。
 
         connection为空时本模块管理事务；提供连接时必须已有事务且来自同一引擎，
-        调用方负责最终提交，不允许借此跨库写入或自动提交半份状态。冲突不追加事件。
+        调用方负责最终提交，不允许借此跨库写入或自动提交半份状态。``preparation`` 只能来自
+        同一连接的 ``prepare_append``，用于省去重复读取；冲突不追加事件。
         """
         if connection is not None and (connection.engine is not self.engine or not connection.in_transaction()):
             raise ValueError('会话追加需要同引擎的活动事务')
@@ -81,46 +126,63 @@ class ConversationStore:
             unique[key]=event
         # 共用连接仅用于本地事务闭合，不在持锁期间执行模型或外部工具。
         with (self.engine.begin() if connection is None else nullcontext(connection)) as connection:
-            # 零版本可能是首次并发输入，保留原子初始化再加行锁，避免缺行间隙锁后同时插入。
-            # 非零版本应已有scope；不再执行无意义INSERT空更新，也不能重建已删除的旧epoch。
+            # 零版本可能是首次并发输入，保留原子初始化；非零版本不能重建已删除的旧epoch。
             if expected_version==0:self._ensure_scope(connection,scope)
-            current=connection.execute(select(self.scopes).where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
-            if current is None:return AppendResult(status='conflict',version=0,reason='scope_missing')
-            version=current["version"]
-            if not current["active"]:
-                return AppendResult(status="conflict",version=version,reason="epoch_inactive")
-            # 同一事务视图下用一次往返读取全部原始事件和不可变摘要段；不是复用旧快照中的摘要缓存。
-            # UNION ALL避免事件×摘要的笛卡尔重复，保留两种JSON正文，后续仍逐段重算来源哈希。
-            records=connection.execute(union_all(
-                select(self.events.c.source_id,self.events.c.event_seq,self.events.c.fingerprint,
-                    self.events.c.event.label('payload'),literal('event').label('record_kind'))
-                    .where(self.events.c.scope_key==scope.key),
-                select(literal(None),literal(None),literal(None),self.summary_segments.c.segment,literal('summary'))
-                    .where(self.summary_segments.c.scope_key==scope.key))).mappings()
-            existing=[];segments=[]
-            for row in records:
-                # 两种记录均来自当前scope；只保留重放与幂等校验实际需要的列，不改变原始事件字段。
-                if row['record_kind']=='event':
-                    existing.append(dict(source_id=row['source_id'],event_seq=row['event_seq'],
-                        fingerprint=row['fingerprint'],event=row['payload']))
-                else:segments.append(row['payload'])
+            if preparation is None:
+                material=self._read_append_material(connection,scope)
+            else:
+                # 准备材料携带连接对象只用于进程内身份校验，绝不会写入日志、数据库或公开结果。
+                valid=(isinstance(preparation,dict) and preparation.get('_connection') is connection
+                    and preparation.get('scope_key')==scope.key
+                    and all(event.source_id==preparation.get('source_id') for event in events))
+                if not valid:raise ValueError('追加准备不属于当前事务、scope或来源')
+                material=preparation
+            current=material['scope']
+            if current is None and expected_version!=0:
+                return AppendResult(status='conflict',version=0,reason='scope_missing')
+            if current is not None and not current['active']:
+                return AppendResult(status='conflict',version=current['version'],reason='epoch_inactive')
+            version=0 if current is None else current['version']
+            existing=list(material['existing']);segments=list(material['segments'])
             known={(row["source_id"],row["event_seq"]):row for row in existing}
             new=[]
             for key,event in unique.items():
                 prior=known.get(key)
                 if prior is not None and prior["fingerprint"]!=event.fingerprint:
-                    return AppendResult(status="conflict",version=version,reason="source_body_conflict")
+                    # 正文冲突是异常分支；锁读 scope 只为返回权威版本并保持失活优先级，不影响正常追加往返数。
+                    current=connection.execute(select(self.scopes.c.version,self.scopes.c.active)
+                        .where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
+                    if current is None:return AppendResult(status='conflict',version=0,reason='scope_missing')
+                    if not current['active']:
+                        return AppendResult(status='conflict',version=current['version'],reason='epoch_inactive')
+                    return AppendResult(status="conflict",version=current['version'],reason="source_body_conflict")
                 if prior is None:
                     new.append(event)
             if not new:
-                return AppendResult(status="duplicate",version=version)
+                # 幂等返回仍复核 scope 存在且有效；与旧实现一样，重复正文不受调用方旧版本影响。
+                current=connection.execute(select(self.scopes.c.version,self.scopes.c.active)
+                    .where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
+                if current is None:return AppendResult(status='conflict',version=0,reason='scope_missing')
+                if not current['active']:
+                    return AppendResult(status='conflict',version=current['version'],reason='epoch_inactive')
+                return AppendResult(status="duplicate",version=current['version'])
             if version!=expected_version:
-                return AppendResult(status="conflict",version=version,reason="stale_version")
-            # 会话行锁和版本条件同时存在，防止未来调用方误以为进程内任务锁已覆盖并发。
+                return AppendResult(status='conflict',version=version,reason='stale_version')
+            # 单条条件 UPDATE 原子核对 active/version、推进版本并取得行锁；事件和快照仍在同一事务提交。
             changed=connection.execute(update(self.scopes).where(self.scopes.c.scope_key==scope.key,
-                self.scopes.c.version==expected_version).values(version=version+1,updated_at=utc_naive()))
+                self.scopes.c.version==expected_version,self.scopes.c.active.is_(True))
+                .values(version=expected_version+1,updated_at=utc_naive()))
             if changed.rowcount!=1:
+                # 失败路径使用锁定读取得提交后的权威状态；不凭 UPDATE 行数猜测失活、缺失或竞争。
+                current=connection.execute(select(self.scopes.c.version,self.scopes.c.active)
+                    .where(self.scopes.c.scope_key==scope.key).with_for_update()).mappings().one_or_none()
+                if current is None:return AppendResult(status='conflict',version=0,reason='scope_missing')
+                if not current['active']:
+                    return AppendResult(status='conflict',version=current['version'],reason='epoch_inactive')
+                if current['version']!=expected_version:
+                    return AppendResult(status='conflict',version=current['version'],reason='stale_version')
                 raise RuntimeError("会话 CAS 原子更新失败")
+            version=expected_version
             connection.execute(insert(self.events),[dict(scope_key=scope.key,source_id=event.source_id,event_seq=event.event_seq,
                 turn_seq=event.turn_seq,accepted_version=version+1,fingerprint=event.fingerprint,event=event.model_dump(mode="json")) for event in new])
             # 投影只依赖可信输入顺序；晚到的旧轮事实不能覆盖较新纠正。

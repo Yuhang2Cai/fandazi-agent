@@ -49,7 +49,7 @@ files:
     sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
   performance:
     path: tests/fixtures/ag05-end-to-end/performance.yaml
-    sha256: 9bcd5fd626e983204096e43ccda5a8991fb4e680fefc922b8e8dffe265f70a52
+    sha256: 7d4ea14d6c780e9f20f7ac26a07c61fd9910952d47ee2e7e818b129044e62ec4
   smoke_ids:
     path: tests/fixtures/ag05-end-to-end/smoke-ids.txt
     sha256: 1756478816e804ac1b4d86e3553bdc8cceb6fa7213f04d51cbf927f46dd1ceda

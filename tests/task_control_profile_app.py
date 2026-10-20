@@ -4,7 +4,7 @@
 共同能力前缀必须真实请求建立后克隆，目录控制明确不代表在途业务停机负载。
 """
 from pathlib import Path
-import copy,hashlib,json,os,sys,time,uuid
+import copy,hashlib,json,os,sys,threading,time,uuid
 import httpx,jwt,pymysql
 from dotenv import dotenv_values
 from sqlalchemy import create_engine,URL,MetaData,Table,select,insert
@@ -21,6 +21,9 @@ class TaskPerformanceEnvironment(OnlineTaskEnvironment):
         assert type(enabled) is bool
         self.enabled=enabled;self.rt=self.config_path.parent/attempt;self.rt.mkdir(exist_ok=False)
         self.processes=[];self.scopes=[];self.root=Path(self.config['root']);self.phone=Path(self.config['phone'])
+        # 本类为固定性能端口和专用数据库覆写了父类构造函数，因此需同步建立父类 seed
+        # 依赖的白名单锁；否则并发前置会在首个合成 scope 写入前直接退出。
+        self._scope_file_lock=threading.Lock()
         self.client=httpx.Client(timeout=180,trust_env=False)
         self.spring_url='http://127.0.0.1:8117';self.agent_url='http://127.0.0.1:8116'
 

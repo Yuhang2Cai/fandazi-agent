@@ -1,17 +1,49 @@
-version: ag05-end-to-end-r3
-scenario_ids:
-- AG05-DEV-GRE-DIR-01
-- AG05-DEV-CHA-COR-02
-- AG05-DEV-SREC-CON-03
-- AG05-DEV-DREC-FIX-04
-- AG05-DEV-SINF-AMB-05
-- AG05-DEV-REV-CTL-06
-- AG05-DEV-COU-DIR-01
-- AG05-DEV-REF-COR-02
-- AG05-DEV-COM-CON-03
-- AG05-DEV-FAQ-FIX-04
-- AG05-DEV-OOS-AMB-05
-- AG05-DEV-MIX-CTL-06
+version: ag05-end-to-end-r4
+# 十二条记录分别绑定一个 development 场景身份和一种实际生产轨迹。driver 只选择验收
+# 驱动，不向生产请求传入意图、工具或通过条件；每个正式样本仍须由运行后证据证明轨迹。
+journeys:
+- journey_type: local_rule
+  scenario_id: AG05-DEV-GRE-DIR-01
+  driver: live_scenario
+  # 该原文是已审核本地整句，必须从 intent_decision_audit 观察到 local_rule。
+  input_override: 你好
+- journey_type: decision_model
+  scenario_id: AG05-DEV-COU-DIR-01
+  driver: route_probe
+  # 该表达不在本地整句表，带统一上下文预算的快模型实测置信度 0.95；探针只验证
+  # 真实路由、scope 与副作用，
+  # 不把源场景另一个查询原文的业务金标套到这条输入上。
+  input_override: 我想看看自己领取的优惠券。
+- journey_type: heavy_model_fallback
+  scenario_id: AG05-DEV-SREC-CON-03
+  driver: live_scenario
+- journey_type: coreference
+  scenario_id: AG05-DEV-DREC-COR-02
+  driver: live_scenario
+- journey_type: clarification
+  scenario_id: AG05-DEV-SINF-AMB-05
+  driver: live_scenario
+- journey_type: task_switch
+  scenario_id: AG05-DEV-REV-CTL-06
+  driver: live_scenario
+- journey_type: partial_failure
+  scenario_id: AG05-DEV-MIX-CTL-06
+  driver: live_scenario
+- journey_type: readonly_recovery
+  scenario_id: AG05-DEV-ORD-DIR-01
+  driver: readonly_recovery
+- journey_type: write_preparation
+  scenario_id: AG05-DEV-ORD-COR-02
+  driver: write_preparation
+- journey_type: write_confirmation
+  scenario_id: AG05-DEV-ORD-FIX-04
+  driver: write_confirmation
+- journey_type: unknown_write_verification
+  scenario_id: AG05-DEV-REF-DIR-01
+  driver: unknown_write_verification
+- journey_type: composite
+  scenario_id: AG05-DEV-MIX-DIR-01
+  driver: live_scenario
 matrix:
   concurrency:
   - 1

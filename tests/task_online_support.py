@@ -4,7 +4,7 @@
 所有密钥只从忽略配置读取，日志不输出环境或JWT；本模块不调用或评分任何未见留出。
 """
 from pathlib import Path
-import hashlib,json,os,sys,time,uuid
+import hashlib,json,os,sys,threading,time,uuid
 import httpx,jwt,pymysql
 import yaml
 from dotenv import dotenv_values
@@ -26,6 +26,34 @@ def partition_executions(rows):
     return domain,internal
 
 
+def local_rule_approval_environment(config):
+    """把私有配置中的人工审批文件转换为生产规则门禁环境。
+
+    参数 ``config`` 是忽略目录中的验收私有配置。未设置
+    ``local_rule_approval_path`` 时返回空字典，让生产本地规则保持影子模式；设置后必须是
+    已存在的绝对普通文件。返回值只包含文件路径，不读取、复制或写入审批正文。
+
+    路径类型非法时抛出 ``ValueError``，文件不存在或不是普通文件时抛出
+    ``FileNotFoundError``，使错误部署在启动真实 Agent 前停止。
+    """
+    raw_path=config.get('local_rule_approval_path')
+    if raw_path is None:
+        # 缺省配置表示没有人工批准；启动器不能根据测试目标自行签发或猜测批准。
+        return {}
+    if not isinstance(raw_path,str) or not raw_path.strip():
+        raise ValueError('本地规则审批路径必须是非空绝对路径')
+    approval_path=Path(raw_path)
+    if not approval_path.is_absolute():
+        raise ValueError('本地规则审批路径必须是非空绝对路径')
+    try:
+        resolved=approval_path.resolve(strict=True)
+    except FileNotFoundError as exc:
+        raise FileNotFoundError('本地规则审批文件不存在') from exc
+    if not resolved.is_file():
+        raise FileNotFoundError('本地规则审批文件不存在')
+    return {'LOCAL_RULE_APPROVAL_PATH':str(resolved)}
+
+
 class OnlineTaskEnvironment:
     """本轮独占8116/8117及独立Spring库；每个样本新scope，实际业务和任务变化可回查。"""
     def __init__(self,config_path,attempt):
@@ -34,6 +62,9 @@ class OnlineTaskEnvironment:
         # 真实链路必须模拟与 Android 相同的客户端能力声明；配置关闭时保持 AG03 原始请求字节。
         self.goal_recovery_enabled=bool(self.config.get('goal_recovery_enabled',False))
         self.rt=self.config_path.parent/attempt;self.rt.mkdir(exist_ok=False);self.processes=[];self.scopes=[]
+        # AG05 性能矩阵会让同一真实服务并发准备多个独立合成 scope。白名单文件仍是
+        # 单一权威集合，因此必须在同一环境实例内串行执行读改写，避免两个线程互相覆盖。
+        self._scope_file_lock=threading.Lock()
         self.root=Path(self.config['root']);self.phone=Path(self.config['phone']);self.client=httpx.Client(timeout=180,trust_env=False)
         assert self.config['database']['port']==13326 and self.config['spring_database']=='fandazi_ag03_tl09_r1'
         self.spring_url='http://127.0.0.1:8117';self.agent_url='http://127.0.0.1:8116'
@@ -53,6 +84,8 @@ class OnlineTaskEnvironment:
         common={**os.environ,**model,'DB_USERNAME':db['user'],'DB_PASSWORD':db['password'],'AGENT_INTERNAL_TOKEN':cfg['internal'],
             'JWT_SECRET':cfg['jwt'],'PYTHONUTF8':'1','JAVA_TOOL_OPTIONS':'-Dfile.encoding=UTF-8',
             'NO_PROXY':'127.0.0.1,localhost','no_proxy':'127.0.0.1,localhost'}
+        # 审批必须来自本轮私有配置，不能静默继承父进程里与当前规则摘要无关的旧路径。
+        common.pop('LOCAL_RULE_APPROVAL_PATH',None)
         cp=os.pathsep.join([str(self.phone/'backend/target/classes'),str(self.phone/'backend/target/test-classes'),(base/'spring-test-classpath.txt').read_text().strip()])
         spring_env={**common,'DB_URL':'jdbc:mysql://127.0.0.1:13326/'+cfg['spring_database']+'?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC',
             'SERVER_PORT':'8117','SERVER_ADDRESS':'127.0.0.1','SPRING_DATASOURCE_DRIVER_CLASS_NAME':'com.mysql.cj.jdbc.Driver',
@@ -68,7 +101,8 @@ class OnlineTaskEnvironment:
             'CONTEXT_SYNTHETIC_SCOPE_FILE':str(base/'synthetic-scopes.json'),'MEMORY_CHROMA_PATH':str(base/'memory-chroma'),
             'MODEL_HTTP_PROXY':os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or '',
             'PYTHONPATH':os.pathsep.join([str(self.root),cfg['python_deps'],cfg['context_python_deps']]),
-            'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_BUILD_VERSION':'ag04-gr09-production'}
+            'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_BUILD_VERSION':'ag04-gr09-production',
+            **local_rule_approval_environment(cfg)}
         if self.goal_recovery_enabled:
             # 产品配置默认关闭；验收只翻转 enabled，其余冻结预算从当前候选配置复制，防止私有文件漂移。
             from goals.settings import load_goal_settings
@@ -90,9 +124,12 @@ class OnlineTaskEnvironment:
     def seed(self,setup):
         """登记实际创建的合成scope；更新白名单是测试部署权限，不从用户消息新增权限。"""
         case=self.bridge('seed',setup=setup);scope=ConversationScope(user_id=case['userId'],session_id=case['sessionId'],epoch=case['conversationEpoch'])
-        self.scopes.append(scope.key);path=self.config_path.parent/'synthetic-scopes.json';value=json.loads(path.read_text(encoding='utf-8'))
-        value['scope_keys']=sorted(set(value['scope_keys'])|{scope.key});temporary=path.with_suffix('.tmp')
-        temporary.write_text(json.dumps(value),encoding='utf-8');os.replace(temporary,path)
+        # scopes 列表和白名单文件一起受锁保护；后续模型合成守卫读取到的集合至少包含
+        # 已返回给调用方的当前 scope，不会因并发准备丢失另一条合法验收身份。
+        with self._scope_file_lock:
+            self.scopes.append(scope.key);path=self.config_path.parent/'synthetic-scopes.json';value=json.loads(path.read_text(encoding='utf-8'))
+            value['scope_keys']=sorted(set(value['scope_keys'])|{scope.key});temporary=path.with_suffix('.tmp')
+            temporary.write_text(json.dumps(value),encoding='utf-8');os.replace(temporary,path)
         return case
 
     def sql(self,query,args=(),*,agent=False):

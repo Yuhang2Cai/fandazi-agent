@@ -2,7 +2,8 @@
 
 公开HTTP和SSE均由真实Spring/Agent处理，只有测量前克隆合成等待点以避免990次
 无关在线模型预置。clone不携带prepared/grant/写入，数据库限定本任务13316。
-固定每档10预热、100样本、三批，首内容无观测保持None，不能用HTTP完成补造。
+固定每档10预热、100样本、三批；三方案按三阶轮换平衡冷启动位置。首内容无观测
+保持None，不能用HTTP完成补造。
 """
 import argparse,asyncio,copy,hashlib,json,os,subprocess,sys,time,uuid
 from pathlib import Path
@@ -29,6 +30,19 @@ def quantile(values,fraction):
     return ordered[max(0,math.ceil(len(ordered)*fraction)-1)] if ordered else None
 
 
+def balanced_variant_order(variants,batch):
+    """按批次循环左移方案，使三批内每个方案恰好各占一次首位、中位和末位。
+
+    参数 ``variants`` 是冻结方案顺序，``batch`` 是从零开始的批次号；返回独立列表，调用方
+    后续修改不会污染原配置。方案重复会破坏位置平衡并伪造成对比较，因此在启动服务前拒绝。
+    """
+    ordered=list(variants)
+    if not ordered or len(set(ordered))!=len(ordered):raise ValueError('性能方案为空或存在重复，不能生成平衡顺序')
+    if isinstance(batch,bool) or not isinstance(batch,int) or batch<0:raise ValueError('性能批次号必须是非负整数')
+    offset=batch%len(ordered)
+    return ordered[offset:]+ordered[:offset]
+
+
 def databases():
     """只允许本任务本地双库；读取忽略目录私有配置，不把连接串输出到结果。"""
     native=dotenv_values(os.environ['CONTEXT_TEST_MYSQL_ENV']);private=dotenv_values(os.environ['CONTEXT_LIVE_PRIVATE_ENV'])
@@ -39,6 +53,16 @@ def databases():
     assert all(engine.url.host=='127.0.0.1' and engine.url.port==13316 for engine in engines)
     assert [engine.url.database for engine in engines]==['dianping_intent','fandazi_context_cc10']
     return engines
+
+
+def mysql_runtime_controls(engine):
+    """从专用 MySQL 读取实际全局控制条件，禁止在结果中把预期值硬编码成实测值。"""
+    with engine.connect() as connection:
+        maximum=int(connection.execute(text("SELECT @@GLOBAL.max_connections")).scalar_one())
+        flush=int(connection.execute(text("SELECT @@GLOBAL.innodb_flush_log_at_trx_commit")).scalar_one())
+        binary_log=int(connection.execute(text("SELECT @@GLOBAL.sync_binlog")).scalar_one())
+    return dict(mysql_max_connections=maximum,
+        mysql_durability=dict(innodb_flush_log_at_trx_commit=flush,sync_binlog=binary_log))
 
 
 def prepare(variant,count,agent,business):
@@ -137,10 +161,14 @@ async def run(args):
     """每档固定预热/采样及三批，交替方案顺序降低固定顺序偏差；每批结束立即写证据。"""
     agent,business=databases();output=Path(args.output);assert not output.exists(),'结果必须写新文件，不能覆盖首次失败'
     variants=args.variants.split(',');assert set(variants)<=set(VARIANTS)
+    database_controls=mysql_runtime_controls(agent)
+    # 本矩阵冻结 160 个连接和双一持久性；实际服务不一致时必须在启动样本前失败，不能写假控制条件。
+    assert database_controls==dict(mysql_max_connections=160,
+        mysql_durability=dict(innodb_flush_log_at_trx_commit=1,sync_binlog=1)),f'MySQL实际控制条件不符合冻结值：{database_controls}'
     controls=dict(concurrency=[1,5,20],warmup=10,samples=100,batches=3,query='取消',prefix='购买套餐',
-        models=0,scope='真实公开网关、无授权等待购买停点；不代表长历史或模型路径',metric_version='control-http-sse-r4',
-        hikari_maximum_pool_size=32,hikari_minimum_idle=4,jvm_heap='128m/512m',mysql_max_connections=160,
-        mysql_durability={'innodb_flush_log_at_trx_commit':1,'sync_binlog':1})
+        models=0,scope='真实公开网关、无授权等待购买停点；不代表长历史或模型路径',metric_version='control-http-sse-r5',
+        variant_order='三阶循环轮换；每个方案三批内各占一次首位、中位和末位',
+        hikari_maximum_pool_size=32,hikari_minimum_idle=4,jvm_heap='128m/512m',**database_controls)
     def lifecycle(action,name):
         """可选外部生命周期用于低内存环境；三个方案统一每组冷启动后固定十次预热。
 
@@ -159,7 +187,8 @@ async def run(args):
         async with httpx.AsyncClient(trust_env=False,timeout=60,limits=httpx.Limits(max_connections=100,max_keepalive_connections=100)) as client:
             for concurrency in (1,5,20):
                 for batch in range(3):
-                    for name in (variants if batch%2==0 else list(reversed(variants))):
+                    # 三阶循环轮换平衡逐组冷启动的时间位置；不改变任一方案的预热、样本或门槛。
+                    for name in balanced_variant_order(variants,batch):
                         lifecycle('start',name)
                         data=prepared[name];base='http://127.0.0.1:'+str(VARIANTS[name][0]);semaphore=asyncio.Semaphore(concurrency)
                         async def one(fixture):

@@ -88,18 +88,20 @@ class RunEngine:
         lock=self.context_locks.setdefault(key,asyncio.Lock())
         async with lock:return await self._append_context_batch(state,items,checkpoint=checkpoint)
 
-    def _append_context_checkpoint(self,scope,events,version,checkpoint,*,connection=None):
+    def _append_context_checkpoint(self,scope,events,version,checkpoint,*,connection=None,preparation=None):
         """同一MySQL事务追加控制事实并保存私有状态；私有保存异常使公开事件整体回滚。
 
         仅复用已确认相同引擎的两仓储，不执行外部调用。CAS冲突不更新检查点，
-        由上层重新读取版本有限重试；成功返回原追加结果供来源定位。
+        由上层重新读取版本有限重试；``preparation`` 只允许与当前连接一起复用本轮读取材料，
+        成功返回原追加结果供来源定位。
         """
         if self.store.engine is not self.conversation_store.engine:raise ValueError('控制事务不能跨引擎')
         if connection is None:
+            if preparation is not None:raise ValueError('追加准备不能跨事务复用')
             with self.store.engine.begin() as active:
                 return self._append_context_checkpoint(scope,events,version,checkpoint,connection=active)
         # 连接合法性由两仓储分别复核；提供者负责提交，不能在保存公开事实后提前提交私有状态。
-        result=self.conversation_store.append_events(scope,events,version,connection=connection)
+        result=self.conversation_store.append_events(scope,events,version,connection=connection,preparation=preparation)
         if result.status in {'accepted','duplicate'}:self.store.save(checkpoint,connection=connection)
         return result
 
@@ -129,10 +131,11 @@ class RunEngine:
         """工作线程内有限重试，返回已提交引用或拒绝原因；不修改调用方状态、不执行外部HTTP。"""
         from conversation.models import ConversationEvent
         for _ in range(3):
-            # 每次竞争重试都使用新的事务快照；位置SELECT不加写锁，真正追加仍加锁并CAS。
-            # 共用连接只减少借用/预检查，不能复用发生冲突前的REPEATABLE READ视图。
+            # 每次竞争重试都使用新的事务快照；一次准备同时取得版本、来源序号、事件和摘要，
+            # 随后的条件 UPDATE 才取得写锁并执行 CAS。准备与追加必须共用连接，不能跨事务复用旧视图。
             with self.conversation_store.engine.begin() as connection:
-                version,next_seq=self.conversation_store.load_append_position(scope,source['sourceMessageId'],connection=connection)
+                preparation=self.conversation_store.prepare_append(scope,source['sourceMessageId'],connection=connection)
+                current=preparation['scope'];version=0 if current is None else current['version'];next_seq=preparation['next_seq']
                 events=[]
                 for kind,body in items:
                     # 原文始终使用序号0；派生事实连续分配并建立同批来源引用。
@@ -147,8 +150,11 @@ class RunEngine:
                     events.append(ConversationEvent(source_id=source['sourceMessageId'],turn_seq=source['turnSequence'],event_seq=seq,
                         run_id=run_id,trace_id=trace_id,kind=kind,body=public_body))
                 # 只有确定性控制可共用私有检查点；普通事实只保存公开事件，提交完成才返回引用。
-                result=(self.conversation_store.append_events(scope,tuple(events),version,connection=connection) if checkpoint is None else
-                    self._append_context_checkpoint(scope,tuple(events),version,checkpoint,connection=connection))
+                if checkpoint is None:
+                    result=self.conversation_store.append_events(scope,tuple(events),version,connection=connection,preparation=preparation)
+                else:
+                    result=self._append_context_checkpoint(scope,tuple(events),version,checkpoint,connection=connection,
+                        preparation=preparation)
             if result.status in {'accepted','duplicate'}:return source['sourceMessageId']+':'+str(events[-1].event_seq),''
             collision=(all(kind!='user' for kind,_ in items) and result.reason=='source_body_conflict' and result.version>version)
             if result.reason!='stale_version' and not collision:break

@@ -78,6 +78,11 @@ def _build_parser() -> argparse.ArgumentParser:
     freeze.add_argument("--calibration", required=True, type=Path, help="calibration 原始报告")
     freeze.add_argument("--output", required=True, type=Path, help="候选冻结 JSON")
     freeze.add_argument("--heldout-seal", required=True, type=Path, help="留出未消费封条 JSON")
+    performance = commands.add_parser("performance", help="运行 master/candidate 固定在线性能矩阵")
+    performance.add_argument("--manifest", required=True, type=Path, help="统一语料 manifest 路径")
+    performance.add_argument("--control-ref", required=True, help="Agent 与 Phone 仓库中的控制 ref")
+    performance.add_argument("--candidate-ref", required=True, help="Agent 与 Phone 仓库中的候选 ref")
+    performance.add_argument("--output", required=True, type=Path, help="不可覆盖的原始性能 JSON")
     return parser
 
 
@@ -302,6 +307,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         print(json.dumps({"status": "frozen", "heldout_state": "unconsumed"}, ensure_ascii=False))
         return 0
+    if arguments.command == "performance":
+        # 性能模块延迟导入；普通语料校验不会加载 psutil、构建隔离源码或读取私有配置。
+        from tests.ag05_evaluation.performance import run_online_performance
+
+        report = run_online_performance(
+            arguments.manifest,
+            arguments.control_ref,
+            arguments.candidate_ref,
+            arguments.output,
+        )
+        score = report["score"]
+        print(
+            json.dumps(
+                {
+                    "status": score["status"],
+                    "complete": score["complete"],
+                    "failure_codes": score["failure_codes"],
+                },
+                ensure_ascii=False,
+                sort_keys=True,
+            )
+        )
+        return 0 if score["passed"] else 2
     raise AssertionError(f"未处理的 AG05 子命令：{arguments.command}")
 
 

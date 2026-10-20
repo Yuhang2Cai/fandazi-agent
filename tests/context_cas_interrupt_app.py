@@ -19,7 +19,7 @@ def create_app():
     from service.providers import build_engine
     from service.app import create_app as production_app
     engine=build_engine();store=engine.conversation_store
-    original_batch=engine._append_context_batch;original_position=store.load_append_position;original_append=store.append_events
+    original_batch=engine._append_context_batch;original_prepare=store.prepare_append;original_append=store.append_events
     async def batch(state,items,*,checkpoint=None):
         """仅无写入在途的原子取消批次暴露真实来源；其他业务路径完全透传。"""
         body=next((body for kind,body in items if kind=='user'),None)
@@ -27,15 +27,18 @@ def create_app():
             if checkpoint is not None and body=={'text':'取消'} else None)
         try:return await original_batch(state,items,checkpoint=checkpoint)
         finally:_current.reset(token)
-    def position(scope,source_id,**kwargs):
-        """实际SELECT完成后仅暂停一次；返回原读版本，不能替换为程序虚构的冲突结果。"""
-        # 新生产入口可共用活动事务；适配器原样传递，不替换连接、版本或隔离级别。
-        result=original_position(scope,source_id,**kwargs);current=_current.get()
+    def prepare(scope,source_id,**kwargs):
+        """实际合并读取完成后仅暂停一次；返回原准备材料，不伪造版本、正文或冲突结果。"""
+        # 生产入口在活动事务中一次读取版本、来源序号和历史材料；适配器原样传递连接，
+        # 并在条件CAS前制造另一进程的真实提交，确保重试覆盖当前代码路径。
+        result=original_prepare(scope,source_id,**kwargs);current=_current.get()
         instruction=json.loads(paths['control'].read_text(encoding='utf-8')) if paths['control'].exists() else {}
         if current and instruction.get('armed') and instruction.get('scope_key')==scope.key:
             instruction['armed']=False;paths['control'].write_text(json.dumps(instruction),encoding='utf-8')
             source=current['source']
-            marker=dict(scope=scope.model_dump(),version=result[0],source_id=source_id,
+            scope_state=result.get('scope')
+            version=0 if scope_state is None else scope_state['version']
+            marker=dict(scope=scope.model_dump(),version=version,source_id=source_id,
                 event=dict(source_id=source_id,turn_seq=source['turnSequence'],event_seq=0,run_id=current['run'],trace_id=current['trace'],kind='user',body=current['body']))
             paths['marker'].write_text(json.dumps(marker,ensure_ascii=False,indent=2),encoding='utf-8')
             started=time.monotonic()
@@ -50,5 +53,5 @@ def create_app():
             with paths['audit'].open('a',encoding='utf-8') as output:
                 output.write(json.dumps(dict(expected_version=expected_version,status=result.status,version=result.version,reason=result.reason))+'\n')
         return result
-    engine._append_context_batch=batch;store.load_append_position=position;store.append_events=append
+    engine._append_context_batch=batch;store.prepare_append=prepare;store.append_events=append
     return production_app(engine=engine)

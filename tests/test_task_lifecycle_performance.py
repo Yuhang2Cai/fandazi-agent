@@ -1,5 +1,6 @@
 """TL10性能证据组件：防止漏采样、混合分位数及错误被当作有效性能通过。"""
 import copy
+import json
 from tests import run_task_lifecycle_performance as runner
 
 
@@ -8,6 +9,18 @@ def required(name):
     value=getattr(runner,name,None)
     assert callable(value),'性能运行器未实现'+name
     return value
+
+
+def test_performance_environment_initializes_concurrent_scope_file_lock(tmp_path):
+    """性能环境覆写父类构造函数后仍须初始化白名单锁，防止真实并发前置在运行期崩溃。"""
+    from tests.task_control_profile_app import TaskPerformanceEnvironment
+    config=tmp_path/'task-private.json'
+    config.write_text(json.dumps(dict(database=dict(port=13326),spring_database='fandazi_ag03_tl10_r1',
+        root=str(tmp_path),phone=str(tmp_path))),encoding='utf-8')
+    environment=TaskPerformanceEnvironment(config,'attempt',False)
+    # 非阻塞获取同时证明字段存在且为可用锁；立即释放，避免测试残留锁影响后续断言。
+    assert environment._scope_file_lock.acquire(blocking=False)
+    environment._scope_file_lock.release()
 
 
 def test_manifest_has_exactly_6300_samples_and_630_warmups():

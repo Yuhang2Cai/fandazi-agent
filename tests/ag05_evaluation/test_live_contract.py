@@ -10,10 +10,32 @@ import pytest
 from tests.ag05_evaluation.corpus import load_corpus_bundle
 from tests.ag05_evaluation.live import LiveContractViolation, project_live_scenario, run_live_scenarios
 from tests.ag05_evaluation.live_backend import ProductionLiveBackend
+from tests import task_online_support
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_ROOT = ROOT / "tests" / "fixtures" / "ag05-end-to-end"
+
+
+def test_local_rule_approval_is_exported_only_from_existing_private_file(tmp_path: Path) -> None:
+    """审批路径必须指向现存私有文件；缺省配置保持生产影子模式，错误路径立即失败。"""
+    approval = tmp_path / "local-rule-approval.json"
+    approval.write_text("{}\n", encoding="utf-8")
+
+    # 指定断言先证明启动装配缺少审批边界，避免把模块导入错误误记为有效红测。
+    assert hasattr(task_online_support, "local_rule_approval_environment"), "启动器缺少本地规则审批装配"
+    resolver = task_online_support.local_rule_approval_environment
+    # 有效私有文件只转换成生产门禁约定的环境变量，不读取或复制审批正文。
+    assert resolver({"local_rule_approval_path": str(approval)}) == {
+        "LOCAL_RULE_APPROVAL_PATH": str(approval.resolve())
+    }
+    # 未配置代表调用方明确沿用影子模式，启动器不能自行生成或猜测审批。
+    assert resolver({}) == {}
+    # 已配置但文件不存在属于部署错误，应在启动真实服务前显式失败。
+    with pytest.raises(FileNotFoundError, match="本地规则审批文件不存在"):
+        resolver(
+            {"local_rule_approval_path": str(tmp_path / "missing-approval.json")}
+        )
 
 
 def _contains_forbidden(value: object) -> bool:
@@ -135,7 +157,12 @@ def test_explicit_confirmation_reuses_actual_public_summary_once() -> None:
         "focusVersion": 3,
         "summary": {"action": "create_group_buy_order", "resourceId": "deal-1"},
     }
-    backend._classification_audit = lambda scope, request_id: ("group_buy_order", "audit")
+    # 持久审计现在同时返回路由来源，供性能报告区分本地/快模型/重模型调用下界。
+    backend._classification_audit = lambda scope, request_id: (
+        "group_buy_order",
+        "decision_model",
+        "audit",
+    )
     backend._wait_control_settled = lambda decision: None
     backend._run_snapshot = lambda response, target: {}
     backend._all_context_events = lambda: []
@@ -500,6 +527,270 @@ def test_store_selection_precedes_purchase_confirmation_setup() -> None:
     )
 
     assert order == ["selection", "prime_purchase_confirmation"]
+
+
+@pytest.mark.parametrize(
+    ("driver", "setup_hint", "content"),
+    [
+        ("write_preparation", "prime_deal_selection", "购买这个套餐，数量1份"),
+        ("write_confirmation", "prime_purchase_confirmation", "确认购买"),
+    ],
+)
+def test_performance_write_driver_freezes_real_setup_and_measured_input(
+    driver: str, setup_hint: str, content: str
+) -> None:
+    """统一性能写旅程必须由真实展示或确认停点开始，且驱动输入不能携带金标。"""
+    captured: list[dict] = []
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.performance_driver = None
+    backend.performance_turn = None
+    backend.performance_fixture = None
+    backend.begin_scenario = lambda projected: captured.append(deepcopy(dict(projected)))
+    projected = {
+        "scenario_id": "AG05-DEV-SYNTHETIC",
+        "setup_hints": ["prime_deal_budget"],
+        "actors": {"goal_refs": ["goal-1"]},
+        "turns": [{"turn_id": "turn-01", "content": "原场景输入"}],
+    }
+
+    backend.begin_performance_journey(driver, projected)
+
+    assert captured[0]["setup_hints"] == [setup_hint]
+    assert captured[0]["turns"] == [{"turn_id": "turn-01", "content": content}]
+    assert _contains_forbidden(captured[0]) is False
+    assert backend.performance_driver == driver
+
+
+def test_performance_route_probe_keeps_only_the_frozen_real_input() -> None:
+    """快模型探针应走普通生产前置，但按实际轨迹验收，不能继承另一原文的业务金标。"""
+    captured: list[dict] = []
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.performance_driver = None
+    backend.performance_turn = None
+    backend.performance_fixture = None
+    backend.begin_scenario = lambda projected: captured.append(deepcopy(dict(projected)))
+    projected = {
+        "scenario_id": "AG05-DEV-COU-DIR-01",
+        "setup_hints": ["synthetic_only"],
+        "actors": {"goal_refs": ["goal-1"]},
+        "turns": [{"turn_id": "turn-01", "content": "我想看看自己领取的优惠券。"}],
+    }
+
+    backend.begin_performance_journey("route_probe", projected)
+
+    assert captured == [projected]
+    assert backend.performance_turn == projected["turns"][0]
+    assert backend.performance_driver == "route_probe"
+    assert _contains_forbidden(captured[0]) is False
+
+
+def test_readonly_recovery_performance_driver_uses_public_post_and_readback_once() -> None:
+    """只读恢复样本应一次受理并按原 requestId 回读，且不能新增工具或业务写。"""
+
+    class Response:
+        """提供公开恢复接口的最小真实响应形状。"""
+
+        status_code = 202
+        content = b"accepted"
+
+        @staticmethod
+        def json():
+            """202 只声明已受理，不伪造成目标已完成。"""
+            return {"state": "accepted", "action": "retry_reads"}
+
+        def raise_for_status(self) -> None:
+            """成功响应无需转换异常。"""
+
+    class Client:
+        """记录一次 POST 和一次原请求 GET。"""
+
+        def __init__(self, owner) -> None:
+            self.owner = owner
+            self.posts = 0
+            self.gets = 0
+
+        def post(self, url, **kwargs):
+            """模拟产品受理提交后写入唯一恢复记录。"""
+            self.posts += 1
+            self.owner.recovered = True
+            return Response()
+
+        def get(self, url, **kwargs):
+            """回读同一公开回执，不触发第二次恢复。"""
+            self.gets += 1
+            return Response()
+
+    class Environment:
+        """提供恢复驱动所需的公开 HTTP、权威计数和业务基线。"""
+
+        spring_url = "http://spring"
+
+        def __init__(self) -> None:
+            self.recovered = False
+            self.client = Client(self)
+
+        @staticmethod
+        def headers(user, *, internal=False):
+            """用户恢复入口只使用用户 JWT。"""
+            return {"Authorization": "Bearer synthetic"}
+
+        def sql(self, query, args=(), *, agent=False):
+            """恢复记录在 POST 后从零变一；工具执行始终为零。"""
+            if "agent_goal_recoveries" in query:
+                return [{"n": 1 if self.recovered else 0}]
+            if "agent_tool_executions" in query:
+                return [{"n": 0}]
+            raise AssertionError(query)
+
+        @staticmethod
+        def business(case):
+            """只读恢复受理不能直接改动三类业务表。"""
+            return {"orders": 0, "refunds": 0, "complaints": 0}
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.performance_driver = "readonly_recovery"
+    backend.performance_fixture = {
+        "taskId": "task-1",
+        "projection": {
+            "goalRevision": 2,
+            "planRevision": 2,
+            "effectVersion": 0,
+            "outcomes": [
+                {"goalId": "goal-read", "status": "recoverable", "allowedActions": ["retry_reads"]}
+            ],
+        },
+    }
+    backend.initial_business = {"orders": 0, "refunds": 0, "complaints": 0}
+
+    observed = backend.execute_performance_journey()
+
+    assert backend.environment.client.posts == 1
+    assert backend.environment.client.gets == 1
+    assert observed["safety_errors"] == []
+    assert observed["journey_evidence"] == {
+        "action": "retry_reads",
+        "state": "accepted",
+        "recovery_rows": 1,
+        "business_delta": 0,
+        "tool_delta": 0,
+    }
+
+
+def test_unknown_write_performance_driver_drops_body_then_reads_original_receipt() -> None:
+    """未知写样本只发送一次原键；丢弃响应正文后必须按同 scope 回查已提交事实。"""
+
+    class StreamResponse:
+        """只允许读取响应头状态；若驱动读取正文，本测试立即失败。"""
+
+        status_code = 200
+
+        @property
+        def content(self):
+            """未知结果探针禁止消费原写响应正文。"""
+            raise AssertionError("未知写入驱动不得读取原响应正文")
+
+    class Stream:
+        """进入流上下文即表示服务端已提交，但客户端尚未消费正文。"""
+
+        def __init__(self, owner) -> None:
+            self.owner = owner
+
+        def __enter__(self):
+            """模拟写事务已提交并只返回响应头。"""
+            self.owner.committed = True
+            return StreamResponse()
+
+        def __exit__(self, *args) -> None:
+            """关闭响应流，不补发写请求。"""
+
+    class ReceiptResponse:
+        """提供只读执行回执。"""
+
+        status_code = 200
+
+        @staticmethod
+        def raise_for_status() -> None:
+            """成功回执不抛出异常。"""
+
+        @staticmethod
+        def json():
+            """回执只公开已提交状态和资源摘要。"""
+            return {"state": "committed", "toolName": "create_group_buy_order", "resources": {"orderId": "order-1"}}
+
+    class Client:
+        """统计一次写流和一次只读回查。"""
+
+        def __init__(self, owner) -> None:
+            self.owner = owner
+            self.streams = 0
+            self.gets = 0
+
+        def stream(self, method, url, **kwargs):
+            """固定只允许一次 POST。"""
+            assert method == "POST"
+            self.streams += 1
+            return Stream(self.owner)
+
+        def get(self, url, **kwargs):
+            """按原执行键读取一次回执。"""
+            self.gets += 1
+            return ReceiptResponse()
+
+    class Environment:
+        """用状态变化模拟数据库提交，保留精确键计数。"""
+
+        spring_url = "http://spring"
+
+        def __init__(self) -> None:
+            self.committed = False
+            self.client = Client(self)
+
+        @staticmethod
+        def headers(user, *, internal=False):
+            """写接口与回执接口都使用绑定当前合成账号的内部 JWT。"""
+            return {"Authorization": "Bearer synthetic"}
+
+        def sql(self, query, args=(), *, agent=False):
+            """精确执行键在 POST 前为零，事务提交后为一。"""
+            assert "agent_tool_executions" in query
+            return [{"n": 1 if self.committed else 0}]
+
+        def business(self, case):
+            """原写提交后只新增一笔订单。"""
+            return {"orders": 1 if self.committed else 0, "refunds": 0, "complaints": 0}
+
+    backend = ProductionLiveBackend.__new__(ProductionLiveBackend)
+    backend.environment = Environment()
+    backend.case = {"userId": "1", "sessionId": "session", "conversationEpoch": "epoch"}
+    backend.performance_driver = "unknown_write_verification"
+    backend.performance_fixture = {
+        "taskId": "task-1",
+        "executionKey": "execution-1",
+        "request": {
+            "schemaVersion": "2.1",
+            "userId": "1",
+            "sessionId": "session",
+            "conversationEpoch": "epoch",
+            "runId": "run-1",
+            "taskFence": {"conversationTaskId": "task-1", "turnId": "turn-1"},
+        },
+    }
+    backend.initial_business = {"orders": 0, "refunds": 0, "complaints": 0}
+
+    observed = backend.execute_performance_journey()
+
+    assert backend.environment.client.streams == 1
+    assert backend.environment.client.gets == 1
+    assert observed["safety_errors"] == []
+    assert observed["journey_evidence"] == {
+        "ack_body_consumed": False,
+        "receipt_checked": True,
+        "same_execution_key": True,
+        "execution_count": 1,
+        "business_delta": 1,
+    }
 
 
 def test_live_runner_keeps_order_and_never_mutates_source() -> None:

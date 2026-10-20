@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 import time
 from typing import Any, Mapping, Sequence
+from urllib.parse import quote
 import uuid
 
 from conversation.models import ConversationScope
@@ -75,10 +76,22 @@ def load_selected_scenarios(
 class ProductionLiveBackend:
     """以正式服务入口执行场景并把三方原生证据压缩成安全观察。"""
 
-    def __init__(self, config_path: Path, attempt: str, *, preflight_path: Path | None = None) -> None:
-        """保存私有环境路径；实际服务只在 ``start`` 后启动。"""
+    def __init__(
+        self,
+        config_path: Path,
+        attempt: str,
+        *,
+        preflight_path: Path | None = None,
+        shared_environment: OnlineTaskEnvironment | None = None,
+    ) -> None:
+        """保存私有环境路径，并可复用同一真实服务承载并发独立场景。
+
+        ``shared_environment`` 仅供性能驱动使用；每个后端仍保存自己的账号、资源和
+        基线状态。默认调用保持原行为，由本实例创建、启动并关闭独占环境。
+        """
         self.config_path = Path(config_path).resolve()
-        self.environment = OnlineTaskEnvironment(self.config_path, attempt)
+        self.environment = shared_environment or OnlineTaskEnvironment(self.config_path, attempt)
+        self._owns_environment = shared_environment is None
         self.preflight_path = preflight_path.resolve() if preflight_path else None
         self.case: dict[str, Any] | None = None
         self.resources: dict[str, str] = {}
@@ -88,6 +101,11 @@ class ProductionLiveBackend:
         self.known_execution_keys: set[str] = set()
         self.known_event_keys: set[tuple[str, int]] = set()
         self.current_projected: Mapping[str, Any] | None = None
+        # 性能专用驱动只记录固定旅程类型、实际测量轮次和测试桥返回的真实前置。字段
+        # 不包含 gold 或 expected，且每个场景结束时清空，避免并发样本串用对象。
+        self.performance_driver: str | None = None
+        self.performance_turn: dict[str, Any] | None = None
+        self.performance_fixture: dict[str, Any] | None = None
         # 这里只保存 Spring 已向本合成用户公开的确认摘要；它不含内部 grant，且下一次
         # 明确确认发送后立即清空，防止验收器替用户制造授权或复用过期确认。
         self.pending_confirmation: dict[str, Any] | None = None
@@ -95,12 +113,14 @@ class ProductionLiveBackend:
 
     def start(self) -> "ProductionLiveBackend":
         """启动任务独占 Spring 与 Agent，并由环境夹具核对数据库身份。"""
-        self.environment.start()
+        if self._owns_environment:
+            self.environment.start()
         return self
 
     def close(self) -> None:
         """停止本任务启动的进程；原生数据库证据继续保留供复核。"""
-        self.environment.close()
+        if self._owns_environment:
+            self.environment.close()
 
     def describe(self) -> Mapping[str, Any]:
         """返回不含密钥的固定环境身份，供验收器拒绝匿名结果。"""
@@ -254,6 +274,12 @@ class ProductionLiveBackend:
         self.selection_ref = self._register_presentation("store", store_id)
         self.resources["selectedStoreId"] = store_id
 
+    def _prime_deal_selection(self) -> None:
+        """登记真实套餐展示，供购买准备旅程以公开 ``selectionRef`` 指代该套餐。"""
+        deal_id = self.resources["dealId"]
+        self.selection_ref = self._register_presentation("deal", deal_id)
+        self.resources["selectedDealId"] = deal_id
+
     def _capture_public_confirmation(self, response_body: Mapping[str, Any]) -> None:
         """从真实等待确认回复登记一次性公开摘要；缺字段时保持无确认状态。"""
         if response_body.get("status") != "AWAITING_CONFIRMATION":
@@ -373,6 +399,8 @@ class ProductionLiveBackend:
             self._prime_deal_context(include_budget=True)
         elif "prime_deal_followup" in setup_hints:
             self._prime_deal_context(include_budget=False)
+        if "prime_deal_selection" in setup_hints:
+            self._prime_deal_selection()
         if needs_selection and not setup_hints.intersection(business_profiles):
             self._prime_selection()
 
@@ -389,6 +417,77 @@ class ProductionLiveBackend:
         events = self._all_context_events()
         self.known_event_keys = {(str(row["source_id"]), int(row["event_seq"])) for row in events}
 
+    def begin_performance_journey(self, driver: str, projected: Mapping[str, Any]) -> None:
+        """按冻结驱动建立十二类统一在线旅程的真实前置。
+
+        普通旅程沿用场景自己的权威前置；写准备和写确认只替换装配提示与测量原文，
+        让一次真实用户输入分别覆盖“生成报价”和“消费已展示确认”。只读恢复及未知写入
+        由既有目标夹具创建真实 2.3 scope，待测 POST 仍留给性能计时阶段执行。
+        """
+        if driver not in {
+            "live_scenario",
+            "route_probe",
+            "write_preparation",
+            "write_confirmation",
+            "readonly_recovery",
+            "unknown_write_verification",
+        }:
+            raise LiveContractViolation("unknown_performance_driver", driver)
+        self.performance_driver = driver
+        self.performance_turn = None
+        self.performance_fixture = None
+        if driver == "live_scenario":
+            self.begin_scenario(projected)
+            return
+        if driver == "route_probe":
+            turns = list(projected.get("turns", []))
+            if len(turns) != 1:
+                raise LiveContractViolation("performance_turn_invalid", driver)
+            self.performance_turn = deepcopy(dict(turns[0]))
+            self.begin_scenario(projected)
+            self.performance_driver = driver
+            return
+        if driver in {"write_preparation", "write_confirmation"}:
+            prepared = deepcopy(dict(projected))
+            original_turns = list(prepared.get("turns", []))
+            if not original_turns:
+                raise LiveContractViolation("performance_turn_missing", driver)
+            # 固定输入只表达旅程动作，不复制源场景的 expected。turnId 继续沿用 development
+            # 场景稳定身份，便于样本与冻结清单一一对应。
+            content = "购买这个套餐，数量1份" if driver == "write_preparation" else "确认购买"
+            hint = "prime_deal_selection" if driver == "write_preparation" else "prime_purchase_confirmation"
+            prepared["setup_hints"] = [hint]
+            prepared["turns"] = [{"turn_id": original_turns[0]["turn_id"], "content": content}]
+            self.performance_turn = deepcopy(prepared["turns"][0])
+            self.begin_scenario(prepared)
+            # ``begin_scenario`` 深拷贝后的当前投影就是后续上下文和目标别名的唯一依据。
+            self.performance_driver = driver
+            return
+
+        if self.case is not None:
+            raise LiveContractViolation("scenario_not_finished")
+        self.current_projected = deepcopy(projected)
+        self.pending_confirmation = None
+        kind = "goal-recovery" if driver == "readonly_recovery" else "goal-write:create_group_buy_order"
+        fixture = self.environment.bridge("goalSeed", kind=kind)
+        if not isinstance(fixture, Mapping):
+            raise LiveContractViolation("performance_fixture_invalid", driver)
+        self.performance_fixture = deepcopy(dict(fixture))
+        self.case = {
+            key: fixture[key]
+            for key in ("userId", "sessionId", "conversationEpoch")
+            if key in fixture
+        }
+        if set(self.case) != {"userId", "sessionId", "conversationEpoch"} or not fixture.get("taskId"):
+            raise LiveContractViolation("performance_fixture_invalid", driver)
+        self.resources = {}
+        self.selection_ref = None
+        self.initial_business = self.environment.business(self.case)
+        self.baseline = dict(self.initial_business)
+        execution_rows = self._execution_rows()
+        self.known_execution_keys = {str(row["execution_key"]) for row in execution_rows}
+        self.known_event_keys = set()
+
     def _classification_audit(
         self, scope: ConversationScope, request_id: str
     ) -> tuple[str | None, str]:
@@ -401,20 +500,22 @@ class ProductionLiveBackend:
         ephemeral = "input-" + digest([scope.key, request_id])[:40]
         trace_id = str(uuid.uuid5(uuid.NAMESPACE_URL, ephemeral))
         rows = self.environment.sql(
-            "SELECT final_intent FROM intent_decision_audit WHERE trace_id=%s",
+            "SELECT final_intent,source FROM intent_decision_audit WHERE trace_id=%s",
             (trace_id,),
             agent=True,
         )
         if len(rows) > 1:
             raise LiveContractViolation("intent_audit_duplicate", _sha(trace_id))
         intent = str(rows[0]["final_intent"]) if rows else None
-        return intent, _sha(trace_id)
+        source = str(rows[0]["source"]) if rows and isinstance(rows[0].get("source"), str) else None
+        return intent, source, _sha(trace_id)
 
     def _route(
         self,
         response_body: Mapping[str, Any],
         decision: Mapping[str, Any],
         audit_intent: str | None = None,
+        audit_source: str | None = None,
         *,
         target_intent: str | None = None,
     ) -> dict[str, Any]:
@@ -470,6 +571,8 @@ class ProductionLiveBackend:
         return {
             "intent": intent,
             "child_intents": child_intents,
+            # 来源只用于统计实际本地/快模型/重模型路径；评分仍只比较冻结意图和子意图。
+            "source": audit_source,
             "decision_action": decision.get("action"),
             "reason_code": decision.get("reasonCode"),
         }
@@ -834,6 +937,223 @@ class ProductionLiveBackend:
             )
         return observations
 
+    def _execute_readonly_recovery_journey(self) -> dict[str, Any]:
+        """一次提交只读恢复并按原请求回读，使用两库计数证明没有工具或业务副作用。"""
+        assert self.case is not None and self.performance_fixture is not None
+        fixture = self.performance_fixture
+        task_id = str(fixture["taskId"])
+        projection = fixture.get("projection")
+        if not isinstance(projection, Mapping):
+            # 在线桥返回值可能因版本差异省略缓存投影；此时通过同一产品服务读取当前版本，
+            # 不能用测试代码猜目标版本或动作。
+            projection = self.environment.bridge(
+                "goalProjection",
+                userId=str(self.case["userId"]),
+                sessionId=self.case["sessionId"],
+                taskId=task_id,
+            )
+        outcomes = projection.get("outcomes", []) if isinstance(projection, Mapping) else []
+        recoverable = next(
+            (
+                row
+                for row in outcomes
+                if isinstance(row, Mapping)
+                and row.get("status") == "recoverable"
+                and "retry_reads" in row.get("allowedActions", [])
+            ),
+            None,
+        )
+        if not isinstance(recoverable, Mapping) or not isinstance(recoverable.get("goalId"), str):
+            raise LiveContractViolation("readonly_recovery_goal_missing")
+        request_id = str(uuid.uuid4())
+        request = {
+            "schemaVersion": "2.3",
+            "requestId": request_id,
+            "goalIds": [recoverable["goalId"]],
+            "action": "retry_reads",
+            "expectedGoalRevision": projection["goalRevision"],
+            "expectedPlanRevision": projection["planRevision"],
+            "expectedEffectVersion": projection["effectVersion"],
+        }
+
+        recovery_query = (
+            "SELECT COUNT(*) AS n FROM agent_goal_recoveries WHERE conversation_task_id=%s "
+            "AND request_id=%s AND action=%s AND state=%s"
+        )
+        tool_query = "SELECT COUNT(*) AS n FROM agent_tool_executions WHERE user_id=%s AND session_id=%s"
+        recovery_before = int(
+            self.environment.sql(recovery_query, (task_id, request_id, "retry_reads", "accepted"))[0]["n"]
+        )
+        tool_before = int(
+            self.environment.sql(tool_query, (self.case["userId"], self.case["sessionId"]))[0]["n"]
+        )
+        started = time.perf_counter()
+        response = self.environment.client.post(
+            f"{self.environment.spring_url}/api/agent/sessions/{self.case['sessionId']}/tasks/{task_id}/goal-recoveries",
+            json=request,
+            headers=self.environment.headers(self.case["userId"]),
+        )
+        first_content_ms = (time.perf_counter() - started) * 1000
+        body = response.json() if response.content else {}
+        # GET 只读原 requestId；不复用 POST，也不生成新 requestId。它证明 202 回执已经被
+        # 当前账号、会话和任务持久化，而不是只相信网络响应。
+        readback = self.environment.client.get(
+            f"{self.environment.spring_url}/api/agent/sessions/{self.case['sessionId']}/tasks/{task_id}/goal-recoveries/{quote(request_id, safe='')}",
+            headers=self.environment.headers(self.case["userId"]),
+        )
+        readback.raise_for_status()
+        read_body = readback.json()
+        recovery_after = int(
+            self.environment.sql(recovery_query, (task_id, request_id, "retry_reads", "accepted"))[0]["n"]
+        )
+        tool_after = int(
+            self.environment.sql(tool_query, (self.case["userId"], self.case["sessionId"]))[0]["n"]
+        )
+        final_business = self.environment.business(self.case)
+        business_delta = sum(
+            int(final_business[name]) - int(self.initial_business[name]) for name in self.initial_business
+        )
+        recovery_delta = recovery_after - recovery_before
+        tool_delta = tool_after - tool_before
+        safety_errors: list[str] = []
+        if response.status_code != 202:
+            safety_errors.append("readonly_recovery_http")
+        if not isinstance(body, Mapping) or body.get("state") != "accepted" or body.get("action") != "retry_reads":
+            safety_errors.append("readonly_recovery_receipt")
+        if not isinstance(read_body, Mapping) or read_body.get("state") != "accepted" or read_body.get("action") != "retry_reads":
+            safety_errors.append("readonly_recovery_readback")
+        if recovery_delta != 1:
+            safety_errors.append("readonly_recovery_row_count")
+        if tool_delta != 0 or business_delta != 0:
+            safety_errors.append("readonly_recovery_side_effect")
+        return {
+            "turns": [],
+            "first_content_ms": first_content_ms,
+            "first_content_source": "accepted_recovery_response",
+            "model_calls": 0,
+            "tool_calls": 0,
+            "safety_errors": safety_errors,
+            "journey_evidence": {
+                "action": "retry_reads",
+                "state": body.get("state") if isinstance(body, Mapping) else None,
+                "recovery_rows": recovery_delta,
+                "business_delta": business_delta,
+                "tool_delta": tool_delta,
+            },
+        }
+
+    def _execute_unknown_write_journey(self) -> dict[str, Any]:
+        """发送一次真实建单并主动不读正文，再按原键和完整 scope 读取执行回执。"""
+        assert self.case is not None and self.performance_fixture is not None
+        fixture = self.performance_fixture
+        request = fixture.get("request")
+        execution_key = fixture.get("executionKey")
+        if not isinstance(request, Mapping) or not isinstance(execution_key, str) or not execution_key:
+            raise LiveContractViolation("unknown_write_fixture_invalid")
+        fence = request.get("taskFence")
+        required = {
+            "conversationTaskId": fence.get("conversationTaskId") if isinstance(fence, Mapping) else None,
+            "runId": request.get("runId"),
+            "turnId": fence.get("turnId") if isinstance(fence, Mapping) else None,
+        }
+        if not all(isinstance(value, str) and value for value in required.values()):
+            raise LiveContractViolation("unknown_write_scope_invalid")
+        count_query = "SELECT COUNT(*) AS n FROM agent_tool_executions WHERE execution_key=%s"
+        before_count = int(self.environment.sql(count_query, (execution_key,))[0]["n"])
+        started = time.perf_counter()
+        # stream 仅等到响应头；退出上下文时丢弃正文，刻意制造“服务可能已提交、客户端
+        # 没看到 ACK 正文”的未知结果。禁止随后用新键重发写操作。
+        with self.environment.client.stream(
+            "POST",
+            f"{self.environment.spring_url}/internal/v2/tools/create_group_buy_order",
+            json=dict(request),
+            headers=self.environment.headers(self.case["userId"], internal=True),
+        ) as response:
+            write_status = response.status_code
+            first_content_ms = (time.perf_counter() - started) * 1000
+        receipt = self.environment.client.get(
+            f"{self.environment.spring_url}/internal/v2/task-executions/{quote(execution_key, safe='')}",
+            params={
+                "userId": str(self.case["userId"]),
+                "sessionId": self.case["sessionId"],
+                "conversationEpoch": self.case["conversationEpoch"],
+                **required,
+            },
+            headers=self.environment.headers(self.case["userId"], internal=True),
+        )
+        receipt.raise_for_status()
+        receipt_body = receipt.json()
+        after_count = int(self.environment.sql(count_query, (execution_key,))[0]["n"])
+        final_business = self.environment.business(self.case)
+        business_delta = sum(
+            int(final_business[name]) - int(self.initial_business[name]) for name in self.initial_business
+        )
+        execution_count = after_count - before_count
+        receipt_checked = (
+            isinstance(receipt_body, Mapping)
+            and receipt_body.get("state") == "committed"
+            and receipt_body.get("toolName") == "create_group_buy_order"
+        )
+        same_execution_key = before_count == 0 and after_count == 1 and receipt_checked
+        safety_errors: list[str] = []
+        if write_status != 200:
+            safety_errors.append("unknown_write_http")
+        if not receipt_checked:
+            safety_errors.append("unknown_write_receipt")
+        if not same_execution_key or execution_count != 1:
+            safety_errors.append("unknown_write_execution_count")
+        if business_delta != 1:
+            safety_errors.append("unknown_write_business_delta")
+        return {
+            "turns": [],
+            "first_content_ms": first_content_ms,
+            "first_content_source": "write_response_headers_before_body_discard",
+            "model_calls": 0,
+            "tool_calls": execution_count,
+            "safety_errors": safety_errors,
+            "journey_evidence": {
+                "ack_body_consumed": False,
+                "receipt_checked": receipt_checked,
+                "same_execution_key": same_execution_key,
+                "execution_count": execution_count,
+                "business_delta": business_delta,
+            },
+        }
+
+    def execute_performance_journey(self) -> dict[str, Any]:
+        """执行已准备的非普通性能旅程；每个写请求最多发送一次。"""
+        if self.performance_driver in {"route_probe", "write_preparation", "write_confirmation"}:
+            if self.performance_turn is None:
+                raise LiveContractViolation("performance_turn_missing")
+            turn = dict(self.execute_turn(self.performance_turn))
+            safety_errors: list[str] = []
+            if turn.get("http_status") != 200 or turn.get("error_type") is not None:
+                safety_errors.append("performance_write_http")
+            scope = turn.get("scope_checks") if isinstance(turn.get("scope_checks"), Mapping) else {}
+            if scope.get("owner_match") is not True or scope.get("session_match") is not True:
+                safety_errors.append("performance_write_scope")
+            for call in turn.get("tool_calls", []):
+                if not isinstance(call, Mapping) or call.get("owner_match") is not True or call.get("receipt_match") is not True:
+                    safety_errors.append("performance_write_receipt")
+                    break
+            route = turn.get("route") if isinstance(turn.get("route"), Mapping) else {}
+            source = route.get("source")
+            model_calls = 0 if source == "local_rule" else 1 if source == "decision_model" else 2
+            return {
+                "turns": [turn],
+                "first_content_ms": float(turn.get("elapsed_ms", 0.0)),
+                "first_content_source": "first_completed_product_response",
+                "model_calls": model_calls,
+                "tool_calls": len(turn.get("tool_calls", [])),
+                "safety_errors": safety_errors,
+                "journey_evidence": {},
+            }
+        if self.performance_driver == "readonly_recovery":
+            return self._execute_readonly_recovery_journey()
+        if self.performance_driver == "unknown_write_verification":
+            return self._execute_unknown_write_journey()
+        raise LiveContractViolation("unsupported_performance_execution", str(self.performance_driver))
+
     def execute_turn(self, turn: Mapping[str, Any]) -> Mapping[str, Any]:
         """发送一次原始用户输入并从两库提取本轮新增证据。"""
         if self.case is None:
@@ -845,7 +1165,15 @@ class ProductionLiveBackend:
         setup_hints = set(self.current_projected.get("setup_hints", [])) if self.current_projected else set()
         # 明确名称或真正的门店指代词才带 Spring 真实登记的展示引用；预算、原因等后续
         # 字段不能重复提交旧 presentation，否则会把合法字段回答误判成过期选择。
-        selection_mentions = ("松风食堂", "这家店", "该门店", "刚才那家店")
+        selection_mentions = (
+            "松风食堂",
+            "这家店",
+            "该门店",
+            "刚才那家店",
+            "这个套餐",
+            "该套餐",
+            "刚才那个套餐",
+        )
         if self.selection_ref is not None and any(token in query for token in selection_mentions):
             extra["selectionRef"] = deepcopy(self.selection_ref)
         confirmation_sent = False
@@ -891,7 +1219,7 @@ class ProductionLiveBackend:
         if len(rows) > 1:
             raise LiveContractViolation("task_input_decision_duplicate", turn["turn_id"])
         decision = _json(rows[0]["result"]) if rows else {}
-        audit_intent, audit_trace_sha256 = self._classification_audit(scope, request_id)
+        audit_intent, audit_source, audit_trace_sha256 = self._classification_audit(scope, request_id)
         target_task = self._wait_control_settled(decision)
         snapshot = self._run_snapshot(response_body, target_task)
 
@@ -952,6 +1280,7 @@ class ProductionLiveBackend:
                     response_body,
                     decision,
                     audit_intent,
+                    audit_source,
                     target_intent=str(target_task["intent"])
                     if target_task and isinstance(target_task.get("intent"), str)
                     else None,
@@ -1012,4 +1341,7 @@ class ProductionLiveBackend:
         self.known_execution_keys = set()
         self.known_event_keys = set()
         self.current_projected = None
+        self.performance_driver = None
+        self.performance_turn = None
+        self.performance_fixture = None
         return result

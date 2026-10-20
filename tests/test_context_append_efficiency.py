@@ -98,7 +98,7 @@ def test_shared_position_requires_owned_active_transaction_and_does_not_commit(r
 
 
 def test_atomic_cancel_reads_events_and_summary_segments_in_one_roundtrip(repository):
-    """原子取消最多四次实际SELECT；合并历史读取不能省略原句、闭合、CAS或取消检查点。"""
+    """原子取消最多两次实际SELECT；追加材料读取须同时给出版本、序号、事件和摘要。"""
     case=cancel_case(repository);_,scope,ledger,*_=case;reads=[]
     def capture(connection,cursor,statement,parameters,context,executemany):
         """仅计数实际数据库往返，不保存SQL参数或把本地函数次数误当网络开销。"""
@@ -106,7 +106,7 @@ def test_atomic_cancel_reads_events_and_summary_segments_in_one_roundtrip(reposi
     sql_hooks.listen(ledger.engine,'before_cursor_execute',capture)
     try:events=cancel(case)
     finally:sql_hooks.remove(ledger.engine,'before_cursor_execute',capture)
-    assert len(reads)<=4,'事件与摘要段应共用一次读取，不能维持第五次单独查询'
+    assert len(reads)<=2,'追加准备必须合并版本、来源序号、事件和摘要，不能分别读取同一账本'
     snapshot=ledger.load_snapshot(scope)
     assert events[-1]['status']=='cancelled' and snapshot.version==2
     assert sum(row.kind=='user' and row.turn_seq==2 for row in snapshot.events)==1
