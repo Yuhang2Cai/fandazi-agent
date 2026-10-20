@@ -1168,7 +1168,11 @@ def _execute_prepared_sample(
             observed = dict(backend.execute_turn({"turn_id": turn["turn_id"], "content": turn["content"]}))
             turns.append(observed)
             if first_content_ms is None:
-                first_content_ms = (time.perf_counter() - started) * 1000
+                # ``execute_turn`` 在产品 HTTP 返回后还会读取审计、工具回执和业务快照；
+                # 这些证据属于终态核查，不能混进“首轮产品 HTTP 响应完成”的冻结指标。
+                # 直接采用真实后端围绕 ``environment.message`` 记录的时长，同时让缺失、
+                # 非数值或非法读数继续进入既有样本失败门禁，不能退回外层宽口径计时。
+                first_content_ms = float(observed["elapsed_ms"])
         final = backend.finish_scenario()
         observed_scenario = {
             "scenario_id": source["scenario_id"],

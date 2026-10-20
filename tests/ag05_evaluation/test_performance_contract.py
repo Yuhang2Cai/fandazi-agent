@@ -223,6 +223,65 @@ def test_phase_consumes_stateful_fixture_before_preparing_the_next_sample(
     ]
 
 
+def test_prepared_sample_first_content_uses_product_http_elapsed(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """首内容只统计首轮产品 HTTP，不能混入响应后的数据库证据整理耗时。"""
+
+    class FakeBackend:
+        """返回已完成 HTTP 的原始观察，并提供随后才完成的权威回读。"""
+
+        @staticmethod
+        def execute_turn(turn: dict[str, object]) -> dict[str, object]:
+            """把产品 HTTP 实测固定为 123.456 毫秒，供驱动选择正确计时来源。"""
+            return {
+                "turn_id": turn["turn_id"],
+                "elapsed_ms": 123.456,
+                "route": {"source": "local_rule"},
+                "tool_calls": [],
+            }
+
+        @staticmethod
+        def finish_scenario() -> dict[str, object]:
+            """模拟 HTTP 返回后才结束的权威业务状态回读。"""
+            return {"authority": "spring_mysql_readback", "business_write_count": 0}
+
+        @staticmethod
+        def describe() -> dict[str, object]:
+            """提供不含敏感内容的测试环境身份。"""
+            return {"provider": "synthetic-performance-contract"}
+
+    # 外层时钟故意包含一秒响应后处理；若驱动误用外层耗时，红测会得到 1000 毫秒。
+    ticks = iter((100.0, 101.0, 102.0))
+    monkeypatch.setattr(performance.time, "perf_counter", lambda: next(ticks))
+    monkeypatch.setattr(
+        live_module,
+        "verify_live_run",
+        lambda _source, _report: {"status": "passed", "safety_errors": []},
+    )
+    planned = performance.PlannedSample(
+        "sample-local",
+        "scenario-local",
+        "local_rule",
+        "live_scenario",
+        1,
+        "sample",
+    )
+    source = {
+        "scenario_id": "scenario-local",
+        "split": "development",
+        "intent": "greeting",
+        "behavior_family": "direct_request",
+        "actors": {},
+        "turns": [{"turn_id": "turn-local", "content": "你好"}],
+    }
+
+    sample = performance._execute_prepared_sample(planned, source, FakeBackend())
+
+    assert sample["first_content_ms"] == 123.456
+    assert sample["first_content_source"] == "first_completed_product_response"
+
+
 def test_sample_failure_gate_counts_verification_and_journey_failures_without_exceptions() -> None:
     """权威核对失败即使没有 Python 异常也必须停止当前性能批次。"""
     verification_failed = _sample("sample-v", "scenario-v", "local_rule", 1, "sample")
