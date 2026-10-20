@@ -10,6 +10,11 @@ import httpx
 import psutil
 
 
+# Spring 就绪必须覆盖 Web 与数据库目录链路，但不能读取会随长期验收累积的全量门店正文。
+# 城市目录仍执行真实数据库查询，响应规模只随城市种类变化，适合作为所有夹具的统一探针。
+SPRING_READINESS_PATH = '/api/stores/cities'
+
+
 class OwnedTaskProcess:
     """拥有一个独立Agent/Spring服务；重启仅重载同一源码/配置和数据库，不初始化业务。"""
     def __init__(self,role,args,cwd,env,port,evidence_dir):

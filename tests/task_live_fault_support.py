@@ -17,7 +17,7 @@ import pymysql
 import yaml
 from dotenv import dotenv_values
 from tests.task_fault_proxy import TaskFaultProxy
-from tests.task_process_driver import OwnedTaskProcess
+from tests.task_process_driver import OwnedTaskProcess,SPRING_READINESS_PATH
 
 
 class LiveFaultEnvironment:
@@ -67,7 +67,7 @@ class LiveFaultEnvironment:
             'SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE':'8','SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE':'1'}
         self.spring=OwnedTaskProcess('spring',['D:/software/AdroidStudio/jbr/bin/java.exe','-Xms96m','-Xmx384m','-cp',cp,
             'ag03.fixture.TaskFaultFixtureApplication'],self.phone/'backend',spring_env,cfg['spring_port'],self.rt)
-        self.processes.append(self.spring);self.spring.start('/api/stores')
+        self.processes.append(self.spring);self.spring.start(SPRING_READINESS_PATH)
         native=self.bridge('database')
         assert native['database_name']==self.spring_database and native['database_version'].startswith('8.'),'真实故障验收必须使用已登记原生MySQL库'
         # Agent 目标开关由同一份冻结生产配置派生，只翻转 enabled；环境变量本身不能绕过配置校验。

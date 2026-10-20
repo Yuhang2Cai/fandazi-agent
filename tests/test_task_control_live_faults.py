@@ -13,6 +13,7 @@ from pathlib import Path
 import httpx
 import pytest
 from tests.task_live_fault_support import LiveFaultEnvironment
+from tests.task_process_driver import SPRING_READINESS_PATH
 
 
 @pytest.fixture(scope='module')
@@ -45,7 +46,7 @@ def test_restart_each_persistent_boundary(live_faults,boundary):
     assert prepared['currentTask']['conversationTaskId']==case['currentTaskId']
     if boundary=='after_prepared':
         # 已提交Spring预备、尚未派发Agent：硬中断双方，重启只推进这一个持久命令。
-        e.spring.stop();e.processes[1].stop();e.spring.start('/api/stores');e.processes[1].start('/internal/v2/health')
+        e.spring.stop();e.processes[1].stop();e.spring.start(SPRING_READINESS_PATH);e.processes[1].start('/internal/v2/health')
         assert e.bridge('read',case,commandId=cid)['state']=='prepared'
         assert e.bridge('process',case,commandId=cid)['state']=='committed'
     else:
@@ -70,12 +71,12 @@ def test_restart_each_persistent_boundary(live_faults,boundary):
                     assert e.sql('SELECT state FROM agent_task_commands WHERE command_id=%s',(cid,))[0]['state']=='committed'
                     e.spring.stop();gate.release.set()
                     with pytest.raises(httpx.HTTPError):future.result(timeout=10)
-                e.spring.start('/api/stores')
+                e.spring.start(SPRING_READINESS_PATH)
             else:
                 assert e.bridge('commit',case,commandId=cid)['state']=='committed'
                 pending=e.sql("SELECT COUNT(*) AS n FROM agent_task_event_outbox WHERE session_id=%s AND delivery_state='pending'",(case['sessionId'],))[0]['n']
                 assert pending>0
-                e.spring.restart('/api/stores')
+                e.spring.restart(SPRING_READINESS_PATH)
                 # 事件发出前中断后，只投递既有outbox；消费者收到同一事件ID，不追加新的控制来源。
                 for _ in range(10):
                     e.bridge('deliver',case)
@@ -276,7 +277,7 @@ def test_actual_order_completion_drop_restart_and_same_result_resubmit(live_faul
         assert e.sql('SELECT state FROM agent_task_turns WHERE turn_id=%s',(turn,))[0]['state']=='completed'
         e.processes[1].stop();e.spring.stop();complete.release.set()
         with pytest.raises(httpx.HTTPError):future.result(timeout=10)
-    e.spring.start('/api/stores');e.processes[1].start('/internal/v2/health')
+    e.spring.start(SPRING_READINESS_PATH);e.processes[1].start('/internal/v2/health')
     resumed=e.run(case,request,agent=1);assert resumed.status_code==200
     events=[json.loads(line) for line in resumed.text.splitlines() if line.strip()]
     assert events==original['result']['events']

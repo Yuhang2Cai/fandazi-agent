@@ -9,6 +9,7 @@ import copy
 import httpx
 
 from tests.task_live_fault_support import LiveFaultEnvironment
+from tests.task_process_driver import SPRING_READINESS_PATH
 
 
 class GoalLiveEnvironment(LiveFaultEnvironment):
@@ -81,7 +82,7 @@ class GoalLiveEnvironment(LiveFaultEnvironment):
         """保留两库原数据，实际停止并重建 Spring 与两个 Agent 进程；故障代理端口保持不变。"""
         before=[process.starts[-1] for process in self.processes]
         for process in reversed(self.processes):process.stop()
-        self.spring.start('/api/stores')
+        self.spring.start(SPRING_READINESS_PATH)
         for process in self.processes[1:]:process.start('/internal/v2/health')
         after=[process.starts[-1] for process in self.processes]
         self.write_safe('restart-processes.json',dict(before=before,after=after,database_reset=False))

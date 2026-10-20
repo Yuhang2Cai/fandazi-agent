@@ -9,7 +9,7 @@ from collections.abc import Mapping
 import httpx,jwt,pymysql
 import yaml
 from dotenv import dotenv_values
-from tests.task_process_driver import OwnedTaskProcess
+from tests.task_process_driver import OwnedTaskProcess,SPRING_READINESS_PATH
 from conversation.models import ConversationScope
 
 
@@ -113,7 +113,7 @@ class OnlineTaskEnvironment:
             'AGENT_GOAL_RECOVERY_ENABLED':goal_recovery,'AGENT_SERVICE_GOAL_RECOVERY_ENABLED':goal_recovery,
             'AGENT_SERVICE_TIMEOUT_MS':'180000','SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE':'16','SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE':'2'}
         spring=OwnedTaskProcess('spring',[cfg['java'],'-Xms128m','-Xmx512m','-cp',cp,'ag03.online.TaskOnlineFixtureApplication'],self.phone/'backend',spring_env,8117,self.rt)
-        self.processes.append(spring);spring.start('/api/stores')
+        self.processes.append(spring);spring.start(SPRING_READINESS_PATH)
         agent_env={**common,'DB_URL':'jdbc:mysql://127.0.0.1:13326/dianping_intent','QWEN_NAME':'qwen-plus-2025-12-01',
             'SPRING_BOOT_BASE_URL':self.spring_url,'CONVERSATION_CONTEXT_CONFIG':str(base/'context-config.yaml'),
             'TASK_LIFECYCLE_CONFIG':str(base/'task-config.yaml'),'CONVERSATION_SYNTHETIC_ONLY':'1',

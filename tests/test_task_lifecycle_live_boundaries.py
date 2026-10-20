@@ -5,6 +5,7 @@
 import uuid
 from tests.test_task_lifecycle_live import fresh,purchase,assert_business
 from tests.task_live_chain_support import message,command,run_state,confirmation,tools
+from tests.task_process_driver import SPRING_READINESS_PATH
 
 
 def test_s04_restart_both_services_preserves_waiting_reason(production_chain):
@@ -14,7 +15,7 @@ def test_s04_restart_both_services_preserves_waiting_reason(production_chain):
     task=e.directory(case)['currentTask'];assert task['stopPoint']['awaitingField']=='reason'
     assert command(e,case,'pause').json()['state']=='committed';before=e.directory(case);executed=tools(e,case)
     # 只停止本驱动拥有且PID/命令/端口一致的进程；MySQL及旧TL-07服务保持。
-    e.processes[1].stop();e.processes[0].restart('/api/stores')
+    e.processes[1].stop();e.processes[0].restart(SPRING_READINESS_PATH)
     e.processes[1].start('/internal/v2/health',e.headers('910000',internal=True))
     assert e.directory(case)==before and tools(e,case)==executed
     assert command(e,case,'resume',task['conversationTaskId']).json()['state']=='committed'

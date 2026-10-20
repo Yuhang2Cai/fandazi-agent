@@ -10,11 +10,20 @@ import pytest
 from tests.ag05_evaluation.corpus import load_corpus_bundle
 from tests.ag05_evaluation.live import LiveContractViolation, project_live_scenario, run_live_scenarios
 from tests.ag05_evaluation.live_backend import ProductionLiveBackend
-from tests import task_online_support
+from tests import task_online_support,task_process_driver
 
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_ROOT = ROOT / "tests" / "fixtures" / "ag05-end-to-end"
+
+
+def test_spring_readiness_does_not_load_the_complete_store_catalog() -> None:
+    """Spring 就绪探针必须验证数据库链路，同时避免随合成门店累积而读取全量目录。"""
+    # 明确的共享常量让全部在线、故障和性能夹具采用同一个低成本就绪判据。
+    assert hasattr(task_process_driver, "SPRING_READINESS_PATH"), (
+        "进程驱动缺少 Spring 低成本就绪端点"
+    )
+    assert task_process_driver.SPRING_READINESS_PATH == "/api/stores/cities"
 
 
 def test_model_proxy_is_inherited_only_from_explicit_model_setting() -> None:
