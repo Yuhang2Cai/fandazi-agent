@@ -8,6 +8,8 @@ Spring、MySQL 和模型执行，并保留每一个预热及正式样本。
 from __future__ import annotations
 
 import copy
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -18,6 +20,36 @@ from tests.ag05_evaluation import performance
 ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = ROOT / "tests/fixtures/ag05-end-to-end/manifest.yaml"
 THRESHOLDS = ROOT / "config/acceptance/ag05-thresholds.yaml"
+
+
+def test_approved_local_rule_runtime_bytes_may_only_normalize_checkout_eol(tmp_path: Path) -> None:
+    """隔离归档只能把同文规则物化为已审批字节，真实语义差异必须阻止性能运行。"""
+    source_root = tmp_path / "source"
+    snapshot_root = tmp_path / "snapshot"
+    source_rule = source_root / "config" / "local_exact_intents.yaml"
+    snapshot_rule = snapshot_root / "config" / "local_exact_intents.yaml"
+    source_rule.parent.mkdir(parents=True)
+    snapshot_rule.parent.mkdir(parents=True)
+    source_rule.write_bytes(b"version: test\r\nintents:\r\n- greeting\r\n")
+    snapshot_rule.write_bytes(b"version: test\nintents:\n- greeting\n")
+    approval = tmp_path / "approval.json"
+    approved_sha = hashlib.sha256(source_rule.read_bytes()).hexdigest()
+    approval.write_text(json.dumps({"ruleSha256": approved_sha}), encoding="utf-8")
+
+    # 指定断言先证明隔离器缺少审批字节边界，避免把导入错误记成有效红测。
+    assert hasattr(performance, "_materialize_approved_local_rule"), "性能隔离器缺少审批字节物化边界"
+    evidence = performance._materialize_approved_local_rule(
+        source_root, snapshot_root, approval
+    )
+
+    assert snapshot_rule.read_bytes() == source_rule.read_bytes()
+    assert evidence["runtime_sha256"] == approved_sha
+    assert evidence["materialized"] is True
+
+    # 文本内容变化时，即使审批文件存在也不得把当前工作区规则覆盖到历史控制源码。
+    snapshot_rule.write_text("version: changed\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="规则正文与获批版本不一致"):
+        performance._materialize_approved_local_rule(source_root, snapshot_root, approval)
 
 
 # 这十二类来自冻结技术方案第 10.2 节。测试直接比较完整集合，避免配置只保留十二个

@@ -775,6 +775,52 @@ def _copy_shared_support(source: Path, destination: Path) -> None:
             shutil.copy2(origin, target)
 
 
+def _materialize_approved_local_rule(
+    deployment_root: Path,
+    snapshot_root: Path,
+    approval_path: Path,
+) -> dict[str, object]:
+    """把隔离归档中的同文规则物化为已经人工批准的部署字节。
+
+    ``git archive`` 保留仓库 LF 字节，而 Windows 部署工作区可能按 Git 配置检出 CRLF。
+    生产门禁绑定的是实际部署文件原始 SHA256，因此只有两个文件按 UTF-8 解码并统一换行后
+    完全相同时，才允许把获批部署文件的精确字节复制到隔离目录。返回证据只含摘要和是否
+    发生物化，不包含审批者、规则正文或私有路径。
+
+    审批或部署摘要不匹配、文件无法解码、规则正文真实变化时抛出 ``RuntimeError``；调用方
+    必须停止正式矩阵，不能退回影子模式后继续计分。
+    """
+    deployed_rule = deployment_root / "config/local_exact_intents.yaml"
+    snapshot_rule = snapshot_root / "config/local_exact_intents.yaml"
+    try:
+        approval = json.loads(approval_path.read_text(encoding="utf-8-sig"))
+        approved_sha = approval["ruleSha256"]
+        deployed_bytes = deployed_rule.read_bytes()
+        snapshot_bytes = snapshot_rule.read_bytes()
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise RuntimeError("无法读取获批本地规则部署字节") from exc
+    if not isinstance(approved_sha, str) or hashlib.sha256(deployed_bytes).hexdigest() != approved_sha:
+        raise RuntimeError("部署规则摘要与人工审批不一致")
+    try:
+        deployed_text = deployed_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+        snapshot_text = snapshot_bytes.decode("utf-8-sig").replace("\r\n", "\n").replace("\r", "\n")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError("本地规则不是可核对的 UTF-8 文本") from exc
+    if deployed_text != snapshot_text:
+        raise RuntimeError("规则正文与获批版本不一致")
+    snapshot_sha = hashlib.sha256(snapshot_bytes).hexdigest()
+    materialized = snapshot_sha != approved_sha
+    if materialized:
+        # 复制的是用户已批准的部署字节；不改规则语义，也不生成新的审批记录。
+        snapshot_rule.write_bytes(deployed_bytes)
+    return {
+        "archive_sha256": snapshot_sha,
+        "runtime_sha256": approved_sha,
+        "materialized": materialized,
+        "difference": "checkout_eol_only" if materialized else "none",
+    }
+
+
 def prepare_source_variants(
     base_config_path: Path,
     output: Path,
@@ -803,6 +849,7 @@ def prepare_source_variants(
     _copy_shared_support(base_config_path.parent, private_root)
     variants: dict[str, SourceVariant] = {}
     commits: dict[str, dict[str, str]] = {}
+    runtime_rules: dict[str, dict[str, object]] = {}
     candidate_bridge = phone_repo / "backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
     for variant, ref in refs.items():
         agent_commit = _git(agent_repo, "rev-parse", ref)
@@ -819,6 +866,15 @@ def prepare_source_variants(
             source_root / f"{variant}-phone-{phone_commit[:12]}",
             output.parent / f"{variant}-phone-archive.json",
         )
+        approval_value = base.get("local_rule_approval_path")
+        if approval_value is not None:
+            if not isinstance(approval_value, str) or not Path(approval_value).is_absolute():
+                raise ValueError("AG05 私有配置中的本地规则审批路径必须是绝对路径")
+            runtime_rules[variant] = _materialize_approved_local_rule(
+                agent_repo,
+                agent_snapshot,
+                Path(approval_value),
+            )
         if variant == "control":
             bridge_target = phone_snapshot / candidate_bridge.relative_to(phone_repo)
             bridge_target.parent.mkdir(parents=True, exist_ok=True)
@@ -851,13 +907,25 @@ def prepare_source_variants(
         "service_lifecycle": "每 cell 冷启动；前置不计时；12 预热后 36 正式",
         "network": "同一宿主、相同代理环境、无驱动重试",
         "cache": "每 cell 新进程；同一 cell 先预热后正式",
+        "local_rule_runtime_sha256": (
+            next(iter(runtime_rules.values()))["runtime_sha256"] if runtime_rules else "shadow"
+        ),
     }
     condition_sha = hashlib.sha256(
         json.dumps(condition, ensure_ascii=False, sort_keys=True).encode("utf-8")
     ).hexdigest()
     # 源码身份文件与本轮输出一一对应，避免后续运行覆盖上一轮 master/candidate 绑定。
     (output.parent / f"{output.stem}-source-variants.json").write_text(
-        json.dumps({"commits": commits, "condition": condition, "condition_sha256": condition_sha}, ensure_ascii=False, indent=2)
+        json.dumps(
+            {
+                "commits": commits,
+                "runtime_rules": runtime_rules,
+                "condition": condition,
+                "condition_sha256": condition_sha,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
         + "\n",
         encoding="utf-8",
     )
