@@ -230,7 +230,8 @@ def test_ag05_registered_modules_tests_builds_and_maestro_flows_exist() -> None:
         ("tests/fixtures/ag05-end-to-end/development.yaml", 80, "scenarios"),
         ("tests/fixtures/ag05-end-to-end/calibration.yaml", 40, "scenarios"),
         ("tests/fixtures/ag05-end-to-end/heldout.yaml", 120, "scenarios"),
-        ("tests/fixtures/ag05-end-to-end/performance.yaml", 12, "scenario_ids"),
+        # 性能夹具 r4 把纯场景 ID 升级为带 journey_type/driver 的旅程记录；分母仍固定为十二条。
+        ("tests/fixtures/ag05-end-to-end/performance.yaml", 12, "journeys"),
     ],
 )
 def test_ag05_existing_layered_datasets_have_real_denominators(relative, denominator, container) -> None:
