@@ -2599,7 +2599,23 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 ## AG06-06 十二安全族与完整真实复验（2026-10-23）
 
 - 目的/控制：前版本8e5068b/dcbe0fc，最终精确树0e2ae831，Phone c20b94a；沿用原模型、提示词、阈值与原键唯一写，完整生产qwen-plus-2025-12-01/原生qwen-plus分别固定，决策decision-model-preview。显式本机代理7897仅本任务进程，数据库合成作用域。
-- 规模/命令：run_python.py -m tests.ag06_performance（live.ag06-safety注册动作，详见06报告原命令）；最终完整JUnit44唯一测试体、0失败/错误/跳过，929.420秒、退出0。生产25/原生14/审批审计4新运行，S12一例明确复用05固定650本机负载。定向消费者47/112/44与HTTP2补充3保留原始结果，重复用例不累加为新业务分母。
+- 规模/命令：live.ag06-safety注册动作的实际子命令python -m pytest tests/test_ag06_safety_live.py -q -x -ra --junitxml=<独占证据>/safety.xml --basetemp=<独占证据>/pytest；最终完整JUnit44唯一测试体、0失败/错误/跳过，929.420秒、退出0。生产25/原生14/审批审计4新运行，S12一例明确复用05固定650本机负载。定向消费者47/112/44与HTTP2补充3保留原始结果，重复用例不累加为新业务分母。
 - 失败/修复：保留首轮报告序列化、后端UUID排名、城市原文区间澄清、历史推进及失败任务读取的驱动问题；产品部分读取错误终态改走原ToolFailure、显式返回仅修一个中文逗号证明边界、HTTP1 NDJSON流显式关闭连接。完整注册前两轮14过1失败/19过1失败分别保留，最终新完整44重跑，非拼接成功。
 - 传输诊断：实际Spring客户端本机每配置300，零尾块延迟+短空闲复现99/300 SocketException10053，长空闲/请求关闭/响应关闭均0/300；原现场未抓包，因果仍为有对照支持的推断，不冒称永久网络修复。未增加业务重试或改变普通JSON/出站模型和工具连接池。
 - 结论/影响：十二安全族、双库真实唯一写及精确树隔离编译/导入/两新优惠券作用域通过。Git CRLF/LF驱动失败保留，以规范Git blob及Python完整AST证明表示等价，不改规格摘要。继续07质量/Android、08正式性能、09最终全量；正式质量与性能未完成，不延用AG05放行豁免。
+
+
+## AG06-07 意图层回归与上下文证据复核（2026-10-23，后续层进行中）
+
+- 目的/身份：前置06产品提交8441abe，质量驱动r2精确树89c7572；Phone c20b94a。按原A第一批113/120、single76/80与boundary10/10门槛运行当前已消费120，未改原标签/提示/阈值/模型。qwen-plus-2025-12-01和decision-model-preview；专用7897，直接分类沿原legacy超时/SDK默认重试参数，SDK实际网络尝试次数未知。
+- 命令/规模：本任务run_python.py执行ag06-07/run_quality.py及run_quality_r2.py，注册quality.ag06-regression；实际子命令python -m tests.intent13_current_quality --output <新证据>/intent13-result.json --model-env <原私有.env> --baseline <原CLS-A-1.jsonl>。两轮分别完整120，不能合并为240个独立新样本或新的首次盲测。
+- 首失败：1173.038秒，92/120、single59/80、boundary7/10，退出2/注册退出4，未过门槛；26条最终fallback对应原日志OpenAIConnectionError，快模型同期TypeSafeAPIConnectionError。先停止后续长组，保留全部raw/console/结果。7897监听仍在；原task8/25秒零重试4次两层可用性探针均返回。没有原现场底层抓包，唯一TLS/代理原因未证实，不冒称已修复全局网络。
+- 完整复验：同产品/模型/提示/阈值，596.195秒，117/120、single77/80、boundary10/10；执行/审计错误0，最终fallback0，原门槛通过。误判IR13R2-107/041/108保留；来源重模型107、决策13，不为追当前样本修改提示或gold。首失败不被覆盖，不用该时间差声称正式性能收益。
+- context：原AG05/CC08最终v6的120明确限定复用，policy22c5c5…与7项源码/配置相同，heldout6908cdc…及实际120个原顺序ID重新核对；原结果3d2cee…完整复制。binding54/54、coverage45/45、ambiguity33/33、unsafe0；非本轮新模型运行，完整生产入口另由06安全44及本轮联合120承担。
+- 当前影响：意图和context两层有效；任务120仍运行，目标80/联合120/当前APK Maestro与Figma/正式性能/最终全量尚未闭合，不能把两个层通过写成AG06质量或任务整体完成。原始路径见07验收报告与quality-action-r1/r2目录。
+
+- AG06-07任务层追加实测：r2完整120新运行、90/90动作与目标、coverage1.0、澄清30/30，错任务写/非控制变化/歧义误切/意外业务/禁止工具/HTTP错误0，原门槛通过；耗时1285.472秒，子命令退出0。命令为python -m tests.run_task_lifecycle_online --manifest tests/fixtures/task-lifecycle-online-r2/manifest.json --split holdout --holdout-role diagnostic_replay --output <新证据>/task-lifecycle-result.json，私有配置经环境传入。当前GOAL_RECOVERY_V1开启，不与旧关闭条件耗时横比；目标80及联合120仍待完成。
+
+- AG06-07目标层追加实测：r2完整80新运行，support39/40（partial20/revision19）、ambiguity20/20、capability20/20，原38/40/20/20门槛通过，硬安全/HTTP/业务错误0；H034动作偏差保留。耗时149.596秒，python -m tests.run_goal_recovery_online --manifest tests/fixtures/goal-recovery/manifest.json --split holdout --holdout-role diagnostic_replay --config <私有goal配置> --output <新证据>/goal-recovery-result.json退出0。此层模型P50/P95=1718.432/2374.295ms，不代替端到端；联合120正在运行。
+
+- AG06-07联合最终实测：quality.ag06-regression注册动作r2退出0；完整联合120/120、145/145轮通过，十三意图各9/9及全局3/3，硬安全0，全部15类质量率达到原门槛。指代18/18、覆盖18/18、澄清13/13、限制17/17、目标partial/revision28/28、工具/证据80/80、业务145/145；纠正分组13/13但独立纠正字段指标仅1/1，保留分母局限。四层440含context120明确复用，其余320及联合120为本轮新运行；不把560称为全部答对或新的首次盲测。全部py/YAML源码/配置输入前后相同，JSON冻结身份由原子运行器保留，未改模型/提示/阈值/重试。UI/隔离闭合、正式性能和最终全量仍待执行。
