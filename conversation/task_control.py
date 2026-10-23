@@ -3,6 +3,9 @@
 依赖TaskStore、Spring权威管理客户端和原RunEngine。ContextVar只关联本请求认领，
 业务安全仍以MySQL/Spring栅栏为准，不用进程锁或网络断线判断业务是否提交。
 """
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import trace_copy
 import asyncio
 import copy
 import time
@@ -212,7 +215,7 @@ class TaskRuntime:
         ctx=self.active()
         async with ctx['save_lock']:
             await self.guard()
-            version=await asyncio.to_thread(self.store.save_checkpoint,ctx['fence'],ctx['owner'],copy.deepcopy(state))
+            version=await asyncio.to_thread(self.store.save_checkpoint,ctx['fence'],ctx['owner'],trace_copy(state))
             state['checkpointVersion']=version
 
     async def action_version(self,state,node,tool,payload):

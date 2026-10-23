@@ -6,6 +6,9 @@ Planner 位于“复合意图判断”和“计划校验器”之间：它读取
 Validator 统一完成。
 """
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed,traced_ainvoke,traced_invoke
 import inspect
 import json
 import uuid
@@ -106,7 +109,7 @@ class DAGPlanner:
         wire=request.context_session.render(callsite,request.query,
             {'messages':[{'role':'system','content':prompt}],**self._model._default_params},intent='composite',purpose='mixed')
         messages=wire.pop('messages')
-        return await self._model.ainvoke(messages,**wire)
+        return await traced_ainvoke("model.plan",self._model.ainvoke,messages,**wire)
 
     @staticmethod
     def _load_config(path: Path) -> dict[str, Any]:
@@ -125,18 +128,19 @@ class DAGPlanner:
             raise DAGPlannerError("planner_config_error", "Planner max_tasks 必须固定为 8")
         return raw
 
+    @observed("model.plan")
     async def _invoke_model(self, prompt: str) -> Any:
         """兼容异步、同步和可调用模型入口，并统一模型异常错误码。"""
         try:
             async_method = getattr(self._model, "ainvoke", None)
             if callable(async_method):
-                response = async_method(prompt)
+                response = traced_invoke("model.plan",async_method,prompt)
             else:
                 sync_method = getattr(self._model, "invoke", None)
                 callable_method = sync_method if callable(sync_method) else self._model
                 if not callable(callable_method):
                     raise TypeError("Planner 模型没有可调用入口")
-                response = callable_method(prompt)
+                response = traced_invoke("model.plan",callable_method,prompt)
             if inspect.isawaitable(response):
                 response = await response
             return response

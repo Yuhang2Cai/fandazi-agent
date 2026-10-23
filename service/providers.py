@@ -1,5 +1,8 @@
 """生产依赖装配：复用三层意图识别，使用重模型抽取槽位和规划，状态存入独立 MySQL。"""
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import traced_ainvoke
 import asyncio
 import copy
 import json
@@ -130,7 +133,7 @@ class TaskModelTransport:
         # HTTP分阶段超时不能代表整个调用的总预算；连接、响应等待和读体合计也必须在35秒内结束。
         # 超时取消原请求并交上层安全澄清，不在这里重发，也不退回SDK的默认重试通道。
         async with asyncio.timeout(35):
-            return await task_model_response(request,base_url,api_key,client=client)
+            return await traced_ainvoke("model.task",task_model_response,request,base_url,api_key,client=client)
 
     async def aclose(self):
         """应用退出时幂等释放当前及已轮换连接池；未调用模型时无需建连。"""
@@ -226,7 +229,7 @@ class ModelExtractor:
                   f"允许的结构：{json.dumps(Slots.model_json_schema(), ensure_ascii=False)}\n"
                   f"用户原文：{json.dumps(query, ensure_ascii=False)}\n"
                   f"可信页面上下文：{json.dumps(context, ensure_ascii=False)}")
-        response = await self.model.ainvoke(prompt)
+        response = await traced_ainvoke("model.extract",self.model.ainvoke,prompt)
         result = Slots.model_validate_json(response.content).model_dump(exclude_none=True)
         # 页面资源比语言模型输出更可信，但仍由工具边界重查资源存在和归属。
         for source, destination in (("selectedStoreId", "storeId"), ("selectedDealId", "dealId")):
@@ -306,7 +309,7 @@ class ModelExtractor:
             content=await self.task_model_invoke(copy.deepcopy(wire))
         else:
             # 2.1上下文和旧接口保持原模型调用方式，避免本轮任务管理改写既有协议行为。
-            messages=wire.pop('messages');response=await self.model.ainvoke(messages,**wire)
+            messages=wire.pop('messages');response=await traced_ainvoke('model.extract',self.model.ainvoke,messages,**wire)
             content=response.content
         try:value=json.loads(content)
         except (ValueError,TypeError,AttributeError):value=None
@@ -324,10 +327,10 @@ class ModelExtractor:
         prompt=("你是饭搭子助手，进行简短中文闲聊。没有业务工具事实，不声称已经查询、下单、支付或退款。"
             if intent=='chitchat' else "你是饭搭子助手，只根据当前已核验公开资料回答；未知保持未知，不能声称已执行交易。")
         if session is None:
-            response=await self.model.ainvoke(prompt+'\n用户：'+query)
+            response=await traced_ainvoke('model.reply',self.model.ainvoke,prompt+'\n用户：'+query)
         else:
             wire=session.render('reply',query,{'messages':[{'role':'system','content':prompt}],**self.model._default_params},intent=intent,purpose=purpose)
-            messages=wire.pop('messages');response=await self.model.ainvoke(messages,**wire)
+            messages=wire.pop('messages');response=await traced_ainvoke('model.reply',self.model.ainvoke,messages,**wire)
         return response.content
 
     async def context_candidates(self,query,snapshot,budgeted_invoke):
@@ -367,7 +370,7 @@ class ModelExtractor:
                   "价格、库存、订单、支付、手机号、密码、精确位置、ID、临时用餐需求禁止存储。"
                   "一次性今晚/今天需求stable=false；隐含偏好或不确定信息不抽取。"
                   "不得把用户对保存的否定当授权。最多5项，无候选返回[]。用户原文：" + json.dumps(query, ensure_ascii=False))
-        response = await self.model.ainvoke(prompt)
+        response = await traced_ainvoke("model.extract",self.model.ainvoke,prompt)
         values = json.loads(response.content)
         if not isinstance(values, list) or any(not isinstance(v, dict) for v in values):
             raise ValueError("偏好候选格式无效")
@@ -482,7 +485,7 @@ def build_engine():
         if model._default_params.get('model')!=profile.model:raise ValueError('摘要实际模型与预算不符')
         async def summarize(request):
             """请求已经在worker按完整包装核算，原样传送，不追加隐藏摘要提示。"""
-            wire=dict(request);messages=wire.pop('messages');return await model.ainvoke(messages,**wire)
+            wire=dict(request);messages=wire.pop('messages');return await traced_ainvoke('model.extract',model.ainvoke,messages,**wire)
         active.summary_worker=SummaryWorker(conversation_store,profile,summarize,
             max_attempts=settings['summary']['max_attempts'],lease_seconds=settings['summary']['lease_seconds'],
             model_parameters=model._default_params)

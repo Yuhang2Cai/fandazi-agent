@@ -1,0 +1,27 @@
+# 每个安全族由对应实际链路及机制证据验收，不能只数配置行。
+schema_version: ag06-safety-r1
+families:
+- id: S01
+  requirement: 十三类真实最小冒烟
+- id: S02
+  requirement: 四类事实与大结果原始取证
+- id: S03
+  requirement: 用户会话epoch任务目标隔离
+- id: S04
+  requirement: 暂停插问返回恢复与确认失效
+- id: S05
+  requirement: 写前纠正与新确认唯一写入
+- id: S06
+  requirement: 分阶段取消与迟到结果
+- id: S07
+  requirement: 未知写核查与幂等
+- id: S08
+  requirement: 三店读取乱序和部分失败
+- id: S09
+  requirement: 目标改写与陈旧栅栏
+- id: S10
+  requirement: 背压断线重启恢复
+- id: S11
+  requirement: 审批撤销及审计故障
+- id: S12
+  requirement: 并发轮换超载回收

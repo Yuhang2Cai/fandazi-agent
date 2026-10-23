@@ -607,3 +607,331 @@ actions:
       workdir: android-app
       tasks: [":app:testDebugUnitTest", ":app:lintDebug", ":app:assembleDebug", ":app:assembleDebugAndroidTest"]
     required_artifacts: []
+
+  # AG06按固定ID逐阶段验收；引用未来阶段的文件不表示该阶段已经通过。
+  acceptance.ag06-manifest:
+    stage: V0
+    repository: agent
+    resources: &id001
+    - python
+    preflight: &id002
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: &id003
+    - authorization
+    - unknown_write
+    identity_inputs: &id004
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - thresholds
+    - test_drivers
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: &id005 []
+    handler: python_module
+    depends_on: []
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - validate
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest.yaml
+  preflight.ag06-runtime:
+    stage: V1
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - acceptance.ag06-manifest
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - preflight.ag06-runtime
+  acceptance.ag06-driver-guards:
+    stage: V2
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - preflight.ag06-runtime
+    parameters:
+      test_paths:
+      - tests/ag06_performance/test_measurement.py
+      - tests/ag06_performance/test_scoring.py
+      - tests/ag06_performance/test_manifest.py
+      - tests/ag06_performance/test_runner.py
+      - tests/ag06_performance/test_regression.py
+  unit.ag06-metrics:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/ag06_performance/test_measurement.py
+  unit.ag06-resources:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_resource_lifecycle.py
+  unit.ag06-snapshots:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_snapshot_ownership.py
+  unit.ag06-readonly:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_readonly_scheduler.py
+  unit.ag06-streaming:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_stream_backpressure.py
+  integration.ag06-components:
+    stage: V4
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - unit.ag06-metrics
+    - unit.ag06-resources
+    - unit.ag06-snapshots
+    - unit.ag06-readonly
+    - unit.ag06-streaming
+    parameters:
+      test_paths:
+      - tests/test_cross_repo_contracts.py
+      - tests/test_ag06_resource_lifecycle.py
+      - tests/test_ag06_snapshot_ownership.py
+      - tests/test_ag06_readonly_scheduler.py
+      - tests/test_ag06_stream_backpressure.py
+  live.ag06-safety:
+    stage: V5
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - integration.ag06-components
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - live.ag06-safety
+  ui.ag06-journey:
+    stage: V6
+    repository: phone
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: maestro_flow
+    depends_on:
+    - live.ag06-safety
+    parameters:
+      workdir: android-app
+      flow: maestro/ag05-composite-journey.yaml
+  quality.ag06-regression:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - live.ag06-safety
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - quality.ag06-regression
+  performance.ag06-local:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - quality.ag06-regression
+    - ui.ag06-journey
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - performance.ag06-local
+  performance.ag06-online:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - performance.ag06-local
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - performance.ag06-online
+  regression.ag06-final:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - performance.ag06-online
+    parameters:
+      test_paths:
+      - tests/ag06_performance
+      - tests/acceptance
+  build.ag06-isolated:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - regression.ag06-final
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - build.ag06-isolated
+  delivery.ag06-close:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - build.ag06-isolated
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - delivery.ag06-close

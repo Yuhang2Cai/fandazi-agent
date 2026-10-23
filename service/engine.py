@@ -1,5 +1,8 @@
 """团购任务状态机：分类只决定入口，单目标工作流与复合 DAG 分别执行真实 Spring 工具。"""
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed,trace_copy
 import asyncio
 import copy
 import logging
@@ -61,7 +64,7 @@ class RunEngine:
         # 只有明确无写入不明的取消进入此标记；终态包装器会在发送前同事务保存全部事实。
         if state.get('_contextAtomicCancel'):return
         if self.task_runtime is not None and self.task_runtime.active():await self.task_runtime.save(state)
-        else:await asyncio.to_thread(self.store.save,copy.deepcopy(state))
+        else:await asyncio.to_thread(self.store.save,trace_copy(state))
         if record_pending and self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_pending
             # 私有检查点先成功保存，再投影公开停点；会话记录故障不抹掉已有写入不明检查点。
@@ -176,6 +179,7 @@ class RunEngine:
             raise HTTPException(409, "上下文协议不兼容，请先在原版本结束当前任务")
         return state
 
+    @observed("run.total",trace_argument="request")
     async def execute(self, request, emit):
         """按已协商协议执行；持久任务协议委托协调器，不落入旧版取消/填槽流程兜底。"""
         if request.schema_version in {'2.2','2.3'}:

@@ -1,5 +1,8 @@
 """公开 NDJSON 构造：事件身份取自可信请求，序号在本轮 traceId 中严格递增。"""
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed
 import json
 import uuid
 
@@ -21,6 +24,7 @@ class EventStream:
         self.request, self.contracts, self.queue = request, contracts, queue
         self.sequence = 0
 
+    @observed("stream.enqueue")
     async def emit(self, kind, payload, status="running", plan_id=None,task_event=None):
         """验证后发送一行事件；确认凭证只能留在私有状态，不能出现在公开载荷。"""
         # 事件版本来自已验证的内部请求，卡片和工具仍使用各自独立的 1.1 契约。

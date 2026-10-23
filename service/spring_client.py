@@ -1,5 +1,8 @@
 """Spring 版本化工具唯一 HTTP 边界：白名单、短时身份 JWT、结构校验与安全错误分类。"""
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import recorder
 import time
 
 import httpx
@@ -36,7 +39,9 @@ class SpringToolClient:
         try:
             async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, timeout=20, trust_env=False) as client:
                 path='/internal/v2/tools/' if task_protocol else '/internal/v1/tools/'
-                response = await client.post(path+name, json=body, headers={"Authorization": "Bearer " + token})
+                with recorder.span("tool.http",request.trace_id) as span:
+                    span.count("tool_calls")
+                    response = await client.post(path+name, json=body, headers={"Authorization": "Bearer " + token})
         except httpx.RequestError as error:
             # 写响应丢失时不能知道提交结果，禁止自动重复；不公开可能包含地址的底层错误正文。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具连接中断，请先查看业务记录确认结果", not writing, writing) from error

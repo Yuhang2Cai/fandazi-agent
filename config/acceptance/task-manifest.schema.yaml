@@ -172,3 +172,22 @@ $defs:
       - ui.maestro.ag05
       - quality.ag05
       - performance.ag05
+
+      # AG06新增的受信动作与策略同步，不能以任意字符串执行。
+      - acceptance.ag06-manifest
+      - preflight.ag06-runtime
+      - acceptance.ag06-driver-guards
+      - unit.ag06-metrics
+      - unit.ag06-resources
+      - unit.ag06-snapshots
+      - unit.ag06-readonly
+      - unit.ag06-streaming
+      - integration.ag06-components
+      - live.ag06-safety
+      - ui.ag06-journey
+      - quality.ag06-regression
+      - performance.ag06-local
+      - performance.ag06-online
+      - regression.ag06-final
+      - build.ag06-isolated
+      - delivery.ag06-close

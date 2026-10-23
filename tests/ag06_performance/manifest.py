@@ -1,0 +1,50 @@
+"""AG06 冻结输入加载：摘要、路径、旅程、分母与回归模式在运行前核对。"""
+from __future__ import annotations
+import hashlib
+from pathlib import Path
+import re
+import yaml
+from tests.ag05_evaluation.performance import REQUIRED_JOURNEY_TYPES
+
+MATRIX={"concurrency":[1,5,20],"batches":3,"warmup_per_cell":12,"samples_per_cell":36}
+"""正式矩阵沿用AG05冻结分母，不能从命令行减少样本。"""
+FILE_KEYS=frozenset({"ag05_manifest","performance","development","heldout","thresholds","safety","specification","frozen_plan","instrumentation","spring_instrumentation"})
+"""每个文件都用原字节摘要绑定；活动进度不替代已批准的r1计划标准。"""
+
+def file_sha(path):
+    """计算完整原字节SHA256，拒绝用规范化文本摘要隐藏配置漂移。"""
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def repository_root(path):
+    """按固定tests/fixtures/任务目录恢复仓根；临时测试可以显式注入根目录。"""
+    return Path(path).resolve().parents[3]
+
+def load_manifest(path,*,root=None):
+    """加载严格清单并验证全部引用；错误在任何模型或业务调用之前抛出ValueError。"""
+    path=Path(path).resolve()
+    root=Path(root).resolve() if root else repository_root(path)
+    raw=yaml.safe_load(path.read_text(encoding="utf-8"))
+    keys={"schema_version","control","files","journeys","safety_families","quality_mode","matrix"}
+    if not isinstance(raw,dict) or set(raw)!=keys or raw["schema_version"]!="ag06-performance-r1":
+        raise ValueError("AG06清单结构无效")
+    if not isinstance(raw["control"],dict) or set(raw["control"])!={"agent","phone"}:
+        raise ValueError("AG06双仓控制缺失")
+    if any(not isinstance(v,str) or not re.fullmatch("[0-9a-f]{40}",v) for v in raw["control"].values()):
+        raise ValueError("AG06控制提交必须为完整SHA")
+    if raw["journeys"]!=list(REQUIRED_JOURNEY_TYPES) or raw["matrix"]!=MATRIX:
+        raise ValueError("AG06正式旅程或分母漂移")
+    if raw["safety_families"]!=[f"S{i:02d}" for i in range(1,13)] or raw["quality_mode"]!="regression":
+        raise ValueError("AG06安全族或回归身份缺失")
+    if not isinstance(raw["files"],dict) or set(raw["files"])!=FILE_KEYS:
+        raise ValueError("AG06冻结输入不完整")
+    for label,entry in raw["files"].items():
+        if not isinstance(entry,dict) or set(entry)!={"path","sha256"}:
+            raise ValueError("AG06文件绑定结构无效")
+        relative=Path(entry["path"])
+        candidate=(root/relative).resolve()
+        # 绝对路径、上级跳转和符号链接逃逸均不能读取仓库之外的任意文件。
+        if relative.is_absolute() or not candidate.is_relative_to(root):
+            raise ValueError("AG06输入路径逃逸")
+        if not candidate.is_file() or file_sha(candidate)!=entry["sha256"]:
+            raise ValueError("AG06冻结文件缺失或摘要漂移："+label)
+    return raw

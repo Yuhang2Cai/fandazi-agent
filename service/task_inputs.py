@@ -3,6 +3,9 @@
 本模块不受理业务轮次、不暂停任务、不调用领域工具；只有全部新目标验证完成，Spring
 才可按原目录版本发起控制。模型调用在事务外，重试由MySQL原输入回执保持同一解释。
 """
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed
 import asyncio
 import copy
 import json
@@ -191,6 +194,7 @@ class TaskInputCoordinator:
         """engine复用原13类分类及解释；store为同MySQL任务仓储，semantic有明确入口预算。"""
         self.engine=engine;self.store=store;self.interpreter=TaskInterpreter(semantic)
 
+    @observed("input.total",trace_argument="payload")
     async def interpret(self,payload):
         """输入/查重→纯归属→必要新run分类/目的→唯一持久结果；任何失败不暂停原任务。"""
         raw=payload.model_dump();scope=ConversationScope(user_id=payload.scope.userId,session_id=payload.scope.sessionId,epoch=payload.scope.conversationEpoch)

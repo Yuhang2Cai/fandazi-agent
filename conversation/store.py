@@ -3,6 +3,9 @@
 依赖 SQLAlchemy 与 MySQL 8。事务中只执行本地确定性数据处理，不调用模型或
 外部工具；业务运行检查点和交易表不属于此模块的清理范围。
 """
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed
 from datetime import datetime, timedelta, timezone
 import copy
 import hashlib
@@ -217,6 +220,7 @@ class ConversationStore:
         connection.execute(statement.on_duplicate_key_update(scope_key=statement.inserted.scope_key))
 
     @staticmethod
+    @observed("snapshot.project")
     def _project(scope,version,events):
         """按可信顺序重放；缺输入轮或显式历史故障保持缺口，不能包装成完整历史。"""
         ordered=tuple(sorted(events,key=lambda row:(row.turn_seq,row.event_seq,row.source_id)))

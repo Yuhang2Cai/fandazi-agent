@@ -1,5 +1,8 @@
 """短期任务持久化：独立 Agent MySQL 保存暂停槽位和内部凭证，公开事件不含这些私有字段。"""
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed,trace_copy
 import copy
 from contextlib import nullcontext
 from datetime import datetime, timezone
@@ -30,6 +33,7 @@ class MySqlRunStore:
             value = connection.execute(select(self.runs.c.snapshot).where(self.runs.c.run_id == run_id)).scalar_one_or_none()
             return copy.deepcopy(value)
 
+    @observed("snapshot.db")
     def save(self, state, *, connection=None):
         """保存恢复检查点；同引擎活动连接可与公开控制事实共用事务，异常交调用方整体回滚。
 
@@ -40,7 +44,7 @@ class MySqlRunStore:
         from sqlalchemy.dialects.mysql import insert
         now = datetime.now(timezone.utc).replace(tzinfo=None)
         statement = insert(self.runs).values(run_id=state["runId"], user_id=state["userId"],
-                                             session_id=state["sessionId"], snapshot=copy.deepcopy(state), updated_at=now)
+                                             session_id=state["sessionId"], snapshot=trace_copy(state), updated_at=now)
         statement = statement.on_duplicate_key_update(snapshot=statement.inserted.snapshot, updated_at=statement.inserted.updated_at)
         # 复用事务时不自行提交，确保取消检查点失败不会留下公开的取消成功记录。
         with (self.engine.begin() if connection is None else nullcontext(connection)) as connection:

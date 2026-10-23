@@ -1,0 +1,60 @@
+# AG06必需动作不得继承AG05性能放行；进度另记。
+schema_version: acceptance-v2
+task_id: ag06-latency-resources
+repositories:
+  agent:
+    root_env: AGENT_ROOT
+    base_commit: 81dbbdd6bc479cb5b098abc7e24d6b710306563f
+  phone:
+    root_env: PHONE_ROOT
+    base_commit: 1dd17b02cfc35082e93fbfc31b0ef84ddd547e90
+frozen_inputs:
+  specifications:
+  - path: docs/superpowers/specs/2026-10-23-ag06-latency-resource-design.md
+    sha256: 797ea5ce5a022cf93731f9d6db856add9f040831d0fc3eb7733252a06f7813b0
+  plans:
+  - path: tests/fixtures/ag06-latency-resources/r1-implementation-frozen.md
+    sha256: 527a68b85f8b398a1fc5b71907b8684636cf32f08fcb944f89b407f666778eb1
+  contracts:
+  - path: config/acceptance/ag06-thresholds.yaml
+    sha256: 320aa7247c4476462816bccddcc50314efcc38ea3de0190a3d1c1b344fe7b83a
+  - path: tests/fixtures/ag06-latency-resources/manifest.yaml
+    sha256: 2dc45e1e34bd899439129b02dd33b6ba8e2465511229bda3ef0796ed588e6248
+  - path: config/acceptance/task-manifest.schema.yaml
+    sha256: 8b65544f0e424d5af813ae01b46f7be61c8410f71f9336bac06022e31dc59331
+  datasets:
+  - path: tests/fixtures/ag05-end-to-end/performance.yaml
+    sha256: 7d4ea14d6c780e9f20f7ac26a07c61fd9910952d47ee2e7e818b129044e62ec4
+    denominator: 12
+  - path: tests/fixtures/ag05-end-to-end/development.yaml
+    sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+    denominator: 80
+  - path: tests/fixtures/ag05-end-to-end/heldout.yaml
+    sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
+    denominator: 120
+  - path: tests/fixtures/ag06-latency-resources/safety.yaml
+    sha256: 6a1cf77adfe0e995ead5df7bfa7f74045f1f66eaf5538e2507f15547edc7ca9f
+    denominator: 12
+change_categories: []
+mandatory_actions:
+- acceptance.ag06-manifest
+- preflight.ag06-runtime
+- acceptance.ag06-driver-guards
+- unit.ag06-metrics
+- unit.ag06-resources
+- unit.ag06-snapshots
+- unit.ag06-readonly
+- unit.ag06-streaming
+- integration.ag06-components
+- live.ag06-safety
+- ui.ag06-journey
+- quality.ag06-regression
+- performance.ag06-local
+- performance.ag06-online
+- regression.ag06-final
+- build.ag06-isolated
+- delivery.ag06-close
+- agent.full-regression
+- crossrepo.contract-combination
+requested_actions: []
+evidence_root: .runtime/acceptance/ag06-latency-resources

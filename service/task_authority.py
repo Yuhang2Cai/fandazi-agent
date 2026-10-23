@@ -2,6 +2,9 @@
 
 这些能力不注册为模型工具；URL与身份只来自服务配置/可信受理，失败不回退旧协议。
 """
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed
 import logging
 import time
 from urllib.parse import quote
@@ -22,6 +25,7 @@ class TaskAuthorityClient:
         """注入受控地址/短期JWT密钥及明确测试transport，不接受模型URL。"""
         self.base=base_url.rstrip('/');self.secret=secret;self.transport=transport;self.contracts=Contracts()
 
+    @observed("authority.http")
     async def call(self,method,path,user,*,params=None,body=None):
         """固定短期HS256身份；拒绝非法HTTP/非对象/过大响应，不返回异常正文。"""
         token=jwt.encode(dict(sub=user,exp=int(time.time())+60),self.secret,algorithm='HS256')
@@ -158,6 +162,7 @@ class TaskAuthorityClient:
         # 回查时摘要必须由Spring原回执返回；协调器随后还会与本地候选做最终匹配。
         return self._validate_goal_revision(value,dict(requestId=request_id,candidateHash=value.get('candidateHash')))
 
+    @observed("authority.http")
     async def _goal_revision_request(self,method,suffix,user,*,params=None,body=None):
         """目标版本专用传输：明确4xx与可能已提交的断线/5xx采用不同异常。"""
         token=jwt.encode(dict(sub=user,exp=int(time.time())+60),self.secret,algorithm='HS256')

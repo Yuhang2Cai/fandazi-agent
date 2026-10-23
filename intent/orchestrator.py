@@ -4,6 +4,9 @@
 本模块依赖注入的分类器、DecisionPolicy 和审计仓库；不初始化工具或生成业务执行计划。
 """
 
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import recorder,traced_invoke
 import time
 import uuid
 from dataclasses import replace
@@ -52,7 +55,8 @@ class IntentDecisionOrchestrator:
 
         # 第一层只处理人工审核的整句规则；命中后直接返回，避免无意义的模型调用。
         logger.info("第一层本地规则开始匹配 trace_id=%s", resolved_trace_id)
-        local_result = self._local_classifier.classify(query)
+        with recorder.span("route.local",resolved_trace_id):
+            local_result = self._local_classifier.classify(query)
         if local_result is not None:
             logger.info(
                 "第一层本地规则匹配成功 trace_id=%s intent=%s confidence=%.2f rule_version=%s cleaning_events=%s",
@@ -109,8 +113,8 @@ class IntentDecisionOrchestrator:
         # 第二层负责快速细粒度判断；模型异常和非法结果都转成稳定回退原因。
         try:
             logger.info("第二层决策模型开始匹配 trace_id=%s", resolved_trace_id)
-            decision_result = (self._decision_model.classify(model_query) if context is None
-                               else self._decision_model.classify(model_query,context=context))
+            decision_result = (traced_invoke("model.decision",self._decision_model.classify,model_query) if context is None
+                               else traced_invoke("model.decision",self._decision_model.classify,model_query,context=context))
             if decision_result is None:
                 raise ValueError("决策模型返回空结果")
             accepted, policy_reason = self._policy.evaluate(decision_result)
@@ -160,8 +164,8 @@ class IntentDecisionOrchestrator:
                 resolved_trace_id,
                 fallback_reason,
             )
-            fallback_result = (self._fallback_model.classify(model_query) if context is None
-                               else self._fallback_model.classify(model_query,context=context))
+            fallback_result = (traced_invoke("model.fallback",self._fallback_model.classify,model_query) if context is None
+                               else traced_invoke("model.fallback",self._fallback_model.classify,model_query,context=context))
             if fallback_result is None:
                 raise ValueError("重型模型返回空结果")
             logger.info(

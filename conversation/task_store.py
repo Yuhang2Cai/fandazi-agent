@@ -3,6 +3,9 @@
 依赖MySqlRunStore及同引擎ConversationStore；短事务只做本地校验和写库，禁止HTTP/
 模型等待。生产不使用SQLite或内存兜底，进程租约到期只供核查，不能重跑未知执行。
 """
+
+# 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
+from service.telemetry import observed,trace_copy
 import copy
 import uuid
 from datetime import datetime,timezone,timedelta
@@ -209,13 +212,14 @@ class TaskStore:
                 owner=owner,state='running',lease_until=now()+timedelta(seconds=90),active_task_key=f.task_key,submitted=False))
             return dict(disposition='claimed',owner=owner,completion=None)
 
+    @observed("snapshot.db")
     def save_checkpoint(self,fence,owner,state):
         """受认领者保存CAS检查点；控制与业务争用同scope锁，晚响应不能覆盖安全停点。"""
         with self.engine.begin() as c:
             f,task,turn=self._guard(c,fence,owner)
             if state['runId']!=turn['run_id'] or state['userId']!=f.scope.user_id or state['sessionId']!=f.scope.session_id:raise TaskConflict('检查点归属不符')
             if state.get('checkpointVersion',0)!=task['checkpoint_version']:raise TaskConflict('检查点版本已变化')
-            snapshot=copy.deepcopy(state);snapshot.update(conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=task['checkpoint_version']+1)
+            snapshot=trace_copy(state);snapshot.update(conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=task['checkpoint_version']+1)
             self.runs.save(snapshot,connection=c);c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(checkpoint_version=task['checkpoint_version']+1))
             return snapshot['checkpointVersion']
 
