@@ -32,12 +32,16 @@ def load_manifest(path,*,root=None):
     keys={"schema_version","control","files","journeys","safety_families","quality_mode","matrix"}
     version=raw.get('schema_version') if isinstance(raw,dict) else None
     # 版本必须显式分流：旧清单的允许字段不放宽，r2多出的策略也不能静默丢失。
-    r2=version=='ag06-performance-r2'
+    r3=version=='ag06-performance-r3'
+    r2=version in {'ag06-performance-r2','ag06-performance-r3'}
     expected_keys=keys|{'local_measurement'} if r2 else keys
-    if not isinstance(raw,dict) or set(raw)!=expected_keys or version not in {'ag06-performance-r1','ag06-performance-r2'}:
+    if r3:expected_keys=expected_keys|{'projection_relative_mode'}
+    if not isinstance(raw,dict) or set(raw)!=expected_keys or version not in {'ag06-performance-r1','ag06-performance-r2','ag06-performance-r3'}:
         raise ValueError("AG06清单结构无效")
     if r2 and raw['local_measurement']!=LOCAL_MEASUREMENT_R2:
         raise ValueError('AG06测量策略漂移或正式分母缩小')
+    if r3 and raw['projection_relative_mode']!='equivalent_or_r2':
+        raise ValueError('AG06投影相对适用范围非法')
     if not isinstance(raw["control"],dict) or set(raw["control"])!={"agent","phone"}:
         raise ValueError("AG06双仓控制缺失")
     if any(not isinstance(v,str) or not re.fullmatch("[0-9a-f]{40}",v) for v in raw["control"].values()):
@@ -47,6 +51,7 @@ def load_manifest(path,*,root=None):
     if raw["safety_families"]!=[f"S{i:02d}" for i in range(1,13)] or raw["quality_mode"]!="regression":
         raise ValueError("AG06安全族或回归身份缺失")
     expected_files=FILE_KEYS|{'measurement_specification','measurement_plan'} if r2 else FILE_KEYS
+    if r3:expected_files=expected_files|{'scope_specification','projection_inputs'}
     if not isinstance(raw["files"],dict) or set(raw["files"])!=expected_files:
         raise ValueError("AG06冻结输入不完整")
     for label,entry in raw["files"].items():
@@ -64,4 +69,6 @@ def load_manifest(path,*,root=None):
         thresholds=yaml.safe_load((root/raw['files']['thresholds']['path']).read_text(encoding='utf-8'))
         if thresholds.get('local_measurement')!=LOCAL_MEASUREMENT_R2:
             raise ValueError('AG06门槛与测量策略不一致')
+        if r3 and thresholds.get('projection_relative_mode')!='equivalent_or_r2':
+            raise ValueError('AG06门槛与相对适用范围不一致')
     return raw

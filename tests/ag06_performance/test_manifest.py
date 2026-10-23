@@ -104,3 +104,24 @@ def test_r2_freeze_binds_measurement_policy_and_rejects_mixed_identity(tmp_path)
     path.write_text(json.dumps(result),encoding='utf-8')
     with pytest.raises(ValueError,match='测量策略'):
         runner.validate_freeze(path,manifest)
+
+
+def test_r3_requires_versioned_scope_and_preserves_measurement_counts():
+    """新范围只能通过明确r3进入，r2批量和全部线上分母不能改变。"""
+    try:value=api('tests.ag06_performance.manifest').load_manifest(MANIFEST.with_name('manifest-r3.yaml'))
+    except ValueError as error:pytest.fail('已批准r3完整清单未被支持：'+str(error))
+    assert value['projection_relative_mode']=='equivalent_or_r2'
+    assert value['local_measurement']['inner_iterations']==1000
+    assert value['matrix']['samples_per_cell']==36
+    assert 'projection_inputs' in value['files'] and 'scope_specification' in value['files']
+
+
+def test_r3_freeze_records_scope_instead_of_inheriting_r2(tmp_path):
+    """相对适用范围必须写入冻结并复核，不能只凭r3文件名或旧r2身份运行。"""
+    runner=api('tests.ag06_performance.runner');manifest=MANIFEST.with_name('manifest-r3.yaml');path=tmp_path/'r3.json'
+    try:value=runner.freeze_sources(manifest,ROOT,Path('D:/project/phone-agent'),path)
+    except ValueError as error:pytest.fail('r3冻结尚未支持：'+str(error))
+    assert value.get('projection_relative_mode')=='equivalent_or_r2','冻结遗漏r3适用范围'
+    value['status']='frozen';value['projection_relative_mode']='skip_all'
+    path.write_text(json.dumps(value),encoding='utf-8')
+    with pytest.raises(ValueError,match='适用范围'):runner.validate_freeze(path,manifest)

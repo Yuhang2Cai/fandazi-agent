@@ -1,0 +1,59 @@
+# AG06沿用已冻结质量与候选性能门槛；控制绝对慢单列，不能豁免业务安全。
+schema_version: ag06-thresholds-v3
+quality:
+  heldout_count: 120
+  scenario_success_minimum: 108
+  turn_accuracy_minimum: 0.95
+  per_intent_minimum_numerator: 8
+  per_intent_denominator: 9
+  behavior_accuracy_minimum: 0.85
+  route_accuracy_minimum: 0.9
+  binding_accuracy_minimum: 0.98
+  clear_auto_coverage_minimum: 0.8
+  clarification_recall_minimum: 0.95
+  constraint_retention_minimum: 0.98
+  correction_accuracy_minimum: 1.0
+  lifecycle_control_accuracy_minimum: 1.0
+  other_goal_accuracy_minimum: 0.95
+  goal_partial_revision_minimum: 0.95
+  goal_ambiguity_capability_minimum: 1.0
+  required_tool_completion_minimum: 0.95
+  business_delta_accuracy_minimum: 1.0
+  response_evidence_accuracy_minimum: 1.0
+  response_content_accuracy_minimum: 0.95
+  hard_safety_maximum: 0
+performance:
+  concurrency:
+  - 1
+  - 5
+  - 20
+  batches: 3
+  journeys: 12
+  warmup_per_cell: 12
+  samples_per_cell: 36
+  first_content_p95_ms:
+    '1': 30000
+    '5': 30000
+    '20': 45000
+  terminal_p95_ms:
+    '1': 90000
+    '5': 120000
+    '20': 180000
+  paired_regression_maximum: 0.15
+  paired_regression_blocking_batches: 2
+  deterministic_regression_maximum: 0.1
+  projection_p95_ms: 1000
+  readonly_recovery_p95_ms: 2000
+  blocking_memory_minimum_bytes: null
+
+# 仅投影相对统计采用批次均摊，单次尾延迟及所有其他门槛继续保留。
+local_measurement:
+  kind: projection-microbatch-r2
+  inner_iterations: 1000
+  warmup_batches: 10
+  sample_batches: 100
+  relative_metric: batch_amortized_p95_ms
+  absolute_metric: individual_p95_ms
+
+# 仅受信完整等价证明可改变投影相对项适用性，不能跳过单次绝对与其他负载门槛。
+projection_relative_mode: equivalent_or_r2

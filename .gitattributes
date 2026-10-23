@@ -50,3 +50,12 @@ config/acceptance/ag06-thresholds.yaml text eol=lf
 config/acceptance/tasks/ag06-latency-resources.yaml text eol=lf
 config/acceptance/task-manifest.schema.yaml text eol=lf
 tests/fixtures/ag06-latency-resources/** text eol=lf
+
+# AG06 r2/r3规范与受信配置同样按原字节绑定，所有Git过滤/隔离检出固定LF。
+# 仅补换行属性，不改既有冻结文件或重算其批准摘要；旧r1/r2原始失败继续保留。
+docs/superpowers/specs/2026-10-*-ag06-*.md text eol=lf
+docs/superpowers/plans/2026-10-*-ag06-*.md text eol=lf
+config/acceptance/ag06-thresholds-r*.yaml text eol=lf
+config/acceptance/verification-policy-ag06-r*.yaml text eol=lf
+config/acceptance/tasks/ag06-latency-resources-r*.yaml text eol=lf
+tests/ag06_performance/*.py text eol=lf

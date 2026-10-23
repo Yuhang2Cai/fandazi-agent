@@ -73,6 +73,9 @@ def freeze_sources(manifest_path,agent_root,phone_root,output):
     if 'local_measurement' in manifest:
         # 将统计策略写入证据身份，不能只凭同名r2文件或相近提交推断测量口径。
         result['local_measurement']=deepcopy(manifest['local_measurement'])
+    if 'projection_relative_mode' in manifest:
+        # 适用范围是本次用户批准的版本化标准，不能由任一原始样本自行上报。
+        result['projection_relative_mode']=manifest['projection_relative_mode']
     base._atomic_json(output,result)
     return result
 
@@ -155,6 +158,8 @@ def validate_freeze(path,manifest_path):
         raise ValueError("AG06冻结输入漂移")
     if frozen.get('local_measurement')!=manifest.get('local_measurement'):
         raise ValueError('AG06冻结测量策略漂移')
+    if frozen.get('projection_relative_mode')!=manifest.get('projection_relative_mode'):
+        raise ValueError('AG06冻结相对适用范围漂移')
     for variant in ("control","candidate"):
         if set(frozen["sources"].get(variant,{}))!={"agent","phone"}:
             raise ValueError("AG06双仓候选缺失")

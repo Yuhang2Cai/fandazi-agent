@@ -36,3 +36,18 @@ def test_r2_actions_bind_r2_manifest_without_changing_other_projects():
         elif value.handler=='python_module':
             args=parser().parse_args(list(value.parameters['arguments']))
             assert args.manifest.as_posix()=='tests/fixtures/ag06-latency-resources/manifest-r2.yaml'
+
+
+def test_r3_registered_actions_preserve_mandatory_scope_and_other_tasks():
+    """r3适用性只通过显式新版本进入，不能少一个必需动作或改变其他任务命令。"""
+    from tests.ag06_performance.cli import parser
+    original=load_policy(ROOT/'config/acceptance/verification-policy.yaml')
+    policy=load_policy(ROOT/'config/acceptance/verification-policy-ag06-r3.yaml')
+    first=load_task_manifest(ROOT/'config/acceptance/tasks/ag06-latency-resources.yaml',ROOT/'config/acceptance/task-manifest.schema.yaml',original)
+    current=load_task_manifest(ROOT/'config/acceptance/tasks/ag06-latency-resources-r3.yaml',ROOT/'config/acceptance/task-manifest.schema.yaml',policy)
+    assert set(current.mandatory_actions)==set(first.mandatory_actions)
+    for key,value in policy.actions.items():
+        if 'ag06' not in key:assert value==original.actions[key]
+        elif value.handler=='python_module':
+            args=parser().parse_args(list(value.parameters['arguments']))
+            assert args.manifest.as_posix()=='tests/fixtures/ag06-latency-resources/manifest-r3.yaml'

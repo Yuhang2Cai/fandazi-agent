@@ -1,0 +1,40 @@
+{
+  "schema_version": "ag06-projection-inputs-r1",
+  "events": [
+    20,
+    100,
+    500
+  ],
+  "event_kind": "user",
+  "text": "合成历史记录",
+  "snapshot_version": 1,
+  "opaque_scope_policy": "fresh_uuid_per_worker",
+  "baseline_files": {
+    "config/contracts/agent-protocol-v1.yaml": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad",
+    "config/contracts/agent-protocol-v2.1.yaml": "243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd",
+    "config/contracts/agent-protocol-v2.2.yaml": "4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168",
+    "config/contracts/agent-protocol-v2.3.yaml": "4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d",
+    "config/contracts/agent-protocol-v2.yaml": "c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0",
+    "config/contracts/agent-tools-v1.yaml": "2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be",
+    "config/contracts/agent-tools-v2.1.yaml": "4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2",
+    "config/contracts/agent-tools-v2.yaml": "32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5",
+    "config/contracts/manifest.yaml": "f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e",
+    "config/contracts/source.sha256": "864638a92b5af8bbc4a8a1daa11944e5a5be122f0c0847a6e0e4e2578462a682",
+    "conversation/__init__.py": "70ac3fd6e44352e92bf9e59d5df124abe9c6315986bb0b864b35d0e1e3ad9b80",
+    "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+    "conversation/facts.py": "4b9c25dee97d09ef17e71154dfba02ad6059258b6e8ba6d1753d28da51296563",
+    "conversation/models.py": "baf406849e209b0bb59eb9b154f1230c6bab0680e2b539f93de88b63461cf6ca",
+    "conversation/presentation.py": "cd6e516c877a7ce792f1befd4fd67f92027e1282965350fd2a04c5c4590b1740",
+    "conversation/projection.py": "e1d37f625df1a7f0e879e4a6565ca90f6f40760a160e8a956855c52579c60ab2",
+    "conversation/store.py": "cfcfbf73b15e7866ebbef24ff1208b599c1bf7faeb768c98df66a3c3080fe6dd",
+    "conversation/summary.py": "a2d8669fa85831fa2bdbb56368414dce590dd893ed8dba4e925744d4cffac566",
+    "service/__init__.py": "030c3ba47a75fb2aaf94943ddd4b99cb8bf7409f85f0bb61f219478572c66c78",
+    "service/contracts.py": "e4691c8a07eab2c87ee115a270a8c178fc203b0eec534a916d4d108653d26d76",
+    "service/telemetry.py": "c36f542ebeea0aaf8832dec06a4a800f0220bde9c17ff833252dc6c77e2350c1"
+  },
+  "driver_files": {
+    "tests/ag06_performance/local_worker.py": "8bee23db19b694ec8da4290f519e07b4aa200f889e38fcecaed42c7931b03c9c",
+    "tests/ag06_performance/local.py": "e64ee1c0a6194a67fac55532009b3086c0ea7937ffe5750b8a20b35a5bd0fa09",
+    "tests/ag06_performance/microbenchmark.py": "20577865e87fbe3925725f43977d8db0c606e848ffbe7ff508d202c7ef4b0e1f"
+  }
+}
