@@ -2639,3 +2639,17 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 定位：Spring21:33:25 MySQL1213/40001，InnoDB13:33:25事务884606/884604均在agent_sessions.session_id持X gap、等insert intention，回滚其一；原私有锁状态与脱敏deadlock-diagnostic-r1.json保留。普通seed/goalSeed共用同一原生新会话前置。
 - 修复/验证：仅AG06前置适配器串行seed/goalSeed HTTP，真实测量/查询/工具仍并发，保持原计时/工位数且无自动重试。构造器可选工厂默认None等于原环境，质量默认路径不变。有效红测2类、定向101/101、最终精确树隔离42/42；双边真实goal恢复50条限定复用、普通seed并发20各20条新运行，合计90机制探针，0模型/工具/业务增量，不计正式样本。
 - 结论/影响：local-r2失败，08.2/在线矩阵未通过；重新固定身份后完整local-r3，旧8格只作诊断。生产会话首次并发创建风险AG06-B01单列待修复，不将前置适配器冒称产品修复；产品/Phone源码及模型/标准未改，07质量/UI按调用路径等价限定复用。
+
+
+## AG06-08-L3 / M01—M04 局部性能与微基准测量诊断（修订草案未生效）
+
+- 目的：保留r1正式失败，检验100事件投影的10%相对门槛是否会对同一实现误报，并以固定单因素对照设计可复核测量方案。Agent正式源73fb655a5bd30a355f6179a3ff96913778fdf197、Phone c20b94adab647305c63014001851d0453d80abc3；原控制81dbbdd/1dd17b0。正式产品、模型/提示词/阈值/数据集未改。
+- L3正式局部：benchmark-local使用manifest.yaml及candidate-freeze-r6.json，新目录local-r3；原C1/C5/C20×三批AB/BA/AB，10预热+100正式/每组，18格计划。实际C1六格后退出4，deterministic_regression_failed；六组共3600正式快照/投影、600正式只读恢复和420预热功能/业务均无错误，但100事件投影两批0.0709→0.0863ms（+21.7%）、0.0768→0.0873ms（+13.7%）触发原门槛。原始慢样本全部保留，其余12格及在线18格未运行，不能称性能达标。
+- 控制变量：M01—M04均在同一固定机、默认GC/默认hash种子、同源对同源、实际MySQL和真实投影完整性断言下执行；GC与亲和性仅在明确对照组变动。12/24个worker均按预先计划，不因结果重复抽到通过。related projection/store/models/telemetry四个模块双方逐字节一致；原正式worker SHA256 a625e88746a160f3338cac12deb965662f258df20d9b3138eece895434478503保持。
+- M01同源码A/A：12个原worker、两源各三对C1，六组各10+100，共7200正式诊断操作/720预热。控制源B/A三批1.5399/1.1681/1.2002，原规则三批均误报；候选源0.7676/0.8108/0.8326，按预设单向规则未误报。不反转方向挑选主要结论。
+- M02亲和性：24个原worker，unbound/fixed_cpu交错；仅自有子进程绑定CPU2并回读验证，未动其他进程或系统计划。14400正式诊断/1440预热。控制绑定组1.1174/0.6956/1.9212，仍两批误报，其他三个组未触发；不能据绑定修复正式环境。
+- M03组间GC：24个诊断worker，normal_gc/reset_between_groups交错；每组预热前collect，正式期间GC始终启用。14400正式诊断/1440预热。四组均未触发预设两批规则，包括未collect普通组；控制普通组单批仍为1.4678。没有证据证明collect产生唯一、稳定改善，未将该轮无失败当作修复。
+- M04批次原型：12个诊断worker，只改变100事件/C1投影为10批预热+100批正式、每批1000真实调用；共1200000次正式投影/120000预热，其他五组6000正式/600预热保留原方法。全部100000个单次值/worker及批总墙钟保留。控制三对均摊P95比值1.0294/1.0028/1.0380，候选1.0449/1.0913/0.9141，均在±10%内；单次P95仍约0.0858—0.0940ms。只支持100/C1设计诊断，20/500及C5/C20、正式实现尚未验证，非正式r2通过。
+- 运行命令：L3为`python run_python.py -m tests.ag06_performance.cli benchmark-local --manifest tests/fixtures/ag06-latency-resources/manifest.yaml --freeze .runtime/acceptance/ag06-latency-resources/ag06-08/candidate-freeze-r6.json --output .runtime/acceptance/ag06-latency-resources/ag06-08/local-r3/result.json`（包装器位于本任务.runtime根）。M01—M04分别`python -X utf8 .runtime/acceptance/ag06-latency-resources/ag06-08/diagnose_projection_aa.py`、`diagnose_projection_affinity.py`、`diagnose_projection_gc.py`、`diagnose_projection_macro.py`（后3同目录），调度和全部worker退出0。四诊断状态observed、formal_performance=false，不进入正式分母。
+- 证据：上述目录local-r3、projection-aa-r1、projection-affinity-r1、projection-gc-r1、projection-macro-aa-r1的原始JSON/计划/日志和projection-source-equality.json；[08报告](../verification/ag06-latency-resources/ag06-08/acceptance.md)含失败、修复边界和共享检查点。
+- 结论与影响：原采样对该量级存在不稳定性，无法确定唯一噪声来源，不能因此把r1判通过。已形成[测量修订草案](../superpowers/specs/2026-10-23-ag06-microbenchmark-measurement-amendment.md)和[逐步实施补充](../superpowers/plans/2026-10-23-ag06-microbenchmark-measurement-amendment.md)，待用户明确确认；原正式代码、统计口径、冻结全文和失败均不改。建议只修改纯CPU相对指标，全部单次/绝对尾延迟、快照/恢复、在线216/648、质量/安全/UI/隔离/最终全量继续必需。当前40/49、08.2受阻、master未合入。

@@ -1,6 +1,6 @@
 # AG06-08 固定性能矩阵按步骤验收
 
-当前状态：40/49，08.1通过；local-r2在8格后因前置建会话死锁失败。前置隔离修复101驱动/90真实探针通过，最终QA隔离进行中，准备完整local-r3；08.2—5及09未完成，master未合入。
+当前状态：40/49，local-r3在6格后触发projection:100两批超过10%相对退化，退出4；功能/业务通过但性能未过。同源码A/A已复现原门槛假退化；CPU亲和性及组间GC对照未证明可靠修复。固定1000次批量的原型在100事件/C1六对A/A内未触发假退化，但其他规模/并发未证明。已编制r2修订规格与实施补充草案，待用户明确确认，正式代码/门槛尚未改变；08.2及后续未完成，未合入master。
 
 前置：Agent `68898a4`、Phone `c20b94a`，原控制master `81dbbdd`/`1dd17b0`；两个master未动。主Agent顺序执行。07产品/质量/UI通过，设备/8116/8117服务已释放，删除8个自有临时APK共979843524字节。当前仅有本轮报告新增；公共驱动修复须限定QA输入，不改模型/金标/阈值/控制业务。
 
@@ -101,3 +101,52 @@ Spring 2026-10-23 21:33:25日志明确MySQL1213/SQLState40001、insert agent_ses
 
 
 最终前置适配器隔离：精确树3f533909d4492da867fb4b29839d270f5ec70dcd规范导出后compile/import及42个相关QA/原契约测试全部通过、0失败/错误/跳过，9.28秒。普通seed与goalSeed两个事件红/绿完整；非seed不受锁阻塞。完整定向101/101退出0与50条goalSeed限定复用+40条普通seed新运行明确区分，原r2失败不计通过。新冻结将写明双方相同前置串行、真实测量工位并发/计时/分母不变；下一轮必须完整local-r3，不复用r2成功格。
+
+
+local-r3正式冻结：Agent `73fb655a5bd30a355f6179a3ff96913778fdf197`、Phone `c20b94adab647305c63014001851d0453d80abc3`；candidate-freeze-r6.json SHA256 `8c39aca4a9bad1539ad91cc1f05cbdfa9e1fa40441bcebebb8d4868e2d40ecc5`。两边相同CPU interval-r1与seed-transactions-r1前置，所有原门槛/10+100/18格及产品输入不变，4条模型冒烟只限定用于未受影响本地部署（在线前仍需更新外部可达性探针）。工作区仅报告更新；local-r3完整新目录，不拼接r2。
+
+
+<!-- AG06局部r3动态开始 -->
+
+## 局部r3动态检查点
+
+原始状态`failed`，完整格6/18；失败码`['deterministic_regression_failed']`。只有完整全部门槛通过才能勾08.2。
+
+| 版本/并发/批 | 恢复预热/正式 | 恢复P95 ms | CPU峰值%（多核累计） | 有效CPU区间 | RSS峰值字节 |
+|---|---|---|---|---|---|
+| control/C1/b1 | 10/100 | 89.771 | 408.2 | 1132 | 1068863488 |
+| candidate/C1/b1 | 10/100 | 80.942 | 348.9 | 1127 | 1064321024 |
+| candidate/C1/b2 | 10/100 | 56.511 | 221.8 | 1097 | 1061326848 |
+| control/C1/b2 | 10/100 | 107.547 | 302.8 | 1128 | 1083146240 |
+| control/C1/b3 | 10/100 | 60.823 | 306.6 | 1095 | 1058185216 |
+| candidate/C1/b3 | 10/100 | 81.378 | 260.9 | 1094 | 1058840576 |
+
+原始证据`.runtime/acceptance/ag06-latency-resources/ag06-08/local-r3/result.json`，当前检查点SHA256 `0d7b281bdda93925b914759b41922e7fa388095b80a226f57db4e1d0654e393f`。资源/预热/完整原始行保留；未完成格不计通过，不与r1/r2拼接。
+
+<!-- AG06局部r3动态结束 -->
+
+
+## local-r3相对门槛失败
+
+实际6格后退出4，deterministic_regression_failed，停止其余12格，在线未运行。100事件投影第二批0.0709→0.0863ms（+21.7%）、第三批0.0768→0.0873ms（+13.7%），第一批0.114→0.0707ms。差约15.4/10.5微秒，原100个慢样本全部保留；不能用绝对值远小于1秒就豁免原相对门槛。6格所有功能/业务/副作用门禁通过，原CPU/前置问题未再发生。
+
+原始paired-diagnostic-r1.json由原样本重算；control/candidate的conversation/store.py SHA均cfcfbf73…、models.py均baf40684…，不能据一次差异就归因AG06代码变慢。固定projection-aa-r1计划：两份已冻结源各三对A/A，AB/BA/AB共12个原worker，同一pair双标签实际使用同一源/配置；保持原三快照/三投影、每组10预热100正式、C1，保留全部原始值，工作负载结束自行清理独占检查点。先检验相同实现是否也会触发两批10%规则，不条件延长直到得到想要结论。此诊断不能替代正式18格，更不修改门槛或把r3判通过。
+
+## 同源码测量诊断实际结果与修订边界
+
+以下四个固定诊断均已结束，所有worker退出0；`formal_performance=false`、状态`observed`，不能计正式局部/在线通过。每轮开跑前有独占plan.json，所有原始值、首轮异常、源/worker摘要和日志保留；默认正式worker SHA256为a625e88746a160f3338cac12deb965662f258df20d9b3138eece895434478503，正式文件在诊断前后未修改。
+
+| 诊断 | 固定规模与控制变量 | 实际结果与结论 |
+|---|---|---|
+| projection-aa-r1 | 12原worker；两源各3对，同对同源/配置，C1，六组各10+100 | 控制源B/A为1.5399/1.1681/1.2002，三批均超过1.10；候选源0.7676/0.8108/0.8326。按预先规定B/A方向控制组误报，不能据此断言产品优化导致退化。7200正式诊断操作、720预热，不进入正式分母 |
+| projection-affinity-r1 | 24原worker，未绑定/仅自有子PID绑定CPU2交错单因素对照；实际亲和性回读 | 控制绑定组1.1174/0.6956/1.9212，仍两批超过1.10；其余三个组未触发该单向规则。固定CPU不构成稳定修复，未修改全局电源计划、其他进程或正式条件。14400正式诊断操作、1440预热 |
+| projection-gc-r1 | 24诊断worker；普通GC/每投影组预热前collect交错，正式采样GC始终启用 | 四组均未触发预设单向两批规则，普通组也未触发，不能证明collect有效。控制普通单批仍达1.4678；不将该轮“没失败”当解决方案。14400正式诊断操作、1440预热 |
+| projection-macro-aa-r1 | 12诊断worker，只将100事件投影改为1000调用一批；每批每次原始值全保留；C1 | 控制三对1.0294/1.0028/1.0380，候选1.0449/1.0913/0.9141，六对均在±10%内。1200000次正式投影、120000预热；其他五组6000正式+600预热保持原方法。支持修订草案，但20/500及C5/C20、最终实现均未验证，不是正式r2通过 |
+
+原始安全路径为本报告同名`.runtime/acceptance/ag06-latency-resources/ag06-08/`下四个诊断目录的`plan.json`/`result.json`及逐worker文件；对应命令为`python -X utf8 diagnose_projection_aa.py`、`diagnose_projection_affinity.py`、`diagnose_projection_gc.py`、`diagnose_projection_macro.py`（脚本位于上述ag06-08目录），四个调度命令均退出0。读取诊断文件时曾因未显式UTF-8触发UnicodeDecodeError，属于只读整理命令错误，改为read_text(encoding="utf-8")后读取成功；不是产品或验收测试失败。
+
+相关源逐字节一致证据见`projection-source-equality.json`，包括conversation/store.py、models.py、projection.py和service/telemetry.py。现有证据支持“原采样方法对该量级不够稳定”，尚不足以证明唯一噪声来源，也不证明产品性能已满足原r1。
+
+可复核草案：[测量修订规格](../../../superpowers/specs/2026-10-23-ag06-microbenchmark-measurement-amendment.md)和[实施补充](../../../superpowers/plans/2026-10-23-ag06-microbenchmark-measurement-amendment.md)。只建议修改纯CPU投影的相对指标为100批×1000次的批次均摊成本P95；单次100000值的P95≤1秒继续验，其他快照/恢复、在线18格216/648及全部质量/安全/UI/隔离/最终交付不变。改变统计定义需要用户明确确认，当前没有生效；原r1完整规格/冻结计划和失败结果继续保留。当前无在运行的本任务性能worker，不继续无新假设的重复抽样。
+
+本轮草案交付核查（新运行）：`python -X utf8 .runtime/acceptance/ag06-latency-resources/ag06-08/verify_measurement_proposal.py`实际退出0；原完整r1规格、冻结计划、正式worker摘要均保持，49条原标准逐条相同，活动进度40/49；5个自有共享文件字节相同、相对文档链接有效；72个诊断worker原始结果全部退出0、完整六组100正式，批次原型1200000个正式单次值完整/有限/非负。产品/配置/正式测试源无增量，Phone干净，两个master仍81dbbdd/1dd17b0；实际进程清单未发现存活性能/诊断worker。仅新增报告/草案/实验与进度，按项目流程不重复无关模型、APK、业务全量或性能矩阵。该核查不是性能通过。安全证据为`proposal-verification.json`，可提交脱敏汇总为[microbenchmark-diagnostic-summary.json](microbenchmark-diagnostic-summary.json)。
