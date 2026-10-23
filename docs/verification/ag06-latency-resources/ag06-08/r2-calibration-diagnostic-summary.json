@@ -1,0 +1,286 @@
+{
+  "status": "measurement_blocked",
+  "formal_performance_passed": false,
+  "candidate_agent": "b1b5ef2fd83d22698193128dbc740feb406cb3b9",
+  "original_report_status": "running",
+  "report_workers": 14,
+  "report_pairs": 21,
+  "retained_extra_worker": 1,
+  "unrun_workers": 21,
+  "precision_failures": [
+    {
+      "concurrency": 5,
+      "events": 100,
+      "ratios": [
+        1.0540874015410595,
+        1.1950708486191137,
+        1.3127835772958347
+      ],
+      "source_identity": "control"
+    }
+  ],
+  "pairs": [
+    {
+      "B_over_A": 0.9855846685315357,
+      "batch": 1,
+      "concurrency": 1,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.9928490845577741,
+      "batch": 1,
+      "concurrency": 1,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0786070022545844,
+      "batch": 1,
+      "concurrency": 1,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.248185237262366,
+      "batch": 2,
+      "concurrency": 1,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.4499556141730285,
+      "batch": 2,
+      "concurrency": 1,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.9250281671343529,
+      "batch": 2,
+      "concurrency": 1,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.984123386557574,
+      "batch": 3,
+      "concurrency": 1,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.9072932704605895,
+      "batch": 3,
+      "concurrency": 1,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0711337574917048,
+      "batch": 3,
+      "concurrency": 1,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0841400818978966,
+      "batch": 1,
+      "concurrency": 5,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0540874015410595,
+      "batch": 1,
+      "concurrency": 5,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0014691241556757,
+      "batch": 1,
+      "concurrency": 5,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.517649286986187,
+      "batch": 2,
+      "concurrency": 5,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.1950708486191137,
+      "batch": 2,
+      "concurrency": 5,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.0606818675169813,
+      "batch": 2,
+      "concurrency": 5,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.8133794051636489,
+      "batch": 3,
+      "concurrency": 5,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.3127835772958347,
+      "batch": 3,
+      "concurrency": 5,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.9643137838466856,
+      "batch": 3,
+      "concurrency": 5,
+      "events": 500,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.205792132029792,
+      "batch": 1,
+      "concurrency": 20,
+      "events": 20,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 1.1116007810684165,
+      "batch": 1,
+      "concurrency": 20,
+      "events": 100,
+      "source_identity": "control"
+    },
+    {
+      "B_over_A": 0.9173167686831984,
+      "batch": 1,
+      "concurrency": 20,
+      "events": 500,
+      "source_identity": "control"
+    }
+  ],
+  "totals": {
+    "completed_workers": 15,
+    "snapshot_official": 4500,
+    "projection_official": 4500000,
+    "projection_warmup": 450000,
+    "models": 0
+  },
+  "original_result_sha256": "aa3f0901da5fe87305b7c096f0ccd3452a02ffff3301067b18b0dff9a44618e6",
+  "driver_stop_exit_code": 15,
+  "clock_diagnostic": {
+    "status": "observed",
+    "formal_performance": false,
+    "rows": [
+      {
+        "status": "observed",
+        "formal_performance": false,
+        "source": "C:\\ag06-build\\calibration\\18e1347d9efc395c\\control",
+        "concurrency": 1,
+        "gil_enabled": true,
+        "batch_wall_p95_ms": 0.0484945,
+        "batch_thread_cpu_p95_ms": 0.046875,
+        "wall_cpu_sum_ratio": 1.0013300441471573,
+        "model_calls": 0,
+        "business_writes": 0,
+        "limitations": "两组诊断并非三批校准；没有原MySQL前置，不证明唯一系统噪声来源；不用于正式通过"
+      },
+      {
+        "status": "observed",
+        "formal_performance": false,
+        "source": "C:\\ag06-build\\calibration\\18e1347d9efc395c\\control",
+        "concurrency": 5,
+        "gil_enabled": true,
+        "batch_wall_p95_ms": 0.4328222,
+        "batch_thread_cpu_p95_ms": 0.0625,
+        "wall_cpu_sum_ratio": 4.925567186622073,
+        "model_calls": 0,
+        "business_writes": 0,
+        "limitations": "两组诊断并非三批校准；没有原MySQL前置，不证明唯一系统噪声来源；不用于正式通过"
+      }
+    ]
+  },
+  "selected_closure": {
+    "status": "selected_projection_closure_equal",
+    "formal_performance_passed": false,
+    "files": {
+      "conversation/store.py": {
+        "control": "cfcfbf73b15e7866ebbef24ff1208b599c1bf7faeb768c98df66a3c3080fe6dd",
+        "candidate": "cfcfbf73b15e7866ebbef24ff1208b599c1bf7faeb768c98df66a3c3080fe6dd"
+      },
+      "conversation/models.py": {
+        "control": "baf406849e209b0bb59eb9b154f1230c6bab0680e2b539f93de88b63461cf6ca",
+        "candidate": "baf406849e209b0bb59eb9b154f1230c6bab0680e2b539f93de88b63461cf6ca"
+      },
+      "conversation/projection.py": {
+        "control": "e1d37f625df1a7f0e879e4a6565ca90f6f40760a160e8a956855c52579c60ab2",
+        "candidate": "e1d37f625df1a7f0e879e4a6565ca90f6f40760a160e8a956855c52579c60ab2"
+      },
+      "conversation/facts.py": {
+        "control": "4b9c25dee97d09ef17e71154dfba02ad6059258b6e8ba6d1753d28da51296563",
+        "candidate": "4b9c25dee97d09ef17e71154dfba02ad6059258b6e8ba6d1753d28da51296563"
+      },
+      "service/contracts.py": {
+        "control": "e4691c8a07eab2c87ee115a270a8c178fc203b0eec534a916d4d108653d26d76",
+        "candidate": "e4691c8a07eab2c87ee115a270a8c178fc203b0eec534a916d4d108653d26d76"
+      },
+      "service/telemetry.py": {
+        "control": "c36f542ebeea0aaf8832dec06a4a800f0220bde9c17ff833252dc6c77e2350c1",
+        "candidate": "c36f542ebeea0aaf8832dec06a4a800f0220bde9c17ff833252dc6c77e2350c1"
+      },
+      "config/contracts/agent-protocol-v1.yaml": {
+        "control": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad",
+        "candidate": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad"
+      },
+      "config/contracts/agent-protocol-v2.1.yaml": {
+        "control": "243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd",
+        "candidate": "243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd"
+      },
+      "config/contracts/agent-protocol-v2.2.yaml": {
+        "control": "4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168",
+        "candidate": "4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168"
+      },
+      "config/contracts/agent-protocol-v2.3.yaml": {
+        "control": "4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d",
+        "candidate": "4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d"
+      },
+      "config/contracts/agent-protocol-v2.yaml": {
+        "control": "c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0",
+        "candidate": "c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0"
+      },
+      "config/contracts/agent-tools-v1.yaml": {
+        "control": "2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be",
+        "candidate": "2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be"
+      },
+      "config/contracts/agent-tools-v2.1.yaml": {
+        "control": "4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2",
+        "candidate": "4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2"
+      },
+      "config/contracts/agent-tools-v2.yaml": {
+        "control": "32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5",
+        "candidate": "32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5"
+      },
+      "config/contracts/manifest.yaml": {
+        "control": "f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e",
+        "candidate": "f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e"
+      },
+      "config/contracts/source.sha256": {
+        "control": "864638a92b5af8bbc4a8a1daa11944e5a5be122f0c0847a6e0e4e2578462a682",
+        "candidate": "864638a92b5af8bbc4a8a1daa11944e5a5be122f0c0847a6e0e4e2578462a682"
+      }
+    },
+    "limits": "完整conversation/intent目录并非相同，不能按整目录宣称等价；只对本CPU目标的已列依赖闭包成立，未来条件豁免仍需用户批准及机器校验",
+    "driver_sha256": "8bee23db19b694ec8da4290f519e07b4aa200f889e38fcecaed42c7931b03c9c"
+  },
+  "r1_r2_inputs_unchanged": true,
+  "limitations": "只测控制源，候选未运行；诊断不证明唯一原因或性能通过；完整目录不相同，选定闭包不能自动豁免r2"
+}

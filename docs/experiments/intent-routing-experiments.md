@@ -2653,3 +2653,13 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - 运行命令：L3为`python run_python.py -m tests.ag06_performance.cli benchmark-local --manifest tests/fixtures/ag06-latency-resources/manifest.yaml --freeze .runtime/acceptance/ag06-latency-resources/ag06-08/candidate-freeze-r6.json --output .runtime/acceptance/ag06-latency-resources/ag06-08/local-r3/result.json`（包装器位于本任务.runtime根）。M01—M04分别`python -X utf8 .runtime/acceptance/ag06-latency-resources/ag06-08/diagnose_projection_aa.py`、`diagnose_projection_affinity.py`、`diagnose_projection_gc.py`、`diagnose_projection_macro.py`（后3同目录），调度和全部worker退出0。四诊断状态observed、formal_performance=false，不进入正式分母。
 - 证据：上述目录local-r3、projection-aa-r1、projection-affinity-r1、projection-gc-r1、projection-macro-aa-r1的原始JSON/计划/日志和projection-source-equality.json；[08报告](../verification/ag06-latency-resources/ag06-08/acceptance.md)含失败、修复边界和共享检查点。
 - 结论与影响：原采样对该量级存在不稳定性，无法确定唯一噪声来源，不能因此把r1判通过。已形成[测量修订草案](../superpowers/specs/2026-10-23-ag06-microbenchmark-measurement-amendment.md)和[逐步实施补充](../superpowers/plans/2026-10-23-ag06-microbenchmark-measurement-amendment.md)，待用户明确确认；原正式代码、统计口径、冻结全文和失败均不改。建议只修改纯CPU相对指标，全部单次/绝对尾延迟、快照/恢复、在线216/648、质量/安全/UI/隔离/最终全量继续必需。当前40/49、08.2受阻、master未合入。
+
+
+## AG06-08-M05—M07 r2精度失败与线程等待诊断
+
+- 目的/控制：用户已明确批准r2。源码b1b5ef2、Phone c20b94a，纯CPU相对指标为1000次/批的均摊墙钟P95；原r1/r2其他标准不变。同源对同源、默认GC/亲和性/hash种子、实际Python3.13、两边规范归档与同源观测。
+- M05计划与命令：`python run_python.py .runtime/acceptance/ag06-latency-resources/ag06-08/run_micro_aa_r2.py`。固定两源×C1/C5/C20×三批AB/BA/AB共36worker，每worker原三组MySQL快照10+100及三档投影10批预热+100批正式×1000。实际报告14worker/21对后发现控制C5/100事件三批1.0541/1.1951/1.3128，两批超过1.10，精度失败；按AV05停止本任务调度器，CLI退出15。已启动第15worker正常完成并独立保留、未拼接；其余21worker未运行，候选源未开始。完整15文件4500合成正式快照、4500000诊断正式投影/450000投影预热完整，目标错误/模型0；不计正式性能通过。
+- M06固定有限诊断：`projection_cpu_clock_probe.py --concurrency 1/5`，通过同一run_python.py启动，两进程均退出0；只实测100事件，各10批预热+100批正式×1000，新增线程CPU钟只作旁观，默认GC、全部单次墙钟保留，无模型/业务写。C1批均摊墙钟/CPU P95为0.0484945/0.046875ms、累计墙钟/CPU=1.00133；C5为0.4328222/0.0625ms、累计比4.92557；GIL实际启用。与线程等待影响一致，不证明唯一原因；CPU读数离散，未换用新门槛。缺原MySQL前置且仅两组，不能当三批校准或正式矩阵。
+- M07代码闭包核对：完整conversation/intent目录存在实际差异，整目录等价假设不成立。沿投影调用/导入核对store/models/projection/facts、service/contracts/telemetry与10契约，双边16文件字节一致。仅是选定依赖边界证据，运行时包/输入身份及前后防漂移门控尚待实现，当前不能自动豁免r2数值门槛。
+- 证据：micro-aa-r2-r1的plan/result/measurement-interruption/existing-sample-diagnostic/projection-equivalence-closure；cpu-clock-diagnostic-r1的plan、c1/c5原始值及summary；[r2执行记录](../verification/ag06-latency-resources/ag06-08/measurement-r2-execution.md)与安全诊断摘要。
+- 结论与影响：r2精度实测失败，正式局部/在线均未运行；不把本地机制、无错误或绝对很小当作r2通过。新增未生效的“未变投影相对项不适用”范围草案供用户决定；所有其他绝对/相对/在线/质量/安全/UI/最终全量保留，未获明确批准不执行范围变更。合master仍另问。
