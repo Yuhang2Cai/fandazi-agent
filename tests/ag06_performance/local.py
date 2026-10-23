@@ -49,6 +49,8 @@ def run_local(manifest_path,freeze_path,output):
             "--root",str(variant.agent_root),"--config",str(variant.config_path),
             "--concurrency",str(planned.concurrency),"--output",str(target)]
         completed=subprocess.run(command,env={**os.environ,"PYTHONUTF8":"1"},capture_output=True)
+        # 子进程失败必须保留原始诊断，不能只保存failed布尔值而丢失首轮原因。
+        target.with_suffix('.log').write_bytes(completed.stdout+completed.stderr)
         worker=json.loads(target.read_text(encoding="utf-8")) if target.is_file() else {"status":"failed","workloads":[]}
         if completed.returncode or worker["status"]!="passed":
             failures.append("local_worker_failed")
@@ -71,7 +73,8 @@ def run_local(manifest_path,freeze_path,output):
         groups={g["name"]:base.quantile(g["samples_ms"],0.95) for g in worker.get("workloads",[])}
         groups["readonly_recovery"]=recovery_p95
         cell={"variant":planned.variant,"concurrency":planned.concurrency,"batch":planned.batch,
-              "worker":worker,"readonly_recovery_samples":rows,"readonly_recovery_p95_ms":recovery_p95,
+              "worker":worker,"worker_exit_code":completed.returncode,"readonly_recovery_warmups":pre,
+              "readonly_recovery_samples":rows,"readonly_recovery_p95_ms":recovery_p95,
               "resource_observations":resources,"metrics":groups}
         report["cells"].append(cell);pairs[(planned.variant,planned.concurrency,planned.batch)]=groups
         if planned.variant=="candidate":

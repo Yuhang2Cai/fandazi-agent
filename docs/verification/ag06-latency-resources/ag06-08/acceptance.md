@@ -23,3 +23,12 @@
 
 
 前置r2首次控制Spring隔离构建实际exit0，但缩短目录时把control/candidate都取首字母c，候选归档遇到FileExistsError并正确拒绝覆盖；模型/业务请求仍0。保留两次失败和新目录，修正为完整variant-repository名称（依然满足Windows路径限制），不用首字母猜测版本，不改产品或标准。
+
+
+## 公平条件及双边真实冒烟
+
+前置r3实际退出0，双边完整规范归档/同源纯观测补丁与规则受控物化、双边Spring离线隔离test-compile均通过。当前Phone c20b94a、Agent84ef108与原master81dbbdd/1dd17b0；真实健康sourceRoot分别等于各自归档。每边两个新合成scope通过生产入口查询优惠券，4/4 COMPLETED、各query_coupon1、权威业务增量0，原日志/回读独占保留。前两轮归档/目录驱动失败不覆盖。
+
+candidate-freeze-r3.json完整记录模型qwen-plus-2025-12-01/decision-model-preview、显式7897代理、模型环境/审批配置摘要、Python/依赖/JDK21.0.8/Maven3.9.9离线、CPU/物理内存、MySQL版本/13326/双库、8116/8117、Java128/512MB堆及Hikari16/2、逐格冷进程/同构种子/固定预热和单调时钟口径；无可用内存门槛、无同时编译/模拟器。当前ag05-mysql HostConfig Memory/NanoCpus/CpuQuota/CpuPeriod均0（未另加容器限额），保持既有部署。正式矩阵不能把本冒烟4条算216/648。
+
+冻结前再补局部worker原始stdout/stderr保存及预热行/退出码披露，不改工作负载/计时/门槛；相关11个驱动检查实际通过、0失败/跳过、2.92秒。产品与两边预检输入不变，允许限定复用r3真实冒烟；提交该观测增量后重新固定正式候选SHA，局部与在线都用新完整冻结，不混用未提交驱动。08.1最终冻结待下一检查点，正式样本尚未运行。
