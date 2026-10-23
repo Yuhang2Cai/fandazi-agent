@@ -2693,3 +2693,24 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 目的：保留原检查，在实际turns.complete事务代理外补齐完成观测，不改变权限/返回/异常/执行次数。控制变量：原业务/模型/阈值/持久化，控制和候选同一仪器。指定红测3项中2项缺日志断言失败，修复后精确Phone树1c18f114aac90cc6f7373ee462b225fb952f0d60隔离开启60/60、关闭8/8与package退出0，Agent248/248及精确数据树编译/新清单验证退出0。新清单只改仪器绑定，原完整规格/计划/门槛不变。
 
 有限开销命令：run_python.py ag06-08/run_completion_metric_probe.py（内部javac/java）；AB/BA/AB六格，每格10预热+100正式，600正式/60预热H2真实提交均唯一回读，330观测；无/有日志P95 0.1642/0.3933、0.0389/0.1919、0.0507/0.1145ms，增量约0.2291/0.1530/0.0638ms。编译/执行退出0，全部原值保留，只是本机诊断，不代表MySQL或在线性能。影响：待精确提交与新冻结，完整四条在线冒烟复验通过后再跑原18格；局部失败不放行。安全摘要：docs/verification/ag06-latency-resources/ag06-08/completion-metrics-repair-summary.json。
+
+
+## AG06-08-M14：完成观测修复后的完整双边真实冒烟
+
+目的：验证真实完成事务观测修复及当前外部模型可达后，再进入长在线矩阵。版本：Agent3debe50/Phonee65a7b8，精确冻结4f955972…；原r3标准/模型/旅程/持久化不变，控制与候选同一新仪器。命令：run_python.py ag06-08/preflight_online_authorized_r2.py；实际退出0，audit_authorized_smoke_r2.py逐样本/原文件摘要/双方仪器复核退出0。数据：双边decision_model及heavy_model_fallback各一，共4/4、业务/安全/正确工具与权威回读通过，非法观测0；各边实际应用模型6次和完成事务2次。原始online-preflight-authorized-r2/result.json，安全摘要online-smoke-r2-summary.json。四条不计216/648，不作P95结论，usage缺失及SDK网络尝试仍unknown。影响：SA-02通过，正式线上18格已开始；局部两轮失败不变，AG06仍40/49，不合master。
+
+
+## AG06-08-M15：正式线上首轮与跨scope完成死锁
+
+目的：按顺序授权跑原18格216/648。版本Agent3debe50/Phonee65a7b8，冻结4f955972…，命令原tests.ag06_performance.cli matrix及独立audit_online_formal_r1.py --exit-code 4。实际退出4，8格96预热/288正式后停止，10格未运行；一条C5候选heavy_model_fallback terminal_mismatch。C1候选三批首内容15.675—17.145s/终态22.367—23.493s；C5已测候选19.315/25.026s、控制32.085/50.196s，原控制绝对超时单列。没有相对两批退化，但业务终态失败与缺格使整轮失败；不拼样本。资源19260条，最低可用261980160字节仅披露无门槛；不能据此猜唯一根因。
+
+原工具回执、私有检查点、Spring事件与InnoDB死锁全匹配，事务2为原完成UPDATE受害者，事务1的控制UPDATE扫描未索引task_key，锁及active_task_key形成闭环。实际订单/退款/投诉增量0、归属通过，unexpected_side_effect为核查失败的保守标签，不是证明错误写入。原始私有目录online-r3-formal-r1及online-first-failure-diagnosis-r1；安全摘要control-lock-first-failure-summary.json。局部两轮仍失败，AG06未完成。
+
+## AG06-08-M16：跨scope控制锁范围修复的红绿及原生组合
+
+目的：排除其他账号行锁阻塞控制，保留事务/确认/未知写。控制变量：原MySQL8持久化/原模型和业务/既有唯一索引；只把控制占位释放改为active_task_key等值且保留task_key过滤。命令pytest tests/test_ag06_control_lock_scope.py及TaskStore/目标/回执消费者。真实红测1项因指定跨scope行锁等待断言失败，退出1；修复19/19、95/95、原生受控完成/控制2/2通过（2.65s）、0skip，EXPLAIN真实使用唯一索引1行。首次消费者漏AG04配置8前置错误保留，后完整相关组通过。裸归档隔离编译导入0，326通过/27 Git或检出字节相关失败保留；带Git检出完整复验待完成。当前未完成真实组合/UI及新正式矩阵，不提前判通过、不合master。
+
+
+## AG06-08-M17：锁范围修复后的精确隔离、真实安全及UI
+
+目的：原门槛下验证死锁最小修复，不更改模型/事务/权限。精确树e54cc130…在带Git Windows检出中compile/import退出0，353/353通过、0skip，111.10秒；首次裸归档326/27保留。原44安全组命令43通过/1资源文件缺失、退出1；旧资源证据因6份检出源码字节不同拒绝复用，重新运行10轮650本机合成HTTP/160读取后原资源检查1通过，资格审计44唯一用例有效通过（43限定复用+1复验），不冒称整组原命令0。UI复用Android完整树及原APK，新主组合237.366秒、插问41.323秒均退出0，5屏实际核已确认稿；权威回读新订单1笔/2份/17600分未支付、执行键匹配，返回原退款reason停点，支付/退款/投诉均0。原登录Bluetooth系统遮挡、安装存储不足、清理驱动长路径/转义错误均原样保留，修复环境/驱动未重放业务。清理9临时APK/753814305字节、自有服务/模拟器退出。源码修复与提交/新在线轮尚未闭合，局部仍failed，AG06未完成、未合master。

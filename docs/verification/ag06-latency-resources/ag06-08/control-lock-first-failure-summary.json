@@ -1,0 +1,196 @@
+{
+  "actual_agent_exception": "OperationalError",
+  "actual_business_delta": {
+    "complaints": 0,
+    "orders": 0,
+    "refunds": 0
+  },
+  "cause": "控制按未索引task_key扫描轮次表，与另一scope完成UPDATE释放活动唯一索引形成死锁",
+  "completed_cells": 8,
+  "criteria_changed": false,
+  "failed_journey": "heavy_model_fallback",
+  "failure_code": "terminal_mismatch",
+  "fix": "已有唯一active_task_key等值点查，保留task_key过滤；不改事务、权限、持久化或门槛",
+  "formal_exit_code": 4,
+  "initial_readback": {
+    "errors": [
+      {
+        "code": "INTERNAL_ERROR",
+        "message": "本次处理未完成，请稍后重试",
+        "retryable": false,
+        "type": "error"
+      }
+    ],
+    "events": [
+      {
+        "payload_keys": [
+          "conversationTaskId",
+          "taskId",
+          "traceId",
+          "executionGeneration",
+          "result",
+          "executionKeyHash",
+          "turnId",
+          "actionVersion",
+          "runId"
+        ],
+        "type": "tool_result"
+      },
+      {
+        "payload_keys": [
+          "code",
+          "message",
+          "retryable",
+          "schemaVersion",
+          "eventId",
+          "sequence",
+          "runId",
+          "traceId",
+          "status",
+          "taskContext"
+        ],
+        "type": "error"
+      }
+    ],
+    "execution_keys": [
+      "stores"
+    ],
+    "execution_present": true,
+    "execution_status": {
+      "code": null,
+      "error": null,
+      "message": null,
+      "status": null,
+      "success": null
+    },
+    "sample_id": "candidate-c5-b1-s-AG05-DEV-SREC-CON-03-r2",
+    "snapshot_keys": [
+      "phase",
+      "query",
+      "runId",
+      "slots",
+      "intent",
+      "status",
+      "userId",
+      "sessionId",
+      "taskActions",
+      "actionVersion",
+      "taskNodeTools",
+      "contextFilters",
+      "contextObjects",
+      "contextPurpose",
+      "contextVersion",
+      "checkpointVersion",
+      "taskInputDecision",
+      "contextConstraints",
+      "conversationSource",
+      "conversationTaskId",
+      "conversationTraceId",
+      "executionGeneration",
+      "intentSchemaVersion",
+      "contextCapabilityGap",
+      "contextPolicyVersion",
+      "unsupportedConditions",
+      "contextProtocolVersion",
+      "contextPurposeEvidence",
+      "contextVerifiedObjects"
+    ],
+    "snapshot_present": true,
+    "snapshot_status": {
+      "error": null,
+      "errorCode": null,
+      "intent": "store_recommendation",
+      "message": null,
+      "nextAction": null,
+      "phase": "initial",
+      "status": "succeeded"
+    },
+    "status": "observed",
+    "stores": 3119
+  },
+  "local_gate_status": "failed",
+  "local_snapshot_status": "succeeded",
+  "merge_authorized": false,
+  "red": {
+    "assertion": "控制其他任务时不应等待无关账号和会话的轮次行锁",
+    "exit_code": 1,
+    "failures": 1,
+    "tests": 1
+  },
+  "remaining_cells": 10,
+  "sample_errors": 1,
+  "samples": 288,
+  "source_agent": "3debe50fe360d0138a30d6ea866f3f61e8cb6259",
+  "source_phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "spring_response": "failed",
+  "sql_structure": {
+    "failed_complete_is_victim": true,
+    "rollback_transaction": 2,
+    "status": "observed",
+    "transactions": [
+      {
+        "completion_update": false,
+        "failed_run_in_private_statement": false,
+        "sql_shape": "UPDATE agent_task_turn_receipts SET state='<redacted>', active_task_key=NULL WHERE agent_task_turn_receipts.task_key = '<redacted>' AND agent_task_turn_receipts.active_task_key IS NOT NULL",
+        "table_scan_predicate": true,
+        "transaction": 1
+      },
+      {
+        "completion_update": true,
+        "failed_run_in_private_statement": true,
+        "sql_shape": "UPDATE agent_task_turn_receipts SET state='<redacted>', active_task_key=NULL, completion='<redacted>'",
+        "table_scan_predicate": false,
+        "transaction": 2
+      }
+    ]
+  },
+  "status": "minimal_fix_related_verification_passed_commit_pending",
+  "verification": {
+    "all_passed": true,
+    "bare_archive": {
+      "failed": 27,
+      "passed": 326,
+      "scope": "Git元数据/过滤后检出字节缺口，首次失败保留"
+    },
+    "consumer_matrix": 95,
+    "controlled_combination": 2,
+    "directed": 19,
+    "git_checkout_isolation": {
+      "status": "passed",
+      "passed": 353,
+      "failed": 0,
+      "skipped": 0,
+      "tree": "e54cc13099e30c20b2561755d046986af5cd20c7",
+      "compile_exit": 0,
+      "import_exit": 0
+    },
+    "real_safety": {
+      "effective_passed": 44,
+      "initial_passed": 43,
+      "resource_revalidated": 1,
+      "initial_command_exit": 1,
+      "qualification_audit_exit": 0,
+      "resource_rounds": 10,
+      "resource_requests": 650,
+      "closure_sha256": "bdedff439d3d84225ab9d37563d57fd0ff559649a268a572c6a7b6f6d5a7a768"
+    },
+    "ui": {
+      "status": "passed",
+      "screenshots_viewed": 5,
+      "main_order_count": 1,
+      "quantity": 2,
+      "total_cents": 17600,
+      "refunds": 0,
+      "complaints": 0,
+      "payments": 0,
+      "same_task_after_return": true,
+      "closure_sha256": "ef99cdc38368e42b33832ef4a33ed66494f82a232a916a36c99234c36948abbd"
+    }
+  },
+  "warmups": 96,
+  "code_review": {
+    "reviewer": "同一主Agent",
+    "scope": "唯一活动占位赋值与所有释放/完成消费者",
+    "finding": "claim固定active_task_key=task_key，其他写入仅清空；新等值条件保持原归属与blocked语义，无新增阻塞问题"
+  }
+}
