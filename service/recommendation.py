@@ -74,13 +74,26 @@ async def recommend_deals(engine, state, request, emit):
         keyword = slots.get("keyword", "").strip().casefold()
         candidates = [row for row in found["stores"] if not keyword or any(
             keyword in str(row.get(field, "")).casefold() for field in ("name", "brandName"))]
-        store_ids = [row["publicId"] for row in candidates[:3]]
+        # 规范化先按原排名去重，再取前三个唯一对象，避免重复行挤掉第三家或重复调用后端。
+        store_ids=list(dict.fromkeys(row['publicId'] for row in candidates))[:3]
+    store_ids=list(dict.fromkeys(store_ids))[:3]
     count = 0
-    for store_id in store_ids:
-        result = await engine._call(state, request, emit, "list_deal_packages", {"storeId": store_id},
-                                    "正在查询团购套餐", task_id="recommend-deals:" + store_id)
-        # 结果构造：空数组没有卡片，全部名称、价格、库存和公开 ID 来自真实工具结果。
-        for row in result["deals"]:
-            await emit("card", {"card": engine._card("deal", row, "open_deal")})
+    failed_stores=[]
+    async def show_store_result(call,outcome):
+        """只有串行消费者写事件和累计数量；网络失败不能伪装空列表，其他店成功仍展示。"""
+        nonlocal count
+        if outcome.error is not None:
+            failed_stores.append(call['payload']['storeId'])
+            return
+        for deal in outcome.result['deals']:
+            # 金额/库存/名称及公开ID仍完全来自真实工具结果，空数组不会构造占位套餐。
+            await emit('card',{'card':engine._card('deal',deal,'open_deal')})
             count += 1
+    reads=[dict(name='list_deal_packages',payload={'storeId':store_id},label='正在查询团购套餐',
+        task_id='recommend-deals:'+store_id) for store_id in store_ids]
+    await engine.read_many(state,request,emit,reads,on_result=show_store_result)
+    if failed_stores:
+        # 已展示事实继续保留，终态明确失败与未完成数量，不把部分成功写成全部完成。
+        await engine._finish(state,emit,f'已核实并展示 {count} 个套餐；另有 {len(failed_stores)} 家门店的结果未完成，请稍后查询。',status='failed')
+        return
     await engine._finish(state, emit, f"找到 {count} 个团购套餐" if count else "没有找到符合条件的团购套餐")

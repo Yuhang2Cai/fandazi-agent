@@ -10,3 +10,10 @@ authority:
   max_keepalive_connections: 4
   # 管理独立池保留5秒，业务池饱和不占用管理许可。
   timeout_seconds: 5
+readonly:
+  # 只读网络可关闭回退串行；不能借可信配置提高r1冻结上限，写/准备不进入本队列。
+  enabled: true
+  per_run_limit: 3
+  global_limit: 16
+  max_waiters: 64
+  queue_timeout_seconds: 5

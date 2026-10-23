@@ -8,6 +8,8 @@ import asyncio
 import copy
 import logging
 import re
+import time
+from dataclasses import dataclass
 from weakref import WeakValueDictionary
 from datetime import datetime, timezone
 
@@ -23,11 +25,37 @@ _CONFIRMATION_TIME = TypeAdapter(datetime)
 _CONTEXT_LOG = logging.getLogger(__name__)
 
 
+@dataclass(repr=False)
+class _PreparedCall:
+    """内部调用票据：只含已校验网络输入和来源锚点，不持共享state；禁用repr避免暴露正文。"""
+    name: str
+    payload: dict
+    label: str
+    task_id: str
+    version: int
+    call_ref: object
+    network_request: object
+    task_runtime: object
+    context_task_id: object
+    readonly: bool
+    writing: bool
+    started_ns: int
+    deadline: object = None
+
+
+@dataclass(repr=False)
+class ReadOutcome:
+    """同批只读实际结果或异常；按输入顺序交串行消费者，不对外序列化原始响应/异常。"""
+    result: object = None
+    error: object = None
+    started_ns: int = 0
+
+
 class RunEngine:
     """管理单轮执行与跨轮恢复；模型不决定身份、价格、资格、凭证或幂等键。"""
 
     def __init__(self, classifier, extractor, tools, store, planner=None, memory=None, conversation_store=None,context_resolver=None,
-                 context_settings=None,intent_policy=None,context_model_resolver=None,task_runtime=None):
+                 context_settings=None,intent_policy=None,context_model_resolver=None,task_runtime=None,readonly_scheduler=None):
         """注入三层分类、槽位模型、Spring 工具、持久化和独立重型 Planner。"""
         self.classifier, self.extractor, self.tools, self.store, self.planner = classifier, extractor, tools, store, planner
         # 可选注入保留既有测试/基线；生产装配必须提供真实记忆管理器。
@@ -48,6 +76,8 @@ class RunEngine:
         self.contracts = Contracts()
         # 2.2/2.3只经显式装配的持久任务协调器；旧2.0/2.1不使用新认领或检查点表。
         self.task_runtime=task_runtime
+        # 所有run共享生产owner注入的网络调度器；None明确回退串行批次，不在引擎内各建全局池。
+        self.readonly_scheduler=readonly_scheduler
         # 2.3入口用该显式标记判断目标协调器是否真正接线；只有TaskRuntime存在时才允许加载合同和证据。
         if task_runtime is not None:
             from service.goal_runtime import GoalRuntime
@@ -876,8 +906,18 @@ class RunEngine:
 
     async def _call(self, state, request, emit, name, payload, label, task_id=None,*,context_task_id=None):
         """校验并调用工具；context_task_id只供内部辅助读取关联原DAG目标，凭证不穿透公开事件。"""
+        prepared=await self._prepare_call(state,request,emit,name,payload,label,task_id,context_task_id=context_task_id)
+        try:result=await self._invoke_call(prepared)
+        except Exception as error:return await self._apply_call(state,request,emit,prepared,error=error)
+        return await self._apply_call(state,request,emit,prepared,result=result)
+
+    async def _prepare_call(self,state,request,emit,name,payload,label,task_id=None,*,context_task_id=None,timeout_seconds=None,_started_ns=None):
+        """串行完成原策略/来源/动作版本/进度；只读冻结请求与参数，网络阶段不能修改共享对象。"""
+        started_ns=time.monotonic_ns() if _started_ns is None else _started_ns
         task_id = task_id or name
         task_runtime=self.task_runtime if self.task_runtime is not None and self.task_runtime.active() else None
+        readonly=self.contracts.by_name.get(name,{}).get('risk')=='READ_ONLY'
+        writing=name in {'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'}
         # 分配动作版本先落库，绝不能先构造旧键发准备HTTP，再在返回后声称已推进版本。
         version=await task_runtime.action_version(state,task_id,name,payload) if task_runtime is not None else state.get('actionVersion',1)
         # 本轮调用证据必须使用账本实际接受的事件引用；trace/task拼接只是旧审计标识。
@@ -920,15 +960,45 @@ class RunEngine:
             call_ref=await self._record_context(state,'tool_call',dict(tool_name=name,task_id=task_id,arguments=public_copy(payload),
                 intent=state['intent'],purpose=purpose,context_version=state.get('contextVersion')))
             if state.get('contextFault'):raise ToolFailure('DEPENDENCY_UNAVAILABLE','工具调用来源保存失败，请稍后重试')
-        if name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}:
+        if writing:
             # 写请求发出前保存进行中标记。进程中断后不能假定未提交，必须先核查后端事实。
             state["inFlightWrite"] = task_id
             if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'inflight')
             else:await self.save(state)
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="running"))
+        return _PreparedCall(name,copy.deepcopy(payload) if readonly else payload,label,task_id,version,call_ref,
+            request.model_copy(deep=True) if readonly else request,task_runtime,context_task_id,readonly,writing,started_ns,
+            None if timeout_seconds is None else started_ns/1_000_000_000+timeout_seconds)
+
+    async def _invoke_call(self,prepared):
+        """原DAG期限同时覆盖权威核查、读排队与HTTP，不能在等待后重新起算网络预算。"""
+        if prepared.deadline is None:return await self._invoke_call_owned(prepared)
+        remaining=prepared.deadline-time.monotonic()
+        if remaining<=0:raise asyncio.TimeoutError
+        return await asyncio.wait_for(self._invoke_call_owned(prepared),timeout=remaining)
+
+    async def _invoke_call_owned(self,prepared):
+        """仅执行本次网络；权威guard在读许可之外，后端仍按每个fence重新校验，禁止缓存权限。"""
+        from service.readonly_scheduler import ReadonlyRejected
+        if prepared.task_runtime is not None:await prepared.task_runtime.guard()
+        async def network():
+            """当前协程只操作票据私有请求，不等待DB或事件缓冲，不读写共享state。"""
+            return await self.tools.invoke(prepared.name,prepared.payload,prepared.network_request,prepared.task_id,prepared.version)
+        if not prepared.readonly or self.readonly_scheduler is None:return await network()
+        request=prepared.network_request
+        remaining=None if prepared.deadline is None else prepared.deadline-time.monotonic()
         try:
-            if task_runtime is not None:await task_runtime.guard()
-            result = await self.tools.invoke(name, payload, request, task_id, version)
+            return await self.readonly_scheduler.run((request.user_id,request.session_id,request.run_id),network,remaining_seconds=remaining)
+        except ReadonlyRejected as error:
+            # 拒绝是本次读取未完成，不伪造空数组；不新增恢复次数或自行重发，交原恢复策略决定。
+            raise ToolFailure('DEPENDENCY_UNAVAILABLE','只读查询等候超限或服务正在关闭',retryable=True) from error
+
+    async def _apply_call(self,state,request,emit,prepared,*,result=None,error=None):
+        """串行执行原回执、围栏、事实与动作保存；网络许可已释放，晚到结果不能越过guard。"""
+        name=prepared.name;task_id=prepared.task_id;label=prepared.label
+        task_runtime=prepared.task_runtime;call_ref=prepared.call_ref;context_task_id=prepared.context_task_id
+        try:
+            if error is not None:raise error
             # 2.3工具成功信封携带事务结束时的权威目标版本；必须先同步本地CAS和原认领请求，再做下一次围栏复核。
             if task_runtime is not None and request.schema_version=='2.3':
                 await task_runtime.synchronize_goal_context(state,request)
@@ -936,13 +1006,14 @@ class RunEngine:
         except ToolFailure as error:
             # 可信后端明确拒绝写入时清除进行中标记；只有响应丢失或结果不确定才保留核查状态。
             # 任务仍进入失败终态，不会因清除此标记而自动重放退款、投诉或支付。
-            if not error.uncertain and state.get("inFlightWrite") == task_id:
+            if prepared.writing and not error.uncertain and state.get("inFlightWrite") == task_id:
                 state.pop("inFlightWrite", None)
             if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'uncertain' if error.uncertain else 'rejected')
             await emit("progress", dict(stepId=task_id, label=label, stepStatus="failed"))
             raise
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="succeeded"))
-        state.pop("inFlightWrite", None)
+        # 读取和准备成功不代表另一项未知写已经结算，只允许当前写调用清除它自己的进行中标记。
+        if prepared.writing and state.get('inFlightWrite')==task_id:state.pop('inFlightWrite',None)
         if task_runtime is not None:await task_runtime.action_outcome(state,task_id,'committed',result)
         if self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_tool_result
@@ -977,6 +1048,62 @@ class RunEngine:
         # 公开摘要仅表示实际工具成功，不包含 grant、原始响应、推理或私人业务内容。
         await emit("tool_result", dict(toolName=name, ok=True, data={"completed": True}, error=None))
         return result
+
+    async def read_many(self,state,request,emit,calls,*,on_result=None,timeout_seconds=None):
+        """只读准备串行、网络有界并发、结果按输入序串行应用；回调在每结果后保存节点/发卡片。"""
+        from conversation.tasks import TaskConflict,TaskFenced
+        calls=tuple(calls)
+        batch_started_ns=time.monotonic_ns()
+        # 必须先核完整风险目录，WRITE_PREVIEW也不属于只读；禁止一个非法项把准备/写混进批次。
+        if any(self.contracts.by_name.get(call['name'],{}).get('risk')!='READ_ONLY' for call in calls):
+            raise ToolFailure('VALIDATION_ERROR','只读批次不能包含准备、确认或写入')
+        outcomes=[]
+        if self.readonly_scheduler is None:
+            # 可信配置关闭时回到真正串行调用，不保留旧DAG整工作流gather的共享状态竞争。
+            for call in calls:
+                outcome=ReadOutcome(started_ns=time.monotonic_ns() if timeout_seconds is None else batch_started_ns)
+                try:
+                    if timeout_seconds is None:outcome.result=await self._call(state,request,emit,**call)
+                    else:
+                        remaining=timeout_seconds-(time.monotonic_ns()-batch_started_ns)/1_000_000_000
+                        if remaining<=0:raise asyncio.TimeoutError
+                        outcome.result=await asyncio.wait_for(self._call(state,request,emit,**call),remaining)
+                except (ToolFailure,TimeoutError) as error:outcome.error=error
+                outcomes.append(outcome)
+                if on_result is not None:await on_result(call,outcome)
+            return outcomes
+        prepared=[]
+        for call in calls:
+            started=time.monotonic_ns() if timeout_seconds is None else batch_started_ns
+            try:
+                remaining=None if timeout_seconds is None else timeout_seconds-(time.monotonic_ns()-batch_started_ns)/1_000_000_000
+                if remaining is not None and remaining<=0:raise asyncio.TimeoutError
+                operation=self._prepare_call(state,request,emit,**call,timeout_seconds=timeout_seconds,_started_ns=started)
+                prepared.append(await operation if remaining is None else await asyncio.wait_for(operation,remaining))
+            except (ToolFailure,TimeoutError) as error:prepared.append(ReadOutcome(error=error,started_ns=started))
+        tasks=[asyncio.create_task(self._invoke_call(item)) if isinstance(item,_PreparedCall) else None for item in prepared]
+        try:
+            for call,item,task in zip(calls,prepared,tasks):
+                if task is None:outcome=item
+                else:
+                    # 任务同时发送网络，但按输入顺序等待/应用；前项完成即可保存，不必等最慢后项。
+                    # 后项即使先返回也只保存在私有Task结果中，不能并发修改state/request。
+                    outcome=ReadOutcome(started_ns=item.started_ns)
+                    try:value=await task
+                    except Exception as error:value=error
+                    try:
+                        outcome.result=await self._apply_call(state,request,emit,item,
+                            error=value if isinstance(value,Exception) else None,result=None if isinstance(value,Exception) else value)
+                    except (TaskConflict,TaskFenced):raise
+                    except Exception as error:outcome.error=error
+                outcomes.append(outcome)
+                # 成功节点的事实/保存/卡片先闭合，之后才处理下一结果；不合并关键检查点。
+                if on_result is not None:await on_result(call,outcome)
+        finally:
+            for task in tasks:
+                if task is not None and not task.done():task.cancel()
+            await asyncio.gather(*(task for task in tasks if task is not None),return_exceptions=True)
+        return outcomes
 
     async def _pause(self, state, emit, key, question, candidates=()):
         """持久化缺失槽位后结束本轮；不把正常追问伪装成失败或 run_completed。"""

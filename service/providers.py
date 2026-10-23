@@ -531,7 +531,8 @@ def _build_engine_owned(resources):
     injected=settings['features']['inject_context']
     active=RunEngine(resources.own('classifier',ProductionClassifier(engine)), extractor, tools, store, DAGPlanner(model), memory=memory,
         conversation_store=conversation_store,context_resolver=resolve_task_context if settings['features']['deterministic_binding'] else None,
-        context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
+        context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None,
+        readonly_scheduler=resources.readonly)
     # 应用生命周期持有该资源，保证重复启动验收服务不会遗留连接到旧代理或旧端点。
     active.shared_model_transport=shared_model_transport
     # 新任务与指代通道共享进程连接资源；旧分类SDK、业务HTTP和默认关闭路径不改变。

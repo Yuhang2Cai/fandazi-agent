@@ -98,6 +98,8 @@ class SpringDagRegistry(ToolRegistry):
     def __init__(self, engine, state, request, emit):
         """不加载历史默认工具；生产可用集合严格等于当前 17 个团购工具。"""
         self.engine, self.state, self.request, self.emit = engine, state, request, emit
+        # 原生RunEngine支持准备/网络/应用分离；旧显式组件替身缺能力时保持其原接口。
+        self.read_batches_enabled=callable(getattr(engine,'read_many',None))
         # 仅2.3在计划与活动合同版本核对后注入；规划阶段和旧协议不能提前登记目标证据。
         self.goal_runtime = None
         specs = tuple(ToolSpec(name=item["name"], description=item["description"], input_schema=item["input"],
@@ -107,9 +109,10 @@ class SpringDagRegistry(ToolRegistry):
                       for item in engine.contracts.by_name.values())
         super().__init__(specs=specs)
 
-    async def invoke_task(self, task_id, name, arguments):
-        """调用节点并落库；只读至多重试一次，未知写只核查原执行身份。"""
-        started_ms=time.monotonic_ns()//1_000_000
+    async def invoke_task(self, task_id, name, arguments,*,_first_outcome=None,_started_ns=None,_deadline=None):
+        """调用节点并落库；批次的首结果只消费一次，原只读恢复/未知写核查仍按原预算执行。"""
+        started_ms=(time.monotonic_ns() if _started_ns is None else _started_ns)//1_000_000
+        first_outcome=_first_outcome
 
         async def capture_failure(error):
             """把一次实际失败覆盖到当前节点证据，并在任何后续恢复动作之前持久化。"""
@@ -123,6 +126,13 @@ class SpringDagRegistry(ToolRegistry):
 
         async def call_backend():
             """执行同一节点和参数；动作版本由 TaskRuntime 的持久记录决定。"""
+            nonlocal first_outcome
+            if first_outcome is not None:
+                # 这是当前批次已经真实调用并串行应用的首结果，不是跨轮缓存或模型伪造。
+                # 消费后清空，原恢复策略若批准第二次读取，必须重新执行真实_call。
+                value=first_outcome;first_outcome=None
+                if value.error is not None:raise value.error
+                return value.result
             return await self.engine._call(self.state, self.request, self.emit, name, arguments,
                                            PROGRESS_LABELS.get(name, "处理请求"), task_id=task_id)
 
@@ -150,6 +160,9 @@ class SpringDagRegistry(ToolRegistry):
             else:
                 decision=provisional;remaining_ms=0
 
+            if _deadline is not None:
+                # 读取恢复沿用原DAG剩余预算，不能因首结果已预取或串行应用而多获得一次完整期限。
+                remaining_ms=min(remaining_ms,max(0,int((_deadline-time.monotonic())*1000)))
             if decision.disposition==RecoveryDisposition.RETRY_READ and remaining_ms>0:
                 # 单调时钟约束退避和第二次读取；第二次动作版本在真实HTTP之前持久化。
                 deadline=RecoveryDeadline(total_ms=remaining_ms,now_ms=lambda:time.monotonic_ns()//1_000_000)
@@ -188,6 +201,29 @@ class SpringDagRegistry(ToolRegistry):
         self.state.setdefault("completedTasks", {})[task_id] = result
         await self.engine.save(self.state)
         return result
+
+    async def invoke_read_batch(self,entries,*,timeout_seconds):
+        """DAG同层只并发网络；每项结果后立即串行保存成功节点或失败证据，保持原超时/恢复。"""
+        results={}
+        calls=[dict(name=name,payload=arguments,label=PROGRESS_LABELS.get(name,'处理请求'),task_id=task_id)
+            for task_id,name,arguments in entries]
+        async def consume(call,outcome):
+            """串行消费本节点首结果，后续重试也走原策略；不占读网络许可等待DB或事件。"""
+            task_id=call['task_id'];name=call['name']
+            try:
+                # 网络已在原期限内完成才产生成功首结果；已证明成功必须真实保存，不能因另一
+                # 节点更慢而丢节点。新网络/恢复仍受同一绝对deadline约束，不重置30秒预算。
+                output=await self.invoke_task(task_id,name,call['payload'],_first_outcome=outcome,
+                    _started_ns=outcome.started_ns,_deadline=outcome.started_ns/1_000_000_000+timeout_seconds)
+                json.dumps(output,ensure_ascii=False,allow_nan=False)
+                result=DAGTaskResult(task_id,'completed',output=output)
+            except asyncio.TimeoutError:result=DAGTaskResult(task_id,'failed',error_code='tool_timeout')
+            except ToolExecutionError as error:result=DAGTaskResult(task_id,'failed',error_code=error.code)
+            except (TypeError,ValueError):result=DAGTaskResult(task_id,'failed',error_code='invalid_tool_result')
+            except Exception:result=DAGTaskResult(task_id,'failed',error_code='tool_execution_failed')
+            results[task_id]=result
+        await self.engine.read_many(self.state,self.request,self.emit,calls,on_result=consume,timeout_seconds=timeout_seconds)
+        return results
 
 
 def _validate_authorizations(plan, registry):

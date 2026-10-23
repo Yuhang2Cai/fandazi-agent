@@ -103,11 +103,9 @@ class DAGExecutor:
                     pending.remove(task_id)
                     progress = True
 
-            ready = [
-                task_by_id[task_id]
-                for task_id in pending
-                if all(task_results[dependency].status == "completed" for dependency in task_by_id[task_id].depends_on)
-            ]
+            # pending集合只负责存在性；调用与结果顺序必须来自已验证计划，不能由哈希遍历决定展示。
+            ready = [task for task in plan.tasks if task.task_id in pending
+                and all(task_results[dependency].status == "completed" for dependency in task.depends_on)]
 
             # 先把等待用户确认的高风险节点标记出来；它们不会出现在并发调用集合中。
             executable: list[DAGTask] = []
@@ -128,7 +126,12 @@ class DAGExecutor:
                 # 只读节点仍按拓扑层并发；写节点依次执行，任一写失败后阻断后续写，避免扩大不确定结果。
                 reads = [task for task in executable if registry.require(task.tool).risk_level == "read"]
                 writes = [task for task in executable if registry.require(task.tool).risk_level != "read"]
-                layer_results = list(await asyncio.gather(*(self._execute_task(task, registry, task_results) for task in reads)))
+                batch=getattr(registry,'invoke_read_batch',None)
+                if reads and callable(batch) and getattr(registry,'read_batches_enabled',False):
+                    layer_results=await self._execute_read_batch(reads,registry,task_results)
+                else:
+                    # 通用历史Registry不持RunEngine共享状态，保留其原接口；Spring原生批次不走这里。
+                    layer_results = list(await asyncio.gather(*(self._execute_task(task, registry, task_results) for task in reads)))
                 write_failed = any(result.status == "failed" and registry.require(task_by_id[key].tool).risk_level != "read" for key, result in task_results.items())
                 for task in sorted(writes, key=lambda item: item.task_id):
                     if write_failed:
@@ -154,6 +157,27 @@ class DAGExecutor:
 
         status = self._summarize_status(task_results.values())
         return DAGExecutionResult(plan.plan_id, status, task_results)
+
+    async def _execute_read_batch(self,tasks,registry,task_results):
+        """逐节点解析原依赖引用，再交生产Registry分离网络/应用；结果缺失/错绑不能冒充完成。"""
+        entries=[];resolved={}
+        for task in tasks:
+            try:entries.append((task.task_id,task.tool,self._resolve_references(task.arguments,task_results)))
+            except _ReferenceError as error:resolved[task.task_id]=DAGTaskResult(task.task_id,'failed',error_code=error.code)
+        if entries:
+            try:
+                batch=await registry.invoke_read_batch(entries,timeout_seconds=self._timeout_seconds)
+                if not isinstance(batch,Mapping) or set(batch)!={key for key,_,_ in entries}:raise ValueError('读取批次结果身份不完整')
+                for key,_,_ in entries:
+                    result=batch[key]
+                    if not isinstance(result,DAGTaskResult) or result.task_id!=key or result.status not in {'completed','failed'}:
+                        raise ValueError('读取批次结果身份无效')
+                    if result.status=='completed':json.dumps(result.output,ensure_ascii=False,allow_nan=False)
+                    resolved[key]=result
+            except Exception:
+                # 不转发底层正文；已提交的成功节点仍在真实私有检查点，取消/围栏由上层最终guard核查。
+                for key,_,_ in entries:resolved[key]=DAGTaskResult(key,'failed',error_code='tool_execution_failed')
+        return [(task.task_id,resolved[task.task_id]) for task in tasks]
 
     async def _execute_task(
         self,

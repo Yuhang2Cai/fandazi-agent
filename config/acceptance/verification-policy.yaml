@@ -747,6 +747,7 @@ actions:
     parameters:
       test_paths:
       - tests/test_ag06_readonly_scheduler.py
+      - tests/test_ag06_recommendation_reads.py
   unit.ag06-streaming:
     stage: V3
     repository: agent
@@ -786,6 +787,7 @@ actions:
       - tests/test_ag06_resource_lifecycle.py
       - tests/test_ag06_snapshot_ownership.py
       - tests/test_ag06_readonly_scheduler.py
+      - tests/test_ag06_recommendation_reads.py
       - tests/test_ag06_stream_backpressure.py
   live.ag06-safety:
     stage: V5

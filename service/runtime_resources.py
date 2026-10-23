@@ -17,7 +17,7 @@ def load_resource_settings(path=None):
     target=Path(path) if path is not None else Path(__file__).resolve().parents[1]/'config/runtime_resources.yaml'
     try:
         data=yaml.safe_load(target.read_text(encoding='utf-8'))
-        if not isinstance(data,dict) or set(data)!={'schema_version','business','authority'} or data['schema_version']!='ag06-resources-r1':
+        if not isinstance(data,dict) or set(data)!={'schema_version','business','authority','readonly'} or data['schema_version']!='ag06-resources-r1':
             raise ValueError('资源配置结构不合法')
         # 只允许正整数，空闲不能超过连接总量；超时是行为约束，不允许配置静默缩短。
         for kind,timeout in [('business',20),('authority',5)]:
@@ -27,6 +27,12 @@ def load_resource_settings(path=None):
             if any(type(value) is not int or value<=0 for value in pool.values()):raise ValueError('资源池限额必须为正整数')
             if pool['max_keepalive_connections']>pool['max_connections'] or pool['timeout_seconds']!=timeout:
                 raise ValueError('资源池空闲或超时约束不合法')
+        read=data['readonly'];caps={'per_run_limit':3,'global_limit':16,'max_waiters':64,'queue_timeout_seconds':5}
+        if not isinstance(read,dict) or set(read)!={'enabled',*caps} or type(read['enabled']) is not bool:
+            raise ValueError('只读调度配置字段不合法')
+        if any(type(read[key]) is not int or not 0<read[key]<=cap for key,cap in caps.items()):
+            raise ValueError('只读调度参数不能超过冻结上限')
+        if read['per_run_limit']>read['global_limit']:raise ValueError('单run限额不能高于全局限额')
         return data
     except (OSError,yaml.YAMLError,TypeError,KeyError) as error:
         raise ValueError('资源配置不可用') from error
@@ -82,6 +88,17 @@ class RuntimeResources:
     def authority(self):
         """返回权威管理专用8/4池；不承载模型或普通工具读取。"""
         return self._pool('authority')
+
+    @property
+    def readonly(self):
+        """返回服务共享调度器或可信串行回退；不根据每次用户请求创建独立全局许可。"""
+        config=self.settings['readonly']
+        if not config['enabled']:return None
+        if 'readonly_scheduler' not in self._owned:
+            from service.readonly_scheduler import ReadonlyScheduler
+            self.own('readonly_scheduler',ReadonlyScheduler(per_run_limit=config['per_run_limit'],global_limit=config['global_limit'],
+                max_waiters=config['max_waiters'],queue_timeout=config['queue_timeout_seconds']))
+        return self._owned['readonly_scheduler']
 
     def own(self,name,resource):
         """登记本次装配创建的对象或关闭回调并原样返回；同一名称不得改绑不同资源。"""
