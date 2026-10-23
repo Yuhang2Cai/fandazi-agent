@@ -34,6 +34,7 @@ def run_local(manifest_path,freeze_path,output):
     from tests.ag05_evaluation import performance as base
     from tests.ag05_evaluation.live_backend import ProductionLiveBackend
     from tests.ag06_performance.resources import ResourceMonitor
+    from tests.ag06_performance.preparation import PreparationEnvironment
     manifest=load_manifest(manifest_path);frozen=validate_freeze(freeze_path,manifest_path)
     output=reserve_output(output);variants=_prepare_variants(manifest_path,frozen,output)
     root=repository_root(manifest_path)
@@ -56,7 +57,8 @@ def run_local(manifest_path,freeze_path,output):
         if completed.returncode or worker["status"]!="passed":
             failures.append("local_worker_failed")
         # 恢复链路用正式Spring测试桥准备可恢复目标；每样本独立scope，计时不含前置。
-        owner=ProductionLiveBackend(variant.config_path,f"{output.stem}-{planned.variant}-c{planned.concurrency}-b{planned.batch}-recovery")
+        owner=ProductionLiveBackend(variant.config_path,f"{output.stem}-{planned.variant}-c{planned.concurrency}-b{planned.batch}-recovery",
+            environment_factory=PreparationEnvironment)
         monitor=None;rows=[];resources=[]
         try:
             owner.start();monitor=ResourceMonitor(owner.environment);monitor.start()

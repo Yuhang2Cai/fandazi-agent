@@ -13,7 +13,7 @@ def test_failed_cell_preserves_warmups_and_restores_metrics_environment(tmp_path
     environment=SimpleNamespace(rt=tmp_path,processes=[SimpleNamespace(process=SimpleNamespace(poll=lambda:None))])
     class Owner:
         """用无网络服务替身观察驱动资源边界，不产生真实性能通过证据。"""
-        def __init__(self,*args):self.environment=environment
+        def __init__(self,*args,**kwargs):self.environment=environment
         def start(self):
             import os
             flags.append(os.environ.get('AG06_STAGE_METRICS_ENABLED'))

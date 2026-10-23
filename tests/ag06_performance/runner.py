@@ -12,6 +12,7 @@ import time
 from tests.ag06_performance.manifest import load_manifest,file_sha,repository_root
 from tests.ag06_performance.scoring import evaluate_ag06
 from tests.ag06_performance.resources import ResourceMonitor
+from tests.ag06_performance.preparation import PreparationEnvironment
 from tests.ag05_evaluation import performance as base
 
 def reserve_output(path):
@@ -98,7 +99,7 @@ def run_diagnostic(manifest_path,output,*,diagnose=False):
     os.environ["AG06_TELEMETRY_PATH"]=str(output.with_suffix(".trace-{pid}.jsonl"))
     try:
         for concurrency in ([1,5] if diagnose else [1]):
-            owner=ProductionLiveBackend(_configuration(),output.stem+"-c"+str(concurrency))
+            owner=ProductionLiveBackend(_configuration(),output.stem+"-c"+str(concurrency),environment_factory=PreparationEnvironment)
             spring_directories.append(owner.environment.rt)
             monitor=None
             try:
@@ -247,7 +248,7 @@ def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
     from tests.ag05_evaluation.live_backend import ProductionLiveBackend
     from tests.ag06_performance.trace_artifacts import collect_trace_summary
     label=f'{output.stem}-{cell.variant}-c{cell.concurrency}-b{cell.batch}'
-    owner=ProductionLiveBackend(variant.config_path,label)
+    owner=ProductionLiveBackend(variant.config_path,label,environment_factory=PreparationEnvironment)
     previous={key:os.environ.get(key) for key in ('AG06_TELEMETRY_PATH','AG06_STAGE_METRICS_ENABLED')}
     os.environ['AG06_TELEMETRY_PATH']=str(output.with_name(label+'-trace-{pid}.jsonl'))
     os.environ['AG06_STAGE_METRICS_ENABLED']='true'

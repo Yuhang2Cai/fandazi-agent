@@ -14,7 +14,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 from urllib.parse import quote
 import uuid
 
@@ -83,14 +83,17 @@ class ProductionLiveBackend:
         *,
         preflight_path: Path | None = None,
         shared_environment: OnlineTaskEnvironment | None = None,
+        environment_factory: Callable[[Path,str],OnlineTaskEnvironment] | None = None,
     ) -> None:
         """保存私有环境路径，并可复用同一真实服务承载并发独立场景。
 
         ``shared_environment`` 仅供性能驱动使用；每个后端仍保存自己的账号、资源和
         基线状态。默认调用保持原行为，由本实例创建、启动并关闭独占环境。
+        ``environment_factory`` 只供受信本地驱动注入前置事务适配器；缺省仍为原环境，
+        已提供shared_environment时不调用工厂，不能由场景或模型指定实现。
         """
         self.config_path = Path(config_path).resolve()
-        self.environment = shared_environment or OnlineTaskEnvironment(self.config_path, attempt)
+        self.environment = shared_environment or (environment_factory or OnlineTaskEnvironment)(self.config_path, attempt)
         self._owns_environment = shared_environment is None
         self.preflight_path = preflight_path.resolve() if preflight_path else None
         self.case: dict[str, Any] | None = None
