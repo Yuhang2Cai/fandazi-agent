@@ -60,6 +60,10 @@
 
 安全检查产物位于方案工作树 `.runtime/acceptance/ag06-planning/`，保留 `planning-check.json`。规格完整摘要是文档版本证据，不代表运行验收已冻结或产品通过；AG06-00—09 全部未执行。
 
+修复后的 `git diff --cached --check` 退出码 0。对拟提交树 `9e2742dbcd05dbceceb4730580212687b2799fad` 使用 `git checkout-index` 隔离检出五份变更文件，逐文件字节和摘要一致，规格/计划摘要与报告一致，产品代码变化为 0；结果保存为 `isolated-docs-check.json`，退出码 0。
+
+方案正文提交为 `a14aed9b7a7eb83cea168bd280ba42025666a3e3`。项目共享已同步四份文档并核对字节一致；共享 .gitattributes 仅追加三份新文档的 LF 规则，原内容保持。AGENTS、实验台账、UI 规范三份已有改动的前后摘要一致，Phone 未修改。同步检查退出码 0，证据 `shared-sync.json` 同时保存于方案工作树及共享目录的 `.runtime/acceptance/ag06-planning/`；本段为随后文档收尾记录，不改变规格、计划或验收标准。
+
 ## 5. 交付与后续
 
 交付入口：[技术方案 r1](../../superpowers/specs/2026-10-23-ag06-latency-resource-design.md)、[实施计划 r1](../../superpowers/plans/2026-10-23-ag06-latency-resource-implementation.md)、[项目待办](../../TODO.md)。
