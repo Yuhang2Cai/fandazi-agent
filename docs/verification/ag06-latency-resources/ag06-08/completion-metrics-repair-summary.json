@@ -1,0 +1,121 @@
+{
+  "ag06_checked": 40,
+  "agent_data_tree": "e73a17c7ceb78eec1824f92684b8b499f1117994",
+  "agent_driver_exit_code": 0,
+  "agent_driver_tests": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 248
+  },
+  "canonical_manifest_sha256": "e162cd5b502a1973beb0d3cb3542864295a3ec15ace7a14439e4e5cf4f6924e4",
+  "criteria_changed": false,
+  "equal_spring_instrumentation": {
+    "backend/src/main/java/com/fandazi/feature/agent/AgentStageMetrics.java": "af2a042fc5800f48c62c78556c9d79fdef904b41947b7bc1b26b776b2dca2e2c",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskAdmissionController.java": "9ccde715ffdd67390b6cdcc4c6cd37f738ea946c921c9060592999c0756cbc09",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskGatewayService.java": "8ae1061789974375fcb574d29791e89f9acbc10c7c2e9637ed350c3b9ab1e3f1"
+  },
+  "failed_smoke": {
+    "actual_model_invocations": 6,
+    "completed_samples": 2,
+    "exit_code": 4,
+    "raw_sha256": "39eba6254875b4fecbfeb99870340b6e45b2b0f836b6c7dc83aaa176e84d2213",
+    "reason": "spring.complete声明但未在实际完成事务采集",
+    "target_errors": 0
+  },
+  "formal_performance": false,
+  "frozen_plan_sha256": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+  "frozen_spec_sha256": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+  "isolated_phone_commands": [
+    {
+      "command": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-o",
+        "-Dtest=AgentTaskCompletionMetricsTest,AgentStageMetricsTest,AgentTaskAdmissionTest,AgentTaskInputGatewayTest,AgentTaskControlTest",
+        "test"
+      ],
+      "exit_code": 0,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 60
+      },
+      "name": "enabled-tests"
+    },
+    {
+      "command": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-o",
+        "-Dtest=AgentTaskCompletionMetricsTest,AgentStageMetricsTest",
+        "test"
+      ],
+      "exit_code": 0,
+      "junit": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 8
+      },
+      "name": "disabled-tests"
+    },
+    {
+      "command": [
+        "D:/software/IntelliJ IDEA 2025.2.4/plugins/maven/lib/maven3/bin/mvn.cmd",
+        "-o",
+        "-DskipTests",
+        "package"
+      ],
+      "exit_code": 0,
+      "name": "package"
+    }
+  ],
+  "isolated_phone_jar_sha256": "d36542f7c53a5b164b2373518316ef5b0412cb3f883d300acdad17f8994347f3",
+  "local_gate_status": "failed",
+  "merge_authorized": false,
+  "overhead": {
+    "commands": [
+      {
+        "exit_code": 0,
+        "name": "compile"
+      },
+      {
+        "exit_code": 0,
+        "name": "probe"
+      }
+    ],
+    "formal_performance": false,
+    "metric_records": 330,
+    "official": 600,
+    "pairs": [
+      {
+        "batch": 1,
+        "delta_ms": 0.22909999999999997,
+        "with_ms": 0.3933,
+        "without_ms": 0.1642
+      },
+      {
+        "batch": 2,
+        "delta_ms": 0.153,
+        "with_ms": 0.1919,
+        "without_ms": 0.0389
+      },
+      {
+        "batch": 3,
+        "delta_ms": 0.0638,
+        "with_ms": 0.1145,
+        "without_ms": 0.0507
+      }
+    ],
+    "phone_tree": "1c18f114aac90cc6f7373ee462b225fb952f0d60",
+    "probe_source_sha256": "140f1d360ec0734f28abe777484733a3edaeeaa77a515b52516fcce8c54aaaf9",
+    "raw_sha256": "7e3fb3baf68fad56c5f816280bbdf9fbe0a85bb4edfe85101e9672917bc173a1",
+    "scope": "只衡量本机H2与真实相同安全日志器；不外推MySQL或线上，不改变门槛",
+    "status": "passed",
+    "transactions": 660,
+    "warmups": 60
+  },
+  "phone_tree": "1c18f114aac90cc6f7373ee462b225fb952f0d60",
+  "status": "instrumentation_repair_verified_pending_real_smoke",
+  "thresholds_sha256": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78"
+}

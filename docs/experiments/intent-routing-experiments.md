@@ -2663,3 +2663,33 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - M07代码闭包核对：完整conversation/intent目录存在实际差异，整目录等价假设不成立。沿投影调用/导入核对store/models/projection/facts、service/contracts/telemetry与10契约，双边16文件字节一致。仅是选定依赖边界证据，运行时包/输入身份及前后防漂移门控尚待实现，当前不能自动豁免r2数值门槛。
 - 证据：micro-aa-r2-r1的plan/result/measurement-interruption/existing-sample-diagnostic/projection-equivalence-closure；cpu-clock-diagnostic-r1的plan、c1/c5原始值及summary；[r2执行记录](../verification/ag06-latency-resources/ag06-08/measurement-r2-execution.md)与安全诊断摘要。
 - 结论与影响：r2精度实测失败，正式局部/在线均未运行；不把本地机制、无错误或绝对很小当作r2通过。新增未生效的“未变投影相对项不适用”范围草案供用户决定；所有其他绝对/相对/在线/质量/安全/UI/最终全量保留，未获明确批准不执行范围变更。合master仍另问。
+
+
+### AG06-08-M08：批准r3后的完整局部首轮（受阻）
+
+目的：按严格等价范围运行正式局部18格；控制变量：2f41558/c20b94a对81dbbdd/1dd17b0、原MySQL/依赖/硬件/缓存、1000次×100批、原10%两批门槛。命令：AG06 cli benchmark-local --manifest manifest-r3.yaml --freeze candidate-freeze-r3-formal-r1.json --output local-r3-formal-r1/result.json（由run_python.py启动，完整命令见08报告）。实际退出4，完成10格后C5 snapshot:1两批+12.493%/+35.323%触发阻塞；后8格与在线未运行。规模：3000快照正式/300预热、3000000投影正式/300000预热、1000恢复正式/100预热，目标/业务错误0。投影前后等价身份相同，单次投影/恢复绝对值均达标，但完整性能失败。结论：r3例外没有覆盖快照，不能继续在线；需拆分Python/DB/线程调度定位，运行中大JSON进度解析已改轻量，影响尚未证明，不据此改判或直接重复求通过。原失败全部保留。
+
+
+### AG06-08-M09：C5单节点快照分段诊断（非正式验收）
+
+目的：定位r3首轮C5快照相对退化是否由新增Python复制/所有权直接造成。固定原双方归档/真实MySQL、C5/1节点、两对AB/BA，每worker10预热+100正式；仅增加分段计时，完整保存与回读不变，无模型。命令：`python .runtime/acceptance/ag06-latency-resources/run_python.py .runtime/acceptance/ag06-latency-resources/ag06-08/snapshot_stage_probe.py`。4worker及父命令均退出0，共400正式/40预热；操作P95两对43.3356→46.0069ms、49.8531→36.7802ms，复制P95约0.045—0.083ms，SQL执行约1ms，持久提交P95 27.99—41.25ms，提交累计占74.8%—76.0%。线程CPU有Windows量化限制，单次0不视为无CPU。结论：不支持新增复制直接增加6—18ms，数据库提交是主要耗时；唯一原退化根因未证实，不豁免r3快照相对门槛，不计正式矩阵。原始路径ag06-08/snapshot-stages-r1/plan.json、result.json及4worker。
+
+### AG06-08-M10：验收进度读取成本诊断与修正
+
+目的：量化在正式操作期间周期解析大原始JSON的辅助观察成本。固定同一已停止的r3首轮10格结果，对完整JSON和轻量完成事件各执行一次新Python子进程读取，未与正式操作并行。命令：`python -X utf8 .runtime/acceptance/ag06-latency-resources/ag06-08/progress_overhead_probe.py`，退出0。完整JSON90,826,600字节、读取415.2125ms、峰值工作集384,126,976字节；轻量事件802字节、读取0.5527ms、峰值20,996,096字节，均识别10完整格。结论：辅助进度观察存在可避免内存峰值，已改轻量；不能据此证明它是原快照退化唯一原因，首失败仍失败。正式产品/驱动/规格/阈值/分母不变，同冻结7145b3f4…以local-r3-formal-r2完整18格复验一次；不拼原成功格，不因新轮暂未失败称性能通过。原始证据ag06-08/progress-overhead-r1.json。
+
+
+### AG06-08-M11：轻量观察后的r3完整局部复验（仍受阻）
+
+目的：去除辅助进度读取的大内存峰值后完整复验受影响组。候选2f41558/c20b94a、控制81dbbdd/1dd17b0、冻结SHA7145b3f4…、原驱动/依赖/硬件/DB同步持久化/数据/预热/样本/阈值均不变，唯一辅助变化为读取802字节级检查点。原benchmark-local命令仅output改为local-r3-formal-r2/result.json，退出4。10格后C5恢复两批93.080→102.517ms、63.991→86.607ms，相对+10.138590%/+35.342470%，按原两批10%明确失败；不四舍五入规避第一批。规模3000快照正式/300预热、3000000投影正式/300000预热、1000恢复正式/100预热，目标/模型/工具/意外业务错误0。投影前后等价相同，已测投影单次/恢复绝对达标，仍不等于完整性能通过。首轮快照失败保持；本轮后8格、在线216/648未运行。已关闭自有服务并释放8116/8117，停止无新假设重复整轮；需继续定位恢复或明确调整后续验收顺序，所有门槛暂不改。
+
+
+## AG06-08-M12：顺序授权后的真实冒烟与完成观测缺口
+
+目的：进入长在线矩阵前核当前真实快/重模型及工具、权威结果。版本：2f41558/c20b94a，原r3冻结7145b3f4…，本次用户只批准顺序。命令：run_python.py ag06-08/preflight_online_authorized_r1.py，实际退出4。control两条decision_model/heavy_model_fallback均原业务错误0，实际模型6次、记录128条/非法0；缺spring.complete，candidate未运行。根因：标签声明且正式驱动要求，但没有实际采集调用。保留原失败，不计四条通过，不计216/648。证据：08/online-preflight-authorized-r1/result.json及执行报告。
+
+## AG06-08-M13：完成事务观测修复与有限本机开销
+
+目的：保留原检查，在实际turns.complete事务代理外补齐完成观测，不改变权限/返回/异常/执行次数。控制变量：原业务/模型/阈值/持久化，控制和候选同一仪器。指定红测3项中2项缺日志断言失败，修复后精确Phone树1c18f114aac90cc6f7373ee462b225fb952f0d60隔离开启60/60、关闭8/8与package退出0，Agent248/248及精确数据树编译/新清单验证退出0。新清单只改仪器绑定，原完整规格/计划/门槛不变。
+
+有限开销命令：run_python.py ag06-08/run_completion_metric_probe.py（内部javac/java）；AB/BA/AB六格，每格10预热+100正式，600正式/60预热H2真实提交均唯一回读，330观测；无/有日志P95 0.1642/0.3933、0.0389/0.1919、0.0507/0.1145ms，增量约0.2291/0.1530/0.0638ms。编译/执行退出0，全部原值保留，只是本机诊断，不代表MySQL或在线性能。影响：待精确提交与新冻结，完整四条在线冒烟复验通过后再跑原18格；局部失败不放行。安全摘要：docs/verification/ag06-latency-resources/ag06-08/completion-metrics-repair-summary.json。
