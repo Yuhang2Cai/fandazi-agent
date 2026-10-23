@@ -198,7 +198,6 @@ def _prepare_variants(manifest_path,frozen,output):
     # 仍写入归档身份收据，不能为缩短路径而漏导出历史文件或依赖其他工作树junction。
     source_root=Path(os.getenv("AG06_BUILD_ROOT","C:/ag06-build/performance"))/format(time.time_ns(),'x')
     bridge=Path(frozen["repository_roots"]["phone"])/"backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
-    bridge_sha=file_sha(bridge)[:8]
     variants={};runtime_rules={}
     candidate_agent=Path(frozen["repository_roots"]["agent"])
     telemetry=subprocess.check_output(["git","-C",str(candidate_agent),"show",
@@ -208,7 +207,7 @@ def _prepare_variants(manifest_path,frozen,output):
         paths={}
         for repository in ("agent","phone"):
             paths[repository]=export_source(Path(frozen["repository_roots"][repository]),
-                sources[repository],source_root/(variant[0]+repository[0]),
+                sources[repository],source_root/(variant+'-'+repository),
                 output.parent/f"{variant}-{repository}-archive.json")
         if variant=="control":
             # 仅加入r1的观测补丁；控制业务、模型参数、检查点和工具顺序保持原提交。
@@ -218,7 +217,7 @@ def _prepare_variants(manifest_path,frozen,output):
         else:
             if (paths["agent"]/"service/telemetry.py").read_bytes()!=telemetry:
                 raise ValueError("AG06候选观测模块身份漂移")
-        # 测试桥是验收驱动，双方同源；目录包含摘要，不能误用旧桥编译缓存。
+        # 测试桥双方同源；每轮目录独占以避免旧桥缓存，完整摘要另写入版本收据。
         target=paths["phone"]/bridge.relative_to(Path(frozen["repository_roots"]["phone"]))
         target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(bridge,target)
         base._compile_phone_snapshot(paths["phone"],output.parent/f"{variant}-phone-build.log")

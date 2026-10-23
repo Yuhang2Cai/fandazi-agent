@@ -20,3 +20,6 @@
 
 
 正式前置r1在Phone完整归档时遇到Windows路径长度限制（历史Maestro截图路径），FileNotFoundError，真实模型/业务请求0；首次日志、失败结果和部分归档保留，未算08.1通过。只缩短本任务C:/ag06-build/performance下新归档目录前缀，仍完整导出并逐Git blob核验，不过滤历史文件、不用其他任务junction。下一轮重新冻结精确候选；已通过质量/UI的产品输入不变，无需重跑模型质量。
+
+
+前置r2首次控制Spring隔离构建实际exit0，但缩短目录时把control/candidate都取首字母c，候选归档遇到FileExistsError并正确拒绝覆盖；模型/业务请求仍0。保留两次失败和新目录，修正为完整variant-repository名称（依然满足Windows路径限制），不用首字母猜测版本，不改产品或标准。
