@@ -3,6 +3,7 @@
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
 from service.telemetry import observed,trace_copy
+from service.checkpoints import freeze_checkpoint
 import asyncio
 import copy
 import logging
@@ -64,7 +65,12 @@ class RunEngine:
         # 只有明确无写入不明的取消进入此标记；终态包装器会在发送前同事务保存全部事实。
         if state.get('_contextAtomicCancel'):return
         if self.task_runtime is not None and self.task_runtime.active():await self.task_runtime.save(state)
-        else:await asyncio.to_thread(self.store.save,trace_copy(state))
+        else:
+            # 当前run锁内、交接线程前固定一份独立快照；原生仓储消费所有权，不再第二次复制。
+            # 旧测试/兼容仓储只有公开save时保持原防御交接，不能假设任意实现接受私有对象。
+            save_owned=getattr(self.store,'save_owned',None)
+            if callable(save_owned):await asyncio.to_thread(save_owned,freeze_checkpoint(state))
+            else:await asyncio.to_thread(self.store.save,trace_copy(state))
         if record_pending and self.conversation_store is not None and state.get("conversationSource"):
             from conversation.facts import public_pending
             # 私有检查点先成功保存，再投影公开停点；会话记录故障不抹掉已有写入不明检查点。

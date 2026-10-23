@@ -5,7 +5,8 @@
 """
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
-from service.telemetry import observed,trace_copy
+from service.telemetry import observed
+from service.checkpoints import OwnedCheckpoint,freeze_checkpoint
 import copy
 import uuid
 from datetime import datetime,timezone,timedelta
@@ -212,16 +213,26 @@ class TaskStore:
                 owner=owner,state='running',lease_until=now()+timedelta(seconds=90),active_task_key=f.task_key,submitted=False))
             return dict(disposition='claimed',owner=owner,completion=None)
 
-    @observed("snapshot.db")
     def save_checkpoint(self,fence,owner,state):
+        """公开保存固定防御副本；后续调用者变化不能修改正在校验/提交的检查点。"""
+        return self.save_checkpoint_owned(fence,owner,freeze_checkpoint(state))
+
+    @observed("snapshot.db")
+    def save_checkpoint_owned(self,fence,owner,snapshot):
         """受认领者保存CAS检查点；控制与业务争用同scope锁，晚响应不能覆盖安全停点。"""
+        if not isinstance(snapshot,OwnedCheckpoint):raise TypeError('任务内部保存需要独占快照')
         with self.engine.begin() as c:
             f,task,turn=self._guard(c,fence,owner)
-            if state['runId']!=turn['run_id'] or state['userId']!=f.scope.user_id or state['sessionId']!=f.scope.session_id:raise TaskConflict('检查点归属不符')
-            if state.get('checkpointVersion',0)!=task['checkpoint_version']:raise TaskConflict('检查点版本已变化')
-            snapshot=trace_copy(state);snapshot.update(conversationTaskId=f.value['conversationTaskId'],executionGeneration=f.value['executionGeneration'],checkpointVersion=task['checkpoint_version']+1)
-            self.runs.save(snapshot,connection=c);c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(checkpoint_version=task['checkpoint_version']+1))
-            return snapshot['checkpointVersion']
+            if snapshot.identity!=(turn['run_id'],f.scope.user_id,f.scope.session_id):raise TaskConflict('检查点归属不符')
+            if snapshot.source_checkpoint_version!=task['checkpoint_version']:raise TaskConflict('检查点版本已变化')
+            # 只有数据库行锁/版本与归属核对通过才写持久元数据；完整业务字典只读转交底层。
+            version=task['checkpoint_version']+1
+            snapshot.stamp_task_checkpoint(f.value['conversationTaskId'],f.value['executionGeneration'],version)
+            save_owned=getattr(self.runs,'save_owned',None)
+            if callable(save_owned):save_owned(snapshot,connection=c)
+            else:self.runs.save(snapshot.take_for_storage(),connection=c)
+            c.execute(update(self.tasks).where(self.tasks.c.task_key==f.task_key).values(checkpoint_version=version))
+            return version
 
     def complete(self,fence,owner,completion,goal_update=None):
         """首次完整结果及可选目标结果同事务持久化；HTTP补交失败只读此结果，不重跑业务。"""

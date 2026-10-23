@@ -6,6 +6,7 @@
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
 from service.telemetry import trace_copy
+from service.checkpoints import freeze_checkpoint
 import asyncio
 import copy
 import time
@@ -215,7 +216,13 @@ class TaskRuntime:
         ctx=self.active()
         async with ctx['save_lock']:
             await self.guard()
-            version=await asyncio.to_thread(self.store.save_checkpoint,ctx['fence'],ctx['owner'],trace_copy(state))
+            # 保存锁与真实权威guard仍在。只在事件循环冻结一次，线程内继续核scope/owner/CAS。
+            save_owned=getattr(self.store,'save_checkpoint_owned',None)
+            if callable(save_owned):
+                version=await asyncio.to_thread(save_owned,ctx['fence'],ctx['owner'],freeze_checkpoint(state))
+            else:
+                # 老组件替身和兼容仓储保持原公开接口，不能绕过它们已明确提供的保存行为。
+                version=await asyncio.to_thread(self.store.save_checkpoint,ctx['fence'],ctx['owner'],trace_copy(state))
             state['checkpointVersion']=version
 
     async def action_version(self,state,node,tool,payload):
