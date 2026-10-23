@@ -194,7 +194,9 @@ def _prepare_variants(manifest_path,frozen,output):
     base._atomic_json(scope_file,scopes)
     # 每次正式运行新归档，防止复验向已插桩目录二次应用补丁或复用被改动的旧源码。
     # 历史C:/fdz-build是另一开发工作树的junction；默认改用仓库外的新目录，隔离构建不改开发区。
-    source_root=Path(os.getenv("AG06_BUILD_ROOT","C:/ag06-build/performance"))/(output.stem[:16]+"-"+str(time.time_ns()))
+    # Phone仓保留较深的历史截图路径。短绝对前缀避免Windows 260字符限制；完整版本
+    # 仍写入归档身份收据，不能为缩短路径而漏导出历史文件或依赖其他工作树junction。
+    source_root=Path(os.getenv("AG06_BUILD_ROOT","C:/ag06-build/performance"))/format(time.time_ns(),'x')
     bridge=Path(frozen["repository_roots"]["phone"])/"backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
     bridge_sha=file_sha(bridge)[:8]
     variants={};runtime_rules={}
@@ -206,7 +208,7 @@ def _prepare_variants(manifest_path,frozen,output):
         paths={}
         for repository in ("agent","phone"):
             paths[repository]=export_source(Path(frozen["repository_roots"][repository]),
-                sources[repository],source_root/f"{variant}-{repository}-{sources[repository][:10]}-{bridge_sha}",
+                sources[repository],source_root/(variant[0]+repository[0]),
                 output.parent/f"{variant}-{repository}-archive.json")
         if variant=="control":
             # 仅加入r1的观测补丁；控制业务、模型参数、检查点和工具顺序保持原提交。
