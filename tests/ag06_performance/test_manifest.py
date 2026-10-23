@@ -62,3 +62,45 @@ def test_cli_validation_is_real_and_no_unknown_command_is_executed(tmp_path):
     cli=api("tests.ag06_performance.cli")
     assert cli.main(["validate","--manifest",str(MANIFEST)])==0
     with pytest.raises(SystemExit):cli.main(["execute-shell","echo fake"])
+
+
+def test_approved_r2_manifest_preserves_online_counts_and_pins_microbatch():
+    """批准后的新清单必须能实际加载，且不能把新的局部采样错用于线上旅程。"""
+    module=api("tests.ag06_performance.manifest")
+    try:
+        value=module.load_manifest(MANIFEST.with_name('manifest-r2.yaml'))
+    except ValueError as error:
+        pytest.fail('已批准的r2完整清单仍被拒绝：'+str(error))
+    assert value['local_measurement']['inner_iterations']==1000
+    assert value['matrix']=={'concurrency':[1,5,20],'batches':3,'warmup_per_cell':12,'samples_per_cell':36}
+
+
+@pytest.mark.parametrize('change',['iterations','batches','kind','digest'])
+def test_r2_rejects_reduced_policy_and_amendment_drift(tmp_path,change):
+    """仅测试新版本输入边界：缩小批量、缩小分母、伪策略及批准全文漂移均拒绝。"""
+    import yaml
+    module=api('tests.ag06_performance.manifest')
+    raw=yaml.safe_load(MANIFEST.with_name('manifest-r2.yaml').read_text(encoding='utf-8'))
+    for entry in raw['files'].values():
+        target=tmp_path/entry['path'];target.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(ROOT/entry['path'],target)
+    if change=='iterations':raw['local_measurement']['inner_iterations']=999
+    elif change=='batches':raw['local_measurement']['sample_batches']=99
+    elif change=='kind':raw['local_measurement']['kind']='unknown'
+    else:raw['files']['measurement_specification']['sha256']='0'*64
+    path=tmp_path/'manifest.yaml';path.write_text(yaml.safe_dump(raw),encoding='utf-8')
+    with pytest.raises(ValueError):module.load_manifest(path,root=tmp_path)
+
+
+def test_r2_freeze_binds_measurement_policy_and_rejects_mixed_identity(tmp_path):
+    """仅有清单摘要不足以解释统计定义，冻结必须保留并校验同一测量策略。"""
+    runner=api('tests.ag06_performance.runner')
+    path=tmp_path/'freeze.json';manifest=MANIFEST.with_name('manifest-r2.yaml')
+    try:result=runner.freeze_sources(manifest,ROOT,Path('D:/project/phone-agent'),path)
+    except ValueError as error:pytest.fail('r2冻结尚未实现：'+str(error))
+    assert result.get('local_measurement',{}).get('inner_iterations')==1000,'冻结遗漏微基准策略'
+    # 仅更改冻结内的策略，不改引用文件；仍须在任何正式调用之前失败。
+    result['status']='frozen';result['local_measurement']['inner_iterations']=999
+    path.write_text(json.dumps(result),encoding='utf-8')
+    with pytest.raises(ValueError,match='测量策略'):
+        runner.validate_freeze(path,manifest)

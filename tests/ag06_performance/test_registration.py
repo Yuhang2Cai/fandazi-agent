@@ -17,3 +17,22 @@ def test_every_ag06_action_is_trusted_and_mandatory():
     assert expected<=set(task.mandatory_actions)
     assert all(policy.actions[key].repository in {"agent","phone"} for key in expected)
     assert policy.actions["performance.ag06-online"].parameters["module"]=="tests.ag06_performance.cli"
+
+
+def test_r2_actions_bind_r2_manifest_without_changing_other_projects():
+    """版本化策略保留旧任务重放；新AG06动作实际解析到r2且不影响其他任务动作。"""
+    from tests.ag06_performance.cli import parser
+    policy_path=ROOT/'config/acceptance/verification-policy-ag06-r2.yaml'
+    task_path=ROOT/'config/acceptance/tasks/ag06-latency-resources-r2.yaml'
+    assert policy_path.exists() and task_path.exists(),'缺少r2受信策略与任务清单'
+    policy=load_policy(policy_path)
+    original=load_policy(ROOT/'config/acceptance/verification-policy.yaml')
+    task=load_task_manifest(task_path,ROOT/'config/acceptance/task-manifest.schema.yaml',policy)
+    assert set(task.mandatory_actions)==set(load_task_manifest(
+        ROOT/'config/acceptance/tasks/ag06-latency-resources.yaml',ROOT/'config/acceptance/task-manifest.schema.yaml',original).mandatory_actions)
+    for key,value in policy.actions.items():
+        if 'ag06' not in key:
+            assert value==original.actions[key]
+        elif value.handler=='python_module':
+            args=parser().parse_args(list(value.parameters['arguments']))
+            assert args.manifest.as_posix()=='tests/fixtures/ag06-latency-resources/manifest-r2.yaml'

@@ -10,10 +10,12 @@ import time
 import uuid
 
 def main():
-    """运行固定10预热100正式的实际工作负载，输出原始时长与安全计数。"""
+    """运行显式r1/r2的真实局部负载；快照仍10/100，投影r2固定1000次/批。"""
     parser=argparse.ArgumentParser()
     parser.add_argument("--root",type=Path,required=True);parser.add_argument("--config",type=Path,required=True)
     parser.add_argument("--concurrency",type=int,required=True);parser.add_argument("--output",type=Path,required=True)
+    # 策略由已校验清单传入；只允许两个版本名，不提供缩小正式样本的自由参数。
+    parser.add_argument('--measurement-kind',choices=('single-call-r1','projection-microbatch-r2'),default='single-call-r1')
     args=parser.parse_args()
     source=args.root.resolve();sys.path.insert(0,str(source))
     config=json.loads(args.config.read_text(encoding="utf-8"))
@@ -59,10 +61,12 @@ def main():
                 if len(snapshot.events)!=count or snapshot.source_gap:
                     raise AssertionError("投影丢失历史或产生缺口")
                 return True
-            workloads.append({"name":f"projection:{count}",**driver.measure_operation(project,warmup=10,samples=100,concurrency=args.concurrency)})
+            workloads.append({"name":f"projection:{count}",**driver.measure_projection(project,
+                concurrency=args.concurrency,measurement_kind=args.measurement_kind)})
         failed=any(row["errors"] or len(row["samples_ms"])!=100 for row in workloads)
         result={"status":"failed" if failed else "passed","source_root":str(source),
-                "workloads":workloads,"model_calls":0,"process_rss_bytes":psutil.Process().memory_info().rss}
+                "workloads":workloads,"model_calls":0,"process_rss_bytes":psutil.Process().memory_info().rss,
+                "measurement_kind":args.measurement_kind}
     finally:
         # 只清理本进程专用前缀的局部检查点；不删除业务、任务和历史验收记录。
         with engine.begin() as connection:

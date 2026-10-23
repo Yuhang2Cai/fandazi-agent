@@ -66,7 +66,7 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
-- 实施检查点：40/49，AG06-00—07/08.1闭合。local-r3第6格触发100事件投影两批10%退化；同源码A/A已复现误报，固定CPU/组间GC未证明修复。已完成[测量修订草案](superpowers/specs/2026-10-23-ag06-microbenchmark-measurement-amendment.md)及[实施补充](superpowers/plans/2026-10-23-ag06-microbenchmark-measurement-amendment.md)，待明确确认，正式门槛未变；08.2和后续未完成，master未合入。见[08报告](verification/ag06-latency-resources/ag06-08/acceptance.md)。
+- 实施检查点：原r1为40/49；用户已明确批准r2微基准修订，MR-01—03开发/212项组合QA、最终48项定向及52项精确隔离通过，准备提交后运行36worker校准。00—07证据按未变依赖限定复用，08.1需新冻结；局部/在线完整矩阵及09未完成，master未合入。见[r2执行记录](verification/ag06-latency-resources/ag06-08/measurement-r2-execution.md)、[r2完整计划](superpowers/plans/2026-10-23-ag06-latency-resource-implementation-r2.md)。
 - AG06-B01 既有基线隐患（待单独修复/验收）：AgentSessionService.startTaskSession/start在MySQL RR下对不存在会话加间隙锁，并发首次创建可能死锁。AG06只串行合成前置，没有修改生产事务/隔离或声称已修复；后续需原子创建、多实例、同/异用户归属和失败回滚验收。见08报告现场锁证据。
 
 - [ ] 基于实测定位并完成必要优化。

@@ -70,6 +70,9 @@ def freeze_sources(manifest_path,agent_root,phone_root,output):
             "repository_roots":{"agent":str(Path(agent_root).resolve()),"phone":str(Path(phone_root).resolve())},
             "tracked_dirty":dirty,"manifest_sha256":file_sha(manifest_path),
             "files":manifest["files"],"quality_mode":"regression","matrix":manifest["matrix"]}
+    if 'local_measurement' in manifest:
+        # 将统计策略写入证据身份，不能只凭同名r2文件或相近提交推断测量口径。
+        result['local_measurement']=deepcopy(manifest['local_measurement'])
     base._atomic_json(output,result)
     return result
 
@@ -150,6 +153,8 @@ def validate_freeze(path,manifest_path):
         raise ValueError("AG06控制源码不一致")
     if frozen.get("files")!=manifest["files"] or frozen.get("matrix")!=manifest["matrix"]:
         raise ValueError("AG06冻结输入漂移")
+    if frozen.get('local_measurement')!=manifest.get('local_measurement'):
+        raise ValueError('AG06冻结测量策略漂移')
     for variant in ("control","candidate"):
         if set(frozen["sources"].get(variant,{}))!={"agent","phone"}:
             raise ValueError("AG06双仓候选缺失")

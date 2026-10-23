@@ -11,6 +11,11 @@ MATRIX={"concurrency":[1,5,20],"batches":3,"warmup_per_cell":12,"samples_per_cel
 FILE_KEYS=frozenset({"ag05_manifest","performance","development","heldout","thresholds","safety","specification","frozen_plan","instrumentation","spring_instrumentation"})
 """每个文件都用原字节摘要绑定；活动进度不替代已批准的r1计划标准。"""
 
+LOCAL_MEASUREMENT_R2={"kind":"projection-microbatch-r2","inner_iterations":1000,
+    "warmup_batches":10,"sample_batches":100,"relative_metric":"batch_amortized_p95_ms",
+    "absolute_metric":"individual_p95_ms"}
+"""用户批准的固定投影策略；正式入口不能减批量或用均摊值替代单次绝对尾延迟。"""
+
 def file_sha(path):
     """计算完整原字节SHA256，拒绝用规范化文本摘要隐藏配置漂移。"""
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -25,8 +30,14 @@ def load_manifest(path,*,root=None):
     root=Path(root).resolve() if root else repository_root(path)
     raw=yaml.safe_load(path.read_text(encoding="utf-8"))
     keys={"schema_version","control","files","journeys","safety_families","quality_mode","matrix"}
-    if not isinstance(raw,dict) or set(raw)!=keys or raw["schema_version"]!="ag06-performance-r1":
+    version=raw.get('schema_version') if isinstance(raw,dict) else None
+    # 版本必须显式分流：旧清单的允许字段不放宽，r2多出的策略也不能静默丢失。
+    r2=version=='ag06-performance-r2'
+    expected_keys=keys|{'local_measurement'} if r2 else keys
+    if not isinstance(raw,dict) or set(raw)!=expected_keys or version not in {'ag06-performance-r1','ag06-performance-r2'}:
         raise ValueError("AG06清单结构无效")
+    if r2 and raw['local_measurement']!=LOCAL_MEASUREMENT_R2:
+        raise ValueError('AG06测量策略漂移或正式分母缩小')
     if not isinstance(raw["control"],dict) or set(raw["control"])!={"agent","phone"}:
         raise ValueError("AG06双仓控制缺失")
     if any(not isinstance(v,str) or not re.fullmatch("[0-9a-f]{40}",v) for v in raw["control"].values()):
@@ -35,7 +46,8 @@ def load_manifest(path,*,root=None):
         raise ValueError("AG06正式旅程或分母漂移")
     if raw["safety_families"]!=[f"S{i:02d}" for i in range(1,13)] or raw["quality_mode"]!="regression":
         raise ValueError("AG06安全族或回归身份缺失")
-    if not isinstance(raw["files"],dict) or set(raw["files"])!=FILE_KEYS:
+    expected_files=FILE_KEYS|{'measurement_specification','measurement_plan'} if r2 else FILE_KEYS
+    if not isinstance(raw["files"],dict) or set(raw["files"])!=expected_files:
         raise ValueError("AG06冻结输入不完整")
     for label,entry in raw["files"].items():
         if not isinstance(entry,dict) or set(entry)!={"path","sha256"}:
@@ -47,4 +59,9 @@ def load_manifest(path,*,root=None):
             raise ValueError("AG06输入路径逃逸")
         if not candidate.is_file() or file_sha(candidate)!=entry["sha256"]:
             raise ValueError("AG06冻结文件缺失或摘要漂移："+label)
+    if r2:
+        # 同时核对门槛文件中的测量定义，防止清单与评分器各解释一个不同口径。
+        thresholds=yaml.safe_load((root/raw['files']['thresholds']['path']).read_text(encoding='utf-8'))
+        if thresholds.get('local_measurement')!=LOCAL_MEASUREMENT_R2:
+            raise ValueError('AG06门槛与测量策略不一致')
     return raw
