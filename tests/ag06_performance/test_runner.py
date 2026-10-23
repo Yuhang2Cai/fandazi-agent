@@ -46,7 +46,8 @@ def test_encoded_overlay_applies_real_code_without_whitespace_exemption(tmp_path
     assert hasattr(runner,"apply_overlay"),"缺少可验签的观测补丁容器"
     root=tmp_path/"source";root.mkdir()
     subprocess.run(["git","init","-q",str(root)],check=True)
-    (root/"sample.py").write_text("value = 1\n\n",encoding="utf-8")
+    # 正式补丁输入是Git blob的LF字节；不能由Windows write_text隐式改成CRLF。
+    (root/"sample.py").write_bytes(b"value = 1\n\n")
     patch="diff --git a/sample.py b/sample.py\n--- a/sample.py\n+++ b/sample.py\n@@ -1,2 +1,2 @@\n-value = 1\n+value = 2\n \n"
     encoded=tmp_path/"overlay.patch.b64"
     encoded.write_bytes(base64.b64encode(patch.encode("utf-8"))+b"\n")
@@ -63,7 +64,8 @@ def test_overlay_inside_other_checkout_cannot_silently_skip_paths(tmp_path):
     parent=tmp_path/"other-repository";parent.mkdir()
     subprocess.run(["git","init","-q",str(parent)],check=True)
     root=parent/"archive";root.mkdir()
-    (root/"sample.py").write_text("value = 1\n",encoding="utf-8")
+    # 父仓库隔离与字节转换分开验证，归档文件本身必须为规范LF。
+    (root/"sample.py").write_bytes(b"value = 1\n")
     patch="diff --git a/sample.py b/sample.py\n--- a/sample.py\n+++ b/sample.py\n@@ -1 +1 @@\n-value = 1\n+value = 2\n"
     encoded=tmp_path/"nested-overlay.b64";encoded.write_bytes(base64.b64encode(patch.encode()))
     runner.apply_overlay(root,encoded)

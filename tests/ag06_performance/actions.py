@@ -8,7 +8,7 @@ import time
 import hashlib
 import xml.etree.ElementTree as ET
 from tests.ag06_performance.manifest import load_manifest
-from tests.ag06_performance.runner import _configuration,freeze_sources,run_diagnostic,run_matrix
+from tests.ag06_performance.runner import _configuration,export_source,freeze_sources,run_diagnostic,run_matrix
 from tests.ag05_evaluation.performance import _atomic_json
 
 ACTION_MODES={
@@ -62,17 +62,13 @@ def _safety(root,evidence):
 
 def _isolate(root,evidence):
     """从精确提交导出独立Agent源码，再在该目录编译及导入，不依赖工作区隐式文件。"""
-    import shutil,zipfile
     commit=subprocess.check_output(["git","-C",str(root),"rev-parse","HEAD"],text=True).strip()
     # 固定使用工作树外目录；历史短路径是其他开发仓库的junction，不能在那里修改构建源码。
     destination=Path("C:/ag06-build/close")/(commit[:12]+"-"+str(time.time_ns()))
-    destination.mkdir(parents=True,exist_ok=False)
-    archive=evidence/"source.zip"
-    subprocess.run(["git","-C",str(root),"archive","--format=zip","-o",str(archive),commit],check=True,capture_output=True)
-    with zipfile.ZipFile(archive) as source:source.extractall(destination)
-    # 归档源码可追溯；归档文件只占临时空间，展开后删除本任务刚创建的zip。
-    archive.unlink()
-    environment={**os.environ,"PYTHONPATH":str(destination)+os.pathsep+os.getenv("PYTHONPATH","")}
+    export_source(root,commit,destination,evidence/'source-identity.json')
+    config=json.loads(_configuration().read_text(encoding='utf-8'))
+    # 两个固定第三方依赖目录足够；继承父进程PYTHONPATH可能掩盖未交付源码。
+    environment={**os.environ,"PYTHONPATH":os.pathsep.join([str(destination),config['python_deps'],config['context_python_deps']])}
     compiled=subprocess.run([sys.executable,"-m","compileall","-q","service","conversation","intent","dag","goals"],
         cwd=destination,env=environment,capture_output=True)
     imported=subprocess.run([sys.executable,"-c","from service.app import create_app; from service.providers import build_engine"],

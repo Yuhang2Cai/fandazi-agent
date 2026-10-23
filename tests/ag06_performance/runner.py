@@ -3,8 +3,11 @@ from __future__ import annotations
 from copy import deepcopy
 from pathlib import Path
 import json
+import hashlib
+import io
 import os
 import subprocess
+import tarfile
 import time
 from tests.ag06_performance.manifest import load_manifest,file_sha,repository_root
 from tests.ag06_performance.scoring import evaluate_ag06
@@ -21,6 +24,34 @@ def reserve_output(path):
 def _git(repo,*args):
     """只读取明确仓库的提交或差异，不创建、移动、合并或清理分支。"""
     return subprocess.check_output(["git","-C",str(repo),*args],text=True,encoding="utf-8").strip()
+
+def export_source(repo,revision,destination,log_path):
+    """导出精确提交或Git树并逐blob校验；已有目录拒绝覆盖，异常保留导出现场。
+
+    Windows默认autocrlf可能改变archive字节，因此显式关闭转换。此边界不读取
+    工作区未提交内容，也不复用未经校验的旧目录；返回独占隔离源码目录。
+    """
+    destination=Path(destination).resolve();destination.mkdir(parents=True,exist_ok=False)
+    tree=_git(repo,'rev-parse',revision+'^{tree}')
+    archive=subprocess.check_output(['git','-C',str(repo),'-c','core.autocrlf=false','archive',tree])
+    with tarfile.open(fileobj=io.BytesIO(archive)) as source:source.extractall(destination,filter='data')
+    # 用完整Git对象摘要核对归档，不能只选几个入口或规范化文本后声称源码一致。
+    entries=subprocess.check_output(['git','-C',str(repo),'ls-tree','-r','-z',tree]).split(b'\0')
+    identities={}
+    for entry in entries:
+        if not entry:continue
+        metadata,name=entry.split(b'\t',1);mode,kind,blob=metadata.split()
+        if kind!=b'blob' or mode not in {b'100644',b'100755'}:raise ValueError('隔离源码含未支持的链接或嵌套仓库')
+        relative=name.decode('utf-8');target=destination/relative
+        if not target.resolve().is_relative_to(destination):raise ValueError('隔离源码路径越界')
+        raw=target.read_bytes();actual=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+        if actual!=blob.decode():raise ValueError('归档字节不等于Git blob：'+relative)
+        identities[relative]=actual
+    base._atomic_json(Path(log_path),{'status':'passed','revision':revision,'tree':tree,
+        'source':str(destination),'canonical_git_blobs':len(identities),'git_blob_ids':identities,
+        'archive_sha256':hashlib.sha256(archive).hexdigest(),'core_autocrlf':False})
+    return destination
+
 
 def freeze_sources(manifest_path,agent_root,phone_root,output):
     """固定双仓各自的控制及候选SHA；工作区未提交时仅生成draft，正式矩阵拒绝使用。"""
@@ -144,7 +175,7 @@ def apply_overlay(source_root,encoded_path):
     environment={key:value for key,value in os.environ.items()
         if key not in {"GIT_DIR","GIT_WORK_TREE","GIT_INDEX_FILE"}}
     environment["GIT_CEILING_DIRECTORIES"]=str(source_root.parent)
-    completed=subprocess.run(["git","apply","-"],input=patch,cwd=source_root,
+    completed=subprocess.run(["git","-c","core.autocrlf=false","apply","-"],input=patch,cwd=source_root,
         env=environment,capture_output=True)
     if completed.returncode:
         raise ValueError("观测补丁无法应用到固定控制源码")
@@ -166,7 +197,7 @@ def _prepare_variants(manifest_path,frozen,output):
     source_root=Path(os.getenv("AG06_BUILD_ROOT","C:/ag06-build/performance"))/(output.stem[:16]+"-"+str(time.time_ns()))
     bridge=Path(frozen["repository_roots"]["phone"])/"backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
     bridge_sha=file_sha(bridge)[:8]
-    variants={}
+    variants={};runtime_rules={}
     candidate_agent=Path(frozen["repository_roots"]["agent"])
     telemetry=subprocess.check_output(["git","-C",str(candidate_agent),"show",
         frozen["sources"]["candidate"]["agent"]+":service/telemetry.py"])
@@ -174,7 +205,7 @@ def _prepare_variants(manifest_path,frozen,output):
         sources=frozen["sources"][variant]
         paths={}
         for repository in ("agent","phone"):
-            paths[repository]=base._extract_commit(Path(frozen["repository_roots"][repository]),
+            paths[repository]=export_source(Path(frozen["repository_roots"][repository]),
                 sources[repository],source_root/f"{variant}-{repository}-{sources[repository][:10]}-{bridge_sha}",
                 output.parent/f"{variant}-{repository}-archive.json")
         if variant=="control":
@@ -191,12 +222,62 @@ def _prepare_variants(manifest_path,frozen,output):
         base._compile_phone_snapshot(paths["phone"],output.parent/f"{variant}-phone-build.log")
         local=deepcopy(cfg);local.update(root=str(paths["agent"]),phone=str(paths["phone"]),goal_recovery_enabled=True)
         if cfg.get("local_rule_approval_path"):
-            base._materialize_approved_local_rule(Path(cfg["root"]),paths["agent"],Path(cfg["local_rule_approval_path"]))
+            runtime_rules[variant]=base._materialize_approved_local_rule(Path(cfg["root"]),paths["agent"],Path(cfg["local_rule_approval_path"]))
         config_path=private/(variant+".json")
         config_path.write_text(json.dumps(local,ensure_ascii=False,indent=2),encoding="utf-8")
         variants[variant]=base.SourceVariant(variant,sources["agent"],sources["phone"],
             paths["agent"],paths["phone"],config_path)
+    # 在启动任何服务前保存双方真实路径/插桩/规则身份；私有配置正文不进入安全证据。
+    base._atomic_json(output.with_name(output.stem+'-source-variants.json'),{
+        'sources':frozen['sources'],'runtime_conditions':frozen.get('runtime_conditions'),
+        'runtime_rules':runtime_rules,'telemetry_sha256':hashlib.sha256(telemetry).hexdigest(),
+        'bridge_sha256':file_sha(bridge),'observation_patch_sha256':{
+            key:manifest['files'][key]['sha256'] for key in ('instrumentation','spring_instrumentation')},
+        'variants':{name:{'agent_root':str(value.agent_root),'phone_root':str(value.phone_root)} for name,value in variants.items()}})
     return variants
+
+def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
+    """保留一格完整生命周期；失败仍返回已有样本、资源及异常身份，绝不自动重试。
+
+    输入为固定格和归档版本，输出原始格证据；临时观测环境在所有退出路径恢复。
+    Spring与Python同时开启同源观测，不能缺失后台阶段后仍宣称归因完整。
+    """
+    from tests.ag05_evaluation.live_backend import ProductionLiveBackend
+    from tests.ag06_performance.trace_artifacts import collect_trace_summary
+    label=f'{output.stem}-{cell.variant}-c{cell.concurrency}-b{cell.batch}'
+    owner=ProductionLiveBackend(variant.config_path,label)
+    previous={key:os.environ.get(key) for key in ('AG06_TELEMETRY_PATH','AG06_STAGE_METRICS_ENABLED')}
+    os.environ['AG06_TELEMETRY_PATH']=str(output.with_name(label+'-trace-{pid}.jsonl'))
+    os.environ['AG06_STAGE_METRICS_ENABLED']='true'
+    row={'variant':cell.variant,'concurrency':cell.concurrency,'batch':cell.batch,
+        'condition_sha256':condition,'source_commits':sources,'processes_alive':False,
+        'warmups':[],'samples':[],'resource_observations':[]}
+    monitor=None
+    try:
+        owner.start();monitor=base._ResourceMonitor(owner.environment);monitor.start()
+        row['warmups']=base._run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
+        if not any(base._sample_failed(sample) for sample in row['warmups']):
+            row['samples']=base._run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)
+        row['processes_alive']=all(p.process and p.process.poll() is None for p in owner.environment.processes)
+    except Exception as error:
+        # 异常正文可能包含私密输入，公共检查点只记类型，完整现场仍在私有日志。
+        row['interruption']={'type':type(error).__name__}
+    finally:
+        try:
+            if monitor is not None:row['resource_observations']=monitor.stop()
+        finally:
+            try:owner.close()
+            finally:
+                for key,value in previous.items():
+                    if value is None:os.environ.pop(key,None)
+                    else:os.environ[key]=value
+                row['telemetry']=collect_trace_summary(output.with_name(label+'.json'),spring_directories=[owner.environment.rt])
+                if (row['telemetry']['invalid_records'] or not row['telemetry']['records']
+                        or 'spring.complete' not in row['telemetry']['stage_metrics']):
+                    row['measurement_failure']='telemetry_missing_or_invalid'
+                base._atomic_json(output.with_name(label+'-cell.json'),row)
+    return row
+
 
 def run_matrix(manifest_path,freeze_path,output):
     """运行固定18格，以原始样本评分；错误后停止并保留缺样，不拼接其他轮次。"""
@@ -212,41 +293,32 @@ def run_matrix(manifest_path,freeze_path,output):
     controls={"scenario_ids":list(specification.scenario_ids),
         "journeys":[{"journey_type":j.journey_type,"scenario_id":j.scenario_id,"driver":j.driver} for j in specification.journeys],
         **manifest["matrix"],"shared_condition_sha256":condition,"source_commits":frozen["sources"],
+        "runtime_conditions":frozen.get('runtime_conditions'),
         "first_content_definition":"第一轮产品HTTP完成；不含权威前置和响应后证据整理",
         "terminal_definition":"全部用户轮次与最终权威回读完成","blocking_memory_minimum_bytes":None,
         "model_call_scope":"原样本分类下界；完整调用与usage由独立原始阶段观测披露"}
     report={"status":"running","controls":controls,"cells":[],"freeze_sha256":condition}
-    old_trace=os.environ.get("AG06_TELEMETRY_PATH")
     try:
         for cell in base.build_cells(specification):
             variant=variants[cell.variant]
-            owner=ProductionLiveBackend(variant.config_path,f"{output.stem}-{cell.variant}-c{cell.concurrency}-b{cell.batch}")
-            os.environ["AG06_TELEMETRY_PATH"]=str(output.with_name(f"{output.stem}-{cell.variant}-c{cell.concurrency}-b{cell.batch}-trace-{{pid}}.jsonl"))
-            monitor=None;warmups=[];samples=[];resources=[];alive=False
-            try:
-                owner.start();monitor=base._ResourceMonitor(owner.environment);monitor.start()
-                warmups=base._run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
-                if not any(base._sample_failed(row) for row in warmups):
-                    samples=base._run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)
-                alive=all(p.process and p.process.poll() is None for p in owner.environment.processes)
-            finally:
-                if monitor:resources=monitor.stop()
-                owner.close()
-            report["cells"].append({"variant":cell.variant,"concurrency":cell.concurrency,"batch":cell.batch,
-                "condition_sha256":condition,"source_commits":frozen["sources"][cell.variant],
-                "processes_alive":alive,"warmups":warmups,"samples":samples,"resource_observations":resources})
+            row=run_matrix_cell(cell,variant,scenarios,output,condition,frozen['sources'][cell.variant])
+            report['cells'].append(row);warmups=row['warmups'];samples=row['samples']
             base._atomic_json(output,report)
             print(json.dumps({"variant":cell.variant,"concurrency":cell.concurrency,"batch":cell.batch,
                 "warmups":len(warmups),"samples":len(samples),"errors":sum(base._sample_failed(row) for row in [*warmups,*samples])}),flush=True)
-            if should_stop(report,thresholds) or len(warmups)!=12 or len(samples)!=36:
+            if (row.get('interruption') or row.get('measurement_failure')
+                    or should_stop(report,thresholds) or len(warmups)!=12 or len(samples)!=36):
                 report["status"]="interrupted";break
         else:
             report["status"]="observed"
     except Exception as error:
         report["status"]="interrupted";report["interruption"]={"type":type(error).__name__}
     finally:
-        if old_trace is None:os.environ.pop("AG06_TELEMETRY_PATH",None)
-        else:os.environ["AG06_TELEMETRY_PATH"]=old_trace
         report["score"]=evaluate_ag06(report,thresholds)
+        if any(row.get('interruption') or row.get('measurement_failure') for row in report['cells']):
+            # 观测缺口也是正式失败，不能在另行评分时仅凭业务样本通过而放行。
+            report['score']['candidate_passed']=report['score']['passed']=False
+            report['score']['status']='failed'
+            report['score']['blocking_failures'].append('cell_execution_or_measurement_failed')
         base._atomic_json(output,report)
     return report
