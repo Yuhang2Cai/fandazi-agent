@@ -294,7 +294,14 @@ class TaskInputCoordinator:
                     # 保留已校验的原始码点区间，重复子句不能通过find误定位到另一处相同文字。
                     end=value.new_request_end if value.new_request_end is not None else len(payload.query)
                     suffix=payload.query[end:]
-                    if suffix in {'，查完再继续这个任务','，查完再继续当前任务','，查完再回来继续当前任务'}:
+                    reviewed_suffixes={'，查完再继续这个任务','，查完再继续当前任务','，查完再回来继续当前任务'}
+                    # 模型合法切片可能把唯一分隔逗号划入查询；只将返回证明起点前移这一个码点。
+                    # 业务原句/newRequest/分类与执行摘要保持不变，不能用find重找重复文字，
+                    # 也不接受跨入“查”等字词、ASCII逗号或词表外后缀；Spring仍复核原文和原前台版本。
+                    if suffix not in reviewed_suffixes and end>0 and payload.query[end-1]=='，':
+                        candidate=payload.query[end-1:]
+                        if candidate in reviewed_suffixes:end-=1;suffix=candidate
+                    if suffix in reviewed_suffixes:
                         result['returnTo']=dict(targetTaskId=front['conversationTaskId'],targetTaskVersion=front['taskVersion'],
                             focusVersion=directory['focusVersion'],sourceStart=end,sourceEnd=len(payload.query))
             except Exception as error:

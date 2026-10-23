@@ -7,7 +7,7 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, Header, HTTPException
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import StreamingResponse,JSONResponse
 from pydantic import ValidationError
 
@@ -142,7 +142,7 @@ def create_app(engine=None, internal_secret=None):
                     sourceRoot=str(ROOT), entryPoint="service.app:create_app", buildVersion=os.getenv("AGENT_BUILD_VERSION", "local"))
 
     @app.post("/internal/v2/agent/runs")
-    async def runs(raw: dict, authorization: str | None = Header(default=None)):
+    async def runs(raw: dict, http_request: Request, authorization: str | None = Header(default=None)):
         """先鉴权、再结构与归属校验；流中只发送验证过的公开事件。"""
         secret = internal_secret if internal_secret is not None else os.getenv("AGENT_INTERNAL_TOKEN", "")
         claims = verify(authorization, secret)
@@ -202,6 +202,10 @@ def create_app(engine=None, internal_secret=None):
                     await asyncio.gather(producer, return_exceptions=True)
                     await iterator.aclose()
 
-        return _OwnedStreamingResponse(content(), media_type="application/x-ndjson")
+        # 每个HTTP/1流响应显式结束其入站连接：旧JDK消费者读到业务终态就返回，
+        # 已缓存连接与服务端空闲关闭竞态会让下一轮在送达Agent前被中止；不靠自动重试掩盖。
+        # 仅作用于/runs，普通JSON及出站模型/工具/权威池继续复用；HTTP/2禁止该逐跳头。
+        stream_headers={'Connection':'close'} if http_request.scope.get('http_version') in {'1.0','1.1'} else {}
+        return _OwnedStreamingResponse(content(), media_type="application/x-ndjson",headers=stream_headers)
 
     return app

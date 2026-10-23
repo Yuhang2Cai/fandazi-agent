@@ -1,6 +1,6 @@
 """Task4 简单推荐流程：复用 RunEngine 的真实 Spring 调用、事件与持久化，不启动 DAG 或业务写入。"""
 
-from service.models import Slots
+from service.models import Slots,ToolFailure
 from pydantic import ValidationError
 import uuid
 
@@ -93,7 +93,9 @@ async def recommend_deals(engine, state, request, emit):
         task_id='recommend-deals:'+store_id) for store_id in store_ids]
     await engine.read_many(state,request,emit,reads,on_result=show_store_result)
     if failed_stores:
-        # 已展示事实继续保留，终态明确失败与未完成数量，不把部分成功写成全部完成。
-        await engine._finish(state,emit,f'已核实并展示 {count} 个套餐；另有 {len(failed_stores)} 家门店的结果未完成，请稍后查询。',status='failed')
-        return
+        # 已展示事实继续保留；通过原ToolFailure边界保存失败并发出完整error载荷。
+        # run_completed只接受成功/取消终态，不能把failed塞入它再被通用异常覆盖原因；
+        # 2.2完成消费者同样要求code/message/retryable，读取可重查但此处绝不自动重发。
+        raise ToolFailure('DEPENDENCY_UNAVAILABLE',
+            f'已核实并展示 {count} 个套餐；另有 {len(failed_stores)} 家门店的结果未完成，请稍后查询。',retryable=True)
     await engine._finish(state, emit, f"找到 {count} 个团购套餐" if count else "没有找到符合条件的团购套餐")
