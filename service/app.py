@@ -1,23 +1,48 @@
 """独立服务 HTTP 入口：短期内部 JWT、严格版本分派 NDJSON 与可核对的运行来源。"""
 
 import asyncio
+import anyio
 import logging
 import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import StreamingResponse,JSONResponse
 from pydantic import ValidationError
 
 from service.auth import verify
 from service.contracts import Contracts, ContractViolation, ROOT
 from service.models import RunRequest
-from service.streaming import EventStream
+from service.streaming import EventStream,EventChannel,WorkLifecycle
 from conversation.tasks import TaskConflict
 
 
 log = logging.getLogger(__name__)
+
+
+class _OwnedStreamingResponse(StreamingResponse):
+    """网络流响应显式关闭自己的异步迭代器，断线不把生产者清理延迟到垃圾回收。"""
+    async def __call__(self,scope,receive,send):
+        """兼容ASGI断线消息和发送OSError；父响应退出后，HTTP所有权仍等待content的finally。"""
+        try:await super().__call__(scope,receive,send)
+        finally:
+            # Starlette取消发送协程不保证自动aclose异步生成器；显式等待才能先收束再归还请求/关池。
+            with anyio.CancelScope(shield=True):await self.body_iterator.aclose()
+
+
+class _WorkAdmissionMiddleware:
+    """纯ASGI请求所有权：覆盖归属模型、控制和流全过程，关闭后不再启动新的HTTP工作。"""
+    def __init__(self,app,lifecycle):
+        """lifecycle属于当前FastAPI实例，不与其他应用或测试实例共享任务集合。"""
+        self.app=app;self.lifecycle=lifecycle
+
+    async def __call__(self,scope,receive,send):
+        """HTTP进入前原子登记；lifespan不登记自身，避免关闭时取消正在执行的关池协程。"""
+        if scope['type']!='http':return await self.app(scope,receive,send)
+        if not self.lifecycle.accepting:
+            return await JSONResponse({'detail':'Agent正在关闭，暂不接受新请求'},status_code=503)(scope,receive,send)
+        async with self.lifecycle.request():await self.app(scope,receive,send)
 
 
 def create_app(engine=None, internal_secret=None):
@@ -30,6 +55,7 @@ def create_app(engine=None, internal_secret=None):
     from goals.settings import load_goal_settings
     goal_settings = load_goal_settings()["goal_recovery"]
     initialization = asyncio.Lock()
+    work_lifecycle=WorkLifecycle()
 
     async def ensure_engine():
         """初始化互斥，避免并发请求建立多个状态机和互不共享的任务锁。"""
@@ -69,6 +95,9 @@ def create_app(engine=None, internal_secret=None):
         try:
             yield
         finally:
+            # 先停止新受理并取消本应用HTTP；其流finally先收束生产者，之后才能关闭模型/业务池。
+            # to_thread被取消不代表同步SDK已停，资源owner继续等待真实在途占用归零。
+            await work_lifecycle.aclose()
             retry.cancel()
             tasks=[retry]
             if summary_task is not None:
@@ -95,6 +124,8 @@ def create_app(engine=None, internal_secret=None):
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.engine = engine
+    app.state.work_lifecycle=work_lifecycle
+    app.add_middleware(_WorkAdmissionMiddleware,lifecycle=work_lifecycle)
     from memory.routes import memory_router
     app.include_router(memory_router(ensure_engine, internal_secret))
     # 控制与普通执行分离；即使停止新建任务，已有控制回执仍可持久回读。
@@ -131,8 +162,14 @@ def create_app(engine=None, internal_secret=None):
         if request.schema_version in {'2.2','2.3'} and getattr(active_engine,'task_runtime',None) is None:
             raise HTTPException(503,'任务生命周期执行链路尚未启用')
         await active_engine.authorize(request)
-        queue = asyncio.Queue()
-        stream = EventStream(request, contracts, queue)
+        # 受信部署容量控制每条连接的内存数据，完成信号独立，用户/模型不能提交队列参数。
+        owner=getattr(active_engine,'resources',None)
+        if owner is not None and isinstance(getattr(owner,'settings',None),dict):settings=owner.settings
+        else:
+            from service.runtime_resources import load_resource_settings
+            settings=load_resource_settings()
+        channel=EventChannel(capacity=settings['streaming']['queue_capacity'])
+        stream = EventStream(request, contracts, channel)
 
         async def produce():
             """后台执行实际工作流，公开错误不包含异常正文和内部业务响应。"""
@@ -145,24 +182,26 @@ def create_app(engine=None, internal_secret=None):
                           type(error).__name__, error.paths if isinstance(error, ContractViolation) else (), reason)
                 await stream.emit("error", dict(code="INTERNAL_ERROR", message="本次处理未完成，请稍后重试", retryable=False), "failed")
             finally:
-                await queue.put(None)
+                # finally绝不等待满队列空间；业务终态由原引擎/持久回执负责，不能由此信号伪造。
+                channel.finish()
 
         async def content():
             """工具运行与网络消费同时进行，进度不等到所有工具完成后一次性伪流式返回。"""
             producer = asyncio.create_task(produce())
+            iterator=channel.events()
             try:
-                while True:
-                    item = await queue.get()
-                    if item is None:
-                        break
-                    yield item
+                async for item in iterator:yield item
                 await producer
             finally:
                 # 客户端断线停止尚未开始的工作；已提交写入由后端幂等事实判断，不能宣称回滚。
+                channel.abort()
                 if not producer.done():
                     producer.cancel()
-                await asyncio.gather(producer, return_exceptions=True)
+                # 框架的断线CancelScope仍可能有效；屏蔽该scope只为收束自有任务，不恢复业务执行。
+                with anyio.CancelScope(shield=True):
+                    await asyncio.gather(producer, return_exceptions=True)
+                    await iterator.aclose()
 
-        return StreamingResponse(content(), media_type="application/x-ndjson")
+        return _OwnedStreamingResponse(content(), media_type="application/x-ndjson")
 
     return app

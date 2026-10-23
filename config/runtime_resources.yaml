@@ -17,3 +17,6 @@ readonly:
   global_limit: 16
   max_waiters: 64
   queue_timeout_seconds: 5
+streaming:
+  # 数据条数上限来自部署；完成信号独立，不额外占一个队列位置。容量1仅作压力夹具。
+  queue_capacity: 64

@@ -17,7 +17,7 @@ def load_resource_settings(path=None):
     target=Path(path) if path is not None else Path(__file__).resolve().parents[1]/'config/runtime_resources.yaml'
     try:
         data=yaml.safe_load(target.read_text(encoding='utf-8'))
-        if not isinstance(data,dict) or set(data)!={'schema_version','business','authority','readonly'} or data['schema_version']!='ag06-resources-r1':
+        if not isinstance(data,dict) or set(data)!={'schema_version','business','authority','readonly','streaming'} or data['schema_version']!='ag06-resources-r1':
             raise ValueError('资源配置结构不合法')
         # 只允许正整数，空闲不能超过连接总量；超时是行为约束，不允许配置静默缩短。
         for kind,timeout in [('business',20),('authority',5)]:
@@ -33,6 +33,10 @@ def load_resource_settings(path=None):
         if any(type(read[key]) is not int or not 0<read[key]<=cap for key,cap in caps.items()):
             raise ValueError('只读调度参数不能超过冻结上限')
         if read['per_run_limit']>read['global_limit']:raise ValueError('单run限额不能高于全局限额')
+        stream=data['streaming']
+        # 完成/断线另有信号，不允许0变成无界Queue，也不接受布尔或字符串绕过条数上限。
+        if not isinstance(stream,dict) or set(stream)!={'queue_capacity'} or type(stream['queue_capacity']) is not int or not 0<stream['queue_capacity']<=64:
+            raise ValueError('事件容量必须为1至64的整数')
         return data
     except (OSError,yaml.YAMLError,TypeError,KeyError) as error:
         raise ValueError('资源配置不可用') from error

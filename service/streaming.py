@@ -1,10 +1,120 @@
-"""公开 NDJSON 构造：事件身份取自可信请求，序号在本轮 traceId 中严格递增。"""
+"""公开NDJSON及有界交付：保留事件契约/序号，内部数据、生产完成和请求所有权分开。
+
+EventChannel只负责当前HTTP连接的缓冲/结束，不推断业务完成或回滚；WorkLifecycle
+在应用关池前停止新受理并取消本应用请求，同步线程的真实收束仍由资源创建者负责。
+"""
 
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
 from service.telemetry import observed
+import asyncio
+from contextlib import asynccontextmanager
 import json
 import uuid
+
+
+class EventChannel:
+    """单生产者/单消费者的有界字节通道，完成信号不占数据容量、不依赖结束哨兵。"""
+    def __init__(self,capacity=64):
+        """capacity只来自可信配置/压力夹具；非法或超过64时在创建网络流之前拒绝。"""
+        if type(capacity) is not int or not 0<capacity<=64:raise ValueError('事件容量必须为1至64的整数')
+        self._queue=asyncio.Queue(maxsize=capacity);self.finished=asyncio.Event()
+        self._aborted=False;self._peak=0;self._put_waiters=0
+
+    @property
+    def maxsize(self):
+        """返回实际条数上限，便于应用内部核查，不能由请求或模型调整。"""
+        return self._queue.maxsize
+
+    def qsize(self):
+        """返回当前待交付条数，不读取/输出任何事件内容。"""
+        return self._queue.qsize()
+
+    @property
+    def stats(self):
+        """只返回安全资源计数；不暴露事件正文、身份、凭据或执行结果。"""
+        return {'capacity':self.maxsize,'queued':self.qsize(),'peak':self._peak,'put_waiters':self._put_waiters}
+
+    async def put(self,data):
+        """在有效连接上等待空间；完成/断线后拒绝迟到事件，取消原样传播而不重放业务。"""
+        if not isinstance(data,bytes):raise TypeError('事件通道只接受序列化字节')
+        if self.finished.is_set():raise asyncio.CancelledError
+        waiting=self._queue.full()
+        if waiting:self._put_waiters+=1
+        try:
+            await self._queue.put(data)
+            # abort会清空并唤醒等候put；恢复后必须再核断线，不能把迟到条目留给已结束消费者。
+            if self._aborted:
+                self._discard();raise asyncio.CancelledError
+            self._peak=max(self._peak,self.qsize())
+        finally:
+            if waiting:self._put_waiters-=1
+
+    def finish(self):
+        """仅标记生产结束；同步无阻塞，即使数据满也不会等待消费者来放哨兵。"""
+        self.finished.set()
+
+    def _discard(self):
+        """仅断线时释放不可交付的内存数据，正常完成必须继续逐项交付至队列空。"""
+        while not self._queue.empty():self._queue.get_nowait()
+
+    def abort(self):
+        """断线不承诺交付余项；先标停止、释放缓冲，调用者随后取消生产协程。"""
+        self._aborted=True;self.finish();self._discard()
+
+    async def events(self):
+        """按FIFO交付至完成且空；取消时清理自身的两个等待任务，不遗留get拿走后续数据。"""
+        while True:
+            if not self._queue.empty():
+                yield self._queue.get_nowait();continue
+            if self.finished.is_set():return
+            data=asyncio.create_task(self._queue.get());done=asyncio.create_task(self.finished.wait())
+            try:
+                await asyncio.wait((data,done),return_when=asyncio.FIRST_COMPLETED)
+                # 同轮既有数据又完成时优先交数据；get取走条目和Task完成之间没有额外await。
+                if data.done():yield data.result()
+            finally:
+                for task in (data,done):
+                    if not task.done():task.cancel()
+                await asyncio.gather(data,done,return_exceptions=True)
+
+
+class WorkLifecycle:
+    """应用实例拥有的HTTP请求集合；关闭只处理登记请求，不取消其他任务或假装同步线程已停。"""
+    def __init__(self):
+        """构造不启动后台任务；兼容显式注入应用未进入lifespan时的既有测试入口。"""
+        self._requests=set();self._closed=False;self._close_task=None;self._peak=0
+
+    @property
+    def accepting(self):
+        """关闭标记在第一个await前生效，停止接收新HTTP工作。"""
+        return not self._closed
+
+    @property
+    def stats(self):
+        """暴露当前/峰值请求数，不保存scope、正文或请求对象。"""
+        return {'active':len(self._requests),'peak':self._peak}
+
+    @asynccontextmanager
+    async def request(self):
+        """原子检查受理并登记当前ASGI任务，退出时删除引用；关闭后的调用明确拒绝。"""
+        if self._closed:raise RuntimeError('应用正在关闭')
+        task=asyncio.current_task()
+        self._requests.add(task);self._peak=max(self._peak,len(self._requests))
+        try:yield
+        finally:self._requests.discard(task)
+
+    async def _drain(self):
+        """只取消本应用未结束的HTTP任务；流的finally负责继续取消并收束自己的生产者。"""
+        tasks=tuple(self._requests)
+        for task in tasks:task.cancel()
+        await asyncio.gather(*tasks,return_exceptions=True)
+
+    async def aclose(self):
+        """幂等停止受理并等待请求真实退出；外部取消等待不取消正在进行的清理。"""
+        if self._close_task is None:
+            self._closed=True;self._close_task=asyncio.create_task(self._drain())
+        await asyncio.shield(self._close_task)
 
 
 def make_event(request,contracts,sequence,kind,payload,status='running',plan_id=None):
