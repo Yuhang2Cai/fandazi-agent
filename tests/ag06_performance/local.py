@@ -33,6 +33,7 @@ def run_local(manifest_path,freeze_path,output):
     from tests.ag06_performance.manifest import load_manifest,repository_root,file_sha
     from tests.ag05_evaluation import performance as base
     from tests.ag05_evaluation.live_backend import ProductionLiveBackend
+    from tests.ag06_performance.resources import ResourceMonitor
     manifest=load_manifest(manifest_path);frozen=validate_freeze(freeze_path,manifest_path)
     output=reserve_output(output);variants=_prepare_variants(manifest_path,frozen,output)
     root=repository_root(manifest_path)
@@ -58,7 +59,7 @@ def run_local(manifest_path,freeze_path,output):
         owner=ProductionLiveBackend(variant.config_path,f"{output.stem}-{planned.variant}-c{planned.concurrency}-b{planned.batch}-recovery")
         monitor=None;rows=[];resources=[]
         try:
-            owner.start();monitor=base._ResourceMonitor(owner.environment);monitor.start()
+            owner.start();monitor=ResourceMonitor(owner.environment);monitor.start()
             warm=[base.PlannedSample(f"local-w-{i}",recovery.scenario_id,recovery.journey_type,recovery.driver,i,"warmup") for i in range(10)]
             pre=base._run_phase(warm,scenarios,owner.environment,variant.config_path,planned.concurrency)
             if not any(base._sample_failed(row) for row in pre):

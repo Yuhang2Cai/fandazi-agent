@@ -11,6 +11,7 @@ import tarfile
 import time
 from tests.ag06_performance.manifest import load_manifest,file_sha,repository_root
 from tests.ag06_performance.scoring import evaluate_ag06
+from tests.ag06_performance.resources import ResourceMonitor
 from tests.ag05_evaluation import performance as base
 
 def reserve_output(path):
@@ -102,7 +103,7 @@ def run_diagnostic(manifest_path,output,*,diagnose=False):
             monitor=None
             try:
                 owner.start()
-                monitor=base._ResourceMonitor(owner.environment);monitor.start()
+                monitor=ResourceMonitor(owner.environment);monitor.start()
                 planned=[base.PlannedSample(
                     f"ag06-{output.stem}-c{concurrency}-{j.journey_type}-r{rep}",
                     j.scenario_id,j.journey_type,j.driver,rep,"diagnostic")
@@ -255,7 +256,7 @@ def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
         'warmups':[],'samples':[],'resource_observations':[]}
     monitor=None
     try:
-        owner.start();monitor=base._ResourceMonitor(owner.environment);monitor.start()
+        owner.start();monitor=ResourceMonitor(owner.environment);monitor.start()
         row['warmups']=base._run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
         if not any(base._sample_failed(sample) for sample in row['warmups']):
             row['samples']=base._run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)

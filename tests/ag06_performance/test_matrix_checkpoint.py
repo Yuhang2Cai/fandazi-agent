@@ -30,7 +30,7 @@ def test_failed_cell_preserves_warmups_and_restores_metrics_environment(tmp_path
         if len(calls)==2:raise RuntimeError('受控测试失败')
         return [{'sample_id':'warmup-original'}]
     monkeypatch.setattr(live_backend,'ProductionLiveBackend',Owner)
-    monkeypatch.setattr(runner.base,'_ResourceMonitor',Monitor)
+    monkeypatch.setattr(runner,'ResourceMonitor',Monitor)
     monkeypatch.setattr(runner.base,'_run_phase',phase)
     monkeypatch.setattr(runner.base,'_sample_failed',lambda row:False)
     monkeypatch.setattr(trace_artifacts,'collect_trace_summary',lambda *a,**k:{'records':2,'invalid_records':0,'stage_metrics':{'spring.complete':{'count':1}}})

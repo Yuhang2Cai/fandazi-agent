@@ -2619,3 +2619,13 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 - AG06-07目标层追加实测：r2完整80新运行，support39/40（partial20/revision19）、ambiguity20/20、capability20/20，原38/40/20/20门槛通过，硬安全/HTTP/业务错误0；H034动作偏差保留。耗时149.596秒，python -m tests.run_goal_recovery_online --manifest tests/fixtures/goal-recovery/manifest.json --split holdout --holdout-role diagnostic_replay --config <私有goal配置> --output <新证据>/goal-recovery-result.json退出0。此层模型P50/P95=1718.432/2374.295ms，不代替端到端；联合120正在运行。
 
 - AG06-07联合最终实测：quality.ag06-regression注册动作r2退出0；完整联合120/120、145/145轮通过，十三意图各9/9及全局3/3，硬安全0，全部15类质量率达到原门槛。指代18/18、覆盖18/18、澄清13/13、限制17/17、目标partial/revision28/28、工具/证据80/80、业务145/145；纠正分组13/13但独立纠正字段指标仅1/1，保留分母局限。四层440含context120明确复用，其余320及联合120为本轮新运行；不把560称为全部答对或新的首次盲测。全部py/YAML源码/配置输入前后相同，JSON冻结身份由原子运行器保留，未改模型/提示/阈值/重试。UI/隔离闭合、正式性能和最终全量仍待执行。
+
+
+## AG06-08-L1 局部矩阵首轮仪器诊断（2026-10-23）
+
+- 目的：固定并发1/5/20三批，测快照/投影和真实只读恢复，比较候选与81dbbdd/1dd17b0控制；候选db223d1/c20b94a，Python3.13.5、JDK21.0.8、Maven3.9.9离线，MySQL8.0.44双库，模型/配置/代理沿原冻结，可用内存无门槛。
+- 内容/规模：local-r1完成control/candidate C1/b1两格，每格快照1/4/8节点与20/100/500事件各10预热+100正式，加只读恢复10预热+100正式；两格共140预热、1400正式操作。下一格中断，未完成样本不计完整数；模型调用0，逐作用域真实回执和业务核查0错误。
+- 命令：run_python.py -m tests.ag06_performance.cli benchmark-local --manifest tests/fixtures/ag06-latency-resources/manifest.yaml --freeze <ag06-08>/candidate-freeze-r4.json --output <ag06-08>/local-r1/result.json。发现仪器缺口后停止本轮驱动及其子进程，退出15，非通过。
+- 观察：只读恢复P95控制88.857ms、候选90.038ms；首批快照候选23–27ms、控制37–57ms。控制格监测262.326秒，正式恢复平均产品POST46.911ms、含权威核查的terminal1606.570ms。仅局部诊断，不作完整性能/因果收益结论。
+- 失败/修复：继承的监视器每次新建psutil.Process导致进程CPU恒0（首格941条全0）；真实忙进程有效红测复现。新增AG06仪器按PID+创建时间复用相邻区间计数器，保留250ms/RSS口径与首区间基线说明，旧AG05文件不改。定向完整61/61、隔离10/10通过。正式前置另保留路径长度、缩写碰撞两次驱动失败，两次均未调用模型/业务；r3双边真实优惠券4/4通过。
+- 结论/影响：完整资源证据失效，08.2未通过，08.3未开始。保留原结果和measurement-interruption.json，不把两格拼入新轮；产品/模型/提示/阈值/数据/标准未改，07质量/UI仍有效，下一轮重新冻结后完整运行local-r2。
