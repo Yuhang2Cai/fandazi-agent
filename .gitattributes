@@ -39,3 +39,8 @@ config/acceptance/ag05-scenario.schema.yaml text eol=lf
 config/acceptance/ag05-thresholds.yaml text eol=lf
 tests/fixtures/ag05-end-to-end/*.yaml text eol=lf
 tests/fixtures/ag05-end-to-end/*.txt text eol=lf
+
+# AG06 规划按完整字节核对，固定新文档为 LF，避免 Windows 隔离检出改变摘要。
+docs/superpowers/specs/2026-10-23-ag06-latency-resource-design.md text eol=lf
+docs/superpowers/plans/2026-10-23-ag06-latency-resource-implementation.md text eol=lf
+docs/verification/ag06-latency-resources/2026-10-23-planning-review.md text eol=lf
