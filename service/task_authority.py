@@ -21,17 +21,34 @@ _AUTHORITY_LOG = logging.getLogger("task_authority")
 
 class TaskAuthorityClient:
     """所有HTTP均在本地数据库短事务之外，网络失败只表示回执未知。"""
-    def __init__(self,base_url,secret,transport=None):
-        """注入受控地址/短期JWT密钥及明确测试transport，不接受模型URL。"""
+    def __init__(self,base_url,secret,transport=None,*,client=None):
+        """注入可信地址/密钥及管理专用池；借用客户端不转移关闭责任，不接受模型URL。"""
+        from service.runtime_resources import validate_borrowed_client
+        validate_borrowed_client(base_url,client)
         self.base=base_url.rstrip('/');self.secret=secret;self.transport=transport;self.contracts=Contracts()
+        self._client=client;self._owns_client=client is None;self._closed=False
+
+    def _http(self):
+        """管理核查复用独立8/4池，不共享业务JWT、请求正文或权限结论。"""
+        if self._closed:raise RuntimeError('管理客户端已关闭')
+        if self._client is None:
+            from service.runtime_resources import create_http_client
+            self._client=create_http_client(self.base,'authority',transport=self.transport)
+        return self._client
+
+    async def aclose(self):
+        """幂等关闭自建资源；注入池始终由创建者释放。"""
+        if self._closed:return
+        self._closed=True
+        if self._owns_client and self._client is not None:await self._client.aclose()
 
     @observed("authority.http")
     async def call(self,method,path,user,*,params=None,body=None):
         """固定短期HS256身份；拒绝非法HTTP/非对象/过大响应，不返回异常正文。"""
         token=jwt.encode(dict(sub=user,exp=int(time.time())+60),self.secret,algorithm='HS256')
         try:
-            async with httpx.AsyncClient(base_url=self.base,transport=self.transport,timeout=5,trust_env=False) as client:
-                response=await client.request(method,path,params=params,json=body,headers={'Authorization':'Bearer '+token})
+            # 每次重新签发身份且保持5秒网络阶段上限，不因池复用缓存权威许可。
+            response=await self._http().request(method,path,params=params,json=body,headers={'Authorization':'Bearer '+token},timeout=5)
             if not response.is_success or len(response.content)>2_000_000:raise TaskConflict('权威状态暂不可用')
             value=response.json()
             if not isinstance(value,dict):raise TaskConflict('权威回执结构无效')
@@ -167,9 +184,8 @@ class TaskAuthorityClient:
         """目标版本专用传输：明确4xx与可能已提交的断线/5xx采用不同异常。"""
         token=jwt.encode(dict(sub=user,exp=int(time.time())+60),self.secret,algorithm='HS256')
         try:
-            async with httpx.AsyncClient(base_url=self.base,transport=self.transport,timeout=5,trust_env=False) as client:
-                response=await client.request(method,'/internal/v2/task-goals/revisions'+suffix,
-                    params=params,json=body,headers={'Authorization':'Bearer '+token})
+            response=await self._http().request(method,'/internal/v2/task-goals/revisions'+suffix,
+                params=params,json=body,headers={'Authorization':'Bearer '+token},timeout=5)
         except httpx.RequestError as error:
             # 请求可能已到达并提交，不能当作明确失败后换键重发。
             raise GoalRevisionUnknown('目标修订传输结果未知') from error

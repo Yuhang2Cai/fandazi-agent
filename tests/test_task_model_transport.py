@@ -180,7 +180,7 @@ def test_owned_transport_reuses_connections_and_closes_without_replaying(monkeyp
 
 
 def test_owned_transport_rotates_bounded_clients_without_retrying_requests(monkeypatch):
-    """连接池达到固定请求上限后轮换，所有原请求仍各发送一次且旧池只在关闭时释放。"""
+    """连接池达到固定上限轮换，所有原请求各发送一次；AG06要求空退役池及时关闭。"""
     sent=[];clients=[];original=httpx.AsyncClient
     def receive(request):
         """记录实际请求序号，证明连接轮换没有重放边界前后的任何请求。"""
@@ -195,8 +195,8 @@ def test_owned_transport_rotates_bounded_clients_without_retrying_requests(monke
         transport=providers.TaskModelTransport(client_request_limit=2)
         for index in range(5):
             assert await transport.response({'index':index},'https://model.example.invalid/v1','synthetic-private')=={'ok':True}
-        # 旧池在仍可能有并发请求时不能提前关闭；统一由服务生命周期安全释放。
-        assert len(clients)==3 and all(not client.is_closed for client in clients)
+        # 本例全部按序完成，旧池已无在途引用，应立即回收；仍在途保护由AG06屏障用例另验。
+        assert len(clients)==3 and all(client.is_closed for client in clients[:2]) and not clients[2].is_closed
         await transport.aclose()
     asyncio.run(scenario())
     assert sent==[0,1,2,3,4] and all(client.is_closed for client in clients)

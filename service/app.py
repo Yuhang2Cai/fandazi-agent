@@ -77,9 +77,21 @@ def create_app(engine=None, internal_secret=None):
             await asyncio.gather(*tasks, return_exceptions=True)
             # 两类模型连接池都随服务关闭，避免多次启动或测试生命周期泄漏旧代理连接；
             # 关闭仅释放 HTTP 资源，不发送模型、工具或业务补偿请求。
-            for attribute in ('task_model_transport','shared_model_transport'):
-                transport=getattr(application.state.engine,attribute,None)
-                if transport is not None:await transport.aclose()
+            owner=getattr(application.state.engine,'resources',None)
+            if owner is not None:
+                # 正式装配的唯一创建者关闭全部连接/分类资源，不能再按兼容属性重复关闭。
+                await owner.aclose()
+            else:
+                # 显式注入的旧引擎没有owner，只关闭它自行创建且公开aclose的资源。
+                # 保留旧模型顺序；工具包装器会自行区分借用池与自有池。
+                seen=set();errors=[]
+                for attribute in ('task_model_transport','shared_model_transport','classifier','tools'):
+                    transport=getattr(application.state.engine,attribute,None)
+                    if transport is None or id(transport) in seen or not hasattr(transport,'aclose'):continue
+                    seen.add(id(transport))
+                    try:await transport.aclose()
+                    except Exception as error:errors.append(error)
+                if errors:raise errors[0]
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
     app.state.engine = engine

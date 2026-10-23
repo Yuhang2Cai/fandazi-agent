@@ -15,10 +15,27 @@ from service.models import ToolFailure
 class SpringToolClient:
     """只访问配置的后端地址、17个模型工具及固定内部管理端点；模型不能指定URL或身份。"""
 
-    def __init__(self, base_url, secret, transport=None):
-        """注入服务地址与内部密钥；transport 仅用于显式隔离的 HTTP 回归测试。"""
+    def __init__(self, base_url, secret, transport=None, *, client=None):
+        """注入可信地址/密钥及可借用池；未注入时延迟自建，transport只供显式隔离测试。"""
+        from service.runtime_resources import validate_borrowed_client
+        validate_borrowed_client(base_url,client)
         self.base_url, self.secret, self.transport = base_url.rstrip("/"), secret, transport
         self.contracts = Contracts()
+        self._client=client;self._owns_client=client is None;self._closed=False
+
+    def _http(self):
+        """复用本包装器的连接池；用户JWT始终逐请求生成，不保存在默认headers。"""
+        if self._closed:raise RuntimeError('工具客户端已关闭')
+        if self._client is None:
+            from service.runtime_resources import create_http_client
+            self._client=create_http_client(self.base_url,'business',transport=self.transport)
+        return self._client
+
+    async def aclose(self):
+        """仅释放自行创建的池；借用池的关闭责任属于应用owner，不关闭创建者资源。"""
+        if self._closed:return
+        self._closed=True
+        if self._owns_client and self._client is not None:await self._client.aclose()
 
     async def invoke(self, name, payload, request, task_id, action_version=1):
         """校验输入后调用 Spring；成功必须有合法业务结果，HTTP 200 不等于成功。"""
@@ -37,11 +54,11 @@ class SpringToolClient:
         token = jwt.encode({"sub": request.user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
         writing = name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}
         try:
-            async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, timeout=20, trust_env=False) as client:
-                path='/internal/v2/tools/' if task_protocol else '/internal/v1/tools/'
-                with recorder.span("tool.http",request.trace_id) as span:
-                    span.count("tool_calls")
-                    response = await client.post(path+name, json=body, headers={"Authorization": "Bearer " + token})
+            path='/internal/v2/tools/' if task_protocol else '/internal/v1/tools/'
+            with recorder.span("tool.http",request.trace_id) as span:
+                span.count("tool_calls")
+                # 借用池也显式保留原20秒超时；复用连接不改变每次实际调用与写入未知分类。
+                response = await self._http().post(path+name, json=body, headers={"Authorization": "Bearer " + token},timeout=20)
         except httpx.RequestError as error:
             # 写响应丢失时不能知道提交结果，禁止自动重复；不公开可能包含地址的底层错误正文。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具连接中断，请先查看业务记录确认结果", not writing, writing) from error
@@ -104,10 +121,9 @@ class SpringToolClient:
         """统一内部JWT、状态和回执结构校验；安全回执允许candidateHash作为两库对账锚点。"""
         token = jwt.encode({"sub": user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
         try:
-            async with httpx.AsyncClient(base_url=self.base_url, transport=self.transport, timeout=20, trust_env=False) as client:
-                response = await client.request(method, "/internal/v2/task-goals/revisions" + suffix,
-                                                json=body, params=params,
-                                                headers={"Authorization": "Bearer " + token})
+            # 保留该历史内部端点的20秒语义，正式任务管理仍走独立TaskAuthorityClient的5秒池。
+            response = await self._http().request(method, "/internal/v2/task-goals/revisions" + suffix,
+                json=body, params=params, headers={"Authorization": "Bearer " + token},timeout=20)
         except httpx.RequestError as error:
             # Spring可能已经提交，调用方只能凭同一requestId回查；这里不伪造成功或自动生成新请求。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "目标版本连接中断，请查询原请求结果", True, False) from error

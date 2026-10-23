@@ -70,7 +70,15 @@ class SharedModelTransport:
             "limits": httpx.Limits(keepalive_expiry=120),
         }
         self.http_client = httpx.Client(**common)
-        self.http_async_client = httpx.AsyncClient(**common)
+        try:
+            self.http_async_client = httpx.AsyncClient(**common)
+        except BaseException:
+            # 第二个池构造失败时应用owner还未取得本对象，必须在本层释放已创建的同步池。
+            try:self.http_client.close()
+            except Exception as cleanup_error:
+                import logging
+                logging.getLogger(__name__).error('模型初始化资源回收失败 type=%s',type(cleanup_error).__name__)
+            raise
         self._closed = False
 
     def model_options(self):
@@ -92,6 +100,13 @@ class SharedModelTransport:
             await self.http_async_client.aclose()
 
 
+class _TaskModelGeneration:
+    """单代任务模型池：请求寿命与在途引用分开计数，退役不代表可以立即关闭。"""
+    def __init__(self,client):
+        """只持HTTP客户端与安全计数，不保存模型正文、用户凭据或返回结果。"""
+        self.client=client;self.requests=0;self.inflight=0;self.retired=False;self.close_task=None
+
+
 class TaskModelTransport:
     """任务归属、指代及2.2类内解释共用有界连接池；应用退出关闭，不保存正文、答案或授权。"""
 
@@ -101,48 +116,73 @@ class TaskModelTransport:
         参数：
             client_request_limit: 单个客户端接受的原请求数，达到上限后下一次调用换新池。
         副作用：
-            构造阶段不初始化网络；旧池保留到 ``aclose``，避免关闭仍在执行的并发请求。
+            构造阶段不初始化网络；旧池只保留到最后一个真实在途请求结束。
         异常：
             上限不是正整数时抛出 ``ValueError``，防止部署误配置为无限或逐次异常轮换。
         """
         if type(client_request_limit) is not int or client_request_limit <= 0:
             raise ValueError('任务模型单连接池请求上限必须为正整数')
         self._proxy=os.getenv('MODEL_HTTP_PROXY') or None
-        self._client=None
         self._client_request_limit=client_request_limit
-        self._client_request_count=0
-        self._retired_clients=[]
-        self._closed=False
+        self._current=None;self._retired=[];self._active=0
+        self._drained=asyncio.Event();self._drained.set()
+        self._closed=False;self._close_task=None
+
+    @property
+    def retired_idle_clients(self):
+        """返回尚未完成关闭的空退役池数，供资源验收核查，不暴露请求或凭据。"""
+        return sum(g.inflight==0 and (g.close_task is None or not g.close_task.done()) for g in self._retired)
+
+    async def _close_generation(self,generation):
+        """同一代只关闭一次；调用者取消不取消底层清理，仍在途时禁止调用。"""
+        if generation.inflight:raise RuntimeError('不能关闭仍在途的模型池')
+        if generation.close_task is None:
+            async def finish_close():
+                """移除引用归关闭任务负责；原请求第二次取消也不能跳过列表回收。"""
+                await generation.client.aclose()
+                if generation in self._retired:self._retired.remove(generation)
+            generation.close_task=asyncio.create_task(finish_close())
+        await asyncio.shield(generation.close_task)
 
     async def response(self,request,base_url,api_key):
         """发送当前调用的原请求并返回JSON；连接/HTTP/解析异常原样交安全澄清，不重试或切端点。"""
         if self._closed:raise RuntimeError('任务模型连接已经关闭')
-        if self._client is None or self._client_request_count >= self._client_request_limit:
+        idle_previous=None
+        if self._current is None or self._current.requests >= self._client_request_limit:
             import httpx
-            # 轮换只发生在发送下一次明确调用之前；旧池不立即关闭，确保同一事件循环中
-            # 已经捕获旧客户端的并发请求可以自然完成。所有旧池由应用退出统一释放。
-            if self._client is not None:
-                self._retired_clients.append(self._client)
-            # 保留120秒空闲连接以覆盖多轮UI交互间隔；连接失效仍由HTTP库正常关闭，不重放模型请求。
-            self._client=httpx.AsyncClient(timeout=35,trust_env=False,proxy=self._proxy,
+            # 先构造新代，构造失败不改变旧代归属。换代与引用预约均在首次await之前完成。
+            client=httpx.AsyncClient(timeout=35,trust_env=False,proxy=self._proxy,
                 limits=httpx.Limits(keepalive_expiry=120))
-            self._client_request_count=0
-        # 计数在网络 await 之前递增，使失败请求也占用连接寿命；失败仍原样上抛，绝不在新池重放。
-        client=self._client
-        self._client_request_count+=1
-        # HTTP分阶段超时不能代表整个调用的总预算；连接、响应等待和读体合计也必须在35秒内结束。
-        # 超时取消原请求并交上层安全澄清，不在这里重发，也不退回SDK的默认重试通道。
-        async with asyncio.timeout(35):
-            return await traced_ainvoke("model.task",task_model_response,request,base_url,api_key,client=client)
+            previous=self._current
+            if previous is not None:
+                previous.retired=True;self._retired.append(previous)
+                if previous.inflight==0:idle_previous=previous
+            self._current=_TaskModelGeneration(client)
+        generation=self._current
+        generation.requests+=1;generation.inflight+=1;self._active+=1;self._drained.clear()
+        try:
+            if idle_previous is not None:await self._close_generation(idle_previous)
+            # 总预算与原35秒保持一致；失败占用原请求寿命，不重放、不回退SDK。
+            async with asyncio.timeout(35):
+                return await traced_ainvoke("model.task",task_model_response,request,base_url,api_key,client=generation.client)
+        finally:
+            # 真实异步请求结束/取消后才能归还引用；换代不能提前关闭并发旧请求。
+            generation.inflight-=1;self._active-=1
+            if self._active==0:self._drained.set()
+            if generation.retired and generation.inflight==0:await self._close_generation(generation)
+
+    async def _drain_and_close(self):
+        """停止接收后等待真实在途收束，再关闭当前及剩余退役池；不发送额外模型调用。"""
+        await self._drained.wait()
+        for generation in [*self._retired,*([self._current] if self._current else [])]:
+            await self._close_generation(generation)
 
     async def aclose(self):
-        """应用退出时幂等释放当前及已轮换连接池；未调用模型时无需建连。"""
-        if self._closed:return
-        self._closed=True
-        # 顺序关闭全部本任务创建的池；列表只存客户端对象，不包含请求、响应、凭据或用户正文。
-        clients=[*self._retired_clients]
-        if self._client is not None:clients.append(self._client)
-        for client in clients:await client.aclose()
+        """幂等停止接收并释放池；取消关闭等待不能让仍在途资源失去清理所有者。"""
+        if self._close_task is not None and self._close_task.done():return
+        if self._close_task is None:
+            self._closed=True;self._close_task=asyncio.create_task(self._drain_and_close())
+        await asyncio.shield(self._close_task)
 
 
 class ProductionClassifier:
@@ -155,6 +195,9 @@ class ProductionClassifier:
         # 保护首次构造，不包住网络调用；并发请求仍各自发送一次独立模型请求。
         self._classification_models = {}
         self._classification_models_lock = threading.Lock()
+        # 同步模型运行在线程中；等待协程取消时计数仍保持到实际返回，关闭不能抢先释放连接。
+        self._active_classifications=0;self._classification_idle=threading.Event();self._classification_idle.set()
+        self._classification_closed=False;self._close_task=None
 
     def _classification_dependencies(self, task_model_limits):
         """按传输模式返回服务生命周期共享的模型依赖，不共享审计会话或分类结果。
@@ -189,6 +232,18 @@ class ProductionClassifier:
         return self._decide(query,trace_id,context_supplier,task_model_limits=True)
 
     def _decide(self,query,trace_id,context_supplier,*,task_model_limits):
+        """预约真实同步占用；任何调用方取消均不能绕过线程finally释放与资源关闭等待。"""
+        with self._classification_models_lock:
+            if self._classification_closed:raise RuntimeError('分类资源已关闭')
+            self._active_classifications+=1;self._classification_idle.clear()
+        try:
+            return self._decide_owned(query,trace_id,context_supplier,task_model_limits=task_model_limits)
+        finally:
+            with self._classification_models_lock:
+                self._active_classifications-=1
+                if self._active_classifications==0:self._classification_idle.set()
+
+    def _decide_owned(self,query,trace_id,context_supplier,*,task_model_limits):
         """同一分类装配与短审计会话；仅传输参数因受理入口不同，模型异常交原编排器。"""
         from node.base_node.intentRouterNode import _build_orchestrator
         from pathlib import Path
@@ -207,6 +262,33 @@ class ProductionClassifier:
                 task_model_limits=task_model_limits, model_dependencies=model_dependencies)
             return (router.decide(query, trace_id) if context_supplier is None
                     else router.decide(query, trace_id,context_supplier=context_supplier))
+
+    async def _close_dependencies(self):
+        """等待同步SDK真正返回后关闭快/重模型资源；一个关闭失败仍继续其他依赖。"""
+        await asyncio.to_thread(self._classification_idle.wait)
+        seen=set();errors=[]
+        for _,decision,fallback in self._classification_models.values():
+            # 资源由本类调用的正式工厂创建，明确关闭SDK拥有的同步/异步根客户端，避免别名双关。
+            model=getattr(fallback,'_llm',None)
+            clients=[getattr(decision,'_client',None),getattr(model,'root_client',None),getattr(model,'root_async_client',None)]
+            for client in clients:
+                if client is None or id(client) in seen:continue
+                seen.add(id(client));close=getattr(client,'close',None)
+                if close is None:continue
+                try:
+                    import inspect
+                    if inspect.iscoroutinefunction(close):await close()
+                    else:await asyncio.to_thread(close)
+                except Exception as error:errors.append(error)
+        if errors:raise errors[0]
+
+    async def aclose(self):
+        """禁止新分类并幂等回收依赖；asyncio取消等待不等于后台线程停止。"""
+        if self._close_task is not None and self._close_task.done():return
+        if self._close_task is None:
+            with self._classification_models_lock:self._classification_closed=True
+            self._close_task=asyncio.create_task(self._close_dependencies())
+        await asyncio.shield(self._close_task)
 
 
 class ModelExtractor:
@@ -378,16 +460,43 @@ class ModelExtractor:
 
 
 def build_engine():
-    """从环境加载生产依赖；MySQL、密钥或模型配置缺失时显式失败，旧服务不会被导入。"""
+    """同步生产装配入口；失败释放已创建资源并保留原异常，由应用在线程中调用。"""
+    from service.runtime_resources import RuntimeResources
+    resources=RuntimeResources(os.environ.get('SPRING_BOOT_BASE_URL','http://127.0.0.1:8080'))
+    try:
+        return _build_engine_owned(resources)
+    except BaseException:
+        # 尚未监听业务，清理可用独立事件循环；应用通过to_thread调用本同步构造器。
+        try:
+            try:asyncio.get_running_loop()
+            except RuntimeError:asyncio.run(resources.aclose())
+            else:
+                # 一些同步Uvicorn工厂在已有事件循环线程内加载。尚无业务连接被使用，
+                # 在专用清理线程运行新循环并等待完成，不能留下未await协程或覆盖原异常。
+                from concurrent.futures import ThreadPoolExecutor
+                def close_startup():
+                    """只回收本次失败装配创建的资源，不承接任何业务任务。"""
+                    asyncio.run(resources.aclose())
+                with ThreadPoolExecutor(max_workers=1,thread_name_prefix='ag06-startup-cleanup') as cleanup:
+                    cleanup.submit(close_startup).result()
+        except Exception as cleanup_error:
+            import logging
+            logging.getLogger(__name__).error('初始化资源回收失败 type=%s',type(cleanup_error).__name__)
+        raise
+
+
+def _build_engine_owned(resources):
+    """逐项登记创建者拥有的依赖；后续配置/模型/数据库装配失败均由外层统一回收。"""
     from utils.envUtils import DB_URL, DB_USERNAME, DB_PASSWORD, QWEN_KEY, QWEN_NAME, QWEN_URL
     from langchain_openai import ChatOpenAI
     # 历史 URL 转换保留作为基线；新服务过滤 JDBC 专属选项，防止 PyMySQL 初始化报未知参数。
     engine = create_engine(service_database_url(DB_URL, DB_USERNAME, DB_PASSWORD), pool_pre_ping=True,
                            pool_recycle=1800, connect_args={"connect_timeout": 3})
+    resources.own('database',engine.dispose)
     store = MySqlRunStore(engine)
     # 共享执行模型覆盖 Planner、抽槽、摘要和记忆抽取；统一显式客户端后，宿主机
     # HTTP_PROXY/HTTPS_PROXY 不会把长请求送入未经部署批准的桌面代理。
-    shared_model_transport = SharedModelTransport()
+    shared_model_transport = resources.own('shared_model',SharedModelTransport())
     model = ChatOpenAI(
         model=QWEN_NAME,
         api_key=QWEN_KEY,
@@ -396,7 +505,7 @@ def build_engine():
         streaming=False,
         **shared_model_transport.model_options(),
     )
-    tools = SpringToolClient(os.environ.get("SPRING_BOOT_BASE_URL", "http://127.0.0.1:8080"), os.environ["AGENT_INTERNAL_TOKEN"])
+    tools = SpringToolClient(resources.base_url,os.environ['AGENT_INTERNAL_TOKEN'],client=resources.business)
     from pathlib import Path
     from langchain_community.embeddings import DashScopeEmbeddings
     from memory.index import ChromaMemoryIndex
@@ -420,14 +529,14 @@ def build_engine():
     from conversation.budget import load_profile
     # 新语义只在显式合成部署开启；load_settings已核验入口预算及模型绑定质量门槛。
     injected=settings['features']['inject_context']
-    active=RunEngine(ProductionClassifier(engine), extractor, tools, store, DAGPlanner(model), memory=memory,
+    active=RunEngine(resources.own('classifier',ProductionClassifier(engine)), extractor, tools, store, DAGPlanner(model), memory=memory,
         conversation_store=conversation_store,context_resolver=resolve_task_context if settings['features']['deterministic_binding'] else None,
         context_settings=settings if injected else None,intent_policy=IntentPolicy.load() if injected else None)
     # 应用生命周期持有该资源，保证重复启动验收服务不会遗留连接到旧代理或旧端点。
     active.shared_model_transport=shared_model_transport
     # 新任务与指代通道共享进程连接资源；旧分类SDK、业务HTTP和默认关闭路径不改变。
     if settings['features']['model_binding'] or (task_enabled and injected):
-        active.task_model_transport=TaskModelTransport()
+        active.task_model_transport=resources.own('task_model',TaskModelTransport())
     # 默认关闭时不创建新增留存表；已有2.2持久表仍挂载控制/回读，以支持关闭新受理后的安全停点。
     from sqlalchemy import inspect
     existing_tasks=inspect(engine).has_table('agent_task_scopes')
@@ -452,7 +561,7 @@ def build_engine():
                 # 仅在2.2运行链路的正式预算与模型绑定均通过后接线；不影响原分类或2.1类内解释。
                 extractor.task_model_invoke=ownership_invoke
                 active.task_inputs=TaskInputCoordinator(active,active.task_controls,OwnershipModel(settings,ownership_invoke))
-                active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret),enabled=task_enabled,require_input_decision=True)
+                active.task_runtime=TaskRuntime(active.task_controls,TaskAuthorityClient(tools.base_url,tools.secret,client=resources.authority),enabled=task_enabled,require_input_decision=True)
                 # RunEngine先于任务组件构造；后挂TaskRuntime时必须同步登记2.3目标协调能力，入口才能严格启用。
                 from service.goal_runtime import GoalRuntime
                 active.goal_runtime=GoalRuntime
@@ -489,6 +598,8 @@ def build_engine():
         active.summary_worker=SummaryWorker(conversation_store,profile,summarize,
             max_attempts=settings['summary']['max_attempts'],lease_seconds=settings['summary']['lease_seconds'],
             model_parameters=model._default_params)
+    # 只有完整装配成功才转交应用生命周期；兼容属性保留，关闭只由唯一owner执行。
+    active.resources=resources
     return active
 
 

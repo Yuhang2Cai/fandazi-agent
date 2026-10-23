@@ -178,8 +178,10 @@ def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any
     # 第三层复用现有 Qwen 兼容模型和严格 JSON 适配器；共享实例只复用连接，不复用答案。
     from langchain_openai import ChatOpenAI
 
-    fallback_model = RouterFallbackAdapter(
-        ChatOpenAI(
+    heavy_http=None
+    try:
+        heavy_http=_build_heavy_http_client(task_model_limits)
+        fallback_model = RouterFallbackAdapter(ChatOpenAI(
             model=QWEN_NAME,
             # 十三类入口是离散决策，同一原文必须稳定复现；关闭采样可避免单目标与
             # composite 在重复批次间漂移。回复和规划模型继续使用各自独立温度。
@@ -187,11 +189,18 @@ def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any
             openai_api_key=QWEN_KEY,
             openai_api_base=QWEN_URL,
             streaming=False,
-            http_client=_build_heavy_http_client(task_model_limits),
+            http_client=heavy_http,
             **heavy_options,
-        ),
-        template,
-    )
+        ),template)
+    except BaseException:
+        # 返回三元组之前尚无服务owner接管；第二阶段失败须清理先前TypeSafe与重型池。
+        # 清理异常只记录类型，不能覆盖原初始化失败，更不能重试模型构造或发送用户请求。
+        for resource in (heavy_http,decision_client):
+            close=getattr(resource,'close',None)
+            if close is None:continue
+            try:close()
+            except Exception as error:logger.error('分类初始化资源回收失败 type=%s',type(error).__name__)
+        raise
     return template, decision_model, fallback_model
 
 

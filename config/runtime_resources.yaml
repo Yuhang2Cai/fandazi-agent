@@ -1,0 +1,12 @@
+# 仅由部署文件读取；连接限额不接受聊天、模型或HTTP输入覆盖。
+schema_version: ag06-resources-r1
+business:
+  max_connections: 32
+  max_keepalive_connections: 16
+  # 保留工具历史20秒网络阶段超时，不能用缩短超时制造性能改善。
+  timeout_seconds: 20
+authority:
+  max_connections: 8
+  max_keepalive_connections: 4
+  # 管理独立池保留5秒，业务池饱和不占用管理许可。
+  timeout_seconds: 5
