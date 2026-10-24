@@ -1,0 +1,227 @@
+{
+  "start_head": "f6be6e9c437df6d7b999322e03d8f97c0f01a198",
+  "sources": [
+    {
+      "name": "log0write.h",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/log0write.h",
+      "sha256": "1e7187a6191d191ece2cb2f08578b2f8ed689573778fa249d9ee8a77dd6b12f7"
+    },
+    {
+      "name": "os0event.h",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/os0event.h",
+      "sha256": "172fd6af72550fc9894958e29f64451919746e72a91719f897d3f6896d761abd"
+    },
+    {
+      "name": "log0sys.h",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/log0sys.h",
+      "sha256": "d2f885fb551274f961583e24d58a2da42775d4cbaa602e90378e313633b97a6a"
+    },
+    {
+      "name": "log0types.h",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/log0types.h",
+      "sha256": "f675201542c7476fbff3500c499c05098784b7d040a189efbfe51aec9a643df1"
+    },
+    {
+      "name": "os0event.ic",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/os0event.ic",
+      "sha256": "14a3c00801b6ad73a3bf41064656fa9b6fd9146384ce3f482c1812be199d6bd5"
+    },
+    {
+      "name": "ut0ut.h",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/include/ut0ut.h",
+      "sha256": "d94d5cdebd2f56634ae8eb6c73a382e563b548ce860be3c8d1059194e06d74cf"
+    }
+  ],
+  "internal_entry": {
+    "binary_sha256": "68448e92ddf9b474ae930086cac745a67a0bd420eb28510dbb747c2a2c11ad16",
+    "public_wrapper_vaddr": 23888448,
+    "common_internal_entry_vaddr": 23884480,
+    "internal_file_offset": 19690176,
+    "prefix_bytes": 96,
+    "prefix_sha256": "5b69eed8484deaa8844205bc0df6879e3c42ead29b0ddc932a1e52c55b40a27f",
+    "prefix_instructions": [
+      {
+        "address": 23884480,
+        "bytes": "f30f1efa",
+        "mnemonic": "endbr64",
+        "operands": ""
+      },
+      {
+        "address": 23884484,
+        "bytes": "55",
+        "mnemonic": "push",
+        "operands": "rbp"
+      },
+      {
+        "address": 23884485,
+        "bytes": "4889e5",
+        "mnemonic": "mov",
+        "operands": "rbp, rsp"
+      },
+      {
+        "address": 23884488,
+        "bytes": "4157",
+        "mnemonic": "push",
+        "operands": "r15"
+      },
+      {
+        "address": 23884490,
+        "bytes": "4156",
+        "mnemonic": "push",
+        "operands": "r14"
+      },
+      {
+        "address": 23884492,
+        "bytes": "4155",
+        "mnemonic": "push",
+        "operands": "r13"
+      },
+      {
+        "address": 23884494,
+        "bytes": "4154",
+        "mnemonic": "push",
+        "operands": "r12"
+      },
+      {
+        "address": 23884496,
+        "bytes": "53",
+        "mnemonic": "push",
+        "operands": "rbx"
+      },
+      {
+        "address": 23884497,
+        "bytes": "4881eca8000000",
+        "mnemonic": "sub",
+        "operands": "rsp, 0xa8"
+      },
+      {
+        "address": 23884504,
+        "bytes": "64488b042528000000",
+        "mnemonic": "mov",
+        "operands": "rax, qword ptr fs:[0x28]"
+      },
+      {
+        "address": 23884513,
+        "bytes": "488945c8",
+        "mnemonic": "mov",
+        "operands": "qword ptr [rbp - 0x38], rax"
+      },
+      {
+        "address": 23884517,
+        "bytes": "488b87c0020000",
+        "mnemonic": "mov",
+        "operands": "rax, qword ptr [rdi + 0x2c0]"
+      },
+      {
+        "address": 23884524,
+        "bytes": "4883c001",
+        "mnemonic": "add",
+        "operands": "rax, 1"
+      },
+      {
+        "address": 23884528,
+        "bytes": "488987c0020000",
+        "mnemonic": "mov",
+        "operands": "qword ptr [rdi + 0x2c0], rax"
+      },
+      {
+        "address": 23884535,
+        "bytes": "48b8ffffffffffffff7f",
+        "mnemonic": "movabs",
+        "operands": "rax, 0x7fffffffffffffff"
+      },
+      {
+        "address": 23884545,
+        "bytes": "4839c6",
+        "mnemonic": "cmp",
+        "operands": "rsi, rax"
+      },
+      {
+        "address": 23884548,
+        "bytes": "0f8426080000",
+        "mnemonic": "je",
+        "operands": "0x16c7b30"
+      },
+      {
+        "address": 23884554,
+        "bytes": "4889f0",
+        "mnemonic": "mov",
+        "operands": "rax, rsi"
+      },
+      {
+        "address": 23884557,
+        "bytes": "89d1",
+        "mnemonic": "mov",
+        "operands": "ecx, edx"
+      },
+      {
+        "address": 23884559,
+        "bytes": "25ff010000",
+        "mnemonic": "and",
+        "operands": "eax, 0x1ff"
+      },
+      {
+        "address": 23884564,
+        "bytes": "488d50ff",
+        "mnemonic": "lea",
+        "operands": "rdx, [rax - 1]"
+      },
+      {
+        "address": 23884568,
+        "bytes": "4883fa0a",
+        "mnemonic": "cmp",
+        "operands": "rdx, 0xa"
+      }
+    ],
+    "direct_tail_jump_proven": true,
+    "public_wrapper_covers_this_call_path": false,
+    "runtime_probe_verified": false,
+    "new_snapshot_calls": 0,
+    "new_model_calls": 0,
+    "decoded_prefix_bytes": 92,
+    "incomplete_tail_bytes": 4
+  },
+  "decoder": {
+    "package": "capstone",
+    "version": "5.0.3",
+    "install_scope": "task_runtime_only",
+    "artifacts": [
+      {
+        "path": "deps/capstone-5.0.3.dist-info/METADATA",
+        "sha256": "9affbb32f7efe0e0a79049b446241dc4c73e4c9041bf79cf1ea6da33a1db06d9"
+      },
+      {
+        "path": "deps/capstone/lib/capstone.dll",
+        "sha256": "0c039b46f064ace44b21801a4147f9c22032e6481ad6afc35c3a82f98e4bafb8"
+      }
+    ]
+  },
+  "model_calls": 0,
+  "snapshot_calls": 0,
+  "synthetic_calls": 0,
+  "target_execution": false,
+  "formal_credit": 0,
+  "evidence": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-abi-audit-r1/disassemble.py",
+      "sha256": "2867490f66ed6628313f9f5ffec84365b61729e166c3d11a369f9ff574bcfa73"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-abi-audit-r1/disassembly.json",
+      "sha256": "079137b609a2ee8dc87ddd3a2e49acc06f7e976a1b5d9e7bee13bed8220b8941"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-abi-audit-r1/internal-entry.json",
+      "sha256": "44d4daf6f7816f81486ff8a5fe241bc5507407b898f5622923196f7bf6195eab"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-abi-audit-r1/sources.json",
+      "sha256": "48fd5c44ca2283cdac531530ab81d3a34d791a51561505d99142b8e091c8a7d1"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-abi-audit-r1/decoder-identity.json",
+      "sha256": "2d674fc7df2acea735e36b447dfaa95520a5f6678da8d7c057a80840799288eb"
+    }
+  ],
+  "frozen_fulltexts_verified": 20
+}
