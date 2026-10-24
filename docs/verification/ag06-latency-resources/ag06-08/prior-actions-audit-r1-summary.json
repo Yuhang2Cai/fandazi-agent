@@ -1,0 +1,273 @@
+{
+  "status": "prior_evidence_located_file_check_passed",
+  "plan": {
+    "head": "0fe1b8c1c645152bc541b0412699d940d09a5f4a",
+    "action_scope": "仅补旧条件跳过的一项纯文件字节核对",
+    "test": "tests/test_cross_repo_contracts.py::test_local_copies_match_mobile_authority_when_configured",
+    "new_tests_limit": 1,
+    "timeout_seconds": 45,
+    "business_calls": 0,
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "formal_action_credit": 0,
+    "input_hashes": {
+      "tests/test_cross_repo_contracts.py": "24d25b1354fc37caf5982c2cfb1d3002724880f58fba905db62c00a7a18cd60c",
+      "tests/conftest.py": "4e4a2248d37aa710d6f5824d769a343a12b21764f4c61e2d59c35cf441b2f058"
+    },
+    "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+  },
+  "old_suite": {
+    "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-11\\agent-full-r2-junit.xml",
+    "sha256": "fff0ad9bfabd02ec2d492fcc2113e8ad67531a70653e0b3172a90fbbfb013e5d",
+    "total": 2167,
+    "passed": 2109,
+    "failed": 15,
+    "errors": 0,
+    "skipped": 43
+  },
+  "target_modules": [
+    {
+      "module": "tests/test_context_intent_rule_matrix.py",
+      "old_total": 78,
+      "old_passed": 78,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [],
+      "local_import_files": 11,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_coreference_rules.py",
+      "old_total": 30,
+      "old_passed": 30,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [],
+      "local_import_files": 9,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_intent_orchestrator.py",
+      "old_total": 12,
+      "old_passed": 12,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [
+        "intent/orchestrator.py",
+        "service/telemetry.py"
+      ],
+      "local_import_files": 23,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_intent13_output_contract.py",
+      "old_total": 16,
+      "old_passed": 16,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [],
+      "local_import_files": 6,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_task_continue_stop.py",
+      "old_total": 3,
+      "old_passed": 3,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [
+        "conversation/store.py",
+        "conversation/task_control.py",
+        "conversation/task_store.py",
+        "dag/executor.py",
+        "dag/planner.py",
+        "intent/orchestrator.py",
+        "node/base_node/intentRouterNode.py",
+        "service/app.py",
+        "service/checkpoints.py",
+        "service/dag_runtime.py",
+        "service/engine.py",
+        "service/providers.py",
+        "service/readonly_scheduler.py",
+        "service/recommendation.py",
+        "service/runtime_resources.py",
+        "service/spring_client.py",
+        "service/state.py",
+        "service/streaming.py",
+        "service/task_authority.py",
+        "service/task_inputs.py",
+        "service/telemetry.py"
+      ],
+      "local_import_files": 100,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_task_write_reconciliation.py",
+      "old_total": 12,
+      "old_passed": 12,
+      "old_skipped": [],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [
+        "conversation/store.py",
+        "conversation/task_store.py",
+        "service/checkpoints.py",
+        "service/state.py",
+        "service/telemetry.py"
+      ],
+      "local_import_files": 20,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_cross_repo_contracts.py",
+      "old_total": 34,
+      "old_passed": 33,
+      "old_skipped": [
+        "test_local_copies_match_mobile_authority_when_configured"
+      ],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [],
+      "local_import_files": 1,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    },
+    {
+      "module": "tests/test_agent_service_e2e_live.py",
+      "old_total": 4,
+      "old_passed": 0,
+      "old_skipped": [
+        "test_spring_gateway_uses_new_agent_for_greeting_and_empty_orders",
+        "test_spring_complaint_pause_and_explicit_confirmation",
+        "test_spring_refund_uses_owned_voucher_and_waits_for_confirmation",
+        "test_spring_composite_read_request_uses_real_planner_and_dag"
+      ],
+      "reference_kind": "AG05_reported_product_head_not_exact_pytest_freeze",
+      "reference_commit": "8c9e91927fc508e8f0b0d42040e930c27043eae6",
+      "changed_static_imports": [],
+      "local_import_files": 1,
+      "unresolved_imports": [],
+      "exact_original_execution_identity_verified": false
+    }
+  ],
+  "later_route": {
+    "junit": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-02\\consumers-r1.xml",
+      "sha256": "0c2e9b9bd669d4685429de9f3edb4a49c5240f2bd122736de68c69129b0ff588",
+      "total": 107,
+      "passed": 107,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "case_count": 12,
+    "changed_static_imports_since_stage02": [],
+    "scope": "阶段02消费者证明原AG05观测补丁后的12项确实运行；全配置/环境复用仍待核"
+  },
+  "config_git_identity": {
+    "config/intent_templates.yaml": {
+      "old": "9abd24b53332cbeec331d8d79deba934cd8b35cb",
+      "current": "9abd24b53332cbeec331d8d79deba934cd8b35cb"
+    },
+    "config/conversation_intent_policy.yaml": {
+      "old": "6fc2e3b14e4dd6cf80fb6aea96cbd9243226aef7",
+      "current": "6fc2e3b14e4dd6cf80fb6aea96cbd9243226aef7"
+    },
+    "config/local_exact_intents.yaml": {
+      "old": "ab42a296b9475e2bf2736c90c49166dab619a9fe",
+      "current": "ab42a296b9475e2bf2736c90c49166dab619a9fe"
+    }
+  },
+  "new_file_test": {
+    "exit_code": 0,
+    "unique_cases": 1,
+    "skipped": 0,
+    "command": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "pytest",
+      "tests/test_cross_repo_contracts.py::test_local_copies_match_mobile_authority_when_configured",
+      "-q",
+      "--junitxml=C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\prior-actions-audit-r1\\contract-file.xml",
+      "--basetemp=C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\prior-actions-audit-r1\\pytest"
+    ],
+    "junit_sha256": "514debede5d36f1f2f577c768d4c113eb325c7c68c5a4117bb36b0ce123cd97a"
+  },
+  "model_calls": 0,
+  "new_snapshots": 0,
+  "business_calls": 0,
+  "formal_credit": 0,
+  "ag06_steps": "40/49",
+  "postrun_contracts": [
+    {
+      "agent_path": "config/contracts/agent-protocol-v1.yaml",
+      "phone_path": "contracts/agent-protocol-v1.yaml",
+      "sha256": "7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad"
+    },
+    {
+      "agent_path": "config/contracts/agent-tools-v1.yaml",
+      "phone_path": "contracts/agent-tools-v1.yaml",
+      "sha256": "2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be"
+    },
+    {
+      "agent_path": "config/contracts/agent-protocol-v2.yaml",
+      "phone_path": "contracts/agent-protocol-v2.yaml",
+      "sha256": "c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0"
+    },
+    {
+      "agent_path": "config/contracts/agent-protocol-v2.1.yaml",
+      "phone_path": "contracts/agent-protocol-v2.1.yaml",
+      "sha256": "243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd"
+    },
+    {
+      "agent_path": "config/contracts/agent-protocol-v2.2.yaml",
+      "phone_path": "contracts/agent-protocol-v2.2.yaml",
+      "sha256": "4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168"
+    },
+    {
+      "agent_path": "config/contracts/agent-tools-v2.yaml",
+      "phone_path": "contracts/agent-tools-v2.yaml",
+      "sha256": "32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5"
+    },
+    {
+      "agent_path": "config/contracts/agent-protocol-v2.3.yaml",
+      "phone_path": "contracts/agent-protocol-v2.3.yaml",
+      "sha256": "4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d"
+    },
+    {
+      "agent_path": "config/contracts/agent-tools-v2.1.yaml",
+      "phone_path": "contracts/agent-tools-v2.1.yaml",
+      "sha256": "4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2"
+    }
+  ],
+  "postrun_contracts_scope": "本轮事后字节/clean HEAD核验，不改称事前冻结",
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prior-actions-audit-r1/contract-file.log",
+      "sha256": "e681eed74e2f762b43ef896073af97bc78490567c1e759517baabb6d49f6bd97"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prior-actions-audit-r1/contract-file.xml",
+      "sha256": "514debede5d36f1f2f577c768d4c113eb325c7c68c5a4117bb36b0ce123cd97a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prior-actions-audit-r1/plan.json",
+      "sha256": "8585a65b4052c1099fb8c7408faa9553aeac34379285a11119dddca2e69dff71"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prior-actions-audit-r1/summary.json",
+      "sha256": "82913a3b868c6a537d5b2388e93e50e6461759566037b3bdb13bd9e9e9189bb9"
+    }
+  ]
+}
