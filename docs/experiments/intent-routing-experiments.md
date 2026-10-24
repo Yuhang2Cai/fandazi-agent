@@ -3010,3 +3010,8 @@ M51补充E8SF-05：一次五线程各一无效fd的posix_fadvise合成调用，�
 结果：log_buffer_flush_to_disk直接跳内部0x16c72c0，绕过公开log_write_up_to；实际调用点/入口支持RDI对象、RSI目标LSN、DL刷新标志，未见隐藏返回缓冲挪位。内部文件偏移19690176只对固定二进制有效；96字节前缀仅92字节完整指令，未冒称完整函数体。公开符号存在不等于覆盖真实调用路径。
 
 影响：修正未来探针选点依据，不将公开入口漏事件判无redo等待；未证明实际探针、尾调用返回或LSN/fsync因果，无产品补丁。原40/49/10%失败及115未分配不变。报告docs/verification/ag06-latency-resources/ag06-08/redo-abi-audit-r1.md及摘要；原始redo-abi-audit-r1。
+
+
+### M52补充 E8SF-07：一次私有尾调用返回配对
+
+目的：验证E8SF-06发现的实际尾跳路径所需返回探针配对能力。起点63f1deb；输入/限额在uprobes-tailcall-r1/plan.json冻结：一次调用、四事件、15/35秒、禁止重试。使用自有无网络只读临时容器、私有libc副本，外层入口改为尾跳无效fd的posix_fadvise，未改MySQL或共享库。运行命令为该目录run_once.py，退出0；TID820665四事件顺序完整、同一最终返回地址、第二参数281474976710667与第三参数1准确、返回9、丢失0，定义/实例/容器已清理。1正6反守卫通过。原始证据.runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1，报告redo-abi-audit-r1的E8SF-07节及摘要保存代码/结果SHA。仅证明简单尾跳机制，不是MySQL根因；真实目标inode/挂载隔离、LSN关联及扰动仍待。合成累计9、新模型/业务/快照0，夜间实际1700与余115未安排、40/49/10%失败保持，不自动部署/重采样。

@@ -223,5 +223,132 @@
       "sha256": "2d674fc7df2acea735e36b447dfaa95520a5f6678da8d7c057a80840799288eb"
     }
   ],
-  "frozen_fulltexts_verified": 20
+  "frozen_fulltexts_verified": 20,
+  "tailcall_synthetic_verification": {
+    "step": "E8SF-07",
+    "start_head": "63f1debb1a5f7461f744083e7a2217a3eb42bb72",
+    "plan": {
+      "step": "E8SF-07",
+      "baseline": "63f1debb1a5f7461f744083e7a2217a3eb42bb72",
+      "probe_sha256": "5250ec4f9b56e2117e05eea6fb0739827d7b03f63e465945ea476f3e8b706a37",
+      "container": "ag06-tailcall-20261025-r1",
+      "max_containers": 1,
+      "max_synthetic_calls": 1,
+      "max_events": 4,
+      "inner_timeout_seconds": 15,
+      "outer_timeout_seconds": 35,
+      "model_calls": 0,
+      "real_snapshot_calls": 0,
+      "mysql_probes": 0,
+      "expected_event_order": [
+        "outer_enter",
+        "inner_enter",
+        "inner_return",
+        "outer_return"
+      ],
+      "expected_return": 9,
+      "validator": {
+        "positive": 1,
+        "negative": 6
+      },
+      "retry_allowed": false
+    },
+    "result": {
+      "model_calls": 0,
+      "snapshot_calls": 0,
+      "synthetic_call_limit": 1,
+      "synthetic_calls": 1,
+      "status": "synthetic_tailcall_verified",
+      "registered": [
+        "ag06_outer_enter",
+        "ag06_outer_return",
+        "ag06_inner_enter",
+        "ag06_inner_return"
+      ],
+      "validator": {
+        "positive": 1,
+        "negative": 6
+      },
+      "library": {
+        "original_sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+        "private_sha256": "8bdd580075dc93d1496eb05a0cf530a891dc6975a21c2cba73ce1a35d80e4ac1",
+        "symbols": {
+          "usleep": {
+            "address": 1114288,
+            "offset": 1114288,
+            "size": 93
+          },
+          "posix_fadvise": {
+            "address": 1062736,
+            "offset": 1062736,
+            "size": 28
+          }
+        },
+        "original_prefix": "4883ec2831f664488b",
+        "tail_stub": "f30f1efae99736ffff",
+        "private_inode": 2
+      },
+      "kernel_pid": 820665,
+      "returned": 9,
+      "validated_events": 4,
+      "cleanup_errors": [],
+      "instance_removed": true,
+      "definitions_removed": true
+    },
+    "command": {
+      "exit_code": 0,
+      "timeout": false,
+      "ended_epoch": 1792875215.5531821,
+      "container_absent": true
+    },
+    "same_return_address": true,
+    "lost_events": 0,
+    "synthetic_calls_cumulative": 9,
+    "model_calls": 0,
+    "real_snapshot_calls": 0,
+    "mysql_probe_deployed": false,
+    "formal_credit": 0,
+    "evidence": [
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/command-result.json",
+        "sha256": "ebf70687ec130252d5b635071814f212a474c2b548e87a6722d919dda7cb6f4a"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/mapping.txt",
+        "sha256": "84a481a52d54e57ed8610b9061cc0f3229829e2edd306ec18df172e9cf71d2cf"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/plan.json",
+        "sha256": "dc8950277ff936dcc76610002ddbe0982c49477ed92798da0414b3b33bbf0f12"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/probe.py",
+        "sha256": "5250ec4f9b56e2117e05eea6fb0739827d7b03f63e465945ea476f3e8b706a37"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/result.json",
+        "sha256": "a578b41fcd093a59c647a1f2cb82883d79dd97385e427cfb29c27f5a36f85d18"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/run_once.py",
+        "sha256": "ad62b9b0b3062b97d3c9519b434d49cab5fe48694b1a5c5381703580c186375d"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/started.json",
+        "sha256": "8848abbbea7414c7f4517d692b991a94d68890052dbe233b2a7cc334cc09a225"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/stdout.txt",
+        "sha256": "8504fc651b7eafb21657c0b903c533156685cc9c93098200d830d397f8b06ff3"
+      },
+      {
+        "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1/trace.txt",
+        "sha256": "5fda56b4c0a2ab16a28cd9347be17d509de4702bc219113c79c1aef8f689b9ff"
+      }
+    ]
+  }
 }
