@@ -14,6 +14,7 @@ from tests.ag06_performance.scoring import evaluate_ag06
 from tests.ag06_performance.resources import ResourceMonitor
 from tests.ag06_performance.preparation import PreparationEnvironment
 from tests.ag06_performance.completion import verify_completed_turns
+from tests.ag06_performance.phase import run_phase
 from tests.ag06_performance.control_baseline import CORRECTED,make_control_correction_binding,validate_control_correction
 from tests.ag05_evaluation import performance as base
 
@@ -121,7 +122,7 @@ def run_diagnostic(manifest_path,output,*,diagnose=False):
                     f"ag06-{output.stem}-c{concurrency}-{j.journey_type}-r{rep}",
                     j.scenario_id,j.journey_type,j.driver,rep,"diagnostic")
                     for j in selected for rep in range(1,7 if diagnose else 2)]
-                rows=base._run_phase(planned,scenarios,owner.environment,_configuration(),concurrency)
+                rows=run_phase(planned,scenarios,owner.environment,_configuration(),concurrency)
                 report["cells"].append({"concurrency":concurrency,"samples":rows,
                     "resource_observations":monitor.stop()})
                 monitor=None
@@ -275,14 +276,14 @@ def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
     monitor=None
     try:
         owner.start();monitor=ResourceMonitor(owner.environment);monitor.start()
-        row['warmups']=base._run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
+        row['warmups']=run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
         # 产品HTTP/工具已返回仍可能在最后完成事务失败。预热后先读真实回执，
         # 缺失或未提交立即停止，不能继续付费正式样本，也不能用私有检查点代替。
         row['completion_verification']={'warmups':verify_completed_turns(owner.environment)}
         if row['completion_verification']['warmups']['status']!='passed':
             row['measurement_failure']='turn_completion_invalid'
         if not row.get('measurement_failure') and not any(base._sample_failed(sample) for sample in row['warmups']):
-            row['samples']=base._run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)
+            row['samples']=run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)
             # 正式阶段结束同样核查所有本格普通认领；计时数据原样保留，失败不重试。
             row['completion_verification']['samples']=verify_completed_turns(owner.environment)
             if row['completion_verification']['samples']['status']!='passed':

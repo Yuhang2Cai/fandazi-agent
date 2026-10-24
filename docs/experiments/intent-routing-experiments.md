@@ -2733,3 +2733,20 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 ## AG06-08-M20：批准共同正确性对照后的受信身份与隔离验证
 
 目的：在付费请求前拒绝授权缺失、全文/父提交/补丁/全树漂移与换Phone越权。控制变量：原r3所有性能/安全/质量门槛、12旅程/216预热/648正式、原规范全文保持；仅Agent对照为批准的068c5e2，新驱动/清单与完整补充绑定。命令：run_python.py -m pytest tests/ag06_performance；14个新负例先红后绿，完整开发162/162、31.29s、退出0；verify_control_correction_isolated.py精确9文件Git检出编译0、162/162、0跳过、退出0，验证树87793065ec7517be47b573868528601e78c858df。原对照插桩apply --check退出0，无源码改写。新增付费模型0，实际在线测量未完成，不能把本地通过写成正式性能达标。影响：CB-03开发已通过，待提交/冻结和一次必要快模型前置、原必需真实冒烟后再运行新完整矩阵；局部/线上原失败保留，AG06仍40/49，合master另问。证据：control-correctness-development-r1-summary.json及08报告。
+
+
+## AG06-08-M21：共同正确性新对照的必要前置与四条真实冒烟
+
+目的：实际确认充值后的快模型及新对照/候选真实链路，完成持久回执门控通过才进入正式付费矩阵。控制变量：冻结dd659cd0…、Agent对照068c5e2/候选bcd628b，Phone对照1dd17b0/候选e65a7b8；原模型/提示词/规则/12旅程/门槛/数据/持久化保持。命令：probe_fast_after_recharge_once.py一次8秒限额零重试，coupon响应825.068ms、退出0、重模型独立探针0；preflight_online_authorized_r4.py与audit_authorized_smoke_r4.py均退出0。双边decision_model/heavy_model_fallback共4/4，实际工具/权威/完成回执及阶段原文件摘要通过。冒烟应用调用12次，连同探针共13次；SDK实际请求、缺失usage与金额unknown。影响：冒烟不计216/648、不作P95结论，完整新18格现在开始；局部仍failed、AG06仍40/49，不合master。证据online-smoke-r4-summary.json、冻结及08执行报告。
+
+
+## AG06-08-M22：共同正确性对照的第三轮正式线上失败
+
+目的：新对照068c5e2/候选bcd628b下按原18格复验，冻结dd659cd0…，Phone对照1dd17b0/候选e65a7b8，原模型/数据/门槛/持久化不变。实际命令见active-state.json的online_command_argv（tests.ag06_performance.cli matrix，新manifest-r3-control-correctness-r1.yaml、新freeze、online-r3-formal-r3/result.json）；退出4，audit_online_formal_r3.py --exit-code 4退出0仅表示失败核对一致。计划216/648，实测36预热/108正式、3/18格，6条正式错误，后15格未运行。首对候选P95 19.523/25.285s，对照24.743/34.302s、0错误；candidate/C1/b2失败，不能把部分时延当整轮通过。全部已测普通轮次完成回执检查通过，不能外推C5/C20。
+
+失败末段两模型连接/超时共12条错误日志，未看到欠费码、死锁或OOM；根因未证实。只读诊断和4次无模型TLS握手均未发模型/业务请求，当前TLS成功不证明历史根因。正式整命令应用模型429次（decision132/fallback120/plan21/task156），加前置/冒烟13次共442次；SDK请求、usage和金额unknown。原批量驱动第27/36样本失败后仍执行9条，后续先本地修复有界派发/失败停止/原在途收束，成功全分母和全部门槛保持，不自动重跑付费整轮。影响：AG06仍40/49，局部failed、线上failed、09未完成；原始失败保留，报告/计划同步，不合master。
+
+
+## AG06-08-M23：确定失败后停止派发的费用保护
+
+目的：防止第三轮第27条失败后仍继续后9条的无效消耗，不改变成功门槛。控制变量：原单样本后端/金标投影/计时/评分、C1/C5/C20及完整216/648保持；只改变失败后的新样本派发，已发请求全部收束，不取消/补发业务。命令：run_python.py -m pytest tests/ag06_performance/test_phase.py等指定组；7个指定缺失断言失败退出1，修复后23/23退出0。最终run_python.py -m pytest tests/ag06_performance tests/ag05_evaluation/test_performance_contract.py，190/190、39.17s、0跳过退出0；verify_failure_cost_isolated.py独立精确5文件Git检出编译0、190/190退出0，树0c394c5cd47de37144f4b6053337863d3c56a910。结果：串行首失败只发1条，并发屏障证实收束原在途且不发后续；成功原36条各一次、原并发/顺序和普通/专用适配契约保持。新增真实模型0、业务HTTP0；没有新正式性能测量。影响：原第三轮6错误/3格及局部失败保持，AG06仍40/49，不自动整轮重跑；费用保护本地修复可提交，网络根因未证实，合master另问。证据failure-cost-guards-r1-summary.json和08报告。

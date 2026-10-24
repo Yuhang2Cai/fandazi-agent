@@ -112,7 +112,7 @@ def test_failed_warmup_receipt_prevents_paid_formal_phase(tmp_path,monkeypatch):
         return [{'sample_id':'already-returned','verification':{'status':'passed'}}]
     monkeypatch.setattr(backend,'ProductionLiveBackend',Owner)
     monkeypatch.setattr(runner,'ResourceMonitor',Monitor)
-    monkeypatch.setattr(runner.base,'_run_phase',phase)
+    monkeypatch.setattr(runner,'run_phase',phase)
     monkeypatch.setattr(runner.base,'_sample_failed',lambda row:False)
     monkeypatch.setattr(traces,'collect_trace_summary',lambda *a,**k:{'records':1,'invalid_records':0,'stage_metrics':{'spring.complete':{'count':1}}})
     cell=SimpleNamespace(variant='control',concurrency=5,batch=2,warmups=['warmup'],samples=['paid-formal'])
@@ -147,7 +147,7 @@ def test_failed_formal_receipt_is_saved_as_cell_failure(tmp_path,monkeypatch):
         return [{'sample_id':planned[0]}]
     monkeypatch.setattr(live_backend,'ProductionLiveBackend',Owner)
     monkeypatch.setattr(runner,'ResourceMonitor',Monitor)
-    monkeypatch.setattr(runner.base,'_run_phase',phase)
+    monkeypatch.setattr(runner,'run_phase',phase)
     monkeypatch.setattr(runner.base,'_sample_failed',lambda row:False)
     monkeypatch.setattr(trace_artifacts,'collect_trace_summary',lambda *a,**k:{'records':1,'invalid_records':0,'stage_metrics':{'spring.complete':{'count':1}}})
     cell=SimpleNamespace(variant='candidate',concurrency=1,batch=1,warmups=['warmup'],samples=['formal'])

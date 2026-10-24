@@ -1,0 +1,249 @@
+{
+  "status": "failure_dispatch_guard_passed_online_blocked",
+  "isolated": {
+    "status": "passed",
+    "source": "C:\\ag06-build\\failure-cost-18e16069648b022c",
+    "tree": "0c394c5cd47de37144f4b6053337863d3c56a910",
+    "verification_commit": "125fe3ee7a832e5a5498cc34d9bd050d1ab17167",
+    "parent": "bcd628baf0730b064ecd4de29d616c0ea228fbfc",
+    "changed_paths": [
+      "tests/ag06_performance/phase.py",
+      "tests/ag06_performance/test_phase.py",
+      "tests/ag06_performance/runner.py",
+      "tests/ag06_performance/test_completion.py",
+      "tests/ag06_performance/test_matrix_checkpoint.py"
+    ],
+    "compile_exit": 0,
+    "test_exit": 0,
+    "tests": 190,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "junit_sha256": "db7287731e414fb999df2567f9397b3a813179b6c510c86ad710ec38b7229952",
+    "model_requests": 0,
+    "source_blob_ids": {
+      "tests/ag06_performance/phase.py": "65bc3a2d9af7c20105746f31f34f9193ae978900",
+      "tests/ag06_performance/test_phase.py": "af43818e47bf87f0a328f2fd34d8653cefb1db77",
+      "tests/ag06_performance/runner.py": "a083d14cccc88c61d5bbd8a7c0f34f14f0065b1c",
+      "tests/ag06_performance/test_completion.py": "bff3ab3439fce9347b5527c442bd739bc554101b",
+      "tests/ag06_performance/test_matrix_checkpoint.py": "ae44619e55babbca3aaf8d4c810a4735a9bc34fe"
+    },
+    "compile_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "compileall",
+      "-q",
+      "tests/ag06_performance"
+    ],
+    "test_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "pytest",
+      "tests/ag06_performance",
+      "tests/ag05_evaluation/test_performance_contract.py",
+      "-q",
+      "--tb=short",
+      "--basetemp",
+      "C:/ag06-build/pytest/failure-cost-isolated-r1",
+      "--junitxml",
+      "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\failure-cost-guards-r1\\isolated.xml"
+    ]
+  },
+  "valid_initial_red_assertions": 7,
+  "directed_green_tests": 23,
+  "final_consumer_tests": 190,
+  "diagnostic_models_added": 0,
+  "connection_diagnosis": {
+    "status": "observed",
+    "cells": [
+      {
+        "cell": "result-candidate-c1-b1",
+        "error_type_counts": {},
+        "safe_stack_signals": {},
+        "first_failure": null,
+        "last_failures": []
+      },
+      {
+        "cell": "result-candidate-c1-b2",
+        "error_type_counts": {
+          "OpenAIConnectionError": 5,
+          "TypeSafeAPITimeoutError": 1,
+          "TypeSafeAPIConnectionError": 5,
+          "OpenAITimeoutError": 1
+        },
+        "safe_stack_signals": {},
+        "first_failure": {
+          "at": "2026-10-24 10:20:43",
+          "type": "OpenAIConnectionError"
+        },
+        "last_failures": [
+          {
+            "at": "2026-10-24 10:21:40",
+            "type": "OpenAITimeoutError"
+          },
+          {
+            "at": "2026-10-24 10:21:44",
+            "type": "TypeSafeAPIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:21:47",
+            "type": "OpenAIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:00",
+            "type": "TypeSafeAPIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:03",
+            "type": "OpenAIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:11",
+            "type": "TypeSafeAPIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:13",
+            "type": "OpenAIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:20",
+            "type": "TypeSafeAPIConnectionError"
+          },
+          {
+            "at": "2026-10-24 10:22:23",
+            "type": "OpenAIConnectionError"
+          }
+        ]
+      },
+      {
+        "cell": "result-control-c1-b1",
+        "error_type_counts": {},
+        "safe_stack_signals": {},
+        "first_failure": null,
+        "last_failures": []
+      }
+    ],
+    "all_command_application_model_invocations": 429,
+    "model_stages": {
+      "model.decision": 132,
+      "model.fallback": 120,
+      "model.plan": 21,
+      "model.task": 156
+    },
+    "completion_verification": [
+      {
+        "variant": "control",
+        "batch": 1,
+        "completion": {
+          "samples": {
+            "failures": [],
+            "runs_checked": 44,
+            "scopes_checked": 40,
+            "status": "passed",
+            "turns_checked": 48
+          },
+          "warmups": {
+            "failures": [],
+            "runs_checked": 11,
+            "scopes_checked": 10,
+            "status": "passed",
+            "turns_checked": 12
+          }
+        }
+      },
+      {
+        "variant": "candidate",
+        "batch": 1,
+        "completion": {
+          "samples": {
+            "failures": [],
+            "runs_checked": 44,
+            "scopes_checked": 40,
+            "status": "passed",
+            "turns_checked": 48
+          },
+          "warmups": {
+            "failures": [],
+            "runs_checked": 11,
+            "scopes_checked": 10,
+            "status": "passed",
+            "turns_checked": 12
+          }
+        }
+      },
+      {
+        "variant": "candidate",
+        "batch": 2,
+        "completion": {
+          "samples": {
+            "failures": [],
+            "runs_checked": 38,
+            "scopes_checked": 40,
+            "status": "passed",
+            "turns_checked": 40
+          },
+          "warmups": {
+            "failures": [],
+            "runs_checked": 11,
+            "scopes_checked": 10,
+            "status": "passed",
+            "turns_checked": 12
+          }
+        }
+      }
+    ],
+    "model_requests_added_for_diagnosis": 0,
+    "billing_amount": "unknown"
+  },
+  "current_transport_without_models": {
+    "status": "observed",
+    "records": [
+      {
+        "layer": "decision",
+        "mode": "proxy",
+        "status": "tls_connected",
+        "connect_status": 200,
+        "tls_version": "TLSv1.3",
+        "elapsed_ms": 604.08
+      },
+      {
+        "layer": "decision",
+        "mode": "direct",
+        "status": "tls_connected",
+        "tls_version": "TLSv1.3",
+        "elapsed_ms": 380.819
+      },
+      {
+        "layer": "heavy",
+        "mode": "proxy",
+        "status": "tls_connected",
+        "connect_status": 200,
+        "tls_version": "TLSv1.3",
+        "elapsed_ms": 676.624
+      },
+      {
+        "layer": "heavy",
+        "mode": "direct",
+        "status": "tls_connected",
+        "tls_version": "TLSv1.3",
+        "elapsed_ms": 631.018
+      }
+    ],
+    "model_http_requests": 0,
+    "business_requests": 0,
+    "scope": "当前时点TCP/CONNECT/TLS；不能替代原模型接口可用性或证明历史根因"
+  },
+  "observed_application_model_invocations_after_recharge": 442,
+  "billed_requests": "unknown",
+  "billed_amount": "unknown",
+  "successful_matrix_requirement": {
+    "cells": 18,
+    "warmups": 216,
+    "samples": 648
+  },
+  "criteria_changed": false,
+  "online": "failed_3_of_18",
+  "local": "failed",
+  "ag06_complete": false,
+  "merge_authorized": false
+}
