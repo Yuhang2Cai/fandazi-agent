@@ -1,0 +1,961 @@
+{
+  "status": "diagnostic_only",
+  "model_calls": 0,
+  "snapshots_total": 440,
+  "warmup": 40,
+  "measured": 400,
+  "product_fix": false,
+  "formal_performance_passed": false,
+  "original_relative_limit": 0.1,
+  "payload_patterns": [
+    [
+      1828,
+      "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+    ],
+    [
+      1829,
+      "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+    ],
+    [
+      1830,
+      "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+    ]
+  ],
+  "payload_equal_by_index": true,
+  "rows": [
+    {
+      "tag": "1-fsync",
+      "folder": "flush-chain-r1",
+      "snapshots": 110,
+      "warmup": 10,
+      "measured": 100,
+      "single_insert_single_commit": true,
+      "operation_p95_ms": 64.1494,
+      "stage_p95_ms": {
+        "freeze_copy": 0.2035,
+        "thread_handoff": 2.0001,
+        "pool_acquire": 0.009,
+        "json_serialize": 0.0601,
+        "sql_INSERT": 12.5868,
+        "db_commit": 45.464,
+        "server_commit": 45.143719,
+        "db_save_total": 57.263,
+        "asyncio_save_total": 61.8772,
+        "sql_SELECT": 6.2875,
+        "readback_total": 8.8661,
+        "operation_total": 64.1417
+      },
+      "binlog_syncs_in_100_commits": 62,
+      "binlog_sync_p95_ms": 20.434890924,
+      "wait_counts": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 200,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 163,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 63,
+        "wait/io/file/sql/binlog|write": 71,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 125,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 62,
+        "wait/io/file/sql/binlog|sync": 62,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 62,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 124,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 62,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 38,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 124,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 62,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 100,
+        "wait/io/socket/sql/client_connection|send": 100,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 93
+      },
+      "wait_sums_ms": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 0.00983050799999999,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 0.012995051999999997,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 325.8468120179999,
+        "wait/io/file/sql/binlog|write": 3.1508165039999994,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 0.007437804,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 133.695536322,
+        "wait/io/file/sql/binlog|sync": 687.79161081,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 0.005728499999999998,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 0.003702018000000001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 0.0023324039999999997,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 0.00171855,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 0.004847316,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 0.03847260599999997,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 0.06599232,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 1158.0016739580008
+      },
+      "status_delta": {
+        "Com_commit": 112,
+        "Connections": 5,
+        "Innodb_data_fsyncs": 203,
+        "Innodb_data_pending_fsyncs": 0,
+        "Innodb_data_writes": 582,
+        "Innodb_log_writes": 336,
+        "Innodb_os_log_fsyncs": 136,
+        "Innodb_os_log_pending_fsyncs": 0,
+        "Innodb_os_log_written": 550912
+      },
+      "file_delta": {
+        "wait/io/file/sql/binlog": {
+          "COUNT_STAR": 174,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 106,
+          "COUNT_MISC": 68,
+          "SUM_TIMER_WAIT": 749716137030,
+          "SUM_TIMER_MISC": 744691321548
+        },
+        "wait/io/file/sql/binlog_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_dblwr_file": {
+          "COUNT_STAR": 36,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 18,
+          "COUNT_MISC": 18,
+          "SUM_TIMER_WAIT": 189672722586,
+          "SUM_TIMER_MISC": 188988327636
+        },
+        "wait/io/file/innodb/innodb_tablespace_open_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_data_file": {
+          "COUNT_STAR": 273,
+          "COUNT_READ": 3,
+          "COUNT_WRITE": 218,
+          "COUNT_MISC": 52,
+          "SUM_TIMER_WAIT": 436311317070,
+          "SUM_TIMER_MISC": 428532065124
+        },
+        "wait/io/file/innodb/innodb_log_file": {
+          "COUNT_STAR": 472,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 336,
+          "COUNT_MISC": 136,
+          "SUM_TIMER_WAIT": 1212585390738,
+          "SUM_TIMER_MISC": 1206592328910
+        },
+        "wait/io/file/innodb/innodb_temp_file": {
+          "COUNT_STAR": 20,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 10,
+          "COUNT_MISC": 10,
+          "SUM_TIMER_WAIT": 509665650,
+          "SUM_TIMER_MISC": 162247200
+        },
+        "wait/io/file/innodb/innodb_arch_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_clone_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/meb::redo_log_archive_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        }
+      },
+      "fd_verified": false,
+      "raw_sha256": "1b6e9b46d4348440422bfa3b187ca8b99ebe3d230f8736ead2c468d72746a9cb"
+    },
+    {
+      "tag": "2-O_DIRECT",
+      "folder": "flush-chain-r2",
+      "snapshots": 110,
+      "warmup": 10,
+      "measured": 100,
+      "single_insert_single_commit": true,
+      "operation_p95_ms": 61.3335,
+      "stage_p95_ms": {
+        "freeze_copy": 0.213,
+        "thread_handoff": 1.7465,
+        "pool_acquire": 0.0116,
+        "json_serialize": 0.0825,
+        "sql_INSERT": 12.1669,
+        "db_commit": 35.6714,
+        "server_commit": 34.792806,
+        "db_save_total": 50.7856,
+        "asyncio_save_total": 56.2094,
+        "sql_SELECT": 7.7328,
+        "readback_total": 9.3024,
+        "operation_total": 61.3217
+      },
+      "binlog_syncs_in_100_commits": 66,
+      "binlog_sync_p95_ms": 11.703776084,
+      "wait_counts": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 200,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 166,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 66,
+        "wait/io/file/sql/binlog|write": 75,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 132,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 66,
+        "wait/io/file/sql/binlog|sync": 66,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 66,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 132,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 66,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 50,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 132,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 66,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 100,
+        "wait/io/socket/sql/client_connection|send": 100,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 85
+      },
+      "wait_sums_ms": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 0.01141618400000001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 0.03541644599999999,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 275.15356557,
+        "wait/io/file/sql/binlog|write": 3.1554891940000003,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 0.005935787000000005,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 69.09439916599999,
+        "wait/io/file/sql/binlog|sync": 513.0178151800001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 0.004533750000000004,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 0.0036402990000000027,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 0.0028242240000000006,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 0.0017740060000000007,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 0.0056436120000000044,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 0.003961893000000001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 0.004140825000000003,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 771.4408325259999
+      },
+      "status_delta": {
+        "Com_commit": 112,
+        "Connections": 5,
+        "Innodb_data_fsyncs": 210,
+        "Innodb_data_pending_fsyncs": 0,
+        "Innodb_data_writes": 600,
+        "Innodb_log_writes": 343,
+        "Innodb_os_log_fsyncs": 155,
+        "Innodb_os_log_pending_fsyncs": 0,
+        "Innodb_os_log_written": 576000
+      },
+      "file_delta": {
+        "wait/io/file/sql/binlog": {
+          "COUNT_STAR": 182,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 110,
+          "COUNT_MISC": 72,
+          "SUM_TIMER_WAIT": 552700161663,
+          "SUM_TIMER_MISC": 549052004969
+        },
+        "wait/io/file/sql/binlog_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_dblwr_file": {
+          "COUNT_STAR": 20,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 20,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 5301275590,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_tablespace_open_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_data_file": {
+          "COUNT_STAR": 289,
+          "COUNT_READ": 4,
+          "COUNT_WRITE": 227,
+          "COUNT_MISC": 58,
+          "SUM_TIMER_WAIT": 353284648938,
+          "SUM_TIMER_MISC": 311851223125
+        },
+        "wait/io/file/innodb/innodb_log_file": {
+          "COUNT_STAR": 498,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 343,
+          "COUNT_MISC": 155,
+          "SUM_TIMER_WAIT": 972197272943,
+          "SUM_TIMER_MISC": 966539326636
+        },
+        "wait/io/file/innodb/innodb_temp_file": {
+          "COUNT_STAR": 20,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 10,
+          "COUNT_MISC": 10,
+          "SUM_TIMER_WAIT": 496707575,
+          "SUM_TIMER_MISC": 113424350
+        },
+        "wait/io/file/innodb/innodb_arch_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_clone_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/meb::redo_log_archive_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        }
+      },
+      "fd_verified": true,
+      "raw_sha256": "4ad2a5ff0da8f1863556c8956bac321f651af6375f8ed8678c5ee2c2a01f72a6"
+    },
+    {
+      "tag": "3-O_DIRECT",
+      "folder": "flush-chain-r2",
+      "snapshots": 110,
+      "warmup": 10,
+      "measured": 100,
+      "single_insert_single_commit": true,
+      "operation_p95_ms": 251.8647,
+      "stage_p95_ms": {
+        "freeze_copy": 0.2014,
+        "thread_handoff": 3.1236,
+        "pool_acquire": 0.0092,
+        "json_serialize": 0.0667,
+        "sql_INSERT": 2.5574,
+        "db_commit": 234.6807,
+        "server_commit": 233.776405,
+        "db_save_total": 243.3772,
+        "asyncio_save_total": 249.1017,
+        "sql_SELECT": 1.9995,
+        "readback_total": 4.6805,
+        "operation_total": 251.8557
+      },
+      "binlog_syncs_in_100_commits": 44,
+      "binlog_sync_p95_ms": 72.300601151,
+      "wait_counts": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 200,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 144,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 44,
+        "wait/io/file/sql/binlog|write": 62,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 88,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 44,
+        "wait/io/file/sql/binlog|sync": 44,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 44,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 88,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 44,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 88,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 44,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 100,
+        "wait/io/socket/sql/client_connection|send": 100,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 117,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 31
+      },
+      "wait_sums_ms": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 0.014969731000000009,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 0.010507803999999987,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 934.2722395590004,
+        "wait/io/file/sql/binlog|write": 3.734666984,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 0.004542527999999999,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 288.44693945100005,
+        "wait/io/file/sql/binlog|sync": 1165.0149854779997,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 0.0041303,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 0.002719181000000001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 0.0016160300000000003,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 0.0032990270000000017,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 0.0022159259999999996,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 0.003989950000000003,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 5082.79359575,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 0.0014444020000000004
+      },
+      "status_delta": {
+        "Com_commit": 112,
+        "Connections": 5,
+        "Innodb_data_fsyncs": 151,
+        "Innodb_data_pending_fsyncs": 0,
+        "Innodb_data_writes": 573,
+        "Innodb_log_writes": 288,
+        "Innodb_os_log_fsyncs": 87,
+        "Innodb_os_log_pending_fsyncs": 0,
+        "Innodb_os_log_written": 526336
+      },
+      "file_delta": {
+        "wait/io/file/sql/binlog": {
+          "COUNT_STAR": 145,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 96,
+          "COUNT_MISC": 49,
+          "SUM_TIMER_WAIT": 1254609425409,
+          "SUM_TIMER_MISC": 1248814632153
+        },
+        "wait/io/file/sql/binlog_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_dblwr_file": {
+          "COUNT_STAR": 30,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 30,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 14910208966,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_tablespace_open_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_data_file": {
+          "COUNT_STAR": 318,
+          "COUNT_READ": 7,
+          "COUNT_WRITE": 244,
+          "COUNT_MISC": 67,
+          "SUM_TIMER_WAIT": 1318662949483,
+          "SUM_TIMER_MISC": 1294138821657
+        },
+        "wait/io/file/innodb/innodb_log_file": {
+          "COUNT_STAR": 378,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 289,
+          "COUNT_MISC": 89,
+          "SUM_TIMER_WAIT": 2236629994108,
+          "SUM_TIMER_MISC": 2208702471413
+        },
+        "wait/io/file/innodb/innodb_temp_file": {
+          "COUNT_STAR": 20,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 10,
+          "COUNT_MISC": 10,
+          "SUM_TIMER_WAIT": 550402575,
+          "SUM_TIMER_MISC": 290775125
+        },
+        "wait/io/file/innodb/innodb_arch_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_clone_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/meb::redo_log_archive_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        }
+      },
+      "fd_verified": true,
+      "raw_sha256": "09faf5816cd56df752dceca8b30af389e0a73adc2ec9a073e7fa7e1b2a541a41"
+    },
+    {
+      "tag": "4-fsync",
+      "folder": "flush-chain-r2",
+      "snapshots": 110,
+      "warmup": 10,
+      "measured": 100,
+      "single_insert_single_commit": true,
+      "operation_p95_ms": 71.7587,
+      "stage_p95_ms": {
+        "freeze_copy": 0.1904,
+        "thread_handoff": 1.8604,
+        "pool_acquire": 0.0062,
+        "json_serialize": 0.0509,
+        "sql_INSERT": 1.8271,
+        "db_commit": 56.3197,
+        "server_commit": 55.734128,
+        "db_save_total": 63.4873,
+        "asyncio_save_total": 67.1723,
+        "sql_SELECT": 1.0612,
+        "readback_total": 3.0016,
+        "operation_total": 71.7514
+      },
+      "binlog_syncs_in_100_commits": 58,
+      "binlog_sync_p95_ms": 18.750325602,
+      "wait_counts": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 200,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 159,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 59,
+        "wait/io/file/sql/binlog|write": 71,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 117,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 58,
+        "wait/io/file/sql/binlog|sync": 58,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 58,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 116,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 58,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 116,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 58,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 100,
+        "wait/io/socket/sql/client_connection|send": 100,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 39,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 104
+      },
+      "wait_sums_ms": {
+        "wait/synch/sxlock/innodb/log_sn_lock|shared_lock": 0.008182710000000004,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock": 0.009206201999999995,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock": 343.8163233719997,
+        "wait/io/file/sql/binlog|write": 2.5591336080000007,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock": 0.0061015559999999976,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock": 129.96361836600005,
+        "wait/io/file/sql/binlog|sync": 548.4679808220001,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock": 0.0048642,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock": 0.003861210000000003,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock": 0.00185121,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock": 0.003950856000000003,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock": 0.0022729080000000006,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock": 0.00396975,
+        "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock": 0.0019497,
+        "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait": 1332.17680932
+      },
+      "status_delta": {
+        "Com_commit": 112,
+        "Connections": 5,
+        "Innodb_data_fsyncs": 186,
+        "Innodb_data_pending_fsyncs": 0,
+        "Innodb_data_writes": 557,
+        "Innodb_log_writes": 302,
+        "Innodb_os_log_fsyncs": 113,
+        "Innodb_os_log_pending_fsyncs": 0,
+        "Innodb_os_log_written": 542208
+      },
+      "file_delta": {
+        "wait/io/file/sql/binlog": {
+          "COUNT_STAR": 168,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 105,
+          "COUNT_MISC": 63,
+          "SUM_TIMER_WAIT": 585516035100,
+          "SUM_TIMER_MISC": 582590820192
+        },
+        "wait/io/file/sql/binlog_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/sql/binlog_index_cache": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_dblwr_file": {
+          "COUNT_STAR": 48,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 24,
+          "COUNT_MISC": 24,
+          "SUM_TIMER_WAIT": 292465286778,
+          "SUM_TIMER_MISC": 291618262728
+        },
+        "wait/io/file/innodb/innodb_tablespace_open_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_data_file": {
+          "COUNT_STAR": 276,
+          "COUNT_READ": 6,
+          "COUNT_WRITE": 221,
+          "COUNT_MISC": 49,
+          "SUM_TIMER_WAIT": 408288929808,
+          "SUM_TIMER_MISC": 390980400924
+        },
+        "wait/io/file/innodb/innodb_log_file": {
+          "COUNT_STAR": 415,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 302,
+          "COUNT_MISC": 113,
+          "SUM_TIMER_WAIT": 944757805590,
+          "SUM_TIMER_MISC": 937429371318
+        },
+        "wait/io/file/innodb/innodb_temp_file": {
+          "COUNT_STAR": 20,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 10,
+          "COUNT_MISC": 10,
+          "SUM_TIMER_WAIT": 811439010,
+          "SUM_TIMER_MISC": 157915650
+        },
+        "wait/io/file/innodb/innodb_arch_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/innodb_clone_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        },
+        "wait/io/file/innodb/meb::redo_log_archive_file": {
+          "COUNT_STAR": 0,
+          "COUNT_READ": 0,
+          "COUNT_WRITE": 0,
+          "COUNT_MISC": 0,
+          "SUM_TIMER_WAIT": 0,
+          "SUM_TIMER_MISC": 0
+        }
+      },
+      "fd_verified": true,
+      "raw_sha256": "2061662f2630550192e61090b20e8db5de022358a72a19cffc63d113d21899e0"
+    }
+  ],
+  "same_volume_reverse_pair": {
+    "O_DIRECT": 251.8647,
+    "fsync": 71.7587,
+    "O_DIRECT_over_fsync_percent": 250.9883818965505
+  },
+  "first_pair_limit": "首组实际fd缺失且原卷已清理，不拼同卷ABBA完整通过",
+  "markers": [
+    {
+      "mode": "O_DIRECT",
+      "confirmed_marker_recovered": true,
+      "scope": "仅mysqld进程崩溃，非断电测试"
+    },
+    {
+      "mode": "fsync",
+      "confirmed_marker_recovered": true,
+      "scope": "仅mysqld进程崩溃，非断电测试"
+    }
+  ],
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "start_head": "53687a86ce073d6e15dc66c91d85a14af3eccc53",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "ag06_steps": "40/49",
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-after.json",
+      "sha256": "a59bbe482448aa41b02446865b0e6940e379c07fdbe7887d4f9cc459848e093f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-before.json",
+      "sha256": "a152a326494162ac54161d3756b567043177d5ef50857223c726b62353949a6e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-file-flags.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/1-fsync.json",
+      "sha256": "1b6e9b46d4348440422bfa3b187ca8b99ebe3d230f8736ead2c468d72746a9cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/failure.json",
+      "sha256": "8ef0ec9e6dbd96e985faf7cbd8be002f8efec262a053486888a855a2ba9dbaa7"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/last-mysql.log",
+      "sha256": "2ca7578d87a37f8a3fe39e48274171d47732780b334b2b8415abaee802230bf4"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/plan.json",
+      "sha256": "8a0ae5b13a1903e2aff7ef5b53c188fac1b9b1b05d20dd839dd4e1856517c775"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/preflight.json",
+      "sha256": "a2ba5a2cad5d01cbe23fba7f8bae05ecbdda3880275dfac396ac47b8089a9839"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/restoration.json",
+      "sha256": "71e3878e0147b56551bb0c0bb77484d57357e392b06f35d085b6407c1051fc27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/result.json",
+      "sha256": "15b449ab1f499b2698106ef5b03baf06c99b11aeebb24b6f3c12650410a86816"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/started.json",
+      "sha256": "30fa83901012936b4db56bcc37428a42e24f034ccc6defd7e7974a74ac0cbcfe"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r1/worker.py",
+      "sha256": "802816446bc3e7053c04b5feff9dc628986e3de3b55b107be242765806beff6b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-after.json",
+      "sha256": "af99b49bbd265701aafb98eb51392c48b3e3a862a5820d3a0e1adf45c82c5ba5"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-before.json",
+      "sha256": "982fb73f983b54fc1cc56ccb8ffee2e1ad6cb0cb7907032c690ac45abd96e500"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-file-flags.txt",
+      "sha256": "479ffa890f62ffde921ced6637c96bdfd181cf96e0f50107f1318e837bf66cf0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/2-O_DIRECT.json",
+      "sha256": "4ad2a5ff0da8f1863556c8956bac321f651af6375f8ed8678c5ee2c2a01f72a6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-after.json",
+      "sha256": "d5ae6b7626434298dd55ba2c62695e21408c2aa5d0a2ea6ff32f2288d617e16c"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-before.json",
+      "sha256": "be9e6921e2aa75a4cc4db0e914ff7bb0a6d51fe9709e422391599ff467dd221a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-file-flags.txt",
+      "sha256": "479ffa890f62ffde921ced6637c96bdfd181cf96e0f50107f1318e837bf66cf0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/3-O_DIRECT.json",
+      "sha256": "09faf5816cd56df752dceca8b30af389e0a73adc2ec9a073e7fa7e1b2a541a41"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-after.json",
+      "sha256": "07ce81c822003379aea83a29619db7ef2b4a74912d75437988cc97f5ae6383c5"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-before.json",
+      "sha256": "48e19918c4a22ca845e5259d509e23f03fd4fbedf443babc6fbac94ae464b2db"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-file-flags.txt",
+      "sha256": "2b7c453a6234934cd924ea529e822abef765c5491715935ea8ed7bef47bcff71"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/4-fsync.json",
+      "sha256": "2061662f2630550192e61090b20e8db5de022358a72a19cffc63d113d21899e0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/analysis.json",
+      "sha256": "ff01f14970fe2cc31b2b8f5e8b4bc235f426146f5a50318910c25b33c2c7271f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/crash-markers.json",
+      "sha256": "adf7da2191419bbb4163cc43de23c5dfbedc2b1d43a3ac2f9ccb619dd5a3edde"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/plan.json",
+      "sha256": "bdd78d64c4412f937c5afa5f5815a6b1915e77a081a8e947be4c2e96eb45b57b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/restoration.json",
+      "sha256": "71e3878e0147b56551bb0c0bb77484d57357e392b06f35d085b6407c1051fc27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/result.json",
+      "sha256": "4f86a8efd859fc268892ae3750200ff98080e1d551f524f17184e5011189e9ba"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/started.json",
+      "sha256": "e625a100df8fdb96744ebda560f09a1b2ace15553f8f2aad12b3c4ed1714b35d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-chain-r2/worker.py",
+      "sha256": "802816446bc3e7053c04b5feff9dc628986e3de3b55b107be242765806beff6b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/preflight_flush_chain_r1.py",
+      "sha256": "1051d871891f32c1d858ad3470e31d8a2211a1549d2566d6649a52ab533955c3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prepare_flush_chain_r1.py",
+      "sha256": "f1b067aa713de8dcf7ecaf71d22de40fc35ce49119a0eccf4fef761089035d36"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prepare_flush_chain_r2.py",
+      "sha256": "5008a3e7bb11e0d6906808156080c15414d75a8e03b8b4c88c3edfa1f7a75c9f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/run_flush_chain_r1.py",
+      "sha256": "7cd5725282c4e7cca6171c4bdc5aee4c7b49af39c9a20ae85b5cc1e0edd42b57"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/run_flush_chain_r2.py",
+      "sha256": "17120c1ef37a038749bd6a259118aaa04634df1b2cf0c7a84828eecc0fa39c87"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush_chain_guards.py",
+      "sha256": "d91db733d9490799cfda9e8db469209252cd8adab030d6f596f569a414859f1b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/test_flush_chain_guards.py",
+      "sha256": "a4eb9c5bb530a360932d000ccaee32c16a025baf0560c5c43798203d0eddb967"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/analyze_flush_chain_r1.py",
+      "sha256": "358245d129317990d97b8451154736bf43ee09f46a2a1d5465f4d78014084b3b"
+    }
+  ],
+  "retained_failures": [
+    "r1首组110回读后fd观测身份失败，原生4/外层1；其余组未发且原卷清理",
+    "离线误将所有编号长度要求相同，原退出1；改为同编号跨组严格比较，反例及原始440条核验通过"
+  ],
+  "cleanup": {
+    "temporary_containers_removed": true,
+    "temporary_volumes_removed": true,
+    "other_services_not_modified": true
+  },
+  "driver_tests": {
+    "before_run": 4,
+    "after_offline_fix": 5,
+    "exit": 0
+  }
+}
