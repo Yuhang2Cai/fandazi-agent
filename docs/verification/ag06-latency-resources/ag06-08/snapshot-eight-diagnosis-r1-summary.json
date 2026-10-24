@@ -1,0 +1,718 @@
+{
+  "status": "diagnosis_complete_product_fix_unproven",
+  "formal_credit": 0,
+  "formal_local_status": "blocked",
+  "completed_steps": "40/49",
+  "product_changed": false,
+  "model_calls": 0,
+  "paid_matrix_rerun": false,
+  "full_matrix_rerun": false,
+  "save_readbacks": 2640,
+  "warmup": 240,
+  "measured": 2400,
+  "snapshot8_warmup": 80,
+  "snapshot8_measured": 800,
+  "snapshot_threshold": {
+    "relative_limit": 0.1,
+    "blocking_batches": 2,
+    "formal_original_failure_preserved": true
+  },
+  "sources": {
+    "candidate": {
+      "agent": "ae032eaf010edf74889a52682dac0f9d90de9f49",
+      "phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+    },
+    "control": {
+      "agent": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+      "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+    }
+  },
+  "development_head": "ef2f3b3a1249f27f5cff7369a9831abb6ba97757",
+  "segmented_diagnostic": {
+    "status": "diagnostic_complete",
+    "rows": [
+      {
+        "index": 1,
+        "variant": "control",
+        "batch": 1,
+        "snapshot8_p95_ms": 39.1645,
+        "stage_p95_ms": {
+          "freeze_copy": 0.1746,
+          "thread_handoff": 1.6442,
+          "pool_acquire": 0.0077,
+          "json_serialize": 0.0678,
+          "sql_INSERT": 1.6861,
+          "db_commit": 29.512,
+          "db_save_total": 31.9832,
+          "asyncio_save_total": 36.8094,
+          "sql_SELECT": 0.9079,
+          "readback_total": 2.4616,
+          "operation_total": 39.158
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 39.2746,
+            "commit_ms": 29.512,
+            "commit_fraction": 0.7514271310210671,
+            "insert_ms": 0.7156,
+            "copy_ms": 0.0949,
+            "json_ms": 0.0311,
+            "handoff_ms": 0.1281
+          },
+          {
+            "total_ms": 42.5537,
+            "commit_ms": 33.468,
+            "commit_fraction": 0.7864886014612127,
+            "insert_ms": 1.0152,
+            "copy_ms": 0.107,
+            "json_ms": 0.079,
+            "handoff_ms": 0.753
+          },
+          {
+            "total_ms": 42.1475,
+            "commit_ms": 32.0842,
+            "commit_fraction": 0.7612361350020761,
+            "insert_ms": 0.6406,
+            "copy_ms": 0.1064,
+            "json_ms": 0.0406,
+            "handoff_ms": 0.1372
+          },
+          {
+            "total_ms": 43.8482,
+            "commit_ms": 32.7395,
+            "commit_fraction": 0.7466555069535352,
+            "insert_ms": 0.5265,
+            "copy_ms": 0.1651,
+            "json_ms": 0.0284,
+            "handoff_ms": 1.6442
+          },
+          {
+            "total_ms": 44.1277,
+            "commit_ms": 33.2944,
+            "commit_fraction": 0.7545011410066694,
+            "insert_ms": 0.7514,
+            "copy_ms": 0.1962,
+            "json_ms": 0.0275,
+            "handoff_ms": 0.9417
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "4e20904c323b28e95ee1068696d26f406f7a2a50a291cc788ba4c8552d33841c"
+      },
+      {
+        "index": 2,
+        "variant": "candidate",
+        "batch": 1,
+        "snapshot8_p95_ms": 39.4908,
+        "stage_p95_ms": {
+          "freeze_copy": 0.1691,
+          "thread_handoff": 1.7873,
+          "pool_acquire": 0.0066,
+          "json_serialize": 0.0542,
+          "sql_INSERT": 1.2006,
+          "db_commit": 28.2261,
+          "db_save_total": 31.7388,
+          "asyncio_save_total": 37.2317,
+          "sql_SELECT": 1.2602,
+          "readback_total": 2.889,
+          "operation_total": 39.4852
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 42.4016,
+            "commit_ms": 31.8249,
+            "commit_fraction": 0.7505589411720311,
+            "insert_ms": 1.126,
+            "copy_ms": 0.1027,
+            "json_ms": 0.0284,
+            "handoff_ms": 1.0086
+          },
+          {
+            "total_ms": 41.8102,
+            "commit_ms": 30.3703,
+            "commit_fraction": 0.7263849491272464,
+            "insert_ms": 0.8937,
+            "copy_ms": 0.0797,
+            "json_ms": 0.0283,
+            "handoff_ms": 1.8858
+          },
+          {
+            "total_ms": 40.6841,
+            "commit_ms": 31.0915,
+            "commit_fraction": 0.7642174707072296,
+            "insert_ms": 0.7742,
+            "copy_ms": 0.0979,
+            "json_ms": 0.026,
+            "handoff_ms": 1.0919
+          },
+          {
+            "total_ms": 40.5264,
+            "commit_ms": 29.0047,
+            "commit_fraction": 0.715698902443839,
+            "insert_ms": 1.92,
+            "copy_ms": 0.0899,
+            "json_ms": 0.0281,
+            "handoff_ms": 0.2095
+          },
+          {
+            "total_ms": 39.7898,
+            "commit_ms": 28.2261,
+            "commit_fraction": 0.7093802934420379,
+            "insert_ms": 0.8297,
+            "copy_ms": 0.1026,
+            "json_ms": 0.0519,
+            "handoff_ms": 1.7431
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "e7e98159a0eaef4d2e2a2b005255bd7143868a781ebe59a02396de0ad5d6d7b0"
+      },
+      {
+        "index": 3,
+        "variant": "candidate",
+        "batch": 2,
+        "snapshot8_p95_ms": 41.8079,
+        "stage_p95_ms": {
+          "freeze_copy": 0.1804,
+          "thread_handoff": 1.9593,
+          "pool_acquire": 0.0069,
+          "json_serialize": 0.0602,
+          "sql_INSERT": 1.2731,
+          "db_commit": 33.4146,
+          "db_save_total": 35.6798,
+          "asyncio_save_total": 39.1243,
+          "sql_SELECT": 0.9363,
+          "readback_total": 2.6614,
+          "operation_total": 41.8035
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 48.9399,
+            "commit_ms": 39.956,
+            "commit_fraction": 0.8164299477522431,
+            "insert_ms": 0.6052,
+            "copy_ms": 0.0857,
+            "json_ms": 0.0274,
+            "handoff_ms": 1.3742
+          },
+          {
+            "total_ms": 48.6558,
+            "commit_ms": 41.5063,
+            "commit_fraction": 0.8530596557861551,
+            "insert_ms": 0.7777,
+            "copy_ms": 0.1031,
+            "json_ms": 0.0274,
+            "handoff_ms": 0.2477
+          },
+          {
+            "total_ms": 48.8432,
+            "commit_ms": 40.3327,
+            "commit_fraction": 0.8257587545451568,
+            "insert_ms": 0.8828,
+            "copy_ms": 0.095,
+            "json_ms": 0.0289,
+            "handoff_ms": 0.5081
+          },
+          {
+            "total_ms": 49.4295,
+            "commit_ms": 40.1254,
+            "commit_fraction": 0.811770299112878,
+            "insert_ms": 0.6127,
+            "copy_ms": 0.1003,
+            "json_ms": 0.0533,
+            "handoff_ms": 0.2132
+          },
+          {
+            "total_ms": 42.5051,
+            "commit_ms": 36.3087,
+            "commit_fraction": 0.8542198465595894,
+            "insert_ms": 0.6717,
+            "copy_ms": 0.0933,
+            "json_ms": 0.0273,
+            "handoff_ms": 0.133
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "3fbc01335be544ec548a38ce45754fba63a138577cc108d806247f3a2a86aa3d"
+      },
+      {
+        "index": 4,
+        "variant": "control",
+        "batch": 2,
+        "snapshot8_p95_ms": 43.5802,
+        "stage_p95_ms": {
+          "freeze_copy": 0.1729,
+          "thread_handoff": 1.9064,
+          "pool_acquire": 0.0108,
+          "json_serialize": 0.0594,
+          "sql_INSERT": 1.4553,
+          "db_commit": 30.4405,
+          "db_save_total": 33.3789,
+          "asyncio_save_total": 39.8969,
+          "sql_SELECT": 1.3371,
+          "readback_total": 3.6029,
+          "operation_total": 43.5567
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 44.1578,
+            "commit_ms": 31.219,
+            "commit_fraction": 0.7069872140369312,
+            "insert_ms": 0.996,
+            "copy_ms": 0.1215,
+            "json_ms": 0.0528,
+            "handoff_ms": 1.034
+          },
+          {
+            "total_ms": 50.3088,
+            "commit_ms": 38.2872,
+            "commit_fraction": 0.7610437935311516,
+            "insert_ms": 1.2065,
+            "copy_ms": 0.1182,
+            "json_ms": 0.0287,
+            "handoff_ms": 0.853
+          },
+          {
+            "total_ms": 49.612,
+            "commit_ms": 37.1761,
+            "commit_fraction": 0.7493368539869386,
+            "insert_ms": 1.1054,
+            "copy_ms": 0.1,
+            "json_ms": 0.0473,
+            "handoff_ms": 1.0814
+          },
+          {
+            "total_ms": 43.7125,
+            "commit_ms": 26.5709,
+            "commit_fraction": 0.607855876465542,
+            "insert_ms": 1.4643,
+            "copy_ms": 0.139,
+            "json_ms": 0.0335,
+            "handoff_ms": 0.4153
+          },
+          {
+            "total_ms": 43.6913,
+            "commit_ms": 25.9924,
+            "commit_fraction": 0.5949101995134043,
+            "insert_ms": 1.3484,
+            "copy_ms": 0.1011,
+            "json_ms": 0.0433,
+            "handoff_ms": 0.6183
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "bc6307ad01d558ae82926aac33cdcd279192c1aeeef6ca2e02b6d616dc6c92f7"
+      },
+      {
+        "index": 5,
+        "variant": "control",
+        "batch": 3,
+        "snapshot8_p95_ms": 42.6704,
+        "stage_p95_ms": {
+          "freeze_copy": 0.1674,
+          "thread_handoff": 2.7054,
+          "pool_acquire": 0.0087,
+          "json_serialize": 0.0831,
+          "sql_INSERT": 1.8557,
+          "db_commit": 30.4452,
+          "db_save_total": 33.8638,
+          "asyncio_save_total": 39.7742,
+          "sql_SELECT": 1.1778,
+          "readback_total": 3.0517,
+          "operation_total": 42.663
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 43.5898,
+            "commit_ms": 33.4872,
+            "commit_fraction": 0.7682347705197088,
+            "insert_ms": 0.732,
+            "copy_ms": 0.0866,
+            "json_ms": 0.0287,
+            "handoff_ms": 0.7505
+          },
+          {
+            "total_ms": 44.2171,
+            "commit_ms": 31.4553,
+            "commit_fraction": 0.7113831526717039,
+            "insert_ms": 0.7419,
+            "copy_ms": 0.0902,
+            "json_ms": 0.0244,
+            "handoff_ms": 2.9004
+          },
+          {
+            "total_ms": 43.7362,
+            "commit_ms": 32.5814,
+            "commit_fraction": 0.7449526936496542,
+            "insert_ms": 0.6311,
+            "copy_ms": 0.072,
+            "json_ms": 0.0256,
+            "handoff_ms": 2.1458
+          },
+          {
+            "total_ms": 42.7576,
+            "commit_ms": 30.1651,
+            "commit_fraction": 0.7054909536550228,
+            "insert_ms": 1.4762,
+            "copy_ms": 0.1467,
+            "json_ms": 0.0313,
+            "handoff_ms": 0.8431
+          },
+          {
+            "total_ms": 42.7257,
+            "commit_ms": 29.46,
+            "commit_fraction": 0.6895147417128332,
+            "insert_ms": 0.7726,
+            "copy_ms": 0.1343,
+            "json_ms": 0.0463,
+            "handoff_ms": 1.7182
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "251e9d43fc89c0994ee733f79cf782d3745ae08b1c254dfaf1662fece36e4e35"
+      },
+      {
+        "index": 6,
+        "variant": "candidate",
+        "batch": 3,
+        "snapshot8_p95_ms": 68.827,
+        "stage_p95_ms": {
+          "freeze_copy": 0.172,
+          "thread_handoff": 2.4513,
+          "pool_acquire": 0.008,
+          "json_serialize": 0.0636,
+          "sql_INSERT": 1.3531,
+          "db_commit": 59.2523,
+          "db_save_total": 62.0338,
+          "asyncio_save_total": 65.7977,
+          "sql_SELECT": 1.0232,
+          "readback_total": 3.0007,
+          "operation_total": 68.8218
+        },
+        "payload": [
+          1830,
+          "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+        ],
+        "slow_requests": [
+          {
+            "total_ms": 77.4723,
+            "commit_ms": 71.4136,
+            "commit_fraction": 0.9217952739237121,
+            "insert_ms": 0.9167,
+            "copy_ms": 0.0902,
+            "json_ms": 0.0272,
+            "handoff_ms": 0.1478
+          },
+          {
+            "total_ms": 88.3272,
+            "commit_ms": 76.7668,
+            "commit_fraction": 0.8691184595458703,
+            "insert_ms": 0.7319,
+            "copy_ms": 0.1465,
+            "json_ms": 0.0461,
+            "handoff_ms": 0.5048
+          },
+          {
+            "total_ms": 89.9909,
+            "commit_ms": 79.6416,
+            "commit_fraction": 0.8849961496106828,
+            "insert_ms": 1.3178,
+            "copy_ms": 0.0987,
+            "json_ms": 0.0286,
+            "handoff_ms": 0.273
+          },
+          {
+            "total_ms": 88.9996,
+            "commit_ms": 78.8269,
+            "commit_fraction": 0.885699486289826,
+            "insert_ms": 1.3248,
+            "copy_ms": 0.1024,
+            "json_ms": 0.0675,
+            "handoff_ms": 0.5096
+          },
+          {
+            "total_ms": 72.1064,
+            "commit_ms": 62.0128,
+            "commit_fraction": 0.8600179734392509,
+            "insert_ms": 0.8715,
+            "copy_ms": 0.2449,
+            "json_ms": 0.0466,
+            "handoff_ms": 0.8341
+          }
+        ],
+        "exit_code": 0,
+        "raw_sha256": "5267e271e111719bf0be9c0e45b4db00a6fe09c42f352bde766c2f4446eb7cea"
+      }
+    ],
+    "model_calls": 0,
+    "formal_credit": 0,
+    "original_threshold_triggered": false,
+    "payload_equal": true,
+    "comparisons": [
+      {
+        "batch": 1,
+        "control": 39.1645,
+        "candidate": 39.4908,
+        "regression_percent": 0.8331524722644312
+      },
+      {
+        "batch": 2,
+        "control": 43.5802,
+        "candidate": 41.8079,
+        "regression_percent": -4.066755086025308
+      },
+      {
+        "batch": 3,
+        "control": 42.6704,
+        "candidate": 68.827,
+        "regression_percent": 61.299167572837376
+      }
+    ]
+  },
+  "server_diagnostic": {
+    "status": "complete",
+    "rows": [
+      {
+        "variant": "control",
+        "exit_code": 0,
+        "samples": 100,
+        "warmup": 10,
+        "client_commit_p95_ms": 30.614,
+        "server_commit_p95_ms": 29.992845,
+        "paired_server_over_client_p50": 0.9755937629264608,
+        "raw_sha256": "bdff4d32e0a374d5afbfe6250621c831f8710b2d05f587686275157632f6c39c"
+      },
+      {
+        "variant": "candidate",
+        "exit_code": 0,
+        "samples": 100,
+        "warmup": 10,
+        "client_commit_p95_ms": 30.8571,
+        "server_commit_p95_ms": 30.11825,
+        "paired_server_over_client_p50": 0.9768062185209008,
+        "raw_sha256": "a4dc87096159e39ce4b6a66511975cfa9c58dcdc44c70a238738c67c6e56c765"
+      }
+    ],
+    "model_calls": 0,
+    "formal_credit": 0
+  },
+  "wait_capability": {
+    "model_calls": 0,
+    "snapshot_calls": 0,
+    "configuration_changed": false,
+    "consumers": [
+      {
+        "NAME": "events_waits_current",
+        "ENABLED": "NO"
+      },
+      {
+        "NAME": "events_waits_history",
+        "ENABLED": "NO"
+      },
+      {
+        "NAME": "events_waits_history_long",
+        "ENABLED": "NO"
+      }
+    ],
+    "instruments": [
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_index",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_wait_for_group_turn",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_flush_queue",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/cond/sql/MYSQL_BIN_LOG::update_cond",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/cond/sql/MYSQL_BIN_LOG::prep_xids_cond",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_wait_for_group_turn",
+        "ENABLED": "NO",
+        "TIMED": "NO"
+      },
+      {
+        "NAME": "wait/io/file/sql/binlog",
+        "ENABLED": "YES",
+        "TIMED": "YES"
+      },
+      {
+        "NAME": "wait/io/file/innodb/innodb_log_file",
+        "ENABLED": "YES",
+        "TIMED": "YES"
+      }
+    ],
+    "settings": [
+      {
+        "flush_log": 1,
+        "sync_binlog": 1,
+        "log_bin": 1,
+        "group_delay": 0
+      }
+    ],
+    "history_size": [
+      {
+        "size": 10000
+      }
+    ]
+  },
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/1-control.json",
+      "sha256": "4e20904c323b28e95ee1068696d26f406f7a2a50a291cc788ba4c8552d33841c",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/2-candidate.json",
+      "sha256": "e7e98159a0eaef4d2e2a2b005255bd7143868a781ebe59a02396de0ad5d6d7b0",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/3-candidate.json",
+      "sha256": "3fbc01335be544ec548a38ce45754fba63a138577cc108d806247f3a2a86aa3d",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/4-control.json",
+      "sha256": "bc6307ad01d558ae82926aac33cdcd279192c1aeeef6ca2e02b6d616dc6c92f7",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/5-control.json",
+      "sha256": "251e9d43fc89c0994ee733f79cf782d3745ae08b1c254dfaf1662fece36e4e35",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-r1/6-candidate.json",
+      "sha256": "5267e271e111719bf0be9c0e45b4db00a6fe09c42f352bde766c2f4446eb7cea",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-server-r1/1-control.json",
+      "sha256": "bdff4d32e0a374d5afbfe6250621c831f8710b2d05f587686275157632f6c39c",
+      "save_readbacks": 330,
+      "exit_code": 0
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-server-r1/2-candidate.json",
+      "sha256": "a4dc87096159e39ce4b6a66511975cfa9c58dcdc44c70a238738c67c6e56c765",
+      "save_readbacks": 330,
+      "exit_code": 0
+    }
+  ],
+  "limitations": [
+    "额外分段与服务端查询改变测量开销和请求间隔，仅作诊断，不能替代原正式矩阵",
+    "服务端配对没有复现前组68.83ms尾部，不能将两轮请求冒充同一请求",
+    "共享库等待消费者关闭，现有证据无法区分同次提交中的日志同步、锁竞争及宿主调度",
+    "历史独占库或ETW证据不足以唯一归因当前8节点差异；无已证实可安全修复的产品缺陷"
+  ]
+}

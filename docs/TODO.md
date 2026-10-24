@@ -66,7 +66,7 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
-- 实施检查点：40/49；LR2新冻结正式零模型局部12/18格，局部受阻，原门槛触发，原生退出4。快照原10%保留、模型/工具0，原失败保留；08.3—08.5及09未完成，不自动重跑付费矩阵，合master另问。见[LR2报告](verification/ag06-latency-resources/ag06-08/local-recheck-r2-execution.md)。
+- 实施检查点：40/49；E8有限8节点诊断2640保存回读完成，模型0。慢请求COMMIT占86%—92%，另一固定配对同次提交约97.6%在MySQL内部；细分根因未证实，未做产品补丁。LR2仍12/18格受阻，原10%不变；不自动整轮/付费重跑，合master另问。见[8节点诊断](verification/ag06-latency-resources/ag06-08/snapshot-eight-diagnosis-r1.md)。
 - AG06-B01 既有基线隐患（待单独修复/验收）：AgentSessionService.startTaskSession/start在MySQL RR下对不存在会话加间隙锁，并发首次创建可能死锁。AG06只串行合成前置，没有修改生产事务/隔离或声称已修复；后续需原子创建、多实例、同/异用户归属和失败回滚验收。见08报告现场锁证据。
 
 - [ ] 基于实测定位并完成必要优化。
