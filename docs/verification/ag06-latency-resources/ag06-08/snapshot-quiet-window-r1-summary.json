@@ -1,0 +1,325 @@
+{
+  "status": "diagnostic_complete_no_two_batch_trigger",
+  "model_calls": 0,
+  "formal_credit": 0,
+  "rows": [
+    {
+      "index": 1,
+      "variant": "control",
+      "batch": 1,
+      "exit_code": 0,
+      "snapshot_p95_ms": 39.2943,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0736,
+        "sql_INSERT": 2.4899,
+        "db_commit": 30.1161,
+        "db_save_total": 33.7571,
+        "asyncio_save_total": 37.1181,
+        "sql_SELECT": 1.5519,
+        "readback_total": 3.3619,
+        "operation_total": 39.2806
+      },
+      "host_before": {
+        "PageReadsPersec": 24801883,
+        "PagesInputPersec": 170297679,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454696790000,
+        "AvailableBytes": 2344939520
+      },
+      "host_after": {
+        "PageReadsPersec": 24802828,
+        "PagesInputPersec": 170303788,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454724980000,
+        "AvailableBytes": 2323619840
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 945,
+        "PagesInputPersec": 6109,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 28190000
+      },
+      "process_start_epoch": 1792843069.7226386,
+      "process_end_epoch": 1792843072.2855983,
+      "raw_sha256": "4acac777f6588acd5fe54f80e057e956b1f6c2d1eea9647765374f2f586a8bda"
+    },
+    {
+      "index": 2,
+      "variant": "candidate",
+      "batch": 1,
+      "exit_code": 0,
+      "snapshot_p95_ms": 39.4062,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0663,
+        "sql_INSERT": 1.9251,
+        "db_commit": 30.1857,
+        "db_save_total": 33.4079,
+        "asyncio_save_total": 37.3739,
+        "sql_SELECT": 0.9513,
+        "readback_total": 2.3989,
+        "operation_total": 39.4013
+      },
+      "host_before": {
+        "PageReadsPersec": 24802838,
+        "PagesInputPersec": 170303906,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454727650000,
+        "AvailableBytes": 2294644736
+      },
+      "host_after": {
+        "PageReadsPersec": 24803681,
+        "PagesInputPersec": 170312192,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454752320000,
+        "AvailableBytes": 2293710848
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 843,
+        "PagesInputPersec": 8286,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 24670000
+      },
+      "process_start_epoch": 1792843072.8056376,
+      "process_end_epoch": 1792843075.015451,
+      "raw_sha256": "40ff0281d461a431b1d691d269a9843bf1ee03a7b0695a44624944f210066675"
+    },
+    {
+      "index": 3,
+      "variant": "candidate",
+      "batch": 2,
+      "exit_code": 0,
+      "snapshot_p95_ms": 45.9946,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0513,
+        "sql_INSERT": 6.6491,
+        "db_commit": 36.4637,
+        "db_save_total": 39.1698,
+        "asyncio_save_total": 44.1495,
+        "sql_SELECT": 1.1425,
+        "readback_total": 2.383,
+        "operation_total": 45.9901
+      },
+      "host_before": {
+        "PageReadsPersec": 24803688,
+        "PagesInputPersec": 170312292,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454754880000,
+        "AvailableBytes": 2297348096
+      },
+      "host_after": {
+        "PageReadsPersec": 24803819,
+        "PagesInputPersec": 170313718,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454781860000,
+        "AvailableBytes": 3208142848
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 131,
+        "PagesInputPersec": 1426,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 26980000
+      },
+      "process_start_epoch": 1792843075.5297897,
+      "process_end_epoch": 1792843077.9691172,
+      "raw_sha256": "1050c1f13245576cfe67e579e68aba1acc206d99cd34b39a5b52ce8874a802bf"
+    },
+    {
+      "index": 4,
+      "variant": "control",
+      "batch": 2,
+      "exit_code": 0,
+      "snapshot_p95_ms": 44.0657,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0842,
+        "sql_INSERT": 1.4759,
+        "db_commit": 35.6051,
+        "db_save_total": 38.4353,
+        "asyncio_save_total": 42.1497,
+        "sql_SELECT": 1.208,
+        "readback_total": 2.9995,
+        "operation_total": 44.057
+      },
+      "host_before": {
+        "PageReadsPersec": 24803824,
+        "PagesInputPersec": 170313748,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454784490000,
+        "AvailableBytes": 3170361344
+      },
+      "host_after": {
+        "PageReadsPersec": 24804041,
+        "PagesInputPersec": 170316342,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454812250000,
+        "AvailableBytes": 2982526976
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 217,
+        "PagesInputPersec": 2594,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 27760000
+      },
+      "process_start_epoch": 1792843078.507574,
+      "process_end_epoch": 1792843080.9685142,
+      "raw_sha256": "5d274d54484f1ec776f4044705de077e9c126167a55f3a69aad36f657b5d601c"
+    },
+    {
+      "index": 5,
+      "variant": "control",
+      "batch": 3,
+      "exit_code": 0,
+      "snapshot_p95_ms": 55.7245,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0481,
+        "sql_INSERT": 2.1941,
+        "db_commit": 44.0844,
+        "db_save_total": 51.3573,
+        "asyncio_save_total": 53.813,
+        "sql_SELECT": 1.0862,
+        "readback_total": 2.2811,
+        "operation_total": 55.7193
+      },
+      "host_before": {
+        "PageReadsPersec": 24804053,
+        "PagesInputPersec": 170316462,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454815000000,
+        "AvailableBytes": 3000295424
+      },
+      "host_after": {
+        "PageReadsPersec": 24804662,
+        "PagesInputPersec": 170319078,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454841650000,
+        "AvailableBytes": 2969423872
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 609,
+        "PagesInputPersec": 2616,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 26650000
+      },
+      "process_start_epoch": 1792843081.544381,
+      "process_end_epoch": 1792843083.9585257,
+      "raw_sha256": "326b33662ae7f984aa68234395a8f1219b8d0f7d0def3516933fe78a3b1d8b62"
+    },
+    {
+      "index": 6,
+      "variant": "candidate",
+      "batch": 3,
+      "exit_code": 0,
+      "snapshot_p95_ms": 46.4232,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0544,
+        "sql_INSERT": 0.9935,
+        "db_commit": 40.0478,
+        "db_save_total": 42.4975,
+        "asyncio_save_total": 44.5461,
+        "sql_SELECT": 0.9606,
+        "readback_total": 2.5421,
+        "operation_total": 46.4181
+      },
+      "host_before": {
+        "PageReadsPersec": 24804680,
+        "PagesInputPersec": 170319281,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454844340000,
+        "AvailableBytes": 2965147648
+      },
+      "host_after": {
+        "PageReadsPersec": 24805089,
+        "PagesInputPersec": 170326544,
+        "PageWritesPersec": 118074,
+        "PagesOutputPersec": 34351720,
+        "Timestamp_Sys100NS": 134373454871770000,
+        "AvailableBytes": 2795200512
+      },
+      "host_counter_delta": {
+        "PageReadsPersec": 409,
+        "PagesInputPersec": 7263,
+        "PageWritesPersec": 0,
+        "PagesOutputPersec": 0,
+        "Timestamp_Sys100NS": 27430000
+      },
+      "process_start_epoch": 1792843084.4803078,
+      "process_end_epoch": 1792843086.949599,
+      "raw_sha256": "177cb38b32b718e1764a7b82c9cd4ac9dba37b6dcbc12a2ee3375865365acb14"
+    }
+  ],
+  "comparisons": [
+    {
+      "batch": 1,
+      "control_p95_ms": 39.2943,
+      "candidate_p95_ms": 39.4062,
+      "regression_percent": 0.2847741275452176
+    },
+    {
+      "batch": 2,
+      "control_p95_ms": 44.0657,
+      "candidate_p95_ms": 45.9946,
+      "regression_percent": 4.3773274905425374
+    },
+    {
+      "batch": 3,
+      "control_p95_ms": 55.7245,
+      "candidate_p95_ms": 46.4232,
+      "regression_percent": -16.691580902475568
+    }
+  ],
+  "input_unchanged": true,
+  "frozen_files_verified": 7,
+  "actual_save_readback": 660,
+  "samples": 600,
+  "warmup": 60,
+  "sources": {
+    "candidate": {
+      "agent": "476935d679c4dcc24d86c53cb9f3985d6599b65e",
+      "phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+    },
+    "control": {
+      "agent": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+      "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+    }
+  },
+  "driver_sha256": "7aa611a30568529e176f66695c9bd4cf550e9beee41dd9132055998fb2a2a1e7",
+  "plan_sha256": "730a4208d833cf689d61a58a5375126fdf59cacdbe22fea06971671a6437df13",
+  "order": [
+    "control",
+    "candidate",
+    "candidate",
+    "control",
+    "control",
+    "candidate"
+  ],
+  "concurrency": 5,
+  "snapshot_nodes": 1,
+  "relative_limit": 0.1,
+  "blocking_batches": 2,
+  "free_memory_minimum": null,
+  "durability_before_after": [
+    1,
+    1,
+    1,
+    0
+  ],
+  "formal_status": "原正式失败保持；本轮仅定向诊断未复现，不代表完整18格通过或产品已修复",
+  "counter_boundary": "Win32_PerfRawData宿主累计硬缺页相关读取计数，含文件映射与分页文件；不是WSL专属，不可与上轮ETW分页文件字节直接比较",
+  "new_product_changes": false,
+  "new_model_calls": 0
+}
