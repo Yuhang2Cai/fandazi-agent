@@ -1,0 +1,321 @@
+{
+  "status": "diagnosis_complete_performance_not_fixed",
+  "model_calls": 0,
+  "formal_credit": 0,
+  "source_agent": "f4f039fdab762be298fa2cbca74ee676b2182d3f",
+  "source_phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "constraints": {
+    "snapshot_threshold_percent": 10,
+    "paid_matrix_rerun": false,
+    "merged_master": false,
+    "steps_checked": 40,
+    "steps_total": 49
+  },
+  "measurement_repair": {
+    "smoke_samples": 1,
+    "full_samples": 100,
+    "full_warmup": 10,
+    "timed_events": 1245,
+    "untimed_events_kept_null": 100,
+    "legacy_absolute_timer_matches": 0,
+    "same_statement_binding_checked": true,
+    "temporary_settings_restored": true
+  },
+  "client_commit_p95_ms": 79.3659,
+  "server_commit_p95_ms": 78.626001,
+  "median_server_client_percent": 97.94904741833304,
+  "wait_categories": [
+    {
+      "name": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait",
+      "sum_ms": 1692.069575677,
+      "p95_ms": 33.377999707,
+      "count": 112
+    },
+    {
+      "name": "wait/io/file/sql/binlog|sync",
+      "sum_ms": 588.286867545,
+      "p95_ms": 30.567518626,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock",
+      "sum_ms": 319.172177793,
+      "p95_ms": 22.7776822,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock",
+      "sum_ms": 140.700111496,
+      "p95_ms": 11.66541481,
+      "count": 50
+    },
+    {
+      "name": "wait/io/file/sql/binlog|write",
+      "sum_ms": 2.012540003,
+      "p95_ms": 0.122425701,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync_queue|lock",
+      "sum_ms": 0.099345344,
+      "p95_ms": 0.0002406,
+      "count": 100
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit_queue|lock",
+      "sum_ms": 0.058817878000000004,
+      "p95_ms": 0.00010025,
+      "count": 100
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock",
+      "sum_ms": 0.009593925,
+      "p95_ms": 0.0002005,
+      "count": 150
+    },
+    {
+      "name": "wait/synch/sxlock/innodb/log_sn_lock|shared_lock",
+      "sum_ms": 0.007259704,
+      "p95_ms": 0.00010025,
+      "count": 200
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_binlog_end_pos|lock",
+      "sum_ms": 0.00483205,
+      "p95_ms": 0.0002005,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_done|lock",
+      "sum_ms": 0.00471175,
+      "p95_ms": 0.00010025,
+      "count": 100
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit_queue|lock",
+      "sum_ms": 0.003331508,
+      "p95_ms": 8.02e-05,
+      "count": 100
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_after_commit|lock",
+      "sum_ms": 0.00230575,
+      "p95_ms": 0.00014035,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_commit|lock",
+      "sum_ms": 0.002255625,
+      "p95_ms": 0.000150375,
+      "count": 50
+    },
+    {
+      "name": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_xids|lock",
+      "sum_ms": 0.001945251,
+      "p95_ms": 0.00010025,
+      "count": 33
+    }
+  ],
+  "resource_window_deltas": {
+    "/sys/fs/cgroup/memory.events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "/sys/fs/cgroup/cpu.stat": {
+      "usage_usec": 877519,
+      "user_usec": 861304,
+      "system_usec": 16215,
+      "nr_periods": 27,
+      "nr_throttled": 0,
+      "throttled_usec": 0,
+      "nr_bursts": 0,
+      "burst_usec": 0
+    },
+    "/proc/vmstat": {
+      "pswpin": 0,
+      "pswpout": 0,
+      "pgmajfault": 0,
+      "oom_kill": 0
+    }
+  },
+  "group_delay_rows": [
+    {
+      "index": 1,
+      "delay_us": 0,
+      "operation_p95_ms": 86.3674,
+      "stage_p95_ms": {
+        "freeze_copy": 0.1057,
+        "sql_INSERT": 5.7835,
+        "db_commit": 70.4009,
+        "db_save_total": 75.803,
+        "asyncio_save_total": 83.3397,
+        "sql_SELECT": 1.7192,
+        "readback_total": 3.979,
+        "operation_total": 86.3567
+      }
+    },
+    {
+      "index": 2,
+      "delay_us": 1000,
+      "operation_p95_ms": 81.4265,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0896,
+        "sql_INSERT": 5.2329,
+        "db_commit": 74.1343,
+        "db_save_total": 76.6265,
+        "asyncio_save_total": 79.2532,
+        "sql_SELECT": 1.7597,
+        "readback_total": 3.7444,
+        "operation_total": 81.4186
+      }
+    },
+    {
+      "index": 3,
+      "delay_us": 1000,
+      "operation_p95_ms": 76.3842,
+      "stage_p95_ms": {
+        "freeze_copy": 0.1003,
+        "sql_INSERT": 14.7221,
+        "db_commit": 61.0823,
+        "db_save_total": 68.5289,
+        "asyncio_save_total": 74.0917,
+        "sql_SELECT": 1.5691,
+        "readback_total": 4.2097,
+        "operation_total": 76.373
+      }
+    },
+    {
+      "index": 4,
+      "delay_us": 0,
+      "operation_p95_ms": 76.191,
+      "stage_p95_ms": {
+        "freeze_copy": 0.058,
+        "sql_INSERT": 1.1762,
+        "db_commit": 66.1478,
+        "db_save_total": 68.2307,
+        "asyncio_save_total": 74.0304,
+        "sql_SELECT": 1.1828,
+        "readback_total": 2.8621,
+        "operation_total": 76.1845
+      }
+    }
+  ],
+  "group_delay_decision": "没有稳定改善，恢复原0；不能升级为产品修复或正式环境",
+  "raw_sync_rows": [
+    {
+      "index": 1,
+      "mode": "buffered",
+      "p50_ms": 2.0,
+      "p95_ms": 4.0,
+      "max_ms": 5.0
+    },
+    {
+      "index": 2,
+      "mode": "fdatasync",
+      "p50_ms": 8.0,
+      "p95_ms": 10.0,
+      "max_ms": 302.0
+    },
+    {
+      "index": 3,
+      "mode": "fdatasync",
+      "p50_ms": 8.0,
+      "p95_ms": 10.0,
+      "max_ms": 11.0
+    },
+    {
+      "index": 4,
+      "mode": "buffered",
+      "p50_ms": 2.0,
+      "p95_ms": 4.0,
+      "max_ms": 5.0
+    }
+  ],
+  "host_sync_rows": [
+    {
+      "index": 1,
+      "mode": "buffered",
+      "p50_ms": 0.2497,
+      "p95_ms": 0.3798,
+      "max_ms": 0.4008
+    },
+    {
+      "index": 2,
+      "mode": "fsync",
+      "p50_ms": 3.0668,
+      "p95_ms": 5.0471,
+      "max_ms": 5.81
+    },
+    {
+      "index": 3,
+      "mode": "fsync",
+      "p50_ms": 3.2834,
+      "p95_ms": 4.5187,
+      "max_ms": 4.9285
+    },
+    {
+      "index": 4,
+      "mode": "buffered",
+      "p50_ms": 0.2527,
+      "p95_ms": 0.5667,
+      "max_ms": 0.9191
+    }
+  ],
+  "host_pressure": {
+    "\\PhysicalDisk(_Total)\\% Disk Time": {
+      "mean": 28.38511338265274,
+      "max": 100.0
+    },
+    "\\PhysicalDisk(_Total)\\Avg. Disk sec/Write": {
+      "mean": 0.003837572312029457,
+      "max": 0.01200275
+    },
+    "\\PhysicalDisk(_Total)\\Current Disk Queue Length": {
+      "mean": 0.13333333333333333,
+      "max": 1.0
+    },
+    "\\PhysicalDisk(_Total)\\Disk Write Bytes/sec": {
+      "mean": 3033717.845993811,
+      "max": 23475594.79960778
+    },
+    "\\PhysicalDisk(_Total)\\Disk Read Bytes/sec": {
+      "mean": 8962111.197243584,
+      "max": 63585767.03692435
+    },
+    "\\Memory\\Pages Input/sec": {
+      "mean": 2168.6977449329565,
+      "max": 15237.969622982655
+    },
+    "\\Memory\\Pages Output/sec": {
+      "mean": 614.1062426315023,
+      "max": 5117.63053706134
+    },
+    "\\Memory\\Available MBytes": {
+      "mean": 1843.0666666666666,
+      "max": 1963.0
+    }
+  },
+  "host_pressure_boundary": "后续无业务负载窗口，非同次提交因果证据；进程I/O含非磁盘，不据此点名根因",
+  "evidence": {
+    "current-stage.json": "14c9dab39f6a230b7b6c59a18c0788e881946b0507f50b6c02cdd999ac47dc93",
+    "feedback-red.json": "b6d657799c6c2baea25939c1b8fff9541ab654c57357cf7bd37c861003b0deee",
+    "commit-waits-owned.json": "079e32130455d1ec45a72cd158b52fb49aee59f9642adbc92deea887638969ef",
+    "commit-waits-owned-smoke3.json": "471133efab74ad64a5481f789a7d5204e5f9c695ddda47d9eae2de96753c48c3",
+    "commit-waits-owned-r2.json": "d95a3b2c05156b4461b2d8a6a09881bc16601c80ca5f8ec82db99962318743b8",
+    "group-delay-result.json": "d20ba3ff134960f1235ddd3a018ddabb62d6847ad7bbacc2c2aba887a9535ea9",
+    "raw-sync-result.json": "94956565c0c3c579d12ae8695e790438419c9a2a596239a34ba1c1b302adb8dc",
+    "host-sync-result.json": "412dfbb51b593d0895535e7217ee50969a9b646c0a44449eba8ab3a56af85dba",
+    "host-pressure.json": "c6acd4033fd6d651c33f377e69b8be5baa43e873e10d5038064056385d37412c"
+  },
+  "driver_sha256": {
+    "commit_wait_probe_r2.py": "ddcf99139c9b84426664d5df1644548f79eaf99b64f4fdffbfdddfc2bea0edcd",
+    "group_commit_probe_r2.py": "3fd9cae81b08a50a63a2172e978910ca7079c04004112f538570302414cf32fd",
+    "raw_sync_probe_r2.py": "fb8617d159341cf9311f620aa751712e0d764c1cc09ca8ee130e6ee0fcfcd90c",
+    "host_sync_probe_r2.py": "d9c74ad19ef90ce5bbab9f960107555c4be8a3ab9be51bd4cc38151e644b0976",
+    "host_pressure_probe_r2.py": "42bdc181cea8fe273b91c9d411a8a77648c57002d81562f25e7d95aba5b46108"
+  }
+}
