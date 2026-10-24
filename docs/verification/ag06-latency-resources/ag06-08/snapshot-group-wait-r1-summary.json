@@ -1,0 +1,1816 @@
+{
+  "status": "bounded_wait_decomposition_no_original_cause_proven",
+  "start_head": "ab101026496dbce7c97ce7ab9f85d219994af8bb",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "ag06_steps": "40/49",
+  "model_calls": 0,
+  "new_snapshots": 440,
+  "warmup": 40,
+  "measured": 400,
+  "old_wait_samples_reanalyzed": 400,
+  "formal_credit": 0,
+  "product_fix": false,
+  "formal_performance_passed": false,
+  "original_relative_limit": 0.1,
+  "old_pairs": [
+    {
+      "experiment": "snapshot-eight-waits-r1",
+      "variants": {
+        "control": {
+          "samples": 100,
+          "p95": {
+            "operation_ms": 97.5851,
+            "client_ms": 41.8416,
+            "server_ms": 41.083448,
+            "outside_commit_ms": 56.9816,
+            "sync_ms": 14.4380451,
+            "group_wait_ms": 37.343140639,
+            "unattributed_ms": 19.067362175999996
+          },
+          "mean": {
+            "operation_ms": 54.26165699999999,
+            "client_ms": 29.097278000000003,
+            "server_ms": 28.32509377,
+            "outside_commit_ms": 25.164379,
+            "sync_ms": 5.711106901849999,
+            "group_wait_ms": 15.62128748113,
+            "unattributed_ms": 6.948564801709999
+          },
+          "sync_requests": 59,
+          "no_direct_sync_requests": 41,
+          "sync_events": 59,
+          "sync_request_conditional_p95_ms": 15.329557924,
+          "no_direct_sync_group_wait_p95_ms": 41.026530550000004,
+          "untimed_events": 100,
+          "nested_excluded": 0,
+          "tail_same_request": [
+            {
+              "server_ms": 41.601418,
+              "client_ms": 42.0872,
+              "operation_ms": 58.3786,
+              "outside_commit_ms": 16.291399999999996,
+              "sync_ms": 14.810252498,
+              "binlog_write_ms": 0.038686475,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 18.070817182000006,
+              "other_direct_ms": 7.0175e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 8.681591669999996,
+              "group_wait_ms": 18.070817182000006,
+              "sample": 268
+            },
+            {
+              "server_ms": 42.226276,
+              "client_ms": 43.0512,
+              "operation_ms": 58.9584,
+              "outside_commit_ms": 15.907199999999996,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 42.178616782999995,
+              "group_mutex_ms": 7.0175e-05,
+              "other_direct_ms": 2.005e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.0475689920000022,
+              "group_wait_ms": 42.17868695799999,
+              "sample": 239
+            },
+            {
+              "server_ms": 43.393723,
+              "client_ms": 44.0301,
+              "operation_ms": 63.7328,
+              "outside_commit_ms": 19.7027,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 43.36066734,
+              "group_mutex_ms": 6.015e-05,
+              "other_direct_ms": 3.0075e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.032965435000001264,
+              "group_wait_ms": 43.36072749,
+              "sample": 238
+            },
+            {
+              "server_ms": 44.030422,
+              "client_ms": 44.7341,
+              "operation_ms": 61.2747,
+              "outside_commit_ms": 16.540600000000005,
+              "sync_ms": 12.306465039,
+              "binlog_write_ms": 0.0199297,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 17.540421299000013,
+              "other_direct_ms": 7.0977e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 14.163534984999988,
+              "group_wait_ms": 17.540421299000013,
+              "sample": 237
+            },
+            {
+              "server_ms": 46.755672,
+              "client_ms": 47.4194,
+              "operation_ms": 60.7244,
+              "outside_commit_ms": 13.305,
+              "sync_ms": 10.133174963,
+              "binlog_write_ms": 0.03807495,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 18.304364795000005,
+              "other_direct_ms": 6.0551e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 18.27999674099999,
+              "group_wait_ms": 18.304364795000005,
+              "sample": 297
+            }
+          ]
+        },
+        "candidate": {
+          "samples": 100,
+          "p95": {
+            "operation_ms": 57.7373,
+            "client_ms": 41.1326,
+            "server_ms": 40.469144,
+            "outside_commit_ms": 17.3664,
+            "sync_ms": 14.690875199,
+            "group_wait_ms": 36.165818674,
+            "unattributed_ms": 19.215479457
+          },
+          "mean": {
+            "operation_ms": 40.90012,
+            "client_ms": 28.027154,
+            "server_ms": 27.401334780000003,
+            "outside_commit_ms": 12.872966000000002,
+            "sync_ms": 5.46612329817,
+            "group_wait_ms": 15.61114224529,
+            "unattributed_ms": 6.29393352514
+          },
+          "sync_requests": 58,
+          "no_direct_sync_requests": 42,
+          "sync_events": 58,
+          "sync_request_conditional_p95_ms": 15.724239367,
+          "no_direct_sync_group_wait_p95_ms": 40.423597376,
+          "untimed_events": 100,
+          "nested_excluded": 0,
+          "tail_same_request": [
+            {
+              "server_ms": 40.516913,
+              "client_ms": 41.3556,
+              "operation_ms": 55.8148,
+              "outside_commit_ms": 14.459199999999996,
+              "sync_ms": 8.580743964,
+              "binlog_write_ms": 0.176851426,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 24.809513511000006,
+              "other_direct_ms": 9.0225e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 6.949713873999997,
+              "group_wait_ms": 24.809513511000006,
+              "sample": 282
+            },
+            {
+              "server_ms": 41.135657,
+              "client_ms": 41.4921,
+              "operation_ms": 52.4957,
+              "outside_commit_ms": 11.003599999999999,
+              "sync_ms": 8.433386088,
+              "binlog_write_ms": 0.08036441,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 19.52841769600001,
+              "other_direct_ms": 5.0125e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 13.093438680999991,
+              "group_wait_ms": 19.52841769600001,
+              "sample": 266
+            },
+            {
+              "server_ms": 43.896069,
+              "client_ms": 44.6588,
+              "operation_ms": 59.5602,
+              "outside_commit_ms": 14.901400000000002,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 43.766420393000004,
+              "group_mutex_ms": 7.0175e-05,
+              "other_direct_ms": 3.0075e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.12954835699999023,
+              "group_wait_ms": 43.766490568,
+              "sample": 295
+            },
+            {
+              "server_ms": 44.452655,
+              "client_ms": 45.0579,
+              "operation_ms": 61.9602,
+              "outside_commit_ms": 16.902300000000004,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 44.374020806000004,
+              "group_mutex_ms": 8.02e-05,
+              "other_direct_ms": 1.0025e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.07854396899999472,
+              "group_wait_ms": 44.374101006000004,
+              "sample": 293
+            },
+            {
+              "server_ms": 45.171813,
+              "client_ms": 45.7204,
+              "operation_ms": 61.3281,
+              "outside_commit_ms": 15.607700000000001,
+              "sync_ms": 17.898440916,
+              "binlog_write_ms": 0.0466363,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 20.919814313,
+              "other_direct_ms": 0.00017042499999999998,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 6.306751046000002,
+              "group_wait_ms": 20.919814313,
+              "sample": 294
+            }
+          ]
+        }
+      }
+    },
+    {
+      "experiment": "commit-os-r1",
+      "variants": {
+        "control": {
+          "samples": 100,
+          "p95": {
+            "operation_ms": 64.2236,
+            "client_ms": 38.8444,
+            "server_ms": 38.160634,
+            "outside_commit_ms": 30.290600000000005,
+            "sync_ms": 12.507275012,
+            "group_wait_ms": 33.013718475,
+            "unattributed_ms": 19.602604703
+          },
+          "mean": {
+            "operation_ms": 44.753086999999994,
+            "client_ms": 26.384380999999998,
+            "server_ms": 25.735895890000002,
+            "outside_commit_ms": 18.368706,
+            "sync_ms": 4.84451907896,
+            "group_wait_ms": 13.78638586663,
+            "unattributed_ms": 7.086410212420001
+          },
+          "sync_requests": 61,
+          "no_direct_sync_requests": 39,
+          "sync_events": 61,
+          "sync_request_conditional_p95_ms": 13.660711412,
+          "no_direct_sync_group_wait_p95_ms": 39.430342431,
+          "untimed_events": 100,
+          "nested_excluded": 0,
+          "tail_same_request": [
+            {
+              "server_ms": 39.264665,
+              "client_ms": 39.8201,
+              "operation_ms": 64.2236,
+              "outside_commit_ms": 24.403500000000008,
+              "sync_ms": 7.724913724,
+              "binlog_write_ms": 0.02873165,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 1.9281194780000002,
+              "other_direct_ms": 7.0175e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 29.582829973000003,
+              "group_wait_ms": 1.9281194780000002,
+              "sample": 102
+            },
+            {
+              "server_ms": 39.507938,
+              "client_ms": 40.1965,
+              "operation_ms": 56.9953,
+              "outside_commit_ms": 16.7988,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 39.430272256,
+              "group_mutex_ms": 7.0175e-05,
+              "other_direct_ms": 1.0025e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.0775855440000015,
+              "group_wait_ms": 39.430342431,
+              "sample": 93
+            },
+            {
+              "server_ms": 41.483707,
+              "client_ms": 42.0706,
+              "operation_ms": 72.1062,
+              "outside_commit_ms": 30.035600000000002,
+              "sync_ms": 10.595082452,
+              "binlog_write_ms": 0.172962127,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 24.707881665000006,
+              "other_direct_ms": 0.000270675,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 6.0075100809999995,
+              "group_wait_ms": 24.707881665000006,
+              "sample": 90
+            },
+            {
+              "server_ms": 47.464837,
+              "client_ms": 47.9941,
+              "operation_ms": 69.4479,
+              "outside_commit_ms": 21.4538,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 47.370089899999996,
+              "group_mutex_ms": 0.0001604,
+              "other_direct_ms": 4.01e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.09454660000000814,
+              "group_wait_ms": 47.370250299999995,
+              "sample": 106
+            },
+            {
+              "server_ms": 54.765292,
+              "client_ms": 55.3283,
+              "operation_ms": 71.0868,
+              "outside_commit_ms": 15.758499999999998,
+              "sync_ms": 15.054943901,
+              "binlog_write_ms": 0.014837,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 26.205243334,
+              "other_direct_ms": 0.000110275,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 13.490157490000001,
+              "group_wait_ms": 26.205243334,
+              "sample": 105
+            }
+          ]
+        },
+        "candidate": {
+          "samples": 100,
+          "p95": {
+            "operation_ms": 59.0991,
+            "client_ms": 41.522,
+            "server_ms": 40.960038,
+            "outside_commit_ms": 18.8123,
+            "sync_ms": 14.356786861,
+            "group_wait_ms": 36.331882799000006,
+            "unattributed_ms": 21.568881802
+          },
+          "mean": {
+            "operation_ms": 42.18224,
+            "client_ms": 27.352679,
+            "server_ms": 26.80242458,
+            "outside_commit_ms": 14.829561000000002,
+            "sync_ms": 5.8065211546299995,
+            "group_wait_ms": 13.995327686549999,
+            "unattributed_ms": 6.975439410710001
+          },
+          "sync_requests": 63,
+          "no_direct_sync_requests": 37,
+          "sync_events": 63,
+          "sync_request_conditional_p95_ms": 14.485775729,
+          "no_direct_sync_group_wait_p95_ms": 47.434662529,
+          "untimed_events": 100,
+          "nested_excluded": 0,
+          "tail_same_request": [
+            {
+              "server_ms": 42.893515,
+              "client_ms": 43.5144,
+              "operation_ms": 57.8206,
+              "outside_commit_ms": 14.306199999999997,
+              "sync_ms": 14.663624442,
+              "binlog_write_ms": 0.010195425,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 0.000802,
+              "other_direct_ms": 5.0125e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 28.218843008,
+              "group_wait_ms": 0.000802,
+              "sample": 68
+            },
+            {
+              "server_ms": 47.499076,
+              "client_ms": 48.082,
+              "operation_ms": 66.5028,
+              "outside_commit_ms": 18.420799999999993,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 47.434602379,
+              "group_mutex_ms": 6.015e-05,
+              "other_direct_ms": 2.005e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.06439342100000545,
+              "group_wait_ms": 47.434662529,
+              "sample": 64
+            },
+            {
+              "server_ms": 48.023386,
+              "client_ms": 48.6224,
+              "operation_ms": 65.3842,
+              "outside_commit_ms": 16.761800000000008,
+              "sync_ms": 14.356786861,
+              "binlog_write_ms": 0.04276665,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 30.731076501000004,
+              "other_direct_ms": 0.000310775,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 2.892445212999995,
+              "group_wait_ms": 30.731076501000004,
+              "sample": 63
+            },
+            {
+              "server_ms": 52.46988,
+              "client_ms": 53.1452,
+              "operation_ms": 70.7578,
+              "outside_commit_ms": 17.6126,
+              "sync_ms": 0.0,
+              "binlog_write_ms": 0.0,
+              "group_condition_ms": 52.407758665,
+              "group_mutex_ms": 7.0175e-05,
+              "other_direct_ms": 0.018456025,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 0,
+              "unattributed_ms": 0.04359513500000389,
+              "group_wait_ms": 52.40782884,
+              "sample": 69
+            },
+            {
+              "server_ms": 55.095905,
+              "client_ms": 55.5556,
+              "operation_ms": 70.234,
+              "outside_commit_ms": 14.678399999999996,
+              "sync_ms": 12.700843326,
+              "binlog_write_ms": 0.120974482,
+              "group_condition_ms": 0.0,
+              "group_mutex_ms": 34.712675275,
+              "other_direct_ms": 5.0926999999999995e-05,
+              "untimed": 1,
+              "nested_excluded": 0,
+              "sync_count": 1,
+              "unattributed_ms": 7.561360989999997,
+              "group_wait_ms": 34.712675275,
+              "sample": 70
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "original_formal": [
+    {
+      "batch": 1,
+      "concurrency": 5,
+      "same_commit_waits_available": false,
+      "control": 38.4318,
+      "candidate": 47.1323,
+      "relative_percent": 22.63880432350294
+    },
+    {
+      "batch": 2,
+      "concurrency": 5,
+      "same_commit_waits_available": false,
+      "control": 39.9368,
+      "candidate": 37.5231,
+      "relative_percent": -6.043799202740329
+    },
+    {
+      "batch": 3,
+      "concurrency": 5,
+      "same_commit_waits_available": false,
+      "control": 41.5179,
+      "candidate": 58.0962,
+      "relative_percent": 39.93048781369002
+    }
+  ],
+  "new_sets": [
+    {
+      "samples": 100,
+      "p95": {
+        "operation_ms": 49.6154,
+        "client_ms": 34.4915,
+        "server_ms": 33.819648,
+        "outside_commit_ms": 21.045700000000004,
+        "sync_ms": 11.160942775,
+        "group_wait_ms": 30.709519944,
+        "unattributed_ms": 17.470529
+      },
+      "mean": {
+        "operation_ms": 39.499046,
+        "client_ms": 24.745445,
+        "server_ms": 24.157147249999998,
+        "outside_commit_ms": 14.753601000000002,
+        "sync_ms": 4.82517534823,
+        "group_wait_ms": 12.50576906051,
+        "unattributed_ms": 6.805188993650001
+      },
+      "sync_requests": 62,
+      "no_direct_sync_requests": 38,
+      "sync_events": 62,
+      "sync_request_conditional_p95_ms": 11.883815851,
+      "no_direct_sync_group_wait_p95_ms": 33.028665749999995,
+      "untimed_events": 100,
+      "nested_excluded": 0,
+      "tail_same_request": [
+        {
+          "server_ms": 34.49215,
+          "client_ms": 34.9514,
+          "operation_ms": 48.2761,
+          "outside_commit_ms": 13.3247,
+          "sync_ms": 10.921589083,
+          "binlog_write_ms": 0.035418325,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 12.539496163999997,
+          "other_direct_ms": 7.0175e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 10.995576253000003,
+          "group_wait_ms": 12.539496163999997,
+          "sample": 24,
+          "other_thread_sync_overlap_ms": 6.709332302,
+          "overlap_fraction": 0.5350559714880743
+        },
+        {
+          "server_ms": 34.644167,
+          "client_ms": 35.1973,
+          "operation_ms": 48.5049,
+          "outside_commit_ms": 13.3076,
+          "sync_ms": 10.745196,
+          "binlog_write_ms": 0.01826555,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 0.000381351,
+          "other_direct_ms": 0.0001203,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 23.880203799000004,
+          "group_wait_ms": 0.000381351,
+          "sample": 69,
+          "other_thread_sync_overlap_ms": 0.00010025,
+          "overlap_fraction": 0.2628811777076761
+        },
+        {
+          "server_ms": 36.273549,
+          "client_ms": 36.8339,
+          "operation_ms": 47.6822,
+          "outside_commit_ms": 10.848300000000002,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 36.165810654,
+          "group_mutex_ms": 0.00013032499999999998,
+          "other_direct_ms": 4.01e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.10756792100000467,
+          "group_wait_ms": 36.165940979,
+          "sample": 67,
+          "other_thread_sync_overlap_ms": 30.562875046,
+          "overlap_fraction": 0.8450734093645328
+        },
+        {
+          "server_ms": 40.340795,
+          "client_ms": 41.0136,
+          "operation_ms": 60.0492,
+          "outside_commit_ms": 19.035600000000002,
+          "sync_ms": 6.286945769,
+          "binlog_write_ms": 0.021493599999999998,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 22.929285062,
+          "other_direct_ms": 0.000250625,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 11.102819943999997,
+          "group_wait_ms": 22.929285062,
+          "sample": 70,
+          "other_thread_sync_overlap_ms": 3.882927511,
+          "overlap_fraction": 0.1693435927243565
+        },
+        {
+          "server_ms": 41.892053,
+          "client_ms": 42.469,
+          "operation_ms": 58.6167,
+          "outside_commit_ms": 16.1477,
+          "sync_ms": 13.016597543,
+          "binlog_write_ms": 0.15857545,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 23.388730411000004,
+          "other_direct_ms": 6.015e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 5.328089445999993,
+          "group_wait_ms": 23.388730411000004,
+          "sample": 66,
+          "other_thread_sync_overlap_ms": 17.872867141,
+          "overlap_fraction": 0.7641657681681677
+        }
+      ],
+      "label": "1-control",
+      "raw_path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control.json",
+      "raw_sha256": "9ae3ee03c7de42997e0f9106c4bc98abda3add54ccaf85976b612233f5f34cfa",
+      "worker_operation_p95_ms": 49.6196,
+      "direct_sync_event_p95_ms": 11.883815851,
+      "additive_server_means": {
+        "sync_ms": 4.82517534823,
+        "binlog_write_ms": 0.020939654590000002,
+        "group_condition_ms": 9.33291006594,
+        "group_mutex_ms": 3.17285899457,
+        "other_direct_ms": 7.419302e-05,
+        "unattributed_ms": 6.805188993650001
+      },
+      "mutex_mean_ms": {
+        "LOCK_flush_queue": 0.00010598029000000007,
+        "LOCK_log": 2.51103199317,
+        "LOCK_sync_queue": 5.666530999999994e-05,
+        "LOCK_sync": 0.6611901853300002,
+        "LOCK_binlog_end_pos": 0.00027338175,
+        "LOCK_commit_queue": 3.944235999999994e-05,
+        "LOCK_commit": 1.5169829999999989e-05,
+        "LOCK_after_commit_queue": 4.060926999999994e-05,
+        "LOCK_after_commit": 3.0279509999999984e-05,
+        "LOCK_done": 5.052599999999992e-05,
+        "LOCK_xids": 2.4761749999999994e-05
+      },
+      "group_wait_overlap_fraction_p50": 0.5400456282001233,
+      "timeline_scope": "只有WAIT计时器内跨线程重叠；不是共同组身份或单向因果",
+      "largest_group_waits": [
+        {
+          "server_ms": 36.273549,
+          "client_ms": 36.8339,
+          "operation_ms": 47.6822,
+          "outside_commit_ms": 10.848300000000002,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 36.165810654,
+          "group_mutex_ms": 0.00013032499999999998,
+          "other_direct_ms": 4.01e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.10756792100000467,
+          "group_wait_ms": 36.165940979,
+          "sample": 67,
+          "other_thread_sync_overlap_ms": 30.562875046,
+          "overlap_fraction": 0.8450734093645328
+        },
+        {
+          "server_ms": 33.092001,
+          "client_ms": 33.6282,
+          "operation_ms": 49.6154,
+          "outside_commit_ms": 15.987200000000001,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 33.028585549999995,
+          "group_mutex_ms": 8.02e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.06331520000000523,
+          "group_wait_ms": 33.028665749999995,
+          "sample": 17,
+          "other_thread_sync_overlap_ms": 27.027750875,
+          "overlap_fraction": 0.8183119196996324
+        },
+        {
+          "server_ms": 32.575854,
+          "client_ms": 33.0653,
+          "operation_ms": 48.7788,
+          "outside_commit_ms": 15.713499999999996,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 32.517686688,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.058077087000000915,
+          "group_wait_ms": 32.517756862999995,
+          "sample": 19,
+          "other_thread_sync_overlap_ms": 26.538298295,
+          "overlap_fraction": 0.8161171266150997
+        },
+        {
+          "server_ms": 32.040534,
+          "client_ms": 32.961,
+          "operation_ms": 48.6472,
+          "outside_commit_ms": 15.6862,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 31.962199032,
+          "group_mutex_ms": 0.000170425,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.07814449299999993,
+          "group_wait_ms": 31.962369457,
+          "sample": 83,
+          "other_thread_sync_overlap_ms": 16.522636783,
+          "overlap_fraction": 0.5169402977219331
+        },
+        {
+          "server_ms": 31.497341,
+          "client_ms": 31.9941,
+          "operation_ms": 48.9419,
+          "outside_commit_ms": 16.947799999999997,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 31.378146542,
+          "group_mutex_ms": 8.02e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.11910423299999806,
+          "group_wait_ms": 31.378226742,
+          "sample": 23,
+          "other_thread_sync_overlap_ms": 25.286080758,
+          "overlap_fraction": 0.8058479838873236
+        }
+      ]
+    },
+    {
+      "samples": 100,
+      "p95": {
+        "operation_ms": 52.2122,
+        "client_ms": 36.5472,
+        "server_ms": 35.858701,
+        "outside_commit_ms": 17.347,
+        "sync_ms": 11.173699387,
+        "group_wait_ms": 31.764533299999997,
+        "unattributed_ms": 16.447848750000002
+      },
+      "mean": {
+        "operation_ms": 38.173335,
+        "client_ms": 25.305484999999997,
+        "server_ms": 24.676575389999996,
+        "outside_commit_ms": 12.86785,
+        "sync_ms": 4.7823190627,
+        "group_wait_ms": 13.286044408319999,
+        "unattributed_ms": 6.58870225044
+      },
+      "sync_requests": 62,
+      "no_direct_sync_requests": 38,
+      "sync_events": 62,
+      "sync_request_conditional_p95_ms": 12.04457635,
+      "no_direct_sync_group_wait_p95_ms": 35.769758192000005,
+      "untimed_events": 100,
+      "nested_excluded": 0,
+      "tail_same_request": [
+        {
+          "server_ms": 36.412263,
+          "client_ms": 36.9053,
+          "operation_ms": 52.9079,
+          "outside_commit_ms": 16.0026,
+          "sync_ms": 9.010435113,
+          "binlog_write_ms": 0.029834399999999997,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 15.467531196999996,
+          "other_direct_ms": 0.00014035,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 11.904321940000006,
+          "group_wait_ms": 15.467531196999996,
+          "sample": 76,
+          "other_thread_sync_overlap_ms": 4.287510446,
+          "overlap_fraction": 0.2771942329640546
+        },
+        {
+          "server_ms": 36.594677,
+          "client_ms": 36.9375,
+          "operation_ms": 46.9632,
+          "outside_commit_ms": 10.0257,
+          "sync_ms": 12.902471339,
+          "binlog_write_ms": 0.01694225,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 18.103717227000008,
+          "other_direct_ms": 0.00018045,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 5.57136573399999,
+          "group_wait_ms": 18.103717227000008,
+          "sample": 47,
+          "other_thread_sync_overlap_ms": 12.209745042,
+          "overlap_fraction": 0.674433039850529
+        },
+        {
+          "server_ms": 38.345383,
+          "client_ms": 38.9715,
+          "operation_ms": 52.9665,
+          "outside_commit_ms": 13.995000000000005,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 38.276478164,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 3.0075e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.06881461100000053,
+          "group_wait_ms": 38.276538314,
+          "sample": 45,
+          "other_thread_sync_overlap_ms": 26.38971777,
+          "overlap_fraction": 0.6894489139407812
+        },
+        {
+          "server_ms": 39.053326,
+          "client_ms": 39.5804,
+          "operation_ms": 53.4497,
+          "outside_commit_ms": 13.869300000000003,
+          "sync_ms": 10.772860589,
+          "binlog_write_ms": 0.01601995,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 11.281463324999997,
+          "other_direct_ms": 0.0001203,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 16.982861836,
+          "group_wait_ms": 11.281463324999997,
+          "sample": 44,
+          "other_thread_sync_overlap_ms": 5.28858449,
+          "overlap_fraction": 0.4687853284316731
+        },
+        {
+          "server_ms": 40.227687,
+          "client_ms": 40.8392,
+          "operation_ms": 52.5181,
+          "outside_commit_ms": 11.678899999999999,
+          "sync_ms": 10.23040824,
+          "binlog_write_ms": 0.031949675,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 18.144609202000005,
+          "other_direct_ms": 6.015e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 11.820659733,
+          "group_wait_ms": 18.144609202000005,
+          "sample": 32,
+          "other_thread_sync_overlap_ms": 18.008284039,
+          "overlap_fraction": 0.9924867401947144
+        }
+      ],
+      "label": "2-candidate",
+      "raw_path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate.json",
+      "raw_sha256": "326034cba1d1596dada3c6209c857024a21d484b0f55b1fb68a0ae9b5056f46b",
+      "worker_operation_p95_ms": 52.2178,
+      "direct_sync_event_p95_ms": 12.04457635,
+      "additive_server_means": {
+        "sync_ms": 4.7823190627,
+        "binlog_write_ms": 0.01943517477,
+        "group_condition_ms": 9.60473079512,
+        "group_mutex_ms": 3.6813136131999995,
+        "other_direct_ms": 7.449377e-05,
+        "unattributed_ms": 6.58870225044
+      },
+      "mutex_mean_ms": {
+        "LOCK_flush_queue": 0.00010004950000000007,
+        "LOCK_done": 4.210499999999994e-05,
+        "LOCK_log": 3.0716658185100005,
+        "LOCK_sync_queue": 6.107229999999994e-05,
+        "LOCK_sync": 0.60923435567,
+        "LOCK_binlog_end_pos": 5.082674999999997e-05,
+        "LOCK_commit_queue": 4.834856999999993e-05,
+        "LOCK_commit": 1.7872569999999987e-05,
+        "LOCK_xids": 2.2054999999999998e-05,
+        "LOCK_after_commit_queue": 4.713754999999993e-05,
+        "LOCK_after_commit": 2.397177999999998e-05
+      },
+      "group_wait_overlap_fraction_p50": 0.507456749467846,
+      "timeline_scope": "只有WAIT计时器内跨线程重叠；不是共同组身份或单向因果",
+      "largest_group_waits": [
+        {
+          "server_ms": 38.345383,
+          "client_ms": 38.9715,
+          "operation_ms": 52.9665,
+          "outside_commit_ms": 13.995000000000005,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 38.276478164,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 3.0075e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.06881461100000053,
+          "group_wait_ms": 38.276538314,
+          "sample": 45,
+          "other_thread_sync_overlap_ms": 26.38971777,
+          "overlap_fraction": 0.6894489139407812
+        },
+        {
+          "server_ms": 35.858701,
+          "client_ms": 36.5472,
+          "operation_ms": 52.2266,
+          "outside_commit_ms": 15.679400000000001,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 35.769698042,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.08892275800000249,
+          "group_wait_ms": 35.769758192000005,
+          "sample": 75,
+          "other_thread_sync_overlap_ms": 18.930173816,
+          "overlap_fraction": 0.5292228623517445
+        },
+        {
+          "server_ms": 34.19013,
+          "client_ms": 34.9207,
+          "operation_ms": 51.2952,
+          "outside_commit_ms": 16.374500000000005,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.100023866,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.09002593400000336,
+          "group_wait_ms": 34.100094041,
+          "sample": 105,
+          "other_thread_sync_overlap_ms": 17.793273854,
+          "overlap_fraction": 0.5217954482062831
+        },
+        {
+          "server_ms": 34.079805,
+          "client_ms": 34.6106,
+          "operation_ms": 52.2122,
+          "outside_commit_ms": 17.601600000000005,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.021468768,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.05824600700000104,
+          "group_wait_ms": 34.021538942999996,
+          "sample": 104,
+          "other_thread_sync_overlap_ms": 17.715370381,
+          "overlap_fraction": 0.5207104361351934
+        },
+        {
+          "server_ms": 32.389987,
+          "client_ms": 32.9962,
+          "operation_ms": 43.7397,
+          "outside_commit_ms": 10.743499999999997,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 32.300965035000004,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.08895178999999587,
+          "group_wait_ms": 32.30102518500001,
+          "sample": 39,
+          "other_thread_sync_overlap_ms": 16.867517234,
+          "overlap_fraction": 0.5221975815749949
+        }
+      ]
+    },
+    {
+      "samples": 100,
+      "p95": {
+        "operation_ms": 55.4776,
+        "client_ms": 37.7418,
+        "server_ms": 37.264783,
+        "outside_commit_ms": 23.790999999999997,
+        "sync_ms": 15.281373363,
+        "group_wait_ms": 31.718952832999996,
+        "unattributed_ms": 18.7181766
+      },
+      "mean": {
+        "operation_ms": 42.109834,
+        "client_ms": 27.005784,
+        "server_ms": 26.43907321,
+        "outside_commit_ms": 15.104049999999999,
+        "sync_ms": 5.618067655779999,
+        "group_wait_ms": 13.406583460460002,
+        "unattributed_ms": 7.395556687859999
+      },
+      "sync_requests": 67,
+      "no_direct_sync_requests": 33,
+      "sync_events": 67,
+      "sync_request_conditional_p95_ms": 15.879161707,
+      "no_direct_sync_group_wait_p95_ms": 40.301076237000004,
+      "untimed_events": 100,
+      "nested_excluded": 0,
+      "tail_same_request": [
+        {
+          "server_ms": 39.569814,
+          "client_ms": 40.2983,
+          "operation_ms": 54.5716,
+          "outside_commit_ms": 14.273299999999999,
+          "sync_ms": 10.977685775,
+          "binlog_write_ms": 0.02861135,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 20.285842936999998,
+          "other_direct_ms": 0.00017042499999999998,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 8.277503513000003,
+          "group_wait_ms": 20.285842936999998,
+          "sample": 45,
+          "other_thread_sync_overlap_ms": 14.369368236,
+          "overlap_fraction": 0.7083446460975623
+        },
+        {
+          "server_ms": 40.447518,
+          "client_ms": 40.8445,
+          "operation_ms": 56.4273,
+          "outside_commit_ms": 15.582800000000006,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 40.301016087,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.14642171300000228,
+          "group_wait_ms": 40.301076237000004,
+          "sample": 15,
+          "other_thread_sync_overlap_ms": 29.955022805,
+          "overlap_fraction": 0.7432809642313871
+        },
+        {
+          "server_ms": 40.746844,
+          "client_ms": 41.3126,
+          "operation_ms": 55.4776,
+          "outside_commit_ms": 14.165,
+          "sync_ms": 10.515232926,
+          "binlog_write_ms": 0.031278,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 24.807443549000002,
+          "other_direct_ms": 6.015e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 5.392829374999998,
+          "group_wait_ms": 24.807443549000002,
+          "sample": 96,
+          "other_thread_sync_overlap_ms": 17.587752933,
+          "overlap_fraction": 0.7089707933129197
+        },
+        {
+          "server_ms": 44.83357,
+          "client_ms": 45.4979,
+          "operation_ms": 110.1955,
+          "outside_commit_ms": 64.6976,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 44.75080201,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 4.01e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.0826577150000034,
+          "group_wait_ms": 44.750872185,
+          "sample": 10,
+          "other_thread_sync_overlap_ms": 29.954902505,
+          "overlap_fraction": 0.6693702500627586
+        },
+        {
+          "server_ms": 44.857309,
+          "client_ms": 45.5389,
+          "operation_ms": 110.361,
+          "outside_commit_ms": 64.8221,
+          "sync_ms": 17.814427406,
+          "binlog_write_ms": 0.0201703,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 14.582249912999997,
+          "other_direct_ms": 0.000310775,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 12.440150606000003,
+          "group_wait_ms": 14.582249912999997,
+          "sample": 13,
+          "other_thread_sync_overlap_ms": 0.032861549,
+          "overlap_fraction": 0.002253530778587473
+        }
+      ],
+      "label": "3-candidate",
+      "raw_path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate.json",
+      "raw_sha256": "74f4228cf4c4d9c8a0131560faf21ab14229acc87f63ca9a32c842208491294a",
+      "worker_operation_p95_ms": 55.4829,
+      "direct_sync_event_p95_ms": 15.879161707,
+      "additive_server_means": {
+        "sync_ms": 5.618067655779999,
+        "binlog_write_ms": 0.01878838984,
+        "group_condition_ms": 8.73164774265,
+        "group_mutex_ms": 4.67493571781,
+        "other_direct_ms": 7.701606e-05,
+        "unattributed_ms": 7.395556687859999
+      },
+      "mutex_mean_ms": {
+        "LOCK_flush_queue": 0.00011349102000000007,
+        "LOCK_done": 3.699224999999994e-05,
+        "LOCK_log": 3.4584967201000008,
+        "LOCK_sync_queue": 6.658604999999998e-05,
+        "LOCK_sync": 1.14729034117,
+        "LOCK_binlog_end_pos": 5.443574999999999e-05,
+        "LOCK_commit_queue": 5.978107999999995e-05,
+        "LOCK_commit": 0.06873522954999996,
+        "LOCK_xids": 1.615228e-05,
+        "LOCK_after_commit_queue": 4.181226999999993e-05,
+        "LOCK_after_commit": 2.4176289999999977e-05
+      },
+      "group_wait_overlap_fraction_p50": 0.6945680330067865,
+      "timeline_scope": "只有WAIT计时器内跨线程重叠；不是共同组身份或单向因果",
+      "largest_group_waits": [
+        {
+          "server_ms": 44.83357,
+          "client_ms": 45.4979,
+          "operation_ms": 110.1955,
+          "outside_commit_ms": 64.6976,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 44.75080201,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 4.01e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.0826577150000034,
+          "group_wait_ms": 44.750872185,
+          "sample": 10,
+          "other_thread_sync_overlap_ms": 29.954902505,
+          "overlap_fraction": 0.6693702500627586
+        },
+        {
+          "server_ms": 40.447518,
+          "client_ms": 40.8445,
+          "operation_ms": 56.4273,
+          "outside_commit_ms": 15.582800000000006,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 40.301016087,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.14642171300000228,
+          "group_wait_ms": 40.301076237000004,
+          "sample": 15,
+          "other_thread_sync_overlap_ms": 29.955022805,
+          "overlap_fraction": 0.7432809642313871
+        },
+        {
+          "server_ms": 37.264783,
+          "client_ms": 37.7418,
+          "operation_ms": 50.8617,
+          "outside_commit_ms": 13.119900000000001,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 37.136524186,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.1281886390000011,
+          "group_wait_ms": 37.136584336000006,
+          "sample": 16,
+          "other_thread_sync_overlap_ms": 29.954561655,
+          "overlap_fraction": 0.8066051897498342
+        },
+        {
+          "server_ms": 36.053941,
+          "client_ms": 36.4918,
+          "operation_ms": 52.7789,
+          "outside_commit_ms": 16.287100000000002,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 35.980772813,
+          "group_mutex_ms": 0.000110275,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.07304788700000131,
+          "group_wait_ms": 35.980883088,
+          "sample": 65,
+          "other_thread_sync_overlap_ms": 29.882384462,
+          "overlap_fraction": 0.8305072554477155
+        },
+        {
+          "server_ms": 36.065238,
+          "client_ms": 36.8011,
+          "operation_ms": 49.4192,
+          "outside_commit_ms": 12.618099999999998,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 35.923976376,
+          "group_mutex_ms": 8.02e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.14116137399999928,
+          "group_wait_ms": 35.924056576,
+          "sample": 47,
+          "other_thread_sync_overlap_ms": 29.951768289,
+          "overlap_fraction": 0.8337523972448607
+        }
+      ]
+    },
+    {
+      "samples": 100,
+      "p95": {
+        "operation_ms": 53.2744,
+        "client_ms": 38.3251,
+        "server_ms": 37.918799,
+        "outside_commit_ms": 20.2669,
+        "sync_ms": 11.21028783,
+        "group_wait_ms": 32.308705939000006,
+        "unattributed_ms": 16.124615149
+      },
+      "mean": {
+        "operation_ms": 37.966445,
+        "client_ms": 24.303072,
+        "server_ms": 23.69674138,
+        "outside_commit_ms": 13.663373,
+        "sync_ms": 4.9973186613000005,
+        "group_wait_ms": 12.42535905681,
+        "unattributed_ms": 6.2493679245100004
+      },
+      "sync_requests": 62,
+      "no_direct_sync_requests": 38,
+      "sync_events": 62,
+      "sync_request_conditional_p95_ms": 12.129357775,
+      "no_direct_sync_group_wait_p95_ms": 37.846013486,
+      "untimed_events": 100,
+      "nested_excluded": 0,
+      "tail_same_request": [
+        {
+          "server_ms": 38.413545,
+          "client_ms": 39.0282,
+          "operation_ms": 55.1548,
+          "outside_commit_ms": 16.126600000000003,
+          "sync_ms": 11.139303612,
+          "binlog_write_ms": 0.180856213,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 21.138468786000008,
+          "other_direct_ms": 0.000451125,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 5.954465263999992,
+          "group_wait_ms": 21.138468786000008,
+          "sample": 35,
+          "other_thread_sync_overlap_ms": 14.88450647,
+          "overlap_fraction": 0.7041430777549036
+        },
+        {
+          "server_ms": 39.414485,
+          "client_ms": 40.1077,
+          "operation_ms": 52.3728,
+          "outside_commit_ms": 12.265099999999997,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 39.325243539,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.08917128600000268,
+          "group_wait_ms": 39.325303689,
+          "sample": 42,
+          "other_thread_sync_overlap_ms": 28.086698442,
+          "overlap_fraction": 0.7142144066863585
+        },
+        {
+          "server_ms": 39.504451,
+          "client_ms": 40.0695,
+          "operation_ms": 53.2744,
+          "outside_commit_ms": 13.204900000000002,
+          "sync_ms": 10.266296938,
+          "binlog_write_ms": 0.016751775,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 13.402432925999996,
+          "other_direct_ms": 7.0175e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 15.818899186000007,
+          "group_wait_ms": 13.402432925999996,
+          "sample": 40,
+          "other_thread_sync_overlap_ms": 7.343197413,
+          "overlap_fraction": 0.5479003292569808
+        },
+        {
+          "server_ms": 40.46678,
+          "client_ms": 40.9526,
+          "operation_ms": 57.1879,
+          "outside_commit_ms": 16.235300000000002,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.870463963,
+          "group_mutex_ms": 0.0002807,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 5.596015287,
+          "group_wait_ms": 34.870744662999996,
+          "sample": 76,
+          "other_thread_sync_overlap_ms": 21.628702113,
+          "overlap_fraction": 0.6202535197348217
+        },
+        {
+          "server_ms": 41.191477,
+          "client_ms": 41.7469,
+          "operation_ms": 56.1752,
+          "outside_commit_ms": 14.4283,
+          "sync_ms": 10.571207313,
+          "binlog_write_ms": 0.031809325,
+          "group_condition_ms": 0.0,
+          "group_mutex_ms": 12.906341389999993,
+          "other_direct_ms": 0.00015037499999999998,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 1,
+          "unattributed_ms": 17.681968597000004,
+          "group_wait_ms": 12.906341389999993,
+          "sample": 75,
+          "other_thread_sync_overlap_ms": 2.167670863,
+          "overlap_fraction": 0.16795393810669998
+        }
+      ],
+      "label": "4-control",
+      "raw_path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control.json",
+      "raw_sha256": "adb0782a884a24bd44fbcc5b4bda9490bd0057ce6bb51e1e18ef769ffbbe0e5a",
+      "worker_operation_p95_ms": 53.2801,
+      "direct_sync_event_p95_ms": 12.129357775,
+      "additive_server_means": {
+        "sync_ms": 4.9973186613000005,
+        "binlog_write_ms": 0.024621833080000002,
+        "group_condition_ms": 9.26687618492,
+        "group_mutex_ms": 3.1584828718899995,
+        "other_direct_ms": 7.39043e-05,
+        "unattributed_ms": 6.2493679245100004
+      },
+      "mutex_mean_ms": {
+        "LOCK_flush_queue": 9.865000999999999e-05,
+        "LOCK_done": 3.999974999999993e-05,
+        "LOCK_log": 2.37149231392,
+        "LOCK_sync_queue": 5.887080999999993e-05,
+        "LOCK_sync": 0.7865998596599998,
+        "LOCK_binlog_end_pos": 4.7518499999999975e-05,
+        "LOCK_commit_queue": 4.995657999999994e-05,
+        "LOCK_commit": 1.8466049999999986e-05,
+        "LOCK_xids": 1.8045e-05,
+        "LOCK_after_commit_queue": 4.383330999999995e-05,
+        "LOCK_after_commit": 1.5358299999999985e-05
+      },
+      "group_wait_overlap_fraction_p50": 0.5773212837361371,
+      "timeline_scope": "只有WAIT计时器内跨线程重叠；不是共同组身份或单向因果",
+      "largest_group_waits": [
+        {
+          "server_ms": 39.414485,
+          "client_ms": 40.1077,
+          "operation_ms": 52.3728,
+          "outside_commit_ms": 12.265099999999997,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 39.325243539,
+          "group_mutex_ms": 6.015e-05,
+          "other_direct_ms": 1.0025e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.08917128600000268,
+          "group_wait_ms": 39.325303689,
+          "sample": 42,
+          "other_thread_sync_overlap_ms": 28.086698442,
+          "overlap_fraction": 0.7142144066863585
+        },
+        {
+          "server_ms": 37.918799,
+          "client_ms": 38.3251,
+          "operation_ms": 53.6217,
+          "outside_commit_ms": 15.296599999999998,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 37.845943311,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 3.0075e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.07275543899999803,
+          "group_wait_ms": 37.846013486,
+          "sample": 36,
+          "other_thread_sync_overlap_ms": 31.497651359,
+          "overlap_fraction": 0.8322581021816635
+        },
+        {
+          "server_ms": 40.46678,
+          "client_ms": 40.9526,
+          "operation_ms": 57.1879,
+          "outside_commit_ms": 16.235300000000002,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.870463963,
+          "group_mutex_ms": 0.0002807,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 5.596015287,
+          "group_wait_ms": 34.870744662999996,
+          "sample": 76,
+          "other_thread_sync_overlap_ms": 21.628702113,
+          "overlap_fraction": 0.6202535197348217
+        },
+        {
+          "server_ms": 34.811662,
+          "client_ms": 35.4348,
+          "operation_ms": 47.8674,
+          "outside_commit_ms": 12.4326,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.722002935999996,
+          "group_mutex_ms": 0.00018045,
+          "other_direct_ms": 6.015e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.08941846400000486,
+          "group_wait_ms": 34.722183386,
+          "sample": 54,
+          "other_thread_sync_overlap_ms": 18.120688349,
+          "overlap_fraction": 0.5218764081611951
+        },
+        {
+          "server_ms": 34.182368,
+          "client_ms": 34.6062,
+          "operation_ms": 47.3142,
+          "outside_commit_ms": 12.707999999999998,
+          "sync_ms": 0.0,
+          "binlog_write_ms": 0.0,
+          "group_condition_ms": 34.133686612999995,
+          "group_mutex_ms": 7.0175e-05,
+          "other_direct_ms": 2.005e-05,
+          "untimed": 1,
+          "nested_excluded": 0,
+          "sync_count": 0,
+          "unattributed_ms": 0.04859116200000102,
+          "group_wait_ms": 34.13375678799999,
+          "sample": 37,
+          "other_thread_sync_overlap_ms": 27.810753099,
+          "overlap_fraction": 0.8147580493916537
+        }
+      ]
+    }
+  ],
+  "new_pairs": [
+    {
+      "control": "1-control",
+      "candidate": "2-candidate",
+      "scope": "首组后诊断停顿，原r1失败保留",
+      "operation_p95_relative_percent": 5.236237293327628,
+      "server_mean_delta_ms": 0.5194281399999987,
+      "server_mean_delta_components": {
+        "sync_ms": -0.04285628553000009,
+        "binlog_write_ms": -0.0015044798200000015,
+        "group_condition_ms": 0.2718207291799999,
+        "group_mutex_ms": 0.5084546186299996,
+        "other_direct_ms": 3.0075000000000555e-07,
+        "unattributed_ms": -0.21648674321000083
+      },
+      "outside_commit_mean_delta_ms": -1.8857510000000008
+    },
+    {
+      "control": "4-control",
+      "candidate": "3-candidate",
+      "scope": "r2内候选后对照的反向配对",
+      "operation_p95_relative_percent": 4.134376624668512,
+      "server_mean_delta_ms": 2.7423318300000012,
+      "server_mean_delta_components": {
+        "sync_ms": 0.6207489944799987,
+        "binlog_write_ms": -0.005833443240000003,
+        "group_condition_ms": -0.5352284422699984,
+        "group_mutex_ms": 1.5164528459200008,
+        "other_direct_ms": 3.1117600000000036e-06,
+        "unattributed_ms": 1.1461887633499988
+      },
+      "outside_commit_mean_delta_ms": 1.440676999999999
+    }
+  ],
+  "restoration": {
+    "observation_restored": true,
+    "durability": {
+      "flush_log": 1,
+      "sync_binlog": 1,
+      "log_bin": 1,
+      "group_delay": 0,
+      "doublewrite": "ON",
+      "flush_method": "fsync"
+    },
+    "lock_released": true,
+    "other_clients": 0,
+    "timers": [
+      {
+        "TIMER_NAME": "CYCLE",
+        "TIMER_FREQUENCY": 2492796019,
+        "TIMER_RESOLUTION": 1,
+        "TIMER_OVERHEAD": 24
+      },
+      {
+        "TIMER_NAME": "NANOSECOND",
+        "TIMER_FREQUENCY": 1000000000,
+        "TIMER_RESOLUTION": 1,
+        "TIMER_OVERHEAD": 49
+      }
+    ],
+    "model_calls": 0
+  },
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-waits-r1/control.json",
+      "sha256": "a946f758c198301faf326dd7def7996d7e29ceec5930d9fbc3ce0591a3c63abd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/snapshot-eight-waits-r1/candidate.json",
+      "sha256": "1237c7ce5f71e68369e0a06964dc005221e628d53a4dfe2e79da9da60952bc8d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/control.json",
+      "sha256": "fb9f32207395fc3f700d72cc5e5efae1fa7994699ff2402cfdf6dadcd83aeddb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/candidate.json",
+      "sha256": "943b38905e764868357ea4f137a619a272fe8bf33a51f420480c6f59346b5427"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-control-c5-b1-worker.json",
+      "sha256": "6965c7861801150e856ab9c38f596bd6a4b06a644532c6ed030cb1d908a94ee3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-candidate-c5-b1-worker.json",
+      "sha256": "e3d5d60d17cd80da85169fe508491fe11f840fd93c0ac8dba558fcbc86944705"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-control-c5-b2-worker.json",
+      "sha256": "5d8ae341ac5b8ffe9ad6cf03bd7d0cac228cf20a43f2a69a5bb51934c0e7f29b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-candidate-c5-b2-worker.json",
+      "sha256": "a11a0f9743f70d2588e645de2bbf1848270b97b6b2bc888ac23e6add1390fecc"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-control-c5-b3-worker.json",
+      "sha256": "0b16ac44375dbc8f98a7e6026cf6dfe2d9827a69c34e7e796050d4d9d00877fa"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4-recheck-r2/local-formal-r1/result-candidate-c5-b3-worker.json",
+      "sha256": "a9f57fc7c8806a91cdda9078ba52448bdb76e9cffb76479d37f07116514286be"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control-envelope.json",
+      "sha256": "e0cf5ef5b1202fbfddde39ca4d7e1d76027484345a7dc27df5732386935350d2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control-worker-ready.json",
+      "sha256": "2f55416d5a900f623a4f72ad2e8f6df78601130b68fb5512e178ebc46da70855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control.json",
+      "sha256": "9ae3ee03c7de42997e0f9106c4bc98abda3add54ccaf85976b612233f5f34cfa"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/1-control.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/failure.json",
+      "sha256": "efe5fd72bf273f6f93297fe54595224fe7a255c68d5cb9acb73daaa41bc6a4db"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/offline-analysis.json",
+      "sha256": "c069f68c0e1ac3ae04838f1d87f149c4ff126eaa367d160475d5e2ee46cb955f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/plan.json",
+      "sha256": "c88fb08b76dbab4dae26270097286ecfab8815eaf3449a09e74f6a5faa5b266e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/restoration.json",
+      "sha256": "36e43b0a45319e399e5f3bb14356166b6085c4544044b40410a55702a28a0066"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/result.json",
+      "sha256": "0df34184eff93ca920b7edf487c4857d15e1e8390d38e2968e75bb0112468362"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/started.json",
+      "sha256": "17a68a506f478508a13bea9e591d5aa4f90bbfaafa9947383c393511d651b41a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r1/worker.py",
+      "sha256": "ef6bad4ee0f6659c0c98693e2974bba57274dde9115aad6fc6774c3d5b5190c0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate-envelope.json",
+      "sha256": "9fdb0883029836628be63cbdbd173ac34f5c9be1496eda3a2036a481e99edbb6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate-worker-ready.json",
+      "sha256": "f1581c8b3c3abfae5cc653deb5b311317450881b403cc964695f7f2bdfb5d5ea"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate.json",
+      "sha256": "326034cba1d1596dada3c6209c857024a21d484b0f55b1fb68a0ae9b5056f46b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/2-candidate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate-envelope.json",
+      "sha256": "e3f095160d3cf6d5b21d57b434bc6b833f7cd30589dccc95fc9b48a71acc6e8a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate-worker-ready.json",
+      "sha256": "6cbecfef07c3e1d27e4752afb6d8f6e097397a35f0fe0a19da7b81524a18ad59"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate.json",
+      "sha256": "74f4228cf4c4d9c8a0131560faf21ab14229acc87f63ca9a32c842208491294a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/3-candidate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control-envelope.json",
+      "sha256": "6a3a1acee63ec90b72311fa78cb058042674953ebf023e680219d5553d177711"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control-worker-ready.json",
+      "sha256": "f11b3bf04d5f90bca86f53095349b78c0a9e9c843d30113bfcc399dea3cb7cae"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control.json",
+      "sha256": "adb0782a884a24bd44fbcc5b4bda9490bd0057ce6bb51e1e18ef769ffbbe0e5a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/4-control.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/analysis-command.log",
+      "sha256": "4324f8af9244ac57777b9d1a5aab10cb436a391a520ce6f7ce146a6cb6ddb567"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/analysis.json",
+      "sha256": "1c42d74ffb24ca1be3f0c7cdad89b041dd14a2fdd8b26a1c88824a584f79c167"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/plan.json",
+      "sha256": "e283d1e3941a653af5ad41e1172b90ab25223cda281efe212e8853491ef9d842"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/restoration-verified.json",
+      "sha256": "109b0d9cb55d926c990f1b4c7ed98b78c92a2fb5bf982e73e88b9df9033f592f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/restoration.json",
+      "sha256": "36e43b0a45319e399e5f3bb14356166b6085c4544044b40410a55702a28a0066"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/result.json",
+      "sha256": "f228e234c3bbaec7ba0cf3a0879f08dea8b6fab8b34a401cc243f07846d1559e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/started.json",
+      "sha256": "2e02cfd9a3f2efa0255893202d0c2fd71d04cacc80296c1756e387b48e6f077f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-wait-pairs-r2/worker.py",
+      "sha256": "ef6bad4ee0f6659c0c98693e2974bba57274dde9115aad6fc6774c3d5b5190c0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit_wait_decomposition.py",
+      "sha256": "083071bc7515568707f0427b4dd268499e216fd3631579c06c1223febd74f9c6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/test_commit_wait_decomposition.py",
+      "sha256": "45b4c726d1bf1b906b9e1446dfc5f9346e0e60cb170d3dba4776b61490ddb000"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/analyze_commit_wait_pairs_r1.py",
+      "sha256": "c8b9e47ac85ee7e6efa6177de640ab4ad7b0927ae1a928d90f6a631630b66d7d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/analyze_commit_wait_new_r1.py",
+      "sha256": "eb0d0e92e2b7ebbb791ba191061b35bdb4d7ead0d14e2671961a3c9c18ddb907"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prepare_commit_wait_pairs_r1.py",
+      "sha256": "07193666ed0d29501f58f9db2ae28de18fe240174470c0ab4783b74eda37c73d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/prepare_commit_wait_pairs_r2.py",
+      "sha256": "a6d97f901a4bd1f8197c139b508f1000f3f89348342072efe61d4b112f995c40"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/build_run_commit_wait_pairs_r1.py",
+      "sha256": "3bb51d3b7dda079c942ab4eebf69b7b9088d6c88a24ab279d38d10c8dc8e4d02"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/run_commit_wait_pairs_r1.py",
+      "sha256": "24a940cee4cb4dcfe03fc0307cb9ff3b24ce6837156826faf8c8624c20c70485"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/run_commit_wait_pairs_r2.py",
+      "sha256": "b2db578f89a0f95c3460a36b8482ada12efbd74ae4af750b79ebc3d364f09703"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/verify_group_wait_restoration.py",
+      "sha256": "ba6045413ad7b8f0c02c065e503d3de8327fa353dab960b42c5e7bc1a4521d38"
+    }
+  ],
+  "failed_cross_timer_alignment_preserved": true,
+  "wait_only_clock_correlation": true,
+  "driver_tests": {
+    "pre_run": 5,
+    "timer_fix": 7,
+    "final_analysis": 8,
+    "exit": 0
+  }
+}
