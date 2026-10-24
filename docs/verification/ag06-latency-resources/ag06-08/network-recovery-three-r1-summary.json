@@ -1,0 +1,221 @@
+{
+  "application_invocations": 7,
+  "automatic_full_matrix_retry": false,
+  "billed_amount": "unknown",
+  "checked_at": "2026-10-24T14:43:52",
+  "command_exit_code": 0,
+  "completion_checks": [
+    {
+      "failures": [],
+      "runs_checked": 1,
+      "scopes_checked": 1,
+      "status": "passed",
+      "turns_checked": 1
+    },
+    {
+      "failures": [],
+      "runs_checked": 2,
+      "scopes_checked": 2,
+      "status": "passed",
+      "turns_checked": 3
+    },
+    {
+      "failures": [],
+      "runs_checked": 3,
+      "scopes_checked": 3,
+      "status": "passed",
+      "turns_checked": 4
+    }
+  ],
+  "criteria_changed": false,
+  "driver_script_sha256": "c6b6db642812ad2d9503f8a457b2d001af9d17640b78507f237cb051a64e0d12",
+  "formal_online_status": "failed",
+  "formal_performance": false,
+  "formal_sample_credit": 0,
+  "freeze_sha256": "5768aac71886e4604b77224f65cb65e02f0fe2b35188a71a4596331742da4529",
+  "local_gate_status": "failed",
+  "merge_authorized": false,
+  "previous_observed_invocations_after_recharge": 442,
+  "raw_sha256": "6ff004c1ddd271f41dfa7e7229fc762a278a6c4af2c3d0d76c5e1995be45bb97",
+  "sample_errors": 0,
+  "samples": 3,
+  "samples_detail": [
+    {
+      "authority_verified": true,
+      "first_content_ms": 12921.14,
+      "journey": "write_preparation",
+      "journey_verification": "passed",
+      "scenario_id": "AG05-DEV-ORD-COR-02",
+      "terminal_ms": 15092.425,
+      "tools": 2,
+      "unexpected_side_effects": 0,
+      "verification": "passed"
+    },
+    {
+      "authority_verified": true,
+      "first_content_ms": 1820.084,
+      "journey": "write_confirmation",
+      "journey_verification": "passed",
+      "scenario_id": "AG05-DEV-ORD-FIX-04",
+      "terminal_ms": 4301.916,
+      "tools": 1,
+      "unexpected_side_effects": 0,
+      "verification": "passed"
+    },
+    {
+      "authority_verified": true,
+      "first_content_ms": 18584.215,
+      "journey": "composite",
+      "journey_verification": "passed",
+      "scenario_id": "AG05-DEV-MIX-DIR-01",
+      "terminal_ms": 26001.849,
+      "tools": 2,
+      "unexpected_side_effects": 0,
+      "verification": "passed"
+    }
+  ],
+  "scope_sha256": "e50ad95dbcbe45139c0abd5bd9766b059ebe5a77c48f7a184f6cc36ac980ccf4",
+  "sdk_network_attempts": "unknown",
+  "source_variants_sha256": "3652bc2248a2ff0d68c01592dcd0e465c150ab5f9226eaf868d271771d673cb6",
+  "sources": {
+    "candidate": {
+      "agent": "b5db610f0f2d95c6102a392f71e2983d16525de7",
+      "phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+    },
+    "control": {
+      "agent": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+      "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+    }
+  },
+  "status": "passed",
+  "telemetry": {
+    "files": [
+      {
+        "name": "result-candidate-trace-17948.jsonl",
+        "sha256": "91ff41b7b867187afbebe4f2bde140c30379ea47346bbfc85912f9cee55a6ad1"
+      },
+      {
+        "name": "spring-1-stdout-private.log",
+        "sha256": "10b16ad4e5918c67c4aa6b7320d642ae549ce0f5ffdca18c02e2c2ecfe533d19"
+      }
+    ],
+    "invalid_records": 0,
+    "model_invocations": 7,
+    "model_wire_attempts": "unknown，SDK内部重试不冒充单次网络请求",
+    "records": 337,
+    "scope": "整个命令的服务调用，包含旅程前置和预热；原正式样本分类下界另保留",
+    "stage_metrics": {
+      "authority.http": {
+        "count": 131,
+        "maximum_ms": 98.6439,
+        "p50_ms": 12.893,
+        "p95_ms": 42.8665
+      },
+      "input.total": {
+        "count": 4,
+        "maximum_ms": 8898.519,
+        "p50_ms": 4192.4587,
+        "p95_ms": 8898.519
+      },
+      "model.decision": {
+        "count": 3,
+        "maximum_ms": 1024.733,
+        "p50_ms": 409.2311,
+        "p95_ms": 1024.733
+      },
+      "model.fallback": {
+        "count": 3,
+        "maximum_ms": 5962.1867,
+        "p50_ms": 3763.4152,
+        "p95_ms": 5962.1867
+      },
+      "model.plan": {
+        "count": 1,
+        "maximum_ms": 9783.9165,
+        "p50_ms": 9783.9165,
+        "p95_ms": 9783.9165
+      },
+      "read.queue": {
+        "count": 4,
+        "maximum_ms": 0.0458,
+        "p50_ms": 0.025,
+        "p95_ms": 0.0458
+      },
+      "route.local": {
+        "count": 3,
+        "maximum_ms": 6.7852,
+        "p50_ms": 0.0551,
+        "p95_ms": 6.7852
+      },
+      "run.total": {
+        "count": 4,
+        "maximum_ms": 13399.6006,
+        "p50_ms": 2097.3035,
+        "p95_ms": 13399.6006
+      },
+      "snapshot.copy": {
+        "count": 28,
+        "maximum_ms": 0.4108,
+        "p50_ms": 0.1315,
+        "p95_ms": 0.3044
+      },
+      "snapshot.db": {
+        "count": 52,
+        "maximum_ms": 78.6792,
+        "p50_ms": 8.8346,
+        "p95_ms": 40.1306
+      },
+      "snapshot.project": {
+        "count": 36,
+        "maximum_ms": 0.4639,
+        "p50_ms": 0.2032,
+        "p95_ms": 0.3066
+      },
+      "spring.agent_run": {
+        "count": 4,
+        "maximum_ms": 13806.561799,
+        "p50_ms": 2390.696,
+        "p95_ms": 13806.561799
+      },
+      "spring.complete": {
+        "count": 4,
+        "maximum_ms": 74.238401,
+        "p50_ms": 60.667199,
+        "p95_ms": 74.238401
+      },
+      "spring.history": {
+        "count": 4,
+        "maximum_ms": 58.405501,
+        "p50_ms": 27.6957,
+        "p95_ms": 58.405501
+      },
+      "spring.task_interpret": {
+        "count": 4,
+        "maximum_ms": 8909.9228,
+        "p50_ms": 4197.797501,
+        "p95_ms": 8909.9228
+      },
+      "spring.task_source": {
+        "count": 4,
+        "maximum_ms": 252.349101,
+        "p50_ms": 51.1651,
+        "p95_ms": 252.349101
+      },
+      "stream.enqueue": {
+        "count": 41,
+        "maximum_ms": 1.1334,
+        "p50_ms": 0.4581,
+        "p95_ms": 0.7277
+      },
+      "tool.http": {
+        "count": 7,
+        "maximum_ms": 138.2957,
+        "p50_ms": 114.3154,
+        "p95_ms": 138.2957
+      }
+    },
+    "usage_observed_calls": 1
+  },
+  "total_observed_invocations_after_recharge": 449,
+  "user_confirmation_sha256": "c2128a6160a96574db817281b05c54fbcb5f750e709c1edea6690c73155f0e88"
+}

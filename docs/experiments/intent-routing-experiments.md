@@ -2753,3 +2753,13 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 
 
 M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项和隔离/编译证据保持，所有原必需性能继续受阻，新增模型0。
+
+
+### AG06-M24：用户确认切网后的最小真实恢复核查（2026-10-24）
+
+- 目的：在用户确认失败时段发生网络切换后，用最少受影响链路核实当前生成与业务是否恢复，避免直接无依据重跑整轮。
+- 控制变量：Agent b5db610（费用保护源码9ba6852）、Phone e65a7b8，原r3规格/模型/配置/金标/业务驱动与同源观测保持；新冻结5768aac7，C1、每类一次、失败停止、无业务重试。用户原文、范围和完整输入摘要在忽略证据network-recovery-three-r1/。
+- 数据规模：write_preparation、write_confirmation、composite三旅程各一次，合计3条；不计216/648正式性能分母。
+- 实际命令：本任务run_python.py调用ag06-08/verify_network_recovery_three_r1.py，退出0；随后audit_network_recovery_three_r1.py只读核对退出0（两脚本均位于.runtime/acceptance/ag06-latency-resources/）。
+- 结果：3/3、错误0；工具、权威业务、副作用、完成回执、规范归档与阶段摘要通过。新增应用模型7，充值后累计观测449；SDK网络尝试、失败计费与账单金额unknown。核查后自有服务关闭。
+- 结论及影响：本轮三条功能已恢复；切网与原双模型连接异常同段，但不证明旧六条失败唯一原因或任何P95达标。旧第三轮failed、局部failed及40/49保留；按已批准CB-04，以新事实和有效费用保护为依据准备一次完整新18格，确定阻塞即停，不自动补跑。公开安全证据见docs/verification/ag06-latency-resources/ag06-08/network-recovery-three-r1-summary.json。
