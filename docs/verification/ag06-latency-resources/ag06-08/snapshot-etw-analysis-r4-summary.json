@@ -1,0 +1,251 @@
+{
+  "status": "analyzed_zero_loss_diagnostic_only",
+  "model_calls": 0,
+  "formal_credit": 0,
+  "outer_process_window_us": [
+    401430.3684234619,
+    4194423.198699951
+  ],
+  "outer_process_window_ms": 3792.9928302764893,
+  "window_boundary": "子进程启动到返回，包括导入/准备/清理；探针没有逐请求绝对时间，不能作每条COMMIT与宿主I/O的一一归因",
+  "samples": 100,
+  "warmup": 10,
+  "snapshot_p95_ms": 44.107,
+  "stages_p95_ms": {
+    "freeze_copy": 0.0942,
+    "sql_INSERT": 5.9814,
+    "db_commit": 29.8163,
+    "db_save_total": 37.0323,
+    "asyncio_save_total": 40.7549,
+    "sql_SELECT": 4.2919,
+    "readback_total": 6.0081,
+    "operation_total": 44.0999
+  },
+  "disk_events": 8115,
+  "groups": [
+    {
+      "category": "docker_vhd",
+      "type": "DiskRead",
+      "count": 17,
+      "bytes": 278528,
+      "io_p50_ms": 0.21,
+      "io_p95_ms": 1.882,
+      "io_max_ms": 1.882,
+      "sum_io_ms": 8.576,
+      "sum_service_ms": 2.861,
+      "overlap_union_ms": 8.572,
+      "max_queue": 2
+    },
+    {
+      "category": "docker_vhd",
+      "type": "DiskWrite",
+      "count": 560,
+      "bytes": 4378624,
+      "io_p50_ms": 0.037,
+      "io_p95_ms": 0.088,
+      "io_max_ms": 4.436,
+      "sum_io_ms": 50.778,
+      "sum_service_ms": 35.717,
+      "overlap_union_ms": 50.245,
+      "max_queue": 5
+    },
+    {
+      "category": "other_files",
+      "type": "DiskRead",
+      "count": 4142,
+      "bytes": 37358080,
+      "io_p50_ms": 0.12,
+      "io_p95_ms": 0.232,
+      "io_max_ms": 8.822,
+      "sum_io_ms": 602.405,
+      "sum_service_ms": 464.927,
+      "overlap_union_ms": 488.032,
+      "max_queue": 7
+    },
+    {
+      "category": "other_files",
+      "type": "DiskWrite",
+      "count": 555,
+      "bytes": 11235328,
+      "io_p50_ms": 0.034,
+      "io_p95_ms": 0.138,
+      "io_max_ms": 13.993,
+      "sum_io_ms": 67.36,
+      "sum_service_ms": 32.321,
+      "overlap_union_ms": 49.747,
+      "max_queue": 6
+    },
+    {
+      "category": "pagefile",
+      "type": "DiskRead",
+      "count": 2799,
+      "bytes": 143630336,
+      "io_p50_ms": 0.188,
+      "io_p95_ms": 1.699,
+      "io_max_ms": 46.113,
+      "sum_io_ms": 1042.95,
+      "sum_service_ms": 459.927,
+      "overlap_union_ms": 801.1051986999512,
+      "max_queue": 5
+    },
+    {
+      "category": "pagefile",
+      "type": "DiskWrite",
+      "count": 33,
+      "bytes": 14647296,
+      "io_p50_ms": 1.864,
+      "io_p95_ms": 5.048,
+      "io_max_ms": 5.049,
+      "sum_io_ms": 74.661,
+      "sum_service_ms": 12.221,
+      "overlap_union_ms": 18.381,
+      "max_queue": 9
+    },
+    {
+      "category": "trace_self",
+      "type": "DiskRead",
+      "count": 2,
+      "bytes": 4608,
+      "io_p50_ms": 0.117,
+      "io_p95_ms": 1.383,
+      "io_max_ms": 1.383,
+      "sum_io_ms": 1.5,
+      "sum_service_ms": 0.195,
+      "overlap_union_ms": 1.5,
+      "max_queue": 1
+    },
+    {
+      "category": "trace_self",
+      "type": "DiskWrite",
+      "count": 7,
+      "bytes": 823808,
+      "io_p50_ms": 0.045,
+      "io_p95_ms": 0.078,
+      "io_max_ms": 0.078,
+      "sum_io_ms": 0.353,
+      "sum_service_ms": 0.34,
+      "overlap_union_ms": 0.353,
+      "max_queue": 1
+    }
+  ],
+  "flush_summary": {
+    "count": 374,
+    "p50_ms": 2.109,
+    "p95_ms": 2.377,
+    "max_ms": 8.327,
+    "sum_io_ms": 813.001,
+    "union_ms": 809.366,
+    "path_boundary": "磁盘刷新事件无文件名，不能直接归属于Docker或某次MySQL提交"
+  },
+  "trace_sha256": "4a12373ae1ccb208b92da58bc086c0284aa2c8c01a397a151a003839e0edcbbc",
+  "detail_sha256": "7862584ae8f91008d6da902525c2224038204af5cbd4fc2c63f316d351a245ad",
+  "loss_events": 0,
+  "loss_buffers": 0,
+  "required_snapshot_threshold_percent": 10,
+  "product_fix_proven": false,
+  "agent_head": "6d5751a",
+  "phone_head": "e65a7b8",
+  "pagefile_vmmem_wsl_read_bytes": 120832000,
+  "pagefile_vmmem_wsl_read_events": 2334,
+  "loop_lifecycle_diagnostic": [
+    {
+      "index": 1,
+      "variant": "fresh_loop",
+      "operation_p95_ms": 63.8053,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0603,
+        "sql_INSERT": 9.3576,
+        "db_commit": 50.176,
+        "db_save_total": 55.1101,
+        "asyncio_save_total": 58.2504,
+        "sql_SELECT": 8.3951,
+        "readback_total": 10.298,
+        "operation_total": 63.7971
+      },
+      "exit_code": 0
+    },
+    {
+      "index": 2,
+      "variant": "persistent_loop",
+      "operation_p95_ms": 50.6089,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0937,
+        "sql_INSERT": 3.6653,
+        "db_commit": 41.1324,
+        "db_save_total": 45.4684,
+        "asyncio_save_total": 47.3464,
+        "sql_SELECT": 5.556,
+        "readback_total": 6.9985,
+        "operation_total": 50.604
+      },
+      "exit_code": 0
+    },
+    {
+      "index": 3,
+      "variant": "persistent_loop",
+      "operation_p95_ms": 72.3195,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0669,
+        "sql_INSERT": 8.9124,
+        "db_commit": 66.3878,
+        "db_save_total": 68.6761,
+        "asyncio_save_total": 70.2136,
+        "sql_SELECT": 5.2814,
+        "readback_total": 6.6399,
+        "operation_total": 72.3147
+      },
+      "exit_code": 0
+    },
+    {
+      "index": 4,
+      "variant": "fresh_loop",
+      "operation_p95_ms": 42.4529,
+      "stage_p95_ms": {
+        "freeze_copy": 0.0569,
+        "sql_INSERT": 8.1501,
+        "db_commit": 30.1816,
+        "db_save_total": 36.1451,
+        "asyncio_save_total": 39.1398,
+        "sql_SELECT": 2.6864,
+        "readback_total": 4.14,
+        "operation_total": 42.4477
+      },
+      "exit_code": 0
+    }
+  ],
+  "owned_idle_database_diagnostic": [
+    {
+      "index": 1,
+      "owned_container": "running",
+      "operation_p95_ms": 38.8228,
+      "commit_p95_ms": 29.1575,
+      "exit_code": 0
+    },
+    {
+      "index": 2,
+      "owned_container": "stopped",
+      "operation_p95_ms": 41.1569,
+      "commit_p95_ms": 33.6094,
+      "exit_code": 0
+    },
+    {
+      "index": 3,
+      "owned_container": "stopped",
+      "operation_p95_ms": 42.3873,
+      "commit_p95_ms": 30.7243,
+      "exit_code": 0
+    },
+    {
+      "index": 4,
+      "owned_container": "running",
+      "operation_p95_ms": 59.5439,
+      "commit_p95_ms": 50.9387,
+      "exit_code": 0
+    }
+  ],
+  "decision": "两组对照均无稳定改善；未采用事件循环或容器资源改变作为性能修复",
+  "actual_save_readback_operations_this_round": 990,
+  "owned_database_restored_and_sql_checked": true,
+  "frozen_full_files_verified": 7,
+  "next_step": "仅在用户可安排的短暂低干扰窗口继续固定零模型对照；不设空闲内存数值门槛，不自行暂停其他任务或全局WSL/Docker"
+}
