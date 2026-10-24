@@ -1,0 +1,238 @@
+{
+  "status": "component_evidence_preparation_only",
+  "r1_correction": "阶段收尾提交不能直接当作更早JUnit的精确执行树；尤其05消费者14项早于新增3项，r2明确参考身份而不签复用",
+  "head": "6dcb32fab0f8a339146931b572d7ef1df1fe88aa",
+  "rows": [
+    {
+      "label": "resource02",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-02/resource-green-r4.xml",
+      "sha256": "597dea28d8d40444572c21016ec40e1f3e90cf46c36fd8c0da35c10b5f0329b3",
+      "reference_commit": "d7145f0010b28994503ab7f313f4bf2447c1fab2",
+      "reference_kind": "stage_closure_not_exact_execution",
+      "exact_execution_identity_verified": false,
+      "total_unique_cases": 100,
+      "checks": [
+        {
+          "test_path": "tests/test_ag06_resource_lifecycle.py",
+          "historical_cases": 24,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 95,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_control.py",
+            "conversation/task_store.py",
+            "dag/executor.py",
+            "service/app.py",
+            "service/checkpoints.py",
+            "service/dag_runtime.py",
+            "service/engine.py",
+            "service/providers.py",
+            "service/readonly_scheduler.py",
+            "service/recommendation.py",
+            "service/runtime_resources.py",
+            "service/state.py",
+            "service/streaming.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        }
+      ]
+    },
+    {
+      "label": "readonly04",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-04/readonly-green-r5.xml",
+      "sha256": "6c31a892d2502a77a230e4650c1254b1f38449385fcb4cd021488538303265dc",
+      "reference_commit": "b941e7b2790a9e6a7dfc6267589647071e601880",
+      "reference_kind": "stage_closure_not_exact_execution",
+      "exact_execution_identity_verified": false,
+      "total_unique_cases": 131,
+      "checks": [
+        {
+          "test_path": "tests/test_ag06_readonly_scheduler.py",
+          "historical_cases": 17,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 97,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/runtime_resources.py",
+            "service/streaming.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        },
+        {
+          "test_path": "tests/test_ag06_recommendation_reads.py",
+          "historical_cases": 6,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 97,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/runtime_resources.py",
+            "service/streaming.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        }
+      ]
+    },
+    {
+      "label": "components05",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-05/consumers-r1.xml",
+      "sha256": "456c13a01da4ee304435d06edc6b84277a942bb31b3fb8668a10ccce6195f9f3",
+      "reference_commit": "8e5068bce3ca67e8878032b65ccfe6482e7f64c6",
+      "reference_kind": "stage_closure_not_exact_execution",
+      "exact_execution_identity_verified": false,
+      "total_unique_cases": 153,
+      "checks": [
+        {
+          "test_path": "tests/test_ag06_resource_lifecycle.py",
+          "historical_cases": 24,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 95,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        },
+        {
+          "test_path": "tests/test_ag06_readonly_scheduler.py",
+          "historical_cases": 17,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 97,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        },
+        {
+          "test_path": "tests/test_ag06_recommendation_reads.py",
+          "historical_cases": 6,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 97,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        },
+        {
+          "test_path": "tests/test_ag06_stream_backpressure.py",
+          "historical_cases": 14,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 98,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py",
+            "service/app.py",
+            "service/recommendation.py",
+            "service/task_inputs.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        },
+        {
+          "test_path": "tests/test_goal_recovery.py",
+          "historical_cases": 6,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 44,
+          "changed_local_imports_since_stage_close": [],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "static_inputs_only_environment_pending"
+        },
+        {
+          "test_path": "tests/test_goal_receipts.py",
+          "historical_cases": 15,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 47,
+          "changed_local_imports_since_stage_close": [],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "static_inputs_only_environment_pending"
+        }
+      ]
+    },
+    {
+      "label": "stream06",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-06/stream-connection-consumers-green.xml",
+      "sha256": "649908258b54805b645df55842e296fc099ce71f3f7ea9e9242ffa3cb41a87af",
+      "reference_commit": "8441abe3347d81e7be1ece507da96e901d4f2c3e",
+      "reference_kind": "stage_closure_not_exact_execution",
+      "exact_execution_identity_verified": false,
+      "total_unique_cases": 44,
+      "checks": [
+        {
+          "test_path": "tests/test_ag06_stream_backpressure.py",
+          "historical_cases": 17,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 98,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        }
+      ]
+    },
+    {
+      "label": "stream_http2",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-06/stream-connection-http2-green.xml",
+      "sha256": "307d80f5ae4a2bf772d6ac7976270cda7ea6d19756ece5980f9a1e08efa3e3c9",
+      "reference_commit": "8441abe3347d81e7be1ece507da96e901d4f2c3e",
+      "reference_kind": "stage_closure_not_exact_execution",
+      "exact_execution_identity_verified": false,
+      "total_unique_cases": 3,
+      "checks": [
+        {
+          "test_path": "tests/test_ag06_stream_connection.py",
+          "historical_cases": 3,
+          "test_blob_same_at_stage_close": true,
+          "local_import_files": 95,
+          "changed_local_imports_since_stage_close": [
+            "conversation/task_store.py"
+          ],
+          "unresolved_dynamic_imports": [],
+          "reuse_status": "dependency_review_required"
+        }
+      ]
+    }
+  ],
+  "method": "AST读取本地Import/ImportFrom与字面量import_module；不执行导入、不覆盖动态配置或第三方依赖/环境",
+  "formal_credit": 0,
+  "model_calls": 0,
+  "new_snapshots": 0,
+  "new_test_executions": 0,
+  "ag06_steps": "40/49",
+  "analysis_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/audit_component_evidence.py",
+      "sha256": "e3073ff04e1e707314c0f95268ef90529ccd6be6aec89ea2a591252a2cb6c903"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/audit_component_evidence_r2.py",
+      "sha256": "f4dd61aa468540d823b0c392b0855275394fca52bda0108c8b3c4aef5e223275"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/component-evidence-audit-r1/summary.json",
+      "sha256": "cd1f5d7c18ea4afa2e11d3ebad28ce34cc592837586ac998d1eb9523d10ca97d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/component-evidence-audit-r2/summary.json",
+      "sha256": "7ab9c8644fa604a8b9c7f214840ef5738fbb1a70c2ce5ca9a8f37d1c6df82b1d"
+    }
+  ]
+}
