@@ -2985,3 +2985,6 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 结果：源码支持redo后台刷新/用户等待路径；Linux os_event直接pthread条件等待，原采集仅五业务线程而未覆盖后台线程。当前log_writer_threads=1、持久化1/1/1/ON/fsync/0；线程查询名称缺_thread后缀返回空，该项未核，不能称线程不存在。旧窗口具体分支、LSN因果和慢段分解仍未证实。
 
 影响：下一次真实采样前须先建立正确后台线程及等待观测能力，不追加同类采样、不改产品；原40/49/10%与正式失败保持。此为源码/能力诊断，不是在线性能复验。报告docs/verification/ag06-latency-resources/ag06-08/flush-source-audit-r1.md及摘要列安全证据与源码SHA。
+
+
+M50补充E8SF-02：另预登记一次正确名称SELECT，四后台线程及OS_ID完整，INSTRUMENTED/HISTORY均YES；read_thread_capability.py退出0，新增快照/模型0。原错误过滤保留，只补当前能力，不证明历史因果或内核探针就绪，不继续重复轮询。

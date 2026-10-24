@@ -58,7 +58,7 @@
     "model_calls": 0,
     "historical_attribution": false
   },
-  "status": "source_boundary_identified_thread_mapping_pending",
+  "status": "source_boundary_and_current_background_thread_identity_verified_causality_pending",
   "snapshot_calls": 0,
   "model_calls": 0,
   "formal_credit": 0,
@@ -79,6 +79,66 @@
     {
       "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/same-commit-r4/2-candidate-capture.json",
       "sha256": "fd95b80ea3a3941b64ab5169ef136775650fdac68d2c7cb1c2d49e6e587c355a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/read_thread_capability.py",
+      "sha256": "1b481a2879e4a493df7836d05058e792a46be2b98b397c957da4899ae2e70c99"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/thread-capability.json",
+      "sha256": "5ca8f1c28aee6d1b547f1b5324fc3dd959d0186de017c4e3a7f02df90814a16b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/thread-capability-started.json",
+      "sha256": "1929c045447d2cf5ebd2e1a407ac26ea020df205dde06885eea6b5b44018cfe2"
     }
-  ]
+  ],
+  "thread_capability": {
+    "epoch": 1792873276.7832205,
+    "sql": "SELECT NAME, TYPE, THREAD_ID, THREAD_OS_ID, INSTRUMENTED, HISTORY FROM performance_schema.threads WHERE NAME IN (%s,%s,%s,%s) ORDER BY NAME",
+    "names": [
+      "thread/innodb/log_writer_thread",
+      "thread/innodb/log_flusher_thread",
+      "thread/innodb/log_flush_notifier_thread",
+      "thread/innodb/log_write_notifier_thread"
+    ],
+    "rows": [
+      {
+        "NAME": "thread/innodb/log_flush_notifier_thread",
+        "TYPE": "BACKGROUND",
+        "THREAD_ID": 16,
+        "THREAD_OS_ID": 96,
+        "INSTRUMENTED": "YES",
+        "HISTORY": "YES"
+      },
+      {
+        "NAME": "thread/innodb/log_flusher_thread",
+        "TYPE": "BACKGROUND",
+        "THREAD_ID": 17,
+        "THREAD_OS_ID": 97,
+        "INSTRUMENTED": "YES",
+        "HISTORY": "YES"
+      },
+      {
+        "NAME": "thread/innodb/log_write_notifier_thread",
+        "TYPE": "BACKGROUND",
+        "THREAD_ID": 18,
+        "THREAD_OS_ID": 98,
+        "INSTRUMENTED": "YES",
+        "HISTORY": "YES"
+      },
+      {
+        "NAME": "thread/innodb/log_writer_thread",
+        "TYPE": "BACKGROUND",
+        "THREAD_ID": 19,
+        "THREAD_OS_ID": 99,
+        "INSTRUMENTED": "YES",
+        "HISTORY": "YES"
+      }
+    ],
+    "query_count": 1,
+    "snapshot_calls": 0,
+    "model_calls": 0,
+    "historical_attribution": false
+  }
 }
