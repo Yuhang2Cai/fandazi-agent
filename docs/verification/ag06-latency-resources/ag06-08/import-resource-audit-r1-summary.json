@@ -1,0 +1,288 @@
+{
+  "status": "import_only_observed_no_product_fix",
+  "head": "034f3d602db09cf049fc04066bab478d257fc729",
+  "plan": {
+    "question": "快照工作器导入是否有候选特有或双方共有的重型模型依赖内存开销",
+    "order": [
+      "control",
+      "candidate"
+    ],
+    "process_limit": 2,
+    "timeout_each_seconds": 30,
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "database_engines": 0,
+    "repeat_allowed": false,
+    "probe_sha256": "5235d02d4e1cc6a21ad1e8d2a43452a4ff3e4e55de4f560ce3ae898660ecf809",
+    "driver_sha256": "e64ee1c0a6194a67fac55532009b3086c0ea7937ffe5750b8a20b35a5bd0fa09",
+    "sources": {
+      "candidate": {
+        "agent_root": "C:\\ag06-build\\performance\\18e175edd1e8f420\\candidate-agent",
+        "phone_root": "C:\\ag06-build\\performance\\18e175edd1e8f420\\candidate-phone"
+      },
+      "control": {
+        "agent_root": "C:\\ag06-build\\performance\\18e175edd1e8f420\\control-agent",
+        "phone_root": "C:\\ag06-build\\performance\\18e175edd1e8f420\\control-phone"
+      }
+    },
+    "source_commits": {
+      "candidate": {
+        "agent": "ae032eaf010edf74889a52682dac0f9d90de9f49",
+        "phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+      },
+      "control": {
+        "agent": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+        "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+      }
+    },
+    "limits": "固定顺序受OS文件缓存影响；只比较导入组成/内存，不声称启动相对性能或整个宿主根因"
+  },
+  "execution": {
+    "status": "completed",
+    "processes": [
+      {
+        "variant": "control",
+        "exit_code": 0
+      },
+      {
+        "variant": "candidate",
+        "exit_code": 0
+      }
+    ],
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "source_files_verified": 871
+  },
+  "control": {
+    "status": "import_only_completed",
+    "samples": [
+      {
+        "stage": "baseline",
+        "elapsed_ms": 0.0239,
+        "rss_bytes": 22560768,
+        "private_bytes": 11718656,
+        "peak_rss_bytes": 22560768,
+        "cpu_user_seconds": 0.046875,
+        "cpu_system_seconds": 0.015625,
+        "module_count": 109,
+        "threads": 4,
+        "handles": 134
+      },
+      {
+        "stage": "pymysql",
+        "elapsed_ms": 150.6827,
+        "rss_bytes": 29945856,
+        "private_bytes": 17272832,
+        "peak_rss_bytes": 29945856,
+        "cpu_user_seconds": 0.0625,
+        "cpu_system_seconds": 0.0625,
+        "module_count": 196,
+        "threads": 4,
+        "handles": 135
+      },
+      {
+        "stage": "sqlalchemy",
+        "elapsed_ms": 469.3615,
+        "rss_bytes": 49807360,
+        "private_bytes": 33153024,
+        "peak_rss_bytes": 49807360,
+        "cpu_user_seconds": 0.140625,
+        "cpu_system_seconds": 0.234375,
+        "module_count": 350,
+        "threads": 7,
+        "handles": 174
+      },
+      {
+        "stage": "service.engine",
+        "elapsed_ms": 1158.5872,
+        "rss_bytes": 76423168,
+        "private_bytes": 57958400,
+        "peak_rss_bytes": 76423168,
+        "cpu_user_seconds": 0.515625,
+        "cpu_system_seconds": 0.515625,
+        "module_count": 598,
+        "threads": 7,
+        "handles": 175
+      },
+      {
+        "stage": "service.state",
+        "elapsed_ms": 2.5213,
+        "rss_bytes": 76427264,
+        "private_bytes": 57958400,
+        "peak_rss_bytes": 77545472,
+        "cpu_user_seconds": 0.53125,
+        "cpu_system_seconds": 0.515625,
+        "module_count": 599,
+        "threads": 7,
+        "handles": 175
+      },
+      {
+        "stage": "local_driver",
+        "elapsed_ms": 10.398,
+        "rss_bytes": 76562432,
+        "private_bytes": 57991168,
+        "peak_rss_bytes": 77553664,
+        "cpu_user_seconds": 0.546875,
+        "cpu_system_seconds": 0.515625,
+        "module_count": 602,
+        "threads": 7,
+        "handles": 175
+      }
+    ],
+    "source": "C:\\ag06-build\\performance\\18e175edd1e8f420\\control-agent",
+    "origins": {
+      "service.engine": {
+        "path": "C:\\ag06-build\\performance\\18e175edd1e8f420\\control-agent\\service\\engine.py",
+        "sha256": "d816e957f6a479efe0446f56b69efc74d7da61385c6a0578a38f8333aacec837"
+      },
+      "service.state": {
+        "path": "C:\\ag06-build\\performance\\18e175edd1e8f420\\control-agent\\service\\state.py",
+        "sha256": "a93a8c728639006af026173849d7295a693d51452eef19c2e94cbd933243b732"
+      }
+    },
+    "heavy_modules_present": {
+      "torch": false,
+      "tensorflow": false,
+      "transformers": false,
+      "openai": false,
+      "langchain": false,
+      "langgraph": false
+    },
+    "blocked_external_events": [],
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "database_engines_created": 0,
+    "measurement_limit": "只覆盖导入；不代表工作器连接池/实际业务峰值或宿主因果"
+  },
+  "candidate": {
+    "status": "import_only_completed",
+    "samples": [
+      {
+        "stage": "baseline",
+        "elapsed_ms": 0.023,
+        "rss_bytes": 22601728,
+        "private_bytes": 11780096,
+        "peak_rss_bytes": 22601728,
+        "cpu_user_seconds": 0.046875,
+        "cpu_system_seconds": 0.0625,
+        "module_count": 109,
+        "threads": 4,
+        "handles": 134
+      },
+      {
+        "stage": "pymysql",
+        "elapsed_ms": 118.0755,
+        "rss_bytes": 30150656,
+        "private_bytes": 17580032,
+        "peak_rss_bytes": 30150656,
+        "cpu_user_seconds": 0.078125,
+        "cpu_system_seconds": 0.109375,
+        "module_count": 196,
+        "threads": 4,
+        "handles": 135
+      },
+      {
+        "stage": "sqlalchemy",
+        "elapsed_ms": 392.4232,
+        "rss_bytes": 49885184,
+        "private_bytes": 33288192,
+        "peak_rss_bytes": 49885184,
+        "cpu_user_seconds": 0.25,
+        "cpu_system_seconds": 0.171875,
+        "module_count": 350,
+        "threads": 7,
+        "handles": 174
+      },
+      {
+        "stage": "service.engine",
+        "elapsed_ms": 861.0958,
+        "rss_bytes": 76775424,
+        "private_bytes": 58073088,
+        "peak_rss_bytes": 76775424,
+        "cpu_user_seconds": 0.609375,
+        "cpu_system_seconds": 0.34375,
+        "module_count": 599,
+        "threads": 7,
+        "handles": 175
+      },
+      {
+        "stage": "service.state",
+        "elapsed_ms": 1.6382,
+        "rss_bytes": 76779520,
+        "private_bytes": 58073088,
+        "peak_rss_bytes": 77897728,
+        "cpu_user_seconds": 0.625,
+        "cpu_system_seconds": 0.34375,
+        "module_count": 600,
+        "threads": 7,
+        "handles": 175
+      },
+      {
+        "stage": "local_driver",
+        "elapsed_ms": 4.5108,
+        "rss_bytes": 76845056,
+        "private_bytes": 58089472,
+        "peak_rss_bytes": 77897728,
+        "cpu_user_seconds": 0.625,
+        "cpu_system_seconds": 0.34375,
+        "module_count": 603,
+        "threads": 7,
+        "handles": 175
+      }
+    ],
+    "source": "C:\\ag06-build\\performance\\18e175edd1e8f420\\candidate-agent",
+    "origins": {
+      "service.engine": {
+        "path": "C:\\ag06-build\\performance\\18e175edd1e8f420\\candidate-agent\\service\\engine.py",
+        "sha256": "18b7f4d39203d8b2c35610c8f9553d03e4d9e2d639e792af60290a2a36dc8ca1"
+      },
+      "service.state": {
+        "path": "C:\\ag06-build\\performance\\18e175edd1e8f420\\candidate-agent\\service\\state.py",
+        "sha256": "b9369d9d7237973e693fb6decd233a1e83002729213d03ebb642faeb07d80069"
+      }
+    },
+    "heavy_modules_present": {
+      "torch": false,
+      "tensorflow": false,
+      "transformers": false,
+      "openai": false,
+      "langchain": false,
+      "langgraph": false
+    },
+    "blocked_external_events": [],
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "database_engines_created": 0,
+    "measurement_limit": "只覆盖导入；不代表工作器连接池/实际业务峰值或宿主因果"
+  },
+  "formal_credit": 0,
+  "product_fix": false,
+  "formal_performance_passed": false,
+  "ag06_steps": "40/49",
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/candidate.json",
+      "sha256": "d5549cd79a8665526c928dab36d0f611872b04051bfd5a5e2feca206f2003db3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/candidate.log",
+      "sha256": "afa8ca4c66da95dec32eb68885dd823bdac5a7c2915bb712e39f7d1f4b76f3b2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/control.json",
+      "sha256": "a17f2aaf0cadfd8a36509e83043250c7327551385cb2bb2b8e8bd1eee6d1c806"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/control.log",
+      "sha256": "b33dda4c98cd7341a9df5503f82420ffe37a564f9160ab1cdf1e0a1a6f8c7999"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/plan.json",
+      "sha256": "8ff445c8ff25b5bf23ee6787a186c0fd22c9c5ca534bf26580993720ccd82918"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/import-resource-audit-r1/result.json",
+      "sha256": "4a5435ee23bf614ee2249ebfc9a19334340824601254dac84063d1767ad26ccb"
+    }
+  ]
+}
