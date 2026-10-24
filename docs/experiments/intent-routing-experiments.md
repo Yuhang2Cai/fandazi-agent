@@ -2942,3 +2942,10 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 ### AG06-M45：提交输入与表状态零请求审计（2026-10-25）
 
 目的：承接到达节奏实验，检查两版是否实际写入不同SQL或载荷。起点3c0917e/e65a7b8，原隔离源及7份冻结不变；固定合成ID/时间，在独立进程经真实store及SQLAlchemy2.0.39 MySQL绑定器离线构造110×2，SQL/全部绑定逐条相同。snapshot_bind_audit_worker两次和audit_snapshot_table_readonly退出均0；新增快照0、模型0，模拟事务不计真实提交。13336表只有run_id主键、48行既有数据、诊断前缀残留0；保持1/1/1、双写ON、fsync及组延迟0，ROW/FULL binlog。随机主键/updated_at与物理页状态仍是未控制因素，不认定根因、不豁免原10%。无产品修复，40/49及原失败保持。报告：[输入审计](../verification/ag06-latency-resources/ag06-08/snapshot-input-audit-r1.md)。
+
+
+### AG06-M46：同窗混合源码与同源码校准（2026-10-25）
+
+目的：缩小串行对照的时间窗混淆。起点556ddcc/e65a7b8，固定真实双边隔离源和13336，四块左右control/control、control/candidate、candidate/control、control/control；每块22波×5=110，左右2/3交替、池各3，固定ID/时间/种子，最多440（40预热+400测量），模型0。run_mixed_source_window及八子/恢复核验均0，4项协议测试与编译0，离线分析0。完整真实绑定按编号跨块相同，每块语句同域重叠20/20，连接增量6，无残留/外来客户端。
+
+两次候选−控制逐波COMMIT均值差−0.0758/−0.3181ms，未重复额外延迟；同源码前后COMMIT约20→31ms，尾部完整操作P95约39—42→74—84ms，支持共同窗口因素较大。混合负载相互影响、每版实际2/3并发，不能替代独占C5或排除所有产品因果；不以AA扣减门槛、不把本轮P95套原判定。原两批超10%及40/49保持，持久化1/1/1、双写ON、fsync、组延迟0和全部观测/锁恢复，无产品补丁。报告：[同窗对照](../verification/ag06-latency-resources/ag06-08/snapshot-mixed-source-window-r1.md)。
