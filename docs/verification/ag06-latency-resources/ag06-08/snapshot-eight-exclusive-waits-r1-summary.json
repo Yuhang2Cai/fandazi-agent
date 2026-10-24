@@ -1,0 +1,645 @@
+{
+  "status": "internal_waits_identified_no_product_fix_proven",
+  "head": "0c0ec539f6c910ac73bc8fa23f9e6ab7fe953bc9",
+  "model_calls": 0,
+  "save_readbacks": 661,
+  "warmup": 60,
+  "measured": 600,
+  "observability_smoke": 1,
+  "same_commit_evidence": 221,
+  "same_commit_measured": 200,
+  "same_commit_warmup": 20,
+  "formal_credit": 0,
+  "rows": [
+    {
+      "label": "smoke",
+      "exit_code": 0,
+      "save_readbacks": 1,
+      "same_commit_samples": 1,
+      "new_connections": 1,
+      "exclusive_connections_verified": true,
+      "client_commit_p95_ms": 25.4472,
+      "server_commit_p95_ms": 24.689248,
+      "server_client_fraction_p50": 0.970214719104656,
+      "raw_sha256": "8f320b2d0601185692f7c32990dc9dfbcf027c0aa7881751ab27fba23f4ea84a",
+      "snapshot8_p95_ms": 84.4409,
+      "binlog_direct_wait_fraction_p50": 0.2892047625346872,
+      "binlog_direct_wait_events": 17,
+      "untimed_events": 1,
+      "bound_payload": [
+        1828,
+        "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+      ],
+      "wait_categories": [
+        {
+          "event": "wait/io/file/sql/binlog|sync",
+          "count": 1,
+          "sum_ms": 6.443523036,
+          "p95_ms": 6.443523036
+        },
+        {
+          "event": "wait/io/file/sql/binlog|write",
+          "count": 1,
+          "sum_ms": 0.660685194,
+          "p95_ms": 0.660685194
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock",
+          "count": 1,
+          "sum_ms": 0.018034975,
+          "p95_ms": 0.018034975
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue|lock",
+          "count": 2,
+          "sum_ms": 0.017674074999999997,
+          "p95_ms": 0.0176039
+        },
+        {
+          "event": "wait/synch/sxlock/innodb/log_sn_lock|shared_lock",
+          "count": 2,
+          "sum_ms": 0.0008822,
+          "p95_ms": 0.000852125
+        }
+      ],
+      "slowest_commits": [
+        {
+          "client_ms": 25.4472,
+          "server_ms": 24.689248,
+          "waits": [
+            {
+              "event_id": 135,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 6.443523036,
+              "nesting_id": 126,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 131,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "write",
+              "ms": 0.660685194,
+              "nesting_id": 126,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 129,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 0.018034975,
+              "nesting_id": 126,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        }
+      ],
+      "resource_deltas": {
+        "/sys/fs/cgroup/memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "/sys/fs/cgroup/cpu.stat": {
+          "nr_throttled": 0,
+          "throttled_usec": 0
+        },
+        "/proc/vmstat": {
+          "oom_kill": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      }
+    },
+    {
+      "label": "control",
+      "exit_code": 0,
+      "save_readbacks": 330,
+      "same_commit_samples": 100,
+      "new_connections": 5,
+      "exclusive_connections_verified": true,
+      "client_commit_p95_ms": 41.8416,
+      "server_commit_p95_ms": 41.083448,
+      "server_client_fraction_p50": 0.9758970389544794,
+      "raw_sha256": "a946f758c198301faf326dd7def7996d7e29ceec5930d9fbc3ce0591a3c63abd",
+      "snapshot8_p95_ms": 97.5911,
+      "binlog_direct_wait_fraction_p50": 0.7747711998875676,
+      "binlog_direct_wait_events": 1169,
+      "untimed_events": 100,
+      "bound_payload": [
+        1830,
+        "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+      ],
+      "wait_categories": [
+        {
+          "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait",
+          "count": 93,
+          "sum_ms": 1197.191688232,
+          "p95_ms": 21.411995297
+        },
+        {
+          "event": "wait/io/file/sql/binlog|sync",
+          "count": 59,
+          "sum_ms": 571.110690185,
+          "p95_ms": 15.329557924
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock",
+          "count": 59,
+          "sum_ms": 282.281665904,
+          "p95_ms": 17.686932263
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock",
+          "count": 59,
+          "sum_ms": 82.616777276,
+          "p95_ms": 6.233977679
+        },
+        {
+          "event": "wait/io/file/sql/binlog|write",
+          "count": 71,
+          "sum_ms": 4.406238125,
+          "p95_ms": 0.1979737
+        }
+      ],
+      "slowest_commits": [
+        {
+          "client_ms": 47.4194,
+          "server_ms": 46.755672,
+          "waits": [
+            {
+              "event_id": 3750,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 18.303683095,
+              "nesting_id": 3747,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3756,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 10.133174963,
+              "nesting_id": 3747,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3752,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "write",
+              "ms": 0.03807495,
+              "nesting_id": 3747,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 44.7341,
+          "server_ms": 44.030422,
+          "waits": [
+            {
+              "event_id": 2963,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 17.539839849,
+              "nesting_id": 2960,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 2970,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 12.306465039,
+              "nesting_id": 2960,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 2965,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "write",
+              "ms": 0.017894625,
+              "nesting_id": 2960,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 44.0301,
+          "server_ms": 43.393723,
+          "waits": [
+            {
+              "event_id": 3020,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 20.477842138,
+              "nesting_id": 3014,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3019,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 17.949602902,
+              "nesting_id": 3014,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3018,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 4.9332223,
+              "nesting_id": 3014,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 43.0512,
+          "server_ms": 42.226276,
+          "waits": [
+            {
+              "event_id": 3083,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 20.430278325,
+              "nesting_id": 3077,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3082,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 17.947935544,
+              "nesting_id": 3077,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3081,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 3.800402914,
+              "nesting_id": 3077,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 42.0872,
+          "server_ms": 41.601418,
+          "waits": [
+            {
+              "event_id": 3555,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 14.810252498,
+              "nesting_id": 3546,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3549,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 13.151680809,
+              "nesting_id": 3546,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3553,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync",
+              "operation": "lock",
+              "ms": 4.918244148,
+              "nesting_id": 3546,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        }
+      ],
+      "resource_deltas": {
+        "/sys/fs/cgroup/memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "/sys/fs/cgroup/cpu.stat": {
+          "nr_throttled": 0,
+          "throttled_usec": 0
+        },
+        "/proc/vmstat": {
+          "oom_kill": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      }
+    },
+    {
+      "label": "candidate",
+      "exit_code": 0,
+      "save_readbacks": 330,
+      "same_commit_samples": 100,
+      "new_connections": 5,
+      "exclusive_connections_verified": true,
+      "client_commit_p95_ms": 41.1326,
+      "server_commit_p95_ms": 40.469144,
+      "server_client_fraction_p50": 0.978357688692187,
+      "raw_sha256": "1237c7ce5f71e68369e0a06964dc005221e628d53a4dfe2e79da9da60952bc8d",
+      "snapshot8_p95_ms": 57.7419,
+      "binlog_direct_wait_fraction_p50": 0.8001300097158208,
+      "binlog_direct_wait_events": 1163,
+      "untimed_events": 100,
+      "bound_payload": [
+        1830,
+        "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240"
+      ],
+      "wait_categories": [
+        {
+          "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done|wait",
+          "count": 100,
+          "sum_ms": 1169.898929289,
+          "p95_ms": 24.469735785
+        },
+        {
+          "event": "wait/io/file/sql/binlog|sync",
+          "count": 58,
+          "sum_ms": 546.612329817,
+          "p95_ms": 15.724239367
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log|lock",
+          "count": 59,
+          "sum_ms": 264.147585358,
+          "p95_ms": 19.068469493
+        },
+        {
+          "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync|lock",
+          "count": 58,
+          "sum_ms": 127.02633791,
+          "p95_ms": 8.501931825
+        },
+        {
+          "event": "wait/io/file/sql/binlog|write",
+          "count": 70,
+          "sum_ms": 3.006463014,
+          "p95_ms": 0.193881094
+        }
+      ],
+      "slowest_commits": [
+        {
+          "client_ms": 45.7204,
+          "server_ms": 45.171813,
+          "waits": [
+            {
+              "event_id": 3747,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 17.898440916,
+              "nesting_id": 3737,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3740,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 12.611198974,
+              "nesting_id": 3737,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3745,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync",
+              "operation": "lock",
+              "ms": 8.307532639,
+              "nesting_id": 3737,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 45.0579,
+          "server_ms": 44.452655,
+          "waits": [
+            {
+              "event_id": 3823,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 26.380298681,
+              "nesting_id": 3819,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3824,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 17.993722125,
+              "nesting_id": 3819,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3821,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue",
+              "operation": "lock",
+              "ms": 4.01e-05,
+              "nesting_id": 3819,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 44.6588,
+          "server_ms": 43.896069,
+          "waits": [
+            {
+              "event_id": 4424,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 25.939278881,
+              "nesting_id": 4420,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 4425,
+              "event": "wait/synch/cond/sql/MYSQL_BIN_LOG::COND_done",
+              "operation": "wait",
+              "ms": 17.827141512,
+              "nesting_id": 4420,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 4422,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_flush_queue",
+              "operation": "lock",
+              "ms": 4.01e-05,
+              "nesting_id": 4420,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 41.4921,
+          "server_ms": 41.135657,
+          "waits": [
+            {
+              "event_id": 3288,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 10.854254767,
+              "nesting_id": 3285,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3292,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync",
+              "operation": "lock",
+              "ms": 8.673360127,
+              "nesting_id": 3285,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3294,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 8.433386088,
+              "nesting_id": 3285,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        },
+        {
+          "client_ms": 41.3556,
+          "server_ms": 40.516913,
+          "waits": [
+            {
+              "event_id": 3668,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_log",
+              "operation": "lock",
+              "ms": 19.70712495,
+              "nesting_id": 3665,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3675,
+              "event": "wait/io/file/sql/binlog",
+              "operation": "sync",
+              "ms": 8.580743964,
+              "nesting_id": 3665,
+              "nesting_type": "STATEMENT"
+            },
+            {
+              "event_id": 3673,
+              "event": "wait/synch/mutex/sql/MYSQL_BIN_LOG::LOCK_sync",
+              "operation": "lock",
+              "ms": 5.10190696,
+              "nesting_id": 3665,
+              "nesting_type": "STATEMENT"
+            }
+          ]
+        }
+      ],
+      "resource_deltas": {
+        "/sys/fs/cgroup/memory.events": {
+          "low": 0,
+          "high": 0,
+          "max": 0,
+          "oom": 0,
+          "oom_kill": 0
+        },
+        "/sys/fs/cgroup/cpu.stat": {
+          "nr_throttled": 0,
+          "throttled_usec": 0
+        },
+        "/proc/vmstat": {
+          "oom_kill": 0,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      }
+    }
+  ],
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "restoration": {
+    "restored": true,
+    "errors": [],
+    "durability_unchanged": true,
+    "other_clients_after": 0,
+    "model_calls": 0
+  },
+  "preflight": {
+    "model_calls": 0,
+    "snapshot_calls": 0,
+    "servers": {
+      "owned": {
+        "port": 13336,
+        "settings": {
+          "version": "8.0.44",
+          "flush_log": 1,
+          "sync_binlog": 1,
+          "log_bin": 1,
+          "group_delay": 0,
+          "buffer_pool": 134217728,
+          "isolation": "REPEATABLE-READ",
+          "flush_method": "fsync",
+          "ordered_commits": 1
+        },
+        "other_foreground_connections": 0,
+        "schema_sha256": "e0fa84736f46ad92e864f5952fb9fe47165fdb0c24b9ed92e02ce701f3ef721c"
+      },
+      "formal": {
+        "port": 13326,
+        "settings": {
+          "version": "8.0.44",
+          "flush_log": 1,
+          "sync_binlog": 1,
+          "log_bin": 1,
+          "group_delay": 0,
+          "buffer_pool": 134217728,
+          "isolation": "REPEATABLE-READ",
+          "flush_method": "fsync",
+          "ordered_commits": 1
+        },
+        "other_foreground_connections": 0,
+        "schema_sha256": "e0fa84736f46ad92e864f5952fb9fe47165fdb0c24b9ed92e02ce701f3ef721c"
+      }
+    },
+    "owned_container": {
+      "name": "/ag06-goal-mysql-13336",
+      "id": "cb9a4e01b5b0e9470c3aff66edf0071d61922d549dd6125d6b9ccc44a1ab708d",
+      "running": true,
+      "image_id": "sha256:0275a35e79c60caae68fac520602d9f6897feb9b0941a1471196b1a01760e581",
+      "mount_types": [
+        "volume"
+      ],
+      "port_bindings": {
+        "3306/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "13336"
+          }
+        ]
+      }
+    }
+  },
+  "preflight_failures": [
+    {
+      "script": "preflight_eight_waits_r1.py",
+      "exit": 1,
+      "cause": "临时脚本误用agent_runs表名，实际应为agent_service_runs；快照0"
+    },
+    {
+      "script": "preflight_eight_waits_r2.py",
+      "exit": 1,
+      "cause": "将MySQL内部Daemon误计为业务客户端；只读核对类型/命令后修正，快照0"
+    }
+  ],
+  "boundary": "专用13336实例与正式13326关键设置/表结构相同但数据/实例不同；诊断含查询开销。独占只指数据库客户端窗口，不代表独占宿主磁盘或CPU。原LR2失败不改判，快照原10%保持。"
+}
