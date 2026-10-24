@@ -2991,3 +2991,10 @@ M50补充E8SF-02：另预登记一次正确名称SELECT，四后台线程及OS_I
 
 
 M50补充E8SF-03：本专属MySQL运行路径的只读ELF复制及静态解析，模型/业务/快照0；默认身份路径读取空，属主readlink及docker cp退出0，map_probe_offsets.py退出0。发现ha_flush_logs/log_buffer_flush_to_disk/log_write_up_to有效动态符号和唯一可执行段映射；无.symtab/.debug节，内部静态目标未找到动态符号。log_flusher为线程循环入口，不当单次刷盘。仅证明静态前置，不证明运行探针、LSN参数或因果；旧性能结果不改判。详细命令/摘要及局限见同一E8SF报告。
+
+
+## M51：E8SF-04零业务uprobes机制自测（2026-10-25）
+
+目的：确认公开函数入口/返回/参数的内核探针能力，未采集MySQL或快照。固定自有无网络只读容器、私有libc副本、三次usleep(1000/2000/3000)、两探针、15秒内限；全部Docker命令在uprobes-selftest-r1/r2的plan.json。r1文本追加打开控制文件EINVAL，内层1、实际调用0；r2原始描述符写法后内层0，三次调用6/6事件、同PID/参数正确/返回0、零丢失。外层只保存内层结果，不将包装器0当r1通过。
+
+守卫1正5反及写法短写拒绝核查通过；两轮专属定义/实例/容器移除。新模型/业务/快照0，原385许可/380实际及本夜1700不变。当前只证明首整数参数的限定机制，MySQL第二64位LSN、第三参数、并发和因果未验证；原正式10%失败/40/49保持，不自动部署或新增快照。报告docs/verification/ag06-latency-resources/ag06-08/uprobes-selftest-r1.md及摘要。

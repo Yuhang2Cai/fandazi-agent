@@ -1,0 +1,136 @@
+{
+  "start_head": "c18c3c179e974b5dff77ce31a7869cf59593743e",
+  "new_model_calls": 0,
+  "new_snapshot_calls": 0,
+  "formal_credit": 0,
+  "actual_synthetic_calls": 3,
+  "generations": {
+    "r1": {
+      "exit": 1,
+      "model_calls": 0,
+      "snapshot_calls": 0,
+      "synthetic_call_limit": 3,
+      "status": "failed",
+      "registered": [],
+      "validator": {
+        "positive": 1,
+        "negative": 5
+      },
+      "library": {
+        "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+        "offset": 1114288,
+        "private_inode": 2
+      },
+      "kernel_pid": 816172,
+      "error": "OSError:[Errno 22] Invalid argument",
+      "cleanup_errors": [],
+      "instance_removed": true,
+      "definitions_removed": true
+    },
+    "r2": {
+      "exit": 0,
+      "model_calls": 0,
+      "snapshot_calls": 0,
+      "synthetic_call_limit": 3,
+      "status": "synthetic_probe_verified",
+      "registered": [
+        "ag06_enter",
+        "ag06_return"
+      ],
+      "validator": {
+        "positive": 1,
+        "negative": 5
+      },
+      "library": {
+        "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+        "offset": 1114288,
+        "private_inode": 2
+      },
+      "kernel_pid": 816506,
+      "validated_events": 6,
+      "returns": [
+        0,
+        0,
+        0
+      ],
+      "cleanup_errors": [],
+      "instance_removed": true,
+      "definitions_removed": true
+    }
+  },
+  "evidence": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/probe.py",
+      "sha256": "41cdec3fe92b35bc89d7717aafdc4346b350e07677acc2eaed551a91450ccf2b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/plan.json",
+      "sha256": "67096bfa6379ac0fcb0fb571066582cb12d6f17edb5f89519c87aca33809813f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/started.json",
+      "sha256": "f29cc5d1aa803ed765c073c2cfce247106bddb4739cc7f1939d7c017c5d374be"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/result.json",
+      "sha256": "565d39dbeb7b1958894255965d0aa39107308c706922043de8871197fc234658"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/exit.json",
+      "sha256": "699618ce96b718dd382cf5724118020f4ff33610e0900966608081d42ceaea54"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/stdout.log",
+      "sha256": "9a5da7f466081f05f12a8bb21f26f2d447b668532a660da3b57bbc0c14e408a6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/stderr.log",
+      "sha256": "d4b34192c4462a95eae6eb19181c5005a82376c66647a54ba050ecd3e706e9ed"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r1/mapping.txt",
+      "sha256": "bd017ff5fa9d40547c9b208f64adc93825a25bb5bb245120332768b398be91f7"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/probe.py",
+      "sha256": "250725a6f26864ccfe5777f04e197a4b10b31c60c14b5d89cd2813009706ed73"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/plan.json",
+      "sha256": "f61fb7ab6e624c2bac4583919c0c544cadd909f99e5122aed33737369a36f448"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/started.json",
+      "sha256": "7a99c2b838d1748a27b726431850e4e158bf6b012c167035ecbf044c35110561"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/result.json",
+      "sha256": "90eeee3063f57b7e642cb60500f9e196958c5407e07ca531e85f974bd3a9bf50"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/exit.json",
+      "sha256": "bae61867aac967a33de955ccc944cb0ec8051f8a744aa6c2bac6d8c1bc3874a2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/stdout.log",
+      "sha256": "c2f27d9a8f5c2ee118f32c6d5291afccca36587e61273175d1af0ea8a3030713"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/mapping.txt",
+      "sha256": "519a2a469468205573223fc8cdc7bd1e27251a4ec05da392f1d1ccbd30bbd62a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/trace.txt",
+      "sha256": "270d9ff36e5fb2d599a47db615be30ef3e48af46d13aa0df00c7259581bd053c"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/write-guard.json",
+      "sha256": "892958790c37d3d251e96716ca6bd48f120cb13f14439a304a436ebc0b2cd676"
+    }
+  ],
+  "frozen_fulltexts_verified": 20
+}
