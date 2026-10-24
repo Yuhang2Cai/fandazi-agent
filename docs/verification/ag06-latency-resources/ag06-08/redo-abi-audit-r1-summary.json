@@ -350,5 +350,25 @@
         "sha256": "5fda56b4c0a2ab16a28cd9347be17d509de4702bc219113c79c1aef8f689b9ff"
       }
     ]
+  },
+  "target_evidence_plan": {
+    "step": "E8SF-08",
+    "status": "prepare_only",
+    "plan": "docs/superpowers/plans/2026-10-25-ag06-redo-target-evidence-proposal.md",
+    "plan_sha256": "f042506690bcfb259ad834abbc72eb51a1af89e3c1656461ea5e7ad79d39372e",
+    "completed_steps": [
+      "00.1",
+      "00.2"
+    ],
+    "unexecuted_items": 14,
+    "proposed_future_snapshot_cap": 25,
+    "allocated_new_snapshot_budget": 0,
+    "new_model_calls": 0,
+    "new_snapshots": 0,
+    "new_synthetic_calls": 0,
+    "new_database_queries": 0,
+    "probe_deployment": false,
+    "formal_credit": 0,
+    "frozen_fulltexts_verified": 20
   }
 }
