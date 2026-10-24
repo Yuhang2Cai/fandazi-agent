@@ -10,7 +10,9 @@ def test_failed_cell_preserves_warmups_and_restores_metrics_environment(tmp_path
     from tests.ag05_evaluation import live_backend
     from tests.ag06_performance import trace_artifacts
     closed=[];flags=[]
-    environment=SimpleNamespace(rt=tmp_path,processes=[SimpleNamespace(process=SimpleNamespace(poll=lambda:None))])
+    # 无实际run的替身仍显式提供本格作用域与只读数据库边界，不能绕过新增完成核查。
+    environment=SimpleNamespace(rt=tmp_path,scopes=['a'*64],sql=lambda *a,**k:[],
+        processes=[SimpleNamespace(process=SimpleNamespace(poll=lambda:None))])
     class Owner:
         """用无网络服务替身观察驱动资源边界，不产生真实性能通过证据。"""
         def __init__(self,*args,**kwargs):self.environment=environment

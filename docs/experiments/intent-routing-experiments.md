@@ -2714,3 +2714,17 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 ## AG06-08-M17：锁范围修复后的精确隔离、真实安全及UI
 
 目的：原门槛下验证死锁最小修复，不更改模型/事务/权限。精确树e54cc130…在带Git Windows检出中compile/import退出0，353/353通过、0skip，111.10秒；首次裸归档326/27保留。原44安全组命令43通过/1资源文件缺失、退出1；旧资源证据因6份检出源码字节不同拒绝复用，重新运行10轮650本机合成HTTP/160读取后原资源检查1通过，资格审计44唯一用例有效通过（43限定复用+1复验），不冒称整组原命令0。UI复用Android完整树及原APK，新主组合237.366秒、插问41.323秒均退出0，5屏实际核已确认稿；权威回读新订单1笔/2份/17600分未支付、执行键匹配，返回原退款reason停点，支付/退款/投诉均0。原登录Bluetooth系统遮挡、安装存储不足、清理驱动长路径/转义错误均原样保留，修复环境/驱动未重放业务。清理9临时APK/753814305字节、自有服务/模拟器退出。源码修复与提交/新在线轮尚未闭合，局部仍failed，AG06未完成、未合master。
+
+
+## AG06-08-M18：第二轮正式线上停止、付费接口与对照完成回执漏检
+
+目的：在候选唯一活动键修复后验证原完整线上18格；控制变量为原r3规格/阈值/12旅程/持久化/原master对照与同源仪器，候选fc331f5/e65a7b8，冻结b90ef774…。实际命令：`run_python.py -m tests.ag06_performance.cli matrix --manifest tests/fixtures/ag06-latency-resources/manifest-r3-online-instrumentation-r1.yaml --freeze .runtime/acceptance/ag06-latency-resources/ag06-08/candidate-freeze-r3-control-lock-r1.json --output .runtime/acceptance/ag06-latency-resources/ag06-08/online-r3-formal-r2/result.json`（完整实际argv以原控制台/冻结记录为准）。退出4；停止后audit_online_formal_r2.py --exit-code 4核对退出0。计划216/648，实测120预热/360正式、10/18格，22正式错误，其余8格未运行，禁止拼接。候选已测C1三批首内容15.210—19.306s、终态22.713—24.144s；C5两批首内容26.554/24.425s、终态30.665/30.699s，不代表整轮通过。停机原生2次探针零重试：快模型AccessDenied.Unpurchased，重模型coupon响应；外层退出1。用户确认刚欠费已充值并要求控制付费，充值后尚未请求。
+
+只读原始DB/InnoDB同时确认旧对照一条优惠券预热完成事务死锁，检查点succeeded但turn receipt仍running，原驱动误判passed；后续先补完成持久化门控，不能把旧对照缺陷当性能优化收益。全命令应用调用1400次（decision435/fallback395/plan74/task496），含准备/预热/正式，SDK请求次数、缺失usage及实际金额unknown。影响：线上仍failed、局部仍failed、AG06维持40/49；先无付费本地修驱动并提出必要对照修订，避免盲目整轮重跑。安全摘要online-r3-formal-r2-summary.json及执行报告，原始失败与私有诊断保留。
+
+
+## AG06-08-M19：零新增付费的完成回执门控与共同正确性对照提案
+
+目的：避免旧评分器把检查点成功但完成事务回滚判通过，并阻止故障预热继续消耗正式付费样本。版本：候选产品fc331f5/e65a7b8未改；驱动5文件增量，精确验证树6a217fe、检出78cc6f4。命令：run_python.py -m pytest tests/ag06_performance（真实AG03/AG04 MySQL环境）及verify_completion_guard_isolated.py；最终开发与隔离各148/148、0失败/错误/跳过，编译0、退出0；旧13断言失败、归属1失败、多turn1失败各保留。只读verify_round2_existing_receipts.py对400scope/413run/450turn核查，449正常、仅原死锁turn拒绝，537.114ms；首版37个合法同run多turn误报保留，独立红测后改为逐turn唯一性，未改产品/标准。
+
+对照提案从原master81dbbdd直接派生068c5e2，只补与候选相同的task_store活动唯一键定位。verify_control_correctness_locally.py原2失败（1指定锁等待断言、1真实1213死锁），单补丁2/2通过，退出0；首审计因误把1213要求为断言而退出1保留，未重跑旧对照。控制变量：同真实MySQL8、相同测试、无模型/HTTP业务、原持久化/隔离不变。影响：门控完成但正式对照修订待用户批准；原r3标准/清单/阈值全文保持，局部两轮和线上两轮失败不改判，AG06仍40/49。用户充值后本次新增付费模型0，探针也尚未执行；只在下次在线前必要时做一次。证据：completion-guard-r1-summary.json、补充规格/计划与08执行报告。

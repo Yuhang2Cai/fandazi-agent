@@ -1,0 +1,18 @@
+diff --git a/conversation/task_store.py b/conversation/task_store.py
+index 9ebc28b..af516d0 100644
+--- a/conversation/task_store.py
++++ b/conversation/task_store.py
+@@ -434,7 +434,12 @@ class TaskStore:
+             self.contracts.task_payload('controlAck',ack)
+             # 只有安全停点才释放执行占位；不明写保留原turn/key用于receipt核查。
+             if not blocked:
+-                for key,_ in keys:c.execute(update(self.turns).where(self.turns.c.task_key==key,self.turns.c.active_task_key.is_not(None)).values(state='fenced',active_task_key=None))
++                for key,_ in keys:
++                    # 活动占位在claim时固定为自身task_key，唯一索引可直接锁定本任务的一行。
++                    # 仅按非索引task_key扫描会锁住其他scope的主键，并与其完成回执释放占位形成死锁。
++                    # 继续保留task_key归属条件；未知写仍由blocked分支保留，不扩大控制作用范围。
++                    c.execute(update(self.turns).where(self.turns.c.active_task_key==key,
++                        self.turns.c.task_key==key).values(state='fenced',active_task_key=None))
+             if changes:
+                 # pending属于原run最后可信输入来源；控制协议不含turnSequence，禁止猜测新控制输入的顺序。
+                 # 逐条沿同事务真实位置追加，ACK/检查点/公开事件在最后一起提交。

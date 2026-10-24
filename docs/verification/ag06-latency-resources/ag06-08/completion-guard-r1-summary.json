@@ -1,0 +1,161 @@
+{
+  "status": "driver_verified_control_change_pending_approval",
+  "product_commit": "fc331f5ced263dc5f51c991231c0051e8b4905be",
+  "isolated_driver": {
+    "status": "passed",
+    "source": "C:\\ag06-build\\completion-guard-18e15213fc713c14",
+    "tree": "6a217fead0904e806495a178f38ca5f04510d9f9",
+    "verification_commit": "78cc6f4901ed8045ce2fb0f19d6d733525b5d3ac",
+    "parent": "fc331f5ced263dc5f51c991231c0051e8b4905be",
+    "changed_paths": [
+      "tests/ag06_performance/completion.py",
+      "tests/ag06_performance/runner.py",
+      "tests/ag06_performance/test_completion.py",
+      "tests/ag06_performance/test_completion_mysql.py",
+      "tests/ag06_performance/test_matrix_checkpoint.py"
+    ],
+    "compile_exit": 0,
+    "test_exit": 0,
+    "tests": 148,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "junit_sha256": "599f4042ab82ed1b27a7e1aed2c04a9a701fb4d35b8f8e72e3dd9e336df7616b",
+    "model_requests": 0,
+    "source_blob_ids": {
+      "tests/ag06_performance/completion.py": "062459ec540b6ecd33f17416d0493fb34639a3b1",
+      "tests/ag06_performance/runner.py": "049761b41f0d8f4bbe09a1f9c57e541bf2008d88",
+      "tests/ag06_performance/test_completion.py": "e9d58e6a1acbb1db736aa2973336d69172b0272a",
+      "tests/ag06_performance/test_completion_mysql.py": "735298f2363877cd6730ef985a49dd954659f01b",
+      "tests/ag06_performance/test_matrix_checkpoint.py": "0fa483121875e20734d9cf4b1f5f20233bd5a2fe"
+    },
+    "compile_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "compileall",
+      "-q",
+      "tests/ag06_performance"
+    ],
+    "test_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "pytest",
+      "tests/ag06_performance",
+      "-q",
+      "--tb=short",
+      "--basetemp",
+      "C:/ag06-build/pytest/completion-guard-isolated-r1",
+      "--junitxml",
+      "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\completion-guard-r1\\isolated.xml"
+    ]
+  },
+  "historical_readback": {
+    "status": "failed",
+    "scopes_checked": 400,
+    "runs_checked": 413,
+    "turns_checked": 450,
+    "failures": [
+      {
+        "code": "turn_not_completed",
+        "run_sha256": "0f1d6ae060a2a09ebfe5fd601d3d3660d4ac830779b5c697002a8d044cf58b7b"
+      },
+      {
+        "code": "active_claim_not_released",
+        "run_sha256": "0f1d6ae060a2a09ebfe5fd601d3d3660d4ac830779b5c697002a8d044cf58b7b"
+      },
+      {
+        "code": "completion_not_submitted",
+        "run_sha256": "0f1d6ae060a2a09ebfe5fd601d3d3660d4ac830779b5c697002a8d044cf58b7b"
+      },
+      {
+        "code": "completion_missing_or_mismatched",
+        "run_sha256": "0f1d6ae060a2a09ebfe5fd601d3d3660d4ac830779b5c697002a8d044cf58b7b"
+      }
+    ],
+    "elapsed_ms": 537.114,
+    "new_model_requests": 0,
+    "business_requests": 0
+  },
+  "control_proposal": {
+    "status": "draft_approval_required",
+    "original_master": "81dbbdd6bc479cb5b098abc7e24d6b710306563f",
+    "proposed_control_commit": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+    "proposed_control_tree": "df3d80b355fbfc0e730fb306f7e12e75f1861545",
+    "changed_production_paths": [
+      "conversation/task_store.py"
+    ],
+    "patch_sha256": "69568f2887f7062df7919c00c1da5692095564ff9a92bcdac682ae91d1e76c59",
+    "source_directories": {
+      "original": "C:\\ag06-build\\baseline-lock-proposal-18e151fa457a9e88\\original",
+      "repaired": "C:\\ag06-build\\baseline-lock-proposal-18e151fa457a9e88\\repaired"
+    },
+    "test_driver_sha256": "b8465716112b0379d1d71deaf370351f4845f2039f651776d5e6a5480f237572",
+    "formal_manifest_changed": false,
+    "master_changed": false,
+    "model_requests": 0
+  },
+  "control_local_verification": {
+    "status": "passed_local_red_green",
+    "records": [
+      {
+        "variant": "original",
+        "exit_code": 1,
+        "tests": 2,
+        "failures": 2,
+        "errors": 0,
+        "skips": 0,
+        "argv": [
+          "C:\\Users\\caid0\\anaconda3\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_ag06_control_lock_scope.py",
+          "-q",
+          "--tb=short",
+          "--basetemp",
+          "C:/ag06-build/pytest/baseline-proposal-original-r1",
+          "--junitxml",
+          "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-correctness-proposal-r1\\original-tests.xml"
+        ],
+        "cwd": "C:\\ag06-build\\baseline-lock-proposal-18e151fa457a9e88\\original"
+      },
+      {
+        "variant": "repaired",
+        "exit_code": 0,
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "argv": [
+          "C:\\Users\\caid0\\anaconda3\\python.exe",
+          "-m",
+          "pytest",
+          "tests/test_ag06_control_lock_scope.py",
+          "-q",
+          "--tb=short",
+          "--basetemp",
+          "C:/ag06-build/pytest/baseline-proposal-repaired-r1",
+          "--junitxml",
+          "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-correctness-proposal-r1\\repaired-tests.xml"
+        ],
+        "cwd": "C:\\ag06-build\\baseline-lock-proposal-18e151fa457a9e88\\repaired"
+      }
+    ],
+    "valid_named_red_assertions": 1,
+    "original_real_deadlocks": 1,
+    "original_auditor_initial_exit": 1,
+    "original_replayed": false,
+    "model_requests": 0,
+    "business_http_requests": 0,
+    "formal_control_approval": "pending",
+    "formal_performance": "not_run"
+  },
+  "new_paid_model_calls_after_recharge": 0,
+  "business_http_requests": 0,
+  "fast_probe_after_recharge": "not_run",
+  "formal_online": "failed_round2_10_of_18",
+  "local_matrix": "failed",
+  "ag06_steps": "40/49",
+  "frozen_standards_changed": false,
+  "control_formally_switched": false,
+  "merge_authorized": false
+}

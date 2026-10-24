@@ -13,6 +13,7 @@ from tests.ag06_performance.manifest import load_manifest,file_sha,repository_ro
 from tests.ag06_performance.scoring import evaluate_ag06
 from tests.ag06_performance.resources import ResourceMonitor
 from tests.ag06_performance.preparation import PreparationEnvironment
+from tests.ag06_performance.completion import verify_completed_turns
 from tests.ag05_evaluation import performance as base
 
 def reserve_output(path):
@@ -269,8 +270,17 @@ def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
     try:
         owner.start();monitor=ResourceMonitor(owner.environment);monitor.start()
         row['warmups']=base._run_phase(cell.warmups,scenarios,owner.environment,variant.config_path,cell.concurrency)
-        if not any(base._sample_failed(sample) for sample in row['warmups']):
+        # 产品HTTP/工具已返回仍可能在最后完成事务失败。预热后先读真实回执，
+        # 缺失或未提交立即停止，不能继续付费正式样本，也不能用私有检查点代替。
+        row['completion_verification']={'warmups':verify_completed_turns(owner.environment)}
+        if row['completion_verification']['warmups']['status']!='passed':
+            row['measurement_failure']='turn_completion_invalid'
+        if not row.get('measurement_failure') and not any(base._sample_failed(sample) for sample in row['warmups']):
             row['samples']=base._run_phase(cell.samples,scenarios,owner.environment,variant.config_path,cell.concurrency)
+            # 正式阶段结束同样核查所有本格普通认领；计时数据原样保留，失败不重试。
+            row['completion_verification']['samples']=verify_completed_turns(owner.environment)
+            if row['completion_verification']['samples']['status']!='passed':
+                row['measurement_failure']='turn_completion_invalid'
         row['processes_alive']=all(p.process and p.process.poll() is None for p in owner.environment.processes)
     except Exception as error:
         # 异常正文可能包含私密输入，公共检查点只记类型，完整现场仍在私有日志。
@@ -287,7 +297,7 @@ def run_matrix_cell(cell,variant,scenarios,output,condition,sources):
                 row['telemetry']=collect_trace_summary(output.with_name(label+'.json'),spring_directories=[owner.environment.rt])
                 if (row['telemetry']['invalid_records'] or not row['telemetry']['records']
                         or 'spring.complete' not in row['telemetry']['stage_metrics']):
-                    row['measurement_failure']='telemetry_missing_or_invalid'
+                    row.setdefault('measurement_failure','telemetry_missing_or_invalid')
                 base._atomic_json(output.with_name(label+'-cell.json'),row)
     return row
 

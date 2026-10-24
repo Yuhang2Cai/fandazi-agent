@@ -1,0 +1,331 @@
+{
+  "cells": [
+    {
+      "samples": [
+        {
+          "authority_verified": true,
+          "classified_model_lower_bound": 1,
+          "first_content_ms": 11078.187,
+          "journey": "decision_model",
+          "journey_verification": "passed",
+          "terminal_ms": 12942.515,
+          "tools": 1,
+          "unexpected_side_effects": 0,
+          "verification": "passed"
+        },
+        {
+          "authority_verified": true,
+          "classified_model_lower_bound": 2,
+          "first_content_ms": 23662.919,
+          "journey": "heavy_model_fallback",
+          "journey_verification": "passed",
+          "terminal_ms": 25639.257,
+          "tools": 1,
+          "unexpected_side_effects": 0,
+          "verification": "passed"
+        }
+      ],
+      "telemetry": {
+        "files": [
+          {
+            "name": "result-control-trace-37880.jsonl",
+            "sha256": "44a19584d4bfd878dcb15607b2609f8bd1346910b128a4eef1c5cf6e97fa7bb9"
+          },
+          {
+            "name": "spring-1-stdout-private.log",
+            "sha256": "16acbe43a400a606c7b18699d1b7aadef2bda7cc1fa93052f208dbfd77121364"
+          }
+        ],
+        "invalid_records": 0,
+        "model_invocations": 6,
+        "model_wire_attempts": "unknown，SDK内部重试不冒充单次网络请求",
+        "records": 130,
+        "scope": "整个命令的服务调用，包含旅程前置和预热；原正式样本分类下界另保留",
+        "stage_metrics": {
+          "authority.http": {
+            "count": 44,
+            "maximum_ms": 247.6399,
+            "p50_ms": 160.1347,
+            "p95_ms": 214.8295
+          },
+          "input.total": {
+            "count": 2,
+            "maximum_ms": 7642.4879,
+            "p50_ms": 5796.8165,
+            "p95_ms": 7642.4879
+          },
+          "model.decision": {
+            "count": 2,
+            "maximum_ms": 802.7027,
+            "p50_ms": 397.819,
+            "p95_ms": 802.7027
+          },
+          "model.fallback": {
+            "count": 1,
+            "maximum_ms": 4217.7094,
+            "p50_ms": 4217.7094,
+            "p95_ms": 4217.7094
+          },
+          "model.task": {
+            "count": 3,
+            "maximum_ms": 3791.353,
+            "p50_ms": 2920.9382,
+            "p95_ms": 3791.353
+          },
+          "route.local": {
+            "count": 2,
+            "maximum_ms": 1.7895,
+            "p50_ms": 0.0696,
+            "p95_ms": 1.7895
+          },
+          "run.total": {
+            "count": 2,
+            "maximum_ms": 15189.7678,
+            "p50_ms": 4451.6199,
+            "p95_ms": 15189.7678
+          },
+          "snapshot.copy": {
+            "count": 20,
+            "maximum_ms": 27.9361,
+            "p50_ms": 0.0433,
+            "p95_ms": 26.3199
+          },
+          "snapshot.db": {
+            "count": 14,
+            "maximum_ms": 697.1924,
+            "p50_ms": 2.6842,
+            "p95_ms": 697.1924
+          },
+          "snapshot.project": {
+            "count": 10,
+            "maximum_ms": 29.6661,
+            "p50_ms": 0.0615,
+            "p95_ms": 29.6661
+          },
+          "spring.agent_run": {
+            "count": 2,
+            "maximum_ms": 15642.8857,
+            "p50_ms": 4858.4714,
+            "p95_ms": 15642.8857
+          },
+          "spring.complete": {
+            "count": 2,
+            "maximum_ms": 51.7255,
+            "p50_ms": 46.3993,
+            "p95_ms": 51.7255
+          },
+          "spring.history": {
+            "count": 2,
+            "maximum_ms": 29.7907,
+            "p50_ms": 26.2232,
+            "p95_ms": 29.7907
+          },
+          "spring.task_interpret": {
+            "count": 2,
+            "maximum_ms": 7646.7433,
+            "p50_ms": 5803.7801,
+            "p95_ms": 7646.7433
+          },
+          "spring.task_source": {
+            "count": 2,
+            "maximum_ms": 47.7933,
+            "p50_ms": 43.0724,
+            "p95_ms": 47.7933
+          },
+          "stream.enqueue": {
+            "count": 18,
+            "maximum_ms": 0.8624,
+            "p50_ms": 0.3356,
+            "p95_ms": 0.8624
+          },
+          "tool.http": {
+            "count": 2,
+            "maximum_ms": 657.7068,
+            "p50_ms": 89.3786,
+            "p95_ms": 657.7068
+          }
+        },
+        "usage_observed_calls": 3
+      },
+      "variant": "control"
+    },
+    {
+      "samples": [
+        {
+          "authority_verified": true,
+          "classified_model_lower_bound": 1,
+          "first_content_ms": 9318.725,
+          "journey": "decision_model",
+          "journey_verification": "passed",
+          "terminal_ms": 10992.944,
+          "tools": 1,
+          "unexpected_side_effects": 0,
+          "verification": "passed"
+        },
+        {
+          "authority_verified": true,
+          "classified_model_lower_bound": 2,
+          "first_content_ms": 18829.763,
+          "journey": "heavy_model_fallback",
+          "journey_verification": "passed",
+          "terminal_ms": 20693.565,
+          "tools": 1,
+          "unexpected_side_effects": 0,
+          "verification": "passed"
+        }
+      ],
+      "telemetry": {
+        "files": [
+          {
+            "name": "result-candidate-trace-48040.jsonl",
+            "sha256": "fe5b782b5e49b39891576a633cfbcf70b871ab55d067851875aed4cd98ab1996"
+          },
+          {
+            "name": "spring-1-stdout-private.log",
+            "sha256": "bb6e7d2b6daef2825733714c970913a510b08ae4d64aaa84a8515323bc7837e4"
+          }
+        ],
+        "invalid_records": 0,
+        "model_invocations": 6,
+        "model_wire_attempts": "unknown，SDK内部重试不冒充单次网络请求",
+        "records": 120,
+        "scope": "整个命令的服务调用，包含旅程前置和预热；原正式样本分类下界另保留",
+        "stage_metrics": {
+          "authority.http": {
+            "count": 44,
+            "maximum_ms": 76.0987,
+            "p50_ms": 13.2045,
+            "p95_ms": 20.581
+          },
+          "input.total": {
+            "count": 2,
+            "maximum_ms": 7925.1113,
+            "p50_ms": 7146.2822,
+            "p95_ms": 7925.1113
+          },
+          "model.decision": {
+            "count": 2,
+            "maximum_ms": 821.0481,
+            "p50_ms": 394.5817,
+            "p95_ms": 821.0481
+          },
+          "model.fallback": {
+            "count": 1,
+            "maximum_ms": 4349.4738,
+            "p50_ms": 4349.4738,
+            "p95_ms": 4349.4738
+          },
+          "model.task": {
+            "count": 3,
+            "maximum_ms": 4231.8014,
+            "p50_ms": 2802.8482,
+            "p95_ms": 4231.8014
+          },
+          "read.queue": {
+            "count": 2,
+            "maximum_ms": 0.0302,
+            "p50_ms": 0.0251,
+            "p95_ms": 0.0302
+          },
+          "route.local": {
+            "count": 2,
+            "maximum_ms": 0.0743,
+            "p50_ms": 0.0667,
+            "p95_ms": 0.0743
+          },
+          "run.total": {
+            "count": 2,
+            "maximum_ms": 10134.2236,
+            "p50_ms": 1331.6625,
+            "p95_ms": 10134.2236
+          },
+          "snapshot.copy": {
+            "count": 8,
+            "maximum_ms": 24.955,
+            "p50_ms": 0.042,
+            "p95_ms": 24.955
+          },
+          "snapshot.db": {
+            "count": 14,
+            "maximum_ms": 554.2159,
+            "p50_ms": 2.6604,
+            "p95_ms": 554.2159
+          },
+          "snapshot.project": {
+            "count": 10,
+            "maximum_ms": 26.8132,
+            "p50_ms": 0.0655,
+            "p95_ms": 26.8132
+          },
+          "spring.agent_run": {
+            "count": 2,
+            "maximum_ms": 10502.65,
+            "p50_ms": 1648.7416,
+            "p95_ms": 10502.65
+          },
+          "spring.complete": {
+            "count": 2,
+            "maximum_ms": 69.6822,
+            "p50_ms": 68.8795,
+            "p95_ms": 69.6822
+          },
+          "spring.history": {
+            "count": 2,
+            "maximum_ms": 41.9633,
+            "p50_ms": 20.797,
+            "p95_ms": 41.9633
+          },
+          "spring.task_interpret": {
+            "count": 2,
+            "maximum_ms": 7930.1811,
+            "p50_ms": 7154.9439,
+            "p95_ms": 7930.1811
+          },
+          "spring.task_source": {
+            "count": 2,
+            "maximum_ms": 77.194,
+            "p50_ms": 46.2827,
+            "p95_ms": 77.194
+          },
+          "stream.enqueue": {
+            "count": 18,
+            "maximum_ms": 0.8885,
+            "p50_ms": 0.2883,
+            "p95_ms": 0.8885
+          },
+          "tool.http": {
+            "count": 2,
+            "maximum_ms": 595.1681,
+            "p50_ms": 120.7647,
+            "p95_ms": 595.1681
+          }
+        },
+        "usage_observed_calls": 3
+      },
+      "variant": "candidate"
+    }
+  ],
+  "checked_at": "2026-10-24T07:04:53",
+  "command_exit_code": 0,
+  "criteria_changed": false,
+  "formal_performance": false,
+  "freeze_sha256": "b90ef7746e5eeb84d7ebc2f923cdbf735ed5a34397cb8a33101e095024b7d179",
+  "invalid_telemetry": 0,
+  "local_gate_status": "failed",
+  "merge_authorized": false,
+  "raw_sha256": "42e23a97433ead7747b9941094b238c1f815a6860fdd21806480709e7cee2ac3",
+  "sample_errors": 0,
+  "samples": 4,
+  "source_variants_sha256": "42a1a14d1c250148c56a5b75baa4e896ac0349ac9bbb7a738fdec1d648781dd2",
+  "sources": {
+    "candidate": {
+      "agent": "fc331f5ced263dc5f51c991231c0051e8b4905be",
+      "phone": "e65a7b8b24d41cd8a957e61d049070a13b228e6c"
+    },
+    "control": {
+      "agent": "81dbbdd6bc479cb5b098abc7e24d6b710306563f",
+      "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+    }
+  },
+  "status": "passed"
+}
