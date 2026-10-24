@@ -1,0 +1,325 @@
+{
+  "status": "sync_io_blocking_proven_product_fix_unproven",
+  "development_head": "f8cab4c9558874ad4ce4bbf44482d62b109e2f7d",
+  "model_calls": 0,
+  "total_save_readbacks": 330,
+  "warmup": 30,
+  "measured": 300,
+  "formal_credit": 0,
+  "full_matrix_rerun": false,
+  "paid_matrix_rerun": false,
+  "snapshot_relative_limit": 0.1,
+  "blocking_batches": 2,
+  "r1": {
+    "snapshots": 220,
+    "native_exit": 0,
+    "thread_association_valid": false,
+    "reason": "Docker可见PID不是内核初始PID，线程事件被过滤，完整性缺口使关联失败"
+  },
+  "r2": {
+    "snapshots": 110,
+    "native_exit": 4,
+    "trace_no_loss": true,
+    "pid_mapping_fixed": true,
+    "original_clock_gate_passed": false,
+    "reason": "跨系统时钟偏移变化超过原2ms门控，旧失败不改判"
+  },
+  "offline_association": {
+    "status": "offline_same_thread_order_association_valid",
+    "original_capture_exit": 4,
+    "original_clock_gate_passed": false,
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "paired_binlog_syncs": 64,
+    "cleanup_sync_excluded": [
+      {
+        "tid": 699164,
+        "fd": 23,
+        "start": 166613.956588,
+        "end": 166613.965393,
+        "ms": 8.804999990388751,
+        "result": "0x0"
+      }
+    ],
+    "max_duration_difference_ms": 0.043255218393079886,
+    "syscall_p95_ms": 23.163999983808026,
+    "runnable_wait_p95_ms": 0.04199997056275606,
+    "blocked_D_fraction_p50": 0.9892863795006306,
+    "event_counts": {
+      "sched_wakeup": 6132,
+      "sched_switch": 12270,
+      "sys_fsync": 388,
+      "block_rq_issue": 993,
+      "block_rq_complete": 1209,
+      "sys_fdatasync": 130
+    },
+    "block_unique_pairs": 946,
+    "block_ambiguous_completions": 22,
+    "block_unmatched_completions": 241,
+    "device_flush_p95_ms": 5.2100000029895455,
+    "trace_sha256": "07ef27fe99b030a7937fea77e198f18ee42d43db8ea98d2ca047a7b5757cbdad",
+    "raw_sha256": "c807bd309cd1b07477589cfd704c167a4c513d3dbe87994cf753e1f3502dd84a",
+    "limits": [
+      "只覆盖64次组提交领导线程的直接binlog同步，不能将其当110个请求或全矩阵",
+      "同设备块请求可能来自其他线程；未建立唯一因果链的同窗口事件只作背景",
+      "r1线程事件缺失与r2时钟门控失败保持；此为同线程顺序/时长的单独离线证明"
+    ]
+  },
+  "slowest_examples": [
+    {
+      "tid": 699165,
+      "sample": 73,
+      "statement_event_id": 1231,
+      "wait_ms": 42.036223287,
+      "commit_ms": 117.149672,
+      "fd": 23,
+      "start": 166613.375858,
+      "end": 166613.417861,
+      "ms": 42.0029999804683,
+      "result": "0x0",
+      "duration_difference_ms": 0.033223306531695584,
+      "state_ms": {
+        "running": 0.1619999820832163,
+        "blocked_D": 41.79899996961467,
+        "runnable": 0.042000028770416975
+      },
+      "device_flushes_inside": [
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.376881,
+          "end": 166613.396081,
+          "ms": 19.20000000973232,
+          "issuer_tid": 828,
+          "issuer_comm": "kworker/7:1H"
+        },
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.396424,
+          "end": 166613.398963,
+          "ms": 2.5390000082552433,
+          "issuer_tid": 828,
+          "issuer_comm": "kworker/7:1H"
+        },
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.403552,
+          "end": 166613.407427,
+          "ms": 3.874999994877726,
+          "issuer_tid": 828,
+          "issuer_comm": "kworker/7:1H"
+        },
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.407816,
+          "end": 166613.411525,
+          "ms": 3.7090000114403665,
+          "issuer_tid": 217,
+          "issuer_comm": "kworker/0:1H"
+        }
+      ],
+      "device_blocks_inside_count": 13
+    },
+    {
+      "tid": 698939,
+      "sample": 107,
+      "statement_event_id": 1846,
+      "wait_ms": 30.418967775,
+      "commit_ms": 76.064776,
+      "fd": 23,
+      "start": 166613.88381,
+      "end": 166613.9142,
+      "ms": 30.389999999897555,
+      "result": "0x0",
+      "duration_difference_ms": 0.028967775102444193,
+      "state_ms": {
+        "running": 0.12600002810359,
+        "blocked_D": 30.23199999006465,
+        "runnable": 0.03199998172931373
+      },
+      "device_flushes_inside": [
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.908164,
+          "end": 166613.911029,
+          "ms": 2.865000016754493,
+          "issuer_tid": 580,
+          "issuer_comm": "kworker/20:1H"
+        },
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.911451,
+          "end": 166613.91405,
+          "ms": 2.598999999463558,
+          "issuer_tid": 580,
+          "issuer_comm": "kworker/20:1H"
+        }
+      ],
+      "device_blocks_inside_count": 5
+    },
+    {
+      "tid": 699164,
+      "sample": 106,
+      "statement_event_id": 1770,
+      "wait_ms": 23.363888461,
+      "commit_ms": 54.570252,
+      "fd": 23,
+      "start": 166613.850279,
+      "end": 166613.873621,
+      "ms": 23.342000000411645,
+      "result": "0x0",
+      "duration_difference_ms": 0.02188846058835381,
+      "state_ms": {
+        "running": 0.0879999715834856,
+        "blocked_D": 23.232000006828457,
+        "runnable": 0.022000021999701858
+      },
+      "device_flushes_inside": [
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.850646,
+          "end": 166613.857921,
+          "ms": 7.2749999817460775,
+          "issuer_tid": 580,
+          "issuer_comm": "kworker/20:1H"
+        },
+        {
+          "device": [
+            8,
+            64
+          ],
+          "flags": "FF",
+          "sector": 0,
+          "sectors": 0,
+          "start": 166613.858269,
+          "end": 166613.862847,
+          "ms": 4.578000021865591,
+          "issuer_tid": 580,
+          "issuer_comm": "kworker/20:1H"
+        }
+      ],
+      "device_blocks_inside_count": 6
+    }
+  ],
+  "storage": {
+    "owned_port": 13336,
+    "formal_port": 13326,
+    "shared_device": "8:64",
+    "shared_filesystem": "ext4",
+    "shared_linux_device": "/dev/sde",
+    "isolated_database_is_not_isolated_storage": true
+  },
+  "restoration": {
+    "mysql_observation_restored": true,
+    "durability_unchanged": true,
+    "other_clients": 0,
+    "model_calls": 0
+  },
+  "source_unchanged": true,
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/control.json",
+      "sha256": "fb9f32207395fc3f700d72cc5e5efae1fa7994699ff2402cfdf6dadcd83aeddb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/control-trace.txt",
+      "sha256": "469146a778408411259d58ed9afb2c1d19143d067ed39c87882641a4b845ebcb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/control-trace-meta.json",
+      "sha256": "0b5af2f84cc10e18bc58f7833f07193ae5eb222a1792b6d55e7a2971dfe194a0"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/control-envelope.json",
+      "sha256": "dad290cecf577578cd597a94f63f59c2e7cc227d84531bb3fd9d2f21a9c15dca"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/candidate.json",
+      "sha256": "943b38905e764868357ea4f137a619a272fe8bf33a51f420480c6f59346b5427"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/candidate-trace.txt",
+      "sha256": "2845dcbbd8bf5af74637eede17b5da817a4395493c748803c388979f9736073c"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/candidate-trace-meta.json",
+      "sha256": "55bfabeecb0046f2f3cbf2991a55e5c87b86f1dfaab8cde937406cbc4a4181fa"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r1/candidate-envelope.json",
+      "sha256": "8dc17e5765f6aef77026c0a8096bf88bd840b5a9251d1cb0c50cd64991856d27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r2/candidate.json",
+      "sha256": "c807bd309cd1b07477589cfd704c167a4c513d3dbe87994cf753e1f3502dd84a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r2/candidate-trace.txt",
+      "sha256": "07ef27fe99b030a7937fea77e198f18ee42d43db8ea98d2ca047a7b5757cbdad"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r2/candidate-trace-meta.json",
+      "sha256": "da1c0218e0db0b536ca643eb9be675ea0b7b64ac5a9b34793a9b68dcbc33b89a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/commit-os-r2/candidate-envelope.json",
+      "sha256": "7681e42aaeb9be5360083ba2df1fa16597ee53fbb06539e8243162303e3a616d"
+    }
+  ],
+  "limitations": [
+    "D状态是不可中断等待，在本例发生于binlog fdatasync；不能单凭D状态把全程解释为物理磁盘服务时间",
+    "同设备flush时间重叠不是唯一业务因果证明，22个歧义及241个无对应issue的完成事件未用于时延配对",
+    "只关联64次领导线程同步，其他组提交等待与未计时部分保留，不覆盖全部110请求的整个COMMIT",
+    "当前机制不证明原正式两批候选相对退化原因；无产品补丁或性能通过结论"
+  ]
+}
