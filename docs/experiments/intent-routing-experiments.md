@@ -2778,3 +2778,12 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 - 命令及规模：diagnose_transport_once_r1.py默认规范导出/离线编译准备退出0；显式--execute一次退出0，单用例/权威业务/完成回执通过，但未复现原连接故障。新增应用模型6，仅4次httpx发送有200记录；2次快SDK实际使用独立httpx2而未被旧探针覆盖，故最终诊断observation_incomplete，不宣称全模型额度受控。累计应用568，SDK尝试/账单未知；该次付费授权已使用。
 - 修复版本差异：原v1仅httpx、11项本地及隔离通过的事实保留，不能代替快SDK验证。r2将httpx/httpx2同步/异步四入口共享同一原子额度；实际TypeSafe SDK替身、跨SDK预算、httpx2异常/异步4个指定断言先失败，修复15/15及精确隔离15/15退出0、0失败/错误/跳过。命令为pytest test_safe_http_probe_r2.py，全部使用本地MockTransport，不调用真实模型。原v1源码/真实结果未覆盖；r2真实观测未运行，未完成在线异常复现。
 - 影响：只补临时诊断边界，不改生产请求、模型、重试、标签、门槛或完整规范；离线修复新增付费0，不再自动追加付费或复跑矩阵。安全摘要见transport-once-r1-summary.json，所有脚本/红绿/隔离原始结果位于本任务.runtime。
+
+
+### AG06-M27：修复后的r2单次真实复验（2026-10-24）
+
+- 目的及授权：用户直接要求用r2做一次真实复验、最多8次模型发送，不重跑整轮。原失败control / partial_failure / AG05-DEV-MIX-CTL-06一次、新合成scope；不重放旧业务，不增加健康探针。
+- 控制变量与版本：原冻结dce57649、控制068c5e2/1dd17b0，原模型/提示词/金标/配置/生产驱动不变；临时r2探针b5484e99同时挂httpx与httpx2并共享额度8。探针/测试/依赖身份与原15项精确隔离相同，明确复用这15项；规范源码及离线构建本轮新运行。
+- 实际命令：run_python.py ag06-08/prepare_transport_once_r2.py退出0；diagnose_transport_once_r2.py准备退出0、--execute一次退出0；audit_transport_once_r2.py首次因审计未展开原嵌套starts退出1，修正后只读核对退出0，无模型或业务重放。脚本均位于本任务.runtime/acceptance/ag06-latency-resources/。
+- 分母和结果：一条真实用例；模型客户端发送6/8，httpx2快2、httpx重4，六条HTTP 200、序号1—6，与6应用调用一致（decision2/fallback2/plan1/task1），本轮没有漏观测。用例、真实工具/业务/副作用和完成回执1scope/2run/2turn通过。未触发额度拒绝，未额外尝试第9次；不把本地超限阻断证据写成本轮真实边界触发。
+- 结论和影响：本次r2发送观测覆盖完整，原连接故障未复现，原始SDK cause仍未获，不宣称故障已修。新增应用6、本次发送6，累计观测应用574；SDK内部尝试及真实账单unknown。诊断正式信用0，原局部/线上failed、40/49及09未完成保持；不补跑矩阵、不追加付费、不合master。公开安全证据docs/verification/ag06-latency-resources/ag06-08/transport-once-r2-summary.json；原r1观测不完整及全部失败保持原事实。
