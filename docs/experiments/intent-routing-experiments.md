@@ -2787,3 +2787,12 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 - 实际命令：run_python.py ag06-08/prepare_transport_once_r2.py退出0；diagnose_transport_once_r2.py准备退出0、--execute一次退出0；audit_transport_once_r2.py首次因审计未展开原嵌套starts退出1，修正后只读核对退出0，无模型或业务重放。脚本均位于本任务.runtime/acceptance/ag06-latency-resources/。
 - 分母和结果：一条真实用例；模型客户端发送6/8，httpx2快2、httpx重4，六条HTTP 200、序号1—6，与6应用调用一致（decision2/fallback2/plan1/task1），本轮没有漏观测。用例、真实工具/业务/副作用和完成回执1scope/2run/2turn通过。未触发额度拒绝，未额外尝试第9次；不把本地超限阻断证据写成本轮真实边界触发。
 - 结论和影响：本次r2发送观测覆盖完整，原连接故障未复现，原始SDK cause仍未获，不宣称故障已修。新增应用6、本次发送6，累计观测应用574；SDK内部尝试及真实账单unknown。诊断正式信用0，原局部/线上failed、40/49及09未完成保持；不补跑矩阵、不追加付费、不合master。公开安全证据docs/verification/ag06-latency-resources/ag06-08/transport-once-r2-summary.json；原r1观测不完整及全部失败保持原事实。
+
+
+### AG06-M28：零模型局部性能分段与同源反例（2026-10-24）
+
+- 目的：在不调用模型条件下定位局部两轮相对失败，区分AG06实现、受理计时范围、数据库与客户端耗时；先固定假设再做有限取证，不随机重跑正式矩阵。
+- 控制变量与版本：开工Agent3a70a72/Phone e65a7b8，原局部r2归档及同源Spring仪器；680生产/资源/pom/编译及桥源文件完全相同，除归档根外私有配置相同。恢复只启Spring、不装配Agent，真实MySQL8.0.44，持久化1/1/logbin开启。原全部冻结规格/旅程/门槛保持。独占库对照另有512MiB/2CPU和数据规模差异，只作假设反例，不冒称单变量收益。
+- 命令/分母：本任务run_python.py顺序运行inspect_local_r1.py、diagnose_recovery_local_r1.py（220受理）、analyze_local_path_r1.py、diagnose_snapshot_local_r1.py（440快照）、inspect_database_local_r1.py、diagnose_database_window_r1.py（110快照）、diagnose_commit_server_r1.py（110）、diagnose_owned_database_r1.py（440），实际均退出0；Java仪器javac0。共1320操作，全程模型0，不计正式性能分母。一次辅助内联只读统计因PowerShell转义错误未执行，改为独立统计脚本后成功，没有因此重放模型或业务。
+- 关键结果：同进程同实现恢复两组各100正式P95 130.353/143.569ms（+10.138624%，只有一对），数据库阶段同次占比中位数81.76%/83.99%，连接等待P95<1ms。快照ABBA P95 50.071/40.798/67.8162/37.1042ms，同候选差66.22%，复制P95<0.1ms。客户端/服务端提交P95 37.6632/36.909371ms，同次服务端占比中位数97.41%。110窗口buffer_pool_wait_free/行锁/log_waits增量0、fsync239，redo/binlog文件等待增量1210.1064/438.5408ms；全局计数不冒称线程独占。13336独占库同候选38.2906/51.6242ms，仍差34.82%，不能声称换库已解决。
+- 结论与影响：确认当前主要波动在数据库SQL/提交，同实现也会超过10%差值；未证实AG06产品代码退化，未改代码、超时、重试、持久化或原评分公式。底层磁盘/调度/刷盘具体原因仍未定；不以计数累计证明内存不足、不盲调缓冲池或重启共享Docker。原正式局部/线上failed、40/49和09未完成保持，未完成新正式局部/在线测量。r4恢复受理等价范围草案待明确批准，快照原门槛保留。公开证据见docs/verification/ag06-latency-resources/ag06-08/local-path-diagnosis-summary.json；全部旧失败不改判。

@@ -1,0 +1,470 @@
+{
+  "status": "diagnosis_complete_product_fix_not_identified",
+  "ag06_complete": false,
+  "steps_checked": 40,
+  "agent_start_head": "3a70a72c4e89cb56cec08497425c32d6dd2e368c",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "full_backend_compared_files_each": 680,
+  "backend_differences": [],
+  "recovery": {
+    "status": "observed_not_formal_acceptance",
+    "groups": [
+      {
+        "index": 1,
+        "client": {
+          "count": 100,
+          "p50_ms": 64.733,
+          "p95_ms": 130.353,
+          "max_ms": 971.258
+        },
+        "server_stages": {
+          "connection_wait": {
+            "count": 100,
+            "p50_ms": 0.5753,
+            "p95_ms": 0.9318,
+            "max_ms": 9.5635
+          },
+          "prepare": {
+            "count": 100,
+            "p50_ms": 0.4222,
+            "p95_ms": 0.5976,
+            "max_ms": 0.731
+          },
+          "sql_execute": {
+            "count": 100,
+            "p50_ms": 15.3687,
+            "p95_ms": 58.91449999999999,
+            "max_ms": 95.5221
+          },
+          "commit": {
+            "count": 100,
+            "p50_ms": 25.0387,
+            "p95_ms": 57.9643,
+            "max_ms": 857.015
+          },
+          "servlet_total": {
+            "count": 100,
+            "p50_ms": 57.7397,
+            "p95_ms": 118.7667,
+            "max_ms": 968.2431
+          }
+        },
+        "paired_commit_fraction_p50": 0.48863590080472985,
+        "paired_sql_fraction_p50": 0.2584190559964939,
+        "paired_database_fraction_p50": 0.8175545374488624,
+        "server_first_half": {
+          "count": 50,
+          "p50_ms": 54.2123,
+          "p95_ms": 140.802,
+          "max_ms": 968.2431
+        },
+        "server_second_half": {
+          "count": 50,
+          "p50_ms": 59.9954,
+          "p95_ms": 118.7667,
+          "max_ms": 266.2087
+        },
+        "model_calls": 0,
+        "tool_calls": 0,
+        "failures": 0
+      },
+      {
+        "index": 2,
+        "client": {
+          "count": 100,
+          "p50_ms": 47.614,
+          "p95_ms": 143.569,
+          "max_ms": 252.166
+        },
+        "server_stages": {
+          "connection_wait": {
+            "count": 100,
+            "p50_ms": 0.5138,
+            "p95_ms": 0.8896,
+            "max_ms": 1.0967
+          },
+          "prepare": {
+            "count": 100,
+            "p50_ms": 0.25799999999999995,
+            "p95_ms": 0.3313,
+            "max_ms": 0.34540000000000004
+          },
+          "sql_execute": {
+            "count": 100,
+            "p50_ms": 9.778400000000001,
+            "p95_ms": 31.404099999999996,
+            "max_ms": 115.55310000000001
+          },
+          "commit": {
+            "count": 100,
+            "p50_ms": 22.827,
+            "p95_ms": 87.8842,
+            "max_ms": 233.4177
+          },
+          "servlet_total": {
+            "count": 100,
+            "p50_ms": 42.3467,
+            "p95_ms": 141.3056,
+            "max_ms": 250.0968
+          }
+        },
+        "paired_commit_fraction_p50": 0.5490940353135181,
+        "paired_sql_fraction_p50": 0.25248705781981534,
+        "paired_database_fraction_p50": 0.8398514709597702,
+        "server_first_half": {
+          "count": 50,
+          "p50_ms": 48.0829,
+          "p95_ms": 170.6545,
+          "max_ms": 250.0968
+        },
+        "server_second_half": {
+          "count": 50,
+          "p50_ms": 38.6205,
+          "p95_ms": 99.7223,
+          "max_ms": 177.3346
+        },
+        "model_calls": 0,
+        "tool_calls": 0,
+        "failures": 0
+      }
+    ],
+    "agent_started": false,
+    "model_calls": 0,
+    "same_process_second_over_first_p95": 1.101386235836536,
+    "formal_sample_credit": 0,
+    "criteria_changed": false,
+    "historical_failures_unchanged": true
+  },
+  "snapshot": {
+    "formal_sample_credit": 0,
+    "model_calls": 0,
+    "status": "observed_not_formal_acceptance",
+    "workers": [
+      {
+        "exit_code": 0,
+        "index": 1,
+        "p95_ms": 50.071,
+        "paired_commit_fraction_p50": 0.7591793931096806,
+        "raw_sha256": "67092657bd036ad0eed1b7f8c45c7b84ef558e61883cde6fb6c3695308593591",
+        "stages": {
+          "asyncio_save_total": {
+            "count": 100,
+            "p50_ms": 30.6762,
+            "p95_ms": 47.8598
+          },
+          "db_commit": {
+            "count": 100,
+            "p50_ms": 23.9018,
+            "p95_ms": 41.9325
+          },
+          "db_save_total": {
+            "count": 100,
+            "p50_ms": 27.1732,
+            "p95_ms": 44.1555
+          },
+          "freeze_copy": {
+            "count": 100,
+            "p50_ms": 0.0411,
+            "p95_ms": 0.0864
+          },
+          "operation_total": {
+            "count": 100,
+            "p50_ms": 32.9815,
+            "p95_ms": 50.0649
+          },
+          "readback_total": {
+            "count": 100,
+            "p50_ms": 1.9907,
+            "p95_ms": 3.644
+          },
+          "sql_INSERT": {
+            "count": 100,
+            "p50_ms": 0.7253,
+            "p95_ms": 1.9391
+          },
+          "sql_SELECT": {
+            "count": 100,
+            "p50_ms": 0.6414,
+            "p95_ms": 2.5235
+          }
+        },
+        "variant": "control"
+      },
+      {
+        "exit_code": 0,
+        "index": 2,
+        "p95_ms": 40.798,
+        "paired_commit_fraction_p50": 0.7150202501545035,
+        "raw_sha256": "c5f295f150c4ce8b50f85d039221fa22704610d521a2d71d342171d9195d6ff9",
+        "stages": {
+          "asyncio_save_total": {
+            "count": 100,
+            "p50_ms": 28.1047,
+            "p95_ms": 39.1704
+          },
+          "db_commit": {
+            "count": 100,
+            "p50_ms": 21.5726,
+            "p95_ms": 33.9899
+          },
+          "db_save_total": {
+            "count": 100,
+            "p50_ms": 24.2334,
+            "p95_ms": 36.1663
+          },
+          "freeze_copy": {
+            "count": 100,
+            "p50_ms": 0.0427,
+            "p95_ms": 0.0655
+          },
+          "operation_total": {
+            "count": 100,
+            "p50_ms": 30.6022,
+            "p95_ms": 40.7908
+          },
+          "readback_total": {
+            "count": 100,
+            "p50_ms": 1.9648,
+            "p95_ms": 3.1147
+          },
+          "sql_INSERT": {
+            "count": 100,
+            "p50_ms": 0.6244,
+            "p95_ms": 2.034
+          },
+          "sql_SELECT": {
+            "count": 100,
+            "p50_ms": 0.6438,
+            "p95_ms": 1.2525
+          }
+        },
+        "variant": "candidate"
+      },
+      {
+        "exit_code": 0,
+        "index": 3,
+        "p95_ms": 67.8162,
+        "paired_commit_fraction_p50": 0.757059114492891,
+        "raw_sha256": "23bd6c76601d6c7bddf874d8559440ce1983d9027a578f69f20212d4ac1c7c63",
+        "stages": {
+          "asyncio_save_total": {
+            "count": 100,
+            "p50_ms": 29.1671,
+            "p95_ms": 65.386
+          },
+          "db_commit": {
+            "count": 100,
+            "p50_ms": 23.6772,
+            "p95_ms": 42.7093
+          },
+          "db_save_total": {
+            "count": 100,
+            "p50_ms": 26.1745,
+            "p95_ms": 61.7501
+          },
+          "freeze_copy": {
+            "count": 100,
+            "p50_ms": 0.0418,
+            "p95_ms": 0.0595
+          },
+          "operation_total": {
+            "count": 100,
+            "p50_ms": 31.0613,
+            "p95_ms": 67.807
+          },
+          "readback_total": {
+            "count": 100,
+            "p50_ms": 1.9559,
+            "p95_ms": 3.3213
+          },
+          "sql_INSERT": {
+            "count": 100,
+            "p50_ms": 0.7406,
+            "p95_ms": 20.0563
+          },
+          "sql_SELECT": {
+            "count": 100,
+            "p50_ms": 0.6469,
+            "p95_ms": 1.6184
+          }
+        },
+        "variant": "candidate"
+      },
+      {
+        "exit_code": 0,
+        "index": 4,
+        "p95_ms": 37.1042,
+        "paired_commit_fraction_p50": 0.7397051668135134,
+        "raw_sha256": "6f17d78f855910be13d13ec5d44c8c5e754652ef829a7d9aadba817a65603793",
+        "stages": {
+          "asyncio_save_total": {
+            "count": 100,
+            "p50_ms": 28.5546,
+            "p95_ms": 34.7876
+          },
+          "db_commit": {
+            "count": 100,
+            "p50_ms": 22.5125,
+            "p95_ms": 28.0678
+          },
+          "db_save_total": {
+            "count": 100,
+            "p50_ms": 24.9789,
+            "p95_ms": 30.9736
+          },
+          "freeze_copy": {
+            "count": 100,
+            "p50_ms": 0.0371,
+            "p95_ms": 0.0461
+          },
+          "operation_total": {
+            "count": 100,
+            "p50_ms": 30.5823,
+            "p95_ms": 37.0969
+          },
+          "readback_total": {
+            "count": 100,
+            "p50_ms": 1.8886,
+            "p95_ms": 2.8319
+          },
+          "sql_INSERT": {
+            "count": 100,
+            "p50_ms": 0.6387,
+            "p95_ms": 1.2543
+          },
+          "sql_SELECT": {
+            "count": 100,
+            "p50_ms": 0.6318,
+            "p95_ms": 1.19
+          }
+        },
+        "variant": "control"
+      }
+    ]
+  },
+  "commit_server": {
+    "client_commit_p95_ms": 37.6632,
+    "configuration_changed": false,
+    "formal_sample_credit": 0,
+    "model_calls": 0,
+    "paired_server_over_client_p50": 0.974127929661402,
+    "samples": 100,
+    "server_commit_p95_ms": 36.909371,
+    "status": "observed_not_formal_acceptance",
+    "warmups": 10
+  },
+  "owned_database": {
+    "configuration_changed_on_shared_database": false,
+    "formal_sample_credit": 0,
+    "model_calls": 0,
+    "status": "observed_not_formal_acceptance",
+    "workers": [
+      {
+        "index": 1,
+        "model_calls": 0,
+        "operation_p95_ms": 48.7708,
+        "stage_p95_ms": {
+          "asyncio_save_total": 46.3642,
+          "db_commit": 32.6257,
+          "db_save_total": 43.232,
+          "freeze_copy": 0.0496,
+          "operation_total": 48.7645,
+          "readback_total": 3.6975,
+          "sql_INSERT": 13.7893,
+          "sql_SELECT": 2.1497
+        },
+        "variant": "control"
+      },
+      {
+        "index": 2,
+        "model_calls": 0,
+        "operation_p95_ms": 38.2906,
+        "stage_p95_ms": {
+          "asyncio_save_total": 36.2109,
+          "db_commit": 29.0953,
+          "db_save_total": 31.941,
+          "freeze_copy": 0.0536,
+          "operation_total": 38.2844,
+          "readback_total": 2.4617,
+          "sql_INSERT": 2.5685,
+          "sql_SELECT": 0.9631
+        },
+        "variant": "candidate"
+      },
+      {
+        "index": 3,
+        "model_calls": 0,
+        "operation_p95_ms": 51.6242,
+        "stage_p95_ms": {
+          "asyncio_save_total": 48.8819,
+          "db_commit": 39.9085,
+          "db_save_total": 46.8426,
+          "freeze_copy": 0.0627,
+          "operation_total": 51.6184,
+          "readback_total": 2.9482,
+          "sql_INSERT": 2.5222,
+          "sql_SELECT": 1.2085
+        },
+        "variant": "candidate"
+      },
+      {
+        "index": 4,
+        "model_calls": 0,
+        "operation_p95_ms": 41.6146,
+        "stage_p95_ms": {
+          "asyncio_save_total": 39.3967,
+          "db_commit": 32.5103,
+          "db_save_total": 35.1877,
+          "freeze_copy": 0.0464,
+          "operation_total": 41.6081,
+          "readback_total": 2.5724,
+          "sql_INSERT": 1.2943,
+          "sql_SELECT": 0.9695
+        },
+        "variant": "control"
+      }
+    ]
+  },
+  "diagnostic_operations": {
+    "recovery": 220,
+    "snapshot_shared": 440,
+    "database_window_snapshot": 110,
+    "commit_server_snapshot": 110,
+    "snapshot_owned_database": 440,
+    "total": 1320
+  },
+  "new_model_calls": 0,
+  "total_observed_application_model_calls_after_recharge": 574,
+  "formal_sample_credit": 0,
+  "criteria_changed": false,
+  "local_gate_status": "failed",
+  "online_gate_status": "failed",
+  "underlying_storage_cause": "unresolved; no evidence for a specific host disk, Docker scheduling or flushing event",
+  "confirmed_scope": "current SQL/commit timing dominates; same-implementation variance exceeds local relative tolerance",
+  "product_source_changed": false,
+  "shared_database_configuration_changed": false,
+  "own_spring_and_agent_services": "stopped",
+  "snapshot_cleanup": [
+    {
+      "port": 13326,
+      "remaining_diagnostic_snapshots": 0
+    },
+    {
+      "port": 13336,
+      "remaining_diagnostic_snapshots": 0
+    }
+  ],
+  "new_apks": 0,
+  "r4_scope_proposal": "pending_explicit_approval; not implemented",
+  "master_merged": false,
+  "evidence_sha256": {
+    "static-summary.json": "86d7ed33e8a895dfdaac8b3f83f5551413d6a1b418235d0dd85b5175e4917ef4",
+    "stage-summary.json": "7e0db241efabbb4f2223b9804bb9a85fc825109f34deedd1be0ec699cf0d7c83",
+    "snapshot-summary.json": "20f96ac2c517d4c71a8d0a43781e8f581e46792b55a43fdb42c07d300ade7fa7",
+    "database-summary.json": "b9b407a79990ae95f450c5dde70de69676eb1124ec96b890a2f36d03a603c0fc",
+    "database-window-summary.json": "743757c93739f4e539efb28a2d87c70e8d9cfdb3452a1862f990c9ac90422eb9",
+    "commit-server-summary.json": "1f04d354c2f29ce98e9bc4e36023124bd8beb51890003b60caac4194e8bbf88f",
+    "owned-db-summary.json": "a0de97a52986dd4456b241d94ac0f16d3b1f257994bdb2b9581281a2d4b347ff",
+    "dependency-identity.json": "c200fc7af6e6b30e3d4b00c604e0578041143c73485e1b79825788b6e1fe3321"
+  }
+}
