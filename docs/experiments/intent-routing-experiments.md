@@ -2728,3 +2728,8 @@ TL09.1–5证据已齐，待精确双仓提交后回写勾选。遗留非阻塞�
 目的：避免旧评分器把检查点成功但完成事务回滚判通过，并阻止故障预热继续消耗正式付费样本。版本：候选产品fc331f5/e65a7b8未改；驱动5文件增量，精确验证树6a217fe、检出78cc6f4。命令：run_python.py -m pytest tests/ag06_performance（真实AG03/AG04 MySQL环境）及verify_completion_guard_isolated.py；最终开发与隔离各148/148、0失败/错误/跳过，编译0、退出0；旧13断言失败、归属1失败、多turn1失败各保留。只读verify_round2_existing_receipts.py对400scope/413run/450turn核查，449正常、仅原死锁turn拒绝，537.114ms；首版37个合法同run多turn误报保留，独立红测后改为逐turn唯一性，未改产品/标准。
 
 对照提案从原master81dbbdd直接派生068c5e2，只补与候选相同的task_store活动唯一键定位。verify_control_correctness_locally.py原2失败（1指定锁等待断言、1真实1213死锁），单补丁2/2通过，退出0；首审计因误把1213要求为断言而退出1保留，未重跑旧对照。控制变量：同真实MySQL8、相同测试、无模型/HTTP业务、原持久化/隔离不变。影响：门控完成但正式对照修订待用户批准；原r3标准/清单/阈值全文保持，局部两轮和线上两轮失败不改判，AG06仍40/49。用户充值后本次新增付费模型0，探针也尚未执行；只在下次在线前必要时做一次。证据：completion-guard-r1-summary.json、补充规格/计划与08执行报告。
+
+
+## AG06-08-M20：批准共同正确性对照后的受信身份与隔离验证
+
+目的：在付费请求前拒绝授权缺失、全文/父提交/补丁/全树漂移与换Phone越权。控制变量：原r3所有性能/安全/质量门槛、12旅程/216预热/648正式、原规范全文保持；仅Agent对照为批准的068c5e2，新驱动/清单与完整补充绑定。命令：run_python.py -m pytest tests/ag06_performance；14个新负例先红后绿，完整开发162/162、31.29s、退出0；verify_control_correction_isolated.py精确9文件Git检出编译0、162/162、0跳过、退出0，验证树87793065ec7517be47b573868528601e78c858df。原对照插桩apply --check退出0，无源码改写。新增付费模型0，实际在线测量未完成，不能把本地通过写成正式性能达标。影响：CB-03开发已通过，待提交/冻结和一次必要快模型前置、原必需真实冒烟后再运行新完整矩阵；局部/线上原失败保留，AG06仍40/49，合master另问。证据：control-correctness-development-r1-summary.json及08报告。

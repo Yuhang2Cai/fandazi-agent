@@ -59,3 +59,6 @@ config/acceptance/ag06-thresholds-r*.yaml text eol=lf
 config/acceptance/verification-policy-ag06-r*.yaml text eol=lf
 config/acceptance/tasks/ag06-latency-resources-r*.yaml text eol=lf
 tests/ag06_performance/*.py text eol=lf
+# 共同正确性补充的两个新配置名不匹配旧r*模式，独立检出仍须保留完整LF摘要。
+config/acceptance/verification-policy-ag06-control-correctness-r1.yaml text eol=lf
+config/acceptance/tasks/ag06-latency-resources-control-correctness-r1.yaml text eol=lf

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import yaml
 from tests.ag05_evaluation.performance import REQUIRED_JOURNEY_TYPES
+from tests.ag06_performance.control_baseline import CORRECTED
 
 MATRIX={"concurrency":[1,5,20],"batches":3,"warmup_per_cell":12,"samples_per_cell":36}
 """正式矩阵沿用AG05冻结分母，不能从命令行减少样本。"""
@@ -52,6 +53,9 @@ def load_manifest(path,*,root=None):
         raise ValueError("AG06安全族或回归身份缺失")
     expected_files=FILE_KEYS|{'measurement_specification','measurement_plan'} if r2 else FILE_KEYS
     if r3:expected_files=expected_files|{'scope_specification','projection_inputs'}
+    if raw['control']['agent']==CORRECTED:
+        # 只有本次直接批准的新对照必须追加两份完整补充绑定，旧清单不放宽字段。
+        expected_files=expected_files|{'control_correction_specification','control_correction_plan'}
     if not isinstance(raw["files"],dict) or set(raw["files"])!=expected_files:
         raise ValueError("AG06冻结输入不完整")
     for label,entry in raw["files"].items():

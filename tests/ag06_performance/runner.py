@@ -14,6 +14,7 @@ from tests.ag06_performance.scoring import evaluate_ag06
 from tests.ag06_performance.resources import ResourceMonitor
 from tests.ag06_performance.preparation import PreparationEnvironment
 from tests.ag06_performance.completion import verify_completed_turns
+from tests.ag06_performance.control_baseline import CORRECTED,make_control_correction_binding,validate_control_correction
 from tests.ag05_evaluation import performance as base
 
 def reserve_output(path):
@@ -77,6 +78,10 @@ def freeze_sources(manifest_path,agent_root,phone_root,output):
     if 'projection_relative_mode' in manifest:
         # 适用范围是本次用户批准的版本化标准，不能由任一原始样本自行上报。
         result['projection_relative_mode']=manifest['projection_relative_mode']
+    if manifest['control']['agent']==CORRECTED:
+        # 新对照的正式与v2入口共用同一授权/全树门控，不能绕过另写的冻结脚本。
+        result['control_correction_authorization']=make_control_correction_binding(agent_root,manifest)
+        validate_control_correction(result,manifest)
     base._atomic_json(output,result)
     return result
 
@@ -164,6 +169,7 @@ def validate_freeze(path,manifest_path):
     for variant in ("control","candidate"):
         if set(frozen["sources"].get(variant,{}))!={"agent","phone"}:
             raise ValueError("AG06双仓候选缺失")
+    validate_control_correction(frozen,manifest)
     return frozen
 
 def should_stop(report,thresholds):

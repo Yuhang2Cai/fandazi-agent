@@ -1,0 +1,1809 @@
+# 仅AG06动作绑定批准后的新清单；其他项目动作和全部必需项保持。
+# AG06 r3显式策略，其余任务不变；r1/r2策略均保留。
+schema_version: acceptance-policy-v1
+stages:
+- V0
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+evidence_statuses:
+- new_run
+- reused_exact
+- reused_unaffected
+- pending
+- blocked
+- failed
+- not_applicable
+unknown_scope_actions:
+- crossrepo.contract-combination
+- agent.full-regression
+- spring.full-regression
+categories:
+  documentation_progress:
+    patterns:
+    - docs/TODO.md
+    - docs/verification/**
+    actions:
+    - docs.audit
+  frozen_governance:
+    patterns:
+    - .gitattributes
+    - AGENTS.md
+    - docs/superpowers/specs/**
+    - docs/superpowers/plans/**
+    - docs/verification/acceptance-workflow.md
+    - config/acceptance/**
+    actions:
+    - acceptance.driver-guards
+    - acceptance.directed
+    - acceptance.combination
+  acceptance_driver:
+    patterns:
+    - tests/acceptance/**
+    actions:
+    - acceptance.driver-guards
+    - acceptance.directed
+    - acceptance.combination
+  intent_routing:
+    patterns:
+    - intent/**
+    - node/decisionNode.py
+    - node/routerNode.py
+    - config/intent_templates.yaml
+    - config/local_exact_intents.yaml
+    actions:
+    - agent.intent13-directed
+    - quality.intent13
+  context_coreference:
+    patterns:
+    - conversation/**
+    - memory/**
+    - config/conversation_context.yaml
+    - config/conversation_intent_policy.yaml
+    actions:
+    - agent.context-directed
+    - quality.context
+  task_lifecycle:
+    patterns:
+    - config/task_lifecycle.yaml
+    - service/task_*.py
+    - tests/task_*.py
+    actions:
+    - agent.task-lifecycle-directed
+    - live.task-lifecycle
+  goal_recovery:
+    patterns:
+    - goals/**
+    - config/goal_recovery.yaml
+    - tests/goal_*.py
+    actions:
+    - agent.goal-recovery-directed
+    - live.goal-recovery
+  tool_authorization_write:
+    patterns:
+    - service/providers.py
+    - service/spring_client.py
+    - dag/executor.py
+    - service/task_authority.py
+    actions:
+    - crossrepo.contract-combination
+    - live.goal-recovery
+  protocol_database:
+    patterns:
+    - config/contracts/**
+    - database/**
+    - persistence/**
+    actions:
+    - crossrepo.contract-combination
+    - spring.full-regression
+  android_logic:
+    patterns:
+    - android-app/app/src/main/**
+    actions:
+    - android.assemble
+    - android.full-regression
+  android_resources:
+    patterns:
+    - android-app/app/src/main/res/**
+    - android-app/maestro/**
+    actions:
+    - android.assemble
+    - ui.maestro.task-lifecycle
+    - ui.maestro.goal-recovery
+    - ui.maestro.goal-recovery-states
+  performance_path:
+    patterns:
+    - tests/run_*performance.py
+    - tests/*performance_support.py
+    actions:
+    - performance.context
+    - performance.task-lifecycle
+    - performance.goal-recovery
+  public_runtime:
+    patterns:
+    - service/**
+    - graph/**
+    - dag/**
+    - states/**
+    - utils/**
+    actions:
+    - agent.full-regression
+    - crossrepo.contract-combination
+  ag05_evaluation:
+    patterns:
+    - config/acceptance/ag05-*.yaml
+    - tests/ag05_evaluation/**
+    - tests/fixtures/ag05-end-to-end/**
+    actions:
+    - acceptance.ag05-corpus
+    - acceptance.ag05-driver-guards
+    - agent.ag05-directed
+    - crossrepo.ag05-combination
+    - live.ag05
+    - ui.maestro.ag05
+    - quality.ag05
+    - performance.ag05
+actions:
+  acceptance.ag05-corpus:
+    stage: V0
+    repository: agent
+    handler: pytest_files
+    depends_on: []
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 300
+    parameters:
+      test_paths:
+      - tests/ag05_evaluation/test_corpus.py
+    required_artifacts: []
+  acceptance.ag05-driver-guards:
+    stage: V2
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag05-corpus
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 600
+    parameters:
+      test_paths:
+      - tests/ag05_evaluation/test_scoring.py
+      - tests/ag05_evaluation/test_driver_guards.py
+    required_artifacts: []
+  agent.ag05-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag05-driver-guards
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - intent13
+    - context_coreference
+    - task_lifecycle
+    - goal_recovery
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      test_paths:
+      - tests/ag05_evaluation/test_corpus.py
+      - tests/ag05_evaluation/test_scoring.py
+      - tests/ag05_evaluation/test_driver_guards.py
+      - tests/ag05_evaluation/test_adapters.py
+      - tests/ag05_evaluation/test_replay.py
+    required_artifacts: []
+  crossrepo.ag05-combination:
+    stage: V4
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - agent.ag05-directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      test_paths:
+      - tests/ag05_evaluation/test_replay.py
+      - tests/test_cross_repo_contracts.py
+    required_artifacts: []
+  live.ag05:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on:
+    - crossrepo.ag05-combination
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - intent13
+    - context_coreference
+    - task_lifecycle
+    - goal_recovery
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters:
+      module: tests.ag05_evaluation.cli
+      arguments:
+      - live
+    required_artifacts: []
+  ui.maestro.ag05:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on:
+    - android.assemble
+    - live.ag05
+    resources:
+    - android_device
+    - maestro
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - adb
+    - maestro
+    - android_device
+    risk_tags:
+    - task_lifecycle
+    - goal_recovery
+    - android_ui
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      workdir: android-app
+      flow: maestro/ag04-goal-recovery-operation.yaml
+    required_artifacts: []
+  quality.ag05:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.ag05
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - intent13
+    - context_coreference
+    - task_lifecycle
+    - goal_recovery
+    - quality
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 21600
+    parameters:
+      module: tests.ag05_evaluation.cli
+      arguments:
+      - score
+    required_artifacts: []
+  performance.ag05:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.ag05
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - performance
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - performance_conditions
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 43200
+    parameters:
+      module: tests.ag05_evaluation.cli
+      arguments:
+      - performance
+    required_artifacts: []
+  docs.audit:
+    stage: V0
+    repository: agent
+    handler: internal_check
+    depends_on: []
+    resources: []
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: []
+    identity_inputs:
+    - specifications
+    - plans
+    parallel_safe: true
+    timeout_seconds: 60
+    parameters:
+      check: documentation_diff
+    required_artifacts: []
+  acceptance.driver-guards:
+    stage: V2
+    repository: agent
+    handler: pytest_files
+    depends_on: []
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 180
+    parameters:
+      test_paths:
+      - tests/acceptance/test_driver_guards.py
+    required_artifacts: []
+  acceptance.directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - acceptance.driver-guards
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: []
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 300
+    parameters:
+      test_paths:
+      - tests/acceptance/test_models.py
+      - tests/acceptance/test_actions.py
+      - tests/acceptance/test_selection.py
+      - tests/acceptance/test_fingerprint.py
+      - tests/acceptance/test_preflight.py
+      - tests/acceptance/test_evidence.py
+    required_artifacts: []
+  acceptance.combination:
+    stage: V4
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - acceptance.directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: []
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - test_drivers
+    - action_registry
+    parallel_safe: false
+    timeout_seconds: 300
+    parameters:
+      test_paths:
+      - tests/acceptance
+    required_artifacts: []
+  agent.intent13-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on: []
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - intent13
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 600
+    parameters:
+      test_paths:
+      - tests/test_intent_orchestrator.py
+      - tests/test_intent13_output_contract.py
+    required_artifacts: []
+  agent.context-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - agent.intent13-directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - context_coreference
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 900
+    parameters:
+      test_paths:
+      - tests/test_context_intent_rule_matrix.py
+      - tests/test_coreference_rules.py
+    required_artifacts: []
+  agent.task-lifecycle-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - agent.context-directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - task_lifecycle
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 900
+    parameters:
+      test_paths:
+      - tests/test_task_continue_stop.py
+      - tests/test_task_write_reconciliation.py
+    required_artifacts: []
+  agent.goal-recovery-directed:
+    stage: V3
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - agent.task-lifecycle-directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - goal_recovery
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 900
+    parameters:
+      test_paths:
+      - tests/test_goal_recovery.py
+      - tests/test_goal_receipts.py
+    required_artifacts: []
+  crossrepo.contract-combination:
+    stage: V4
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - agent.task-lifecycle-directed
+    - agent.goal-recovery-directed
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 900
+    parameters:
+      test_paths:
+      - tests/test_cross_repo_contracts.py
+      - tests/test_agent_service_e2e_live.py
+    required_artifacts: []
+  live.intent13:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on:
+    - agent.intent13-directed
+    resources:
+    - model_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    risk_tags:
+    - intent13
+    - real_tools
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - intent13
+      - --mode
+      - execute
+    required_artifacts:
+    - artifacts/ag05-09/intent13-execution.json
+  live.context:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on:
+    - agent.context-directed
+    resources:
+    - model_service
+    - mysql
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    risk_tags:
+    - context_coreference
+    - real_tools
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 3600
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - context
+      - --mode
+      - execute
+    required_artifacts:
+    - artifacts/ag05-09/context-execution.json
+  live.task-lifecycle:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on:
+    - crossrepo.contract-combination
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - task_lifecycle
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 5400
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - task-lifecycle
+      - --mode
+      - execute
+    required_artifacts:
+    - artifacts/ag05-09/task-lifecycle-execution.json
+  live.goal-recovery:
+    stage: V5
+    repository: agent
+    handler: python_module
+    depends_on:
+    - crossrepo.contract-combination
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - goal_recovery
+    - real_tools
+    - authorization
+    - unknown_write
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 5400
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - goal-recovery
+      - --mode
+      - execute
+    required_artifacts:
+    - artifacts/ag05-09/goal-recovery-execution.json
+  android.assemble:
+    stage: V6
+    repository: phone
+    handler: gradle_tasks
+    depends_on:
+    - crossrepo.contract-combination
+    resources:
+    - gradle
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - java
+    - gradle
+    risk_tags:
+    - android_ui
+    - isolated_build
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - build_tools
+    - build_parameters
+    parallel_safe: false
+    timeout_seconds: 3600
+    parameters:
+      workdir: android-app
+      tasks:
+      - :app:testDebugUnitTest
+      - :app:lintDebug
+      - :app:assembleDebug
+      - :app:assembleDebugAndroidTest
+    required_artifacts: []
+  ui.maestro.task-lifecycle:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on:
+    - android.assemble
+    - live.task-lifecycle
+    resources:
+    - android_device
+    - maestro
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - adb
+    - maestro
+    - android_device
+    risk_tags:
+    - task_lifecycle
+    - android_ui
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      workdir: android-app
+      flow: maestro/ag03-task-lifecycle.yaml
+    required_artifacts: []
+  ui.maestro.goal-recovery:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on:
+    - android.assemble
+    - live.goal-recovery
+    resources:
+    - android_device
+    - maestro
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - adb
+    - maestro
+    - android_device
+    risk_tags:
+    - goal_recovery
+    - android_ui
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      workdir: android-app
+      flow: maestro/ag04-goal-recovery-operation.yaml
+    required_artifacts: []
+  ui.maestro.goal-recovery-states:
+    stage: V6
+    repository: phone
+    handler: maestro_flow
+    depends_on:
+    - android.assemble
+    - live.goal-recovery
+    resources:
+    - android_device
+    - maestro
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - adb
+    - maestro
+    - android_device
+    risk_tags:
+    - goal_recovery
+    - android_ui
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    parameters:
+      workdir: android-app
+      flow: maestro/ag04-goal-recovery-states.yaml
+    required_artifacts: []
+  quality.intent13:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.intent13
+    resources:
+    - model_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    risk_tags:
+    - intent13
+    - quality
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 3600
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - intent13
+      - --mode
+      - verify
+    required_artifacts:
+    - artifacts/ag05-09/intent13-quality.json
+  quality.context:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.context
+    resources:
+    - model_service
+    - mysql
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    risk_tags:
+    - context_coreference
+    - quality
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 5400
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - context
+      - --mode
+      - verify
+    required_artifacts:
+    - artifacts/ag05-09/context-quality.json
+  quality.task-lifecycle:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.task-lifecycle
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - task_lifecycle
+    - quality
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 7200
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - task-lifecycle
+      - --mode
+      - verify
+    required_artifacts:
+    - artifacts/ag05-09/task-lifecycle-quality.json
+  quality.goal-recovery:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.goal-recovery
+    resources:
+    - model_service
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - model_service
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - goal_recovery
+    - quality
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - model
+    - prompt
+    - thresholds
+    - database_schema
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 7200
+    parameters:
+      module: tests.ag05_evaluation.layered_quality
+      arguments:
+      - --layer
+      - goal-recovery
+      - --mode
+      - verify
+    required_artifacts:
+    - artifacts/ag05-09/goal-recovery-quality.json
+  performance.context:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.context
+    resources:
+    - mysql
+    - agent_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - mysql
+    - ports
+    risk_tags:
+    - context_coreference
+    - performance
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - database_schema
+    - performance_conditions
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 7200
+    parameters:
+      module: tests.run_context_control_performance
+      arguments: []
+    required_artifacts: []
+  performance.task-lifecycle:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.task-lifecycle
+    resources:
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - task_lifecycle
+    - performance
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - database_schema
+    - performance_conditions
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters:
+      module: tests.run_task_lifecycle_performance
+      arguments: []
+    required_artifacts: []
+  performance.goal-recovery:
+    stage: V7
+    repository: agent
+    handler: python_module
+    depends_on:
+    - live.goal-recovery
+    resources:
+    - mysql
+    - agent_service
+    - spring_service
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    - private_config
+    - mysql
+    - java
+    - ports
+    risk_tags:
+    - goal_recovery
+    - performance
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - datasets
+    - database_schema
+    - performance_conditions
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters:
+      module: tests.run_goal_recovery_performance
+      arguments: []
+    required_artifacts: []
+  agent.full-regression:
+    stage: V8
+    repository: agent
+    handler: pytest_files
+    depends_on:
+    - crossrepo.contract-combination
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - full_regression
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - test_drivers
+    - dependencies
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters:
+      test_paths:
+      - tests
+    required_artifacts: []
+  agent.isolated-build:
+    stage: V8
+    repository: agent
+    handler: python_module
+    depends_on:
+    - agent.full-regression
+    resources:
+    - python
+    preflight:
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags:
+    - isolated_build
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - dependencies
+    - build_parameters
+    parallel_safe: false
+    timeout_seconds: 900
+    parameters:
+      module: compileall
+      arguments:
+      - -q
+      - service
+      - conversation
+      - dag
+      - goals
+      - tests/acceptance
+    required_artifacts: []
+  spring.full-regression:
+    stage: V8
+    repository: phone
+    handler: maven_tests
+    depends_on:
+    - crossrepo.contract-combination
+    resources:
+    - maven
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - java
+    - maven
+    risk_tags:
+    - full_regression
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - database_schema
+    - dependencies
+    - build_parameters
+    parallel_safe: false
+    timeout_seconds: 10800
+    parameters:
+      workdir: backend
+      tests: []
+    required_artifacts: []
+  spring.isolated-build:
+    stage: V8
+    repository: phone
+    handler: maven_package
+    depends_on:
+    - spring.full-regression
+    resources:
+    - maven
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - java
+    - maven
+    risk_tags:
+    - isolated_build
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - database_schema
+    - dependencies
+    - build_parameters
+    parallel_safe: false
+    timeout_seconds: 3600
+    parameters:
+      workdir: backend
+      skip_tests: true
+    required_artifacts: []
+  android.full-regression:
+    stage: V8
+    repository: phone
+    handler: gradle_tasks
+    depends_on:
+    - ui.maestro.task-lifecycle
+    - ui.maestro.goal-recovery
+    - ui.maestro.goal-recovery-states
+    resources:
+    - gradle
+    preflight:
+    - git
+    - evidence_directory
+    - resources
+    - java
+    - gradle
+    risk_tags:
+    - android_ui
+    - full_regression
+    - isolated_build
+    identity_inputs:
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - dependencies
+    - build_tools
+    - build_parameters
+    - apk
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 7200
+    parameters:
+      workdir: android-app
+      tasks:
+      - :app:testDebugUnitTest
+      - :app:lintDebug
+      - :app:assembleDebug
+      - :app:assembleDebugAndroidTest
+    required_artifacts: []
+  acceptance.ag06-manifest:
+    stage: V0
+    repository: agent
+    resources: &id001
+    - python
+    preflight: &id002
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: &id003
+    - authorization
+    - unknown_write
+    identity_inputs: &id004
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - thresholds
+    - test_drivers
+    - apk
+    - device
+    - ui_scripts
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: &id005 []
+    handler: python_module
+    depends_on: []
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - validate
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  preflight.ag06-runtime:
+    stage: V1
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - acceptance.ag06-manifest
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - preflight.ag06-runtime
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  acceptance.ag06-driver-guards:
+    stage: V2
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - preflight.ag06-runtime
+    parameters:
+      test_paths:
+      - tests/ag06_performance/test_measurement.py
+      - tests/ag06_performance/test_scoring.py
+      - tests/ag06_performance/test_manifest.py
+      - tests/ag06_performance/test_runner.py
+      - tests/ag06_performance/test_regression.py
+      - tests/ag06_performance/test_microbenchmark.py
+      - tests/ag06_performance/test_local.py
+      - tests/ag06_performance/test_registration.py
+      - tests/ag06_performance/test_equivalence.py
+  unit.ag06-metrics:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/ag06_performance/test_measurement.py
+  unit.ag06-resources:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_resource_lifecycle.py
+  unit.ag06-snapshots:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_snapshot_ownership.py
+  unit.ag06-readonly:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_readonly_scheduler.py
+      - tests/test_ag06_recommendation_reads.py
+  unit.ag06-streaming:
+    stage: V3
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - acceptance.ag06-driver-guards
+    parameters:
+      test_paths:
+      - tests/test_ag06_stream_backpressure.py
+  integration.ag06-components:
+    stage: V4
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - unit.ag06-metrics
+    - unit.ag06-resources
+    - unit.ag06-snapshots
+    - unit.ag06-readonly
+    - unit.ag06-streaming
+    parameters:
+      test_paths:
+      - tests/test_cross_repo_contracts.py
+      - tests/test_ag06_resource_lifecycle.py
+      - tests/test_ag06_snapshot_ownership.py
+      - tests/test_ag06_readonly_scheduler.py
+      - tests/test_ag06_recommendation_reads.py
+      - tests/test_ag06_stream_backpressure.py
+  live.ag06-safety:
+    stage: V5
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - integration.ag06-components
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - live.ag06-safety
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  ui.ag06-journey:
+    stage: V6
+    repository: phone
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: maestro_flow
+    depends_on:
+    - live.ag06-safety
+    parameters:
+      workdir: android-app
+      flow: maestro/ag05-composite-journey.yaml
+  quality.ag06-regression:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - live.ag06-safety
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - quality.ag06-regression
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  performance.ag06-local:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - quality.ag06-regression
+    - ui.ag06-journey
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - performance.ag06-local
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  performance.ag06-online:
+    stage: V7
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 43200
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - performance.ag06-local
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - performance.ag06-online
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  regression.ag06-final:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: pytest_files
+    depends_on:
+    - performance.ag06-online
+    parameters:
+      test_paths:
+      - tests/ag06_performance
+      - tests/acceptance
+  build.ag06-isolated:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - regression.ag06-final
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - build.ag06-isolated
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml
+  delivery.ag06-close:
+    stage: V8
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts: *id005
+    handler: python_module
+    depends_on:
+    - build.ag06-isolated
+    parameters:
+      module: tests.ag06_performance.cli
+      arguments:
+      - action
+      - --id
+      - delivery.ag06-close
+      - --manifest
+      - tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml

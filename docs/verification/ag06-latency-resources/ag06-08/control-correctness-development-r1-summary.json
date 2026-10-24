@@ -1,0 +1,72 @@
+{
+  "status": "development_and_isolation_passed_freeze_pending",
+  "isolated": {
+    "status": "passed",
+    "source": "C:\\ag06-build\\control-correctness-18e152d1f77279d0",
+    "tree": "87793065ec7517be47b573868528601e78c858df",
+    "verification_commit": "45e30680ee77609255f762004dad572aaf69f668",
+    "parent": "81c772a98ab5b2dae5af555374e9e86f7679b83b",
+    "changed_paths": [
+      ".gitattributes",
+      "tests/ag06_performance/control_baseline.py",
+      "tests/ag06_performance/test_control_baseline.py",
+      "tests/ag06_performance/manifest.py",
+      "tests/ag06_performance/runner.py",
+      "config/acceptance/verification-policy-ag06-control-correctness-r1.yaml",
+      "config/acceptance/tasks/ag06-latency-resources-control-correctness-r1.yaml",
+      "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md",
+      "tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml"
+    ],
+    "compile_exit": 0,
+    "test_exit": 0,
+    "tests": 162,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "junit_sha256": "2afc351609359e7c68c298f7085477ea20358bddeaa15132a86348d85e3a6ce2",
+    "model_requests": 0,
+    "source_blob_ids": {
+      ".gitattributes": "2f6f4c7035208426d85bb21af16e40d0713eb759",
+      "tests/ag06_performance/control_baseline.py": "cbb6002659a131d7420f0cd43951e3dd0e3acad6",
+      "tests/ag06_performance/test_control_baseline.py": "21e17ac793db0eb4d2fe23f6b503218634534b46",
+      "tests/ag06_performance/manifest.py": "182c5a4b6cfcd641386eb09480d860be9b583b8a",
+      "tests/ag06_performance/runner.py": "bbc7dd5c8120a9a23d72af663c6c8245e3c2304b",
+      "config/acceptance/verification-policy-ag06-control-correctness-r1.yaml": "c25f5b9b84f612d93c24acafae2f07b34bc896b9",
+      "config/acceptance/tasks/ag06-latency-resources-control-correctness-r1.yaml": "f39bfe7d9a6a4823527f4560d3324e1dc6d2788d",
+      "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "21c0f34f7ce09ab75bbfe4a3f70e0da8cbad080e",
+      "tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml": "8f37095ce6a8999cd0a55b60320e90ade15f514b"
+    },
+    "compile_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "compileall",
+      "-q",
+      "tests/ag06_performance"
+    ],
+    "test_argv": [
+      "C:\\Users\\caid0\\anaconda3\\python.exe",
+      "-m",
+      "pytest",
+      "tests/ag06_performance",
+      "-q",
+      "--tb=short",
+      "--basetemp",
+      "C:/ag06-build/pytest/control-correctness-isolated-r1",
+      "--junitxml",
+      "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-correctness-guards-r1\\isolated.xml"
+    ]
+  },
+  "new_negative_cases": 14,
+  "initial_red_exit": 1,
+  "scope_red_exit": 1,
+  "instrumentation_apply_check_exit": 0,
+  "original_frozen_files_unchanged": true,
+  "new_manifest_sha256": "0c92fa4d5180a49c9ab20b4fe0b209a30d8e7a0186f4865805476892553f51ba",
+  "corrected_control": {
+    "agent": "068c5e26422528e7af3812f01da21e0626bd8cf7",
+    "phone": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+  },
+  "new_paid_model_calls": 0,
+  "local_gate": "failed",
+  "formal_online": "not_run"
+}
