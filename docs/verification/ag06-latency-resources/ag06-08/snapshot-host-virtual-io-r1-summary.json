@@ -1,0 +1,627 @@
+{
+  "status": "bounded_diagnosis_complete_formal_still_blocked",
+  "start_head": "cf30a174ddac509d51175c6dae4934bf82e88b0b",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "ag06_steps": "40/49",
+  "model_calls": 0,
+  "snapshots_total": 220,
+  "warmup": 20,
+  "measured": 200,
+  "formal_credit": 0,
+  "product_fix": false,
+  "snapshot_limit_unchanged": 0.1,
+  "first_guest_diagnostic": {
+    "status": "valid_guest_scsi_and_host_window_evidence",
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "snapshots": 110,
+    "snapshot_p95_ms": 64.9463,
+    "scsi_matched": 1094,
+    "scsi_unmatched_done": 0,
+    "scsi_remaining_start": 1,
+    "scsi_tag_collisions": 0,
+    "scsi_errors_timeouts": 0,
+    "scsi_by_op": {
+      "SYNCHRONIZE_CACHE": {
+        "count": 419,
+        "p95_ms": 4.216999979689717,
+        "max_ms": 10.819999995874241
+      },
+      "WRITE_10": {
+        "count": 675,
+        "p95_ms": 0.31900001340545714,
+        "max_ms": 1.8609999970067292
+      }
+    },
+    "journal_count": 179,
+    "journal_p95_ms": 8.158999989973381,
+    "journal_unmatched": 0,
+    "host_window": {
+      "coverage_epoch_ms": [
+        1792852992293,
+        1792852993418
+      ],
+      "business_commit_window_epoch_ms": [
+        1792852992342.1665,
+        1792852993290.5825
+      ],
+      "counter_elapsed_s": 1.0915826,
+      "physical_transfers": 1478,
+      "physical_avg_transfer_ms": 0.20858227334235455,
+      "disk_read_bytes": 15478784,
+      "disk_write_bytes": 10575872,
+      "query_span_max_ms": 104,
+      "available_bytes_min": 1806581760,
+      "PageReadsPersec_delta": 295,
+      "PageWritesPersec_delta": 0,
+      "PagesInputPersec_delta": 3476,
+      "PagesOutputPersec_delta": 0
+    },
+    "limitations": [
+      "SCSI start/done覆盖虚拟设备驱动/宿主/物理盘和完成通知，不能只命名为物理盘时延",
+      "同设备刷新/jbd2事务可能含别的任务，没有事务到所有flush的唯一因果映射",
+      "宿主原始计数是整窗口均值，不与单次SCSI或P95等同；没有每个flush宿主事件"
+    ]
+  },
+  "joint_guest_diagnostic": {
+    "status": "valid_guest_scsi_and_host_window_evidence",
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "snapshots": 110,
+    "snapshot_p95_ms": 63.7577,
+    "scsi_matched": 977,
+    "scsi_unmatched_done": 0,
+    "scsi_remaining_start": 0,
+    "scsi_tag_collisions": 1,
+    "scsi_ambiguous_requests_excluded": 2,
+    "scsi_errors_timeouts": 0,
+    "scsi_by_op": {
+      "SYNCHRONIZE_CACHE": {
+        "count": 372,
+        "p95_ms": 4.30999998934567,
+        "max_ms": 6.456000002799556
+      },
+      "WRITE_10": {
+        "count": 605,
+        "p95_ms": 0.3539999888744205,
+        "max_ms": 2.2109999845270067
+      }
+    },
+    "journal_count": 163,
+    "journal_p95_ms": 7.675000000745058,
+    "journal_unmatched": 0,
+    "host_window": {
+      "coverage_epoch_ms": [
+        1792853251514,
+        1792853253143
+      ],
+      "business_commit_window_epoch_ms": [
+        1792853251669.6475,
+        1792853252627.7896
+      ],
+      "counter_elapsed_s": 1.5909032,
+      "physical_transfers": 1555,
+      "physical_avg_transfer_ms": 0.20959897106109324,
+      "disk_read_bytes": 16822784,
+      "disk_write_bytes": 10764800,
+      "query_span_max_ms": 660,
+      "available_bytes_min": 1622601728,
+      "PageReadsPersec_delta": 266,
+      "PageWritesPersec_delta": 0,
+      "PagesInputPersec_delta": 3749,
+      "PagesOutputPersec_delta": 0
+    },
+    "limitations": [
+      "SCSI start/done覆盖虚拟设备驱动/宿主/物理盘和完成通知，不能只命名为物理盘时延",
+      "同设备刷新/jbd2事务可能含别的任务，没有事务到所有flush的唯一因果映射",
+      "宿主原始计数是整窗口均值，不与单次SCSI或P95等同；没有每个flush宿主事件"
+    ]
+  },
+  "host_physical": {
+    "status": "same_window_physical_flush_evidence",
+    "model_calls": 0,
+    "new_snapshots": 0,
+    "clock_uncertainty_ms": 1.057436,
+    "clock_limit_ms": 2,
+    "business_commit_window_s": 0.9581420421600342,
+    "physical_flush_in_window": 361,
+    "physical_flush_p50_ms": 2.126,
+    "physical_flush_p95_ms": 2.284,
+    "physical_flush_max_ms": 4.364,
+    "physical_flush_service_p95_ms": 2.192,
+    "physical_flush_union_ms": 756.7070000000049,
+    "host_irp_pairs_full_trace": 485,
+    "host_irp_start_difference_us_max": 2.0,
+    "host_irp_timing_disagreement_excluded": [
+      {
+        "end_us": 7320459,
+        "start_init_us": 7318300,
+        "elapsed_us": 2213.0,
+        "difference_us": 54.0
+      }
+    ],
+    "guest_flush_count": 372,
+    "unique_time_consistent_pairs": 320,
+    "unpaired_or_ambiguous_guest": 52,
+    "pair_difference_p95_ms": 0.24400001635961255,
+    "guest_p95_ms": 4.30999998934567,
+    "read_write_categories": {
+      "pagefile:DiskRead": {
+        "count": 204,
+        "bytes": 12156928,
+        "p95_ms": 1.822
+      },
+      "other_or_unknown:DiskRead": {
+        "count": 173,
+        "bytes": 1466368,
+        "p95_ms": 1.827
+      },
+      "docker_vhd:DiskWrite": {
+        "count": 582,
+        "bytes": 6729728,
+        "p95_ms": 0.081
+      },
+      "other_or_unknown:DiskWrite": {
+        "count": 366,
+        "bytes": 2187264,
+        "p95_ms": 0.059
+      },
+      "trace_self:DiskWrite": {
+        "count": 3,
+        "bytes": 425984,
+        "p95_ms": 0.292
+      },
+      "docker_vhd:DiskRead": {
+        "count": 2,
+        "bytes": 32768,
+        "p95_ms": 0.177
+      }
+    },
+    "slow_examples": [
+      {
+        "sample": 70,
+        "binlog_sync_ms": 17.663999984506518,
+        "entire_commit_ms": 50.389632,
+        "physical_flushes_overlapping": 8,
+        "physical_flush_overlap_ms_at_observed_offsets": [
+          15.218949112661306,
+          15.641523102529753,
+          15.777999984507574
+        ],
+        "physical_flush_ms": [
+          2.266,
+          2.084,
+          2.093,
+          2.498,
+          2.314,
+          2.125,
+          2.094,
+          2.16
+        ]
+      },
+      {
+        "sample": 63,
+        "binlog_sync_ms": 16.467000008560717,
+        "entire_commit_ms": 45.246808,
+        "physical_flushes_overlapping": 7,
+        "physical_flush_overlap_ms_at_observed_offsets": [
+          14.84294912472972,
+          14.762476893960041,
+          14.426000008559647
+        ],
+        "physical_flush_ms": [
+          2.191,
+          2.116,
+          2.056,
+          2.173,
+          2.151,
+          2.219,
+          2.101
+        ]
+      },
+      {
+        "sample": 51,
+        "binlog_sync_ms": 16.45900000585243,
+        "entire_commit_ms": 49.789435,
+        "physical_flushes_overlapping": 7,
+        "physical_flush_overlap_ms_at_observed_offsets": [
+          14.957000005852095,
+          14.855476879134244,
+          14.326664470686978
+        ],
+        "physical_flush_ms": [
+          2.149,
+          2.14,
+          2.094,
+          2.076,
+          2.365,
+          2.136,
+          2.115
+        ]
+      }
+    ],
+    "limitations": [
+      "跨层没有共享请求ID，唯一时间一致性配对不是身份/因果证明",
+      "物理DiskFlush含Windows存储栈和设备等待，不独断为介质硬件耗时",
+      "时钟不确定为前后夹取观察范围，不保证窗口内任意跳变都被检测",
+      "同设备其他任务可参与，不能据此定位或停止某个应用",
+      "原候选相对控制退化未由这次候选单组证明"
+    ]
+  },
+  "cleanup": {
+    "status": "restored_and_stopped",
+    "mysql_instruments_consumers_restored": true,
+    "durability_unchanged": true,
+    "task_lock_released": true,
+    "other_database_clients": 0,
+    "guest_trace_instances_removed": true,
+    "temporary_collectors_removed": true,
+    "host_stop_exit_same_admin_context": 0,
+    "admin_launcher_exit": 0,
+    "new_apks": 0,
+    "model_calls": 0,
+    "retained_host_etl_bytes": 22282240,
+    "retained_reason": "唯一同窗口宿主/内核联合证据，暂保留供离线归因，不以此触发额外业务请求"
+  },
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/candidate-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/capability.json",
+      "sha256": "2feb3e6f51c2cb020940cfe86aa2e255f79ccfc0b5f4d369f99c15972457b362"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/collector.py",
+      "sha256": "908d4261d66212f47929867fe66ee64cc896cf7e5f5c80e85f73c30bc5c36e01"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/failure.json",
+      "sha256": "b3eac9bd7d22c24c8c5ffe899aa85ae20bc521b5bda63508ae83ae2f6177ef0f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/host-counter.log",
+      "sha256": "1f8690991682df83a52e8cc17e288c4bda0be8cfbe4c83a21391c67a379dc2c2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/host-counters.ps1",
+      "sha256": "57da663757633c7af965240a0f53ba462d453fab0f358329c11441cb8a4d080f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/host-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/plan.json",
+      "sha256": "9693916acf6ac14651cae150e38354472c11a55c15912813cf12046fa9bae2ec"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/probe.py",
+      "sha256": "c7d7e0b02e0a49b29fb88a1125dde9182333e6742de05d9871bf73e7af42b56b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/restoration.json",
+      "sha256": "190bc9ebe539ba8a05a919969dc9df284e9d2675a0ca16e172a21ae3d8843585"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/result.json",
+      "sha256": "065a177337f4107631f9e6e904d239da97ebd5eb245e71be309435afa02b5fb3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r1/started.json",
+      "sha256": "ee6c4983ae472ef01d458040e4b7acbee7cadcd089dc3035539c336a630e3e50"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-collector.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-envelope.json",
+      "sha256": "7a7ce23f59a3329be613607f0f028b8e1579dacced6da6160caeb69e91e1ea54"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-trace-meta.json",
+      "sha256": "0e816f566c892d1258fcba7d31cb09c60d8c68d2693724f4386bea67767aaa3d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-trace-ready.json",
+      "sha256": "446b0dd56a5c814c6f6f12429bb35a9695f0959fc9410c2aeeb2b540635405ae"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-trace.txt",
+      "sha256": "f95885411ecec2c7c5b78b71969b09f6dee3249ce3d1290230cb69fa37ba3c74"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-worker-ready.json",
+      "sha256": "a912a3582b9c8f40ec3f6e4a3885ae8293a047d9296744066ecbd3f35e264316"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/candidate.json",
+      "sha256": "1e3f5d55899c373fd6ccfed0648ed16dec742aa506d9d0c90c02114b305d9b7d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/collector.py",
+      "sha256": "908d4261d66212f47929867fe66ee64cc896cf7e5f5c80e85f73c30bc5c36e01"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/counter-preflight/command.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/counter-preflight/host-counters.json",
+      "sha256": "65c4853843245d184403cd370b3b0cbf93f9ec6b259e75548716a9f027e09b9c"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/counter-preflight/host-done",
+      "sha256": "45793884a1c1e0716fe85cb7a2241ddc98c8a0c23969c49fa5719659ce66a0d6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/counter-preflight/host-ready",
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/driver-preflight.json",
+      "sha256": "37a38ef87a1dd6df64614d21e966dcf8429df9f9c1ad2bb0bb48050a6dcb3079"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/host-counter.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/host-counters.json",
+      "sha256": "d2ce6cb22c0ad8341646e8902e85ea37fab72c2fdf0621ee1af88d1aa44009cf"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/host-counters.ps1",
+      "sha256": "13226d8763538ad4b027cea92f3781b756f9b7f74678f00a49cc2a30e0df8322"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/host-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/host-ready",
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/journal-pairs.json",
+      "sha256": "77702f7e2e0492aab708cbbaeba67b1d013bf604e4add0fe68bcd7618405f8d3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/layer-analysis.json",
+      "sha256": "a1022ba21d703804331b8208dfad917e9c746000d2fb14b0b2f9f4edae6c80ec"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/offline-association.json",
+      "sha256": "e72e25f6c0f0521266f91e80b17f78ec31aea460835d3a86eaa178c0f3276f28"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/parsed-sync-events.json",
+      "sha256": "a6f0a176d4ed9b51390b14e073535f9d9b07501da14b11a4ef2434fbc63d2ce9"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/plan.json",
+      "sha256": "9693916acf6ac14651cae150e38354472c11a55c15912813cf12046fa9bae2ec"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/restoration.json",
+      "sha256": "190bc9ebe539ba8a05a919969dc9df284e9d2675a0ca16e172a21ae3d8843585"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/result.json",
+      "sha256": "d63d75ee78290bb7ccc605fe9139a282534b064c8d5492ccfcbbb569d618a9aa"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/scsi-pairs.json",
+      "sha256": "28008bde8e10c471007759ba6fd184494318a43f9f9d5177d16649473c09da30"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-r2/started.json",
+      "sha256": "ee6c4983ae472ef01d458040e4b7acbee7cadcd089dc3035539c336a630e3e50"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/admin-entry.ps1",
+      "sha256": "66445e63a653a9c3cd5ed5b50998edd2df317917ce8522ebb333214137974e8d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/admin-exit.txt",
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/admin-run.log",
+      "sha256": "742e5cc3e5f6db042e1f2ede7053f51c330e0eebc250ecff4930be2793caa8b5"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-collector.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-envelope.json",
+      "sha256": "ec94bbc230208db3a15dd938d25b29c85921cc904e728ef76492d454a037d6e2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-go",
+      "sha256": "200651a8b2d5912f692db89468a7d47d86a3ed6844f48f1b15f2be1d9c9a7e5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-trace-meta.json",
+      "sha256": "ca456019aa4c12cd3c243fabaed423dd9af9eb88dc4c6a0afaaafb1f1886f668"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-trace-ready.json",
+      "sha256": "446b0dd56a5c814c6f6f12429bb35a9695f0959fc9410c2aeeb2b540635405ae"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-trace.txt",
+      "sha256": "4f7a4742d2f9954b6250a67cffeb960dd4e7566d065ba01a9d0f39ee5f21e55d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-worker-ready.json",
+      "sha256": "bf8a33b1c6a133449a85492e66326e01ce24e591448e240f05f5b7ce3b50ad4e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/candidate.json",
+      "sha256": "9caf97e60d40bb47d814c5bc6311f8599ff5541f2d8eb90b715d86de54910770"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/cleanup-verification.json",
+      "sha256": "66d42b86263fc905ed95550a55e4caed9271d07c9fbcfb6bcacf7e3e489ba4e7"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/collector.py",
+      "sha256": "908d4261d66212f47929867fe66ee64cc896cf7e5f5c80e85f73c30bc5c36e01"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/driver-tests-result.json",
+      "sha256": "13fee25293012083ddca703bdc351464afc4ccede538d9047e88442b381b67db"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-counter.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-counters.json",
+      "sha256": "da1fafbe24488ba027aa9bc551e83ff92767f5dae2ac3f2ca3028bfaece20c48"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-counters.ps1",
+      "sha256": "13226d8763538ad4b027cea92f3781b756f9b7f74678f00a49cc2a30e0df8322"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-done",
+      "sha256": "6c45cb72a36e63d522aa54ed8adbd7a29a989474f2f77e0458af8800564ef3cb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-etw-state.json",
+      "sha256": "78a448a540a61645abcd0daa0a19cbadbb21bdb45232723fe6b9e2fd0ccc0294"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-physical-analysis.json",
+      "sha256": "75241e84b7b5f8310adf00fd464574855c1d492a7bd8a6f1ba380b42a1b2ec24"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/default-instance-before.log",
+      "sha256": "a77ba39043544bbf814bea3cb05b5ac87b89a8b56894548ab6ed3a07cf4b9ca3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/disk-detail.csv",
+      "sha256": "609895de9252d62ca00fb72fc54d94e9d8f6ffb082f5a9fbc9c062b0d94e6ad4"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/disk.etl",
+      "sha256": "fb7447ddae1d6c06955b18882fbae2e78721fe13e75999f108d73639cbf01c99"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/host-guest-time-pairs.json",
+      "sha256": "ccc206b3802cde8ab4f69dfb122394bab893397a9490d27032e8556ca633e593"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/loggers-before.log",
+      "sha256": "cf1b9589a01d85722005efb3be00b869f1c16720a9b2dc722a802f5e487273ec"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/own-instance-before.log",
+      "sha256": "a77ba39043544bbf814bea3cb05b5ac87b89a8b56894548ab6ed3a07cf4b9ca3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/raw-disk-events.csv",
+      "sha256": "174701aaf69c21a7e1aac7454504b28f322ebee85f5509a28801dd2349d2ba20"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/snapshot.log",
+      "sha256": "10f4068e89954e2deac10654f3bc40644a130f9b96ca5f3f8150983a14c7befe"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/start.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/stop.log",
+      "sha256": "56f7594e4d60953c950db6c9a06253129b7d11f145d55c129ff61fe31f466486"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/trace-header.txt",
+      "sha256": "36ba68b91824298c2b33506007795da47001fc6468b1b4682b72b4f85dd89b19"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-private/validation-console.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/host-ready",
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/journal-pairs.json",
+      "sha256": "3f7765821afccbffc984d03411b04d6e8ba402a3466f1c5983f9308a0812395f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/layer-analysis.json",
+      "sha256": "f4941776ed2822d4a1ecd1d5cc00db9d725f849fc2cdb4b8caa2305663614e79"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/offline-association.json",
+      "sha256": "ada1792a26fd58a74a1f21f4b6260fb4d71a57d2d8eb9821f6464cc02a514737"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/parsed-sync-events.json",
+      "sha256": "41df8a0a1a44f3426627209e3ed975d91186e41fdcbe68fbbe9e137dbbaf414d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/plan.json",
+      "sha256": "c90b9d06264e56058843b3facf135497445cbce9fc173b7d60470a3c0af24156"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/restoration.json",
+      "sha256": "190bc9ebe539ba8a05a919969dc9df284e9d2675a0ca16e172a21ae3d8843585"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/result.json",
+      "sha256": "9bf522c32f210cc3e27fac529b28d4e6d2b4c8f2872236fe5fa9ce80c6a5bff4"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/scsi-pairs.json",
+      "sha256": "695dc813bcc8f7f3081ce79fca8067263423f25d374b8f96b1f2994e133bad9f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/host-io-joint-r1/started.json",
+      "sha256": "ee6c4983ae472ef01d458040e4b7acbee7cadcd089dc3035539c336a630e3e50"
+    }
+  ],
+  "retained_failures": [
+    "host-io-r1 Windows PowerShell编码前置失败，0快照",
+    "离线SCSI粗键冲突，改按完整地址/tag/命令；联合仍有2歧义请求明确排除",
+    "宿主IRP时间校验1条54微秒差异保留，不进入时序关联"
+  ],
+  "formal_performance_passed": false
+}
