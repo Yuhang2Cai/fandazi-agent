@@ -2834,3 +2834,11 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 - 首失败：外层入口路径误粘、UTF-8无BOM在PowerShell5.1解析错误均未执行业务；已补BOM并同版本验证。管理员r2在wpr -stop保存60秒TimeoutExpired，最终命令记录未落盘；退出码unknown，不能补记0。恢复检查WPR未记录、无wpr/xperf进程，ETL847249408字节；严格xperf解码退出1、丢1044498事件/0缓冲，不可因果归因。-tle仅读坏证据头部，不作为有效验收。
 - 修复/命令：新增自定义轻量WPRP，256KiB×128目标32MiB，无全量FileIO、栈及额外运行时；wpr -profiledetails退出0。停止使用Popen/直接文件日志/副作用前后检查点，超时不杀保存进程，重复入口不重放。run_python.py调用test_disk_trace_driver_r3.py六测试0，disk_trace_probe_admin_r3.py --validate-only为0；均未启动采集、未调用模型。
 - 结论/影响：新r3采集器离线可用，真实轻量复验未运行；原性能未修复、不放宽门槛，原ETL及失败保留。实施计划/报告/共享同步；待管理员用同一短命令一次复验，取得可靠同窗口事件再修实际原因。未完成新正式局部/在线测量，应用调用累计574保持，实际账单unknown。安全摘要docs/verification/ag06-latency-resources/ag06-08/snapshot-etw-recovery-r3-summary.json。
+
+
+### AG06-M33：轻量采集启动冲突与实例隔离修复（2026-10-24）
+
+- 目的/范围：承接M32，管理员真实r3在启动返回3310891009/0xc5583001，start.log为profiles already running；snapshot_executed=false，本次业务/模型0。Agent54acfbb，产品与冻结性能规范不变；原失败全部保留。
+- 原因边界：已证实默认WprApp状态冲突，未证实旧超时遗留来源。工具上下文System32/ADK状态、logman和xperf未发现活动记录，不作为管理员全局结论，也不据版本差异归因。
+- 修复/验证：r4固定System32 WPR、status/start/stop同末尾专用实例参数，管理员侧额外只读记录默认实例与ETW列表，不全局取消。run_python.py调用test_disk_trace_driver_r4.py十测试通过（原六项加四项实例/防误停/错误码回归）；disk_trace_probe_admin_r4.py --validate-only退出0，专用实例只读状态未记录。均无模型/业务请求，真实r4未运行。
+- 结论/影响：仅临时仪器已修并离线验证，不能宣称真实启动或性能通过。7份冻结摘要保持，40/49、原10%及线上/09未完成；新模型0，累计应用观察574不变、账单unknown。不自动重跑付费/正式矩阵、不合master。安全摘要snapshot-etw-instance-r4-summary.json，报告/计划/TODO已同步共享。

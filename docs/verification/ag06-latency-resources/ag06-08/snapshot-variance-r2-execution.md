@@ -78,3 +78,16 @@ MySQL事件计时和NULL语义依据[官方8.0计时文档](https://dev.mysql.co
 本轮新运行test_disk_trace_driver_r3.py：6个离线测试全部通过，覆盖保存超时、不杀进程、成功/失败退出、百万事件或缓冲丢失拒绝、缺样本/解码错误拒绝、完整零丢失可分析和重复入口不重放。run_python.py调用disk_trace_probe_admin_r3.py --validate-only退出0，实际WPR仅解析配置、不启动记录。短入口及其下游脚本继续保留UTF-8 BOM并在Windows PowerShell5.1检查。
 
 当前短命令已更新到r3，但新真实采集尚未执行：`& 'D:/project/-Demo-master/.runtime/ag06-disktrace.ps1'`。后续仍需管理员执行一次轻量复验；正在保存时再运行只检查进度，不追加业务。原r2失败、ETL及源码保留。安全摘要见[snapshot-etw-recovery-r3-summary.json](snapshot-etw-recovery-r3-summary.json)。AG06仍40/49，原快照10%未通过，SP-02继续等待可靠的同窗口证据，SP-03未运行；新增模型0，无付费/正式矩阵、产品改动或合master。
+
+
+## 2026-10-24 轻量r3启动失败与专用实例r4
+
+用户实际运行r3，start_exit=3310891009（0xc5583001），原start.log明确为“The profiles are already running.”；snapshot_executed=false，快照文件不存在，本次快照/模型均0。原r3检查点和日志保留，不改为通过。
+
+已证实启动被WPR默认实例状态冲突拒绝；尚未证实该状态由旧保存超时遗留还是其他上下文造成。本工具上下文分别调用System32/ADK的wpr -status、logman query -ets、xperf -loggers均显示未记录或无活动日志，但不能据此否定管理员启动时的冲突。此前报告“无人记录/无遗留”应限定为当时工具上下文观察，不能当全局保证。两份WPR版本分别10.0.26100.9711/10.0.26100.6901，不据版本差异直接归因。
+
+r4修复：固定C:/Windows/System32/wpr.exe，状态/启动/停止全部附相同末尾参数-instancename AG06SnapshotDiskR4_20261024；使用新证据目录，不改旧失败。管理员运行时另只读保存默认实例详情及logman列表。不会全局cancel或停止归属不明的会话。该错误与默认WprApp复用及实例参数约束有[微软原始说明](https://devblogs.microsoft.com/performance-diagnostics/controlling-the-event-session-name-with-the-instance-name/)，现场遗留来源仍需管理员同上下文证据，不能从文档推断。
+
+本轮run_python.py调用test_disk_trace_driver_r4.py：10测试通过，覆盖原6项超时/完整性/防重放以及新增同实例固定二进制、禁止全局取消、已占用前置拒绝、实际错误码模拟后零业务。调用disk_trace_probe_admin_r4.py --validate-only退出0，专用实例只读状态显示未记录。以上均非真实采集，不能声称启动已复验成功。7份冻结文件完整摘要未变。
+
+同一短入口已更新到r4，UTF-8 BOM保留；需管理员一次真实复验。启动成功才会执行至多110条零模型快照，失败立即保留状态，不重试；重复入口只读取本次检查点。源QA及安全汇总见[snapshot-etw-instance-r4-summary.json](snapshot-etw-instance-r4-summary.json)。AG06仍40/49、原快照10%阻塞及线上/09未完成；新增模型0，未改产品、未重跑付费或正式矩阵、未合master。
