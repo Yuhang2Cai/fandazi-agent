@@ -1,0 +1,290 @@
+{
+  "status": "readiness_audit_only",
+  "agent_head": "bd1d13fc88078535965b177035587070f689d0d6",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "explicit_r4_validate": {
+    "status": "valid",
+    "task_id": "ag06-latency-resources",
+    "candidate_id": "cf72e65da17e14a535d5b9f42e78f3d18ec940cec3b9d24bb97044b6f0adec7d",
+    "evidence_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\ag06-08\\night-readiness-r1\\v0-r4"
+  },
+  "performance_manifest_valid": "ag06-performance-r4",
+  "raw_frozen_count": 20,
+  "required_actions": 19,
+  "dependency_closure": [
+    "acceptance.ag06-driver-guards",
+    "acceptance.ag06-manifest",
+    "agent.context-directed",
+    "agent.full-regression",
+    "agent.goal-recovery-directed",
+    "agent.intent13-directed",
+    "agent.task-lifecycle-directed",
+    "build.ag06-isolated",
+    "crossrepo.contract-combination",
+    "delivery.ag06-close",
+    "integration.ag06-components",
+    "live.ag06-safety",
+    "performance.ag06-local",
+    "performance.ag06-online",
+    "preflight.ag06-runtime",
+    "quality.ag06-regression",
+    "regression.ag06-final",
+    "ui.ag06-journey",
+    "unit.ag06-metrics",
+    "unit.ag06-readonly",
+    "unit.ag06-resources",
+    "unit.ag06-snapshots",
+    "unit.ag06-streaming"
+  ],
+  "default_policy_differences": {
+    "acceptance.ag06-manifest": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "validate",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest.yaml"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "validate",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "preflight.ag06-runtime": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "preflight.ag06-runtime"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "preflight.ag06-runtime",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "acceptance.ag06-driver-guards": {
+      "default": {
+        "test_paths": [
+          "tests/ag06_performance/test_measurement.py",
+          "tests/ag06_performance/test_scoring.py",
+          "tests/ag06_performance/test_manifest.py",
+          "tests/ag06_performance/test_runner.py",
+          "tests/ag06_performance/test_regression.py"
+        ]
+      },
+      "r4": {
+        "test_paths": [
+          "tests/ag06_performance/test_measurement.py",
+          "tests/ag06_performance/test_scoring.py",
+          "tests/ag06_performance/test_manifest.py",
+          "tests/ag06_performance/test_runner.py",
+          "tests/ag06_performance/test_regression.py",
+          "tests/ag06_performance/test_microbenchmark.py",
+          "tests/ag06_performance/test_local.py",
+          "tests/ag06_performance/test_registration.py",
+          "tests/ag06_performance/test_equivalence.py",
+          "tests/ag06_performance/test_recovery_equivalence.py",
+          "tests/ag06_performance/test_recovery_receipts.py",
+          "tests/ag06_performance/test_recovery_r4.py",
+          "tests/ag06_performance/test_frozen_bridge.py"
+        ]
+      }
+    },
+    "live.ag06-safety": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "live.ag06-safety"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "live.ag06-safety",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "quality.ag06-regression": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "quality.ag06-regression"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "quality.ag06-regression",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "performance.ag06-local": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "performance.ag06-local"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "performance.ag06-local",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "performance.ag06-online": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "performance.ag06-online"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "performance.ag06-online",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "build.ag06-isolated": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "build.ag06-isolated"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "build.ag06-isolated",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    },
+    "delivery.ag06-close": {
+      "default": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "delivery.ag06-close"
+        ]
+      },
+      "r4": {
+        "module": "tests.ag06_performance.cli",
+        "arguments": [
+          "action",
+          "--id",
+          "delivery.ag06-close",
+          "--manifest",
+          "tests/fixtures/ag06-latency-resources/manifest-r4.yaml"
+        ]
+      }
+    }
+  },
+  "product_changes": {
+    "post_r4": [],
+    "post_lock_fix": [],
+    "original_07": [
+      "conversation/task_store.py"
+    ]
+  },
+  "isolated_subtrees": {
+    "service": {
+      "current": "5490833f32c9bac085a9fea2731da044563229fd",
+      "old": "5490833f32c9bac085a9fea2731da044563229fd"
+    },
+    "conversation": {
+      "current": "0b3e621861e7d2bc604f03b6d6583c02ebad6cc7",
+      "old": "0b3e621861e7d2bc604f03b6d6583c02ebad6cc7"
+    },
+    "intent": {
+      "current": "d48ff23919ed2a4caa25b4794081dcdfc7e89a2e",
+      "old": "d48ff23919ed2a4caa25b4794081dcdfc7e89a2e"
+    },
+    "dag": {
+      "current": "9a1babcdf670fd3c328ab35db026655280b6ead4",
+      "old": "9a1babcdf670fd3c328ab35db026655280b6ead4"
+    },
+    "goals": {
+      "current": "de1324549f5331abf61aedb5912aa4ff8351ec64",
+      "old": "de1324549f5331abf61aedb5912aa4ff8351ec64"
+    },
+    "config": {
+      "current": "e26f461c2ff93a290dae0f911c178ffda6fc3b67",
+      "old": "e26f461c2ff93a290dae0f911c178ffda6fc3b67"
+    },
+    "tests": {
+      "current": "5b9c96f874c6782c63298fd9b8ab305abd0e4fa6",
+      "old": "5b9c96f874c6782c63298fd9b8ab305abd0e4fa6"
+    }
+  },
+  "old_isolated_tree": "182ed689499e7a53254dff2b2d9da72423f1feb0",
+  "old_junit_cases": 229,
+  "old_junit_sha256": "64476d997da043028abadad7a613615981660169242f0cccefd6ef3bef1fcb8d",
+  "android_tree": {
+    "current": "6670567593c64bafbac1b932d6bdf01e8c8a9edc",
+    "ui": "6670567593c64bafbac1b932d6bdf01e8c8a9edc"
+  },
+  "model_calls": 0,
+  "new_snapshots": 0,
+  "ag06_steps": "40/49",
+  "final_actions_executed": false,
+  "formal_performance_passed": false,
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/night-readiness-r1/readiness-verification.json",
+      "sha256": "866e29921621d04fe5943f8b79839948a54a7ce297b44eb530ab567fbcb20174"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/night-readiness-r1/static-input-audit.json",
+      "sha256": "5d65c05735f7d7d2ccc401023afd71ab2b7d6aa898a9037dc080bb983f5ff431"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/night-readiness-r1/v0-r4/manifest.json",
+      "sha256": "0dcc71d4bf018a5b5ecc4c36079edba8b33922b7baff58c88883e9965ff0e395"
+    }
+  ]
+}
