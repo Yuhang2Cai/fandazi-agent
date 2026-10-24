@@ -2976,3 +2976,12 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 关键结果：r2两对P95差+0.125%/−6.285%（计时归因不完整）；r4单对P95 46.0586→57.0898ms、+23.9504%，服务端均值差4.406ms主要组条件+2.331ms，send均值约0.051ms。候选慢样本刷新队列后到首binlog写前空档19.7185/14.2751ms；官方8.0.44源码该区域包含ha_flush_logs等，但未证实具体I/O或调度原因。持久化/观测/锁/诊断行恢复，其他任务不变。
 
 结论及影响：修复诊断器，不对产品臆测加间隔或减持久化；原正式10%失败/40/49不变，不能凭单对诊断放行或重跑付费。报告docs/verification/ag06-latency-resources/ag06-08/same-commit-bounded-diagnosis-r1.md；原始.runtime/acceptance/ag06-latency-resources/ag06-08/same-commit-r1至r4。
+
+
+## M50：E8SF刷新前段源码与观测范围核查（2026-10-25）
+
+目的：解释E8SC刷新队列后/首binlog写前的未归因区间。固定MySQL8.0.44官方tag，读取6份源码和原r4驱动；只在专属13336做最多2条元数据SELECT，命令为run_python.py运行flush-source-audit-r1/read_capability.py，退出0。新增模型/业务/快照0，不改变旧样本、仪器、持久化或服务。
+
+结果：源码支持redo后台刷新/用户等待路径；Linux os_event直接pthread条件等待，原采集仅五业务线程而未覆盖后台线程。当前log_writer_threads=1、持久化1/1/1/ON/fsync/0；线程查询名称缺_thread后缀返回空，该项未核，不能称线程不存在。旧窗口具体分支、LSN因果和慢段分解仍未证实。
+
+影响：下一次真实采样前须先建立正确后台线程及等待观测能力，不追加同类采样、不改产品；原40/49/10%与正式失败保持。此为源码/能力诊断，不是在线性能复验。报告docs/verification/ag06-latency-resources/ag06-08/flush-source-audit-r1.md及摘要列安全证据与源码SHA。

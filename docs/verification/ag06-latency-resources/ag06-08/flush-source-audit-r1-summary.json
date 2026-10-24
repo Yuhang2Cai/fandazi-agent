@@ -1,0 +1,84 @@
+{
+  "start_head": "8662e812b912746dbc12ec19b56c07d0deb7a682",
+  "sources": [
+    {
+      "source": "sql/handler.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/sql/handler.cc",
+      "sha256": "b7747634e68f6dcd632c9a5cc08f732c01f9110fd3d43fbb73518013c2230c5e"
+    },
+    {
+      "source": "storage/innobase/handler/ha_innodb.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/handler/ha_innodb.cc",
+      "sha256": "89a76447d9bccf9e2b306e72fdafca54937ad5dbb210cb4951656256820964fc"
+    },
+    {
+      "source": "storage/innobase/log/log0buf.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/log/log0buf.cc",
+      "sha256": "b657a423253350470b7f9f755557644f4ab751d4de03eb1b3c826bbb5a17ae6c"
+    },
+    {
+      "source": "storage/innobase/log/log0write.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/log/log0write.cc",
+      "sha256": "eb90a1ff6af7c60e3985867708d2d5b3ca1171b3859e8d40274f99a1579c4c8c"
+    },
+    {
+      "source": "storage/innobase/os/os0event.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/os/os0event.cc",
+      "sha256": "3863f015783d2fca4ea0b9caa59b55b7ae63d6890b53a5ccaee91eabd7df6b45"
+    },
+    {
+      "source": "storage/innobase/srv/srv0srv.cc",
+      "url": "https://raw.githubusercontent.com/mysql/mysql-server/mysql-8.0.44/storage/innobase/srv/srv0srv.cc",
+      "sha256": "64e2103b6f8dd9a1ca6ecac809f92c2b5b1b41b4c535d829a30f3827c695f74a"
+    }
+  ],
+  "capability": {
+    "epoch": 1792873105.1719027,
+    "queries": [
+      "SELECT @@version version, @@innodb_log_writer_threads log_writer_threads, @@innodb_flush_log_at_trx_commit flush_log, @@sync_binlog sync_binlog, @@log_bin log_bin, @@innodb_doublewrite doublewrite, @@innodb_flush_method flush_method, @@binlog_group_commit_sync_delay group_delay",
+      "SELECT NAME, TYPE, THREAD_ID, THREAD_OS_ID FROM performance_schema.threads WHERE NAME IN ('thread/innodb/log_writer','thread/innodb/log_flusher','thread/innodb/log_flush_notifier','thread/innodb/log_write_notifier') ORDER BY NAME"
+    ],
+    "results": [
+      [
+        {
+          "version": "8.0.44",
+          "log_writer_threads": 1,
+          "flush_log": 1,
+          "sync_binlog": 1,
+          "log_bin": 1,
+          "doublewrite": "ON",
+          "flush_method": "fsync",
+          "group_delay": 0
+        }
+      ],
+      []
+    ],
+    "query_limit": 2,
+    "snapshot_calls": 0,
+    "model_calls": 0,
+    "historical_attribution": false
+  },
+  "status": "source_boundary_identified_thread_mapping_pending",
+  "snapshot_calls": 0,
+  "model_calls": 0,
+  "formal_credit": 0,
+  "frozen_fulltexts_verified": 20,
+  "evidence": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/read_capability.py",
+      "sha256": "a8c5426ad1a3079c995cd0ae4319906560b2bdeb3a985cc9c2cad5544e64d6bc"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/capability.json",
+      "sha256": "050822b9d9d2bdc07124334932d4609ce7e4cebc657751b02c4c701a9492c8e6"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/run_same_commit_r4.py",
+      "sha256": "cb6de458cca72d2454ff62fdcddbc652ebd37bead698c3618267dbe173dc149e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/same-commit-r4/2-candidate-capture.json",
+      "sha256": "fd95b80ea3a3941b64ab5169ef136775650fdac68d2c7cb1c2d49e6e587c355a"
+    }
+  ]
+}
