@@ -58,7 +58,7 @@
     "model_calls": 0,
     "historical_attribution": false
   },
-  "status": "source_boundary_and_current_background_thread_identity_verified_causality_pending",
+  "status": "source_thread_identity_and_static_public_symbols_verified_runtime_probe_pending",
   "snapshot_calls": 0,
   "model_calls": 0,
   "formal_credit": 0,
@@ -91,6 +91,34 @@
     {
       "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/flush-source-audit-r1/thread-capability-started.json",
       "sha256": "1929c045447d2cf5ebd2e1a407ac26ea020df205dde06885eea6b5b44018cfe2"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/started.json",
+      "sha256": "cd59a4d0d77e91b577b7b581a3d7223f9821e618aa0d70e48603cee9ed9792ca"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/result.json",
+      "sha256": "ea94f7bd11e2397ac26f5c626eae6a8be7366da2ef1ad766c1f02ee6b1877217"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/owner-read-started.json",
+      "sha256": "2eb12801a8f379214055d35b2e2bbeb77613214d075e4e1e9840614d48fce19c"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/owner-path.json",
+      "sha256": "a4b399e5ab7001d76bf6443e301e8ff64e3ab2c32a3fc5cdb212311878c6c253"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/binary-symbols.json",
+      "sha256": "884b4a4ad02e237f3e4434a18f84657866b353d4d518638d7c9211ea08f40d81"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/map_probe_offsets.py",
+      "sha256": "957129feb6044541731686ba99b34ada5b6709b7012809e9da7311b2b7e4cb5b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/redo-probe-capability-r1/probe-offsets.json",
+      "sha256": "8579342eb9a677cfe318857f8ababf7fbb4f54d999ca78e699280ef9b5f214b7"
     }
   ],
   "thread_capability": {
@@ -140,5 +168,166 @@
     "snapshot_calls": 0,
     "model_calls": 0,
     "historical_attribution": false
+  },
+  "binary_symbols": {
+    "bytes": 56732608,
+    "sha256": "68448e92ddf9b474ae930086cac745a67a0bd420eb28510dbb747c2a2c11ad16",
+    "elf_type": 2,
+    "machine": 62,
+    "section_count": 33,
+    "symbol_tables": [
+      {
+        "section": ".dynsym",
+        "type": 11,
+        "symbol_count": 54911
+      }
+    ],
+    "target_symbols": [
+      {
+        "name": "srv_log_wait_for_flush_spin_delay",
+        "type": 1,
+        "section_index": 28,
+        "value": 58024856,
+        "size": 8,
+        "table": ".dynsym"
+      },
+      {
+        "name": "log_flusher_thread_key",
+        "type": 1,
+        "section_index": 29,
+        "value": 60669924,
+        "size": 4,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z27get_srv_log_flusher_timeoutv",
+        "type": 2,
+        "section_index": 14,
+        "value": 24380016,
+        "size": 12,
+        "table": ".dynsym"
+      },
+      {
+        "name": "srv_log_wait_for_flush_spin_hwm",
+        "type": 1,
+        "section_index": 29,
+        "value": 60331904,
+        "size": 8,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z34get_srv_log_wait_for_flush_timeoutv",
+        "type": 2,
+        "section_index": 14,
+        "value": 24379968,
+        "size": 12,
+        "table": ".dynsym"
+      },
+      {
+        "name": "srv_log_flusher_timeout",
+        "type": 1,
+        "section_index": 28,
+        "value": 58024880,
+        "size": 8,
+        "table": ".dynsym"
+      },
+      {
+        "name": "srv_log_flusher_spin_delay",
+        "type": 1,
+        "section_index": 28,
+        "value": 58024888,
+        "size": 8,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z13ha_flush_logsb",
+        "type": 2,
+        "section_index": 14,
+        "value": 13487680,
+        "size": 97,
+        "table": ".dynsym"
+      },
+      {
+        "name": "srv_log_wait_for_flush_timeout",
+        "type": 1,
+        "section_index": 28,
+        "value": 58024848,
+        "size": 8,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z11log_flusherP5log_t",
+        "type": 2,
+        "section_index": 14,
+        "value": 23863648,
+        "size": 1664,
+        "table": ".dynsym"
+      },
+      {
+        "name": "log_flusher_mutex_key",
+        "type": 1,
+        "section_index": 29,
+        "value": 60670232,
+        "size": 4,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z24log_buffer_flush_to_diskR5log_tb",
+        "type": 2,
+        "section_index": 14,
+        "value": 23644864,
+        "size": 232,
+        "table": ".dynsym"
+      },
+      {
+        "name": "_Z15log_write_up_toR5log_tmb",
+        "type": 2,
+        "section_index": 14,
+        "value": 23888448,
+        "size": 76,
+        "table": ".dynsym"
+      }
+    ],
+    "debug_sections": [],
+    "docker_cp_exit": 0,
+    "snapshot_calls": 0,
+    "model_calls": 0,
+    "trace_started": false
+  },
+  "probe_offsets": {
+    "binary_sha256": "68448e92ddf9b474ae930086cac745a67a0bd420eb28510dbb747c2a2c11ad16",
+    "functions": [
+      {
+        "name": "_Z13ha_flush_logsb",
+        "virtual_address": 13487680,
+        "file_offset": 9293376,
+        "size": 97,
+        "function_bytes_sha256": "62eb5e9b96d164b9179d616530c32dd30d17549a3b04eee496bae3d24187e186"
+      },
+      {
+        "name": "_Z11log_flusherP5log_t",
+        "virtual_address": 23863648,
+        "file_offset": 19669344,
+        "size": 1664,
+        "function_bytes_sha256": "420f683b9461a77d76a9f2e60453892b7e0dca40ad68245c1bf14d4ddb3a31b4"
+      },
+      {
+        "name": "_Z24log_buffer_flush_to_diskR5log_tb",
+        "virtual_address": 23644864,
+        "file_offset": 19450560,
+        "size": 232,
+        "function_bytes_sha256": "d815ce45beae62fcd95f3ff06a0a63beb883184b425cd4039b2c4cbda6e826f1"
+      },
+      {
+        "name": "_Z15log_write_up_toR5log_tmb",
+        "virtual_address": 23888448,
+        "file_offset": 19694144,
+        "size": 76,
+        "function_bytes_sha256": "3fd276cbf0088fb59f8f54c92290b95b6456dde1bec362682910f2c36289e20e"
+      }
+    ],
+    "runtime_probe_verified": false,
+    "snapshot_calls": 0,
+    "model_calls": 0
   }
 }

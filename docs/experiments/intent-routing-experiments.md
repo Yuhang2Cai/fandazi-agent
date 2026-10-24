@@ -2988,3 +2988,6 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 
 
 M50补充E8SF-02：另预登记一次正确名称SELECT，四后台线程及OS_ID完整，INSTRUMENTED/HISTORY均YES；read_thread_capability.py退出0，新增快照/模型0。原错误过滤保留，只补当前能力，不证明历史因果或内核探针就绪，不继续重复轮询。
+
+
+M50补充E8SF-03：本专属MySQL运行路径的只读ELF复制及静态解析，模型/业务/快照0；默认身份路径读取空，属主readlink及docker cp退出0，map_probe_offsets.py退出0。发现ha_flush_logs/log_buffer_flush_to_disk/log_write_up_to有效动态符号和唯一可执行段映射；无.symtab/.debug节，内部静态目标未找到动态符号。log_flusher为线程循环入口，不当单次刷盘。仅证明静态前置，不证明运行探针、LSN参数或因果；旧性能结果不改判。详细命令/摘要及局限见同一E8SF报告。
