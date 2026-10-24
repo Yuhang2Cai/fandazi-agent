@@ -61,3 +61,20 @@ MySQL事件计时和NULL语义依据[官方8.0计时文档](https://dev.mysql.co
 管理员采集入口：[capture-snapshot-disktrace-admin.ps1](C:/Users/caid0/.codex/worktrees/ag06-latency-resources/-Demo-master/.runtime/acceptance/ag06-latency-resources/ag06-08/capture-snapshot-disktrace-admin.ps1)。只运行一次：WPR已有记录则拒绝，启动成功后仅110条合成快照、零模型、保存本轮ETL并自动停止；原拒绝访问证据不会覆盖。需要管理员权限来自Windows内核采集权限，并非重新请求产品开发或修改门槛授权。
 
 提交前新运行`verify_snapshot_checkpoint_r2.py`退出0：7份冻结完整文件摘要未变、4份专用文档共享一致、M31仅追加一次、真实MySQL观测开关与组提交0逐项恢复、Phone干净及双master不变。WPR再次确认无人记录；没有新APK、没有本任务遗留采集进程。该结果仅闭合文档检查点，不计性能通过。
+
+
+## 2026-10-24 管理员采集结果与r3仪器修复
+
+用户第一次粘贴路径丢分隔符，脚本未启动；新短入口最初UTF-8无BOM，在Windows PowerShell5.1发生解析失败，未启动业务。已实际用5.1重现，补BOM后同版本ValidateOnly通过。原管理员入口本来有BOM；两项失败均为入口/编码问题，不是产品失败。
+
+用户随后实际运行成功启动WPR：110条真实快照（10预热+100诊断正式）保存及回读全部通过，100条P95 110.0891ms、操作窗口3516.6447ms、模型0。该耗时处在重采集负载下，不与无采集结果直接比较或计正式信用。原驱动在wpr -stop保存时60秒超时，并且异常发生在最终命令记录落盘之前，导致停止退出码和精确外层请求时间缺失。不得补造0退出码。
+
+本轮恢复核查：WPR已不在记录，wpr/xperf进程均不存在，无需用户再次停止。disk.etl存在847249408字节；严格xperf解析退出1，报告1044498条丢事件、0丢缓冲。仅使用-tle读取头部以保存坏证据的身份/时段，不据其归因或判验收通过；未重复业务。原ETL在私有目录保留待替代有效证据后评估清理，不进入Git。
+
+采集器修复r3：自定义SystemCollector只保留ProcessThread、DiskIO、DiskIOInit、Filename、HardFaults，256KiB×128缓冲目标32MiB，去掉全量FileIO、栈及额外运行时提供者；本机wpr -profiledetails实际解析退出0。原内置DiskIO配置单系统采集器为1024KiB×777，并有额外提供者；这些变化针对仪器开销，不能直接断言旧百万丢事件的唯一成因。配置语义依据[微软自定义配置说明](https://devblogs.microsoft.com/performance-diagnostics/authoring-custom-profiles-part-1/)。
+
+保存改用Popen和直接文件日志，在停止前持久保存快照结果、窗口、PID及启动时间；60秒等待超时记stop_in_progress，不kill/terminate保存进程。重复入口读取旧检查点，不重跑快照；如果保存已结束但原退出码无法恢复，保留unknown并独立核文件完整性。只有解码0、事件/缓冲零丢失、快照100样本及110回读完整才记ready_for_analysis，仍不是产品性能通过。
+
+本轮新运行test_disk_trace_driver_r3.py：6个离线测试全部通过，覆盖保存超时、不杀进程、成功/失败退出、百万事件或缓冲丢失拒绝、缺样本/解码错误拒绝、完整零丢失可分析和重复入口不重放。run_python.py调用disk_trace_probe_admin_r3.py --validate-only退出0，实际WPR仅解析配置、不启动记录。短入口及其下游脚本继续保留UTF-8 BOM并在Windows PowerShell5.1检查。
+
+当前短命令已更新到r3，但新真实采集尚未执行：`& 'D:/project/-Demo-master/.runtime/ag06-disktrace.ps1'`。后续仍需管理员执行一次轻量复验；正在保存时再运行只检查进度，不追加业务。原r2失败、ETL及源码保留。安全摘要见[snapshot-etw-recovery-r3-summary.json](snapshot-etw-recovery-r3-summary.json)。AG06仍40/49，原快照10%未通过，SP-02继续等待可靠的同窗口证据，SP-03未运行；新增模型0，无付费/正式矩阵、产品改动或合master。

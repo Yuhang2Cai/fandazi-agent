@@ -1,0 +1,55 @@
+{
+  "status": "r2_trace_invalid_r3_offline_ready",
+  "agent_head": "1d9534015ef402d3d8455a47c1f7a02c9630f60a",
+  "snapshot": {
+    "warmup": 10,
+    "samples": 100,
+    "save_readback_records": 110,
+    "p95_ms": 110.0891,
+    "wall_ms": 3516.6447,
+    "errors": 0,
+    "model_calls": 0,
+    "formal_credit": 0
+  },
+  "r2_failure": {
+    "stop_timeout_seconds": 60,
+    "stop_exit": null,
+    "stop_exit_reason": "用户回传TimeoutExpired；原驱动未持久保存退出码",
+    "wpr_recording_now": false,
+    "wpr_xperf_processes_now": 0,
+    "trace_bytes": 847249408,
+    "lost_events": 1044498,
+    "lost_buffers": 0,
+    "xperf_strict_exit": 1,
+    "trace_causality_usable": false
+  },
+  "r3_repair": {
+    "buffer_budget_mib": 32,
+    "full_file_io": false,
+    "stack_capture": false,
+    "stop_timeout_kills_process": false,
+    "checkpoint_before_stop": true,
+    "reentry_replays_snapshot": false,
+    "offline_tests": 6,
+    "offline_exit": 0,
+    "profile_native_validation_exit": 0,
+    "real_trace_executed": false
+  },
+  "evidence_sha256": {
+    "disk.etl": "e33a2568d5c5c8c5d80c56e55111eb7ffcf040b58bde7b7a06291476ba0a5f0a",
+    "trace-header.txt": "c539fc2cb93376e4a12ecb496a92abf1f2cd9d30e7269864ab8adae132bed690"
+  },
+  "source_sha256": {
+    "disk_trace_probe_admin_r2.py": "9923e65a9307e0468131aa3aa81460f058c4868b9289cd795e50b0d63bf5fbed",
+    "disk_trace_probe_admin_r3.py": "4c3f2358c54e4cf8b58470404ab47f09528a4191c5c664ea7ce4bfedb759abd6",
+    "ag06-disk-minimal-r3.wprp": "b3f7ed58eec186315b774d6d0aa6bc4f5202f78e0df1eeaded2289217f3e1b51",
+    "test_disk_trace_driver_r3.py": "328177fd2a722bfcea8ce2e4d731624feadb1bf1a6b48bbb1ac0390471c604db"
+  },
+  "constraints": {
+    "model_calls": 0,
+    "paid_matrix_rerun": false,
+    "snapshot_threshold_percent": 10,
+    "steps_checked": 40,
+    "merged_master": false
+  }
+}
