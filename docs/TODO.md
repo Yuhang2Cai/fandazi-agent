@@ -66,7 +66,7 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
-- 实施检查点：40/49；E8CA固定440保存回读、模型0，四组到达节奏干预有效；错开后组条件等待下降但LOCK_log与同步次数上升，COMMIT均值三组增加，不能作为产品修复。旧400条离线核查不支持候选到达更密集；原超10%失败保持。持久化/观测/锁恢复，未改产品，不自动整轮/付费，合master另问。见[到达节奏因果报告](verification/ag06-latency-resources/ag06-08/snapshot-arrival-causality-r1.md)。
+- 实施检查点：40/49；E8IA零新增快照/模型，固定合成ID及时间后两版110条SQL/绑定逐项相同；专属库只读确认无额外索引、诊断前缀残留0，物理页/日志状态未证明等价。E8CA节奏干预未形成产品修复；原10%与正式失败保持，不自动整轮/付费，合master另问。见[输入审计报告](verification/ag06-latency-resources/ag06-08/snapshot-input-audit-r1.md)。
 - AG06-B01 既有基线隐患（待单独修复/验收）：AgentSessionService.startTaskSession/start在MySQL RR下对不存在会话加间隙锁，并发首次创建可能死锁。AG06只串行合成前置，没有修改生产事务/隔离或声称已修复；后续需原子创建、多实例、同/异用户归属和失败回滚验收。见08报告现场锁证据。
 
 - [ ] 基于实测定位并完成必要优化。
