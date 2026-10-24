@@ -66,7 +66,7 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
-- 实施检查点：40/49；零模型1320操作定位主要等待于MySQL执行/提交，同源相对值仍波动；未发现已证实产品代码退化、底层事件未定，未做产品修复/正式放行。r4恢复受理等价范围草案待本次批准，快照原10%和完整矩阵仍保留。原局部/线上failed、09未完成、不自动付费、不合master。见[局部诊断报告](verification/ag06-latency-resources/ag06-08/local-path-diagnosis.md)。
+- 实施检查点：40/49；r4已批准，RE-00—03开发/真实前置/消费者及精确隔离229通过，模型0；准备精确提交、新冻结和完整零模型局部复验。快照原10%及其他必需项保持，原局部/线上failed与09未完成不改判；不自动付费，合master另问。见[r4报告](verification/ag06-latency-resources/ag06-08/recovery-r4-execution.md)。
 - AG06-B01 既有基线隐患（待单独修复/验收）：AgentSessionService.startTaskSession/start在MySQL RR下对不存在会话加间隙锁，并发首次创建可能死锁。AG06只串行合成前置，没有修改生产事务/隔离或声称已修复；后续需原子创建、多实例、同/异用户归属和失败回滚验收。见08报告现场锁证据。
 
 - [ ] 基于实测定位并完成必要优化。

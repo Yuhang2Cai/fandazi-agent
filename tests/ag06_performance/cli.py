@@ -41,7 +41,11 @@ def main(arguments=None):
         result=run_matrix(args.manifest,args.freeze,args.output)
         return 0 if result["score"]["candidate_passed"] else 4
     elif args.command=="benchmark-local":
-        from tests.ag06_performance.local import run_local
+        # 新范围独立入口，旧r1/r2/r3仍按原完整代码解释，不改历史证明和测量口径。
+        if load_manifest(args.manifest)['schema_version']=='ag06-performance-r4':
+            from tests.ag06_performance.local_r4 import run_local
+        else:
+            from tests.ag06_performance.local import run_local
         result=run_local(args.manifest,args.freeze,args.output)
     else:
         result=run_diagnostic(args.manifest,args.output,diagnose=args.command=="diagnose")

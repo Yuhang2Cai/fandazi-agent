@@ -79,6 +79,9 @@ def freeze_sources(manifest_path,agent_root,phone_root,output):
     if 'projection_relative_mode' in manifest:
         # 适用范围是本次用户批准的版本化标准，不能由任一原始样本自行上报。
         result['projection_relative_mode']=manifest['projection_relative_mode']
+    if 'recovery_relative_mode' in manifest:
+        # r4只追加受理相对项适用范围；不继承旧冻结或由样本提交豁免标记。
+        result['recovery_relative_mode']=manifest['recovery_relative_mode']
     if manifest['control']['agent']==CORRECTED:
         # 新对照的正式与v2入口共用同一授权/全树门控，不能绕过另写的冻结脚本。
         result['control_correction_authorization']=make_control_correction_binding(agent_root,manifest)
@@ -167,6 +170,8 @@ def validate_freeze(path,manifest_path):
         raise ValueError('AG06冻结测量策略漂移')
     if frozen.get('projection_relative_mode')!=manifest.get('projection_relative_mode'):
         raise ValueError('AG06冻结相对适用范围漂移')
+    if frozen.get('recovery_relative_mode')!=manifest.get('recovery_relative_mode'):
+        raise ValueError('AG06冻结恢复受理范围漂移')
     for variant in ("control","candidate"):
         if set(frozen["sources"].get(variant,{}))!={"agent","phone"}:
             raise ValueError("AG06双仓候选缺失")
@@ -200,6 +205,13 @@ def apply_overlay(source_root,encoded_path):
     if completed.returncode:
         raise ValueError("观测补丁无法应用到固定控制源码")
 
+
+def frozen_bridge_bytes(repository,revision,relative):
+    """读取冻结提交原始桥文件，不受工作区未提交内容或Windows换行转换影响。"""
+    if Path(relative).is_absolute() or '..' in Path(relative).parts:
+        raise ValueError('测试桥Git路径非法')
+    return subprocess.check_output(['git','-C',str(repository),'show',revision+':'+relative])
+
 def _prepare_variants(manifest_path,frozen,output):
     """按各自SHA归档双仓源码；同一观测模块与已冻结插桩应用于控制，不覆盖业务改动。"""
     import shutil
@@ -218,6 +230,8 @@ def _prepare_variants(manifest_path,frozen,output):
     # 仍写入归档身份收据，不能为缩短路径而漏导出历史文件或依赖其他工作树junction。
     source_root=Path(os.getenv("AG06_BUILD_ROOT","C:/ag06-build/performance"))/format(time.time_ns(),'x')
     bridge=Path(frozen["repository_roots"]["phone"])/"backend/src/test/java/com/fandazi/feature/agent/AgentTaskOnlineFixtureBridge.java"
+    bridge_bytes=frozen_bridge_bytes(Path(frozen['repository_roots']['phone']),frozen['sources']['candidate']['phone'],
+        bridge.relative_to(Path(frozen['repository_roots']['phone'])).as_posix())
     variants={};runtime_rules={}
     candidate_agent=Path(frozen["repository_roots"]["agent"])
     telemetry=subprocess.check_output(["git","-C",str(candidate_agent),"show",
@@ -239,7 +253,7 @@ def _prepare_variants(manifest_path,frozen,output):
                 raise ValueError("AG06候选观测模块身份漂移")
         # 测试桥双方同源；每轮目录独占以避免旧桥缓存，完整摘要另写入版本收据。
         target=paths["phone"]/bridge.relative_to(Path(frozen["repository_roots"]["phone"]))
-        target.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(bridge,target)
+        target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes(bridge_bytes)
         base._compile_phone_snapshot(paths["phone"],output.parent/f"{variant}-phone-build.log")
         local=deepcopy(cfg);local.update(root=str(paths["agent"]),phone=str(paths["phone"]),goal_recovery_enabled=True)
         if cfg.get("local_rule_approval_path"):
@@ -252,7 +266,7 @@ def _prepare_variants(manifest_path,frozen,output):
     base._atomic_json(output.with_name(output.stem+'-source-variants.json'),{
         'sources':frozen['sources'],'runtime_conditions':frozen.get('runtime_conditions'),
         'runtime_rules':runtime_rules,'telemetry_sha256':hashlib.sha256(telemetry).hexdigest(),
-        'bridge_sha256':file_sha(bridge),'observation_patch_sha256':{
+        'bridge_sha256':hashlib.sha256(bridge_bytes).hexdigest(),'observation_patch_sha256':{
             key:manifest['files'][key]['sha256'] for key in ('instrumentation','spring_instrumentation')},
         'variants':{name:{'agent_root':str(value.agent_root),'phone_root':str(value.phone_root)} for name,value in variants.items()}})
     return variants

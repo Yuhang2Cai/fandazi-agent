@@ -1,0 +1,43 @@
+{
+  "status": "development_and_scoped_verification_passed",
+  "ag06_complete": false,
+  "steps_checked": 40,
+  "scope": "strictly_equivalent_recovery_admission_relative_only",
+  "snapshot_relative_limit": 0.1,
+  "source_baseline_files": 310,
+  "dependency_jars": 107,
+  "jdk_runtime_files": 206,
+  "live_development_recovery_cases": 4,
+  "consumer_checks": [
+    "missing_proof_keeps_original_gate",
+    "only_equivalent_recovery_relative_excluded",
+    "raw_ratios_retained",
+    "snapshot_original_ten_percent_still_blocks",
+    "post_proof_bytecode_drift_rejected",
+    "restoring_file_does_not_revive_revoked_proof"
+  ],
+  "isolated_test_count": 229,
+  "isolated_failures": 0,
+  "isolated_skips": 0,
+  "isolated_tree": "182ed689499e7a53254dff2b2d9da72423f1feb0",
+  "isolated_source": "C:\\ag06-build\\re4reg-18e16cca5d6a5354",
+  "formal_local_matrix": "not_started",
+  "online_matrix": "not_started_by_this_authorization",
+  "new_model_calls": 0,
+  "total_observed_application_model_calls_after_recharge": 574,
+  "product_source_changed": false,
+  "phone_source_changed": false,
+  "master_merged": false,
+  "evidence_sha256": {
+    "authorization.json": "93eae7be8ced75db063d0eae65b230ee6579e9609a1b3e70addd6ea1c4ab4413",
+    "final-directed.xml": "5ef623cfbb22c63e6d8424266ce3825e7db17dd8c18bd1213cb657cba83bcc57",
+    "consumers.xml": "5cdaaf5fe6f86e198c7097c3c66f5bc04bf9f1af4857e86b6e00d29375aa3d9f",
+    "isolated.xml": "8ecaca07743ee3b79d371394f95e3b938c9db7adbffca061603d8978b6372521",
+    "isolated-r2.xml": "184e023e24a198f0ca3a5c347ca12dbc2c37324b285b744d462fd931292c860c",
+    "isolated-final.xml": "0627da9cc4a34647aa512e85e267982ec9649ac5339c885c255e84e4213b008c",
+    "registered-isolated.xml": "64476d997da043028abadad7a613615981660169242f0cccefd6ef3bef1fcb8d",
+    "registered-isolated-result.json": "a142197e55f8fbce4f21f2dad84c68f064090f3040c5b7ca36d602112311bace",
+    "consumer-real-r1/result.json": "0553d2ab592a6010d73ce22273f9d6e486392e0b17bfc1726fdd3d3c1c8e7586",
+    "development-probe/first-static-rejection.json": "002de1aca4b025cb119f3d1a7416688af78f7b7dfe28d901b9ba42c2e0017713"
+  }
+}

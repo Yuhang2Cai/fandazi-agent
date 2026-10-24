@@ -104,7 +104,11 @@ def run_action(action_id,manifest_path):
         config=json.loads(_configuration().read_text(encoding="utf-8"))
         freeze_sources(manifest_path,root,Path(config["phone"]),freeze)
         if mode=="local":
-            from tests.ag06_performance.local import run_local
+            # r4局部动作与CLI共用新有限范围入口，旧清单仍走原路径。
+            if load_manifest(manifest_path)['schema_version']=='ag06-performance-r4':
+                from tests.ag06_performance.local_r4 import run_local
+            else:
+                from tests.ag06_performance.local import run_local
             result=run_local(manifest_path,freeze,output)
         else:result=run_matrix(manifest_path,freeze,output)
     elif mode=="build":

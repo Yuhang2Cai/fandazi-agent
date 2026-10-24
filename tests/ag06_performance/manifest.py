@@ -33,16 +33,20 @@ def load_manifest(path,*,root=None):
     keys={"schema_version","control","files","journeys","safety_families","quality_mode","matrix"}
     version=raw.get('schema_version') if isinstance(raw,dict) else None
     # 版本必须显式分流：旧清单的允许字段不放宽，r2多出的策略也不能静默丢失。
-    r3=version=='ag06-performance-r3'
-    r2=version in {'ag06-performance-r2','ag06-performance-r3'}
+    r4=version=='ag06-performance-r4'
+    r3=version in {'ag06-performance-r3','ag06-performance-r4'}
+    r2=version in {'ag06-performance-r2','ag06-performance-r3','ag06-performance-r4'}
     expected_keys=keys|{'local_measurement'} if r2 else keys
     if r3:expected_keys=expected_keys|{'projection_relative_mode'}
-    if not isinstance(raw,dict) or set(raw)!=expected_keys or version not in {'ag06-performance-r1','ag06-performance-r2','ag06-performance-r3'}:
+    if r4:expected_keys=expected_keys|{'recovery_relative_mode'}
+    if not isinstance(raw,dict) or set(raw)!=expected_keys or version not in {'ag06-performance-r1','ag06-performance-r2','ag06-performance-r3','ag06-performance-r4'}:
         raise ValueError("AG06清单结构无效")
     if r2 and raw['local_measurement']!=LOCAL_MEASUREMENT_R2:
         raise ValueError('AG06测量策略漂移或正式分母缩小')
     if r3 and raw['projection_relative_mode']!='equivalent_or_r2':
         raise ValueError('AG06投影相对适用范围非法')
+    if r4 and raw['recovery_relative_mode']!='strict_equivalent_admission_only':
+        raise ValueError('AG06恢复受理例外范围非法')
     if not isinstance(raw["control"],dict) or set(raw["control"])!={"agent","phone"}:
         raise ValueError("AG06双仓控制缺失")
     if any(not isinstance(v,str) or not re.fullmatch("[0-9a-f]{40}",v) for v in raw["control"].values()):
@@ -53,6 +57,7 @@ def load_manifest(path,*,root=None):
         raise ValueError("AG06安全族或回归身份缺失")
     expected_files=FILE_KEYS|{'measurement_specification','measurement_plan'} if r2 else FILE_KEYS
     if r3:expected_files=expected_files|{'scope_specification','projection_inputs'}
+    if r4:expected_files=expected_files|{'recovery_specification','recovery_plan','recovery_inputs'}
     if raw['control']['agent']==CORRECTED:
         # 只有本次直接批准的新对照必须追加两份完整补充绑定，旧清单不放宽字段。
         expected_files=expected_files|{'control_correction_specification','control_correction_plan'}
@@ -75,4 +80,13 @@ def load_manifest(path,*,root=None):
             raise ValueError('AG06门槛与测量策略不一致')
         if r3 and thresholds.get('projection_relative_mode')!='equivalent_or_r2':
             raise ValueError('AG06门槛与相对适用范围不一致')
+        if r4:
+            # 仅多一个范围字段；完整旧质量/性能门槛逐项相等，不能重签摘要后弱化快照或绝对值。
+            original=Path(__file__).resolve().parents[2]/'config/acceptance/ag06-thresholds-r3.yaml'
+            if file_sha(original)!='515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78':
+                raise ValueError('原r3门槛字节漂移')
+            expected=yaml.safe_load(original.read_text(encoding='utf-8'))
+            expected['schema_version']='ag06-thresholds-v4'
+            expected['recovery_relative_mode']='strict_equivalent_admission_only'
+            if thresholds!=expected:raise ValueError('r4不能改变其他必需门槛')
     return raw
