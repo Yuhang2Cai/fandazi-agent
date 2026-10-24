@@ -1,0 +1,487 @@
+{
+  "status": "valid_limited_path_diagnostic",
+  "driver_first_exit": 4,
+  "driver_continuation_exit": 0,
+  "evidence_reuse": "1-A在挂载守卫失败之前完成；worker/输入/配置不变，其余五组是r2新运行，非正式验收拼接",
+  "rows": [
+    {
+      "tag": "1-A",
+      "condition": "A",
+      "count": 110,
+      "snapshot_p95_ms": 95.9857,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1882,
+        "thread_handoff": 1.57,
+        "pool_acquire": 0.0078,
+        "json_serialize": 0.045,
+        "sql_INSERT": 21.6932,
+        "db_commit": 75.5296,
+        "server_commit": 75.131016,
+        "db_save_total": 92.1302,
+        "asyncio_save_total": 93.8303,
+        "sql_SELECT": 5.5461,
+        "readback_total": 6.9219,
+        "operation_total": 95.9793
+      },
+      "binlog_sync_count_measured": 61,
+      "binlog_sync_p95_ms": 27.684754488,
+      "raw_sha256": "87d79888a719ce1d2dadb6328eb880e492ad1f71df8255e0cf9626a288c79d4a"
+    },
+    {
+      "tag": "2-B",
+      "condition": "B",
+      "count": 110,
+      "snapshot_p95_ms": 116.9769,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1689,
+        "thread_handoff": 2.218,
+        "pool_acquire": 0.0081,
+        "json_serialize": 0.0499,
+        "sql_INSERT": 31.5283,
+        "db_commit": 92.1284,
+        "server_commit": 91.163064,
+        "db_save_total": 109.0497,
+        "asyncio_save_total": 114.9141,
+        "sql_SELECT": 8.6636,
+        "readback_total": 10.129,
+        "operation_total": 116.9716
+      },
+      "binlog_sync_count_measured": 53,
+      "binlog_sync_p95_ms": 36.093152662,
+      "raw_sha256": "27c2c01abc8b7faac67e8d1742316cbe11e02b81efa83880949295356557ad73"
+    },
+    {
+      "tag": "3-C",
+      "condition": "C",
+      "count": 110,
+      "snapshot_p95_ms": 150.2415,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1805,
+        "thread_handoff": 2.1212,
+        "pool_acquire": 0.0079,
+        "json_serialize": 0.0619,
+        "sql_INSERT": 2.4045,
+        "db_commit": 112.6062,
+        "server_commit": 112.103085,
+        "db_save_total": 141.4504,
+        "asyncio_save_total": 146.9891,
+        "sql_SELECT": 1.336,
+        "readback_total": 3.8735,
+        "operation_total": 150.2349
+      },
+      "binlog_sync_count_measured": 47,
+      "binlog_sync_p95_ms": 38.732576586,
+      "raw_sha256": "4f012990725bc8b69f7d3cba63be0f7d8ef9ebf2995aeb6fe5bad603ec81b446"
+    },
+    {
+      "tag": "4-C",
+      "condition": "C",
+      "count": 110,
+      "snapshot_p95_ms": 193.0616,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1883,
+        "thread_handoff": 2.2576,
+        "pool_acquire": 0.0082,
+        "json_serialize": 0.0576,
+        "sql_INSERT": 2.3081,
+        "db_commit": 166.36,
+        "server_commit": 165.683414,
+        "db_save_total": 184.8279,
+        "asyncio_save_total": 190.3385,
+        "sql_SELECT": 1.4413,
+        "readback_total": 3.5975,
+        "operation_total": 193.0574
+      },
+      "binlog_sync_count_measured": 46,
+      "binlog_sync_p95_ms": 46.483388675,
+      "raw_sha256": "491f232df0355ab25d68a47508bc6f20bedb5afc04b868cdc9942c58dd31bc95"
+    },
+    {
+      "tag": "5-B",
+      "condition": "B",
+      "count": 110,
+      "snapshot_p95_ms": 128.7309,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1859,
+        "thread_handoff": 2.1381,
+        "pool_acquire": 0.0082,
+        "json_serialize": 0.0543,
+        "sql_INSERT": 2.394,
+        "db_commit": 112.6078,
+        "server_commit": 112.093956,
+        "db_save_total": 121.7235,
+        "asyncio_save_total": 125.8666,
+        "sql_SELECT": 1.2906,
+        "readback_total": 3.2884,
+        "operation_total": 128.7225
+      },
+      "binlog_sync_count_measured": 47,
+      "binlog_sync_p95_ms": 52.304795322,
+      "raw_sha256": "7c7a92e51cb841f48a67091a96aed1a2df014c6f64b4b3a27922f022056e507e"
+    },
+    {
+      "tag": "6-A",
+      "condition": "A",
+      "count": 110,
+      "snapshot_p95_ms": 103.7072,
+      "stages_p95_ms": {
+        "freeze_copy": 0.1895,
+        "thread_handoff": 1.8009,
+        "pool_acquire": 0.0074,
+        "json_serialize": 0.061,
+        "sql_INSERT": 2.4477,
+        "db_commit": 87.0423,
+        "server_commit": 86.212283,
+        "db_save_total": 97.4215,
+        "asyncio_save_total": 101.003,
+        "sql_SELECT": 1.5907,
+        "readback_total": 3.541,
+        "operation_total": 103.7
+      },
+      "binlog_sync_count_measured": 51,
+      "binlog_sync_p95_ms": 29.510963826,
+      "raw_sha256": "29e90bb46e5e34ac16067923ac1ff60219d994613861e69d244b0a1e3875200d"
+    }
+  ],
+  "comparisons": [
+    {
+      "comparison": "B对A首轮",
+      "before": "1-A",
+      "after": "2-B",
+      "snapshot_change_percent": 21.8690909166678,
+      "commit_change_percent": 21.97654959115367
+    },
+    {
+      "comparison": "B对A反向",
+      "before": "6-A",
+      "after": "5-B",
+      "snapshot_change_percent": 24.12918293040405,
+      "commit_change_percent": 29.371351630184407
+    },
+    {
+      "comparison": "C对B首轮",
+      "before": "2-B",
+      "after": "3-C",
+      "snapshot_change_percent": 28.436896515465882,
+      "commit_change_percent": 22.227456462936512
+    },
+    {
+      "comparison": "C对B反向",
+      "before": "5-B",
+      "after": "4-C",
+      "snapshot_change_percent": 49.97300570414718,
+      "commit_change_percent": 47.733993559948786
+    }
+  ],
+  "payload": {
+    "sha256": "4d49359c97703730ab78901b86be31474b1253d21f9ce65f83f7f9c78ec42240",
+    "bytes_by_sample_equal": true,
+    "bytes_range": [
+      1828,
+      1830
+    ]
+  },
+  "same_mysql_variables": [
+    {
+      "Variable_name": "binlog_format",
+      "Value": "ROW"
+    },
+    {
+      "Variable_name": "binlog_group_commit_sync_delay",
+      "Value": "0"
+    },
+    {
+      "Variable_name": "innodb_buffer_pool_size",
+      "Value": "134217728"
+    },
+    {
+      "Variable_name": "innodb_doublewrite",
+      "Value": "ON"
+    },
+    {
+      "Variable_name": "innodb_flush_log_at_trx_commit",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "innodb_flush_method",
+      "Value": "fsync"
+    },
+    {
+      "Variable_name": "innodb_log_file_size",
+      "Value": "50331648"
+    },
+    {
+      "Variable_name": "innodb_redo_log_capacity",
+      "Value": "104857600"
+    },
+    {
+      "Variable_name": "log_bin",
+      "Value": "ON"
+    },
+    {
+      "Variable_name": "performance_schema_events_waits_history_long_size",
+      "Value": "10000"
+    },
+    {
+      "Variable_name": "sync_binlog",
+      "Value": "1"
+    },
+    {
+      "Variable_name": "transaction_isolation",
+      "Value": "REPEATABLE-READ"
+    },
+    {
+      "Variable_name": "version",
+      "Value": "8.0.44"
+    }
+  ],
+  "model_calls": 0,
+  "save_readbacks": 660,
+  "warmup": 60,
+  "measured": 600,
+  "formal_credit": 0,
+  "source": "C:/ag06-build/performance/18e175edd1e8f420/candidate-agent",
+  "limitations": [
+    "同候选路径对照，不能判原控制/候选10%正式门槛",
+    "A/B增加loop和新文件系统，不唯一归因为共享日志；共同物理存储仍在",
+    "进程崩溃标记非断电试验，不能承诺硬件不撒谎",
+    "没有采集本轮内核调度，MySQL等待仅作本次分段，不借用旧内核事件"
+  ],
+  "checkpoint": "40/49; AG06-08.2 blocked",
+  "product_fix": false,
+  "formal_performance_passed": false,
+  "frozen_hashes": {
+    "docs/superpowers/specs/2026-10-24-ag06-latency-resource-design-r3.md": "23dee32ffff05d74ef278851fefb0195856f573d1ad4754097c0f3153ba6b5f7",
+    "tests/fixtures/ag06-latency-resources/r3-implementation-frozen.md": "9fdb94977f74c280d1b1102f5c9263e74b73105d1985b040d08f8d5766852a7c",
+    "docs/superpowers/specs/2026-10-24-ag06-recovery-equivalence-proposal-r4.md": "986773656f5e3c58b2b7a1c4e59c454f7f76906d4c2eee731f8d7f48e4da0e95",
+    "tests/fixtures/ag06-latency-resources/recovery-plan-frozen-r4.md": "763038216e0ba1058a2240a927b59fe76b01a1d6fcf9dc9b9fe2521cb467f7e2",
+    "config/acceptance/ag06-thresholds-r3.yaml": "515aa0a3fd1316340a54cd9feed2a2c80410f55feddce8720d53e3b4f7be6b78",
+    "docs/superpowers/specs/2026-10-24-ag06-control-correctness-baseline.md": "c6e1f34bcaadfbc952ddb9e2b4787afddf455c5125f1e9026533427ca3afb619",
+    "tests/fixtures/ag06-latency-resources/control-correctness-implementation-frozen.md": "2a9d1a0b83f9b27faca24e0912d7487a11ea96984a2e6924e1f82b6ffb8c6627"
+  },
+  "cleanup": {
+    "status": "passed",
+    "cleanup_exit": 0,
+    "allocated_removed_kib": 462200,
+    "image_logical_bytes": 1073741824,
+    "owned_data_root_removed": true,
+    "owned_mount_removed": true,
+    "owned_loop_detached": true,
+    "owned_mysql_removed": true,
+    "other_container_names_preserved": true,
+    "host_free_before": {
+      "C:/": 15100739584,
+      "D:/": 7291924480
+    },
+    "host_free_after": {
+      "C:/": 15100661760,
+      "D:/": 7291924480
+    },
+    "disk_note": "Docker虚拟盘删除内部文件不保证宿主VHDX立即收缩，不对共享VHDX做压缩",
+    "model_calls": 0,
+    "new_apks": 0
+  },
+  "raw_files": [
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/1-A-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/1-A-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/1-A-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/1-A.json",
+      "sha256": "87d79888a719ce1d2dadb6328eb880e492ad1f71df8255e0cf9626a288c79d4a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/2-B-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/2-B-mount.txt",
+      "sha256": "b1ccf9046bc6a270d5e68558a0715d0cf47cc3a7c26016ffc936dc784edb8c4f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/2-B-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/2-B-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/2-B.json",
+      "sha256": "27c2c01abc8b7faac67e8d1742316cbe11e02b81efa83880949295356557ad73"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/3-C-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/3-C-mount.txt",
+      "sha256": "d2b9cb43bfdbde2c40e841d5183df128478f107074ef295a470089733f98fb31"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/3-C-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/3-C-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/3-C.json",
+      "sha256": "4f012990725bc8b69f7d3cba63be0f7d8ef9ebf2995aeb6fe5bad603ec81b446"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/4-C-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/4-C-mount.txt",
+      "sha256": "d2b9cb43bfdbde2c40e841d5183df128478f107074ef295a470089733f98fb31"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/4-C-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/4-C-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/4-C.json",
+      "sha256": "491f232df0355ab25d68a47508bc6f20bedb5afc04b868cdc9942c58dd31bc95"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/5-B-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/5-B-mount.txt",
+      "sha256": "b1ccf9046bc6a270d5e68558a0715d0cf47cc3a7c26016ffc936dc784edb8c4f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/5-B-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/5-B-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/5-B.json",
+      "sha256": "7c7a92e51cb841f48a67091a96aed1a2df014c6f64b4b3a27922f022056e507e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/6-A-envelope.json",
+      "sha256": "ec3927e0ba25ce9dbb429b998430a938674b63bd49df955df4a6813afcc76b27"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/6-A-worker-ready.json",
+      "sha256": "1f374edadc09c9d0dc563dab699a9ea2385fc8016f412b0b274e8b48086897cd"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/6-A-worker.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/6-A.json",
+      "sha256": "29e90bb46e5e34ac16067923ac1ff60219d994613861e69d244b0a1e3875200d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/A-crash-recovery.json",
+      "sha256": "ac5414219973deb933c38e311874c765b566a5882f082abe8a9d572139511bc8"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/analysis.json",
+      "sha256": "7c06e9fed10941cea0653f2e83e88b8eb8bdc366d0dd8d7fb779ab6bdd87e141"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/B-crash-recovery.json",
+      "sha256": "972101482df0da344ff15229184bd987133db7e1f09a41a89b24c544445392fb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/cleanup.json",
+      "sha256": "260d9abcca5e6a17274cca3754769e1bfdd6f882aa520df399ee38991b086a8d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/cleanup.log",
+      "sha256": "457ea7175458b89cd74740aefbc43f2cb14d10d7ed1a4dd2b0afba3033608f36"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/command-failure.json",
+      "sha256": "a217554dcf5288457a1dfe57086d84f8029aff4a295cbf7686c07f5507662241"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/failure.json",
+      "sha256": "03a68dd326d83ea6a7cbd50e2fab3bbe1c4e2a09645589eac4e5e9fe8801196b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/final-filesystem-options.txt",
+      "sha256": "f06b75caeb56b3bfc03a3fdc73dc37ba8f5ff060ecb9854751fad89fedfa9208"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/mount-guard-fix-test.json",
+      "sha256": "40d3d999292474598bf87a0d817a2034a5505d608e8787a307e03ee824834064"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/plan.json",
+      "sha256": "c1fc67c5ca9b99b57958f5bb76731a201a99d0cb8c2d12d9eeab8ef4f0717712"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/restoration-r2.json",
+      "sha256": "cc58ac2a814ba20f907d7d56dc6b211d816522ad79160005ccb89440ec569dcf"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/restoration.json",
+      "sha256": "cc58ac2a814ba20f907d7d56dc6b211d816522ad79160005ccb89440ec569dcf"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/result-r2.json",
+      "sha256": "d82cadfe9b723d36162dc2cf805a2cf8cd390ebad1a159cff3956b78de40574a"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/result.json",
+      "sha256": "0e458fdb38379beef46a333e3a361d33a464ea3107bfdd8094a7c377cca3b305"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/started-r2.json",
+      "sha256": "8012da00fd031b683e0b851d31b9f75d83e2adb296a0cb2cd15b961506bb3b98"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/started.json",
+      "sha256": "6070ab07fca8ea0f60ee4cec00fb919f65e65bb1f9f0c591f3ff3eea1b2263b3"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/storage-before-fix.sh",
+      "sha256": "8c72be64e60daab8f0cfaff62fd4db9a950c7a16705be1c730a34b87debb2f5e"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/storage-metadata-r2.txt",
+      "sha256": "79128df505999280a6ae832b06be78b63b056c541b51cf49e2b94b5ed5e8caef"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/storage-metadata.txt",
+      "sha256": "5a5900405e5112c52256b327bdcd8c96aecec9654a8e815a274c5b50bb44f20b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/storage.sh",
+      "sha256": "c6ca053164ec3d2fb3aa487163b91146ce3178c943232fdb8144ff24c3dee24f"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/storage-path-r1/worker.py",
+      "sha256": "802816446bc3e7053c04b5feff9dc628986e3de3b55b107be242765806beff6b"
+    }
+  ],
+  "start_head": "d9b3bc9e4cf667d9daa626f229a7d9fd7bb213e6",
+  "phone_head": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "process_crash_markers": 2,
+  "all_original_failures_retained": true,
+  "snapshot_limit_unchanged": 0.1
+}
