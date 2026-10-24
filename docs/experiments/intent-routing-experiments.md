@@ -2963,3 +2963,16 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 目的：区分候选特有重型依赖与双方共有导入开销。起点034f3d6，沿control068c5e2/candidate ae032ea隔离源，871源前后核验，当前local驱动/探针摘要固定；两个串行新进程各限30秒，不重试。run_import_resource_audit.py及两子进程均0；子进程无凭据、禁止连接/DNS/子进程，不创建数据库或业务对象，模型/快照0。最终RSS73.016/73.285MiB、private55.305/55.398MiB，模块602/603，线程7/7、句柄175/175；所查torch/tensorflow/transformers/openai/langchain/langgraph均未加载。
 
 不支持此次导入序列中的候选特有重型模型库假设；共同导入RSS增长约51.5MiB，不能据此解释宿主波动。固定顺序受OS缓存影响，单次耗时不能称性能收益；未运行完整worker、DB连接或采样循环，不外推峰值，无产品修改。原10%与40/49保持。报告：[导入资源](../verification/ag06-latency-resources/ag06-08/import-resource-audit-r1.md)。
+
+
+## M49：E8SC同次COMMIT批末取证与socket计时补全（2026-10-25）
+
+目的：消除旧采集器每次提交后的三次诊断SQL干预，完整关联单版本C5/8节点的客户端、提交及选定等待，区分发送、组等待与未知耗时。控制变量：隔离control068c5e2/candidate ae032ea、专属13336、固定合成ID/时间/完整SQL绑定、五连接、持久化1/1/1/双写ON/fsync/延迟0；原10%不改。
+
+规模与版本：r1许可5实际0（Windows管道被误拦）；修复r2 250回读含10冒烟/40预热/200测量，但直接send NULL导致归因不完整；新增socket计时r3首5成功但范围守卫错误，原失败保留；r4仅继续125、首5离线复用，目标COMMIT完整。实际新380、许可385≤总500，旧夜间1320不重置，模型0；不同采集版本不拼正式结果。
+
+命令：run_python.py运行run_same_commit.py/r2.py/r3.py/r4.py，原生4/0/4/0；版本化完整性测试与零业务网络测试见独立报告；离线analyze_same_commit_r4.py首版KeyError1、修复0，无新请求。
+
+关键结果：r2两对P95差+0.125%/−6.285%（计时归因不完整）；r4单对P95 46.0586→57.0898ms、+23.9504%，服务端均值差4.406ms主要组条件+2.331ms，send均值约0.051ms。候选慢样本刷新队列后到首binlog写前空档19.7185/14.2751ms；官方8.0.44源码该区域包含ha_flush_logs等，但未证实具体I/O或调度原因。持久化/观测/锁/诊断行恢复，其他任务不变。
+
+结论及影响：修复诊断器，不对产品臆测加间隔或减持久化；原正式10%失败/40/49不变，不能凭单对诊断放行或重跑付费。报告docs/verification/ag06-latency-resources/ag06-08/same-commit-bounded-diagnosis-r1.md；原始.runtime/acceptance/ag06-latency-resources/ag06-08/same-commit-r1至r4。
