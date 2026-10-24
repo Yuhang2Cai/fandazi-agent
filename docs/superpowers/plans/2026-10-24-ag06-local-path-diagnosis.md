@@ -339,3 +339,8 @@ E8HC-02自然窗口一次运行完成；03业务身份/同窗通过，宿主覆�
 ### E8NR 总计划静态准备（2026-10-25）
 
 在E8HC收尾后新核20份冻结原字节、19必需/23含依赖动作；显式r4策略V0和性能清单校验通过，新增模型/快照0。发现默认动作策略9项参数不同，后续必须显式--policy config/acceptance/verification-policy-ag06-r4.yaml。原229唯一JUnit及七源码/配置/测试子树相同已核，不重跑、不扩充成最终全量；安全/UI复用须用锁修复后证据，不能泛称相对07无产品变化。只完成准备，08/09状态与40/49不变。见[总计划准备报告](../../verification/ag06-latency-resources/ag06-08/night-readiness-r1.md)。
+
+
+### E8EI 23动作证据定位准备（2026-10-25）
+
+新增业务/测试/模型/快照0，原229和353两套隔离JUnit唯一身份/无失败及44安全资格的原始摘要已核；按23动作列可定位入口和待补项。两套有重叠，不求和；测试文件相同不代表完整依赖相同。正式根尚缺selection/index/ledger/records/final-summary，保留最终打包待办，不伪造new_run或通过。40/49及08/09状态不变，见[动作证据定位](../../verification/ag06-latency-resources/ag06-08/action-evidence-audit-r1.md)。

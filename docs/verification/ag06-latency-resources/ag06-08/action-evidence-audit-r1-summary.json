@@ -1,0 +1,707 @@
+{
+  "status": "action_evidence_mapping_preparation_only",
+  "agent_head": "c145727e32874dd304edebff8668d645202569d8",
+  "actions": [
+    {
+      "action": "acceptance.ag06-driver-guards",
+      "stage": "V2",
+      "dependencies": [
+        "preflight.ag06-runtime"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/ag06_performance/test_measurement.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 14,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 14,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_scoring.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 11,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 11,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_manifest.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 17,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 17,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_runner.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 6,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 6,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_regression.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 1,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 1,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_microbenchmark.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 18,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 18,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_local.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 26,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 26,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_registration.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 3,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 3,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_equivalence.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 15,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 15,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_recovery_equivalence.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 31,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_recovery_receipts.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 8,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_recovery_r4.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 16,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/ag06_performance/test_frozen_bridge.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 1,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "r4隔离229中含13个登记文件；源码相同，继续核依赖/身份后才可登记复用"
+    },
+    {
+      "action": "acceptance.ag06-manifest",
+      "stage": "V0",
+      "dependencies": [],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "E8NR已静态加载r4性能清单；正式动作记录待登记"
+    },
+    {
+      "action": "agent.context-directed",
+      "stage": "V3",
+      "dependencies": [
+        "agent.intent13-directed"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_context_intent_rule_matrix.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_coreference_rules.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；回溯上下文原证据或按最终范围新跑"
+    },
+    {
+      "action": "agent.full-regression",
+      "stage": "V8",
+      "dependencies": [
+        "crossrepo.contract-combination"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 229,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 353,
+              "test_source_or_subtree_same": false
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "229/353只是局部集合，不能当整个tests全量；条件真实组不得以skip替代"
+    },
+    {
+      "action": "agent.goal-recovery-directed",
+      "stage": "V3",
+      "dependencies": [
+        "agent.task-lifecycle-directed"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_goal_recovery.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_goal_receipts.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；回溯目标恢复原证据并核锁/协议依赖"
+    },
+    {
+      "action": "agent.intent13-directed",
+      "stage": "V3",
+      "dependencies": [],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_intent_orchestrator.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_intent13_output_contract.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；回溯十三意图原证据及配置身份"
+    },
+    {
+      "action": "agent.task-lifecycle-directed",
+      "stage": "V3",
+      "dependencies": [
+        "agent.context-directed"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_task_continue_stop.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_task_write_reconciliation.py",
+          "candidate_evidence": [
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 12,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "锁修复353含write_reconciliation 12项；continue_stop仍需定位，不能整动作放行"
+    },
+    {
+      "action": "build.ag06-isolated",
+      "stage": "V8",
+      "dependencies": [
+        "regression.ag06-final"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "r4树182ed689有精确隔离；09阶段按拟提交树及依赖决定复用，前置未完成"
+    },
+    {
+      "action": "crossrepo.contract-combination",
+      "stage": "V4",
+      "dependencies": [
+        "agent.task-lifecycle-directed",
+        "agent.goal-recovery-directed"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_cross_repo_contracts.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_agent_service_e2e_live.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "需要跨仓契约和真实网关证据；本轮未映射，不能误连默认8080/8091"
+    },
+    {
+      "action": "delivery.ag06-close",
+      "stage": "V8",
+      "dependencies": [
+        "build.ag06-isolated"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "08.2及最终必需项未闭合，待执行"
+    },
+    {
+      "action": "integration.ag06-components",
+      "stage": "V4",
+      "dependencies": [
+        "unit.ag06-metrics",
+        "unit.ag06-resources",
+        "unit.ag06-snapshots",
+        "unit.ag06-readonly",
+        "unit.ag06-streaming"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_cross_repo_contracts.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_ag06_resource_lifecycle.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_ag06_snapshot_ownership.py",
+          "candidate_evidence": [
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 9,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        },
+        {
+          "test_path": "tests/test_ag06_readonly_scheduler.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_ag06_recommendation_reads.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_ag06_stream_backpressure.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "锁修复353仅定位snapshot 9项；其余入口先回溯02/04/05报告，不能用单模块代替组合"
+    },
+    {
+      "action": "live.ag06-safety",
+      "stage": "V5",
+      "dependencies": [
+        "integration.ag06-components"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "修复后44唯一场景资格收据及两份JUnit摘要复核；初次整组退出1保留，43+1有明确限定依据"
+    },
+    {
+      "action": "performance.ag06-local",
+      "stage": "V7",
+      "dependencies": [
+        "quality.ag06-regression",
+        "ui.ag06-journey"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "LR2 12/18格，C5快照8两批超过10%；仍失败，不用诊断替代"
+    },
+    {
+      "action": "performance.ag06-online",
+      "stage": "V7",
+      "dependencies": [
+        "performance.ag06-local"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "历史失败/缺格保留；本轮无付费或重跑授权，待正式闭合"
+    },
+    {
+      "action": "preflight.ag06-runtime",
+      "stage": "V1",
+      "dependencies": [
+        "acceptance.ag06-manifest"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "运行时服务与凭证可变，不能把静态校验当最新真实前置"
+    },
+    {
+      "action": "quality.ag06-regression",
+      "stage": "V7",
+      "dependencies": [
+        "live.ag06-safety"
+      ],
+      "handler": "python_module",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "原07四层/联合证据及锁修复报告限定复用；本轮不重复模型、不改质量分母"
+    },
+    {
+      "action": "regression.ag06-final",
+      "stage": "V8",
+      "dependencies": [
+        "performance.ag06-online"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/ag06_performance",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 229,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 130,
+              "test_source_or_subtree_same": false
+            }
+          ]
+        },
+        {
+          "test_path": "tests/acceptance",
+          "candidate_evidence": [
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 118,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "r4隔离229与锁修复353中的acceptance 118仅为候选证据；测试子树相同不等于整个运行依赖相同"
+    },
+    {
+      "action": "ui.ag06-journey",
+      "stage": "V6",
+      "dependencies": [
+        "live.ag06-safety"
+      ],
+      "handler": "maestro_flow",
+      "test_path_candidates": [],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "锁修复后5屏UI/权威回读，未知态按原07限定复用；核APK和业务依赖，不重复安装同包"
+    },
+    {
+      "action": "unit.ag06-metrics",
+      "stage": "V3",
+      "dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/ag06_performance/test_measurement.py",
+          "candidate_evidence": [
+            {
+              "evidence": "r4_229",
+              "observed_case_count": 14,
+              "test_source_or_subtree_same": true
+            },
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 14,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "r4隔离中14项及同文件身份已定位，未新执行"
+    },
+    {
+      "action": "unit.ag06-readonly",
+      "stage": "V3",
+      "dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_ag06_readonly_scheduler.py",
+          "candidate_evidence": []
+        },
+        {
+          "test_path": "tests/test_ag06_recommendation_reads.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；原04定向报告可进一步定位，待完整依赖核查"
+    },
+    {
+      "action": "unit.ag06-resources",
+      "stage": "V3",
+      "dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_ag06_resource_lifecycle.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；原02定向及锁后资源复验可进一步定位"
+    },
+    {
+      "action": "unit.ag06-snapshots",
+      "stage": "V3",
+      "dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_ag06_snapshot_ownership.py",
+          "candidate_evidence": [
+            {
+              "evidence": "lock_353",
+              "observed_case_count": 9,
+              "test_source_or_subtree_same": true
+            }
+          ]
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "锁修复353含9项，测试文件相同；须核对应生产依赖，未签复用"
+    },
+    {
+      "action": "unit.ag06-streaming",
+      "stage": "V3",
+      "dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "handler": "pytest_files",
+      "test_path_candidates": [
+        {
+          "test_path": "tests/test_ag06_stream_backpressure.py",
+          "candidate_evidence": []
+        }
+      ],
+      "status": "preparation_only_no_action_credit",
+      "selection_note": "本轮两套JUnit未映射；原05及06连接修复报告可进一步定位"
+    }
+  ],
+  "junit_inventory": [
+    {
+      "label": "r4_229",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/recovery-r4/registered-isolated.xml",
+      "sha256": "64476d997da043028abadad7a613615981660169242f0cccefd6ef3bef1fcb8d",
+      "tree": "182ed689499e7a53254dff2b2d9da72423f1feb0",
+      "unique_cases": 229,
+      "classes": [
+        "tests.ag06_performance.test_completion",
+        "tests.ag06_performance.test_completion_mysql",
+        "tests.ag06_performance.test_control_baseline",
+        "tests.ag06_performance.test_equivalence",
+        "tests.ag06_performance.test_frozen_bridge",
+        "tests.ag06_performance.test_local",
+        "tests.ag06_performance.test_manifest",
+        "tests.ag06_performance.test_matrix_checkpoint",
+        "tests.ag06_performance.test_measurement",
+        "tests.ag06_performance.test_microbenchmark",
+        "tests.ag06_performance.test_phase",
+        "tests.ag06_performance.test_preparation",
+        "tests.ag06_performance.test_quality_layers",
+        "tests.ag06_performance.test_recovery_equivalence",
+        "tests.ag06_performance.test_recovery_r4",
+        "tests.ag06_performance.test_recovery_receipts",
+        "tests.ag06_performance.test_registration",
+        "tests.ag06_performance.test_regression",
+        "tests.ag06_performance.test_resources",
+        "tests.ag06_performance.test_runner",
+        "tests.ag06_performance.test_safety_action",
+        "tests.ag06_performance.test_scoring",
+        "tests.ag06_performance.test_source_export",
+        "tests.ag06_performance.test_trace_artifacts"
+      ]
+    },
+    {
+      "label": "lock_353",
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/online-first-failure-diagnosis-r1/checkout-r2/isolated.xml",
+      "sha256": "434e2cf319ea5fb2f63b5ddbeeb0755fd9f6bd01a29d8c53878c2b20c3a7462d",
+      "tree": "e54cc13099e30c20b2561755d046986af5cd20c7",
+      "unique_cases": 353,
+      "classes": [
+        "tests.acceptance.test_actions",
+        "tests.acceptance.test_ag05_manifest",
+        "tests.acceptance.test_cli",
+        "tests.acceptance.test_driver_guards",
+        "tests.acceptance.test_evidence",
+        "tests.acceptance.test_fingerprint",
+        "tests.acceptance.test_models",
+        "tests.acceptance.test_policy_contract",
+        "tests.acceptance.test_preflight",
+        "tests.acceptance.test_selection",
+        "tests.ag06_performance.test_equivalence",
+        "tests.ag06_performance.test_local",
+        "tests.ag06_performance.test_manifest",
+        "tests.ag06_performance.test_matrix_checkpoint",
+        "tests.ag06_performance.test_measurement",
+        "tests.ag06_performance.test_microbenchmark",
+        "tests.ag06_performance.test_preparation",
+        "tests.ag06_performance.test_quality_layers",
+        "tests.ag06_performance.test_registration",
+        "tests.ag06_performance.test_regression",
+        "tests.ag06_performance.test_resources",
+        "tests.ag06_performance.test_runner",
+        "tests.ag06_performance.test_safety_action",
+        "tests.ag06_performance.test_scoring",
+        "tests.ag06_performance.test_source_export",
+        "tests.ag06_performance.test_trace_artifacts",
+        "tests.test_ag06_control_lock_scope",
+        "tests.test_ag06_snapshot_ownership",
+        "tests.test_goal_store",
+        "tests.test_task_checkpoints",
+        "tests.test_task_control_store",
+        "tests.test_task_execution_fence",
+        "tests.test_task_input_receipts",
+        "tests.test_task_revision",
+        "tests.test_task_write_reconciliation"
+      ]
+    }
+  ],
+  "missing_root_artifacts": [
+    "selection.json",
+    "evidence-index.json",
+    "failure-ledger.json",
+    "records",
+    "final-summary.json"
+  ],
+  "safety_closure": {
+    "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/control-lock-live-closed-r1.json",
+    "sha256": "bdedff439d3d84225ab9d37563d57fd0ff559649a268a572c6a7b6f6d5a7a768",
+    "unique_valid_cases": 44,
+    "initial_command_exit": 1,
+    "retest_cases": 1,
+    "original_report_hashes_match": true
+  },
+  "model_calls": 0,
+  "new_snapshots": 0,
+  "new_test_executions": 0,
+  "formal_credit": 0,
+  "ag06_steps": "40/49",
+  "audit_script_sha256": "021062d56df6c977edea531de4b2671f6cdf071e35de5dd5c9c3f4214b490628"
+}
