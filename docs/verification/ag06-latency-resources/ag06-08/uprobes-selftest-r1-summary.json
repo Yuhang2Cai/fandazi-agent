@@ -3,7 +3,7 @@
   "new_model_calls": 0,
   "new_snapshot_calls": 0,
   "formal_credit": 0,
-  "actual_synthetic_calls": 3,
+  "actual_synthetic_calls": 8,
   "generations": {
     "r1": {
       "exit": 1,
@@ -130,7 +130,106 @@
     {
       "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-selftest-r2/write-guard.json",
       "sha256": "892958790c37d3d251e96716ca6bd48f120cb13f14439a304a436ebc0b2cd676"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/probe.py",
+      "sha256": "32b6cfcce2b223d0f80217747aab4ee5f2f5155a20b5f61410827daddd2ec580"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/plan.json",
+      "sha256": "c18ed011d147bfd15d2d2cfdebf813c6d891b51bf6ff564192ff90947f7f977b"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/started.json",
+      "sha256": "afada2366140b003ff34ffb87badec5892e49d6630b9633d93022fff831defcb"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/result.json",
+      "sha256": "c9a6852ad6aa47226ef148dcfd8af86014be3e4ff3e4fba42a26b387da819056"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/exit.json",
+      "sha256": "2404a1979f2e4a0dbd22f141fb577e8ae0f2fd0ef3f33c627750434213c0717d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/mapping.json",
+      "sha256": "bd0725da96424ac048f1c9a2a289b712ad645d2029c0dee50101ae572835931d"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/trace.txt",
+      "sha256": "b5f83f91d083dd3d6f87d00effa52bf1a2632e80bc29cc252fc4eb511bf888bf"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/stdout.log",
+      "sha256": "ba901b578638637005fcc3c4623766f86ad3dac641b49bfa2e4e5e65063f7888"
+    },
+    {
+      "path": ".runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-arguments-r1/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ],
-  "frozen_fulltexts_verified": 20
+  "frozen_fulltexts_verified": 20,
+  "arguments_selftest": {
+    "model_calls": 0,
+    "snapshot_calls": 0,
+    "synthetic_call_limit": 5,
+    "status": "synthetic_probe_verified",
+    "registered": [
+      "ag06_enter",
+      "ag06_return"
+    ],
+    "validator": {
+      "positive_interleaved": 1,
+      "negative": 5
+    },
+    "library": {
+      "sha256": "9792e3cbb541c8f44c7acf5f14f4022ea62998ecc787d326bed4d8b6547dfd92",
+      "offset": 1062736,
+      "private_inode": 2
+    },
+    "mapping": [
+      {
+        "index": 0,
+        "namespace_tid": 7,
+        "kernel_pid": 817647,
+        "trace": "# tracer: nop\n#\n# entries-in-buffer/entries-written: 1/1   #P:32\n#\n#                                _-----=> irqs-off/BH-disabled\n#                               / _----=> need-resched\n#                              | / _---=> hardirq/softirq\n#                              || / _--=> preempt-depth\n#                              ||| / _-=> migrate-disable\n#                              |||| /     delay\n#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION\n#              | |         |   |||||     |         |\n          python-817632  [015] d..1. 189855.980825: signal_generate: sig=13 errno=0 code=-6 comm=python pid=817647 grp=0 res=1\n"
+      },
+      {
+        "index": 1,
+        "namespace_tid": 8,
+        "kernel_pid": 817648,
+        "trace": "# tracer: nop\n#\n# entries-in-buffer/entries-written: 1/1   #P:32\n#\n#                                _-----=> irqs-off/BH-disabled\n#                               / _----=> need-resched\n#                              | / _---=> hardirq/softirq\n#                              || / _--=> preempt-depth\n#                              ||| / _-=> migrate-disable\n#                              |||| /     delay\n#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION\n#              | |         |   |||||     |         |\n          python-817632  [015] d..1. 189856.044341: signal_generate: sig=13 errno=0 code=-6 comm=python pid=817648 grp=0 res=1\n"
+      },
+      {
+        "index": 2,
+        "namespace_tid": 9,
+        "kernel_pid": 817649,
+        "trace": "# tracer: nop\n#\n# entries-in-buffer/entries-written: 1/1   #P:32\n#\n#                                _-----=> irqs-off/BH-disabled\n#                               / _----=> need-resched\n#                              | / _---=> hardirq/softirq\n#                              || / _--=> preempt-depth\n#                              ||| / _-=> migrate-disable\n#                              |||| /     delay\n#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION\n#              | |         |   |||||     |         |\n          python-817632  [015] d..1. 189856.096315: signal_generate: sig=13 errno=0 code=-6 comm=python pid=817649 grp=0 res=1\n"
+      },
+      {
+        "index": 3,
+        "namespace_tid": 10,
+        "kernel_pid": 817650,
+        "trace": "# tracer: nop\n#\n# entries-in-buffer/entries-written: 1/1   #P:32\n#\n#                                _-----=> irqs-off/BH-disabled\n#                               / _----=> need-resched\n#                              | / _---=> hardirq/softirq\n#                              || / _--=> preempt-depth\n#                              ||| / _-=> migrate-disable\n#                              |||| /     delay\n#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION\n#              | |         |   |||||     |         |\n          python-817632  [015] d..1. 189856.156393: signal_generate: sig=13 errno=0 code=-6 comm=python pid=817650 grp=0 res=1\n"
+      },
+      {
+        "index": 4,
+        "namespace_tid": 11,
+        "kernel_pid": 817651,
+        "trace": "# tracer: nop\n#\n# entries-in-buffer/entries-written: 1/1   #P:32\n#\n#                                _-----=> irqs-off/BH-disabled\n#                               / _----=> need-resched\n#                              | / _---=> hardirq/softirq\n#                              || / _--=> preempt-depth\n#                              ||| / _-=> migrate-disable\n#                              |||| /     delay\n#           TASK-PID     CPU#  |||||  TIMESTAMP  FUNCTION\n#              | |         |   |||||     |         |\n          python-817632  [015] d..1. 189856.200299: signal_generate: sig=13 errno=0 code=-6 comm=python pid=817651 grp=0 res=1\n"
+      }
+    ],
+    "validated_events": 10,
+    "returns": [
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "cleanup_errors": [],
+    "instance_removed": true,
+    "definitions_removed": true,
+    "container_exit": 0
+  }
 }
