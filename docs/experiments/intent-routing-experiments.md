@@ -2763,3 +2763,18 @@ M23精确源码提交：9ba6852892018d145b4f493769ca8bd7257f48dd，本地190项�
 - 实际命令：本任务run_python.py调用ag06-08/verify_network_recovery_three_r1.py，退出0；随后audit_network_recovery_three_r1.py只读核对退出0（两脚本均位于.runtime/acceptance/ag06-latency-resources/）。
 - 结果：3/3、错误0；工具、权威业务、副作用、完成回执、规范归档与阶段摘要通过。新增应用模型7，充值后累计观测449；SDK网络尝试、失败计费与账单金额unknown。核查后自有服务关闭。
 - 结论及影响：本轮三条功能已恢复；切网与原双模型连接异常同段，但不证明旧六条失败唯一原因或任何P95达标。旧第三轮failed、局部failed及40/49保留；按已批准CB-04，以新事实和有效费用保护为依据准备一次完整新18格，确定阻塞即停，不自动补跑。公开安全证据见docs/verification/ag06-latency-resources/ag06-08/network-recovery-three-r1-summary.json。
+
+
+### AG06-M25：切网恢复后的第四轮正式尝试（2026-10-24）
+
+- 目的与控制：三条恢复3/3后，按原CB-04与全部冻结门槛执行一次独立新18格；候选4e5dc36/e65a7b8，对照068c5e2/1dd17b0，冻结dce57649，模型/提示词/金标/原216/648均不改。
+- 实际命令：tests.ag06_performance.cli matrix --manifest tests/fixtures/ag06-latency-resources/manifest-r3-control-correctness-r1.yaml --freeze .runtime/acceptance/ag06-latency-resources/ag06-08/candidate-freeze-r3-network-verified-r4.json --output .runtime/acceptance/ag06-latency-resources/ag06-08/online-r3-formal-r4/result.json，实际退出4；audit_online_formal_r4.py --exit-code 4只读核对退出0。
+- 规模与结果：完整分母18格/216预热/648正式；实际0完整格、首控制格12预热/20正式，partial_failure前置1失败；本格剩16正式和其余17格未派发，原连续前缀和首次失败保存。113应用调用（32/28/3/50），账单未知。
+- 结论：真实首失败停止派发生效；15:03重模型包装发送异常与MySQL out_of_scope/no_task相同trace关联，底层cause无历史证据；用户确认这段未主动切网。当前不能修复猜测或放行性能，局部/在线failed、40/49保持。公开证据online-r3-formal-r4-summary.json。
+
+### AG06-M26：单次有上限传输诊断与httpx2覆盖修复（2026-10-24）
+
+- 目的：用户明确批准原失败control场景一次、最多8次模型客户端发送，取发送阶段异常，不跑矩阵/不重放旧业务。固定原控制源、原金标/生产入口，诊断不计正式分母；临时bootstrap版本与授权/范围摘要另存transport-once-r1。
+- 命令及规模：diagnose_transport_once_r1.py默认规范导出/离线编译准备退出0；显式--execute一次退出0，单用例/权威业务/完成回执通过，但未复现原连接故障。新增应用模型6，仅4次httpx发送有200记录；2次快SDK实际使用独立httpx2而未被旧探针覆盖，故最终诊断observation_incomplete，不宣称全模型额度受控。累计应用568，SDK尝试/账单未知；该次付费授权已使用。
+- 修复版本差异：原v1仅httpx、11项本地及隔离通过的事实保留，不能代替快SDK验证。r2将httpx/httpx2同步/异步四入口共享同一原子额度；实际TypeSafe SDK替身、跨SDK预算、httpx2异常/异步4个指定断言先失败，修复15/15及精确隔离15/15退出0、0失败/错误/跳过。命令为pytest test_safe_http_probe_r2.py，全部使用本地MockTransport，不调用真实模型。原v1源码/真实结果未覆盖；r2真实观测未运行，未完成在线异常复现。
+- 影响：只补临时诊断边界，不改生产请求、模型、重试、标签、门槛或完整规范；离线修复新增付费0，不再自动追加付费或复跑矩阵。安全摘要见transport-once-r1-summary.json，所有脚本/红绿/隔离原始结果位于本任务.runtime。
