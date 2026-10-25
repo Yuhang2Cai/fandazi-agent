@@ -3090,3 +3090,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 命令和规模：freeze-linux.json固定docker create/start argv，助手python -I -S -B /case/verify_linux.py；仅一个容器、一个助手及一个自有子进程，7断言退出0，无重试。自身/子进程真实stat/maps完整，退出后旧fd返回ESRCH，闭合EBADF、超限EFBIG、错误根拒绝及fd4→4。两项只读Docker前置退出0。删除退出0/精确CID不存在已核；首次大小写判定误报cleanup=false保留，基于原始输出修正，不重复Docker检查。
 
 结论：Linux本机机制验证完成，不是全局隔离或在线业务测量；未完成在线性能测量。内核四通道生产者、每CPU丢失/窗口和部署实际作用域仍缺；旧436/434、40/49、10%失败保持。数据库/模型/真实快照/全局proc扫描/trace写入0，420/390/80、历史1710不变。证据ag06-08/linux-source-readiness-r1，独立报告同名.md；不自动采集或合master。
+
+
+## AG06-M60：内核观察源与探针作用域有界零业务核查（2026-10-25）
+
+目的：证实来源覆盖与真实安装范围，避免将PID输出过滤等同进程隔离。控制变量：fe607164产品/诊断源码不变，原20正式输入及collector摘要保持；对应公开源码固定427645e3，运行内核6.6.87.2、同一已有镜像。源码请求15/15、1210829字节、无重试；源码未执行。
+
+一次受限助手命令python -I -S -B /case/read_kernel.py（完整docker argv在kernel-scope-audit-r1/runtime-freeze.json），退出0；固定9文件7读取成功、2tracefs清单路径当前容器不可见，非全内核不支持。取得build-id188d2a2794aa2492a43e3e31f49f52b480833e34、15配置键及BTF头；配置仅注释版本差异的离线hash对应成功，首次方向假设错误保留。唯一助手已清理，无探针注册/启用/全局PID扫描。
+
+结果：8条源码证据表明tracefs按inode合格VMA安装，PID输出过滤不约束安装；perf过滤按mm且注册仍取其他mapper锁。fork/exec标准格式、共享页写及namespace多路径、每CPU三类丢失均不能由当前日志完整证明。没有运行二进制完整源码绑定或连续生产者实证，部署仍受阻；原436/434与40/49/10%不改判。未完成在线业务/性能测量，无产品补丁；模型/DB/快照0，420/390/80、历史1710不变。不自动采集/付费/整轮，不合master。独立报告ag06-08/kernel-scope-audit-r1.md，证据同名.runtime目录。
