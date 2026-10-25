@@ -3072,3 +3072,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 规模与命令：精确isolated副本`python -X utf8 -m unittest tests.test_ag06_proc_isolation -v`，14方法退出0；`python -X utf8 -m compileall -q tests`退出0。原436/434记录离线回放仍visibility。新模块逐PID一次读取、两次枚举，缺记录/重复/代次/EOF/权限/退出/共享inode均拒绝，不补扫。证据在ag06-08/process-isolation-offline-r1，详见同名独立报告。
 
 结论：离线证据协议和守卫完成，未完成在线测量；真实隔离仍未证，未实现或部署Linux适配器。完整账本不签发业务许可，不证明枚举间不可见进程或后续全窗隔离。新增模型/数据库/快照/真实proc扫描0，账目420/390/80、历史1710保持；原10%及40/49失败不改判，不自动复采。
+
+
+## AG06-M58：真实句柄接口与全窗口协议离线组合（2026-10-25）
+
+目的：实现稳定proc目录fd读取，并规定覆盖扫描至探针停用的连续隔离证据。控制变量：产品和旧27/25、23/30冻结输入不变；本轮仅合成POSIX系统调用边界及事件，不操作真实proc/服务。新增ProcReader及全窗守卫，明确初始缺口、短暂目标共享/退出、来源/时序/序列/丢失均拒绝，不能用末态或自报完整代替真实覆盖。
+
+规模/命令：独有isolated副本`python -X utf8 -m unittest tests.test_ag06_proc_isolation tests.test_ag06_proc_handles tests.test_ag06_isolation_window -v`，31方法（新增17、依赖14）退出0；compileall退出0。入口缺失断言及损坏maps范围/偏移的指定红绿保留。证据ag06-08/proc-handle-window-r1，完整报告同名.md。
+
+结论：真实调用接口代码及离线协议完成，未完成在线测量，Linux实际行为和内核来源覆盖仍未验，isolation_authorized固定false。原436/434和40/49/10%失败保持。真实采集/模型/数据库/真实proc扫描0，账目420/390/80、历史1710不变；不自动采样，不影响他人任务，不合master。
