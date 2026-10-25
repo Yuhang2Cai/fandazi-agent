@@ -3054,3 +3054,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 静态发现：组提交函数416字节完整解码，直接构造与公开ha_flush_logs相同回调和遍历目标；新外层为实际调用前后两个p点，不是公开符号的返回探针。新收尾最多20次观察/1秒且计入原20秒，停后完整重读复核，不保证原子停录；竞态仍失败，不重开或裁尾。2个指定红断言后，13单元+3组合方法通过；独有isolated目录两命令python -X utf8 -m unittest tests.test_ag06_redo_capture -v、python -X utf8 test_integration.py -v均退出0。原trace仍分别被旧完整性门控与新外层门控拒绝。
 
 版本影响：仅新诊断模块/入口与测试，无产品性能补丁。实际MySQL新调用点覆盖和观察开销未测，不能将离线修复当原40/49或10%通过。分配415/实际390、累计1710不变，不重分配剩20或重跑矩阵。证据：.runtime/acceptance/ag06-latency-resources/ag06-08/capture-closure-r1；报告docs/verification/ag06-latency-resources/ag06-08/capture-closure-repair-r1.md。
+
+
+## AG06-M56：收尾/外层修复后唯一5次轮的真实前置验证（2026-10-25）
+
+目的：固定C5/8节点，仅候选最多5次、预热0/重试0，验证新收尾和外层完整性。控制变量为原固定业务源ae032ea、原输入及持久化1/1/1/双写ON/fsync/组延迟0；诊断代码起点5b79da9。本轮新增预算与接入离线测试2正17反、网络2正4反、组合3方法及独有隔离副本通过；原13方法同摘要复用。首次文本复制LF/CRLF身份失败与字节修复后组合复验保留。
+
+命令：管理员Python经.runtime/acceptance/ag06-latency-resources/run_python.py执行ag06-08/capture-closure-live-r1/capture_admin.py，仅一次，协调器退出4。规模实际保存0/模型0；前置根PID握手完成，maps枚举436/成功434，两个进程扫描中消失，visibility守卫阻塞、业务许可0。未注册MySQL探针，新真实收尾/外层与LSN链尚未验证，不算完成在线测量。全部自有资源清理与结束冻结审计通过。
+
+结论及方案影响：需要离线完善短命进程的隔离完整性证明，不能忽略缺口或自动重试。本轮分配5实际0，总分配420/实际390、未分配80、历史保存1710；旧20/本轮5不自动重发。原40/49和快照10%失败保持，没有产品性能结论。独立报告docs/verification/ag06-latency-resources/ag06-08/capture-closure-live-r1.md；原始证据同名.runtime目录，旧结果不改判。
