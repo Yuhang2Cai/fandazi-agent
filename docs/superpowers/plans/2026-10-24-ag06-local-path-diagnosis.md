@@ -547,3 +547,14 @@ E8BT00/01身份与资料核查/02解析完成；完整构建清单和DWARF尚缺
 精确case副本45方法（新5+原40）及compileall退出0；指定缺模块红断言保留。一次受限Linux21命名检查全通过：同UID子进程读取父目标fd路径EACCES13，封印后写/缩短/共享RW映射和fork/clone3/execve/sendmsg各EPERM1，既有RW映射阻止封印EBUSY16，关闭后fd均EBADF9。内核build-id与冻结一致，自有容器已精确删除并确认不存在。详见docs/verification/ag06-latency-resources/ag06-08/owned-backend-r1.md及同名.runtime证据；E8OB-04文档同步与精确提交核对记录在检查点。
 
 原20冻结标准、436/434扫描缺口、40/49及10%正式失败、持久化1/1/1/双写ON/fsync/组延迟0保持。模型/DB/快照/探针/全局扫描0，420/390/80及历史1710不变。后端live_install_allowed恒false；宿主特权、全部mapper/mm生命周期、内核观察源和真实安装范围仍缺实证。下一步关联后端实际控制与代次/mm、安装前守卫及来源覆盖，不能将单次机制通过包装成完整隔离或自动解锁复采。未影响他人服务，未重跑整轮/付费，未合master，合并仍当次另问。
+
+
+## E8ML 自有生命周期关联、上限失败与离线修复（2026-10-25）
+
+起点f536e1f，新owned_lifecycle.py实现完整EOF/设备inode解析、自有七状态与原validate_preinstall直接关联。E8ML-01/02离线完成：新6方法，组合51方法及compileall退出0；缺模块和预算缺函数两条指定红断言保留。精确证据owned-lifecycle-r1，独立报告同名已先更新。
+
+单次Linux自有序列0→0→1→2→1→1→0已取得，第二别名被mapping_not_single拒绝，主地址/身份稳定，释放后零映射/EBADF；原历史审计在安装前被原guard以ledger_version拒绝，没有虚构逐PID账本。旧436/434和两vanished不回填。真实安装/触发0；perf元数据只证明可读，不证明作用域或权限。
+
+E8ML-03整体失败，不勾完成：原后端有1次前置线程枚举，加7状态实际代码路径合计8次，超过冻结7次总上限。首次run_once退出0漏计此项，不能追认通过。已补validate_read_budget和r2执行前守卫，原7状态配置在任何容器动作前抛thread_read_budget；离线验证退出1命中指定原因，未真实重跑。本轮计划原上限不改；六观测单测边界不作为替代运行方案。E8ML-04仅拒绝关联测试完成，真实作用域/连续覆盖仍受阻。
+
+原20冻结输入、40/49/10%失败和持久化1/1/1/双写ON/fsync/组延迟0保持，模型/DB/快照/全局扫描/探针0；420/390/80和历史1710保持。唯一自有容器已清理，没有影响他人资源、自动复采/整轮/付费或合master。下一步先明确下一轮累计预算，再补完整mapper/mm和内核连续源及逐VMA安装/撤销证据；预算修正不自动解锁探针。报告docs/verification/ag06-latency-resources/ag06-08/owned-lifecycle-r1.md。

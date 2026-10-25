@@ -3128,3 +3128,14 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 结果：21个真实命名检查全通过。同UID自有子进程打开父fd路径EACCES13；封印后写、缩短、共享可写映射和fork/clone3/execve/sendmsg各EPERM1；既有RW映射阻止封印EBUSY16；正常和负例资源关闭后fd均EBADF9。封印回读15，创建前自身限制有效；不执行映射内容，不把seccomp当成全局观察源。
 
 影响：完成自有合成目标机制的有界验证；完整mapper/mm、宿主特权、内核连续来源和真实安装范围仍未证明，live_install_allowed恒false。旧436/434缺口及40/49/10%失败不回填。模型/DB/快照/探针/全局扫描0，420/390/80及历史1710保持；无产品性能修复、无自动复采/整轮/付费或合master。报告docs/verification/ag06-latency-resources/ag06-08/owned-backend-r1.md。
+
+
+## AG06-M64：E8ML 自有映射序列、原守卫关联及预算失败（2026-10-25）
+
+目的：补同一自有inode的受控创建至释放序列及安装前守卫关联。起点f536e1f，新增owned_lifecycle及测试，原后端/guard不改；旧20正式输入/10%/持久化不变。固定同一镜像及kernel build-id188d2a2794aa2492a43e3e31f49f52b480833e34；未完成在线业务和性能测量。
+
+数据/命令：1非root受限容器、1助手、1个40字节memfd、2RX映射（含负例），七次自身maps/stat；Python -X utf8 <owned-lifecycle-r1>/run_once.py退出0，容器5命令含精确清理。记录映射数0/0/1/2/1/1/0、别名拒绝、释放EBADF9；历史audit原样传原guard返回ledger_version，不虚构新账本。连续内核覆盖/真实安装仍false，probe安装触发0。
+
+必须保留的失败：冻结线程读取总上限7，执行路径原后端前置1+观测7=8，E8ML-03整体失败；首次驱动未计此项，退出0不代表步骤通过。先独立报告后离线修复，新增累计预算校验；r2驱动在任何Docker动作前返回thread_read_budget，退出1是指定拒绝测试通过，不是真实复验。r1及r2输入/结果分开保存，未修改原7上限或自动重跑。
+
+离线命令python -X utf8 -m unittest tests.test_ag06_owned_lifecycle tests.test_ag06_owned_target tests.test_ag06_preinstall tests.test_ag06_isolation_window tests.test_ag06_proc_isolation tests.test_ag06_proc_handles -v，r1 50/r2 51方法通过，compileall均0；两条指定红断言保留。结果只闭合受控序列与拒绝关联，完整mapper/mm、全窗口来源及真实作用域仍缺证。原436/434/两消失PID及40/49/10%保持，模型/DB/快照0、预算420/390/80及历史1710保持。报告docs/verification/ag06-latency-resources/ag06-08/owned-lifecycle-r1.md；未复采/矩阵/付费或合master。
