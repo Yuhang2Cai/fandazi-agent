@@ -3150,3 +3150,15 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 一次Linux：1助手/1memfd40字节/2RX映射，命令Python -X utf8 <owned-lifecycle-r2>/run_once.py退出0，5条Docker命令完成清理。实际逐项计数27精确匹配；七状态0/0/1/2/1/1/0、额外别名拒绝、原guard ledger_version拒绝、关闭后0映射/EBADF9。固定kernel build-id188d2a2794aa2492a43e3e31f49f52b480833e34，容器已删除，无重试。隔离测试完整argv及输出在isolated.json，实际结果live-result.json。
 
 结论：新轮预算及受控序列通过，完整mapper/mm与内核连续源、真实探针安装范围仍未证明，安装触发0。旧436/434/两vanished及40/49/10%不改判；模型/DB/快照/全局扫描0，420/390/80和历史1710保持。不自动复采/矩阵/付费或合master。独立报告docs/verification/ag06-latency-resources/ag06-08/owned-lifecycle-r2.md；下一步不重复七状态代替内核证据。
+
+
+## AG06-M66：内核观察接口的有界零业务前置（2026-10-25）
+
+- 目的：从此前self maps离散序列推进到尚未实测的内核接口可用性，明确连续来源/全部mapper/实际安装的证据依赖；不重跑七状态。
+- 版本与控制变量：起点2f95f4b；新增observer_preflight.py及4测试，固定镜像sha256:2ad8e103c135c4384e236598d3f79e14fd876191f0cc739fa1116dc3364880e6、notes SHA d6d44cecd0bf437bb482e17bb67fffc7c1cd7b3d41daad805fd1b6fc82be2179，非root/cap0/默认seccomp/NNP/只读/无网络；原产品和20冻结标准未改。
+- 数据规模与上限：1容器/1助手、4次前置读取、2次接口申请；perf disabled当前线程DUMMY一次，BPF TRACEPOINT仅加载不附着一次；0重试、0目标映射、0探针/事件/模型/DB/快照。
+- 命令：python -X utf8 .runtime/acceptance/ag06-latency-resources/ag06-08/kernel-observer-preflight-r1/run_once.py；退出0表示核查完成，不表示接口可用。
+- 实际结果：两个申请均-1/EPERM1，未得到fd；真实观测读取4/4，系统申请2/2，自有CID删除及不存在确认完成，Docker5命令。缺模块指定红后，离线4定向测试与隔离compileall通过；未重跑原56测试/七状态。
+- 结论：当前受限环境不能提供这两个观察接口；EPERM不足以区分具体拒绝层，不能写成内核不支持。连续内核源、全部mapper与真实逐VMA安装仍受阻。下一步需要作用域可证明的观察环境/受信源，不能靠PID输出过滤或扩大权限直接放行；专属诊断内核仅为机制候选，不替代原性能环境，尚未创建。
+- 证据：kernel-observer-preflight-r1/{start,red,green,isolated,runtime-freeze,live-result,docker-records}.json；方案与独立报告同名。
+- 对当前方案影响：只把接口权限缺口从未测变为实测拒绝，未完成在线模型或性能测量。旧8>7/436-434/两vanished及40/49/10%失败保持，持久化1/1/1/双写ON/fsync/组延迟0不变，420/390/80及历史1710不变；不自动复采/矩阵/付费，不合master。
