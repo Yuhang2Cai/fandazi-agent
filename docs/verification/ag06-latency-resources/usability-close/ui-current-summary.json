@@ -1,0 +1,134 @@
+{
+  "status": "本轮主旅程与插问返回通过，非AG06最终完成声明",
+  "agent_tree": "e746e3e1a1e46304b260095eded6a6fda06d962e",
+  "phone_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "apk_sha256": "7c72249b4acb6176e44f5887d6723c860a60879410e0b9c55bf0efdc22e52a77",
+  "device": "AG06_Control_Lock_API36_20261024",
+  "flows": {
+    "login-r1": {
+      "mode": "login",
+      "status": "failed",
+      "flow_sha256": "830656e429150bc79bdb2cac2f48d765ace28617eefcfa64f6e973eee2773d0f",
+      "device": "emulator-5560",
+      "temporary_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\ui-r1\\maestro-login-r1\\tmp",
+      "credentials": "仅私有进程环境，不写报告",
+      "exit_code": 1,
+      "elapsed_seconds": 75.203
+    },
+    "login-r2": {
+      "mode": "login",
+      "status": "passed",
+      "flow_sha256": "830656e429150bc79bdb2cac2f48d765ace28617eefcfa64f6e973eee2773d0f",
+      "device": "emulator-5560",
+      "temporary_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\ui-r1\\maestro-login-r2\\tmp",
+      "credentials": "仅私有进程环境，不写报告",
+      "exit_code": 0,
+      "elapsed_seconds": 50.116
+    },
+    "main-r1": {
+      "mode": "main",
+      "status": "passed",
+      "flow_sha256": "b7f19bbb6d9fa0a6cd9fb989bb782f94447a41899d8873d15019f6e3eeda02f2",
+      "device": "emulator-5560",
+      "temporary_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\ui-r1\\maestro-main-r1\\tmp",
+      "credentials": "仅私有进程环境，不写报告",
+      "exit_code": 0,
+      "elapsed_seconds": 250.392
+    },
+    "insert-r1": {
+      "mode": "insert",
+      "status": "passed",
+      "flow_sha256": "c9ba552438a0a1b237a21264236274c25396c0eba44b1dc9e63d7c012b41ff3a",
+      "device": "emulator-5560",
+      "temporary_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\ui-r1\\maestro-insert-r1\\tmp",
+      "credentials": "仅私有进程环境，不写报告",
+      "exit_code": 0,
+      "elapsed_seconds": 49.14
+    },
+    "return-shot-r1": {
+      "mode": "return-shot",
+      "status": "passed",
+      "flow_sha256": "8273fb46aa8a1da89d2812b7154d99229dc15697e150013f568b1976f6c6ff28",
+      "device": "emulator-5560",
+      "temporary_root": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\ui-r1\\maestro-return-shot-r1\\tmp",
+      "credentials": "仅私有进程环境，不写报告",
+      "exit_code": 0,
+      "elapsed_seconds": 8.321
+    }
+  },
+  "login_first_failure": "重启后本机8080到8117的设备专属端口转发缺失；核对APK配置后恢复，首次失败保留",
+  "model_client_sends": 32,
+  "model_send_limit": 40,
+  "billing_attempts": "客户端发送数不等于供应商计费次数",
+  "tool_counts_main": {
+    "list_deal_packages": 1,
+    "get_deal_detail": 3,
+    "list_user_orders": 1,
+    "create_purchase_quote": 3,
+    "internal_invalidate_preparation": 1,
+    "create_group_buy_order": 1
+  },
+  "new_order": {
+    "count": 1,
+    "quantity": 2,
+    "total_cents": 17600,
+    "paid": false
+  },
+  "order_key_matches_execution": true,
+  "all_spring_runs_bound": true,
+  "return_same_task": true,
+  "additional_business_after_main": {
+    "orders": 0,
+    "payments": 0,
+    "refunds": 0,
+    "complaints": 0
+  },
+  "visual_review": "主Agent已逐屏查看5截图，对照AG03原8态及AG04六态设计图。任务卡、按钮、历史确认禁用/新确认、原退款停点均可读可操作；滚动历史卡可在视口边缘裁切，关键当前操作无重叠。数据为真实服务中的合成对象。未知态未在本轮重跑，另核旧证据复用。",
+  "screens": [
+    {
+      "file": "ui-current/ag05-composite-r3-coreference.png",
+      "sha256": "d331c501eab87b17fa205c3d0f7523a2e9a85d40767c18cfbec8d3028b023bbe"
+    },
+    {
+      "file": "ui-current/ag05-composite-r3-fresh-confirmation.png",
+      "sha256": "806880e3979256269673f2a110c86179098c870d4edb0ba26b407e5e333b3a3c"
+    },
+    {
+      "file": "ui-current/ag05-composite-r3-order-readback.png",
+      "sha256": "d3a15724fc511354df42889bc235c0a984f6640bf9ecf2f36dd080336ca405fc"
+    },
+    {
+      "file": "ui-current/ag05-composite-r3-task-switch.png",
+      "sha256": "7ed553df47a1d56013f531deecc54584125285dbfd0fb99bd3598cee9c3bcbd4"
+    },
+    {
+      "file": "ui-current/ag06-insert-return-refund-reason.png",
+      "sha256": "a734add0c47cc2d5a654ea0bb3f3c6d093906b537ca715c659df2a4ec753a2c1"
+    }
+  ],
+  "ports_closed": {
+    "8116": true,
+    "8117": true,
+    "13326": true,
+    "5560": true
+  },
+  "durability_before": [
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "durability_after": [
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "performance_samples": 0,
+  "performance_pass": false,
+  "merge_authorized": false
+}

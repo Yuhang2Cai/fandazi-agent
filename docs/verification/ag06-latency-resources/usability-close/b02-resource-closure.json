@@ -1,0 +1,51 @@
+{
+  "status": "passed",
+  "ports": [
+    {
+      "port": 8116,
+      "closed": true
+    },
+    {
+      "port": 8117,
+      "closed": true
+    },
+    {
+      "port": 8118,
+      "closed": true
+    },
+    {
+      "port": 8119,
+      "closed": true
+    },
+    {
+      "port": 8120,
+      "closed": true
+    },
+    {
+      "port": 13326,
+      "closed": true
+    },
+    {
+      "port": 13336,
+      "closed": true
+    },
+    {
+      "port": 5560,
+      "closed": true
+    }
+  ],
+  "owned_test_databases": [
+    {
+      "id": "dc20493c83c97e670273de2a3fd816928602909e152a292faf71a37e374d3ebf",
+      "running": false,
+      "status": "exited"
+    },
+    {
+      "id": "cb9a4e01b5b0e9470c3aff66edf0071d61922d549dd6125d6b9ccc44a1ab708d",
+      "running": false,
+      "status": "exited"
+    }
+  ],
+  "other_resources_modified": false,
+  "kept": "停止的测试库/独立空库、源码隔离与原始证据保留供最终核验，未删除共享镜像/卷"
+}

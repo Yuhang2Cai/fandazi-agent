@@ -1,0 +1,160 @@
+{
+  "kind": "historical_cleanup_qualification",
+  "proofs": [
+    {
+      "source": "ag06-08/capture-closure-live-r1/private-cleanup.json",
+      "sha256": "0309145491d1182daa126576625d02ce88022e6a518a83795af288eac7c85f9f",
+      "result": {
+        "removed": [
+          "ag06-closure-private-13358",
+          "ag06-closure-live-bin-r1",
+          "ag06-closure-live-data-r1"
+        ],
+        "model_calls": 0
+      }
+    },
+    {
+      "source": "ag06-08/host-io-joint-r1/cleanup-verification.json",
+      "sha256": "66d42b86263fc905ed95550a55e4caed9271d07c9fbcfb6bcacf7e3e489ba4e7",
+      "result": {
+        "status": "restored_and_stopped",
+        "mysql_instruments_consumers_restored": true,
+        "durability_unchanged": true,
+        "task_lock_released": true,
+        "other_database_clients": 0,
+        "guest_trace_instances_removed": true,
+        "temporary_collectors_removed": true,
+        "host_stop_exit_same_admin_context": 0,
+        "admin_launcher_exit": 0,
+        "new_apks": 0,
+        "model_calls": 0,
+        "retained_host_etl_bytes": 22282240,
+        "retained_reason": "唯一同窗口宿主/内核联合证据，暂保留供离线归因，不以此触发额外业务请求"
+      }
+    },
+    {
+      "source": "ag06-08/linux-source-readiness-r1/cleanup-verification.json",
+      "sha256": "31da187e3280e26d0ae51fe521f35329d4727d5221889782036b893ec0d215c4",
+      "result": {
+        "status": "verified_from_original_output",
+        "cleanup_verified": true,
+        "original_false_reason": "case_sensitive_No_such_check_did_not_match_lowercase_no_such",
+        "original_log_preserved": true,
+        "new_docker_commands": 0,
+        "cid": "f033db08a404106530b6902b66aa193a4fc6f16231f3042e3e2cb99bd80d6fc6",
+        "source": "linux-run.json"
+      }
+    },
+    {
+      "source": "ag06-08/storage-path-r1/cleanup.json",
+      "sha256": "260d9abcca5e6a17274cca3754769e1bfdd6f882aa520df399ee38991b086a8d",
+      "result": {
+        "status": "passed",
+        "cleanup_exit": 0,
+        "allocated_removed_kib": 462200,
+        "image_logical_bytes": 1073741824,
+        "owned_data_root_removed": true,
+        "owned_mount_removed": true,
+        "owned_loop_detached": true,
+        "owned_mysql_removed": true,
+        "other_container_names_preserved": true,
+        "host_free_before": {
+          "C:/": 15100739584,
+          "D:/": 7291924480
+        },
+        "host_free_after": {
+          "C:/": 15100661760,
+          "D:/": 7291924480
+        },
+        "disk_note": "Docker虚拟盘删除内部文件不保证宿主VHDX立即收缩，不对共享VHDX做压缩",
+        "model_calls": 0,
+        "new_apks": 0
+      }
+    },
+    {
+      "source": "ag06-08/redo-target-r1/private-cleanup.json",
+      "sha256": "908e2e7b18fe6a23abf396f86a1ea2e7d7f96ecf0bcff993da467f5e91cf8a55",
+      "result": {
+        "removed": [
+          "ag06-redo-private-13356",
+          "ag06-redo-private-bin-20261025",
+          "ag06-redo-private-data-20261025"
+        ],
+        "model_calls": 0
+      }
+    },
+    {
+      "source": "ag06-08/redo-target-mapped-r2/private-cleanup.json",
+      "sha256": "78f63096ac263b4a4ee2aaec1337cb17d7c6aa44c177d3a20845f62efb236fe0",
+      "result": {
+        "removed": [
+          "ag06-redo-private-13357",
+          "ag06-redo-mapped-bin-r2",
+          "ag06-redo-mapped-data-r2"
+        ],
+        "model_calls": 0
+      }
+    }
+  ],
+  "exact_named_absence_rechecked": [
+    {
+      "kind": "container",
+      "name": "ag06-closure-private-13358",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-closure-live-bin-r1",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-closure-live-data-r1",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ag06-redo-private-13356",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-redo-private-bin-20261025",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-redo-private-data-20261025",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "container",
+      "name": "ag06-redo-private-13357",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-redo-mapped-bin-r2",
+      "exit": 1,
+      "absent": true
+    },
+    {
+      "kind": "volume",
+      "name": "ag06-redo-mapped-data-r2",
+      "exit": 1,
+      "absent": true
+    }
+  ],
+  "current_services": "当前r3真实补验正在运行，须结束后单独核停止；此记录不能用于宣称所有资源已释放",
+  "retained": "原始证据/ETL与已停止正确性测试库保留；不删除共享镜像或卷，不压缩共享WSL虚拟盘",
+  "new_probes": 0,
+  "new_model_requests": 0,
+  "other_resources_modified": false
+}

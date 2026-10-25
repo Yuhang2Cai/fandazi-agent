@@ -3162,3 +3162,47 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 - 结论：当前受限环境不能提供这两个观察接口；EPERM不足以区分具体拒绝层，不能写成内核不支持。连续内核源、全部mapper与真实逐VMA安装仍受阻。下一步需要作用域可证明的观察环境/受信源，不能靠PID输出过滤或扩大权限直接放行；专属诊断内核仅为机制候选，不替代原性能环境，尚未创建。
 - 证据：kernel-observer-preflight-r1/{start,red,green,isolated,runtime-freeze,live-result,docker-records}.json；方案与独立报告同名。
 - 对当前方案影响：只把接口权限缺口从未测变为实测拒绝，未完成在线模型或性能测量。旧8>7/436-434/两vanished及40/49/10%失败保持，持久化1/1/1/双写ON/fsync/组延迟0不变，420/390/80及历史1710不变；不自动复采/矩阵/付费，不合master。
+
+
+## AG06-M67：专属内核环境与最小权限准备（2026-10-25）
+
+- 目的：为连续来源/全部mapper/真实逐VMA作用域准备与他人内核隔离的执行环境，不重跑M66失败接口或七状态。
+- 输入与控制变量：起点2e6ca28，三份方案kernel-environment-r1/r2/r3；固定原本地镜像，产品/20标准及性能环境不变。选择TCG专属guest，宿主运行侧uid65534/cap0/NNP/默认seccomp/无网络透传；准备uid0但cap0，只写自有容器层。
+- 数据规模：3自有准备容器，16Docker命令；guest/探针/模型/DB/快照0。没有性能样本。
+- 命令：各轮docker create/start -a执行/case/prepare.py，完整参数与退出码在kernel-environment-r{1,2,3}/prepare-docker.json。离线python -m unittest tests.test_ag06_guest_environment；精确隔离compileall。
+- 实际结果：Android派生工具不接受-machine；准备r1缺GCC前置失败，修复为BusyBox；r2继承agent用户使APT锁EACCES，修复显式准备uid0/cap0；r3 APT update180秒超时。三次失败不追认，三容器已精确删除并确认不存在。第三轮索引下载量未知且超时部分输出未存，不能记0或判200MiB门控通过；根因尚未证实。
+- 开发验证：新固定启动参数守卫3定向测试/隔离编译通过，包含8类透传和权限负例、路径及镜像身份；归档函数候选离线替身超时保存partial-out/partial-error和未知字节量，通过但未实测、不回填旧输出。
+- 结论与影响：环境方案/离线守卫完成，环境可用性未完成，连续源/全mapper/真实安装仍受阻。下一步是可核验的软件获取和字节预算/超时证据，不重复同一APT；guest机制不替代原性能环境及真实MySQL作用域证明。
+- 报告：docs/verification/ag06-latency-resources/ag06-08/kernel-environment.md。原40/49/10%、历史失败/旧缺口和持久化1/1/1/双写ON/fsync/组延迟0保持，420/390/80及历史1710保持，未自动复采/矩阵/付费或合master。
+
+
+## AG06-M68：B01会话创建正确性与可用性收尾（2026-10-25）
+
+- 目的：修复MySQL RR首次会话创建先锁缺失行的死锁风险，不作为性能优化或性能通过。
+- 控制变量：Phone原e65a7b8，稳定拟提交树1922dd106e6ad1bc84d10407afe331ce3f6a5c3a；Agent产品不变。固定数据库唯一键仲裁，事务隔离RR、1/1/双写ON/fsync/组延迟0保持；无应用全局锁、业务重试或新事务切分。
+- 数据规模：真实MySQL五组双参与者及一次回滚，最多11次服务创建；双生产JVM固定三组/六POST验证同用户同/异键与异用户同键，实际6次。新合成数据保留，未重放旧业务。模型0、正式性能样本0。
+- 命令：Maven定向AgentSessionCreationTest/AgentSessionCreationMysqlTest及历史/目录组；run_b01_multiprocess.py；隔离package r3/r4/r5。原始命令/源码/环境摘要与退出码见usability-close-r1各freeze/exit和JUnit。
+- 结果：指定红6中3失败；开发33通过；真实双JVM3组符合预期（409/409、409/409、404/409），唯一owner/epoch及跨进程目录一致，任务/轮次/历史/订单写入0，上游请求0。两JVM停止、数据库恢复停止。
+- 回归与构建：r1长装配中止、r2堆耗尽保留；r3单类独立JVM完整410项为397过/7失败/6门控跳过。五项为Python别名环境失败，指定catalogPython后5通过；两项SQL数量实际5/7超过原4/6，保留原失败并延期，不能与功能一起延期。另补来源/历史业务2和无效用户1全部通过；汇总413唯一身份，411有有效通过证据、2性能断言仍失败。r4/r5隔离package0，可执行JAR550条内容逐项相同。
+- 结论：B01正确性修复及Spring范围闭合，尚未完成整个AG06真实模型/UI和Agent最终回归。不得把本负面确认组当成功业务旅程、延迟/容量或原10%通过。深层诊断停止；原规格/失败/未测保持。
+- 证据：docs/verification/ag06-latency-resources/usability-close/acceptance.md与b01-multiprocess-summary.json；私有原始.runtime/acceptance/ag06-latency-resources/usability-close-r1。无master合并。
+
+
+## AG06-M69：旧协议混合部署兼容B02与有限收尾补验（2026-10-26）
+
+- 目的：确认新上下文开启后旧2.0任务可继续，补原4真实网关及鉴权冒烟，不进行性能测量。
+- 固定输入：Phone精确树15f4119，Agent原e746e3e→修复候选7a89a437；2.0原函数/断言不改、独立注册合成账号、自有13326/Spring8117/Agent8116，持久化RR/1/1/ON/fsync/0。
+- 轮次与结果：r1开启上下文0模型、订单查询停在waiting_input，原失败保留；r2默认关闭5项通过/8发送；离线指定红确认混合版本真实兼容缺陷后，仅请求独占执行视图修复，38开发、268隔离、490Python编译通过；r3原开启配置5项通过/8发送，58.691秒，真实工具与用户级业务数量正确。
+- 费用保护：三轮累计16/40模型HTTP客户端发送，所有已观测响应200；不等于供应商计费次数或成本，未运行任何正式性能/付费矩阵。驱动命令run_legacy_once.py、run_legacy_r2_once.py、run_b02_offline.py、run_legacy_r3_once.py及冻结/结果在runtime/usability-close-r1，均一次有界、首次失败停止。
+- 结论：B02可用性缺陷修复并真实复验，历史失败未改判。业务方法正文不变，新协议分派与共享锁并发边界新验；AG06整体尚未完成最终证据范围闭合，原10%及历史性能失败仅经独立授权延期。报告：docs/verification/ag06-latency-resources/usability-close/b02-legacy-compatibility.md。未合master。
+
+
+## AG06-M70：历史适用范围闭合与有限零模型控制补验（2026-10-26）
+
+- 目的：核清103项历史身份，仅补缺失的11项控制/持久化边界，完成可用性收尾；不测性能。
+- 输入及控制变量：Agent精确7a89树、Phone15f树，原函数/断言保持；自有双Agent/Spring/MySQL，持久化RR/1/1/ON/fsync/组延迟0，Python父/重启进程全部仅回环网络守卫。
+- 规模与命令：run_native_boundaries_once.py固定11项/首错停止/900秒；r1实际6通过1失败4未运行，103.27秒退出1。read_outbox_failure.py只读目标8条及队列计数；run_native_boundaries_r2.py只对失败1+未运行4新自有空Spring库、正式Flyway、900秒一次运行，5/5通过96.62秒退出0。命令与精确参数见runtime/usability-close-r1的freeze/args/result及JUnit。
+- 失败保留：首次准备GBK错误未启动服务；r1目标8条attempts0、前方63535条历史pending，十批已实际投递500条旧合成事件。新库隔离修正前置，未改产品投递批量/断言或删除历史队列，不据积压推定丢事件。
+- 实际结果：11唯一必需边界闭合；历史77义务限定复用、15旧开发夹具未运行不计通过。Agent2540离线/MySQL有效唯一身份、172实时身份逐项处置，不能称2712全部重跑或全绿。Spring411功能有效通过、2原SQL数量性能失败延期。模型0、性能采样0；两自有数据库恢复停止，8端口关闭。
+- 结论：可用性范围通过、性能债务经本次授权延期。原10%与全部历史失败/未测保留；无持续正确性硬阻塞。代码提交Agent250eed3/Phonee6877e2恰为隔离验证树。双master未变，合并仍须当次询问；AG07仅只读准备。
+- 报告：docs/verification/ag06-latency-resources/usability-close/acceptance.md、historical-boundaries.md、final-evidence-index.json及precise-commit-record.json。

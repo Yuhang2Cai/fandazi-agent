@@ -1,0 +1,149 @@
+{
+  "native_unique": 11,
+  "first_run": {
+    "exit": 1,
+    "passed": 6,
+    "failed": 1,
+    "not_run": 4,
+    "seconds": 106.59450507164001
+  },
+  "recheck": {
+    "exit": 0,
+    "passed": 5,
+    "seconds": 98.79906129837036
+  },
+  "cases": {
+    "test_abort_tombstone_lost_ack_retry_limit_and_late_ack": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_background_cancel_watermark_and_real_expired_cursor": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_permanent_transport_rejection_needs_verified_safe_abort": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_restart_each_persistent_boundary[after_agent_ack_commit]": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_restart_each_persistent_boundary[after_focus_commit]": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_restart_each_persistent_boundary[after_prepared]": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1.xml",
+      "sha256": "7512005dcc6d11b7830499659059e532273da17cd5830db0f92546c399f9f11d",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_restart_each_persistent_boundary[before_event_delivery]": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r2.xml",
+      "sha256": "4d0e62df9dd8f707de88029329d1b2277c685f5dc9b5a133e7da55fa5bdaa950",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_retry_limit_without_ack_never_releases_old_execution": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r2.xml",
+      "sha256": "4d0e62df9dd8f707de88029329d1b2277c685f5dc9b5a133e7da55fa5bdaa950",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_sixty_second_budget_stops_before_six_attempts": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r2.xml",
+      "sha256": "4d0e62df9dd8f707de88029329d1b2277c685f5dc9b5a133e7da55fa5bdaa950",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_two_agent_processes_claim_one_ordinary_turn": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r2.xml",
+      "sha256": "4d0e62df9dd8f707de88029329d1b2277c685f5dc9b5a133e7da55fa5bdaa950",
+      "classname": "tests.test_task_control_live_faults"
+    },
+    "test_two_agent_processes_share_one_control_ack": {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r2.xml",
+      "sha256": "4d0e62df9dd8f707de88029329d1b2277c685f5dc9b5a133e7da55fa5bdaa950",
+      "classname": "tests.test_task_control_live_faults"
+    }
+  },
+  "network_guard": {
+    "native-boundaries-parent-network.jsonl": {
+      "records": 1,
+      "kinds": {
+        "installed": 1
+      },
+      "sha256": "6f66c4c0a895fe3bd8d2e10440397723fae800212841619b228024b90a9ed440",
+      "blocked": 0
+    },
+    "agent1-boundaries-network.jsonl": {
+      "records": 4,
+      "kinds": {
+        "installed": 4
+      },
+      "sha256": "4cc6b799cef78057c2c87edf8ed82952f28bbfca4a60915c18b3cd03ff915e4f",
+      "blocked": 0
+    },
+    "agent2-boundaries-network.jsonl": {
+      "records": 1,
+      "kinds": {
+        "installed": 1
+      },
+      "sha256": "6f66c4c0a895fe3bd8d2e10440397723fae800212841619b228024b90a9ed440",
+      "blocked": 0
+    },
+    "native-boundaries-r2-parent-network.jsonl": {
+      "records": 1,
+      "kinds": {
+        "installed": 1
+      },
+      "sha256": "6f66c4c0a895fe3bd8d2e10440397723fae800212841619b228024b90a9ed440",
+      "blocked": 0
+    },
+    "agent1-boundaries-r2-network.jsonl": {
+      "records": 3,
+      "kinds": {
+        "installed": 3
+      },
+      "sha256": "53d45f84425711f0403fcbcb8d94e71c01cf063e7e119de3fad001d7f34ba626",
+      "blocked": 0
+    },
+    "agent2-boundaries-r2-network.jsonl": {
+      "records": 1,
+      "kinds": {
+        "installed": 1
+      },
+      "sha256": "6f66c4c0a895fe3bd8d2e10440397723fae800212841619b228024b90a9ed440",
+      "blocked": 0
+    }
+  },
+  "closed_ports": {
+    "8116": true,
+    "8117": true,
+    "8118": true,
+    "8119": true,
+    "8120": true,
+    "13326": true,
+    "13336": true,
+    "5560": true
+  },
+  "owned_databases_stopped": {
+    "dc20493c83c97e670273de2a3fd816928602909e152a292faf71a37e374d3ebf": true,
+    "cb9a4e01b5b0e9470c3aff66edf0071d61922d549dd6125d6b9ccc44a1ab708d": true
+  },
+  "retained_database": "ag06_uc_0160f3b1d9aa4e23bb5a67827c84a354",
+  "retained_database_purpose": "自有验证库供结果核查，实例停止；验收无须继续运行或清空历史数据",
+  "model_calls": 0,
+  "performance_samples": 0,
+  "durability": [
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "original_frozen_files": 20
+}

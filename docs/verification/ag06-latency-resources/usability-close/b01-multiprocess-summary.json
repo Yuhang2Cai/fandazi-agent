@@ -1,0 +1,62 @@
+{
+  "tree": "9aeccf69f67364ce006164d02a4e9e767290bf5a",
+  "jar_sha256": "a66550e23af3aa4b7c0da35817fd638e5d05741f6de73589906d5879bb6080e0",
+  "post_limit": 6,
+  "posts_sent": 6,
+  "model_calls": 0,
+  "performance_samples": 0,
+  "settings_before": [
+    "8.0.44",
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "settings_after": [
+    "8.0.44",
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "status": "passed",
+  "upstream_calls": 0,
+  "jvm_exits": [
+    1,
+    1
+  ],
+  "database_stopped": true,
+  "case_results": [
+    {
+      "kind": "same-owner-same-key",
+      "status_codes": [
+        409,
+        409
+      ],
+      "persisted_session_count": 1,
+      "directory_equal": true
+    },
+    {
+      "kind": "same-owner-different-key",
+      "status_codes": [
+        409,
+        409
+      ],
+      "persisted_session_count": 2,
+      "directory_equal": true
+    },
+    {
+      "kind": "different-owner-same-key",
+      "status_codes": [
+        404,
+        409
+      ],
+      "persisted_session_count": 1,
+      "directory_equal": true
+    }
+  ]
+}

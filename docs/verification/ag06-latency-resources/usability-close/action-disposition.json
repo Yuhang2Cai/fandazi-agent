@@ -1,0 +1,272 @@
+{
+  "kind": "ag06-usability-disposition-not-original-evidence-index",
+  "decision": "2026-10-25-ag06-usability-delivery-addendum",
+  "agent_head": "2e6ca28d263f52d875842ade54d8a8d5075cd4c8",
+  "phone_base": "e65a7b8b24d41cd8a957e61d049070a13b228e6c",
+  "phone_candidate_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "actions": [
+    {
+      "action_id": "acceptance.ag06-driver-guards",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "preflight.ag06-runtime"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 167,
+      "passed": 167
+    },
+    {
+      "action_id": "acceptance.ag06-manifest",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [],
+      "source_mapping": "final-summary.json",
+      "reason": "原20冻结全文逐SHA核对、原r4 policy保持，新性能延期只按独立授权裁决"
+    },
+    {
+      "action_id": "agent.context-directed",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "agent.intent13-directed"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 108,
+      "passed": 108
+    },
+    {
+      "action_id": "agent.full-regression",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "crossrepo.contract-combination"
+      ],
+      "source_mapping": "final-evidence-index.json",
+      "reason": "2540离线/MySQL唯一有效身份、172实时身份分项处置；旧夹具15未运行不计通过，不能宣称2712全绿"
+    },
+    {
+      "action_id": "agent.goal-recovery-directed",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "agent.task-lifecycle-directed"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 21,
+      "passed": 21
+    },
+    {
+      "action_id": "agent.intent13-directed",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 28,
+      "passed": 28
+    },
+    {
+      "action_id": "agent.task-lifecycle-directed",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "agent.context-directed"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 15,
+      "passed": 15
+    },
+    {
+      "action_id": "build.ag06-isolated",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "regression.ag06-final"
+      ],
+      "source_mapping": "final-summary.json",
+      "reason": "Agent精确7a89树490编译及268实际隔离测试；Phone精确15f树package成功/550条JAR内容对应测试产物；Android437/lint/构建与当前同APK UI限定复用"
+    },
+    {
+      "action_id": "crossrepo.contract-combination",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "agent.task-lifecycle-directed",
+        "agent.goal-recovery-directed"
+      ],
+      "source_mapping": "legacy-current-summary.json",
+      "reason": "原跨仓契约离线证据及原4真实网关已闭合；B02兼容补验通过，非全部历史live通过"
+    },
+    {
+      "action_id": "delivery.ag06-close",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "build.ag06-isolated"
+      ],
+      "source_mapping": "final-summary.json",
+      "reason": "非延期功能证据闭合，源码审查/敏感检查及精确提交另录；不自动合master"
+    },
+    {
+      "action_id": "integration.ag06-components",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "unit.ag06-metrics",
+        "unit.ag06-resources",
+        "unit.ag06-snapshots",
+        "unit.ag06-readonly",
+        "unit.ag06-streaming"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 107,
+      "passed": 107
+    },
+    {
+      "action_id": "live.ag06-safety",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "integration.ag06-components"
+      ],
+      "source_mapping": "current-reuse-qualification.json",
+      "reason": "已核原场景及限定复用边界；整体验收索引与历史门控范围尚未全部闭合"
+    },
+    {
+      "action_id": "performance.ag06-local",
+      "disposition": "deferred_by_explicit_user_decision",
+      "original_policy_dependencies": [
+        "quality.ag06-regression",
+        "ui.ag06-journey"
+      ],
+      "source_mapping": "performance-debt.md",
+      "reason": "原门槛/失败/未运行保留；不是passed或N/A"
+    },
+    {
+      "action_id": "performance.ag06-online",
+      "disposition": "deferred_by_explicit_user_decision",
+      "original_policy_dependencies": [
+        "performance.ag06-local"
+      ],
+      "source_mapping": "performance-debt.md",
+      "reason": "原门槛/失败/未运行保留；不是passed或N/A"
+    },
+    {
+      "action_id": "preflight.ag06-runtime",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-manifest"
+      ],
+      "source_mapping": "historical-boundaries-final.json",
+      "reason": "当前受控真实服务完成，持久化前后相同，资源收回；不据此保证将来服务在线"
+    },
+    {
+      "action_id": "quality.ag06-regression",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "live.ag06-safety"
+      ],
+      "source_mapping": "current-reuse-qualification.json",
+      "reason": "已核原场景及限定复用边界；整体验收索引与历史门控范围尚未全部闭合"
+    },
+    {
+      "action_id": "regression.ag06-final",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "performance.ag06-online"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原tests/ag06_performance与tests/acceptance最终适用集合在当前2531索引中全覆盖；B02不改其输入/驱动，保持原guard断言"
+    },
+    {
+      "action_id": "ui.ag06-journey",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "live.ag06-safety"
+      ],
+      "source_mapping": "current-reuse-qualification.json",
+      "reason": "已核原场景及限定复用边界；整体验收索引与历史门控范围尚未全部闭合"
+    },
+    {
+      "action_id": "unit.ag06-metrics",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 14,
+      "passed": 14
+    },
+    {
+      "action_id": "unit.ag06-readonly",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 23,
+      "passed": 23
+    },
+    {
+      "action_id": "unit.ag06-resources",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 24,
+      "passed": 24
+    },
+    {
+      "action_id": "unit.ag06-snapshots",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 9,
+      "passed": 9
+    },
+    {
+      "action_id": "unit.ag06-streaming",
+      "disposition": "usability_scope_closed",
+      "original_policy_dependencies": [
+        "acceptance.ag06-driver-guards"
+      ],
+      "source_mapping": "directed-evidence-map.json",
+      "reason": "原模块全部场景已按JUnit/摘要逐项核对；动作前置及最终收据另行收束",
+      "expected": 17,
+      "passed": 17
+    }
+  ],
+  "additional_required": [
+    "AG06-B01 real transaction and affected combination",
+    "Spring final regression and exact candidate package",
+    "owned resource closure"
+  ],
+  "merge_authorized": false,
+  "performance_pass": false,
+  "spring_b01_checkpoint": {
+    "UC02": "passed",
+    "spring_regression": "411_unique_pass_evidence_2_performance_assertion_failures_deferred",
+    "isolated_package_exit": 0,
+    "real_multi_jvm_pairs": 3,
+    "post_requests": 6,
+    "full_AG06_completed": false,
+    "model_calls_this_turn": 0
+  },
+  "agent_candidate_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "ui_checkpoint": {
+    "status": "主旅程/插问真实通过，未知态只读渲染限定复用通过",
+    "model_client_sends": 32,
+    "limit": 40,
+    "source": "ui-current-summary.json"
+  },
+  "B02": {
+    "status": "passed",
+    "offline_cases": 268,
+    "real_gateway_cases": 5,
+    "legacy_sends_total": 16,
+    "model_send_limit_total": 40,
+    "final_complete": false
+  },
+  "original_cli_finalize_claimed": false
+}

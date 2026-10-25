@@ -1,0 +1,23 @@
+{
+  "code_commits": [
+    {
+      "repository": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master",
+      "commit": "250eed34ae8ba5fbef5b50cc0a416818bd3dab57",
+      "verified_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+      "master_unchanged": "81dbbdd6bc479cb5b098abc7e24d6b710306563f"
+    },
+    {
+      "repository": "D:\\project\\phone-agent\\.worktrees\\codex\\ag06-latency-resources",
+      "commit": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "verified_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+      "master_unchanged": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90"
+    }
+  ],
+  "original_frozen_files_checked": 20,
+  "evidence_index_hashes_checked": 12,
+  "new_boundary_unique_passed": 11,
+  "source_check": "两仓代码提交树与实际隔离测试/构建树完全相同；随后仅提交文档",
+  "merge_authorized": false,
+  "performance_passed": false,
+  "documents_commit": "本回执随下一笔AG06专属文档提交；该提交号记入运行检查点和交付消息，不自引用"
+}

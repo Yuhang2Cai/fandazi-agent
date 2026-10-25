@@ -66,6 +66,9 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
+- **2026-10-25最新交付决策**：性能失败/未测经用户授权延期，原规格/10%/历史证据保留；停止深层诊断。转入[可用性收尾r1](superpowers/plans/2026-10-25-ag06-usability-close-r1.md)。AG06-B01首次创建死锁为硬阻塞，现已完成最小修复和33项定向（含6项真实MySQL）通过，最终组合/UI/隔离闭合尚未完成，不能宣告可用性通过。合入master须另获当次同意。
+
+
 - 实施检查点：40/49；E8HC固定440保存回读、模型0，窗口未检测他人容器启动，候选逐波COMMIT差−2.6257/+0.2969ms，未形成稳定版本惩罚；宿主末块覆盖65.9077%未通过，采集尾段修复2项测试及被动验证通过但不回填。持久化/观测已恢复，无产品补丁，原10%与失败保持；本夜1320预算耗尽，后续只做零业务分析/准备，不自动整轮或付费，合master另问。见[宿主窗口报告](verification/ag06-latency-resources/ag06-08/snapshot-host-common-window-r1.md)。 后续[静态准备](verification/ag06-latency-resources/ag06-08/night-readiness-r1.md)已核20份冻结及23动作依赖，最终验收未提前执行。
 - AG06-B01 既有基线隐患（待单独修复/验收）：AgentSessionService.startTaskSession/start在MySQL RR下对不存在会话加间隙锁，并发首次创建可能死锁。AG06只串行合成前置，没有修改生产事务/隔离或声称已修复；后续需原子创建、多实例、同/异用户归属和失败回滚验收。见08报告现场锁证据。
 
@@ -155,3 +158,9 @@ AG03 TL-07最终闭合：Agent `cdfbdbfd5ffd92261b302fc90d5258293ec6ce54`、Phon
 
 
 AG03 TL-08最终闭合：Agent `03be9473041358b98b78b1b27ac85eb565904f9b`、Phone `616e82b44791ebbd4ce8b0fd2cd7dd1fde5a62a6`，固定15项真实故障、551项Agent/46项原生后端及隔离构建通过；未知写保留原键核查并保存原完成节点，TL-08.1–5已勾选。继续TL-09真实链路/新留出，质量/性能/最终交付未完成，未合入master。[报告](verification/ag03-task-lifecycle/2026-10-12-tl-08-acceptance.md)。
+
+
+AG06可用性收尾（2026-10-26）：B01与B02正确性修复均已实际复验；B02精确268项+490编译、真实旧网关5项通过。当前UI主旅程/插问与唯一业务回读已通过；安全44及质量560限定复用边界已核，历史103实时身份仍待适用性/证据范围收束，不自动重跑。性能原失败延期、不计通过，最终提交/合master尚未进行。见[收尾报告](verification/ag06-latency-resources/usability-close/acceptance.md)。
+
+
+AG06-M70最终可用性收尾（2026-10-26）：可用性范围通过、性能债务经本次授权延期。历史103身份已核清（77限定复用、15旧夹具未运行不计通过、11必要边界实际补验通过）；B01/B02修复及实际组合/UI、隔离构建闭合。代码Agent250eed3/Phonee6877e2已精确提交，原10%与性能历史失败/未测保持；master合并等待当次授权。见[收尾报告](verification/ag06-latency-resources/usability-close/acceptance.md)。

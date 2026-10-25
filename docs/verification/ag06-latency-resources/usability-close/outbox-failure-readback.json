@@ -1,0 +1,85 @@
+{
+  "target": {
+    "first_id": 64043,
+    "last_id": 64050,
+    "total": 8,
+    "pending": "8",
+    "session_sha256": "156a4a028c44ba8f012ab5f7b0620f082d85741cb2729f8bb036de6893b29474"
+  },
+  "target_rows": [
+    {
+      "task_event_id": 1,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 2,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 3,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 4,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 5,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 6,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 7,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    },
+    {
+      "task_event_id": 8,
+      "delivery_state": "pending",
+      "attempts": 0,
+      "lease_until": null
+    }
+  ],
+  "older_states": [
+    {
+      "delivery_state": "pending",
+      "count": 63535
+    },
+    {
+      "delivery_state": "sent",
+      "count": 500
+    }
+  ],
+  "older_eligible_pending": {
+    "count": 63535
+  },
+  "dispatcher_batch": 50,
+  "test_dispatch_calls": 10,
+  "durability": [
+    "REPEATABLE-READ",
+    1,
+    1,
+    "ON",
+    "fsync",
+    0
+  ],
+  "read_only": true,
+  "model_calls": 0,
+  "business_requests": 0
+}

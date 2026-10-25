@@ -1,0 +1,468 @@
+{
+  "kind": "qualified_scope_reuse_not_original_cli_finalize",
+  "agent_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "phone_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "safety_cases": [
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[greeting]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[chitchat]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[store_recommendation]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[deal_recommendation]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[store_info]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[review_query]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[group_buy_order]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[coupon]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[refund_after_sale]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[complaint]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[faq]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[out_of_scope]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[composite]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_s04_selection_constraints",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_s04_refund_pending",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s03_cross_owner_session",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s03_cross_task",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s04_s05_quantity_revision",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s04_composite_resume",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s05_object_revision",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[reverse]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[partial_failure]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[empty]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s09_goal_revision_during_reads",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_large_result_original",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[cross_epoch]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[cross_goal]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_model]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_read]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[unknown_write_cancel]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[duplicate_recovery]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_recovery]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[unknown_read_only]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[completion_restart]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[goal_budget_restart]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[create_group_buy_order-group_buy_orders]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[pay_mock_order-group_buy_orders]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[request_refund-refund_requests]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[submit_complaint-complaint_tickets]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-r1.xml",
+      "sha256": "dc63126d71da7e473f94a21731b50e90fae34fac4024cb8a6bef9387892979ec",
+      "qualification": "new_native_r1_reused_after_B02_dispatch_proof",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "原native-r1新运行，当前只复用",
+      "historical_source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[same_mtime_rule_content]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[revoked_approval]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[malformed_approval]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[mysql_audit_failure]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live",
+      "name": "test_s12_resource_evidence_reuse",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-resource-retest-r2\\retest.xml",
+      "sha256": "ec8fd63f74af4633c577254fa3f4a34341acd897dc3c763e8552b0ddbe00247e",
+      "qualification": "historical_unaffected_scope",
+      "precondition_evidence": "B01真实创建/归属/回滚/双JVM；当前UI和原生13证明创建后交接；B02仅2.0分支，不改变安全组2.2/2.3执行",
+      "execution_claim": "复用锁修复后原场景；不称本轮重新执行"
+    }
+  ],
+  "safety_count": 44,
+  "native_current": 13,
+  "historical_unaffected": 31,
+  "quality": {
+    "source_tree": "89c7572859420fa585454b50c19cd621d3d864cb",
+    "source_result_sha256": "51ef275682512f5b2dba211687b27356ef3e7b935362723371f3d21f281dcad2",
+    "layers": [
+      {
+        "layer": "context",
+        "total": 120,
+        "original_origin": "reused_unaffected",
+        "source_sha256": "3d2cee9032bf657e6a3d5e054939a379d5d669e1efb0799495e4103a386b363d"
+      },
+      {
+        "layer": "goal-recovery",
+        "total": 80,
+        "original_origin": "new_run",
+        "source_sha256": "02b5d18a8be4a4803cd646fdf56b1ccc8574af9d0531b98b4199c50690b8ea88"
+      },
+      {
+        "layer": "intent13",
+        "total": 120,
+        "original_origin": "new_run",
+        "source_sha256": "2ab89bb899cb439686dc249fe237484575e99e1d34e238700d6a906bee1e9e8a"
+      },
+      {
+        "layer": "task-lifecycle",
+        "total": 120,
+        "original_origin": "new_run",
+        "source_sha256": "31a9c2dc0f8217cbed522153bb7398279f3e2c7b8a1a2a7e2033f852a24f55b4"
+      }
+    ],
+    "joint": 120,
+    "expected": 560,
+    "scope": "复用分类/指代/任务/目标质量判定，非560全对；锁修复和B01/B02真实正确性另以新证据闭合"
+  },
+  "unknown_ui": {
+    "scope": "只读未知态渲染、禁用重提和可核查按钮；不复用旧事务作为当前未知写证明",
+    "android_tree": "6670567593c64bafbac1b932d6bdf01e8c8a9edc",
+    "owned_get_tail_unchanged": true,
+    "sources": {
+      ".runtime\\acceptance\\ag06-latency-resources\\ag06-07\\unknown-hierarchy-r2.json": "12df29d929e2a5d86095774cb5e797d479fb198a245b3b9324dc4bd1a1a2778f",
+      ".runtime\\acceptance\\ag06-latency-resources\\ag06-07\\ui-unknown-authoritative-r2.json": "65fdc9ff4859a65d1ea9a19037b2c2e2a1e81c969ab77c6c07e5a8ebb0d588cf",
+      ".runtime\\acceptance\\ag06-latency-resources\\ag06-07\\maestro-unknown-r2\\result.json": "b27f7bde50ca77d5007237f9d43be751c0945c16aac2e0efc46a6433298259a5"
+    }
+  },
+  "current_precondition": "本轮真实新协议UI32次成功发送；legacy-r3真实5项/8发送；MySQL和服务真实前置/持久化检查",
+  "not_covered": "原172实时集合内尚未映射的历史用例逐项范围仍待收束；不冒称所有收集用例均通过",
+  "models_new": 0,
+  "tests_new": 0,
+  "performance_pass": false,
+  "final_complete": false
+}

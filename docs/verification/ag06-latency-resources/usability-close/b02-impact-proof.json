@@ -1,0 +1,23 @@
+{
+  "old_tree": "e746e3e1a1e46304b260095eded6a6fda06d962e",
+  "current_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "production_change": [
+    "service/engine.py: execute新增仅schema_version==2.0且context_settings非空的请求视图"
+  ],
+  "all_workflow_methods_byte_identical": true,
+  "workflow_sha256": "0fc23520bba5cc8047463f2724e9df1300bca7488a9562d9f075227902849a10",
+  "same_new_protocol_dispatch_verified": [
+    "2.1",
+    "2.2",
+    "2.3"
+  ],
+  "shared_ownership_lock_and_concurrency_guard_verified": true,
+  "current_evidence": [
+    "b02-isolated.xml",
+    "legacy-r3/result.json",
+    "b02-compile.json"
+  ],
+  "prior_legacy_enabled_evidence": "r1失败保留；r3真实5项通过，不复用该失败",
+  "prior_new_protocol_evidence": "只按明确2.1/2.2/2.3输入复用原native13/UI/安全对应子例；不把默认2.0旧路径证据冒充新增兼容分支",
+  "final_acceptance_complete": false
+}

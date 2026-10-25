@@ -1,0 +1,211 @@
+{
+  "agent_base": "81dbbdd6bc479cb5b098abc7e24d6b710306563f",
+  "agent_candidate": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "changed_methods": {
+    "service/engine.py": [
+      "__init__",
+      "_call",
+      "execute",
+      "save"
+    ],
+    "conversation/store.py": [
+      "_project"
+    ],
+    "conversation/task_store.py": [
+      "apply_once",
+      "save_checkpoint"
+    ],
+    "conversation/task_control.py": [
+      "save"
+    ],
+    "service/task_inputs.py": [],
+    "service/task_authority.py": [
+      "__init__",
+      "_goal_revision_request",
+      "call"
+    ],
+    "service/providers.py": [
+      "_decide",
+      "aclose",
+      "build_engine",
+      "chat",
+      "extract",
+      "interpret",
+      "memory_candidates",
+      "response",
+      "summarize"
+    ],
+    "service/spring_client.py": [
+      "__init__",
+      "_goal_revision_request",
+      "invoke"
+    ]
+  },
+  "unchanged_methods": {
+    "service/engine.py": [
+      "_action",
+      "_append_context_attempts",
+      "_append_context_batch",
+      "_append_context_checkpoint",
+      "_apply_context_bindings",
+      "_bind_conversation_source",
+      "_card",
+      "_complaint",
+      "_confirm",
+      "_confirmation_ready",
+      "_context_pause",
+      "_context_read",
+      "_context_reference_types",
+      "_context_snapshot",
+      "_dag",
+      "_execute_workflow",
+      "_explicit_id_without_reference",
+      "_explicit_quantity_correction",
+      "_fill_user_slot",
+      "_finish",
+      "_handle_context_reference",
+      "_interpret_context",
+      "_interrupt_refund_with_greeting",
+      "_pause",
+      "_purchase",
+      "_read",
+      "_record_context",
+      "_record_context_batch",
+      "_refund",
+      "_selected_refund_voucher",
+      "_strict_quantity_answer",
+      "_trusted_parameterless_purpose",
+      "_trusted_task_text_answer",
+      "authorize",
+      "context_supplier",
+      "presentation_identity",
+      "record_emit"
+    ],
+    "conversation/store.py": [
+      "__init__",
+      "_ensure_scope",
+      "_read_append_material",
+      "_with_summaries",
+      "append_events",
+      "claim_summary",
+      "cleanup",
+      "commit_summary",
+      "enqueue_summary",
+      "fail_summary",
+      "load_append_position",
+      "load_snapshot",
+      "prepare_append",
+      "rebuild_snapshot",
+      "summary_scope",
+      "utc_naive"
+    ],
+    "conversation/task_store.py": [
+      "__init__",
+      "_goal_state_locked",
+      "_goal_versions",
+      "_guard",
+      "_run",
+      "_scope",
+      "_task",
+      "activate_goal_revision",
+      "claim",
+      "complete",
+      "consume_recovery_budget",
+      "consume_recovery_round",
+      "control_reconciliation_candidates",
+      "goal_state",
+      "guard",
+      "input_decision",
+      "known_task",
+      "lookup",
+      "mark_submitted",
+      "now",
+      "pending_goal_revision",
+      "recovery_rounds",
+      "refresh_control_ack",
+      "runs_for_task",
+      "save_input_decision",
+      "settle_control_write",
+      "stage_goal_revision",
+      "synchronize_goal_effect",
+      "task_context_snapshot",
+      "task_history_runs"
+    ],
+    "conversation/task_control.py": [
+      "__init__",
+      "_bind_goal_context",
+      "_submit",
+      "action_outcome",
+      "action_version",
+      "active",
+      "admit",
+      "apply_goal_revision",
+      "collect",
+      "execute",
+      "guard",
+      "prepare_goal_runtime",
+      "prepare_read_retry",
+      "read_retry_status",
+      "reconcile_control",
+      "reconcile_goal_write",
+      "refresh_checkpoint",
+      "settle_invalidation",
+      "synchronize_goal_context",
+      "visit"
+    ],
+    "service/task_inputs.py": [
+      "__call__",
+      "__init__",
+      "_has_explicit_background_control",
+      "expand",
+      "interpret",
+      "task_input_router",
+      "verify_selected_context"
+    ],
+    "service/task_authority.py": [
+      "_validate_goal_revision",
+      "admission",
+      "commit_goal_revision",
+      "complete",
+      "invalidate_preparation",
+      "read_goal_revision",
+      "receipt",
+      "reprepare_payment"
+    ],
+    "service/providers.py": [
+      "__init__",
+      "_classification_dependencies",
+      "bind_reference",
+      "context_candidates",
+      "decide",
+      "decide_task",
+      "invoke",
+      "model_options",
+      "ownership_invoke",
+      "service_database_url",
+      "task_model_response"
+    ],
+    "service/spring_client.py": [
+      "commit_goal_revision",
+      "read_goal_revision"
+    ]
+  },
+  "phone_base": "1dd17b02cfc35082e93fbfc31b0ef84ddd547e90",
+  "phone_candidate": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "changed_production_files": [
+    "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSourceService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentSessionRepository.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentSessionService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentStageMetrics.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskAdmissionController.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskGatewayService.java"
+  ],
+  "identical_decision_files": {
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskFenceService.java": "2cf62caa424aa84b62182c4469168be7e6256a24",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskRegistryService.java": "f10dfa509972bdf2e85d8e98494d1a9de340d70c",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnService.java": "f3bade5223891a8fb8255ac74ee5463d0cd391a1",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentTaskControlService.java": "366b15d5b2fa3efde7d73831c87da7ffbfcd4523",
+    "backend/src/main/java/com/fandazi/feature/agent/ConfirmationGrantService.java": "44778b0ba94b6115c28c0bbcd0b3c14625265efd"
+  },
+  "boundary": "不是所有代码等价；性能封装/保存/会话前置的变化由当前受影响证据补充，原始测试未重跑的不记本轮passed。"
+}

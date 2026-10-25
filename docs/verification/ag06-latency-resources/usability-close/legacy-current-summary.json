@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "agent_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "phone_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "tests": [
+    {
+      "name": "test_live_health_jwt_and_greeting_ndjson",
+      "status": "passed"
+    },
+    {
+      "name": "test_spring_gateway_uses_new_agent_for_greeting_and_empty_orders",
+      "user_id": 11281,
+      "status": "passed",
+      "seconds": 2.766,
+      "business_counts": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0
+      },
+      "protocol": "2.0"
+    },
+    {
+      "name": "test_spring_complaint_pause_and_explicit_confirmation",
+      "user_id": 11282,
+      "status": "passed",
+      "seconds": 2.435,
+      "business_counts": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 1
+      },
+      "protocol": "2.0"
+    },
+    {
+      "name": "test_spring_refund_uses_owned_voucher_and_waits_for_confirmation",
+      "user_id": 11283,
+      "status": "passed",
+      "seconds": 15.747,
+      "business_counts": {
+        "group_buy_orders": 1,
+        "refund_requests": 1,
+        "complaint_tickets": 0
+      },
+      "protocol": "2.0"
+    },
+    {
+      "name": "test_spring_composite_read_request_uses_real_planner_and_dag",
+      "user_id": 11284,
+      "status": "passed",
+      "seconds": 11.624,
+      "business_counts": {
+        "group_buy_orders": 0,
+        "refund_requests": 0,
+        "complaint_tickets": 0
+      },
+      "protocol": "2.0"
+    }
+  ],
+  "model_client_sends": 8,
+  "all_legacy_attempt_sends": 16,
+  "limit": 40,
+  "performance_samples": 0,
+  "original_failure_retained": true
+}

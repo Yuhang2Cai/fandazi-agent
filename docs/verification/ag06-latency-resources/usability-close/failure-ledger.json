@@ -1,0 +1,16 @@
+{
+  "preserved": [
+    "原40/49、快照原10%失败和未测格",
+    "B01死锁原红与环境OOM；B02指定红/原网关失败",
+    "上下文测试旧库解析与缺表失败",
+    "native-boundaries-r1：6过1失败4未运行；500旧合成事件已实际投递",
+    "历史主机覆盖65.9077%与扫描缺口"
+  ],
+  "resolved_now": [
+    "B01原子建会话与双JVM/真实MySQL",
+    "B02请求独占旧协议视图/隔离268/真实网关",
+    "当前测试outbox历史积压：新自有空库正式迁移后5/5"
+  ],
+  "remaining_non_deferred_blockers": [],
+  "performance_debt_file": "performance-debt.md"
+}

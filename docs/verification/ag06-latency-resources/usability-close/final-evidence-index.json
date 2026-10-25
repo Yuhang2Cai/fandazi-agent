@@ -1,0 +1,67 @@
+{
+  "agent_candidate_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "phone_candidate_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "total_collected_identities": 2712,
+  "offline_and_mysql_effective_unique": 2540,
+  "b02_changed_original_rerun": 259,
+  "b02_new": 9,
+  "live_identity_dispositions": {
+    "safety": 44,
+    "legacy_gateway": 5,
+    "direct_called_aliases_not_extra_executions": 20,
+    "historical_requirement_reuse_not_new_execution": 77,
+    "new_boundaries": 11,
+    "historical_development_fixture_unrun_not_passed": 15
+  },
+  "source_indexes": [
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+      "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-isolated.xml",
+      "sha256": "a3bec7d706214461e97bfbd58b2967dd1e7982c6dbf7de7d9b65427ba3002b31"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+      "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\live-delegate-map.json",
+      "sha256": "cea9e5aba60511235b8c471d2d511fcfda42783bcd583cfec10554b0bcb2c3cd"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+      "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-scope-disposition-final.json",
+      "sha256": "f33d8cee9f8a08a9a77d66b0e10baa13f290f167ad44e61b6119151aba4765d5"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-boundaries-final.json",
+      "sha256": "6fb4fe513c312c8ea7d9cad4ac53f60380294a511fd76d49015505dc9d0f6b88"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+      "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-final-build.json",
+      "sha256": "685726c7abb886e18488722312822629e0da02c2c01b7b31e2d641e8dbf05c83"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-compile.json",
+      "sha256": "02f6329458adc9dc7b3eed1f08cf8eeb7c14f2d92caf0be644d2148df3e84ef2"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+      "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c"
+    },
+    {
+      "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\directed-evidence-map.json",
+      "sha256": "8329a488b2f84380b0ed37e116e92065cfe185aaa937e75acc3d5d63da633a0b"
+    }
+  ],
+  "claim": "适用业务义务闭合，不宣称2712个测试全部重新运行或全部passed；每项复用保留原环境及版本。"
+}

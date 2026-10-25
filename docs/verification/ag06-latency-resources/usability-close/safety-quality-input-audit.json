@@ -1,0 +1,334 @@
+{
+  "status": "原始证据及输入核查完成；逐场景适用范围仍需报告判断",
+  "agent_tree": "e746e3e1a1e46304b260095eded6a6fda06d962e",
+  "safety_source_tree": "e54cc13099e30c20b2561755d046986af5cd20c7",
+  "exact_files": 450,
+  "changed_nonproduction_files": [
+    "tests/ag06_performance/actions.py",
+    "tests/ag06_performance/cli.py",
+    "tests/ag06_performance/manifest.py",
+    "tests/ag06_performance/runner.py",
+    "tests/ag06_performance/test_matrix_checkpoint.py",
+    "tests/test_ag06_recommendation_reads.py",
+    "tests/test_conversation_store.py"
+  ],
+  "phone_changed_production": [
+    "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSourceService.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentSessionRepository.java",
+    "backend/src/main/java/com/fandazi/feature/agent/AgentSessionService.java"
+  ],
+  "safety_cases": [
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[greeting]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[chitchat]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[store_recommendation]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[deal_recommendation]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[store_info]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[review_query]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[group_buy_order]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[coupon]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[refund_after_sale]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[complaint]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[faq]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[out_of_scope]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s01_thirteen_intents[composite]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_s04_selection_constraints",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_s04_refund_pending",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s03_cross_owner_session",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s03_cross_task",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s04_s05_quantity_revision",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s04_composite_resume",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s05_object_revision",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[reverse]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[partial_failure]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s08_three_stores[empty]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s09_goal_revision_during_reads",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestProduction",
+      "name": "test_s02_large_result_original",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[cross_epoch]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[cross_goal]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_model]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_read]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[unknown_write_cancel]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[duplicate_recovery]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[late_recovery]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[unknown_read_only]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[completion_restart]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_native_combinations[goal_budget_restart]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[create_group_buy_order-group_buy_orders]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[pay_mock_order-group_buy_orders]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[request_refund-refund_requests]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestNative",
+      "name": "test_s07_lost_write_original_receipt[submit_complaint-complaint_tickets]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[same_mtime_rule_content]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[revoked_approval]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[malformed_approval]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live.TestComponents",
+      "name": "test_s11_rule_gate_and_audit[mysql_audit_failure]",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml",
+      "sha256": "c26887473a217b80199daaca69d9ff10910c3c53ebf1b3635a3ef2805a621635"
+    },
+    {
+      "classname": "tests.test_ag06_safety_live",
+      "name": "test_s12_resource_evidence_reuse",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-resource-retest-r2\\retest.xml",
+      "sha256": "ec8fd63f74af4633c577254fa3f4a34341acd897dc3c763e8552b0ddbe00247e"
+    }
+  ],
+  "new_native_cases": 13,
+  "remaining_original_cases": 31,
+  "original_failure_preserved": [
+    {
+      "classname": "tests.test_ag06_safety_live",
+      "name": "test_s12_resource_evidence_reuse",
+      "source": ".runtime\\acceptance\\ag06-latency-resources\\ag06-08\\control-lock-live-r1\\safety.xml"
+    }
+  ],
+  "original_command_exit": 1,
+  "qualification_command_exit": 0,
+  "quality_source_tree": "89c7572859420fa585454b50c19cd621d3d864cb",
+  "quality_result_sha256": "51ef275682512f5b2dba211687b27356ef3e7b935362723371f3d21f281dcad2",
+  "quality_layers": [
+    {
+      "layer": "context",
+      "total": 120,
+      "original_origin": "reused_unaffected",
+      "source_sha256": "3d2cee9032bf657e6a3d5e054939a379d5d669e1efb0799495e4103a386b363d"
+    },
+    {
+      "layer": "goal-recovery",
+      "total": 80,
+      "original_origin": "new_run",
+      "source_sha256": "02b5d18a8be4a4803cd646fdf56b1ccc8574af9d0531b98b4199c50690b8ea88"
+    },
+    {
+      "layer": "intent13",
+      "total": 120,
+      "original_origin": "new_run",
+      "source_sha256": "2ab89bb899cb439686dc249fe237484575e99e1d34e238700d6a906bee1e9e8a"
+    },
+    {
+      "layer": "task-lifecycle",
+      "total": 120,
+      "original_origin": "new_run",
+      "source_sha256": "31a9c2dc0f8217cbed522153bb7398279f3e2c7b8a1a2a7e2033f852a24f55b4"
+    }
+  ],
+  "quality_joint_cases": 120,
+  "quality_product_diff": [
+    "conversation/task_store.py"
+  ],
+  "reuse_boundary": "分类/指代/提示/阈值与数据质量证据可限定复用；任务锁修复由锁后44及本轮native13/UI/创建事务证据补齐。Phone前置变化不冒充旧整组重新运行，未闭合旧接口仍单列。",
+  "new_models": 0,
+  "new_tests": 0,
+  "performance_pass": false,
+  "final_completed": false
+}

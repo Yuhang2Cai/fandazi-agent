@@ -1,0 +1,36 @@
+{
+  "repositories": [
+    {
+      "repository": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master",
+      "tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+      "files": [
+        "service/engine.py",
+        "tests/ag06_performance/guest_environment.py",
+        "tests/context_mysql_isolation.py",
+        "tests/test_ag06_guest_environment.py",
+        "tests/test_ag06_recommendation_reads.py",
+        "tests/test_context_mysql_isolation.py",
+        "tests/test_conversation_store.py",
+        "tests/test_legacy_context_coexistence.py"
+      ],
+      "exact_verified_tree": true
+    },
+    {
+      "repository": "D:\\project\\phone-agent\\.worktrees\\codex\\ag06-latency-resources",
+      "tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+      "files": [
+        "backend/src/main/java/com/fandazi/feature/agent/AgentConversationSourceService.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentSessionRepository.java",
+        "backend/src/main/java/com/fandazi/feature/agent/AgentSessionService.java",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentSessionCreationMysqlTest.java",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentSessionCreationTest.java",
+        "backend/src/test/java/com/fandazi/feature/agent/AgentSessionSourceCorrectnessTest.java"
+      ],
+      "exact_verified_tree": true
+    }
+  ],
+  "secret_value_matches": 0,
+  "staged_whitespace_checks": 0,
+  "review": "主Agent核对B01原子唯一键/锁后归属/同事务回滚；B02请求视图/共享锁/新协议不降级；8+6文件符合已验证范围；诊断准备模块仅离线支持不部署",
+  "merge_authorized": false
+}

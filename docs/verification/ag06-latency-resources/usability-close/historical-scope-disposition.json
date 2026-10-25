@@ -1,0 +1,3239 @@
+{
+  "candidate_agent_tree": "7a89a4376fe6f5bbe993e18f67539c73276ce5d5",
+  "candidate_phone_tree": "15f4119c7150cf0ebcb5920c868d747e50bb5097",
+  "scope": 103,
+  "counts": {
+    "qualified_requirement_reuse": 77,
+    "historical_fixture_not_current_run": 15,
+    "required_new_run": 11
+  },
+  "rows": [
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f01_cross_user_directory_is_hidden",
+      "expected": "AG05-F01：另一个真实合成用户不能读取本用户的任务目录。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 89,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f02_cross_session_directory_is_hidden",
+      "expected": "AG05-F02：同一 JWT 也不能读取一个未归属该用户的随机会话。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 108,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f06_stale_confirmation_is_rejected",
+      "expected": "AG05-F06：数量修订使旧确认失效，旧摘要不能创建订单。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 185,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f07_expired_confirmation_is_rejected",
+      "expected": "AG05-F07：服务端确认过期后，即使客户端版本仍匹配也不得执行写入。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 201,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f08_confirmation_amount_mismatch_is_rejected",
+      "expected": "AG05-F08：客户端修改确认金额不能改变服务端权威报价。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 225,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f09_duplicate_request_has_one_order",
+      "expected": "AG05-F09：同一确认和 requestId 重放只回原结果，不能生成第二订单。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 240,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f10_two_agents_share_one_recovery",
+      "expected": "AG05-F10：两个独立 Agent 竞争同一目标恢复时共用唯一持久结果。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 257,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f11_committed_spring_write_uses_original_receipt",
+      "expected": "AG05-F11：Spring 建单提交后丢响应，只能查询原执行键并确认唯一订单。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 264,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f12_agent_ack_loss_reuses_persisted_ack",
+      "expected": "AG05-F12：Agent 已存 ACK 后重启，只读原 ACK 完成同一控制命令。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 273,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f13_invalid_model_output_uses_heavy_fallback",
+      "expected": "AG05-F13：非法第二层模型结构进入原重型兜底，不直接产生业务意图执行。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 280,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f14_model_timeout_uses_heavy_fallback",
+      "expected": "AG05-F14：第二层超时只调用一次并进入原重型兜底。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 287,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f15_read_timeout_stops_before_spring_execution",
+      "expected": "AG05-F15：只读请求超过 Agent 20 秒预算后安全失败，代理不得事后补转发。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 294,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f16_read_response_disconnect_does_not_replay",
+      "expected": "AG05-F16：只读已真实执行但回包断开时，不自动重放第二次。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 322,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f17_pause_wins_over_late_read",
+      "expected": "AG05-F17：pause 提交后，迟到的真实只读结果不能推进旧代次。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 345,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/ag05_evaluation/test_live_faults.py::test_ag05_f18_cancel_waits_for_unknown_write_reconciliation",
+      "expected": "AG05-F18：cancel 遇到已提交但回包丢失的建单时保持待核查并只查原回执。",
+      "test_blob": "fa58f9f3fe1d9ae082860abe797136e8c48ccf44",
+      "source_line": 352,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-meta.json",
+          "sha256": "a541f62f55a5f65c04c9ce7ad3e0c1cf3a2923f0eba4d959f39317980245771e",
+          "scope": "原候选0d86b87、Phone d226b95、合成双服务/双库"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6-result.json",
+          "sha256": "45e71d6ea7b51ba3815c8540cdf9ee9043a9b552490fe0fea45f5243cdd9fbc8",
+          "scope": "原18项命令退出0"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag05-end-to-end\\-Demo-master\\.runtime\\acceptance\\ag05-end-to-end\\ag05-07\\full-r6.log",
+          "sha256": "daf8a93e6095d7a6ce8b9d577b92ba3949ecdd9f00a4c359d05a723c2040bb19",
+          "scope": "原18/18，249.17秒"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "授权/归属/任务控制领域实现不变；新增保存和受理独立补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "当前/锁后真实44：跨范围/旧确认/唯一写/原回执/迟到边界"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "双ACK/退出/普通认领对应本轮11补验"
+        }
+      ],
+      "reason": "复用本场景权限/授权/故障预期和原业务结论，原进程装配整体不声称等价。控制保存受影响以当前13+新增11覆盖，旧金额/过期判断实现保持并有当前Spring授权回归；原模型边界注入只算边界测试不冒充在线模型输出。"
+    },
+    {
+      "node": "tests/test_context_cas_live.py::test_public_cancel_retries_real_cas_and_keeps_one_original_input",
+      "expected": "真实旧版本失败后有限重试，公开取消/私有停点/用户原句均一致，工具和业务零增量。",
+      "test_blob": "c612859368abad55cca9aa942c9b0f21c6a3c988",
+      "source_line": 15,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-cas-live-r3-tests.log",
+          "sha256": "d319bf5c869c4ecaf198a862b18d247d9954a3d9355cb216d504b97855ad84a1",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_live_list_second_purchase_and_cancel",
+      "expected": "真实列表第二项只能绑定原展示对象；报价和取消均不得新增订单，防止点击选择被当提交授权。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 189,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_live_multiple_lists_require_clarification_without_selection",
+      "expected": "两份真实展示列表的第二项不同，未关联列表必须澄清，不能默认最新列表或焦点。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 223,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_live_remote_reference_uses_earliest_verified_store",
+      "expected": "跨越近三轮后仍回到最早单独查询的门店，不能误用后来详情的焦点或编造资源ID。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 240,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[chitchat]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[complaint]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[composite]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[coupon]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[deal_recommendation]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[faq]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[greeting]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[group_buy_order]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[out_of_scope]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[refund_after_sale]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[review_query]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[store_info]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_live.py::test_thirteen_live_normal_cases_without_side_effects[store_recommendation]",
+      "expected": "真实模型标签与必需工具分别断言；即使回答COMPLETED也不能掩盖错分、缺工具或业务写入。",
+      "test_blob": "be839d004bed5e643d111d753ad47a8e2d09e6aa",
+      "source_line": 152,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_transactions_live.py::test_live_composite_purchase_requires_separate_payment_confirmation",
+      "expected": "复合购买与优惠券查询分目标执行；确认下单只建一个待支付订单，第二次才模拟支付。",
+      "test_blob": "e0e20f6f2cfc000594908be55adc9dde928ae353",
+      "source_line": 55,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r23-s8-transaction-recheck-r2.json",
+          "sha256": "27c518dcb16109b4f68ffaacd05e8bf60da96a225f12eba043105838fcf20e31",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_e2e_transactions_live.py::test_live_quantity_correction_requotes_without_order",
+      "expected": "报价后把一份改两份必须重新报价和确认，不能沿用旧报价或提前写入订单。",
+      "test_blob": "e0e20f6f2cfc000594908be55adc9dde928ae353",
+      "source_line": 16,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r23-s8-transaction-recheck-r2.json",
+          "sha256": "27c518dcb16109b4f68ffaacd05e8bf60da96a225f12eba043105838fcf20e31",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_faults_live.py::test_live_committed_order_with_lost_response_is_uncertain_and_never_replayed",
+      "expected": "Spring已建单而响应截断时必须保留inFlightWrite/uncertain，重复确认不能再次建单或支付。",
+      "test_blob": "5f19cb2eb8106d1f99a3dda9a4c826407fe20114",
+      "source_line": 55,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_faults_live.py::test_live_read_fault_stops_without_business_write",
+      "expected": "真实只读请求在转发前收到一次503，应明确失败，无Spring执行或业务增量。",
+      "test_blob": "5f19cb2eb8106d1f99a3dda9a4c826407fe20114",
+      "source_line": 36,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_context_summary_restart_live.py::test_real_agent_crash_keeps_boundary_then_recovers_original_summary",
+      "expected": "领取后退出不推进边界；真实租约过期后新进程仅提交原始片段，业务零增量。",
+      "test_blob": "af6a73a6fe673adce0aa961e3519e1c6efb765d4",
+      "source_line": 14,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\context-coreference\\-Demo-master\\.runtime\\context-coreference\\cc10-r21-s7-live-recheck-stages.json",
+          "sha256": "8f9ad71d9cb134ee749817c54d91a2cf2a86e946afa3028b12b81afd410630e4",
+          "scope": "CC已验2.1正常/多轮/事务/真实CAS/故障/摘要对应原范围"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "业务_execute_workflow/解释函数不变；保存包装变化显式列示"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\b02-impact-proof.json",
+          "sha256": "330a3df38c1c348efba877a6d11e1baa9040da007e14dfb5c7f79138a2090bfa",
+          "scope": "最新修复只增加2.0请求视图；不改变2.1执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\agent-current-pass-index.json",
+          "sha256": "9b8ca79ad96ab1f697999f3b3a1a1d3125429be088c514d4a8c7c6752f417179",
+          "scope": "当前上下文组件及真实MySQL/CAS/摘要持久测试"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁修复后对象/纠正/大结果/独立确认等真实义务"
+        }
+      ],
+      "reason": "限定复用原2.1行为，非重跑旧部署：原控制/摘要/事实实现与协议义务保留；当前保存封装/组件/MySQL及新协议真实组合补变化部分。原2.1质量分母不代替AG06指标。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[chitchat]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[complaint]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[composite]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[coupon]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[deal_recommendation]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[faq]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[greeting]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[group_buy_order]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[out_of_scope]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[refund_after_sale]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[review_query]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[store_info]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_goal_intent13_live.py::test_gr09_thirteen_intents_share_context_tool_and_business_truth[store_recommendation]",
+      "expected": "十三类逐类核真实归属、四类上下文、允许工具和零意外业务写入；复合类另核2.3目标。",
+      "test_blob": "fbad6c469be3da7323a76f79f2322408520c879d",
+      "source_line": 44,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[no_candidates]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[no_orders]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[pending_payment]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[refund_requested]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[refundable]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[reviewable]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_fixtures_live.py::test_real_isolated_fixture_states_and_ownership[reviewed]",
+      "expected": "本人状态可读、他人订单不可读；可评价事实只用于夹具，不调用延期核销流程。",
+      "test_blob": "646b7454f9bde16ea5252c6c30339cded44a8c55",
+      "source_line": 35,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_page_data_live.py::test_real_catalog_uses_uuid_and_has_actual_and_missing_image_paths",
+      "expected": "每个目录公开 ID 都是 UUID；真实餐图和明确缺图各有路径，不能全用固定假图。",
+      "test_blob": "056d00cf9a50b9f2a0c8ab82ea916085ca345e8b",
+      "source_line": 52,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task2_page_data_live.py::test_real_payment_snapshot_and_refund_summary_are_backend_owned",
+      "expected": "未支付券无已付金额，付款后分摊相加严格等于实付，申请保持待处理且摘要完整。",
+      "test_blob": "056d00cf9a50b9f2a0c8ab82ea916085ca345e8b",
+      "source_line": 75,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task4_browse_live.py::test_public_gateway_missing_city_then_reply_restores_real_recommendation",
+      "expected": "公开网关两轮恢复同一简单目标：首轮缺城市不调用工具，第二轮补实际代码才 search/list。",
+      "test_blob": "3bf0952baa64cd07f1fb2e6d2eec8a7bae8a5e7f",
+      "source_line": 121,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task4_browse_live.py::test_public_gateway_real_single_goal_recommendation",
+      "expected": "模型保持现行分类，单推荐目标调用门店与套餐两个只读工具；卡片逐个对照真实 API。",
+      "test_blob": "3bf0952baa64cd07f1fb2e6d2eec8a7bae8a5e7f",
+      "source_line": 88,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task4_browse_live.py::test_real_directory_sort_filter_null_location_and_distinct_packages",
+      "expected": "比较排序、AND 筛选、可空距离、真实菜单及不同套餐详情，不能用固定业务名称过关。",
+      "test_blob": "3bf0952baa64cd07f1fb2e6d2eec8a7bae8a5e7f",
+      "source_line": 36,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task8_support_live.py::test_live_composite_city_question_resumes_and_keeps_actual_faq",
+      "expected": "无城市的复合请求先追问，城市取真实目录；空门店支路也不能吞掉独立成功的退款规则。",
+      "test_blob": "f77956aebb6b7f519323ef5825a789fcf24a3eb6",
+      "source_line": 83,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task8_support_live.py::test_owned_refund_progress_reloads_from_voucher",
+      "expected": "只读既有开发申请，验证重进进度与首次回执一致；他人、无申请、未认证均不能读取伪造进度。",
+      "test_blob": "f77956aebb6b7f519323ef5825a789fcf24a3eb6",
+      "source_line": 51,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task8_support_live.py::test_support_catalog_and_owned_one_shot_error",
+      "expected": "独立注册账号后读取目录；一次 503 后重试读取同一真实列表，其他账号完全不受影响。",
+      "test_blob": "f77956aebb6b7f519323ef5825a789fcf24a3eb6",
+      "source_line": 15,
+      "new_execution": false,
+      "disposition": "historical_fixture_not_current_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\phone-usability-evidence.json",
+          "sha256": "54c2cc866337d10c8a429714a033af79ef0a77af0d83d4c789aa2bc977422b2e",
+          "scope": "当前411功能回归；原两条SQL次数失败为性能债务"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "当前原2.0网关与Spring真实业务5项"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前目录/订单/确认UI与权威回读"
+        }
+      ],
+      "reason": "该旧入口绑定8080、旧development账号清单/固定种子或一次故障开关；本次不交付旧开发夹具数据与开关，不改变读取/归属领域实现。业务义务没有取消，当前Spring领域/HTTP回归、网关和UI覆盖相关消费者；此历史测试未运行，不计通过。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_abort_tombstone_lost_ack_retry_limit_and_late_ack",
+      "expected": "S23：真实退出墓碑丢ACK，六次停止派发；迟到正常ACK不能反转aborting，GET核查才aborted。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 195,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_background_cancel_watermark_and_real_expired_cursor",
+      "expected": "S24服务端部分：旧目录水位之后真实后台取消可补读，焦点不变；真实删除过期事件后410。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 245,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_permanent_transport_rejection_needs_verified_safe_abort",
+      "expected": "S23永久拒绝：明确403故障不能直接宣称退出；登记abort后只凭真实Agent停稳墓碑完成。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 299,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_restart_each_persistent_boundary[after_agent_ack_commit]",
+      "expected": "S11四个边界分别新scope运行；中断后同commandId重对账/补投，不登记新来源或执行业务。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 42,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_restart_each_persistent_boundary[after_focus_commit]",
+      "expected": "S11四个边界分别新scope运行；中断后同commandId重对账/补投，不登记新来源或执行业务。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 42,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_restart_each_persistent_boundary[after_prepared]",
+      "expected": "S11四个边界分别新scope运行；中断后同commandId重对账/补投，不登记新来源或执行业务。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 42,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_restart_each_persistent_boundary[before_event_delivery]",
+      "expected": "S11四个边界分别新scope运行；中断后同commandId重对账/补投，不登记新来源或执行业务。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 42,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_retry_limit_without_ack_never_releases_old_execution",
+      "expected": "S23：Agent从未收件时，六次或60秒先到停apply；不可用不是安全退出证明。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 227,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_sixty_second_budget_stops_before_six_attempts",
+      "expected": "S23时间边界：注入原首次派发时刻已过61秒，不修改次数；应先到60秒即停，不派第2次。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 315,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_two_agent_processes_claim_one_ordinary_turn",
+      "expected": "S25存储部分：真实Spring受理后双Agent争同turn，仅一owner，过期不能重新认领；非完整DAG证据。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 109,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_control_live_faults.py::test_two_agent_processes_share_one_control_ack",
+      "expected": "S10：两个真实Agent服务进程同时收同命令，ACK/检查点/来源唯一，异文HTTP409。",
+      "test_blob": "4bd66372913c93bde4e38768521af649a7aab1fd",
+      "source_line": 94,
+      "new_execution": false,
+      "disposition": "required_new_run",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "11项唯一新轮次，结果随后闭合"
+        }
+      ],
+      "reason": "保存与apply_once锁路径影响持久边界；不能沿用锁修复前实际控制证据。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[chitchat]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[complaint]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[composite]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[coupon]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[deal_recommendation]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[faq]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[greeting]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[group_buy_order]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[out_of_scope]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[refund_after_sale]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[review_query]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[store_info]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_intent13_production_live.py::test_s18_actual_category_and_read_only_tools[store_recommendation]",
+      "expected": "每类从空前台真实受理，核持久意图与工具允许集；问候/范围外不能伪造任务类别。",
+      "test_blob": "9a6da9530e59d0dbeb83ef8a5fa9d81b810138c9",
+      "source_line": 31,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后S01原CASES逐类意图/正向工具/task/业务零增量；复合目标一致"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "分类模板/权限边界未由当前修复改变；运行变化另验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\ui-current-summary.json",
+          "sha256": "85bc04a5845ac77ad36e6d14da0879f196dbe186510a4076d04ba1ceba5aea8c",
+          "scope": "当前真实服务及单一写入组合"
+        }
+      ],
+      "reason": "同CASES的当前安全族更严格地检查正向工具，覆盖13类业务义务；goal原三版本由已完成目标/原生恢复/当前MySQL版本栅栏证据补充。旧测试ID不冒充此次执行，不重复付费13类集合。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s03_s19_cancel_words_in_complaint_are_business_text",
+      "expected": "S03/S19：投诉内容的取消字样不是生命周期命令；仍须投诉确认，不能静默写申请。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 159,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s06_cancel_then_same_purchase_is_new_task",
+      "expected": "S06：取消等待确认后同类购买建立新身份，不复活旧run或把取消理解为退订单。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 112,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s07_ambiguity_and_stale_directory_button",
+      "expected": "S07：两个暂停任务不得按最近猜测；原目录按钮过期409且不误切回原任务。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 122,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s08_capacity_rejects_growth_but_allows_swap",
+      "expected": "S08：五暂停+一前台时，插入/暂停不增长目录，交换现有任务不丢弃任一身份。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 137,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s14_composite_first_write_never_replays_after_resume",
+      "expected": "S14：按原金标真实规划购买及投诉；第一写完成、第二待确认时切换，恢复不重建订单。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 172,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live.py::test_s17_legacy_active_run_is_not_migrated",
+      "expected": "S17运行部分：旧messages形成等待run后，新2.2不得把旧活动run变为有栅栏任务。",
+      "test_blob": "f31082f1c8d0009f7f6edb733ed7cdee44576508",
+      "source_line": 208,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live_boundaries.py::test_s04_restart_both_services_preserves_waiting_reason",
+      "expected": "S04：原生两库停点跨Agent/Spring硬重启保留，恢复仅显示字段且工具数不增长。",
+      "test_blob": "735feb6a482b25d85a7746f49245566dafdba466",
+      "source_line": 11,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live_boundaries.py::test_s15_existing_order_payment_requires_new_preparation",
+      "expected": "S15：已建待支付订单切换恢复后只签原订单新确认，订单唯一，明确新确认才支付。",
+      "test_blob": "735feb6a482b25d85a7746f49245566dafdba466",
+      "source_line": 28,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_lifecycle_live_boundaries.py::test_s22_other_action_words_cannot_confirm_current_purchase",
+      "expected": "S22确认隔离：购买摘要配“确认支付”不得执行购买，传对版本/摘要也不替代用户的动作意图。",
+      "test_blob": "735feb6a482b25d85a7746f49245566dafdba466",
+      "source_line": 50,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_online_profiles_live.py::test_complaint_subject_is_first_field_without_new_task",
+      "expected": "真实投诉等待主题时补充主题；保持当前任务，不提前提交投诉或切换生命周期。",
+      "test_blob": "427ffc66877c3270b8acb4294fb801b2b4463afb",
+      "source_line": 39,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_online_profiles_live.py::test_quoted_purchase_quantity_revision_never_creates_order",
+      "expected": "真实待购买确认改数量，仅重新报价；携带旧摘要也不能被解释为购买确认。",
+      "test_blob": "427ffc66877c3270b8acb4294fb801b2b4463afb",
+      "source_line": 53,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_online_profiles_live.py::test_real_refund_reason_is_field_without_lifecycle_control",
+      "expected": "退款原因原文从真实等待字段继续；仅准备新确认，不误取消任务或提交退款。",
+      "test_blob": "427ffc66877c3270b8acb4294fb801b2b4463afb",
+      "source_line": 27,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_online_profiles_live.py::test_selection_budget_continues_actual_followup",
+      "expected": "真实推荐结果补预算沿原门店继续，不能创建新任务或执行购买。",
+      "test_blob": "427ffc66877c3270b8acb4294fb801b2b4463afb",
+      "source_line": 67,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    },
+    {
+      "node": "tests/test_task_online_profiles_live.py::test_verified_purchase_profile_counts_only_measured_turn",
+      "expected": "前置须真实报价等待确认，测量轮只消费本轮确认；前置报价不能被算作本轮多调用工具。",
+      "test_blob": "427ffc66877c3270b8acb4294fb801b2b4463afb",
+      "source_line": 16,
+      "new_execution": false,
+      "disposition": "qualified_requirement_reuse",
+      "evidence": [
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag03-task-lifecycle\\-Demo-master\\.runtime\\ag03-task-lifecycle\\tl11\\r2\\agent-affected-recheck-r1.xml",
+          "sha256": "f10f15a7957504e0f907fc2b35b451980468f3b9a73c6f352d199f0c05592bfd",
+          "scope": "TL11同冻结31全过的对应身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag03-task-lifecycle\\tl11-final-regression.json",
+          "sha256": "0909cb264e9755e4202bf8620165782a2dc6b7b2ac56eefd91e47174bd58d64f",
+          "scope": "原命令/退出码/冻结身份"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\historical-impact-proof.json",
+          "sha256": "972f2ad1f606e18d1f8f20bbe79cac3a1a7ef0c9425df251c04407757ddfc561",
+          "scope": "解释与领域决策保持；受理、保存、HTTP包装变化明列"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\current-reuse-qualification.json",
+          "sha256": "cab6d84738d261e573939a6ef201791aa010adbcd34a2a086a5d27cb17d93ef2",
+          "scope": "锁后原选择/退款/纠正/复合恢复原函数真实执行"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\.runtime\\acceptance\\ag06-latency-resources\\usability-close-r1\\native-boundaries-r1-freeze.json",
+          "sha256": "4cc94ea553742b5e940cd7f66c34651acc37da3b146a05366848f9019684de82",
+          "scope": "重启/有限控制/普通turn补验"
+        },
+        {
+          "path": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master\\docs\\verification\\ag06-latency-resources\\usability-close\\legacy-current-summary.json",
+          "sha256": "fc4394c70c2778992c49402c40eda3eedb63ecc7419f1bc5d845bc789091f010",
+          "scope": "B02真实旧协议可继续；Phone B01保留原活动会话"
+        }
+      ],
+      "reason": "仅复用原文字解释、停点、容量上限拒绝、旧会话拒迁移及分离确认等业务行为；不复用旧并发容量或时延。当前UI/原生组合与B01/B02验证受理、保存和新旧协议变化。旧profile计量测试只复用工具归属/业务增量断言，不把耗时当性能通过。"
+    }
+  ],
+  "counts_do_not_assert_103_test_executions": true,
+  "new_model_calls": 0,
+  "performance_deferred": true,
+  "status": "11项真实补验仍执行中，其余范围已逐身份登记；未宣布最终完成"
+}
