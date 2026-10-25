@@ -3139,3 +3139,14 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 必须保留的失败：冻结线程读取总上限7，执行路径原后端前置1+观测7=8，E8ML-03整体失败；首次驱动未计此项，退出0不代表步骤通过。先独立报告后离线修复，新增累计预算校验；r2驱动在任何Docker动作前返回thread_read_budget，退出1是指定拒绝测试通过，不是真实复验。r1及r2输入/结果分开保存，未修改原7上限或自动重跑。
 
 离线命令python -X utf8 -m unittest tests.test_ag06_owned_lifecycle tests.test_ag06_owned_target tests.test_ag06_preinstall tests.test_ag06_isolation_window tests.test_ag06_proc_isolation tests.test_ag06_proc_handles -v，r1 50/r2 51方法通过，compileall均0；两条指定红断言保留。结果只闭合受控序列与拒绝关联，完整mapper/mm、全窗口来源及真实作用域仍缺证。原436/434/两消失PID及40/49/10%保持，模型/DB/快照0、预算420/390/80及历史1710保持。报告docs/verification/ag06-latency-resources/ag06-08/owned-lifecycle-r1.md；未复采/矩阵/付费或合master。
+
+
+## AG06-M65：E8MR 计入后端前置的27次预算及零业务复验（2026-10-25）
+
+目的：修复E8ML累计读取漏计并按用户新授权执行独立新轮；旧8>7失败保持。起点0496e33，只新增ReadBudget及测试；固定原镜像/kernel build-id和20正式输入、10%及持久化，未完成在线业务或性能测量。
+
+新轮分母maps7/stat7/线程8/status1/notes1/perf元数据各1/旧输入1=27。计数为当前Python审计open/listdir尝试，超额操作前拒绝，欠项结束拒绝，不是内核read syscall计数。缺模块红断言及Windows os.O_ACCMODE错误保留；跨平台访问位修正后新5/组合56方法、compileall通过；独立audit接线测试只发送合成事件，真实文件读取0，线程第9次拒绝且旧7预算仍失败。
+
+一次Linux：1助手/1memfd40字节/2RX映射，命令Python -X utf8 <owned-lifecycle-r2>/run_once.py退出0，5条Docker命令完成清理。实际逐项计数27精确匹配；七状态0/0/1/2/1/1/0、额外别名拒绝、原guard ledger_version拒绝、关闭后0映射/EBADF9。固定kernel build-id188d2a2794aa2492a43e3e31f49f52b480833e34，容器已删除，无重试。隔离测试完整argv及输出在isolated.json，实际结果live-result.json。
+
+结论：新轮预算及受控序列通过，完整mapper/mm与内核连续源、真实探针安装范围仍未证明，安装触发0。旧436/434/两vanished及40/49/10%不改判；模型/DB/快照/全局扫描0，420/390/80和历史1710保持。不自动复采/矩阵/付费或合master。独立报告docs/verification/ag06-latency-resources/ag06-08/owned-lifecycle-r2.md；下一步不重复七状态代替内核证据。
