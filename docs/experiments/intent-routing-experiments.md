@@ -3108,3 +3108,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 命令：运行证据build-btf-isolation-r1/run_once.py，以及python -I -B isolated/analyze_btf_r2.py。均退出0，精确CID清理确认。结果：build-id188d2a2794aa2492a43e3e31f49f52b480833e34与本机安装ELF一致，notes及BTF全文相同；135846类型、18/24候选原型。1正常夹具/4坏输入拒绝/2匿名偏移断言通过；首轮直接成员查询误差保留，r2支持匿名嵌套且纠正buffers字段，未重跑真实助手。完整构建清单/DWARF未取得，不推定源码与机器码完全等价。
 
 结论：身份/类型缺口缩小，安装前隔离未闭合；只读挂载非inode全局不可变，memfd封印候选非映射排他保证，原436/434缺口保持。原10%/40/49失败不改，模型0，预算420/390/80、历史1710保持。详细报告docs/verification/ag06-latency-resources/ag06-08/build-btf-isolation-r1.md；未改产品/标准，不影响他人服务，不自动矩阵或合master。
+
+
+## AG06-M62：E8PI2 安装前隔离协议与失败守卫（2026-10-25）
+
+目的：补创建至安装前的严格时序与坏证据拒绝，明确六个缺原型路径候选；未完成在线/性能测量。源码：起点95cd14c，新增tests/ag06_performance/preinstall.py、tests/test_ag06_preinstall.py；原7依赖不改。控制：原20正式输入、10%门槛及持久化不变；真实保存/模型/DB/容器/扫描0。
+
+数据与命令：本轮preinstall-contract-r1证据；隔离Python -X utf8 -m unittest tests.test_ag06_preinstall tests.test_ag06_proc_isolation tests.test_ag06_proc_handles tests.test_ag06_isolation_window -v运行40方法，compileall退出0；新9方法包括50组拒绝反例。缺模块指定红断言保留；首次Windows解码失败不计红；同时间戳排他控制先ValueError not raised，再严格早于修复复验通过。新BTF离线查询12候选11存在，旧二进制/内核未重读。
+
+结论：离线协议闭合仍固定禁止真实安装，未实现排他后端和内核来源，不能消除原436/434扫描缺口。六路径采用外围事件和前后状态的候选矩阵，尚未做真实语义验证。原40/49及10%失败不改，预算420/390/80、历史1710保持。报告docs/verification/ag06-latency-resources/ag06-08/preinstall-contract-r1.md；不自动复采/矩阵/付费，不合master。
