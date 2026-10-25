@@ -3026,3 +3026,22 @@ M51补充E8SF-05：一次五线程各一无效fd的posix_fadvise合成调用，�
 新故障控制核查仅两条自身marker和一次getpid，退出0：proc PID856813而内核marker PID883491，证明Docker host视图仍是嵌套PID命名空间，原全内核隔离判断撤回。新增collector_r2/guards_r2在业务前拒绝错配，2正23反及实际坏记录拒绝通过，独有快照测试0；未在MySQL真实复验。WSL根诊断入口明确要求管理员运行wsl.exe，当前受实际OS权限阻塞。静态证据不等于运行LSN归因，无产品补丁，不自动追加或挪用剩余20。
 
 原始：.runtime/acceptance/ag06-latency-resources/ag06-08/redo-target-r1；版本变化、命令/退出码、完整性、预算与五维结果见docs/verification/ag06-latency-resources/ag06-08/redo-target-execution-r1.md。原失败保留，全部20冻结规格及r1采集输入未改。
+
+
+### M53补充：根调试入口超时的离线解释与映射守卫
+
+2026-10-25用户管理员执行输出实际包含根命名空间及logout；保留客户端timeout/exit=null。新root_transport判定与真实输出回归6项通过，映射守卫1正12反通过，root-map-isolated运行8测试方法退出0。所有测试均离线，新增模型/数据库/快照0；真实目标映射尚未完成，单进程两marker验证已固定范围、等待OS UAC，不重复真实业务。原5/25及40/49/10%失败保持。输入、命令和证据详见redo-target-execution-r1.md的E8TP-01R节及redo-target-r1/root-map-preflight.json。
+
+
+M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/内核908624经根NSpid四层链、前后tick和两marker对应；0丢失，自有观察者退出0/清理完成，调试客户端超时保留。新增marker2、业务/模型/数据库0。独立线程翻译1正8反、隔离目录退出0及真实单观察者离线重放通过；未在MySQL验证，不计正式性能通过。新25轮次需要旧20重分配加5的明确批准，当前仅草案。
+
+
+## M54：E8RM 根PID接入后的C5/8节点有界冒烟（2026-10-25）
+
+目的：修复嵌套PID过滤后，证明真实目标隔离并关联COMMIT内部redo完成进度。范围和控制：新批准25上限，原固定候选ae032ea/对照068c5e2及固定8节点/5并发，无预热，持久化1/1/1、双写ON/fsync/组延迟0不变，原10%不变。实际仅候选冒烟5，后四块20因首失败未运行。
+
+命令：管理员通过run_python.py执行redo-target-mapped-r2/capture_admin.py（均位于.runtime/acceptance/ag06-latency-resources/及ag06-08/）；协调器4。真实保存回读5/5、COMMIT5/5；根扫描423、完整44线程、选定9线程，零丢失661内核事件，原始104994字节。首错误unparsed_line保留；r3只离线修复syscall实际渲染，格式与部分证据4方法及解析2正11反隔离复验通过；原文件仍因尾部一次发布缺失拒绝，outer为0，未完成有效在线对照测量。
+
+部分证据：内部调用18.171ms关联同后台前序12.238ms同步及覆盖目标的5.579ms同步；另一调用6.138ms对应已提前开始的6.328ms同步。只解释这两次完整调用的区间/LSN关系，不推断产品版本原因，不以单块5样本43.6637—50.1741ms替代正式性能。无产品补丁，原40/49及10%失败保持。
+
+实际累计：本轮5、有限诊断实际390/分配415，历史加总1710；模型0、无付费矩阵或整轮重跑。专属实例、两卷、定义/trace均清理，观测配置恢复。报告docs/verification/ag06-latency-resources/ag06-08/redo-target-mapped-r2.md及同名.runtime目录保留首次失败、修复和离线复验；下一步仅先解决尾窗和外层覆盖，未用20不得自动转下一轮。
