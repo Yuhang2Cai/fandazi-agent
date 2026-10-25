@@ -3099,3 +3099,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 一次受限助手命令python -I -S -B /case/read_kernel.py（完整docker argv在kernel-scope-audit-r1/runtime-freeze.json），退出0；固定9文件7读取成功、2tracefs清单路径当前容器不可见，非全内核不支持。取得build-id188d2a2794aa2492a43e3e31f49f52b480833e34、15配置键及BTF头；配置仅注释版本差异的离线hash对应成功，首次方向假设错误保留。唯一助手已清理，无探针注册/启用/全局PID扫描。
 
 结果：8条源码证据表明tracefs按inode合格VMA安装，PID输出过滤不约束安装；perf过滤按mm且注册仍取其他mapper锁。fork/exec标准格式、共享页写及namespace多路径、每CPU三类丢失均不能由当前日志完整证明。没有运行二进制完整源码绑定或连续生产者实证，部署仍受阻；原436/434与40/49/10%不改判。未完成在线业务/性能测量，无产品补丁；模型/DB/快照0，420/390/80、历史1710不变。不自动采集/付费/整轮，不合master。独立报告ag06-08/kernel-scope-audit-r1.md，证据同名.runtime目录。
+
+
+## AG06-M61：E8BT 构建身份、完整BTF与安装前机制核查（2026-10-25）
+
+目的：补齐build-id对应二进制资料和实际类型，评估安装前隔离；未完成在线性能测量，不是性能通过。控制：原阈值/数据/持久化不变，零模型/DB/保存/全局扫描/探针。数据：1个受限Linux助手读取6050732字节BTF及前后notes，安装内核本地离线解压一次，6份小文本源码/发行资料；不重跑旧采集。
+
+命令：运行证据build-btf-isolation-r1/run_once.py，以及python -I -B isolated/analyze_btf_r2.py。均退出0，精确CID清理确认。结果：build-id188d2a2794aa2492a43e3e31f49f52b480833e34与本机安装ELF一致，notes及BTF全文相同；135846类型、18/24候选原型。1正常夹具/4坏输入拒绝/2匿名偏移断言通过；首轮直接成员查询误差保留，r2支持匿名嵌套且纠正buffers字段，未重跑真实助手。完整构建清单/DWARF未取得，不推定源码与机器码完全等价。
+
+结论：身份/类型缺口缩小，安装前隔离未闭合；只读挂载非inode全局不可变，memfd封印候选非映射排他保证，原436/434缺口保持。原10%/40/49失败不改，模型0，预算420/390/80、历史1710保持。详细报告docs/verification/ag06-latency-resources/ag06-08/build-btf-isolation-r1.md；未改产品/标准，不影响他人服务，不自动矩阵或合master。
