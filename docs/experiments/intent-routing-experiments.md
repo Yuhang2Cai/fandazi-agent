@@ -3081,3 +3081,12 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 规模/命令：独有isolated副本`python -X utf8 -m unittest tests.test_ag06_proc_isolation tests.test_ag06_proc_handles tests.test_ag06_isolation_window -v`，31方法（新增17、依赖14）退出0；compileall退出0。入口缺失断言及损坏maps范围/偏移的指定红绿保留。证据ag06-08/proc-handle-window-r1，完整报告同名.md。
 
 结论：真实调用接口代码及离线协议完成，未完成在线测量，Linux实际行为和内核来源覆盖仍未验，isolation_authorized固定false。原436/434和40/49/10%失败保持。真实采集/模型/数据库/真实proc扫描0，账目420/390/80、历史1710不变；不自动采样，不影响他人任务，不合master。
+
+
+## AG06-M59：Linux自有进程句柄机制及观察源前置（2026-10-25）
+
+目的：把E8PW合成边界与首次Linux实测区分，补后续内核来源/部署隔离的可核查清单。控制变量：be09595同字节适配器，原20正式冻结输入不变，镜像sha256:2ad8e103c135c4384e236598d3f79e14fd876191f0cc739fa1116dc3364880e6，内核6.6.87.2-microsoft-standard-WSL2/Python3.12.15；无业务导入、网络、特权或宿主proc。
+
+命令和规模：freeze-linux.json固定docker create/start argv，助手python -I -S -B /case/verify_linux.py；仅一个容器、一个助手及一个自有子进程，7断言退出0，无重试。自身/子进程真实stat/maps完整，退出后旧fd返回ESRCH，闭合EBADF、超限EFBIG、错误根拒绝及fd4→4。两项只读Docker前置退出0。删除退出0/精确CID不存在已核；首次大小写判定误报cleanup=false保留，基于原始输出修正，不重复Docker检查。
+
+结论：Linux本机机制验证完成，不是全局隔离或在线业务测量；未完成在线性能测量。内核四通道生产者、每CPU丢失/窗口和部署实际作用域仍缺；旧436/434、40/49、10%失败保持。数据库/模型/真实快照/全局proc扫描/trace写入0，420/390/80、历史1710不变。证据ag06-08/linux-source-readiness-r1，独立报告同名.md；不自动采集或合master。
