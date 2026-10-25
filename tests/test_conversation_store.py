@@ -14,6 +14,7 @@ import pytest
 from dotenv import dotenv_values
 from sqlalchemy import create_engine, text
 from service.providers import service_database_url
+from tests.context_mysql_isolation import isolated_context_url
 
 
 @pytest.fixture
@@ -24,7 +25,11 @@ def repository():
     if not configured:
         pytest.skip("未提供隔离 MySQL 配置，此例未完成在线数据库测量")
     values=dotenv_values(configured)
-    engine=create_engine(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),pool_pre_ping=True)
+    # 生产连接规范化会固定审计库，配置URL中的新库名不能提供隔离；测试层显式选择本轮空库。
+    # 缺名称时直接失败，不让全库保留期测试静默扫描历史验收数据。
+    target_database=os.getenv("CONTEXT_TEST_MYSQL_DATABASE")
+    url=isolated_context_url(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),target_database)
+    engine=create_engine(url,pool_pre_ping=True)
     # Docker 后端磁盘同步故障时允许同任务 Windows 原生实例；仍禁止连接其他主机/端口。
     # AG03复用原AG02短事务回归时使用其独占原生13326；须额外提供该任务私有配置，不能借新端口访问线上。
     allowed_ports={13315,13316}
@@ -32,6 +37,8 @@ def repository():
     assert engine.url.host=='127.0.0.1' and engine.url.port in allowed_ports, "本验收仅允许明确任务的隔离端口"
     assert engine.dialect.name=="mysql"
     with engine.connect() as connection:
+        # 在建表、写入或清理前核实服务端实际库，防止配置或URL转换再次越过测试范围。
+        assert connection.execute(text("SELECT DATABASE()")).scalar()==target_database, "实际连接未进入本轮隔离库"
         assert str(connection.execute(text("SELECT VERSION()")).scalar()).startswith("8.")
     store=importlib.import_module("conversation.store").ConversationStore(engine)
     models=importlib.import_module("conversation.models")

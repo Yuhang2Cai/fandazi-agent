@@ -54,11 +54,16 @@ def test_empty_backend_deals_are_successful_empty_result_without_fake_cards():
 
 
 def test_one_store_failure_keeps_other_cards_and_never_claims_full_success():
-    """中间店失败也要处理第三店，保留两店已证实事实，最终明确未全部完成。"""
+    """中间店失败仍处理第三店；工作流将完整部分失败交给外层引擎产生合法错误终态。"""
     snapshot,events,calls,escaped=asyncio.run(run_workflow(['s0','s1','s2'],fail='s1'))
-    assert escaped is None,'单店失败中断整个推荐，没有保留剩余独立读取'
+    # 此助手直接调用工作流，不经过RunEngine的异常持久化边界。AG06-06已按冻结协议
+    # 修复为ToolFailure：run_completed不能携带failed。完整API终态/持久化/2.2消费
+    # 另由test_ag06_partial_read_protocol覆盖，这里不得复制外层异常处理伪造成功。
     assert calls==['s0','s1','s2']
     cards=[payload['card']['data']['storeId'] for kind,payload,status in events if kind=='card']
-    assert cards==['s0','s2'] and snapshot['status']=='failed'
-    terminal=[(payload,status) for kind,payload,status in events if kind=='run_completed']
-    assert len(terminal)==1 and terminal[0][1]=='failed' and '未完成' in terminal[0][0]['message']
+    assert cards==['s0','s2']
+    # 必须在处理完所有独立门店后保留精确错误，不可吞异常或把剩余失败说成全部完成。
+    assert isinstance(escaped,ToolFailure)
+    assert escaped.code=='DEPENDENCY_UNAVAILABLE' and escaped.retryable is True
+    assert '已核实并展示 2 个套餐' in str(escaped) and '1 家门店的结果未完成' in str(escaped)
+    assert not any(kind=='run_completed' for kind,payload,status in events)

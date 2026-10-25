@@ -221,6 +221,16 @@ class RunEngine:
         if request.schema_version in {'2.2','2.3'}:
             if self.task_runtime is None:raise HTTPException(503,'任务生命周期执行链路尚未装配')
             return await self.task_runtime.execute(self,request,emit)
+        if request.schema_version=='2.0' and self.context_settings is not None:
+            # 2.0契约禁止可信来源字段，不能要求旧活动run满足新上下文供应器的前置。
+            # 仅为本次请求建立执行视图，不原地切换共享开关，避免并发2.1/2.2请求丢失栅栏。
+            # 浅拷贝保留分类/模型/工具/仓库/调度器以及同run互斥锁；不创建连接或新的资源所有者。
+            legacy=copy.copy(self)
+            legacy.context_settings=None;legacy.context_resolver=None;legacy.context_model_resolver=None
+            legacy.intent_policy=None;legacy.conversation_store=None
+            legacy.task_runtime=None;legacy.goal_runtime=None
+            # 原工作流仍在锁内重新核归属与检查点版本；不能靠选择2.0执行其他用户或新协议run。
+            return await legacy._execute_workflow(request,emit)
         return await self._execute_workflow(request,emit)
 
     async def _execute_workflow(self, request, emit):
