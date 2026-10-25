@@ -3015,3 +3015,14 @@ M51补充E8SF-05：一次五线程各一无效fd的posix_fadvise合成调用，�
 ### M52补充 E8SF-07：一次私有尾调用返回配对
 
 目的：验证E8SF-06发现的实际尾跳路径所需返回探针配对能力。起点63f1deb；输入/限额在uprobes-tailcall-r1/plan.json冻结：一次调用、四事件、15/35秒、禁止重试。使用自有无网络只读临时容器、私有libc副本，外层入口改为尾跳无效fd的posix_fadvise，未改MySQL或共享库。运行命令为该目录run_once.py，退出0；TID820665四事件顺序完整、同一最终返回地址、第二参数281474976710667与第三参数1准确、返回9、丢失0，定义/实例/容器已清理。1正6反守卫通过。原始证据.runtime/acceptance/ag06-latency-resources/ag06-08/uprobes-tailcall-r1，报告redo-abi-audit-r1的E8SF-07节及摘要保存代码/结果SHA。仅证明简单尾跳机制，不是MySQL根因；真实目标inode/挂载隔离、LSN关联及扰动仍待。合成累计9、新模型/业务/快照0，夜间实际1700与余115未安排、40/49/10%失败保持，不自动部署/重采样。
+
+
+## M53：E8TP 私有目标、完成 LSN 静态证据与有界真实冒烟（2026-10-25）
+
+目的：补全C5/8节点慢COMMIT的目标隔离与同次持久化进度依据。固定8.0.44 ELF、原候选ae032ea/对照068c5e2、1/1/1/ON/fsync/组延迟0，最多25=5冒烟+四块5，无预热/重试，模型0。新建专属私有二进制卷实例；旧实例与其他任务不改。完成LSN发布后指令及等待者读取同字段的静态证据固定于progress-proof.json，不猜C++布局。
+
+实际命令为run_python.py运行redo-target-r1/run_capture.py，外层退出1、总状态failed。前置6正37反通过；首块候选5次保存回读/目标COMMIT通过，宿主及P_S完整，但内核事件0，missing_functions停止后20。只给诊断观察，无对照不能计算版本退化。当前实际5/25，模型0；旧40/49/10%正式失败不改判。自有探针/实例/两卷已清理。
+
+新故障控制核查仅两条自身marker和一次getpid，退出0：proc PID856813而内核marker PID883491，证明Docker host视图仍是嵌套PID命名空间，原全内核隔离判断撤回。新增collector_r2/guards_r2在业务前拒绝错配，2正23反及实际坏记录拒绝通过，独有快照测试0；未在MySQL真实复验。WSL根诊断入口明确要求管理员运行wsl.exe，当前受实际OS权限阻塞。静态证据不等于运行LSN归因，无产品补丁，不自动追加或挪用剩余20。
+
+原始：.runtime/acceptance/ag06-latency-resources/ag06-08/redo-target-r1；版本变化、命令/退出码、完整性、预算与五维结果见docs/verification/ag06-latency-resources/ag06-08/redo-target-execution-r1.md。原失败保留，全部20冻结规格及r1采集输入未改。
