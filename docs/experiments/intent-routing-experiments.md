@@ -3117,3 +3117,14 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 数据与命令：本轮preinstall-contract-r1证据；隔离Python -X utf8 -m unittest tests.test_ag06_preinstall tests.test_ag06_proc_isolation tests.test_ag06_proc_handles tests.test_ag06_isolation_window -v运行40方法，compileall退出0；新9方法包括50组拒绝反例。缺模块指定红断言保留；首次Windows解码失败不计红；同时间戳排他控制先ValueError not raised，再严格早于修复复验通过。新BTF离线查询12候选11存在，旧二进制/内核未重读。
 
 结论：离线协议闭合仍固定禁止真实安装，未实现排他后端和内核来源，不能消除原436/434扫描缺口。六路径采用外围事件和前后状态的候选矩阵，尚未做真实语义验证。原40/49及10%失败不改，预算420/390/80、历史1710保持。报告docs/verification/ag06-latency-resources/ag06-08/preinstall-contract-r1.md；不自动复采/矩阵/付费，不合master。
+
+
+## AG06-M63：E8OB 自有合成目标后端与有界Linux机制验证（2026-10-25）
+
+目的：将创建前自身约束、内容封印和异常清理实现为可运行后端，并验证真实内核拒绝路径。起点f8bd950；只新增诊断源码/测试，无产品改动。控制：固定镜像和内核build-id188d2a2794aa2492a43e3e31f49f52b480833e34，原20正式输入/10%/持久化不变；未完成在线业务/性能测量。
+
+数据/上限：1非root受限容器、正常2自有进程、2个memfd（42/1字节）、1个RX和1个RW负例映射，助手20秒/外层30秒，重试0。命令证据owned-backend-r1/run_once.py运行python -I -S -B /case/helper.py，退出0；Docker5命令含精确CID清理确认。离线精确副本python -X utf8 -m unittest tests.test_ag06_owned_target tests.test_ag06_preinstall tests.test_ag06_isolation_window tests.test_ag06_proc_isolation tests.test_ag06_proc_handles -v：45方法通过；compileall退出0。缺模块指定中文红断言退出1保留。
+
+结果：21个真实命名检查全通过。同UID自有子进程打开父fd路径EACCES13；封印后写、缩短、共享可写映射和fork/clone3/execve/sendmsg各EPERM1；既有RW映射阻止封印EBUSY16；正常和负例资源关闭后fd均EBADF9。封印回读15，创建前自身限制有效；不执行映射内容，不把seccomp当成全局观察源。
+
+影响：完成自有合成目标机制的有界验证；完整mapper/mm、宿主特权、内核连续来源和真实安装范围仍未证明，live_install_allowed恒false。旧436/434缺口及40/49/10%失败不回填。模型/DB/快照/探针/全局扫描0，420/390/80及历史1710保持；无产品性能修复、无自动复采/整轮/付费或合master。报告docs/verification/ag06-latency-resources/ag06-08/owned-backend-r1.md。
