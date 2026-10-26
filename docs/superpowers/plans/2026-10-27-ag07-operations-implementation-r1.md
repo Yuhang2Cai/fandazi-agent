@@ -184,3 +184,11 @@ Phone新增 `scripts/operations/backup.py`、`scripts/operations/test_backup.py`
 ## Agent评测补充与本轮检查点
 
 用户澄清评测指Agent效果；参考美团白皮书及用户粘贴的《Agent评测漫谈》，分别保存[口径对齐](../../verification/ag07-operations/agent-evaluation-alignment.md)与[实践映射](../../verification/ag07-operations/agent-evaluation-practice-notes.md)。不新增付费/性能矩阵，不把健康指标当效果通过。00实际CLI须同时显式指定AG07 policy及`--schema config/acceptance/task-manifest-ag07.schema.yaml`；原验收要求不变。冻结计划原件在tests/fixtures/ag07-operations/implementation-frozen-r1.md，动态状态只回写本页。
+
+## 2026-10-27 用户要求先审查评测计划
+
+本轮停止新增实现，完成[Agent评测计划审查](../../verification/ag07-operations/2026-10-27-agent-evaluation-plan-review.md)。建议保留运维主线及AG05资产，定向制定r2证据适配、客观评分和案例回归子任务；建议尚未替代原冻结依据。00完成事实保持；01仍开发中，Python上一轮62项通过、Java6项指定缺失能力红测，不能勾01完成。未提交源码与全部失败证据保留，未新增模型/业务/性能调用。
+
+## r2已获授权并生效
+
+2026-10-27用户明确批准定向r2并持续顺序执行。后续使用[实施计划r2](2026-10-27-ag07-operations-implementation-r2.md)；原r1规格/计划冻结副本与00历史证据保留。00-E新增23定向及隔离23通过，01原WIP继续，不跳过原必需验收。

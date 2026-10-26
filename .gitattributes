@@ -70,3 +70,5 @@ tests/fixtures/ag07-operations/*.md -text whitespace=trailing-space,space-before
 tests/fixtures/ag07-operations/*.yaml text eol=lf
 config/acceptance/*ag07*.yaml text eol=lf
 config/acceptance/tasks/ag07*.yaml text eol=lf
+# r2规格独立冻结，不因Windows检出转换改变其摘要。
+docs/superpowers/specs/2026-10-27-ag07-operations-design-r2.md -text

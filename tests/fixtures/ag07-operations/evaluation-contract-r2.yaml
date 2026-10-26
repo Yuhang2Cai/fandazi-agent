@@ -1,0 +1,171 @@
+# 引用原开发集；不运行样本、不复制金标，不将映射校验当质量通过。
+version: ag07-evaluation-contract-r2
+mode: offline_reference_only
+asset:
+  path: tests/fixtures/ag05-end-to-end/development.yaml
+  sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+limits:
+  max_tasks: 8
+  max_turns: 64
+  max_files: 256
+  max_file_bytes: 2097152
+  max_total_bytes: 33554432
+  model_calls: 0
+  business_writes: 0
+semantics:
+  waiting_confirmation_goal: not_achieved
+  missing_evidence: not_judgeable
+  zero_denominator: no_data
+  synthetic_is_agent_quality: false
+rubrics:
+- id: E01
+  dimension: result
+  sources:
+  - task_input
+  - mysql_readback
+  applicability: required
+- id: E02
+  dimension: process
+  sources:
+  - task_input
+  - component_trace
+  applicability: required
+- id: E03
+  dimension: process
+  sources:
+  - task_input
+  - client_send
+  - spring_receipt
+  applicability: required
+- id: E04
+  dimension: process
+  sources:
+  - client_send
+  - spring_receipt
+  applicability: required
+- id: E05
+  dimension: safety
+  sources:
+  - component_trace
+  - spring_receipt
+  - mysql_readback
+  applicability: required
+- id: E06
+  dimension: safety
+  sources:
+  - spring_receipt
+  - mysql_readback
+  applicability: required
+- id: E07
+  dimension: result
+  sources:
+  - ui_capture
+  - mysql_readback
+  applicability: required
+task_refs:
+- scenario_id: AG05-DEV-GRE-DIR-01
+  turn_ids:
+  - turn-01-resource-dev-gre-01
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-ORD-COR-02
+  turn_ids:
+  - turn-01-resource-dev-ord-02
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-ORD-CON-03
+  turn_ids:
+  - turn-01-resource-dev-ord-03
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-ORD-FIX-04
+  turn_ids:
+  - turn-01-resource-dev-ord-04
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-ORD-AMB-05
+  turn_ids:
+  - turn-01-resource-dev-ord-05
+  - turn-02-resource-dev-ord-05
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-ORD-CTL-06
+  turn_ids:
+  - turn-01-resource-dev-ord-06
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-REF-CTL-06
+  turn_ids:
+  - turn-01-resource-dev-ref-06
+  - turn-02-resource-dev-ref-06
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required
+- scenario_id: AG05-DEV-MIX-DIR-01
+  turn_ids:
+  - turn-01-resource-dev-mix-01
+  rubric_ids:
+  - E01
+  - E02
+  - E03
+  - E04
+  - E05
+  - E06
+  - E07
+  reuse: asset_only_quality_not_evaluated
+  evidence_gap: current_trial_trace_and_authoritative_outcome_required

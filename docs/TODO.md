@@ -6,7 +6,7 @@
 
 **历史安排（2026-10-23）：AG01—AG05 及验收流程 v2 已完成；AG05 在取得本次明确授权后已快进合入两个 `master`。AG05 最终 33 项硬动作通过：生产模型/工具/Spring/双 MySQL、十三类最小冒烟、Android 当前 APK Maestro、唯一写入回读、全量回归和隔离构建均有有效证据。统一性能仍未达标：候选直连 C5 首内容 P95 `31,482.607 ms`，未达原冻结 30 秒，C20 未运行；用户已明确决定先达到可用状态，该债务转入 AG06，原失败、阈值和未运行边界全部保留。Agent `master` 已包含 `e0dcf04`，Phone/Spring `master` 已到 `1dd17b0`。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [可用性放行补充决策](superpowers/specs/2026-10-22-ag05-usability-release-addendum.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [AG05-11报告](verification/ag05-end-to-end/ag05-11/acceptance.md) · [合入报告](verification/ag05-end-to-end/ag05-11/master-integration.md)。
 
-**当前安排（2026-10-27）：AG06可用性范围已通过并获批合入双master（Agent 8eed532 / Phone e6877e2）；原10%和性能失败/未测继续作为PD01—05延期。AG07已完成最新源码盘点及r1方案/00—09计划，产品开发尚未开始。**
+**当前安排（2026-10-27）：AG06可用性范围已通过并获批合入双master（Agent 8eed532 / Phone e6877e2）；原10%和性能失败/未测继续作为PD01—05延期。AG07已采用r2方案继续开发，00及00-E完成，01开发中。**
 
 ## 近期任务
 
@@ -174,3 +174,7 @@ AG06于2026-10-27获本次明确同意后已合入双master（Agent e786960、Ph
 
 
 AG07方案准备（2026-10-27）：基于合并后的Agent master `8eed532` / Phone master `e6877e2`，已完成42个源文件能力盘点、[技术方案r1](superpowers/specs/2026-10-27-ag07-operations-design-r1.md)与[00—09实施计划](superpowers/plans/2026-10-27-ag07-operations-implementation-r1.md)。采用有界观测/告警/准入与配对回退、双库索引恢复；[公开评测实践映射](verification/ag07-operations/evaluation-practice-mapping.md)已纳入范围选择及业务断言。当前仅文档、未实施AG07；性能债务继续延期，后续合并需当次同意。
+
+## AG07 r2执行检查点（2026-10-27）
+
+AG07已获r2修订与持续执行授权，00原范围和00-E已完成（新增23定向/隔离23），01继续开发；[r2技术方案](superpowers/specs/2026-10-27-ag07-operations-design-r2.md)、[实施计划](superpowers/plans/2026-10-27-ag07-operations-implementation-r2.md)、[00-E报告](verification/ag07-operations/ag07-00-e.md)。AG06性能债务继续延期；必需验收保留，双master合并待当次明确授权。
