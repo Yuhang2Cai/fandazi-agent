@@ -164,3 +164,6 @@ AG06可用性收尾（2026-10-26）：B01与B02正确性修复均已实际复验
 
 
 AG06-M70最终可用性收尾（2026-10-26）：可用性范围通过、性能债务经本次授权延期。历史103身份已核清（77限定复用、15旧夹具未运行不计通过、11必要边界实际补验通过）；B01/B02修复及实际组合/UI、隔离构建闭合。代码Agent250eed3/Phonee6877e2已精确提交，原10%与性能历史失败/未测保持；master合并等待当次授权。见[收尾报告](verification/ag06-latency-resources/usability-close/acceptance.md)。
+
+
+AG06于2026-10-27获本次明确同意后已合入双master（Agent e786960、Phone e6877e2），树与验收候选一致；性能债务仍延期、非性能证据范围不变。进入AG07方案/任务拆解准备，尚未实施AG07。[合入核查](verification/ag06-latency-resources/2026-10-27-master-integration.md)。

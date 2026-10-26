@@ -18,7 +18,7 @@
     "build": "Agent490编译与268隔离；Phone package0及550可执行条目等价；Android相同子树/资产与包复用",
     "performance": "未经判通过；原10%和历史失败/未测保留，按用户独立决策延期"
   },
-  "merge_authorized": false,
+  "merge_authorized": true,
   "commits": [
     {
       "repository": "C:\\Users\\caid0\\.codex\\worktrees\\ag06-latency-resources\\-Demo-master",
@@ -35,5 +35,8 @@
   ],
   "source_identity_check": "两仓代码提交树与实际隔离测试/构建树完全相同；随后仅提交文档",
   "resource_evidence": "historical-boundaries-final.json / diagnostic-resource-ledger.json / ui-apk-cleanup.json",
-  "operating_limit": "受控已验业务范围，不宣称C5/C20容量、延迟SLO或生产放量；未知写先核原键，不盲重提。AG07优先基础运维。"
+  "operating_limit": "受控已验业务范围，不宣称C5/C20容量、延迟SLO或生产放量；未知写先核原键，不盲重提。AG07优先基础运维。",
+  "merge_completed": true,
+  "merge_date": "2026-10-27",
+  "merge_report": "../2026-10-27-master-integration.md"
 }

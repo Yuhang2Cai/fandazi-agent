@@ -606,3 +606,8 @@ E8KE-00方案和02离线守卫完成：新guest_environment.py及3定向测试�
 ### AG06-M70可用性收尾
 
 按2026-10-25独立补充决策，可用性范围已通过；B01/B02及必要控制补验闭合，代码精确提交Agent250eed3/Phonee6877e2。原40/49、10%门槛、失败和未测性能保持延期，不能据此改原步骤为全部通过。详见2026-10-25-ag06-usability-close-r1.md与usability-close/acceptance.md；合并仍待当次授权。
+
+
+## 2026-10-27 当次授权合入完成
+
+双master已快进至Agent e786960 / Phone e6877e2，合并树与已验收分支一致；无新增性能/付费矩阵。原失败、未测和PD01—05保持延期。详情见项目共享docs/verification/ag06-latency-resources/2026-10-27-master-integration.md。本次合并授权已执行，后续新功能合入仍需另问。
