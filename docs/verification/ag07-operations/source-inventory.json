@@ -1,0 +1,303 @@
+{
+  "date": "2026-10-27",
+  "mode": "read_only_source_inventory",
+  "model_calls": 0,
+  "database_queries": 0,
+  "performance_runs": 0,
+  "files": [
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/telemetry.py",
+      "git_blob": "d5b188f4528c1ccbc411360b37cf876125802519",
+      "sha256_git_content": "c36f542ebeea0aaf8832dec06a4a800f0220bde9c17ff833252dc6c77e2350c1"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/runtime_resources.py",
+      "git_blob": "772d0e836c81f48f6d363e70f96417470ff98de4",
+      "sha256_git_content": "629e69a8e45bdc48abe3df83251cc093fcb26c89a2797c85cd14ad7ba0c619c7"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/streaming.py",
+      "git_blob": "1f90abb4a07e5ab570c65207e470498f565a2f1c",
+      "sha256_git_content": "080cdb7d24039937d414f613702019aecc21298116d38964d9944a898ba8bfbf"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/app.py",
+      "git_blob": "24746512a7128f0b7890d38ee7269964c1f346c0",
+      "sha256_git_content": "e1d3ceeed0dd02824251e76508be31164a4057600b186a3a37cce156ca324fda"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/spring_client.py",
+      "git_blob": "e8461e7e0ed11d546b1b958883ff07e4412ce8a3",
+      "sha256_git_content": "419d4b6df18606a71070f0cd53eca3f44d7ce3deb69e2748e71629df2ba0be54"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/providers.py",
+      "git_blob": "3da3f9902a09fdf254a8bc542e3428a12c766e23",
+      "sha256_git_content": "f64da86a7cc279af3c66e8fad6cdcd25c93861f8d4dfce8c1f2c93dccf680152"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/task_inputs.py",
+      "git_blob": "b88905740014ab9add0ce31d118c5c432b8d74de",
+      "sha256_git_content": "b845d05fa7100a6147a7616e3ff2e05bcc7a784e051757c5e97372d188b429a3"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/task_controls.py",
+      "git_blob": "39b833da521397e1e54838b36a41c3b5ae05d908",
+      "sha256_git_content": "40f70bec9704d266e2bf1cc01ef8f19ebaac0e609cfd554bfda9eb49b2ef9a07"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/engine.py",
+      "git_blob": "313c9e54d1146a72bbce2ae367493e7bbd8ab092",
+      "sha256_git_content": "8fef1994b7d030afb389e1269c45c057890523e6551a6d427e5cccfa519383ae"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "service/goal_runtime.py",
+      "git_blob": "25816895d5227e47d39bf189286037eb0a2261aa",
+      "sha256_git_content": "151fabc0611e4bafcd309508f9162568487735361ba54565c33f55cd2a1d5b7e"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "conversation/task_store.py",
+      "git_blob": "af516d0ba750834746ee5aab832ab8286476c02a",
+      "sha256_git_content": "e0c2b9845e7046a02a28952b444a0d6100d8289b7b87fb458ad54954dc63c922"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "intent/decision_model_adapter.py",
+      "git_blob": "ebf4bda7d12b11156c47e5a83ce1dd0c0a406293",
+      "sha256_git_content": "c297eff31686ec1d78d8efb609cda1fedfcaac0b99af9ed58bae966b80efcb4e"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "intent/models.py",
+      "git_blob": "fa2af87ee7446682011af76fa1e7665c8c478ae4",
+      "sha256_git_content": "8c19266edb9289e4492df5941f841727983404248eaf6416e5d26b88967000a7"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/runtime_resources.yaml",
+      "git_blob": "588426381c1ae88177deaba76025da84cca871ff",
+      "sha256_git_content": "5cc3042f2016656395368fad4cd164d6a64d3a4a0d0c121f16897a5cf96103b5"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/task_lifecycle.yaml",
+      "git_blob": "071aa5a0e93c0c3fc3a84d091e8c8e7abe63b5f2",
+      "sha256_git_content": "312ec94ebdef1832bb6cbb1d1626ca99c5f985c430b22c4789348f01d1253dfa"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/conversation_context.yaml",
+      "git_blob": "9bc3e255ac1e6a4e988dd31fba241429ebb065b7",
+      "sha256_git_content": "f5e60a0541be179b4b03058c49b4de88548dc3ff321195c10069c625d229ae7a"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/goal_recovery.yaml",
+      "git_blob": "fd14addc0ffb2788fb8f3d5d804b095e6e4c5933",
+      "sha256_git_content": "7bdb312bd714aca4c73b2107e885d38697155620bf384497d9994835a83adbbc"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/contracts/source.sha256",
+      "git_blob": "3d33be5b4bbcf66c9288b70b59c5449915544d68",
+      "sha256_git_content": "864638a92b5af8bbc4a8a1daa11944e5a5be122f0c0847a6e0e4e2578462a682"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "config/contracts/manifest.yaml",
+      "git_blob": "3afad6bea097bebb2c21b475ba43336254c8a258",
+      "sha256_git_content": "f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "database/schema/008_task_source_evidence.sql",
+      "git_blob": "1a97d68f69e12ebed364222d912f51df5f1d5f45",
+      "sha256_git_content": "2aebdf0a3940f037dbb83ce542bc486623bd04a70b2691d1746e99728d3f6243"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "docs/verification/acceptance-workflow.md",
+      "git_blob": "589a783dbe3e8de82de53ec714d3d18c2b0ddb43",
+      "sha256_git_content": "ec2522e3b01d35559a2e81ea496c95d36ee643c319ed9f1b4284f871f403f123"
+    },
+    {
+      "repository": "Agent",
+      "master": "8eed53203441a4c72a0ff624a094bad8d871a529",
+      "path": "docs/verification/ag06-latency-resources/usability-close/performance-debt.md",
+      "git_blob": "da6711f302676b3bbec11b9edd1f64fc62313e38",
+      "sha256_git_content": "52c28e3b279102305d7d921f35e731835dac7ec2b8333544bcbbed43e49403a0"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentStageMetrics.java",
+      "git_blob": "5220a52e5077fbf1edbbc1da4bbef2d3acc580ea",
+      "sha256_git_content": "af2a042fc5800f48c62c78556c9d79fdef904b41947b7bc1b26b776b2dca2e2c"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskGatewayService.java",
+      "git_blob": "be4fc03103593f5cfdba71767251d7e9fd6c02c1",
+      "sha256_git_content": "8ae1061789974375fcb574d29791e89f9acbc10c7c2e9637ed350c3b9ab1e3f1"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentGatewayController.java",
+      "git_blob": "a1b85afd1d2d81f633bc9993349666421d418fe7",
+      "sha256_git_content": "4637563eb97eb90cb6a91550ca4b57f605ae15651236e4e07dfcc43969c28756"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskInputController.java",
+      "git_blob": "e6617a7fd87629cf64f8dbea5a54fe2631eecf70",
+      "sha256_git_content": "a39591215bab49294d675770d8d6b47caf22df992a915bfbaea61a1e7c741585"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskAdmissionController.java",
+      "git_blob": "035cb9289afb1b08b323a967ca0c7f7b34627895",
+      "sha256_git_content": "9ccde715ffdd67390b6cdcc4c6cd37f738ea946c921c9060592999c0756cbc09"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventOutbox.java",
+      "git_blob": "18834ea4f60edf640e7b367a274befe866160611",
+      "sha256_git_content": "18d255d6f5639f7fddf6397a6bc64809080690df757e5244f883889f25bb11fb"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskEventDispatcher.java",
+      "git_blob": "0c8fe83c5fdf99b499546e5b57104aaf1e2cb977",
+      "sha256_git_content": "98893b0a42f217ee802b2c010980e771c37fa667d0eb1c532c92e607617e1581"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentToolExecution.java",
+      "git_blob": "030afe94411be0cddade240519a075e4e0264f42",
+      "sha256_git_content": "55a5137f7e47f32a679c1d260ab58fe9c95f94b31cf0b3924ad34661d576b4a4"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentToolReceiptController.java",
+      "git_blob": "99bc04bf0a477d16c534726718988043c853f955",
+      "sha256_git_content": "a5b0e51d45b6fd46fc758f9614b7f065035284c4de02bbbc96c6807b0711a07d"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentTaskTurnService.java",
+      "git_blob": "f3bade5223891a8fb8255ac74ee5463d0cd391a1",
+      "sha256_git_content": "4d1a80c19fe7299a545ba5e259a8d93023e633b3f0b3ab5b9c2d434edcdd114e"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/ConfirmationGrantService.java",
+      "git_blob": "44778b0ba94b6115c28c0bbcd0b3c14625265efd",
+      "sha256_git_content": "3a27d702aa262e7cc238a16199674ac44d18c4456075476ae0bdeffde3514cea"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/feature/agent/AgentSessionService.java",
+      "git_blob": "859f8e27a05f2e2240a68aceb2679e05b1260e1c",
+      "sha256_git_content": "ddd89de7c40cc9a5c0cf5f024b84c5b45b68c7b205a7f2e900fdf7b83f0a8718"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/java/com/fandazi/core/security/SecurityConfiguration.java",
+      "git_blob": "412383fbdc927559f9c5c01d33070a996f1ef7a3",
+      "sha256_git_content": "8ba3b8fb97b4d2eae6a8fc9176482aeac5aa4a76f9d7cfa006eb773fcdbab995"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/resources/application.yml",
+      "git_blob": "d3045ba378d0587f90b812a93475b5d2121b3281",
+      "sha256_git_content": "7dc625934dc54aad74452cc3a73e0ad65e82f1e824e969bed83a441bf7949984"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/src/main/resources/db/migration/V2026101801__expand_agent_tool_execution_result.sql",
+      "git_blob": "f54b0c5332a8366575338d368c33bbf8e16d1f60",
+      "sha256_git_content": "43b9c635d9392a01d5e955eef62500ae46ee239e76da38fbbfba3fe1eef6195c"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/pom.xml",
+      "git_blob": "58bbd93c4b26438d72c90c17782a98a9937b478c",
+      "sha256_git_content": "01deaad68b2aabd453bf8007826eaec81fbfb0085f9911ba6357ba30903a6b09"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "docker-compose.integration.yml",
+      "git_blob": "26149e690c713392afd64363a536ae80f60209a5",
+      "sha256_git_content": "b3093af2a5a9d554e92d7cf64d878753f9aca7367fe6690438a81f36131d7596"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "backend/Dockerfile",
+      "git_blob": "62f1b50acdc44680e700cf7acaefca320480a7e7",
+      "sha256_git_content": "4f9414af816229735720ed0d091cf53c2989edbcd3eccca5a76c8c9010ba65ce"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "scripts/verify_retirement_backup.py",
+      "git_blob": "19585513fdd81774de12daa2c49d018ee52accf6",
+      "sha256_git_content": "b17b4604d5d85eb428c71d0950db8dd2c263e932375dfce7a052bbbf809e8cf5"
+    },
+    {
+      "repository": "Phone",
+      "master": "e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34",
+      "path": "docs/integration-deployment.md",
+      "git_blob": "b778004e5d7263625ed8886b871d505d7b924853",
+      "sha256_git_content": "11c9e082783a415de2c23fbc078ac098455b28dc89f794d51520cb20a3311823"
+    }
+  ]
+}

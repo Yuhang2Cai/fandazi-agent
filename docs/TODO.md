@@ -1,10 +1,12 @@
 # 饭搭子项目待完善任务清单
 
-更新日期：2026-10-23。共享范围：Agent、Spring 后端、Android 及项目验收。此文件是项目待办入口，各会话接续工作时先核对本清单及对应规格、实际代码和最新验收报告。
+更新日期：2026-10-27（本次更新AG06/AG07）。共享范围：Agent、Spring 后端、Android 及项目验收。此文件是项目待办入口，各会话接续工作时先核对本清单及对应规格、实际代码和最新验收报告。
 
 当前已有意图路由、业务工具、DAG 执行、运行状态持久化、补槽与确认、聊天 SSE、登录鉴权和部分长期偏好能力。以下任务用于补齐能力和交付证据，不表示这些基础需要重建。优先级是建议顺序，列入清单不等于已授权实施或已确认上线范围。
 
-**当前安排（2026-10-23）：AG01—AG05 及验收流程 v2 已完成；AG05 在取得本次明确授权后已快进合入两个 `master`。AG05 最终 33 项硬动作通过：生产模型/工具/Spring/双 MySQL、十三类最小冒烟、Android 当前 APK Maestro、唯一写入回读、全量回归和隔离构建均有有效证据。统一性能仍未达标：候选直连 C5 首内容 P95 `31,482.607 ms`，未达原冻结 30 秒，C20 未运行；用户已明确决定先达到可用状态，该债务转入 AG06，原失败、阈值和未运行边界全部保留。Agent `master` 已包含 `e0dcf04`，Phone/Spring `master` 已到 `1dd17b0`。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [可用性放行补充决策](superpowers/specs/2026-10-22-ag05-usability-release-addendum.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [AG05-11报告](verification/ag05-end-to-end/ag05-11/acceptance.md) · [合入报告](verification/ag05-end-to-end/ag05-11/master-integration.md)。
+**历史安排（2026-10-23）：AG01—AG05 及验收流程 v2 已完成；AG05 在取得本次明确授权后已快进合入两个 `master`。AG05 最终 33 项硬动作通过：生产模型/工具/Spring/双 MySQL、十三类最小冒烟、Android 当前 APK Maestro、唯一写入回读、全量回归和隔离构建均有有效证据。统一性能仍未达标：候选直连 C5 首内容 P95 `31,482.607 ms`，未达原冻结 30 秒，C20 未运行；用户已明确决定先达到可用状态，该债务转入 AG06，原失败、阈值和未运行边界全部保留。Agent `master` 已包含 `e0dcf04`，Phone/Spring `master` 已到 `1dd17b0`。** [AG05方案](superpowers/specs/2026-10-18-ag05-end-to-end-evaluation-design.md) · [可用性放行补充决策](superpowers/specs/2026-10-22-ag05-usability-release-addendum.md) · [AG05任务拆解](superpowers/plans/2026-10-18-ag05-end-to-end-implementation.md) · [AG05-11报告](verification/ag05-end-to-end/ag05-11/acceptance.md) · [合入报告](verification/ag05-end-to-end/ag05-11/master-integration.md)。
+
+**当前安排（2026-10-27）：AG06可用性范围已通过并获批合入双master（Agent 8eed532 / Phone e6877e2）；原10%和性能失败/未测继续作为PD01—05延期。AG07已完成最新源码盘点及r1方案/00—09计划，产品开发尚未开始。**
 
 ## 近期任务
 
@@ -66,7 +68,9 @@
 
 ### AG 06 Agent 延迟和资源占用优化
 
-- **2026-10-25最新交付决策**：性能失败/未测经用户授权延期，原规格/10%/历史证据保留；停止深层诊断。转入[可用性收尾r1](superpowers/plans/2026-10-25-ag06-usability-close-r1.md)。AG06-B01首次创建死锁为硬阻塞，现已完成最小修复和33项定向（含6项真实MySQL）通过，最终组合/UI/隔离闭合尚未完成，不能宣告可用性通过。合入master须另获当次同意。
+- **当前状态（2026-10-27）**：B01/B02正确性修复、必要真实组合/UI、适用回归和隔离构建已闭合；本次授权合入已完成。见[合入报告](verification/ag06-latency-resources/2026-10-27-master-integration.md)。以下保留较早检查点及原性能标准作为历史，不代表当前仍需重跑诊断或等待AG06合并授权。
+
+- **2026-10-25历史交付决策**：性能失败/未测经用户授权延期，原规格/10%/历史证据保留；停止深层诊断。转入[可用性收尾r1](superpowers/plans/2026-10-25-ag06-usability-close-r1.md)。AG06-B01首次创建死锁为硬阻塞，现已完成最小修复和33项定向（含6项真实MySQL）通过，最终组合/UI/隔离闭合尚未完成，不能宣告可用性通过。合入master须另获当次同意。
 
 
 - 实施检查点：40/49；E8HC固定440保存回读、模型0，窗口未检测他人容器启动，候选逐波COMMIT差−2.6257/+0.2969ms，未形成稳定版本惩罚；宿主末块覆盖65.9077%未通过，采集尾段修复2项测试及被动验证通过但不回填。持久化/观测已恢复，无产品补丁，原10%与失败保持；本夜1320预算耗尽，后续只做零业务分析/准备，不自动整轮或付费，合master另问。见[宿主窗口报告](verification/ag06-latency-resources/ag06-08/snapshot-host-common-window-r1.md)。 后续[静态准备](verification/ag06-latency-resources/ag06-08/night-readiness-r1.md)已核20份冻结及23动作依赖，最终验收未提前执行。
@@ -83,7 +87,7 @@
 ### AG 07 生产可观测性与运维闭环
 
 - [ ] 补齐与目标部署规模匹配的监控和运行验证。
-- 优先级与状态：P1，已有日志、审计、健康检查和部署基础；完整运行闭环待核实与补齐。
+- 优先级与状态：P1，2026-10-27已核最新双master的42个源文件，完成[技术方案r1](superpowers/specs/2026-10-27-ag07-operations-design-r1.md)和[00—09任务拆解](superpowers/plans/2026-10-27-ag07-operations-implementation-r1.md)，尚未执行产品开发与演练。复用既有观测/资源池/工具账本，增量补闭环。
 - 待完善：贯穿请求与工具调用的追踪、模型和工具错误率、耗时及成本指标、告警、限流与容量边界、发布回滚及备份恢复。结合实际部署确定范围。
 - 完成标准：在目标环境进行过载、依赖故障、进程重启、回滚和数据恢复演练；能定位故障并恢复服务，审计故障不阻塞意图路由，日志不泄漏密钥和用户隐私。
 
@@ -167,3 +171,6 @@ AG06-M70最终可用性收尾（2026-10-26）：可用性范围通过、性能�
 
 
 AG06于2026-10-27获本次明确同意后已合入双master（Agent e786960、Phone e6877e2），树与验收候选一致；性能债务仍延期、非性能证据范围不变。进入AG07方案/任务拆解准备，尚未实施AG07。[合入核查](verification/ag06-latency-resources/2026-10-27-master-integration.md)。
+
+
+AG07方案准备（2026-10-27）：基于合并后的Agent master `8eed532` / Phone master `e6877e2`，已完成42个源文件能力盘点、[技术方案r1](superpowers/specs/2026-10-27-ag07-operations-design-r1.md)与[00—09实施计划](superpowers/plans/2026-10-27-ag07-operations-implementation-r1.md)。采用有界观测/告警/准入与配对回退、双库索引恢复；[公开评测实践映射](verification/ag07-operations/evaluation-practice-mapping.md)已纳入范围选择及业务断言。当前仅文档、未实施AG07；性能债务继续延期，后续合并需当次同意。
