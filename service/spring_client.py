@@ -2,7 +2,7 @@
 
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
-from service.telemetry import recorder
+from service.telemetry import recorder, emit_tool_observation
 import time
 
 import httpx
@@ -39,6 +39,30 @@ class SpringToolClient:
 
     async def invoke(self, name, payload, request, task_id, action_version=1):
         """校验输入后调用 Spring；成功必须有合法业务结果，HTTP 200 不等于成功。"""
+        # 完整跨度覆盖HTTP、信封解析、业务Schema和目标围栏，不再把解析失败记成成功。
+        with recorder.span('tool.http',request.trace_id) as span:
+            status,error_code='error',None
+            try:
+                result=await self._invoke_verified(name,payload,request,task_id,action_version,span)
+                # Agent只知道收到合法工具响应；唯一提交由Spring事务后的权威出口记录并回查。
+                status='ok'
+                return result
+            except ToolFailure as error:
+                status='unknown' if error.uncertain else 'denied' if error.code in {
+                    'FORBIDDEN','UNAUTHORIZED','VALIDATION_ERROR','CONFLICT','EXPIRED','NOT_FOUND'} else 'error'
+                error_code=error.code
+                raise
+            except BaseException:
+                # 写调用取消/未知异常也不能证明未提交；只在已越过发送边界时记录unknown。
+                if name in {'create_group_buy_order','pay_mock_order','request_refund','submit_complaint'}:
+                    status='unknown'
+                raise
+            finally:
+                if span.counters.get('tool_calls'):
+                    emit_tool_observation(status,name,request,task_id,action_version,error_code)
+
+    async def _invoke_verified(self, name, payload, request, task_id, action_version, span):
+        """原工具协议与异常路径保持；只在通过输入校验后记录一次发送尝试。"""
         self.contracts.tool_input(name, payload)
         body = dict(schemaVersion="1.1", userId=request.user_id, sessionId=request.session_id,
                     traceId=request.trace_id, runId=request.run_id, taskId=task_id,
@@ -55,10 +79,10 @@ class SpringToolClient:
         writing = name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}
         try:
             path='/internal/v2/tools/' if task_protocol else '/internal/v1/tools/'
-            with recorder.span("tool.http",request.trace_id) as span:
-                span.count("tool_calls")
-                # 借用池也显式保留原20秒超时；复用连接不改变每次实际调用与写入未知分类。
-                response = await self._http().post(path+name, json=body, headers={"Authorization": "Bearer " + token},timeout=20)
+            span.count("tool_calls")
+            emit_tool_observation('attempted',name,request,task_id,action_version)
+            # 借用池也显式保留原20秒超时；复用连接不改变每次实际调用与写入未知分类。
+            response = await self._http().post(path+name, json=body, headers={"Authorization": "Bearer " + token},timeout=20)
         except httpx.RequestError as error:
             # 写响应丢失时不能知道提交结果，禁止自动重复；不公开可能包含地址的底层错误正文。
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端工具连接中断，请先查看业务记录确认结果", not writing, writing) from error

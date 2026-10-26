@@ -130,6 +130,7 @@ def _build_heavy_http_client(task_model_limits: bool = False) -> Any:
     默认直连，只有部署显式配置的模型代理生效。连接异常仍直接上抛，不重试请求。
     """
     import httpx
+    from service.telemetry import model_request_hook
 
     # 新任务保持已有25秒网络上限；历史入口保留 OpenAI 客户端默认的600秒等待。
     timeout = 25 if task_model_limits else 600
@@ -141,6 +142,8 @@ def _build_heavy_http_client(task_model_limits: bool = False) -> Any:
         # 多轮会话间隔常超过 httpx 默认5秒；保留连接可减少重复握手，同时失效连接
         # 仍由连接池正常淘汰，不在失败后重放当前用户请求。
         limits=httpx.Limits(keepalive_expiry=120),
+        # 只统计客户端实际经过的发送，不能将wrapper调用数当作隐藏重试数量。
+        event_hooks={'request':[model_request_hook]},
     )
 
 

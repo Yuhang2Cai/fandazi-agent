@@ -78,10 +78,10 @@ assert original_exception is captured_exception  # 观测失败不替换业务�
 
 接口：`aggregate(records, window_start, window_end) -> dict`返回计数、桶、覆盖率/缺口；`estimate_cost(usage, model_id, at, price_book) -> dict`返回Decimal金额或unknown及原因。跨服务request→run桥接只用受信身份；指标不读取完整数据库result_json。
 
-- [ ] 02.1 核请求/工具/费用各自分母、输入集合完整性及跨轮事实不串用；不可评单列，不按费用0或成功处理。建O03 usage三态（可知、未知、非法）、Decimal精算、缓存口径、重复eventId、重放receipt和模型异常计数断言；数据全部合成，价格明确标synthetic。
-- [ ] 02.2 在SDK响应尚未被领域转换前提取usage；维持原ModelDecision/路由顺序/提示词/失败兜底。区分逻辑调用和真实可观察HTTP发送；不能观察时明确unknown。
-- [ ] 02.3 工具span覆盖完整HTTP/业务解析结果，attempt/committed/denied/unknown互不混淆；只有Spring权威receipt可判写提交。汇总器增量读取、轮换和重启不重计，不输出高基数原ID标签。
-- [ ] 02.4 运行本任务定向及已有意图/工具契约/异常消费者；一组专属双服务+真实MySQL原生工具回执验证，固定1成功写+1同键回读+1拒绝+1模拟丢响应核原键，模型0。所有业务对象合成；新写最多1，不为观察重复下单。
+- [x] 02.1 核请求/工具/费用各自分母、输入集合完整性及跨轮事实不串用；不可评单列，不按费用0或成功处理。建O03 usage三态（可知、未知、非法）、Decimal精算、缓存口径、重复eventId、重放receipt和模型异常计数断言；数据全部合成，价格明确标synthetic。
+- [x] 02.2 在SDK响应尚未被领域转换前提取usage；维持原ModelDecision/路由顺序/提示词/失败兜底。区分逻辑调用和真实可观察HTTP发送；不能观察时明确unknown。
+- [x] 02.3 工具span覆盖完整HTTP/业务解析结果，attempt/committed/denied/unknown互不混淆；只有Spring权威receipt可判写提交。汇总器增量读取、轮换和重启不重计，不输出高基数原ID标签。
+- [x] 02.4 运行本任务定向及已有意图/工具契约/异常消费者；一组专属双服务+真实MySQL原生工具回执验证，固定1成功写+1同键回读+1拒绝+1模拟丢响应核原键，模型0。所有业务对象合成；新写最多1，不为观察重复下单。
 
 示例判定：`assert estimate_cost(None, "known", at, prices)["status"] == "unknown"`；输入1000/output500、合成每百万2/4元应得0.004元；同eventId读两次计数1。命令 `python -m pytest tests/test_ag07_aggregation.py tests/test_ag07_usage.py tests/test_spring_tool_client.py tests/test_decision_model_adapter.py -q`；Phone定向Correlation组。证据四类回执/计数/跨服务键及业务表唯一行；不知道账单金额必须明确。
 
@@ -207,10 +207,10 @@ assert summary["model_calls"] == 0  # 入口仅读文件，无业务或模型执
 
 新增 tests/ag07_operations/evaluation_evidence.py、evaluation_report.py（评分核心）、evaluation_cli.py 和 tests/test_ag07_evaluation_evidence.py、tests/test_ag07_evaluation_scoring.py。复用 tests/ag05_evaluation/scoring.py:score_run 与 adapters.py:adapt_capture，不改原金标及评分阈值。
 
-- [ ] 02-E.1 建立typed envelope字典契约，load_verified_bundle(root, manifest, trusted_index)->dict仅从指定本地根读取；可信索引由验收控制端冻结，含path/sha/source/task/trial/turn/business_scope。输入自己的source或hash不能自证。逐文件预算先扣再读，拒绝链接/重解析点、超限和身份混用；证据错误抛固定ValueError码。
-- [ ] 02-E.2 to_ag05_observations(verified)->dict只复制真实观察；缺必需事实返回not_judgeable，不能以expected补齐。evaluate_tasks(tasks,verified)->dict调用score_run，同时保留独立goal/handling/safety判定。映射字段和来源逐条记录，不能用仅结构validate_evaluation_evidence返回值当质量结论。
-- [ ] 02-E.3 离线注入漏检查、篡改真实文件、索引不可信、错轮/对象receipt、假成功无业务行、旧确认可写、缺来源、重复样本、未知/零分母等反例；socket与模型/业务发送入口设拒绝哨兵。运行 python -m pytest tests/test_ag07_evaluation_evidence.py tests/test_ag07_evaluation_scoring.py -q 及实际依赖AG05评分/适配测试；反例必须触发相应原因码。
-- [ ] 02-E.4 在原02.4一次真实工具组合内产出源索引与证据包；先验完整性再离线评分，核同键唯一行。证据不足则记录缺口并修采集器，不能为评分再下单。记录same-run、model0、业务写预算和原结果。
+- [x] 02-E.1 建立typed envelope字典契约，load_verified_bundle(root, manifest, trusted_index)->dict仅从指定本地根读取；可信索引由验收控制端冻结，含path/sha/source/task/trial/turn/business_scope。输入自己的source或hash不能自证。逐文件预算先扣再读，拒绝链接/重解析点、超限和身份混用；证据错误抛固定ValueError码。
+- [x] 02-E.2 to_ag05_observations(verified)->dict只复制真实观察；缺必需事实返回not_judgeable，不能以expected补齐。evaluate_tasks(tasks,verified)->dict调用score_run，同时保留独立goal/handling/safety判定。映射字段和来源逐条记录，不能用仅结构validate_evaluation_evidence返回值当质量结论。
+- [x] 02-E.3 离线注入漏检查、篡改真实文件、索引不可信、错轮/对象receipt、假成功无业务行、旧确认可写、缺来源、重复样本、未知/零分母等反例；socket与模型/业务发送入口设拒绝哨兵。运行 python -m pytest tests/test_ag07_evaluation_evidence.py tests/test_ag07_evaluation_scoring.py -q 及实际依赖AG05评分/适配测试；反例必须触发相应原因码。
+- [x] 02-E.4 在原02.4一次真实工具组合内产出源索引与证据包；先验完整性再离线评分，核同键唯一行。证据不足则记录缺口并修采集器，不能为评分再下单。记录same-run、model0、业务写预算和原结果。
 
 断言示例：
 ```python
@@ -272,3 +272,11 @@ assert synthetic_result["provenance"] == "synthetic_grader_test"
 ## 01完成检查点
 
 [01报告](../../verification/ag07-operations/ag07-01.md)：Agent精确隔离66通过/编译0、Phone精确隔离60通过/package0；新事件类型、空闲保留期及作用域守卫修复均保留首失败。r2/00-E已提交f723f78。现在继续02/02-E，真实模型/UI/故障演练尚未执行，不能将01测试当完整Agent效果通过。
+
+## 02开发检查点
+
+见[02报告](../../verification/ag07-operations/ag07-02.md)：费用/汇总首批25通过，SDK及可观察发送/相关资源组合83通过；均模型0。当前未冻结02、未勾完整步骤，继续工具权威关联、增量消费及02-E守卫，真实组合尚未运行。
+
+## 02完成检查点
+
+见[02报告](../../verification/ag07-operations/ag07-02.md)：单轮真实工具订单增量1、原执行唯一行1、原键回读与跨账号拒绝通过、模型0及资源归还。221/100隔离基础按影响范围复用，8守卫/58评分修复隔离通过；完整Agent质量缺事实明确不可评，08仍必需。下一步03/03-E，不重跑业务或矩阵。

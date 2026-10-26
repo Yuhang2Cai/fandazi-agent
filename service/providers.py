@@ -2,7 +2,7 @@
 
 
 # 阶段观测只记录时长及安全计数，不改变请求、返回、权限或异常传播。
-from service.telemetry import traced_ainvoke
+from service.telemetry import traced_ainvoke, model_request_hook, async_model_request_hook
 import asyncio
 import copy
 import json
@@ -38,7 +38,8 @@ async def task_model_response(request,base_url,api_key,*,client=None):
         response.raise_for_status()
         return response.json()
     proxy=os.getenv('MODEL_HTTP_PROXY') or None
-    async with httpx.AsyncClient(timeout=35,trust_env=False,proxy=proxy) as client:
+    async with httpx.AsyncClient(timeout=35,trust_env=False,proxy=proxy,
+                                 event_hooks={'request':[async_model_request_hook]}) as client:
         response=await client.post(base_url.rstrip('/')+'/chat/completions',
             headers={'Authorization':'Bearer '+api_key},json=request)
         response.raise_for_status()
@@ -69,9 +70,10 @@ class SharedModelTransport:
             "proxy": proxy,
             "limits": httpx.Limits(keepalive_expiry=120),
         }
-        self.http_client = httpx.Client(**common)
+        # 只观测自有传输实际经过的发送；不改重试参数，也不推定其他SDK传输次数。
+        self.http_client = httpx.Client(**common, event_hooks={'request':[model_request_hook]})
         try:
-            self.http_async_client = httpx.AsyncClient(**common)
+            self.http_async_client = httpx.AsyncClient(**common, event_hooks={'request':[async_model_request_hook]})
         except BaseException:
             # 第二个池构造失败时应用owner还未取得本对象，必须在本层释放已创建的同步池。
             try:self.http_client.close()
@@ -152,7 +154,7 @@ class TaskModelTransport:
             import httpx
             # 先构造新代，构造失败不改变旧代归属。换代与引用预约均在首次await之前完成。
             client=httpx.AsyncClient(timeout=35,trust_env=False,proxy=self._proxy,
-                limits=httpx.Limits(keepalive_expiry=120))
+                limits=httpx.Limits(keepalive_expiry=120),event_hooks={'request':[async_model_request_hook]})
             previous=self._current
             if previous is not None:
                 previous.retired=True;self._retired.append(previous)

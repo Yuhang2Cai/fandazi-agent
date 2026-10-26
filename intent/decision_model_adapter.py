@@ -5,6 +5,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 from intent.models import INTENT_NAMES, IntentTemplate, ModelDecision
+from service.telemetry import capture_model_usage
 
 class InvalidModelOutput(ValueError):
     """表示模型结果无法安全路由的稳定异常。"""
@@ -54,6 +55,8 @@ class DecisionModelAdapter:
             # 原句由固定视图末条完整承载，不把补全句送回本地规则；问题结构与十三标签不变。
             request=context.render('fast_classify',query,request)
         result = self._client.system_one(**request)
+        # 转换前保留供应商计数；归属外层一次逻辑调用，不改变意图契约或触发额外请求。
+        capture_model_usage(result)
         # SDK 使用属性协议；不存在 nouls 是新分类契约的正常情况。
         try:
             answer = result.choices["intent"]

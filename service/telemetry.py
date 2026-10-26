@@ -33,6 +33,10 @@ _TRACE=ContextVar("ag06_trace_key",default=None)
 _FILE_LOCK=threading.Lock()
 # 应用在请求入口绑定自有sink，协程与to_thread继承作用域；其他应用不能被全局覆盖。
 _OPERATIONS=ContextVar("ag07_operations",default=None)
+# SDK响应在领域适配器内转换时，把计数交给当前逻辑跨度，不新增一次模型调用。
+_MODEL_SPAN=ContextVar("ag07_model_span",default=None)
+# 只保存已校验入口的随机身份摘要，子跨度继承；不修改应用共享runtime字典。
+_LINKS=ContextVar("ag07_operation_links",default=None)
 
 
 @contextmanager
@@ -45,21 +49,49 @@ def operations_scope(runtime):
         _OPERATIONS.reset(token)
 
 
-def _emit_operations(runtime, record):
+def _emit_operations(runtime, record, event_type='stage'):
     """把原AG06安全记录适配到AG07，不改原记录、计数分母或异常传播。"""
     if runtime is None:
         return
     try:
         from operations.events import make_event
         fields=dict(runtime['fields'])
+        fields.update(_LINKS.get() or {})
         fields.update(stage=record['stage'],spanId=record['span_id'],parentSpanId=record['parent_id'],
                       traceKey=record['trace_key'],durationMs=record['duration_ms'],
                       status=record['status'],usage=record['usage'])
-        runtime['sink'].offer(make_event('stage',fields))
+        if record['stage'].startswith('model.'):
+            fields['modelId']=record['stage'].removeprefix('model.')
+        runtime['sink'].offer(make_event(event_type,fields))
     except Exception:
         # 观测元信息失效不能吞原异常；非法事件交由sink计丢弃，不记录异常正文。
         try:runtime['sink'].offer({'eventType':'invalid'})
         except Exception:pass
+
+
+@contextmanager
+def _subject_links(subject):
+    """只从固定请求属性获取内部身份，缺失run不由临时输入ID伪造。"""
+    from operations.events import identity_key
+    fields=dict(_LINKS.get() or {})
+    for source,target in (('requestId','requestKey'),('run_id','runKey')):
+        try:
+            value=getattr(subject,source,None)
+            if value is not None:fields[target]=identity_key(value)
+        except Exception:
+            # 统计属性异常只保留缺口，不吞掉业务函数原本的返回或异常。
+            pass
+    token=_LINKS.set(fields)
+    try:yield
+    finally:_LINKS.reset(token)
+
+
+def _emit_request(runtime,span,status,duration=None):
+    """根入口接收与终态使用同一span关联；不把input解释完成当成业务购买完成。"""
+    # 普通Recorder阶段测量不是请求入口；只有observed绑定了请求作用域才产生请求生命周期。
+    if span.stage not in {'input.total','run.total'} or _LINKS.get() is None:return
+    _emit_operations(runtime,{'stage':span.stage,'span_id':span.span_id,'parent_id':span.parent_id,
+        'trace_key':span.trace_key,'duration_ms':duration,'status':status,'usage':None},'request')
 
 def _number(value):
     """判断计数是否为有限非负数；布尔值不属于有效读数。"""
@@ -88,8 +120,12 @@ class Span:
         if not isinstance(value,dict):
             return
         # 只接收供应商协议中的计数字段，忽略正文与可能扩展的供应商私有字段。
-        accepted={key:value[key] for key in ("prompt_tokens","completion_tokens","total_tokens")
-                  if key in value and type(value[key]) is int and value[key]>=0}
+        names=("prompt_tokens","completion_tokens","total_tokens","cached_tokens")
+        # 任何已出现的计数非法就整体未知，不能删除坏字段后误称usage可完整计价。
+        if any(type(value[key]) is not int or value[key]<0 for key in names if key in value):
+            self.usage=None
+            return
+        accepted={key:value[key] for key in names if key in value}
         self.usage=accepted or None
 
 class Recorder:
@@ -121,6 +157,7 @@ class Recorder:
         token=_PARENT.set(span.span_id)
         trace_token=_TRACE.set(span.trace_key)
         status="ok"
+        _emit_request(runtime,span,'accepted')
         try:
             yield span
         except BaseException as error:
@@ -145,6 +182,7 @@ class Recorder:
                         try:self.sink(record)
                         except Exception:pass
                     _emit_operations(runtime,record)
+                    _emit_request(runtime,span,status,record['duration_ms'])
             except Exception:
                 # 接收器可能是磁盘、测试回调或已关闭管道；都不能改变业务返回和错误。
                 pass
@@ -175,24 +213,29 @@ def observed(stage,*,trace_argument=None):
     def decorate(function):
         """缓存函数签名，保持原签名文档，运行期间仅提取安全关联键。"""
         signature=inspect.signature(function)
+        def subject(args,kwargs):
+            """只返回约定的请求参数，不遍历正文、context或其他调用参数。"""
+            return signature.bind_partial(*args,**kwargs).arguments.get(trace_argument) if trace_argument else None
         def trace(args,kwargs):
             """明确指定追踪参数时读取其协议标识，其他参数和原文一律忽略。"""
             if not trace_argument:
                 return None
-            subject=signature.bind_partial(*args,**kwargs).arguments.get(trace_argument)
-            return getattr(subject,"trace_id",None) or getattr(subject,"requestId",None)
+            value=subject(args,kwargs)
+            return getattr(value,"trace_id",None) or getattr(value,"requestId",None)
         if inspect.iscoroutinefunction(function):
             @functools.wraps(function)
             async def asynchronous(*args,**kwargs):
                 """异步阶段维持原调度、返回和异常传播；观测不增加网络请求。"""
-                with recorder.span(stage,trace(args,kwargs)):
-                    return await function(*args,**kwargs)
+                with _subject_links(subject(args,kwargs)):
+                    with recorder.span(stage,trace(args,kwargs)):
+                        return await function(*args,**kwargs)
             return asynchronous
         @functools.wraps(function)
         def synchronous(*args,**kwargs):
             """同步阶段同样继承ContextVar，线程结束前保持真实跨度占用。"""
-            with recorder.span(stage,trace(args,kwargs)):
-                return function(*args,**kwargs)
+            with _subject_links(subject(args,kwargs)):
+                with recorder.span(stage,trace(args,kwargs)):
+                    return function(*args,**kwargs)
         return synchronous
     return decorate
 
@@ -200,34 +243,119 @@ def _usage(value):
     """仅从已返回模型结果提取数值usage；供应商未提供时保持未知。"""
     try:
         if isinstance(value,dict):
-            return value.get("usage")
-        usage=getattr(value,"usage_metadata",None)
-        if isinstance(usage,dict):
-            return {target:usage[source] for source,target in (
-                ("input_tokens","prompt_tokens"),("output_tokens","completion_tokens"),("total_tokens","total_tokens"))
-                if source in usage}
-        metadata=getattr(value,"response_metadata",None)
-        return metadata.get("token_usage") if isinstance(metadata,dict) else None
+            usage=value.get("usage")
+        else:
+            usage=getattr(value,"usage_metadata",None)
+            if usage is None:usage=getattr(value,"usage",None)
+            if usage is None:
+                metadata=getattr(value,"response_metadata",None)
+                usage=metadata.get("token_usage") if isinstance(metadata,dict) else None
+        if usage is None:return None
+        # TypeSafe使用usage对象input/output属性；LangChain与HTTP响应使用字典。
+        # 仅取固定字段，不调用整个对象序列化，防止把响应正文带入普通事件。
+        get=usage.get if isinstance(usage,dict) else lambda name,default=None:getattr(usage,name,default)
+        result={}
+        for target,aliases in (
+            ('prompt_tokens',('prompt_tokens','input_tokens')),
+            ('completion_tokens',('completion_tokens','output_tokens')),
+            ('total_tokens',('total_tokens',)),('cached_tokens',('cached_tokens',))):
+            for alias in aliases:
+                count=get(alias)
+                if count is not None:
+                    result[target]=count
+                    break
+        # 两种公开缓存协议均表示输入子集；不存在就保留缺口，不推定零缓存。
+        if 'cached_tokens' not in result:
+            for parent,key in (('prompt_tokens_details','cached_tokens'),('input_token_details','cache_read')):
+                details=get(parent)
+                if isinstance(details,dict) and details.get(key) is not None:
+                    result['cached_tokens']=details[key]
+                    break
+        return result or None
     except Exception:
         # SDK统计扩展不属于业务结果；提取故障不能把已成功模型响应变成失败或额外重试。
         return None
+
+
+def capture_model_usage(response):
+    """在领域转换前把响应usage交给当前逻辑跨度；作用域外无效，不改变业务结果。"""
+    span=_MODEL_SPAN.get()
+    if span is None:return
+    # 临时容器只用于校验；不向原跨度再加model_calls，未知响应也不覆盖已采集事实。
+    value=_usage(response)
+    if value is not None:
+        captured=Span(span.stage);captured.model_usage(value);span.usage=captured.usage
+
+
+def model_request_hook(_request):
+    """自有HTTP客户端发送前记录可观察尝试；不读取URL/凭据/正文，不保证服务端收到。
+
+只在已绑定的逻辑模型跨度内工作。SDK内部不可见传输仍是unknown，回调本身不发送或重试。
+"""
+    runtime=_OPERATIONS.get();span=_MODEL_SPAN.get()
+    if runtime is None or span is None:return
+    try:
+        from operations.events import make_event
+        fields=dict(runtime['fields'])
+        fields.update(_LINKS.get() or {})
+        fields.update(status='attempted',stage=span.stage,modelId=span.stage.removeprefix('model.'),
+                      spanId=uuid.uuid4().hex,parentSpanId=span.span_id,traceKey=span.trace_key)
+        runtime['sink'].offer(make_event('model',fields))
+    except Exception:
+        # 接收器故障不能阻断原模型发送，非法观测交由已有丢弃通道计数。
+        try:runtime['sink'].offer({'eventType':'invalid'})
+        except Exception:pass
+
+
+async def async_model_request_hook(request):
+    """HTTPX异步回调适配，仅执行同一安全记录逻辑，无await网络或文件写入。"""
+    model_request_hook(request)
+
+
+def emit_tool_observation(status, name, request, task_id, action_version, error_code=None):
+    """记录已验证工具边界的安全关联；调用者不能据HTTP成功冒称权威提交完成。
+
+只摘要内部run/task/原幂等键，禁止保存用户、grant和payload；观测失败不影响原业务。
+"""
+    runtime=_OPERATIONS.get()
+    if runtime is None:return
+    try:
+        from operations.events import make_event, identity_key, ERRORS
+        fields=dict(runtime['fields'])
+        fields.update(_LINKS.get() or {})
+        fields.update(status=status,toolName=name,traceKey=identity_key(request.trace_id),
+                      runKey=identity_key(request.run_id),taskKey=identity_key(task_id),
+                      executionKeyHash=identity_key(f'{request.run_id}:{task_id}:{action_version}'),
+                      errorCode=error_code if error_code in ERRORS else None,
+                      spanId=uuid.uuid4().hex,parentSpanId=_PARENT.get())
+        runtime['sink'].offer(make_event('tool',fields))
+    except Exception:
+        try:runtime['sink'].offer({'eventType':'invalid'})
+        except Exception:pass
 
 async def traced_ainvoke(stage,operation,*args,**kwargs):
     """围绕一次实际异步模型调用计数，失败原样上抛且绝不额外重试。"""
     with recorder.span(stage) as span:
         span.model_usage(None)
-        result=await operation(*args,**kwargs)
-        # model_usage同时计数；先提取到临时容器，只复制usage，避免同一次调用重复累计。
-        usage=Span(stage);usage.model_usage(_usage(result));span.usage=usage.usage
-        return result
+        token=_MODEL_SPAN.set(span)
+        try:
+            result=await operation(*args,**kwargs)
+            capture_model_usage(result)
+            return result
+        finally:
+            _MODEL_SPAN.reset(token)
 
 def traced_invoke(stage,operation,*args,**kwargs):
     """围绕一次实际同步模型调用计数，输入与结果只交给原业务调用方。"""
     with recorder.span(stage) as span:
         span.model_usage(None)
-        result=operation(*args,**kwargs)
-        usage=Span(stage);usage.model_usage(_usage(result));span.usage=usage.usage
-        return result
+        token=_MODEL_SPAN.set(span)
+        try:
+            result=operation(*args,**kwargs)
+            capture_model_usage(result)
+            return result
+        finally:
+            _MODEL_SPAN.reset(token)
 
 def trace_copy(value):
     """测量一次原有深拷贝，仅记录次数；不额外序列化或保存私有检查点。"""

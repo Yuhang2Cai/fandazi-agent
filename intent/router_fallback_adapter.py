@@ -3,6 +3,7 @@ import json
 from typing import Any
 from intent.decision_model_adapter import InvalidModelOutput, validate_scores
 from intent.models import INTENT_NAMES, IntentTemplate, ModelDecision
+from service.telemetry import capture_model_usage
 
 class InvalidFallbackOutput(ValueError):
     """表示最后一层分类无法安全采用的稳定异常。"""
@@ -28,6 +29,8 @@ class RouterFallbackAdapter:
             request=context.render('heavy_classify',query,{**defaults,'messages':[system_message]})
             messages=request.pop('messages')
             response=self._llm.invoke(messages,**request)
+        # JSON解析或候选校验失败也已经消费这次响应，usage不能随领域转换丢弃。
+        capture_model_usage(response)
         content = getattr(response, "content", response)
         if not isinstance(content, str) or not content.strip() or "```" in content:
             raise InvalidFallbackOutput("模型必须返回纯 JSON 文本")
