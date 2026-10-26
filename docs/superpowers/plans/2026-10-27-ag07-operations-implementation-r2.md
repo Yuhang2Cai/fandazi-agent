@@ -91,10 +91,10 @@ assert original_exception is captured_exception  # 观测失败不替换业务�
 
 接口：`AlertEngine.evaluate(snapshot, now) -> list[dict]`、`ack(alert_id, reason_code) -> dict`；CLI支持规格六类查询/有限watch。规则固定A01—A06；普通重复冷却300秒，采集10秒、无数据30秒，状态open/acknowledged/resolved独立。
 
-- [ ] 03.1 使用确定性时钟测试六类触发、边界前后、告警升级、冷却、ack不等于恢复、进程恢复及monitor_degraded；确认不触发模型/业务工具。
-- [ ] 03.2 实现有界文件读取、局部持久状态和CLI；费用缺价格或预算时输出unknown/未配置；outbox未开启消费时不虚报生产投递故障。
-- [ ] 03.3 真正启动本机watch一次最多6轮，注入合成事件文件→看见告警→CLI确认→恢复信号→resolved，重启读取相同状态；本步骤模型0、数据库0。
-- [ ] 03.4 核输出目录ACL、路径逃逸/超大行/损坏JSON拒绝，结构化stderr不泄漏内容。远端通知默认未启用，不以本机日志证明短信/飞书送达。
+- [x] 03.1 使用确定性时钟测试六类触发、边界前后、告警升级、冷却、ack不等于恢复、进程恢复及monitor_degraded；确认不触发模型/业务工具。
+- [x] 03.2 实现有界文件读取、局部持久状态和CLI；费用缺价格或预算时输出unknown/未配置；outbox未开启消费时不虚报生产投递故障。
+- [x] 03.3 真正启动本机watch一次最多6轮，注入合成事件文件→看见告警→CLI确认→恢复信号→resolved，重启读取相同状态；本步骤模型0、数据库0。
+- [x] 03.4 核输出目录ACL、路径逃逸/超大行/损坏JSON拒绝，结构化stderr不泄漏内容。远端通知默认未启用，不以本机日志证明短信/飞书送达。
 
 命令 `python -m pytest tests/test_ag07_alerts.py tests/test_ag07_cli.py -q`；`python -m operations.cli watch --root <本次私有目录> --max-polls 6`（启动前根目录必须写入freeze）。通过：六规则与生命周期精确、无漏报指定输入、重复读取不刷屏、无数据不健康、真实控制台可见；证据告警状态文件和脱敏命令回执。
 
@@ -227,9 +227,9 @@ assert synthetic_result["provenance"] == "synthetic_grader_test"
 顺序：03.1—03.2 → 03-E.1/2 → 原03.3/4同次CLI检验 → 03-E.3。
 新增 tests/test_ag07_evaluation_report.py；扩展evaluation_report.py:render_report与evaluation_cli，普通operations.cli仅链接脱敏摘要，不直接公开私有证据正文。
 
-- [ ] 03-E.1 固定结果/过程/效率/安全四栏；每一结论关联Task/Trial/规则/来源。显示总样本、可判、未知、未运行、复用；零分母rate=null/no_data；同任务多trial各自保留，不拼接成功分子。不提供混淆安全的综合总分。
-- [ ] 03-E.2 案例台账包含来源、规则、归因及证据、修复范围、回归命令、处置；product/tool/environment/driver/standard/unknown固定枚举。原Good/Bad证据引用经过核对才登记；无原因就unknown，未执行回归标unrun。
-- [ ] 03-E.3 命令 python -m tests.ag07_operations.evaluation_cli score --bundle <冻结私有包> --trusted-index <受信索引> --output <私有结果>；先validate再score，所有路径有界，禁止execute/live。真实本地CLI一次读合成已知正反包，核四栏与case定位且model/business0。复用03原watch不另跑故障。
+- [x] 03-E.1 固定结果/过程/效率/安全四栏；每一结论关联Task/Trial/规则/来源。显示总样本、可判、未知、未运行、复用；零分母rate=null/no_data；同任务多trial各自保留，不拼接成功分子。不提供混淆安全的综合总分。
+- [x] 03-E.2 案例台账包含来源、规则、归因及证据、修复范围、回归命令、处置；product/tool/environment/driver/standard/unknown固定枚举。原Good/Bad证据引用经过核对才登记；无原因就unknown，未执行回归标unrun。
+- [x] 03-E.3 命令 python -m tests.ag07_operations.evaluation_cli score --bundle <冻结私有包> --trusted-index <受信索引> --output <私有结果>；先validate再score，所有路径有界，禁止execute/live。真实本地CLI一次读合成已知正反包，核四栏与case定位且model/business0。复用03原watch不另跑故障。
 
 通过：所有硬安全失败独立可见，正确等待不等于业务完成、未知不计成功、历史不冒当前、新结果可定位到可执行回归入口；评分器自测成功不产生Agent质量“全通过”。
 
@@ -280,3 +280,7 @@ assert synthetic_result["provenance"] == "synthetic_grader_test"
 ## 02完成检查点
 
 见[02报告](../../verification/ag07-operations/ag07-02.md)：单轮真实工具订单增量1、原执行唯一行1、原键回读与跨账号拒绝通过、模型0及资源归还。221/100隔离基础按影响范围复用，8守卫/58评分修复隔离通过；完整Agent质量缺事实明确不可评，08仍必需。下一步03/03-E，不重跑业务或矩阵。
+
+## 03完成检查点
+
+[03报告](../../verification/ag07-operations/ag07-03.md)：六类告警与四栏/案例CLI通过，119/22隔离、ACL修复相关15通过；唯一6轮watch和2个正反包真实CLI退出0，模型/数据库/业务写0。进入04，04—09真实必需项未豁免。

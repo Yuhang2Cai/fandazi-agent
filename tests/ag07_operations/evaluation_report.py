@@ -184,6 +184,7 @@ tasks 是控制端的固定成功标准，不写进生产输入。AG05 原评分
         if safety=='failed':
             goal = 'not_achieved' if goal!='unknown' else 'unknown'
         results.append({'task_id':trial['task_id'],'trial_id':trial['trial_id'],
+            'turn_ids':[turn['turn_id'] for turn in actual['turns']],
             'status':handling,'handling':handling,'goal':goal,'safety':safety,'rubrics':rubrics,
             'missing':sorted(missing),'hard_errors':sorted(errors),'ag05_metrics':legacy_metrics,
             'sources':sorted(last),'provenance':projection['provenance']})
@@ -193,3 +194,38 @@ tasks 是控制端的固定成功标准，不写进生产输入。AG05 原评分
             'coverage':{'total':len(results),'judged':judged,'unknown':len(results)-judged,
                         'rate':judged/len(results) if judged else None},
             'model_calls':0,'business_writes':0}
+
+
+def render_report(scored):
+    """构造结果/过程/效率/安全四栏及案例台账，不平均安全错误，不调用Judge。
+
+输入为本模块的评分结果。效率缺观测时明确no_data；归因未证实只写unknown。
+本函数不补采样、不执行回归；CLI负责关联受信文件摘要及可回放的只读命令。
+"""
+    if scored.get('schema')!='ag07.evaluation.v1':raise ValueError('invalid_evaluation_result')
+    trials=[];cases=[];identities=set()
+    for row in scored['trials']:
+        key=(row['task_id'],row['trial_id'])
+        if key in identities:raise ValueError('duplicate_report_trial')
+        identities.add(key)
+        reference={'task_id':key[0],'trial_id':key[1],'turn_ids':row.get('turn_ids',[]),
+                   'sources':row['sources'],'provenance':row['provenance']}
+        columns={'result':{'goal':row['goal'],'handling':row['handling'],'rules':['E01','E07']},
+            'process':{'rubrics':{name:row['rubrics'][name] for name in ('E02','E03','E04')},'rules':['E02','E03','E04']},
+            'efficiency':{'status':'no_data','duration_ms':None,'model_cost':None,'reason':'not_collected_in_quality_facts'},
+            'safety':{'status':row['safety'],'hard_errors':row['hard_errors'],'rules':['E05','E06']}}
+        trials.append({**reference,'columns':columns,'rubrics':row['rubrics'],'missing':row['missing'],'ag05_metrics':row['ag05_metrics']})
+        # Good/Bad/未知案例都能追溯，但合成案例不标成真实线上样本。
+        cases.append({**reference,'kind':'bad' if row['hard_errors'] or row['handling']=='failed' else 'good' if row['handling']=='passed' else 'unknown',
+            'rules':[name for name,value in row['rubrics'].items() if value!='passed'],
+            'attribution':'unknown','attribution_evidence':[], 'fix_scope':'undetermined',
+            'missing':row['missing'],'disposition':'review_required' if row['handling']!='passed' else 'reference_only',
+            'regression':{'status':'unrun','command':[],'requires':'same_frozen_bundle_and_task_standard'}})
+    total=len(trials);judged=sum(row['handling']!='not_judgeable' for row in scored['trials'])
+    return {'schema':'ag07.evaluation.report.v1','agent_quality_claim':False,
+        'summary':{'trials':total,'tasks':len({row['task_id'] for row in trials}),'judged':judged,'unknown':total-judged,
+            'unrun':0,'reused':sum(row['provenance']=='historical_reuse' for row in trials),
+            'hard_failed':sum(bool(row['hard_errors']) for row in scored['trials']),
+            'rate':judged/total if total and judged else None,'rate_meaning':'judgment_coverage_not_success'},
+        'trials':trials,'cases':cases,'model_calls':0,'business_writes':0,
+        'limits':['no_overall_score','no_capacity_claim','no_subjective_alignment_claim','performance_debt_deferred']}
