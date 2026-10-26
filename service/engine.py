@@ -199,20 +199,33 @@ class RunEngine:
             if result.reason!='stale_version' and not collision:break
         return None,result.reason
 
+    async def preflight(self, request):
+        """准入前只读核验：所有者及协议优先，2.2权威来源回读绝不认领turn。"""
+        state = await asyncio.to_thread(self.store.load, request.run_id)
+        RunEngine._verify_state_owner(state, request)
+        if request.schema_version in {'2.2','2.3'}:
+            if self.task_runtime is None:raise HTTPException(503,'任务生命周期执行链路尚未装配')
+            await self.task_runtime.preflight(request)
+        return state
+
+    @staticmethod
+    def _verify_state_owner(state, request):
+        """复用同一归属/协议断言；只判断已读状态，不打开事务或改变输入。"""
+        if state and (state['userId'] != request.user_id or state['sessionId'] != request.session_id):
+            raise HTTPException(403, '任务不属于当前会话')
+        if state and state.get('intentSchemaVersion') != '2.0':
+            raise HTTPException(409, '任务版本不兼容，请在原版本继续或新建会话')
+        if state and state.get('contextProtocolVersion', '2.0') != request.schema_version:
+            raise HTTPException(409, '上下文协议不兼容，请先在原版本结束当前任务')
+
     async def authorize(self, request):
         """复核归属及协议后返回同一检查点；拒绝跨用户/会话或版本冲突，避免检查后另读未鉴权状态。"""
         if request.schema_version in {'2.2','2.3'} and (self.task_runtime is None or not self.task_runtime.active()):
             if self.task_runtime is None:raise HTTPException(503,'任务生命周期执行链路尚未装配')
             await self.task_runtime.admit(request)
         state = await asyncio.to_thread(self.store.load, request.run_id)
-        if state and (state["userId"] != request.user_id or state["sessionId"] != request.session_id):
-            raise HTTPException(403, "任务不属于当前会话")
-        # 旧检查点的复合布尔和主意图不能等同新版目标清单；跨版恢复须显式迁移，本实验直接拒绝。
-        if state and state.get("intentSchemaVersion") != "2.0":
-            raise HTTPException(409, "任务版本不兼容，请在原版本继续或新建会话")
-        # B2 历史检查点缺此字段时明确按 2.0 处理，活动任务不能因部署配置改变而升级。
-        if state and state.get("contextProtocolVersion", "2.0") != request.schema_version:
-            raise HTTPException(409, "上下文协议不兼容，请先在原版本结束当前任务")
+        # 认领后的当前读仍重新核验，入口预读不能取代事务内/执行时的最新状态边界。
+        RunEngine._verify_state_owner(state, request)
         return state
 
     @observed("run.total",trace_argument="request")

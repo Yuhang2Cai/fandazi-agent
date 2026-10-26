@@ -13,7 +13,7 @@ import os
 import hashlib
 from typing import Literal
 from pydantic import BaseModel,ConfigDict,Field,model_validator
-from fastapi import APIRouter,Header,HTTPException
+from fastapi import APIRouter,Header,HTTPException,Request
 from conversation.models import ConversationScope,ConversationEvent,ContextSnapshot,canonical
 from conversation.tasks import TaskConflict,digest,task_contracts
 from conversation.task_interpreter import Ownership,TaskInterpreter
@@ -194,6 +194,22 @@ class TaskInputCoordinator:
         """engine复用原13类分类及解释；store为同MySQL任务仓储，semantic有明确入口预算。"""
         self.engine=engine;self.store=store;self.interpreter=TaskInterpreter(semantic)
 
+    def preflight(self,payload):
+        """只读核受信目录/按钮，再区分纯控制；附加业务文字绝不能借控制槽调用模型。"""
+        directory=payload.directory
+        task_contracts().task_payload('taskDirectory',directory)
+        rows=[row for row in [directory['currentTask'],*directory['pausedTasks']] if row]
+        index={row['conversationTaskId']:row for row in rows}
+        if len(index)!=len(rows) or (directory['currentTask'] and directory['currentTask']['lifecycle']!='active') or any(row['lifecycle']!='paused' for row in directory['pausedTasks']):
+            raise ValueError('任务目录状态不一致')
+        button=payload.button
+        if button is None:return False
+        target=index.get(button.taskId);permission='resume' if button.action=='switch' else button.action
+        if target is None or target['taskVersion']!=button.taskVersion or permission not in target['availableActions']:
+            raise ValueError('任务按钮归属或版本无效')
+        # 与原解释器已审核的按钮快捷文案一致；只减少执行权限，不新增文本意图规则。
+        return payload.query in {'继续','暂停当前任务','取消当前任务','恢复任务','切换任务'}
+
     @observed("input.total",trace_argument="payload")
     async def interpret(self,payload):
         """输入/查重→纯归属→必要新run分类/目的→唯一持久结果；任何失败不暂停原任务。"""
@@ -320,13 +336,19 @@ def task_input_router(ensure_engine,secret=None):
     """仅Spring内部JWT可做受理前解释；无依赖503，不回退旧版或声称任务已经暂停。"""
     router=APIRouter()
     @router.post('/internal/v2/agent/task-inputs/interpret')
-    async def interpret(payload:TaskInputRequest,authorization:str|None=Header(default=None)):
+    async def interpret(payload:TaskInputRequest,http_request:Request,authorization:str|None=Header(default=None)):
         """主体匹配完整scope，解释本身无工具/任务变更权限；正文冲突409。"""
         claims=verify(authorization,secret if secret is not None else os.getenv('AGENT_INTERNAL_TOKEN',''))
         if claims['sub']!=payload.scope.userId:raise HTTPException(403,'输入身份不一致')
         engine=await ensure_engine();coordinator=getattr(engine,'task_inputs',None)
         if coordinator is None:raise HTTPException(503,'任务输入归属尚未装配')
-        try:return await coordinator.interpret(payload)
+        try:
+            gate=http_request.app.state.admission
+            if gate.enabled:
+                from service.admission import admit_http
+                control=coordinator.preflight(payload)
+                admit_http(gate,payload.scope.userId,control=control)
+            return await coordinator.interpret(payload)
         except TaskConflict as error:raise HTTPException(409,'输入归属与持久来源冲突') from error
         except ValueError as error:raise HTTPException(422,'输入归属协议无效') from error
     return router

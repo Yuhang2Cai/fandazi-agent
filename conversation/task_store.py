@@ -147,14 +147,20 @@ class TaskStore:
             c.execute(self.inputs.insert().values(input_key=key,scope_key=scope.key,request_id=request_id,fingerprint=fingerprint,result=copy.deepcopy(result)))
             return copy.deepcopy(result)
 
-    def claim(self,request,authoritative,require_input_decision=False):
-        """Spring只读受理核对后唯一认领；重复/过期均不产生第二个执行者。"""
+    @staticmethod
+    def verify_claim_identity(request,authoritative):
+        """纯校验同次权威来源与主体；可用于准入前，不执行_scope或建立持久记录。"""
         raw=request.model_dump(by_alias=True);admission=raw['context']['taskAdmission'];f=TaskFence.parse(admission['fence'])
         # 来源、原文、trace及许可都与Spring回读相等；JWT本身不允许调用方编造已受理输入。
         source=raw['context']['conversationSource']
         if authoritative['traceId']!=request.trace_id or authoritative['bodySha256']!=__import__('hashlib').sha256(request.query.encode()).hexdigest() or authoritative['source']!=source:
             raise TaskConflict('本轮原文或来源与受理记录不同')
         if f.value['runId']!=request.run_id or f.scope.user_id!=request.user_id or f.scope.session_id!=request.session_id:raise TaskConflict('运行身份不符')
+        return raw,admission,f,source
+
+    def claim(self,request,authoritative,require_input_decision=False):
+        """Spring只读受理核对后唯一认领；重复/过期均不产生第二个执行者。"""
+        raw,admission,f,source=self.verify_claim_identity(request,authoritative)
         with self.engine.begin() as c:
             self._scope(c,f.scope);task=self._task(c,f.task_key)
             input_result=None
@@ -281,6 +287,20 @@ class TaskStore:
             if row is None:return None
             if row['scope_key']!=scope.key:raise TaskConflict('命令范围不符')
             return copy.deepcopy(row['ack'])
+
+    def preflight_control(self,raw):
+        """控制准入前只读已有命令及引用检查点归属；缺检查点继续原uncertain流程，不伪造安全ACK。"""
+        self.contracts.task_payload('taskControlRequest',raw)
+        s=raw['scope'];scope=ConversationScope(user_id=s['userId'],session_id=s['sessionId'],epoch=s['conversationEpoch'])
+        self.lookup(scope,raw['commandId'])
+        # 没有本地run的合法新控制仍由Spring签名scope授权，apply_once保留全部事务栅栏。
+        with self.engine.connect() as c:
+            for target in raw['targets']:
+                ref=target.get('checkpointRef') or target.get('runId')
+                if ref is None:continue
+                state=self._run(c,ref)
+                if state is not None and (state.get('userId')!=scope.user_id or state.get('sessionId')!=scope.session_id):
+                    raise TaskConflict('控制检查点范围不符')
 
     def known_task(self,fence):
         """只读是否已有同scope任务；关新建开关不能把未知任务当已有任务自动建立。"""

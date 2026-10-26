@@ -19,6 +19,8 @@ class RunRequest(BaseModel):
     context: dict[str, Any]
     # 仅保存本次入口已完成的持久认领引用；不进入JSON、模型、公开事件或客户端可设置字段。
     _task_claim:Any=PrivateAttr(default=None)
+    # 只读准入核查保留同次权威返回；不进入协议或持久状态，认领时一次性消费。
+    _admission_authority:Any=PrivateAttr(default=None)
 
 
 class ToolFailure(RuntimeError):

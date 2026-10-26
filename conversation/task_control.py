@@ -403,10 +403,21 @@ class TaskRuntime:
             await self._submit(request,completion,emit)
         finally:self.current.reset(token)
 
+    async def preflight(self,request):
+        """只读Spring许可并核对主体/来源；保存本次返回供后续原事务认领，绝不写任务。"""
+        if not self.enabled and not await asyncio.to_thread(self.store.known_task,request.context['taskAdmission']['fence']):
+            raise HTTPException(503,'任务生命周期执行链路尚未启用')
+        authority=await self.authority.admission(request)
+        try:self.store.verify_claim_identity(request,authority)
+        except TaskConflict as error:raise HTTPException(409,'轮次来源或当前许可冲突') from error
+        request._admission_authority=authority
+
     async def admit(self,request):
         """在发送NDJSON响应头前完成持久认领，重复在途返回409；原完成结果仍可补交。"""
         if not self.enabled and not await asyncio.to_thread(self.store.known_task,request.context['taskAdmission']['fence']):raise HTTPException(503,'任务生命周期执行链路尚未启用')
-        authority=await self.authority.admission(request)
+        authority=request._admission_authority
+        request._admission_authority=None
+        if authority is None:authority=await self.authority.admission(request)
         try:accepted=await asyncio.to_thread(self.store.claim,request,authority,self.require_input_decision)
         except TaskConflict as error:raise HTTPException(409,'轮次来源或当前许可冲突') from error
         if accepted['disposition']=='processing':raise HTTPException(409,'原轮次正在执行或等待核查')

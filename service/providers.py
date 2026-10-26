@@ -235,15 +235,18 @@ class ProductionClassifier:
 
     def _decide(self,query,trace_id,context_supplier,*,task_model_limits):
         """预约真实同步占用；任何调用方取消均不能绕过线程finally释放与资源关闭等待。"""
-        with self._classification_models_lock:
-            if self._classification_closed:raise RuntimeError('分类资源已关闭')
-            self._active_classifications+=1;self._classification_idle.clear()
-        try:
-            return self._decide_owned(query,trace_id,context_supplier,task_model_limits=task_model_limits)
-        finally:
+        from service.admission import retain_sync_work
+        # 整个同步分类持有引用，避免取消后仍运行的SDK绕过普通入口在途上限。
+        with retain_sync_work():
             with self._classification_models_lock:
-                self._active_classifications-=1
-                if self._active_classifications==0:self._classification_idle.set()
+                if self._classification_closed:raise RuntimeError('分类资源已关闭')
+                self._active_classifications+=1;self._classification_idle.clear()
+            try:
+                return self._decide_owned(query,trace_id,context_supplier,task_model_limits=task_model_limits)
+            finally:
+                with self._classification_models_lock:
+                    self._active_classifications-=1
+                    if self._active_classifications==0:self._classification_idle.set()
 
     def _decide_owned(self,query,trace_id,context_supplier,*,task_model_limits):
         """同一分类装配与短审计会话；仅传输参数因受理入口不同，模型异常交原编排器。"""

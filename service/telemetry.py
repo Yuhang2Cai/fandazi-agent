@@ -362,3 +362,18 @@ def trace_copy(value):
     with recorder.span("snapshot.copy") as span:
         span.count("copies")
         return copy.deepcopy(value)
+
+
+def emit_admission_rejection(status_code):
+    """记录实际入口拒绝供A04计数；不记录账号、正文或未经受理的业务身份。"""
+    runtime=_OPERATIONS.get()
+    if runtime is None:return
+    try:
+        from operations.events import make_event
+        fields=dict(runtime['fields'])
+        fields.update(status='denied',errorCode='RATE_LIMITED' if status_code==429 else 'DEPENDENCY_UNAVAILABLE')
+        runtime['sink'].offer(make_event('admission',fields))
+    except Exception:
+        # 观测失效不能把拒绝变成放行，也不能用文件异常覆盖原HTTP状态。
+        try:runtime['sink'].offer({'eventType':'invalid'})
+        except Exception:pass

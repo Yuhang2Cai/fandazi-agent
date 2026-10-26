@@ -16,6 +16,7 @@ from service.contracts import Contracts, ContractViolation, ROOT
 from service.models import RunRequest
 from service.streaming import EventStream,EventChannel,WorkLifecycle
 from conversation.tasks import TaskConflict
+from service.admission import configured_admission, http_admission_scope, admit_http
 
 
 log = logging.getLogger(__name__)
@@ -45,7 +46,8 @@ class _WorkAdmissionMiddleware:
         from service.telemetry import operations_scope
         # 接收器归当前FastAPI实例，请求结束恢复上下文；不全局覆盖其他应用的观测配置。
         with operations_scope(self.operations() if self.operations is not None else None):
-            async with self.lifecycle.request():await self.app(scope,receive,send)
+            with http_admission_scope():
+                async with self.lifecycle.request():await self.app(scope,receive,send)
 
 
 def create_app(engine=None, internal_secret=None):
@@ -146,6 +148,7 @@ def create_app(engine=None, internal_secret=None):
 
     app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=operational_lifespan)
     app.state.engine = engine
+    app.state.admission = configured_admission()
     app.state.work_lifecycle=work_lifecycle
     app.state.operations_runtime=None
     app.add_middleware(_WorkAdmissionMiddleware,lifecycle=work_lifecycle,
@@ -185,6 +188,13 @@ def create_app(engine=None, internal_secret=None):
             raise HTTPException(503, "目标恢复执行链路尚未启用")
         if request.schema_version in {'2.2','2.3'} and getattr(active_engine,'task_runtime',None) is None:
             raise HTTPException(503,'任务生命周期执行链路尚未启用')
+        if app.state.admission.enabled:
+            # 只读入口不得调用原authorize：2.2/2.3的authorize会持久认领turn。
+            # 开启保护时没有只读接口的自定义引擎必须拒绝，不能降级到先写后限流。
+            preflight=getattr(active_engine,'preflight',None)
+            if preflight is None:raise HTTPException(503,'准入只读核验未装配')
+            await preflight(request)
+            admit_http(app.state.admission,request.user_id)
         await active_engine.authorize(request)
         # 受信部署容量控制每条连接的内存数据，完成信号独立，用户/模型不能提交队列参数。
         owner=getattr(active_engine,'resources',None)
