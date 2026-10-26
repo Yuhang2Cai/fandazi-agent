@@ -1,0 +1,148 @@
+# AG07动作专属枚举；保留既有通用结构，不修改旧任务冻结Schema。
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: https://fandazi.local/schemas/acceptance-ag07-r1
+title: AG07独立验收清单r1
+type: object
+additionalProperties: false
+required:
+- schema_version
+- task_id
+- repositories
+- frozen_inputs
+- change_categories
+- mandatory_actions
+- requested_actions
+- evidence_root
+properties:
+  schema_version:
+    const: acceptance-v2
+  task_id:
+    type: string
+    pattern: ^[a-z0-9][a-z0-9._-]{2,63}$
+  repositories:
+    type: object
+    minProperties: 1
+    additionalProperties: false
+    patternProperties:
+      ^[a-z][a-z0-9_-]*$:
+        $ref: '#/$defs/repository'
+  frozen_inputs:
+    type: object
+    additionalProperties: false
+    required:
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    properties:
+      specifications:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/frozen_document'
+      plans:
+        type: array
+        minItems: 1
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/frozen_document'
+      contracts:
+        type: array
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/frozen_document'
+      datasets:
+        type: array
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/frozen_dataset'
+  change_categories:
+    type: array
+    uniqueItems: true
+    items:
+      $ref: '#/$defs/change_category'
+  mandatory_actions:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items:
+      $ref: '#/$defs/action_id'
+  requested_actions:
+    type: array
+    uniqueItems: true
+    items:
+      $ref: '#/$defs/action_id'
+  evidence_root:
+    type: string
+    pattern: ^\.runtime/acceptance/[a-z0-9][a-z0-9._-]*$
+$defs:
+  repository:
+    type: object
+    additionalProperties: false
+    required:
+    - root_env
+    - base_commit
+    properties:
+      root_env:
+        type: string
+        pattern: ^[A-Z][A-Z0-9_]*_ROOT$
+      base_commit:
+        type: string
+        pattern: ^[0-9a-f]{40}$
+  frozen_document:
+    type: object
+    additionalProperties: false
+    required:
+    - path
+    - sha256
+    properties:
+      path:
+        $ref: '#/$defs/relative_path'
+      sha256:
+        $ref: '#/$defs/sha256'
+  frozen_dataset:
+    type: object
+    additionalProperties: false
+    required:
+    - path
+    - sha256
+    - denominator
+    properties:
+      path:
+        $ref: '#/$defs/relative_path'
+      sha256:
+        $ref: '#/$defs/sha256'
+      denominator:
+        type: integer
+        minimum: 1
+  relative_path:
+    type: string
+    minLength: 1
+    pattern: ^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\.\.(?:/|$)).+$
+  sha256:
+    type: string
+    pattern: ^[0-9a-f]{64}$
+  change_category:
+    type: string
+    enum:
+    - operations
+    - documentation_progress
+  action_id:
+    type: string
+    enum:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    - ag07.O08
+    - ag07.O09
+    - ag07.F01
+    - ag07.F02
+    - ag07.F03
+    - ag07.F04
+    - ag07.F05

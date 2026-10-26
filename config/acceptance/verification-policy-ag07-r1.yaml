@@ -1,0 +1,388 @@
+# AG07独立策略；动作未实现时明确阻塞，不调用旧性能或付费矩阵。
+schema_version: acceptance-policy-v1
+stages:
+- V0
+- V1
+- V2
+- V3
+- V4
+- V5
+- V6
+- V7
+- V8
+evidence_statuses:
+- new_run
+- reused_exact
+- reused_unaffected
+- pending
+- blocked
+- failed
+- not_applicable
+unknown_scope_actions:
+- ag07.O09
+categories:
+  operations:
+    patterns:
+    - operations/**
+    - service/**
+    - tests/ag07_operations/**
+    - tests/test_ag07*
+    - config/operations.yaml
+    - backend/**
+    actions:
+    - ag07.O09
+  documentation_progress:
+    patterns:
+    - docs/**
+    actions:
+    - ag07.guards
+actions:
+  ag07.guards:
+    repository: agent
+    resources: &id001
+    - python
+    preflight: &id002
+    - python
+    - git
+    - evidence_directory
+    - resources
+    risk_tags: &id003
+    - authorization
+    - unknown_write
+    identity_inputs: &id004
+    - sources
+    - specifications
+    - plans
+    - contracts
+    - datasets
+    - test_drivers
+    parallel_safe: false
+    timeout_seconds: 300
+    required_artifacts: []
+    stage: V2
+    handler: pytest_files
+    depends_on: []
+    parameters:
+      test_paths:
+      - tests/test_ag07_acceptance_manifest.py
+  ag07.O01:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O01
+  ag07.O02:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O02
+  ag07.O03:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O03
+  ag07.O04:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O04
+  ag07.O05:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O05
+  ag07.O06:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O06
+  ag07.O07:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V4
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O07
+  ag07.O08:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V6
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.F01
+    - ag07.F02
+    - ag07.F03
+    - ag07.F04
+    - ag07.F05
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O08
+  ag07.O09:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V8
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O08
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.O09
+  ag07.F01:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V5
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.F01
+  ag07.F02:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V5
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.F02
+  ag07.F03:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V5
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.F03
+  ag07.F04:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V5
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.F04
+  ag07.F05:
+    repository: agent
+    resources: *id001
+    preflight: *id002
+    risk_tags: *id003
+    identity_inputs: *id004
+    parallel_safe: false
+    timeout_seconds: 1800
+    required_artifacts:
+    - result.json
+    stage: V5
+    handler: python_module
+    depends_on:
+    - ag07.guards
+    - ag07.O01
+    - ag07.O02
+    - ag07.O03
+    - ag07.O04
+    - ag07.O05
+    - ag07.O06
+    - ag07.O07
+    parameters:
+      module: tests.ag07_operations.driver
+      arguments:
+      - action
+      - --id
+      - ag07.F05

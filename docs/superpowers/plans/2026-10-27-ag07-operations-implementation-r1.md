@@ -1,6 +1,6 @@
 # AG07 最小生产运维闭环实施计划 r1
 
-> 执行者：同一个主Agent，使用 executing-plans 按编号顺序开发、自测、验收、修复和精确提交；不派子Agent。当前仅完成方案准备，没有启动下面的实现、模型调用或真实演练。AG07合入master另行询问。
+> 执行者：同一个主Agent，使用 executing-plans 按编号顺序开发、自测、验收、修复和精确提交；不派子Agent。用户已授权执行；AG07-00已完成，01开始；尚无业务/模型调用或真实故障演练。AG07合入master另行询问。
 
 **目标：** 在受控单实例部署中能够追踪请求及真实工具结果、发现故障、限制影响，并安全回退和恢复数据。
 
@@ -8,7 +8,7 @@
 
 **技术栈：** 当前Python/FastAPI/HTTPX、Java/Spring/JPA、MySQL8、Docker Compose、既有Android/Maestro。新增模块优先标准库，无新数据库、中间件或业务schema。
 
-**规格：** [技术方案r1](../specs/2026-10-27-ag07-operations-design-r1.md)。基线Agent `8eed53203441a4c72a0ff624a094bad8d871a529` / Phone `e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34`，[源文件盘点](../../verification/ag07-operations/source-inventory.md)。AG07文档分支从此Agent master创建；Phone实现分支尚未创建。
+**规格：** [技术方案r1](../specs/2026-10-27-ag07-operations-design-r1.md)。基线Agent `8eed53203441a4c72a0ff624a094bad8d871a529` / Phone `e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34`，[源文件盘点](../../verification/ag07-operations/source-inventory.md)。AG07文档分支从此Agent master创建；双仓实现分支codex/feat-ag07-operations已从各自该master创建。
 
 ## 共同约束与验收成本
 
@@ -25,8 +25,8 @@
 
 |任务|交付物|依赖|验收组|当前状态|
 |---|---|---|---|---|
-|AG07-00|输入冻结、预算/资源清单、验证入口与范围选择|用户开始执行|全部前置|方案只读盘点已做；执行冻结未做|
-|AG07-01|安全事件契约、跨服务关联和有界sink|00|O01/O02|未开始|
+|AG07-00|输入冻结、预算/资源清单、验证入口与范围选择|用户开始执行|全部前置|完成；见00报告，40项及隔离40项通过|
+|AG07-01|安全事件契约、跨服务关联和有界sink|00|O01/O02|进行中|
 |AG07-02|请求/工具/模型错误耗时与费用汇总|01|O01/O03|未开始|
 |AG07-03|本地可用告警、查询与确认闭环|02|O04|未开始|
 |AG07-04|受控入口准入与控制/核查独立通路|01|O05|未开始|
@@ -42,10 +42,10 @@
 
 文件：新增 `config/acceptance/tasks/ag07-operations.yaml`、`config/acceptance/verification-policy-ag07-r1.yaml`、`tests/fixtures/ag07-operations/cases.yaml`、`tests/test_ag07_acceptance_manifest.py`；复用既有 `tests/acceptance/` 入口。证据 `.runtime/acceptance/ag07-operations/ag07-00/`，独立报告 `docs/verification/ag07-operations/ag07-00.md`。
 
-- [ ] 00.1 记双master、实现分支起点、工作树原改动、当前Python/JDK/Docker/Maestro和数据库版本；沿基线盘点核实际源码消费者与跨仓契约。
-- [ ] 00.2 结合[公开实践映射](../../verification/ag07-operations/evaluation-practice-mapping.md)登记稳定caseId、变更到消费者的影响表、输入/规则摘要及六类互斥处置；守卫拒绝遗漏、重复身份和缺证据冒称复用。写独立AG07动作策略：O01—O09与F01—F05都有稳定ID/执行命令/预期/证据。引用AG06性能债务只作边界，不将AG06原policy的性能动作改passed/N/A。
-- [ ] 00.3 预登记仅自有目标的部署manifest、容器标签+实际ID、端口、镜像、卷、私有输出根及总预算。已运行/属他人/无法确认归属时拒绝；停止原因与可恢复动作明确。
-- [ ] 00.4 先写缺字段/命令串注入/遗漏必需安全动作/模型额度缺失等失败断言，定向通过后冻结完整方案、计划验收段及cases/配置SHA。冻结前不启动真实业务。
+- [x] 00.1 记双master、实现分支起点、工作树原改动、当前Python/JDK/Docker/Maestro和数据库版本；沿基线盘点核实际源码消费者与跨仓契约。
+- [x] 00.2 结合[公开实践映射](../../verification/ag07-operations/evaluation-practice-mapping.md)登记稳定caseId、变更到消费者的影响表、输入/规则摘要及六类互斥处置；守卫拒绝遗漏、重复身份和缺证据冒称复用。写独立AG07动作策略：O01—O09与F01—F05都有稳定ID/执行命令/预期/证据。引用AG06性能债务只作边界，不将AG06原policy的性能动作改passed/N/A。
+- [x] 00.3 预登记仅自有目标的部署manifest、容器标签+实际ID、端口、镜像、卷、私有输出根及总预算。已运行/属他人/无法确认归属时拒绝；停止原因与可恢复动作明确。
+- [x] 00.4 先写缺字段/命令串注入/遗漏必需安全动作/模型额度缺失等失败断言，定向通过后冻结完整方案、计划验收段及cases/配置SHA。冻结前不启动真实业务。
 
 验收命令：`python -m pytest tests/test_ag07_acceptance_manifest.py -q`，`python -m tests.acceptance.cli --help` 后按实际Schema运行validate/select。禁止猜CLI参数静默绕过门控。通过：每个必需组可追溯，原AG06冻结未变，预算0/有限付费分开、首次失败退出码明确；清单合法不等于业务已通过。
 
@@ -179,4 +179,8 @@ Phone新增 `scripts/operations/backup.py`、`scripts/operations/test_backup.py`
 - [x] AG06已按本次明确授权合入双master并核树一致；性能债务保留。
 - [x] AG07基于最新双master读源码/配置/部署/备份，记录文件Git对象与复用缺口。
 - [x] 采用现有能力增量方案，定义稳定步骤、失败守卫、有限真实演练/模型预算和运行限制。
-- [ ] 用户明确开始执行后完成00正式冻结；01—09均未开发、未测试、未演练。
+- [x] 用户已授权；00正式冻结和守卫验收完成，见[00报告](../../verification/ag07-operations/ag07-00.md)。01进行中，后续业务阶段未验收。
+
+## Agent评测补充与本轮检查点
+
+用户澄清评测指Agent效果；参考美团白皮书及用户粘贴的《Agent评测漫谈》，分别保存[口径对齐](../../verification/ag07-operations/agent-evaluation-alignment.md)与[实践映射](../../verification/ag07-operations/agent-evaluation-practice-notes.md)。不新增付费/性能矩阵，不把健康指标当效果通过。00实际CLI须同时显式指定AG07 policy及`--schema config/acceptance/task-manifest-ag07.schema.yaml`；原验收要求不变。冻结计划原件在tests/fixtures/ag07-operations/implementation-frozen-r1.md，动态状态只回写本页。

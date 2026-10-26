@@ -1,0 +1,52 @@
+# AG07首次冻结采用原方案Git完整字节；旧AG06金标不改。
+schema_version: acceptance-v2
+task_id: ag07-operations
+repositories:
+  agent:
+    root_env: AGENT_ROOT
+    base_commit: 8eed53203441a4c72a0ff624a094bad8d871a529
+  phone:
+    root_env: PHONE_ROOT
+    base_commit: e6877e2fe838ac20c7f2ac2eeaae0f09883b2a34
+frozen_inputs:
+  specifications:
+  - path: docs/superpowers/specs/2026-10-27-ag07-operations-design-r1.md
+    sha256: 25212ed5c77c85503155cafb7740ce0ab05664f072565ed9d60214b20a5c9485
+  - path: docs/verification/ag07-operations/agent-evaluation-alignment.md
+    sha256: 48c51b2e50ec59cf2c3dc27091456f29e925bba0d2ee5087494c7d482324cd3b
+  plans:
+  - path: tests/fixtures/ag07-operations/implementation-frozen-r1.md
+    sha256: 7b2ab2b0cacfe81fc561ee0b76a460af3ab42ec22e322feb0e62106cd3901b3c
+  contracts:
+  - path: config/contracts/manifest.yaml
+    sha256: f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e
+  - path: config/acceptance/verification-policy-ag07-r1.yaml
+    sha256: d039f4b35f3ddf375245205395c9181edab205d0711de70ef755c35b504a87eb
+  - path: config/acceptance/task-manifest-ag07.schema.yaml
+    sha256: 397e430787580832673de65b8534ee6c710c12258b47e416bb3112c824b672a5
+  datasets:
+  - path: tests/fixtures/ag07-operations/cases.yaml
+    sha256: 79b378362a01852a2cdeb0c2530365ffc01139817fc4a28b1d2f5c3ef56e1cef
+    denominator: 14
+  - path: tests/fixtures/ag07-operations/agent-evaluation-index.yaml
+    sha256: ee0d738c49b171f9f0aafc08e7a77585997f55b059bbadc6e87fa564e351e7e4
+    denominator: 5
+change_categories: []
+mandatory_actions:
+- ag07.guards
+- ag07.O01
+- ag07.O02
+- ag07.O03
+- ag07.O04
+- ag07.O05
+- ag07.O06
+- ag07.O07
+- ag07.O08
+- ag07.O09
+- ag07.F01
+- ag07.F02
+- ag07.F03
+- ag07.F04
+- ag07.F05
+requested_actions: []
+evidence_root: .runtime/acceptance/ag07-operations

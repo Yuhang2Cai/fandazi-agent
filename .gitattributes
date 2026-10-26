@@ -62,3 +62,11 @@ tests/ag06_performance/*.py text eol=lf
 # 共同正确性补充的两个新配置名不匹配旧r*模式，独立检出仍须保留完整LF摘要。
 config/acceptance/verification-policy-ag06-control-correctness-r1.yaml text eol=lf
 config/acceptance/tasks/ag06-latency-resources-control-correctness-r1.yaml text eol=lf
+
+# AG07冻结材料保持当前完整字节；动态进度与历史AG06不改。
+docs/superpowers/specs/2026-10-27-ag07-operations-design-r1.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/ag07-operations/agent-evaluation-alignment.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/ag07-operations/*.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/ag07-operations/*.yaml text eol=lf
+config/acceptance/*ag07*.yaml text eol=lf
+config/acceptance/tasks/ag07*.yaml text eol=lf
