@@ -31,6 +31,35 @@ COUNTERS=frozenset({"model_calls","tool_calls","bytes","copies","queue_peak","wa
 _PARENT=ContextVar("ag06_parent_span",default=None)
 _TRACE=ContextVar("ag06_trace_key",default=None)
 _FILE_LOCK=threading.Lock()
+# 应用在请求入口绑定自有sink，协程与to_thread继承作用域；其他应用不能被全局覆盖。
+_OPERATIONS=ContextVar("ag07_operations",default=None)
+
+
+@contextmanager
+def operations_scope(runtime):
+    """临时绑定当前应用的安全观测接收器，退出恢复原作用域；不创建线程或文件。"""
+    token=_OPERATIONS.set(runtime)
+    try:
+        yield
+    finally:
+        _OPERATIONS.reset(token)
+
+
+def _emit_operations(runtime, record):
+    """把原AG06安全记录适配到AG07，不改原记录、计数分母或异常传播。"""
+    if runtime is None:
+        return
+    try:
+        from operations.events import make_event
+        fields=dict(runtime['fields'])
+        fields.update(stage=record['stage'],spanId=record['span_id'],parentSpanId=record['parent_id'],
+                      traceKey=record['trace_key'],durationMs=record['duration_ms'],
+                      status=record['status'],usage=record['usage'])
+        runtime['sink'].offer(make_event('stage',fields))
+    except Exception:
+        # 观测元信息失效不能吞原异常；非法事件交由sink计丢弃，不记录异常正文。
+        try:runtime['sink'].offer({'eventType':'invalid'})
+        except Exception:pass
 
 def _number(value):
     """判断计数是否为有限非负数；布尔值不属于有效读数。"""
@@ -80,7 +109,8 @@ class Recorder:
             # 子阶段继承已经摘要的根追踪键，不能再次哈希导致同一请求无法关联。
             span.trace_key=_TRACE.get()
         # 未开启或阶段非法时只提供无副作用计数容器，避免诊断配置影响业务。
-        if self.sink is None or stage not in STAGES:
+        runtime=_OPERATIONS.get()
+        if (self.sink is None and runtime is None) or stage not in STAGES:
             yield span
             return
         try:
@@ -104,12 +134,17 @@ class Recorder:
                 # 时钟错误不构造伪零耗时；该条无效观测直接丢弃，主业务照常完成。
                 # finally中不能return，否则contextmanager会把原业务异常误认为已处理。
                 if _number(start) and _number(end) and end>=start:
-                    self.sink({
+                    record={
                         "process_id":str(os.getpid()),"stage":span.stage,"span_id":span.span_id,
                         "parent_id":span.parent_id,"trace_key":span.trace_key,
                         "start_ns":start,"end_ns":end,"duration_ms":(end-start)/1_000_000,
                         "status":status,"counters":dict(span.counters),"usage":span.usage,
-                    })
+                    }
+                    # 两个接收器独立隔离，旧诊断输出失败不阻止新版观测，也不改变旧格式。
+                    if self.sink is not None:
+                        try:self.sink(record)
+                        except Exception:pass
+                    _emit_operations(runtime,record)
             except Exception:
                 # 接收器可能是磁盘、测试回调或已关闭管道；都不能改变业务返回和错误。
                 pass

@@ -33,16 +33,19 @@ class _OwnedStreamingResponse(StreamingResponse):
 
 class _WorkAdmissionMiddleware:
     """纯ASGI请求所有权：覆盖归属模型、控制和流全过程，关闭后不再启动新的HTTP工作。"""
-    def __init__(self,app,lifecycle):
+    def __init__(self,app,lifecycle,operations=None):
         """lifecycle属于当前FastAPI实例，不与其他应用或测试实例共享任务集合。"""
-        self.app=app;self.lifecycle=lifecycle
+        self.app=app;self.lifecycle=lifecycle;self.operations=operations
 
     async def __call__(self,scope,receive,send):
         """HTTP进入前原子登记；lifespan不登记自身，避免关闭时取消正在执行的关池协程。"""
         if scope['type']!='http':return await self.app(scope,receive,send)
         if not self.lifecycle.accepting:
             return await JSONResponse({'detail':'Agent正在关闭，暂不接受新请求'},status_code=503)(scope,receive,send)
-        async with self.lifecycle.request():await self.app(scope,receive,send)
+        from service.telemetry import operations_scope
+        # 接收器归当前FastAPI实例，请求结束恢复上下文；不全局覆盖其他应用的观测配置。
+        with operations_scope(self.operations() if self.operations is not None else None):
+            async with self.lifecycle.request():await self.app(scope,receive,send)
 
 
 def create_app(engine=None, internal_secret=None):
@@ -122,10 +125,31 @@ def create_app(engine=None, internal_secret=None):
                     except Exception as error:errors.append(error)
                 if errors:raise errors[0]
 
-    app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=lifespan)
+    @asynccontextmanager
+    async def operational_lifespan(application):
+        """外层资源所有权保证引擎初始化或关闭异常也回收本应用日志线程。"""
+        from operations.sink import configured_runtime
+        runtime=configured_runtime()
+        application.state.operations_runtime=runtime
+        if runtime is not None:runtime['sink'].start()
+        try:
+            async with lifespan(application):
+                yield
+        finally:
+            if runtime is not None:
+                # 业务收束优先；日志最长只等待5秒，超时保留真实占用，不强杀或冒称已释放。
+                with anyio.CancelScope(shield=True):
+                    state=await asyncio.to_thread(runtime['sink'].close,5)
+                if state['worker_alive'] or state['unwritten']:
+                    log.error('AG07_MONITOR_INCOMPLETE unwritten=%s worker_alive=%s',
+                              state['unwritten'],state['worker_alive'])
+
+    app = FastAPI(title="饭搭子团购 Agent", docs_url=None, redoc_url=None, lifespan=operational_lifespan)
     app.state.engine = engine
     app.state.work_lifecycle=work_lifecycle
-    app.add_middleware(_WorkAdmissionMiddleware,lifecycle=work_lifecycle)
+    app.state.operations_runtime=None
+    app.add_middleware(_WorkAdmissionMiddleware,lifecycle=work_lifecycle,
+                       operations=lambda:app.state.operations_runtime)
     from memory.routes import memory_router
     app.include_router(memory_router(ensure_engine, internal_secret))
     # 控制与普通执行分离；即使停止新建任务，已有控制回执仍可持久回读。
