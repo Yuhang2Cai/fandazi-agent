@@ -63,6 +63,10 @@ def aggregate(records, window_start, window_end):
         is_send = kind == 'model' and status == 'attempted'
         is_model = kind == 'model' and not is_send or kind == 'stage' and (stage or '').startswith('model.')
         is_tool = kind == 'tool'
+        # 真实准入在业务请求受理前输出admission/denied；它属于入口拒绝而不是工具失败。
+        # 上方eventId去重已经完成，同一事件重读只计一次；不把任意tool/denied算成限流。
+        if kind == 'admission' and status == 'denied':
+            requests['rejected'] += 1
         if kind == 'request':
             if status in {'accepted', 'rejected'}:
                 requests[status] += 1

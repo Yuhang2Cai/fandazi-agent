@@ -34,6 +34,18 @@ def test_no_samples_not_success_or_zero_cost():
     assert result['transport']['observable_sends'] is None
 
 
+def test_real_admission_events_feed_rejection_alert_without_tool_denials():
+    """生产双服务输出admission/denied；三次拒绝应触发A04，业务工具拒绝不计限流。"""
+    from operations.alerts import AlertEngine
+    rows=[event('admission',status='denied',service=service) for service in ('spring','agent','spring')]
+    rows += [deepcopy(rows[0]),event('tool',status='denied')]
+    result=aggregator().aggregate(rows,START,END)
+    assert result['requests']['rejected']==3
+    assert result['requests']['completed']==0 and result['tools']['denied']==1
+    notices=AlertEngine().evaluate({'rejected':result['requests']['rejected']},1)
+    assert any(row['rule']=='A04' and row['reason']=='admission_rejected' for row in notices)
+
+
 def test_event_dedup_and_separate_unique_execution():
     """同事件读两次只计一次；两次同键回执为两次观察，但唯一业务提交仅一。"""
     first = event('tool', status='committed', toolName='create_group_buy_order', executionKeyHash='a'*24)
