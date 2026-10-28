@@ -197,3 +197,12 @@ AG07（2026-10-28）已获本次明确授权并合入双master，完整树/验�
 已按用户选型编写[技术方案r1](superpowers/specs/2026-10-28-matrix-performance-design-r1.md)、[15阶段实施计划](superpowers/plans/2026-10-28-matrix-performance-implementation-r1.md)及[73场景族验收矩阵](verification/matrix-performance/acceptance-matrix-r1.md)，覆盖ANR、卡顿、冷启动、Java/Native内存、可靠上报及独立Web。Agent文档从master `4e1b753`创建隔离分支，Phone只读基线`afa44da`；[本轮规划核查](verification/matrix-performance/planning-review-r1.md)单独记录。所有实施步骤未执行，兼容/性能未测量，方案待审阅；不改变AG06性能债务。未推送/部署/合master。
 
 MP单真机修订（2026-10-28）：用户仅有一台真机，技术方案/计划/矩阵已修订为r1.1，原路径保留。使用一台现有真机和串行模拟器镜像；正式启动300次、平稳9轮、诊断10轮，单设备重复次数与原性能阈值保留。不同档次真机对比后续扩展，结论限定实测设备；15阶段/60步骤/73场景族仍未运行。见[修订记录](verification/matrix-performance/single-device-amendment.md)。未合master。
+
+
+## ACT 活动任务与金币中心
+
+**2026-10-29 最新：** RN彩色活动页及原生五Tab开发与本期适用验收通过。领取→模拟支付→手动领奖→明细、真实MySQL唯一账本/冲正/恢复、对应APK的Maestro/Figma、隔离构建及固定性能均有证据；用户授权后真实429已补齐（121次，无业务写入）。Phone精确提交`bd3498c911d936fe067fc02d422bec1a969496ea`，树与验收候选一致；25/26原计划步骤完成，ACT-06.5等待用户本次合并决定。累计清理101份APK约3.51GB，服务/设备设置已收口；占用和归属不明包保留原因已记录。见[最终报告](verification/activity-rn/2026-10-29-final-acceptance.md)及[实施计划](superpowers/plans/2026-10-28-activity-rn-implementation.md)。尚未合master，iOS延期。以下保留设计阶段历史记录。
+
+2026-10-28：用户已确认原生宿主内嵌RN、Android首期/iOS后续的技术方向，授权先文档和Figma、UI确认后再编码。[技术方案](superpowers/specs/2026-10-28-activity-rn-design.md)、[任务拆解](superpowers/plans/2026-10-28-activity-rn-implementation.md)和[设计索引](ui-design/activity-rn-r1.md)已落盘。新增活动状态页与五Tab设计，底栏顺序为首页、AI助手、订单、活动、我的。设计自检完成，ACT-01.5待用户确认，ACT-02—06未运行，无产品代码/APK/业务写入。分支codex/activity-rn-design；[本轮报告](verification/activity-rn/2026-10-28-design-review.md)。未合master。
+
+2026-10-28 ACT r2：按用户“彩色游乐园”意见，活动首页加入乐园插画、彩色任务票券和三日路线，16张关联画板同步；21屏结构复验越界/失效目标0。见[r2设计](ui-design/activity-rn-r2.md)与[报告](verification/activity-rn/2026-10-28-design-r2-review.md)。ACT-01.R2.1—R2.3自检完成；ACT-01.5待确认r2，仍不写产品代码、不合master。

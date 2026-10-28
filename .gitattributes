@@ -80,3 +80,6 @@ docs/verification/matrix-performance/acceptance-matrix-r1.md text eol=lf
 docs/verification/matrix-performance/planning-review-r1.md text eol=lf
 # 单真机需求修订记录同样保持LF，保证隔离归档证据可复核。
 docs/verification/matrix-performance/single-device-amendment.md text eol=lf
+
+# 活动规格按完整原字节冻结，固定LF避免Windows合入后产生换行摘要漂移。
+docs/superpowers/specs/2026-10-28-activity-rn-design.md text eol=lf
