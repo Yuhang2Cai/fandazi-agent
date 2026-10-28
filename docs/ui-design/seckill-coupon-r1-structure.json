@@ -1,0 +1,331 @@
+{
+  "fileKey": "FxsWKGs10z7BL1MhFAOqFN",
+  "pageId": "284:2",
+  "status": "待用户确认",
+  "screens": [
+    {
+      "code": "SK-M01",
+      "id": "285:8",
+      "name": "SK-M01 秒杀活动",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-M02",
+      "id": "285:48",
+      "name": "SK-M02 新增秒杀券",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-M03",
+      "id": "285:82",
+      "name": "SK-M03 设置秒杀",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-M04",
+      "id": "285:128",
+      "name": "SK-M04 核对并发布",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-M05",
+      "id": "285:165",
+      "name": "SK-M05 活动详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-M06",
+      "id": "285:204",
+      "name": "SK-M06 终止活动确认",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U01",
+      "id": "286:55",
+      "name": "SK-U01 示例小馆",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U02",
+      "id": "286:83",
+      "name": "SK-U02 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U03",
+      "id": "286:113",
+      "name": "SK-U03 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U04",
+      "id": "286:144",
+      "name": "SK-U04 确认抢购",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U05",
+      "id": "286:177",
+      "name": "SK-U05 等待支付",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U06",
+      "id": "286:205",
+      "name": "SK-U06 支付成功",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U07",
+      "id": "287:103",
+      "name": "SK-U07 订单已关闭",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U08",
+      "id": "287:129",
+      "name": "SK-U08 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U09",
+      "id": "287:159",
+      "name": "SK-U09 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U10",
+      "id": "287:188",
+      "name": "SK-U10 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U11",
+      "id": "287:216",
+      "name": "SK-U11 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U12",
+      "id": "287:244",
+      "name": "SK-U12 秒杀券详情",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "code": "SK-U13",
+      "id": "287:273",
+      "name": "SK-U13 正在核查订单",
+      "width": 393,
+      "height": 852
+    }
+  ],
+  "sizePass": true,
+  "validation": {
+    "report": [
+      {
+        "id": "285:2",
+        "name": "SK · 商家发布与管理",
+        "width": 1331,
+        "height": 1972,
+        "total": 235,
+        "counts": {
+          "TEXT": 141,
+          "FRAME": 75,
+          "INSTANCE": 19
+        },
+        "fonts": [
+          "Noto Sans SC"
+        ],
+        "imageNodes": [],
+        "bodyBounds": [
+          {
+            "id": "285:15",
+            "height": 656,
+            "used": 544
+          },
+          {
+            "id": "285:55",
+            "height": 656,
+            "used": 510
+          },
+          {
+            "id": "285:89",
+            "height": 656,
+            "used": 497
+          },
+          {
+            "id": "285:135",
+            "height": 656,
+            "used": 564
+          },
+          {
+            "id": "285:172",
+            "height": 656,
+            "used": 472
+          },
+          {
+            "id": "285:211",
+            "height": 656,
+            "used": 507
+          }
+        ]
+      },
+      {
+        "id": "286:49",
+        "name": "SK · 用户抢购主流程",
+        "width": 1331,
+        "height": 1972,
+        "total": 204,
+        "counts": {
+          "TEXT": 126,
+          "FRAME": 59,
+          "INSTANCE": 18,
+          "RECTANGLE": 1
+        },
+        "fonts": [
+          "Noto Sans SC"
+        ],
+        "imageNodes": [],
+        "bodyBounds": [
+          {
+            "id": "286:62",
+            "height": 656,
+            "used": 458
+          },
+          {
+            "id": "286:90",
+            "height": 656,
+            "used": 564
+          },
+          {
+            "id": "286:120",
+            "height": 656,
+            "used": 564
+          },
+          {
+            "id": "290:156",
+            "height": 656,
+            "used": 564
+          },
+          {
+            "id": "286:151",
+            "height": 464,
+            "used": 411
+          },
+          {
+            "id": "286:184",
+            "height": 656,
+            "used": 491
+          },
+          {
+            "id": "286:212",
+            "height": 656,
+            "used": 442
+          }
+        ]
+      },
+      {
+        "id": "287:97",
+        "name": "SK · 边界与异常状态",
+        "width": 1331,
+        "height": 2880,
+        "total": 201,
+        "counts": {
+          "TEXT": 123,
+          "FRAME": 58,
+          "INSTANCE": 20
+        },
+        "fonts": [
+          "Noto Sans SC"
+        ],
+        "imageNodes": [],
+        "bodyBounds": [
+          {
+            "id": "287:110",
+            "height": 656,
+            "used": 430
+          },
+          {
+            "id": "287:136",
+            "height": 656,
+            "used": 564
+          },
+          {
+            "id": "287:166",
+            "height": 656,
+            "used": 490
+          },
+          {
+            "id": "287:195",
+            "height": 656,
+            "used": 470
+          },
+          {
+            "id": "287:223",
+            "height": 656,
+            "used": 490
+          },
+          {
+            "id": "287:251",
+            "height": 656,
+            "used": 478
+          },
+          {
+            "id": "287:280",
+            "height": 656,
+            "used": 490
+          }
+        ]
+      }
+    ],
+    "fontPass": true,
+    "bodyPass": true,
+    "editablePass": true
+  },
+  "components": {
+    "field": {
+      "id": "284:3",
+      "props": {
+        "标题": "标题#284:0",
+        "内容": "内容#284:1",
+        "提示": "提示#284:2"
+      }
+    },
+    "countdown": {
+      "id": "284:7",
+      "props": {
+        "状态": "状态#284:3",
+        "时间": "时间#284:4",
+        "说明": "说明#284:5"
+      }
+    },
+    "card": {
+      "id": "284:11",
+      "props": {
+        "状态": "状态#284:6",
+        "名称": "名称#284:7",
+        "描述": "描述#284:8",
+        "价格": "价格#284:9",
+        "库存": "库存#284:10"
+      }
+    }
+  }
+}

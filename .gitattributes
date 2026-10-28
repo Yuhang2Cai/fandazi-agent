@@ -80,3 +80,11 @@ docs/verification/matrix-performance/acceptance-matrix-r1.md text eol=lf
 docs/verification/matrix-performance/planning-review-r1.md text eol=lf
 # 单真机需求修订记录同样保持LF，保证隔离归档证据可复核。
 docs/verification/matrix-performance/single-device-amendment.md text eol=lf
+
+# 秒杀规格和设计清单固定为LF，保证用户确认后的完整摘要跨平台一致。
+docs/superpowers/specs/2026-10-28-seckill-coupon-design-r1.md text eol=lf
+docs/superpowers/plans/2026-10-28-seckill-coupon-implementation-r1.md text eol=lf
+docs/ui-design/seckill-coupon-r1.md text eol=lf
+docs/ui-design/seckill-coupon-r1-structure.json text eol=lf
+docs/verification/seckill-coupon/*.md text eol=lf
+docs/verification/seckill-coupon/*.json text eol=lf

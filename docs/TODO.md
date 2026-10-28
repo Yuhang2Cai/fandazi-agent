@@ -197,3 +197,7 @@ AG07（2026-10-28）已获本次明确授权并合入双master，完整树/验�
 已按用户选型编写[技术方案r1](superpowers/specs/2026-10-28-matrix-performance-design-r1.md)、[15阶段实施计划](superpowers/plans/2026-10-28-matrix-performance-implementation-r1.md)及[73场景族验收矩阵](verification/matrix-performance/acceptance-matrix-r1.md)，覆盖ANR、卡顿、冷启动、Java/Native内存、可靠上报及独立Web。Agent文档从master `4e1b753`创建隔离分支，Phone只读基线`afa44da`；[本轮规划核查](verification/matrix-performance/planning-review-r1.md)单独记录。所有实施步骤未执行，兼容/性能未测量，方案待审阅；不改变AG06性能债务。未推送/部署/合master。
 
 MP单真机修订（2026-10-28）：用户仅有一台真机，技术方案/计划/矩阵已修订为r1.1，原路径保留。使用一台现有真机和串行模拟器镜像；正式启动300次、平稳9轮、诊断10轮，单设备重复次数与原性能阈值保留。不同档次真机对比后续扩展，结论限定实测设备；15阶段/60步骤/73场景族仍未运行。见[修订记录](verification/matrix-performance/single-device-amendment.md)。未合master。
+
+## SK：秒杀购物券（2026-10-28）
+
+用户已同意商家发布、到点手动抢购及5分钟支付超时释放库存，要求先确认规格/Figma再开发。[技术规格r1](superpowers/specs/2026-10-28-seckill-coupon-design-r1.md)、[22步骤实施验收计划](superpowers/plans/2026-10-28-seckill-coupon-implementation-r1.md)、[19屏Figma确认清单](ui-design/seckill-coupon-r1.md)已完成；[本轮规划检查](verification/seckill-coupon/planning-review-r1.md)记录15项需求/35场景/三组截图及实际图层核对。SK01.1—3完成，SK01.4等待用户确认；业务代码、设备、API、APK和性能均未运行，不计产品通过。Agent文档分支codex/seckill-spec-design从master 63d2493建立，Phone只读基线afa44da；未合入、推送或部署。

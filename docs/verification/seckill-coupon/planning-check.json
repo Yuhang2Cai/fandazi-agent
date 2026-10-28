@@ -1,0 +1,28 @@
+{
+  "requirements": 15,
+  "cases": 35,
+  "steps": 22,
+  "screens": 19,
+  "images": [
+    {
+      "file": "seckill-coupon-r1-boundaries.png",
+      "sha256": "3964c9484cf1b459429258e2c0461e75b31de2f211a6919f9c319790538c32fc",
+      "width": 1331,
+      "height": 2880
+    },
+    {
+      "file": "seckill-coupon-r1-merchant.png",
+      "sha256": "ceed9f450f682680b29f7ce68571dfd3490ffaeb8b74a1723a63058e27d2489b",
+      "width": 1331,
+      "height": 1972
+    },
+    {
+      "file": "seckill-coupon-r1-purchase.png",
+      "sha256": "5910d91496f714d92e9159626c3f2d2d23e2a0d4fcdae658196cabb541a2849e",
+      "width": 1331,
+      "height": 1972
+    }
+  ],
+  "spec_sha256": "2e2f2ffa58648ab7f9904f372a869b3318ddebd5875af798f49fc9995d4e6767",
+  "errors": []
+}
