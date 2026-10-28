@@ -8,9 +8,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import tempfile
 
 from tests.ag07_operations.manifest import GROUPS
-from tests.ag07_operations.evaluation_evidence import _read, _json
+from tests.ag07_operations.evaluation_evidence import _read, _json, _no_links
 
 
 def _relative_file(root, value):
@@ -73,6 +75,39 @@ def verify_action(action_id,index,expected_sha256,source_root):
             'model_sends':0,'business_writes':0,'live_execution':False}
 
 
+def publish_registered_result(result):
+    """向统一执行器提供必需产物，并保留各动作原始结果，不覆盖已有尝试。
+
+只使用执行器给定的绝对证据根、动作及候选身份；汇总文件原子更新，单动作文件独立保存。
+此处没有业务执行或重试权限，重复调用同一动作必须由上层复用证据或新建验收轮。
+"""
+    root=Path(os.environ['ACCEPTANCE_EVIDENCE_ROOT'])
+    action=os.environ.get('ACCEPTANCE_ACTION_ID');candidate=os.environ.get('ACCEPTANCE_CANDIDATE_ID','')
+    if not root.is_absolute() or action!=result['action_id'] or not re.fullmatch(r'[0-9a-f]{40,64}',candidate):
+        raise ValueError('action_executor_identity')
+    _no_links(root)
+    summary_path=root/'result.json';_no_links(summary_path)
+    summary={'schema':'ag07.action-summary.v1','candidate_id':candidate,'status':'partial','actions':{}}
+    if summary_path.exists():
+        summary=_json(_read(summary_path,2*1024*1024))
+        if summary.get('schema')!='ag07.action-summary.v1' or summary.get('candidate_id')!=candidate or not isinstance(summary.get('actions'),dict):
+            raise ValueError('action_summary_identity')
+    directory=root/'artifacts'/action;_no_links(directory);directory.mkdir(parents=True,exist_ok=True)
+    target=directory/'result.json';_no_links(target)
+    if target.exists() or action in summary['actions']:raise ValueError('action_attempt_already_recorded')
+    raw=json.dumps(result,ensure_ascii=False,indent=2).encode('utf-8')
+    # 独立回执先落盘；汇总写失败仍保留它，不能无痕覆盖并重试冒称首次成功。
+    with target.open('xb') as stream:stream.write(raw)
+    summary['actions'][action]={'path':target.relative_to(root).as_posix(),'sha256':hashlib.sha256(raw).hexdigest(),'status':result['status']}
+    expected={'ag07.'+group for group in GROUPS}
+    if set(summary['actions'])==expected and all(row['status']=='passed' for row in summary['actions'].values()):summary['status']='passed'
+    with tempfile.NamedTemporaryFile(mode='w',encoding='utf-8',dir=root,prefix='.ag07-summary-',delete=False) as stream:
+        json.dump(summary,stream,ensure_ascii=False,indent=2);temporary=Path(stream.name)
+    try:os.replace(temporary,summary_path)
+    finally:
+        if temporary.exists():temporary.unlink()
+
+
 def main(argv=None):
     """固定动作由策略调用；无控制端索引时保持阻塞，有效时只发布核验回执。"""
     parser = argparse.ArgumentParser()
@@ -92,6 +127,10 @@ def main(argv=None):
             result={'action_id':args.id,'status':'blocked','reason':str(error) if isinstance(error,ValueError) else 'evidence_unavailable','model_sends':0}
     if args.output:
         with Path(args.output).open('x',encoding='utf-8') as stream:json.dump(result,stream,ensure_ascii=False,indent=2)
+    elif os.environ.get('ACCEPTANCE_EVIDENCE_ROOT'):
+        try:publish_registered_result(result)
+        except (ValueError,OSError,KeyError,TypeError) as error:
+            result={'action_id':args.id,'status':'blocked','reason':str(error) if isinstance(error,ValueError) else 'artifact_unavailable','model_sends':0}
     print(json.dumps(result,ensure_ascii=False))
     return 0 if result['status']=='passed' else 3
 
