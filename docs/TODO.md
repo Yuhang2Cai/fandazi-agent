@@ -201,7 +201,7 @@ MP单真机修订（2026-10-28）：用户仅有一台真机，技术方案/计�
 
 ## ACT 活动任务与金币中心
 
-**2026-10-29 最新：** RN彩色活动页及原生五Tab开发与本期适用验收通过。领取→模拟支付→手动领奖→明细、真实MySQL唯一账本/冲正/恢复、对应APK的Maestro/Figma、隔离构建及固定性能均有证据；用户授权后真实429已补齐（121次，无业务写入）。Phone精确提交`bd3498c911d936fe067fc02d422bec1a969496ea`，树与验收候选一致；25/26原计划步骤完成，ACT-06.5等待用户本次合并决定。累计清理101份APK约3.51GB，服务/设备设置已收口；占用和归属不明包保留原因已记录。见[最终报告](verification/activity-rn/2026-10-29-final-acceptance.md)及[实施计划](superpowers/plans/2026-10-28-activity-rn-implementation.md)。尚未合master，iOS延期。以下保留设计阶段历史记录。
+**2026-10-29 最新：** RN彩色活动页及原生五Tab开发与本期适用验收通过。领取→模拟支付→手动领奖→明细、真实MySQL唯一账本/冲正/恢复、对应APK的Maestro/Figma、隔离构建及固定性能均有证据；用户授权后真实429已补齐（121次，无业务写入）。Phone精确提交`bd3498c911d936fe067fc02d422bec1a969496ea`，树与验收候选一致；26/26原计划步骤完成；用户本次明确授权后Phone合并ba9740e、文档合并42dffc5均已进入各自master。累计清理101份APK约3.51GB，服务/设备设置已收口；占用和归属不明包保留原因已记录。见[最终报告](verification/activity-rn/2026-10-29-final-acceptance.md)及[实施计划](superpowers/plans/2026-10-28-activity-rn-implementation.md)。见[本次合入报告](verification/activity-rn/2026-10-29-master-integration.md)。已本地合master，未推送/部署，iOS延期。以下保留设计阶段历史记录。
 
 2026-10-28：用户已确认原生宿主内嵌RN、Android首期/iOS后续的技术方向，授权先文档和Figma、UI确认后再编码。[技术方案](superpowers/specs/2026-10-28-activity-rn-design.md)、[任务拆解](superpowers/plans/2026-10-28-activity-rn-implementation.md)和[设计索引](ui-design/activity-rn-r1.md)已落盘。新增活动状态页与五Tab设计，底栏顺序为首页、AI助手、订单、活动、我的。设计自检完成，ACT-01.5待用户确认，ACT-02—06未运行，无产品代码/APK/业务写入。分支codex/activity-rn-design；[本轮报告](verification/activity-rn/2026-10-28-design-review.md)。未合master。
 
