@@ -1,0 +1,119 @@
+{
+  "date": "2026-10-28",
+  "scope": "文档与 Figma 设计，非产品功能验收",
+  "command": "本轮 Python 文档链接、步骤编号、JSON、PNG 和图层检查；git diff --check",
+  "exitCode": 0,
+  "markdownFiles": 4,
+  "relativeLinksChecked": 35,
+  "uniqueSteps": 26,
+  "reviewFrames": 21,
+  "screenshots": [
+    {
+      "node": "245:33",
+      "path": "activity-rn-r1/245-33.png",
+      "sha256": "d3d9b19abf6081f6898225f729bff4f63e8987186967502124e4e97380f1ae5f"
+    },
+    {
+      "node": "245:34",
+      "path": "activity-rn-r1/245-34.png",
+      "sha256": "4464e4847a383a43d4c3882b9384efbc859e0c3724450f41941c09e313118d2c"
+    },
+    {
+      "node": "245:35",
+      "path": "activity-rn-r1/245-35.png",
+      "sha256": "ef924182c7da72b7a4081444c328bdd2d8d8b59f13162aec8dec5a75b3924ea8"
+    },
+    {
+      "node": "245:36",
+      "path": "activity-rn-r1/245-36.png",
+      "sha256": "516db7d90a034a89a33ef80f8b641504c8b4851f30da54c34a50feb1b4abf4ea"
+    },
+    {
+      "node": "245:37",
+      "path": "activity-rn-r1/245-37.png",
+      "sha256": "dda5f2be337d1b897a7781deb47bffb1ede0c207d6946f2f1f04a6935fc694e4"
+    },
+    {
+      "node": "245:38",
+      "path": "activity-rn-r1/245-38.png",
+      "sha256": "6502c652f44a8f0e94b3bf9dcca081fd9fc52c1763026e2c033e3b241dfe3177"
+    },
+    {
+      "node": "245:39",
+      "path": "activity-rn-r1/245-39.png",
+      "sha256": "afde9e4c4ac5fdca1a8d944e29bb2f3861057a4f55cf4a37a2f1dcdafb04e0f9"
+    },
+    {
+      "node": "245:40",
+      "path": "activity-rn-r1/245-40.png",
+      "sha256": "4f65b2a0f1b7f39465aff941afc88896193a024b57b69b6b7b9b10c8fdcde944"
+    },
+    {
+      "node": "245:41",
+      "path": "activity-rn-r1/245-41.png",
+      "sha256": "123f05eccd1baafa26cc136eb9ffaa2a241965fb0b0be9fc35f8229321e5e35e"
+    },
+    {
+      "node": "245:42",
+      "path": "activity-rn-r1/245-42.png",
+      "sha256": "bd373b29103a44a0d11b01f850959a491558f2944545a7c32891695fc8933c51"
+    },
+    {
+      "node": "245:43",
+      "path": "activity-rn-r1/245-43.png",
+      "sha256": "082daf60aef7a030d16b721d0783091136590da5cd801423667dd92f7f702165"
+    },
+    {
+      "node": "245:44",
+      "path": "activity-rn-r1/245-44.png",
+      "sha256": "df42313dd0c0ebb258082f12bedbf40ff5b43c6ac6f40c8de57e62dead4a61a3"
+    },
+    {
+      "node": "245:45",
+      "path": "activity-rn-r1/245-45.png",
+      "sha256": "40c02651ceebaf3ff2fe6a166219ea845b38c4d55c4531adf4c1ae52683066b0"
+    },
+    {
+      "node": "249:729",
+      "path": "activity-rn-r1/249-729.png",
+      "sha256": "1d1867b62252858d8c6b331b394582fa912efe30739596cd8cb428c32eb473b2"
+    },
+    {
+      "node": "250:877",
+      "path": "activity-rn-r1/250-877.png",
+      "sha256": "ce75aad766d307af02b26b59b85f327d527a1be21417f5ab6d9557b275d964f7"
+    },
+    {
+      "node": "250:977",
+      "path": "activity-rn-r1/250-977.png",
+      "sha256": "2d7a143ebe53e69bc3881be6a6fadc11812f89df21f222b68c4c1a096e51524b"
+    },
+    {
+      "node": "250:1050",
+      "path": "activity-rn-r1/250-1050.png",
+      "sha256": "55a13060d5c62205d3e33b66b431661dbb658ab70942ebe6af9a5539397e9e73"
+    },
+    {
+      "node": "250:1139",
+      "path": "activity-rn-r1/250-1139.png",
+      "sha256": "b9b5bae8143c908895d019f6bca6a025ec2277499c74c57d397ae4396e3ea499"
+    },
+    {
+      "node": "250:1228",
+      "path": "activity-rn-r1/250-1228.png",
+      "sha256": "f69ea8289e09842f847bab34dd3b1e747fb039242654cb3a80993fd85574afca"
+    },
+    {
+      "node": "250:1253",
+      "path": "activity-rn-r1/250-1253.png",
+      "sha256": "419011c4cd1a5ac23b25141736bdce2b44bdac481b09281fe4270a36e8e10643"
+    },
+    {
+      "node": "250:1332",
+      "path": "activity-rn-r1/250-1332.png",
+      "sha256": "758970b5481c92e0bdb851bbd0ade3b73fce1af36c1547faeda1043d7f41e357"
+    }
+  ],
+  "specSha256": "dd791e9839b95ec818e46158c0b96e8c0b331ee6952336e62be95a06394db598",
+  "errors": []
+}

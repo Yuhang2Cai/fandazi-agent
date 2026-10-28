@@ -191,3 +191,7 @@ AG07最终统一入口复核完成：15注册动作/14场景，run与finalize退
 
 
 AG07（2026-10-28）已获本次明确授权并合入双master，完整树/验收证据核查通过；合入后44项定向及validate通过。见[合入报告](verification/ag07-operations/2026-10-28-master-integration.md)。未推送/部署，性能债务延期。
+
+## ACT 活动任务与金币中心
+
+2026-10-28：用户已确认原生宿主内嵌RN、Android首期/iOS后续的技术方向，授权先文档和Figma、UI确认后再编码。[技术方案](superpowers/specs/2026-10-28-activity-rn-design.md)、[任务拆解](superpowers/plans/2026-10-28-activity-rn-implementation.md)和[设计索引](ui-design/activity-rn-r1.md)已落盘。新增活动状态页与五Tab设计，底栏顺序为首页、AI助手、订单、活动、我的。设计自检完成，ACT-01.5待用户确认，ACT-02—06未运行，无产品代码/APK/业务写入。分支codex/activity-rn-design；[本轮报告](verification/activity-rn/2026-10-28-design-review.md)。未合master。
