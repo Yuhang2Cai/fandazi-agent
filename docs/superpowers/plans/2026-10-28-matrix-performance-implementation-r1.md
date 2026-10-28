@@ -1,14 +1,16 @@
-# MP：Matrix 性能监控与 Web 平台实施计划 r1
+# MP：Matrix 性能监控与 Web 平台实施计划 r1.1
 
 > 执行者：同一个主 Agent，使用 executing-plans 技能按编号顺序执行开发、自测、冻结、验收、修复、文档与精确提交，不派子 Agent。本轮仅制定方案和计划；产品实施步骤尚未执行。用户审阅本稿后再开始产品实施，合入 master 仍须单独取得该次明确同意。
 
 **目标：** 建立以 Matrix 为主的 ANR、卡顿、冷启动和内存诊断链路，在独立内部 Web 平台中查看趋势、现场、问题状态和采集健康。
 
+**设备约束（2026-10-28修订）：** 用户仅有一台真机，本轮使用该机和串行模拟器镜像；MP-00核实型号/API/ABI/页大小，性能结论限定该设备。双档次真机比较为后续扩展，所有现有功能、单设备重复次数和开销阈值保留。启动总数调整为300次，稳态9轮、诊断10轮；服务端60000事件负载不变。所有步骤仍未运行。
+
 **架构：** Android独立监控库封装Matrix和系统补充证据，可靠队列上传独立Spring性能服务；专库保存事件、构建身份和聚合，Web同源展示；业务服务与遥测身份/重试隔离。
 
 **技术栈：** 现有AGP8.10.1/Gradle8.13/Kotlin2.1.20/JDK17，Matrix2.1.0起始候选与受控适配，Spring3.4.5/MySQL/Flyway，React/TypeScript/Vite/ECharts、Playwright、Macrobenchmark、Maestro。新增依赖的精确版本和摘要在MP-01闭合后锁定，后续不得漂移。
 
-**规格：** [技术方案r1](../specs/2026-10-28-matrix-performance-design-r1.md)。[验收场景矩阵](../../verification/matrix-performance/acceptance-matrix-r1.md)为本计划的必需输入；两份文件和计划验收段在实施前冻结完整摘要。
+**规格：** [技术方案r1.1](../specs/2026-10-28-matrix-performance-design-r1.md)。[验收场景矩阵](../../verification/matrix-performance/acceptance-matrix-r1.md)为本计划的必需输入；两份文件和计划验收段在实施前冻结完整摘要。保留原文件路径便于共享入口接续，修订依据见[单真机修订记录](../../verification/matrix-performance/single-device-amendment.md)。
 
 ## 共同执行约束
 
@@ -309,7 +311,7 @@ assert business_write_count_after == business_write_count_before
 
 文件：新benchmark类与`Measure-PerformanceOverhead.ps1`、服务负载驱动和Web性能旅程；新增`docs/verification/matrix-performance/performance-report.md`。不写入意图实验台账，因为本任务测移动监控而非意图/模型实验；若另改意图实验则按项目台账另记。
 
-- [ ] **MP-13.1** 固定B0/B1/B2精确树、同变体/编译/缓存、两台真机与服务负载；记录设备温度/电量/刷新率。通过：Q01输入不混淆，全部正式样本编号预生成；证据freeze/环境与APK SHA。
+- [ ] **MP-13.1** 固定B0/B1/B2精确树、同变体/编译/缓存、一台真机与服务负载；记录设备型号/API/ABI/页大小、温度/电量/刷新率。通过：Q01输入不混淆，全部正式样本编号预生成，性能结论限定该设备；证据freeze/环境与APK SHA。
 - [ ] **MP-13.2** 跑规格第9节启动/帧/CPU/PSS和诊断峰值矩阵。通过：Q02/Q03/Q04全部相对门槛成立，失败样本不剔除；证据Macrobenchmark/Perfetto/资源序列和统计脚本。
 - [ ] **MP-13.3** 跑100异常时延、1000离线补报、60000事件负载及10并发查询。通过：Q05/Q06逐ID唯一、时延和容量达标；证据事件发生/提交/Web可见时间及SQL回读。
 - [ ] **MP-13.4** 跑Web交互与包体增量，汇总基线、绝对值、增量和不确定性。通过：Q07和所有性能门槛成立；设备缺失/资源不足不能标通过，必要停止本轮并保留首次失败。
