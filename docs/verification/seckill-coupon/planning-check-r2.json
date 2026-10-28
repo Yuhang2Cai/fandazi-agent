@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-28",
+  "status": "文档与静态设计检查通过，等待用户确认",
+  "spec_sha256": "2e2f2ffa58648ab7f9904f372a869b3318ddebd5875af798f49fc9995d4e6767",
+  "visual_revision_sha256": "372f590fa7ab36dcf500b9aa7514857fa01b2ddac38297a32756715bc46316dc",
+  "requirements": 15,
+  "business_scenarios": 35,
+  "visual_scenarios": 5,
+  "steps": 22,
+  "screens": 19,
+  "local_links_checked": 16,
+  "figma_page": "296:2",
+  "structure_sha256": "284d86b34bbaba2c71703f4938d0b81428eb9a4bc7c36a133d576c707219607c",
+  "images": {
+    "purchase": {
+      "path": "docs/ui-design/seckill-coupon-r2-purchase.png",
+      "width": 1331,
+      "height": 1967,
+      "sha256": "5ddd345197f689903b8958a8f763203a82b295b09721755d445ed5e4fa49b5c8"
+    },
+    "merchant": {
+      "path": "docs/ui-design/seckill-coupon-r2-merchant.png",
+      "width": 1331,
+      "height": 1967,
+      "sha256": "060229bcdec3f09dfc0100af85f4dda940acd21969813db38efad2e9a839ae49"
+    },
+    "boundaries": {
+      "path": "docs/ui-design/seckill-coupon-r2-boundaries.png",
+      "width": 1331,
+      "height": 2874,
+      "sha256": "f40068cfe0fea0106f6fa1ebda4b0ec8f4d6e7deaeb70757322eec82f40be496"
+    },
+    "detail": {
+      "path": "docs/ui-design/seckill-coupon-r2-detail.png",
+      "width": 393,
+      "height": 852,
+      "sha256": "84bbf736ae49376da4469aba2589562a124589c3621db6ee236668d08656e484"
+    }
+  },
+  "product_tests": "未运行",
+  "apk": "未构建",
+  "performance": "未测量"
+}

@@ -201,3 +201,5 @@ MP单真机修订（2026-10-28）：用户仅有一台真机，技术方案/计�
 ## SK：秒杀购物券（2026-10-28）
 
 用户已同意商家发布、到点手动抢购及5分钟支付超时释放库存，要求先确认规格/Figma再开发。[技术规格r1](superpowers/specs/2026-10-28-seckill-coupon-design-r1.md)、[22步骤实施验收计划](superpowers/plans/2026-10-28-seckill-coupon-implementation-r1.md)、[19屏Figma确认清单](ui-design/seckill-coupon-r1.md)已完成；[本轮规划检查](verification/seckill-coupon/planning-review-r1.md)记录15项需求/35场景/三组截图及实际图层核对。SK01.1—3完成，SK01.4等待用户确认；业务代码、设备、API、APK和性能均未运行，不计产品通过。Agent文档分支codex/seckill-spec-design从master 63d2493建立，Phone只读基线afa44da；未合入、推送或部署。
+
+SK视觉整改r2（2026-10-28）：用户否定r1纯文本视觉后，19屏已重做为商品图、突出优惠价格、分段倒计时、三步商家表单及图形状态页。[最新设计与配图修订](ui-design/seckill-coupon-r2.md)、[r2检查报告](verification/seckill-coupon/planning-review-r2.md)提供新截图及实际图层证据；r1原规格全文不改，新增5项配图/视觉验收要求。最新审阅输入为规格r1+r2视觉修订，SK01.4仍待确认，产品开发未开始；未合master。
