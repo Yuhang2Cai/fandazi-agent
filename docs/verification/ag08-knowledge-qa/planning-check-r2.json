@@ -1,0 +1,47 @@
+{
+  "scope": "仅r2文档校验，不是产品验收",
+  "revisionBase": "1260331a602a45d82d8e9626879d738222966c15",
+  "relativeLinksChecked": 5,
+  "brokenLinks": [],
+  "steps": [
+    "AG08-00",
+    "AG08-01",
+    "AG08-02",
+    "AG08-03",
+    "AG08-04",
+    "AG08-05",
+    "AG08-06",
+    "AG08-07",
+    "AG08-08",
+    "AG08-09",
+    "AG08-10"
+  ],
+  "reviewItems": [
+    "R2-01",
+    "R2-02",
+    "R2-03",
+    "R2-04",
+    "R2-05",
+    "R2-06",
+    "R2-07"
+  ],
+  "originalR1DocumentHashesPreserved": true,
+  "documents": [
+    {
+      "path": "docs/superpowers/specs/2026-10-28-ag08-knowledge-qa-design-r2.md",
+      "sha256": "48D0ABBF4DDB7088BDAC1CF5EE9F9BA2BADDC98A8F98655C906A8EB817ABDE47",
+      "bytes": 17505
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-28-ag08-knowledge-qa-implementation-r2.md",
+      "sha256": "53299118FD48C0EE120C8C7E70995A9E557A3C302CF76AC52E9CB66B39B0388E",
+      "bytes": 9808
+    },
+    {
+      "path": "docs/verification/ag08-knowledge-qa/2026-10-28-design-review-r2.md",
+      "sha256": "1096ED2C4E8D9C47C80390923C4A938DC28D642A6B73BFD7ED0402441EF58C28",
+      "bytes": 5134
+    }
+  ],
+  "productTestsRun": false
+}
