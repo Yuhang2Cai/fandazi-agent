@@ -3206,3 +3206,46 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 - 实际结果：11唯一必需边界闭合；历史77义务限定复用、15旧开发夹具未运行不计通过。Agent2540离线/MySQL有效唯一身份、172实时身份逐项处置，不能称2712全部重跑或全绿。Spring411功能有效通过、2原SQL数量性能失败延期。模型0、性能采样0；两自有数据库恢复停止，8端口关闭。
 - 结论：可用性范围通过、性能债务经本次授权延期。原10%与全部历史失败/未测保留；无持续正确性硬阻塞。代码提交Agent250eed3/Phonee6877e2恰为隔离验证树。双master未变，合并仍须当次询问；AG07仅只读准备。
 - 报告：docs/verification/ag06-latency-resources/usability-close/acceptance.md、historical-boundaries.md、final-evidence-index.json及precise-commit-record.json。
+
+
+## AG07-E08-RV1：有界Agent/UI组合复验首错停止（2026-10-27）
+
+- 目的：验证上游拒绝/SSE修复后的真实组合、工具事实与确认边界；非性能测试。输入Agent3dff9e46/Phone d948c44c、原合成账号套餐、相同APK、持久化1/1/ON及既定准入参数。预定5文本/1确认/24发送，只执行一次。
+- 命令：python -X utf8 run_ui_revalidation_r1.py --execute；退出1。实际1文本/4模型发送/0确认/新订单0；get_deal_detail与create_purchase_quote真实回执成功，task停waiting_confirmation，UI结构采集缺失导致首错停止。后续4文本与确认未运行；原27发送失败保持。未测完整质量、随机稳定性及性能，不计通过。
+- 修复：仅测试采集器改为独占临时XML文件及原始命令记录；42离线/2隔离通过，一次run_ui_text_preflight_r1.py退出0、34ADB、模型/数据库/业务0。不能由新方法成功反推旧TTY失败原因。
+- 影响：08仍受阻，剩余20发送不自动结转；独立续验提案待批准。全部自有资源关闭，性能债务延期。源码/输入/环境/原始结果索引与复用边界详见docs/verification/ag07-operations/ag07-08.md及.runtime/acceptance/ag07-operations/ag07-08/ui-revalidation-r1-review.json。
+
+
+## AG07-E08-RM1：原会话续验前置与原生类型比较修复（2026-10-27）
+
+- 目的：原任务4输入/1确认/20发送有界续验；控制Agent a32b82bb/Phone bf48cc6e、同APK/账号/会话/数据及持久化1/1/ON，未进行性能测试。
+- 命令：run_ui_remaining_r1.py --execute，观察退出1；实际Maestro恢复0、随后比较器前置失败，模型0/文本0/确认0，读取12。orders/grants/tasks/runs两份已存证据全部一致，原失败保留。
+- 定位和修复：SQL Decimal/日期与JSON字符串表示不一致，1指定红测、46离线通过；修复精确585a6825隔离18通过/修改文件编译0。没有真实重跑、没有模型质量或性能结论。
+- 影响：20额度未消费但不自动转下一轮，08/09未完成；真实恢复前置仍须修复后验证。全部自有资源收回，报告及下一单轮提案已共享，未合master。
+
+
+### AG07-E08-RM2 / HC01（2026-10-27）
+
+目的：修复后的原会话续验前置及采集器互操作；不是性能测量。候选Agent585a6825/Phone bf48cc6e、原会话及数据不变。命令run_ui_remaining_r2.py --execute退出1：模型0/输入0/确认0，原生数据比较通过，业务页dump137；原始日志保留，未证明系统根因。修复只在验收采集器，494e575d的54开发/22隔离通过；run_hierarchy_preflight_r1.py单次退出0，2Maestro/26ADB/1结构读取109节点/61.3709秒、模型/DB/业务0。耗时仅诊断过程记录，不作为性能通过。较早截图为启动过渡，不作为同屏视觉验收。RM-R3未授权、08仍受阻；不重跑矩阵，独立报告见docs/verification/ag07-operations/ag07-08.md。
+
+
+### AG07-E08-RM3（2026-10-27）
+
+目的：原会话有界续验，候选494e575d/bf48，原数据/设备/APK保持。run_ui_remaining_r3.py --execute退出1，实际1文本/1客户端发送HTTP200/确认0。暂停后错误期待多对象歧义页导致失败；9SELECT/8Docker零模型只读核查确认paused、数量2、两授权撤销、订单无新增。另发现stdout GBK被UTF-8替换解码，原字节保留并单列离线GB18030旁证，不改判。56开发/24隔离修复通过及本机JVM显式标准流UTF-8验证；真实修复复验未运行，Agent质量未判通过。原32发送总量不是费用账单，性能债务不核销，详见08报告。
+
+
+### AG07-E08-RM4（2026-10-27）
+
+目的：原暂停任务有界续验，非性能矩阵。控制Agent071c2c5e/Phone38d0b00b、原账号/设备/APK、持久化1/1/ON，最多3文本/1确认/19发送。`run_ui_remaining_r4.py --execute`唯一执行退出1；实际1文本/1模型发送/1购买确认，新订单1（2份176元待支付），Maestro错误等待建单成功句失败，退款/限流取消未测。原暂停/恢复/fresh证据有效，confirm完整采集缺口保留。事后`read_rm4_stop_r1.py`9SELECT/8Docker退出0确认唯一执行、未支付/退款投诉0。新累计33客户端发送不是账单；本轮不代表整轮Agent质量通过。修复仅测试断言和后续零确认守卫，84隔离项通过，拟议RM-R5独立2文本0确认18发送未批准；性能债务继续延期。详见docs/verification/ag07-operations/ag07-08-rm4-result.md与ag07-08-rm5-preparation.md。
+
+
+### AG07-E08-RM5（2026-10-27）
+
+目的：已建单后剩余两段有界续验，非性能评测。候选16b9095a/371a6c70、同APK/原账号/原数据/1/1/ON持久化；`run_ui_remaining_r5.py --execute`观察退出1。实际0文本/0确认/0模型，原会话页面恢复通过、原键committed，但工具结果JSON字符串与dict整行比较误报，后两段未运行。旧/新真实记录离线解析7条结果后五组完整等值，比较器修复e3c5103b的17开发/87隔离通过；用原始已落盘事实直接重放前置通过，不调用任何模型/DB。保留整轮失败及未运行原生结构缺口，不统计为Agent质量通过；资源全归还，新单轮RM6待授权、性能债务不核销。详情docs/verification/ag07-operations/ag07-08-rm5-result.md。
+
+
+### AG07-FINAL-20261028
+
+目的：闭合08剩余UI/控制义务与09精确交付，不重跑性能或付费矩阵。控制版本Agent `c84713cf56daa36dab7807d7ff29768a4262ab47`、Phone `90397d711709169744e9506cc96277eadaf4ae2e`；同原账号/会话/对象、APK/API36/420dpi/font1.0，MySQL8.0.44真实持久化1/1/ON。RM6原运行5模型、合法退款缺原因等待，原整轮因驱动误断言失败保留；RM7—9为0模型前置失败，RM10 `run_ui_remaining_r10.py --execute`退出0，0模型、1被拒文本、0确认、20SELECT/30ADB，原订单唯一、退款取消、无新工具/业务。原历史发送共38，不等于账单或质量率。
+
+本轮正式离线六来源CLI退出0，1trial投影缺口仍不可评，四栏/安全和未知分开；14动作均只读核验通过。最终Agent1554唯一ID有效通过（1553+1行尾环境失败经相关14重验），Spring459通过、无跳过，真实B01六例通过，168Python编译及Maven package0。驱动表示修复和首次测试内存失败不混算；新轮与旧轮不合并质量分母。4重复APK清理、自有端口释放，性能债务延期，不合master。详见 `docs/verification/ag07-operations/acceptance.md`。

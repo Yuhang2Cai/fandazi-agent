@@ -37,14 +37,16 @@ def goal_case():
     configured = os.getenv("AG04_GOAL_MYSQL_CONFIG")
     assert configured, "缺少AG04_GOAL_MYSQL_CONFIG，GR-02真实MySQL测试不能跳过"
     values = json.loads(Path(configured).read_text(encoding="utf-8"))
-    assert values["port"] == 13336
+    # 明确私有配置才可选历史AG04或本轮AG07独占组件实例；不借用共享13336服务。
+    port=values["port"]
+    assert type(port) is int and port in {13326,13336}
     engine = create_engine(
         URL.create(
             "mysql+pymysql",
             username=values["user"],
             password=values["password"],
             host="127.0.0.1",
-            port=13336,
+            port=port,
             database="dianping_intent",
             query={"charset": "utf8mb4"},
         ),

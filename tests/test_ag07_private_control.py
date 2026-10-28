@@ -63,3 +63,30 @@ def test_unregistered_command_rejected_before_send(tmp_path,monkeypatch):
         with pytest.raises(ValueError):channel.request('bridge',payload={'op':'execute'})
         assert channel.sent==0
     finally:proc.stop(timeout=3)
+
+
+def test_ui_profile_allows_only_its_three_commands(tmp_path,monkeypatch):
+    """UI私有通道扩展不扩大07默认权限；错误profile/命令必须在管道发送前拒绝。"""
+    cls=api();monkeypatch.setattr('operations.local_files.verify_private',lambda p:None)
+    proc=child(tmp_path,'ok')
+    try:
+        channel=cls(proc,tmp_path,profile='ui_spring')
+        with pytest.raises(ValueError):channel.request('enable_models')
+        with pytest.raises(ValueError):channel.request('maintenance_on')
+        assert channel.sent==0
+        assert channel.request('hold_ordinary',timeout=3)=={'pid':1}
+        assert channel.request('release_ordinary',timeout=3)=={'pid':1}
+        with pytest.raises(ValueError):cls(proc,tmp_path,profile='unknown')
+    finally:proc.stop(timeout=3)
+
+
+def test_ui_binding_payload_rejects_before_process(tmp_path,monkeypatch):
+    """空会话前置只许规范身份，非法附带SQL或布尔账号在进程/数据库访问前被拒绝。"""
+    import pytest
+    from tests.ag07_operations.private_control import PrivateControl
+    monkeypatch.setattr('operations.local_files.verify_private',lambda root:None)
+    control=PrivateControl(None,tmp_path,profile='ui_spring')
+    for payload in ({'userId':True,'sessionId':'58f389f9-87c1-47af-946a-2a69108fb621'},
+                    {'userId':1,'sessionId':'bad'}, {'userId':1,'sessionId':'58f389f9-87c1-47af-946a-2a69108fb621','sql':'bad'}):
+        with pytest.raises(ValueError):control.request('bind_session',payload=payload)
+    assert control.sent==0

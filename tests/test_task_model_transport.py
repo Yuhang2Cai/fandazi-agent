@@ -278,11 +278,15 @@ def test_task_model_uses_only_explicit_proxy_and_one_original_request(monkeypatc
     def client(**kwargs):
         """记录连接配置后由真正httpx客户端构造请求，测试传输不联网或暴露凭据。"""
         observed.append(kwargs)
-        return original(transport=httpx.MockTransport(receive),trust_env=False)
+        return original(transport=httpx.MockTransport(receive),trust_env=False,
+                        event_hooks=kwargs.get('event_hooks'))
     monkeypatch.setattr(httpx,'AsyncClient',client)
     wire={'model':'synthetic-model','messages':[{'role':'user','content':'合成问题'}],'max_tokens':32}
     body=asyncio.run(providers.task_model_response(wire,'https://model.example.invalid/v1','synthetic-private'))
-    assert observed==[dict(timeout=35,trust_env=False,proxy=proxy)] and len(requests)==1
+    # AG07新增发送前观测，但不能因此放松原代理/超时/请求次数断言或漏掉钩子装配。
+    assert observed==[dict(timeout=35,trust_env=False,proxy=proxy,
+                          event_hooks={'request':[providers.async_model_request_hook]})]
+    assert len(requests)==1
     assert str(requests[0].url)=='https://model.example.invalid/v1/chat/completions'
     assert requests[0].headers['Authorization']=='Bearer synthetic-private'
     import json
