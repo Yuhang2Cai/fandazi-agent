@@ -72,3 +72,9 @@ config/acceptance/*ag07*.yaml text eol=lf
 config/acceptance/tasks/ag07*.yaml text eol=lf
 # r2规格独立冻结，不因Windows检出转换改变其摘要。
 docs/superpowers/specs/2026-10-27-ag07-operations-design-r2.md -text
+
+# Matrix规划采用全文摘要冻结；固定这四份新文档为LF，避免Windows归档改变验收输入。
+docs/superpowers/specs/2026-10-28-matrix-performance-design-r1.md text eol=lf
+docs/superpowers/plans/2026-10-28-matrix-performance-implementation-r1.md text eol=lf
+docs/verification/matrix-performance/acceptance-matrix-r1.md text eol=lf
+docs/verification/matrix-performance/planning-review-r1.md text eol=lf

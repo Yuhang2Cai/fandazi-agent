@@ -191,3 +191,7 @@ AG07最终统一入口复核完成：15注册动作/14场景，run与finalize退
 
 
 AG07（2026-10-28）已获本次明确授权并合入双master，完整树/验收证据核查通过；合入后44项定向及validate通过。见[合入报告](verification/ag07-operations/2026-10-28-master-integration.md)。未推送/部署，性能债务延期。
+
+## MP：Matrix性能监控规划（2026-10-28）
+
+已按用户选型编写[技术方案r1](superpowers/specs/2026-10-28-matrix-performance-design-r1.md)、[15阶段实施计划](superpowers/plans/2026-10-28-matrix-performance-implementation-r1.md)及[73场景族验收矩阵](verification/matrix-performance/acceptance-matrix-r1.md)，覆盖ANR、卡顿、冷启动、Java/Native内存、可靠上报及独立Web。Agent文档从master `4e1b753`创建隔离分支，Phone只读基线`afa44da`；[本轮规划核查](verification/matrix-performance/planning-review-r1.md)单独记录。所有实施步骤未执行，兼容/性能未测量，方案待审阅；不改变AG06性能债务。未推送/部署/合master。
