@@ -106,4 +106,3 @@ def test_faq_admission_fix_smoke_uses_r6_r24_r34_r20_and_agent_r19() -> None:
     }
     with pytest.raises(ValueError, match="冒烟轮次未登记"):
         formal_smoke.attempt_configuration("r7")
-

@@ -57,4 +57,3 @@ def test_validated_purchase_payment_graph_requires_payment_completion():
     single=build_initial_goal_contracts(initial,request,DAGPlan('plan','model','v1',(create,),(goal,)))
     assert combined[0].constraints['desired_outcome']=='order_paid'
     assert 'desired_outcome' not in single[0].constraints
-

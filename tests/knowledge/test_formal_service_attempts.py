@@ -288,4 +288,3 @@ def test_repaired_formal_folder_is_registered_by_every_driver(module_name: str) 
     assert module.require_formal_folder("formal-r9") == "formal-r9"
     with pytest.raises(ValueError, match="未登记正式轮次"):
         module.require_formal_folder("formal-r10")
-

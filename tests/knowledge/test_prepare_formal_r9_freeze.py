@@ -54,4 +54,3 @@ def test_r9_reuses_passed_quality_and_newdoc_but_preserves_r8_performance_failur
     assert any(path.endswith("formal-r8/performance/matrix-summary.json") for path in paths)
     assert any(path.endswith("performance-identity-red-r1.xml") for path in paths)
     assert any(path.endswith("performance-identity-green-r2.xml") for path in paths)
-

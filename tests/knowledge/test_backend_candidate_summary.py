@@ -40,4 +40,3 @@ def test_junit_summary_keeps_tests_failures_errors_and_skips(tmp_path: Path) -> 
         "skipped": 1,
         "time_seconds": 2.5,
     }
-
