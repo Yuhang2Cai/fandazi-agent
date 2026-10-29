@@ -20,6 +20,14 @@ import jsonschema
 import yaml
 
 
+# 只有这组已经完成独立验收并进入 master 的提交可以成为历史冻结输入的后继。
+# 固定在代码中可避免仅篡改登记 YAML 就放宽验收边界。
+_AUTHORIZED_FROZEN_SUCCESSOR_COMMITS = frozenset({
+    "12dbb6b990fd74cfacc51dfa4889ee85ab07e33f",
+})
+_FROZEN_SUCCESSOR_REGISTRY = Path("config/acceptance/authorized-frozen-successors.yaml")
+
+
 class ManifestError(ValueError):
     """表示策略或任务清单在执行前无法建立可信边界。"""
 
@@ -559,6 +567,42 @@ def _read_frozen_candidate_bytes(
     return filtered.stdout
 
 
+def resolve_authorized_frozen_digest(
+    repository_root: Path,
+    relative: str,
+    frozen_sha: str,
+    actual_sha: str,
+) -> str:
+    """解析冻结摘要或已验收后继，并返回应绑定到本轮证据的真实摘要。
+
+    参数：仓库根、仓库相对路径、历史冻结摘要和当前候选摘要。
+    返回：原摘要未变化时返回原摘要；命中精确授权后继时返回当前候选摘要。
+    异常：登记文档结构非法、提交未授权或任一摘要不匹配时抛出 `ManifestError`。
+    """
+    if actual_sha == frozen_sha:
+        return actual_sha
+    registry_path = (Path(repository_root) / _FROZEN_SUCCESSOR_REGISTRY).resolve()
+    if not registry_path.is_file():
+        raise ManifestError("冻结摘要与候选检出字节不一致")
+    document = _read_yaml(registry_path, "冻结后继登记")
+    if (
+        set(document) != {"schema_version", "successors"}
+        or document.get("schema_version") != "authorized-frozen-successors-v1"
+        or not isinstance(document.get("successors"), dict)
+    ):
+        raise ManifestError("冻结后继登记结构非法")
+    successor = document["successors"].get(relative)
+    if (
+        not isinstance(successor, dict)
+        or set(successor) != {"frozen_sha256", "successor_sha256", "authorized_commit"}
+        or successor.get("frozen_sha256") != frozen_sha
+        or successor.get("successor_sha256") != actual_sha
+        or successor.get("authorized_commit") not in _AUTHORIZED_FROZEN_SUCCESSOR_COMMITS
+    ):
+        raise ManifestError("冻结摘要与候选检出字节不一致")
+    return actual_sha
+
+
 def load_task_manifest(
     path: Path,
     schema_path: Path,
@@ -602,13 +646,21 @@ def load_task_manifest(
                 field_path,
             )
             actual_sha = hashlib.sha256(candidate_bytes).hexdigest()
-            if actual_sha != entry["sha256"]:
-                raise ManifestError(f"{field_path}.sha256 与候选检出字节不一致")
+            try:
+                evidence_sha = resolve_authorized_frozen_digest(
+                    repository_root,
+                    relative,
+                    entry["sha256"],
+                    actual_sha,
+                )
+            except ManifestError as exc:
+                raise ManifestError(f"{field_path}.sha256 与候选检出字节不一致") from exc
             normalized_entries.append(
                 FrozenInput(
                     role=role,
                     path=relative,
-                    sha256=entry["sha256"],
+                    # 授权后继必须以本轮真实字节绑定证据，不能继续沿用历史摘要。
+                    sha256=evidence_sha,
                     denominator=entry.get("denominator"),
                 )
             )

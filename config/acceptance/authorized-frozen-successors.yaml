@@ -1,0 +1,32 @@
+# 历史验收清单中的冻结哈希保持不变；这里只登记其后经独立验收并合入 master 的精确后继。
+# 加载器同时核对固定授权提交、原摘要和后继摘要；未登记字节仍按冻结漂移拒绝。
+schema_version: authorized-frozen-successors-v1
+successors:
+  config/contracts/agent-protocol-v1.yaml:
+    frozen_sha256: 7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad
+    successor_sha256: 808230cfe45d8f4b313e8c6e569902e6cf1e5437b9bc549972e8076f27c2b2ad
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/agent-tools-v1.yaml:
+    frozen_sha256: 2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be
+    successor_sha256: 33fc26fedba15d08f9cd5ed81a264ec1172283c49d411d2d336cf17443029082
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/agent-protocol-v2.yaml:
+    frozen_sha256: c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0
+    successor_sha256: 625b762f148d30d6220fa1b492e9dce0b327066210005daa1e2ad5c4af580404
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/agent-protocol-v2.1.yaml:
+    frozen_sha256: 243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd
+    successor_sha256: f8100a273242bf15bffef487de482feb0a461e6f582d5be948c33e19d3518d77
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/manifest.yaml:
+    frozen_sha256: f9823840157aabf0b4ababe57c25ef81c917fecf1d56ba619d79a306e15f898e
+    successor_sha256: df77ea79da52fe50c7c2725243eb20236319e9885a8b77591b646cc5c2338fa2
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/agent-tools-v2.1.yaml:
+    frozen_sha256: 4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2
+    successor_sha256: e62ce59e8a268b5cd9321ce950f573381e5dfd7022a2da2012d729d633ba7a9a
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f
+  config/contracts/agent-protocol-v2.3.yaml:
+    frozen_sha256: 4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d
+    successor_sha256: b1bcb761659e7f54ed35e64f8661573f60eef284a1ca3062091a5dce22f3467a
+    authorized_commit: 12dbb6b990fd74cfacc51dfa4889ee85ab07e33f

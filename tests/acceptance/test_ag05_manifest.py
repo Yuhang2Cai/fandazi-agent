@@ -15,7 +15,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-from tests.acceptance.models import Stage, load_policy, load_task_manifest, resolve_repository_roots
+from tests.acceptance.models import (
+    Stage,
+    load_policy,
+    load_task_manifest,
+    resolve_authorized_frozen_digest,
+    resolve_repository_roots,
+)
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -82,7 +88,9 @@ def test_ag05_frozen_hashes_match_fresh_git_checkout_bytes() -> None:
                 shell=False,
             )
             actual = hashlib.sha256(completed.stdout).hexdigest()
-            if actual != item["sha256"]:
+            try:
+                resolve_authorized_frozen_digest(ROOT, relative, item["sha256"], actual)
+            except ValueError:
                 mismatches.append(relative)
 
     assert mismatches == []

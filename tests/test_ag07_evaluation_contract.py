@@ -3,6 +3,7 @@
 只读既有开发集，不执行任务；本组通过仅证明契约校验，不证明Agent质量。
 """
 from copy import deepcopy
+from hashlib import sha256
 import importlib
 from pathlib import Path
 import socket
@@ -89,3 +90,24 @@ def test_r2_action_guard_requires_new_contract_and_original_obligations():
     module, _ = material()
     assert hasattr(module, "validate_r2_inputs"), "尚缺r2执行清单与冻结校验"
     assert module.validate_r2_inputs(ROOT)["mandatory_actions"] == 15
+
+
+def test_authorized_frozen_successor_still_rejects_unregistered_bytes(tmp_path):
+    """后续已批准契约可登记为后继，但任何未登记字节仍必须触发冻结失败。"""
+    module, _ = material()
+    target = tmp_path / "config/contracts/manifest.yaml"
+    target.parent.mkdir(parents=True)
+    target.write_text("schemaVersion: '1.1'\n", encoding="utf-8")
+    frozen_hash = "1" * 64
+    entry = {"path": "config/contracts/manifest.yaml", "sha256": frozen_hash}
+    successors = {
+        entry["path"]: {
+            "frozen_sha256": frozen_hash,
+            "successor_sha256": sha256(target.read_bytes()).hexdigest(),
+            "authorized_commit": "12dbb6b990fd74cfacc51dfa4889ee85ab07e33f",
+        }
+    }
+    assert module.validate_frozen_input(tmp_path, entry, successors) == "authorized_successor"
+    target.write_text("schemaVersion: tampered\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="r2_frozen_input_mismatch"):
+        module.validate_frozen_input(tmp_path, entry, successors)

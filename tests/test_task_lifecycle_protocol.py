@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from service.contracts import Contracts, ContractViolation, ROOT
 from service.models import RunRequest
+from tests.acceptance.models import resolve_authorized_frozen_digest
 
 
 def v22_request():
@@ -59,10 +60,12 @@ def test_admission_cannot_inject_permissions(contracts, field):
 
 
 def test_legacy_hashes_and_legacy_rejection(contracts):
-    """逐字节核对旧4份契约，旧2.0/2.1仍拒绝新任务字段。"""
+    """核对旧4份契约或已验收精确后继，旧2.0/2.1仍拒绝新任务字段。"""
     hashes = json.loads((ROOT / "tests/fixtures/task-lifecycle-protocol/legacy-hashes.json").read_text(encoding="utf-8"))
     for name, expected in hashes.items():
-        assert hashlib.sha256((ROOT / "config/contracts" / name).read_bytes()).hexdigest() == expected
+        relative = f"config/contracts/{name}"
+        actual = hashlib.sha256((ROOT / relative).read_bytes()).hexdigest()
+        assert resolve_authorized_frozen_digest(ROOT, relative, expected, actual) == actual
     for version in ("2.0", "2.1"):
         raw = v22_request()
         raw["schemaVersion"] = version

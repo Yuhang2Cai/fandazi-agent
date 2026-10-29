@@ -108,6 +108,59 @@ def test_rejects_frozen_file_digest_mismatch(tmp_path: Path) -> None:
         models.load_task_manifest(manifest_path, schema_copy, models.load_policy(POLICY_PATH))
 
 
+def test_accepts_only_registered_successor_for_frozen_input(tmp_path: Path) -> None:
+    """已验收提交可登记冻结后继，但登记后的任意额外字节变化仍必须关闭。"""
+    models = _models()
+    manifest_path = _write_manifest(tmp_path)
+    schema_copy = tmp_path / "config" / "acceptance" / "task-manifest.schema.yaml"
+    schema_copy.write_bytes(SCHEMA_PATH.read_bytes())
+    specification = tmp_path / "docs" / "spec.md"
+    frozen_sha = hashlib.sha256(specification.read_bytes()).hexdigest()
+    specification.write_text("已验收的后继规格\n", encoding="utf-8", newline="\n")
+    successor_sha = hashlib.sha256(specification.read_bytes()).hexdigest()
+
+    # 清单继续保留历史冻结摘要；独立登记文件只放行指定提交产生的精确后继字节。
+    payload = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    payload["frozen_inputs"]["specifications"][0]["sha256"] = frozen_sha
+    manifest_path.write_text(
+        yaml.safe_dump(payload, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+    registry = tmp_path / "config" / "acceptance" / "authorized-frozen-successors.yaml"
+    registry.write_text(
+        yaml.safe_dump(
+            {
+                "schema_version": "authorized-frozen-successors-v1",
+                "successors": {
+                    "docs/spec.md": {
+                        "frozen_sha256": frozen_sha,
+                        "successor_sha256": successor_sha,
+                        "authorized_commit": "12dbb6b990fd74cfacc51dfa4889ee85ab07e33f",
+                    }
+                },
+            },
+            allow_unicode=True,
+            sort_keys=False,
+        ),
+        encoding="utf-8",
+    )
+
+    manifest = models.load_task_manifest(
+        manifest_path,
+        schema_copy,
+        models.load_policy(POLICY_PATH),
+    )
+    assert manifest.frozen_inputs["specifications"][0].sha256 == successor_sha
+
+    specification.write_text("登记后又被篡改\n", encoding="utf-8", newline="\n")
+    with pytest.raises(models.ManifestError, match="候选检出字节"):
+        models.load_task_manifest(
+            manifest_path,
+            schema_copy,
+            models.load_policy(POLICY_PATH),
+        )
+
+
 def test_accepts_git_clean_checkout_bytes_after_new_eol_attribute(tmp_path: Path) -> None:
     """已有工作树仅残留旧行尾时，应按 Git 候选检出字节核对冻结摘要。
 
