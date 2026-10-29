@@ -1,6 +1,6 @@
 # 秒杀购物券实施与验收计划 r3 · 仅用户端
 
-日期：2026-10-28。阶段：C05功能、质量、真实运行、精确构建、性能、报告、精确提交和APK清理均已闭合；活动中心最新 master 已整合进双仓秒杀分支并完成受影响复验，仅本次合并决策待处理。输入：[r1交易规格](../specs/2026-10-28-seckill-coupon-design-r1.md)+[r3范围修订](../specs/2026-10-28-seckill-coupon-design-r3.md)+[用户设计r3](../../ui-design/seckill-coupon-r3.md)。遵循[项目级验收流程](../../verification/acceptance-workflow.md)。
+日期：2026-10-28。阶段：C05功能、质量、真实运行、精确构建、性能、报告、精确提交、APK清理及双仓本地 `master` 合入均已闭合；合入后共享契约、迁移、安全、RN 和 Android 构建已复验。输入：[r1交易规格](../specs/2026-10-28-seckill-coupon-design-r1.md)+[r3范围修订](../specs/2026-10-28-seckill-coupon-design-r3.md)+[用户设计r3](../../ui-design/seckill-coupon-r3.md)。遵循[项目级验收流程](../../verification/acceptance-workflow.md)。
 
 本计划替代r1实施计划；旧文件保留历史，不继续执行其商家步骤。仍由同一主Agent完成开发、自测、冻结、按步骤验收和精确提交。下列每步必须记录候选版本、命令、退出码、实际结果和安全证据路径；未运行不能勾选。非UI行为先建立指定断言，UI按确认Figma到XML。
 
@@ -44,7 +44,7 @@
 - [x] **SK05.2** 固定质量与性能：完全沿用r1第8.1节1/20/50并发各3批、20轮开抢、帧样本、100笔积压及真实300秒要求；SK-C34全部达标且全部分母保留，证据为原始数据与统计。
 - [x] **SK05.3** 最终全量与精确隔离构建：适用后端/Android/Agent和完整用户组合通过；从精确候选快照构建JAR/APK，核对运行身份；SK-C35及30个必需场景齐全，保留命令、结果和输入清单。
 - [x] **SK05.4** 报告、精确提交和清理：五维结论、首次失败/复验和遗留项完整；提交树与候选一致；6个被替代APK共1193396193字节及恢复校验临时目录已移入回收站，原路径不存在，最终双APK哈希不变；共享进度已回写。
-- [ ] **SK05.5** 本次合并决策：询问用户是否合master，仅当次明确同意后执行并核树；未同意保持待合并，不推送或部署。
+- [x] **SK05.5** 本次合并决策：用户于 2026-10-29 明确回复“合入master”；双仓均以 `--ff-only` 合入并核树，合后复验通过。仅本地合入，未推送、未部署。
 
 ## 文件与证据边界
 
@@ -52,4 +52,4 @@ Phone改动仅覆盖活动/时间/资格/预留/配额/结算/超时领域、必
 
 30个必需场景：SK02覆盖C03/C36；SK03覆盖C08—25；SK04覆盖C26—33；SK05覆盖C34—35和最终全场景。原19屏及35场景不是本轮分母；移出项不当通过项。
 
-19个活动执行步骤保留稳定编号，另4个商家步骤明确移出。[r3检查报告](../../verification/seckill-coupon/scope-review-r3.md)、[开发记录](../../verification/seckill-coupon/development-progress.md)、[C05报告](../../verification/seckill-coupon/candidate-c05-acceptance.md)与[master更新整合报告](../../verification/seckill-coupon/2026-10-29-activity-master-update-integration.md)登记证据后回写本计划。原始证据保存工作树`.runtime/acceptance/seckill-coupon/`；SK02.1—SK05.4及后续共享节点复验已通过，仅SK05.5等待本次明确合并同意。
+19个活动执行步骤保留稳定编号，另4个商家步骤明确移出。[r3检查报告](../../verification/seckill-coupon/scope-review-r3.md)、[开发记录](../../verification/seckill-coupon/development-progress.md)、[C05报告](../../verification/seckill-coupon/candidate-c05-acceptance.md)、[master更新整合报告](../../verification/seckill-coupon/2026-10-29-activity-master-update-integration.md)与[最终合入报告](../../verification/seckill-coupon/2026-10-29-master-integration.md)登记证据后回写本计划。原始证据保存工作树`.runtime/acceptance/seckill-coupon/`；SK02.1—SK05.5 全部通过。

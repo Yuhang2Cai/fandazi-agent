@@ -1,15 +1,15 @@
 # 秒杀用户端验收状态
 
-日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；随后已把活动中心的最新本地 `master` 整合进两个秒杀分支，解决安全配置、Flyway 版本及网络测试兼容问题，并重跑受影响验收。SK05.4 已闭合；仅 SK05.5 等待本次合并决策。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
+日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；活动中心更新已整合，用户明确授权后两个秒杀分支均以仅快进方式进入本地 `master`，合后共享契约、迁移、安全、RN 和 Android 构建复验通过。SK05.1—SK05.5 全部闭合。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
 
-原 C05 报告见[C05验收报告](candidate-c05-acceptance.md)，当前合并候选及新增失败/复验见[活动 master 更新整合报告](2026-10-29-activity-master-update-integration.md)，场景到证据映射见[30场景索引](scenario-evidence-index.md)。所有开发、自测、冻结、修复和复验均由同一主 Agent 完成。
+原 C05 报告见[C05验收报告](candidate-c05-acceptance.md)，冲突修复见[活动 master 更新整合报告](2026-10-29-activity-master-update-integration.md)，本地合入及合后复验见[最终合入报告](2026-10-29-master-integration.md)，场景到证据映射见[30场景索引](scenario-evidence-index.md)。所有开发、自测、冻结、修复和复验均由同一主 Agent 完成。
 
 ## 候选身份
 
-- Phone/Spring：`codex/feat-seckill-user`，当前整合提交 `5158eb632ea6549ca5f9616bb0ba703c16ecfe72`，已包含本地 `master` `1b8f533a9c0f60ce5dfff05eb19c1d01436a3863`；原秒杀提交 `d95e8cdba995dc3bc982e148818e7704caa2b895` 保留为祖先。
-- Agent：`codex/seckill-spec-design`，当前整合提交 `5345de9ea78612cf6927a3f6dcd3c8bc176003f5`，已包含本地 `master` `1846d021191ce1520847abdfd3b5fca9137c21be`；原契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f` 保留为祖先。
+- Phone/Spring：本地 `master` 已仅快进到 `5158eb632ea6549ca5f9616bb0ba703c16ecfe72`，与 `codex/feat-seckill-user` 精确同树；原秒杀提交 `d95e8cdba995dc3bc982e148818e7704caa2b895` 保留为祖先。
+- Agent：本地 `master` 先仅快进到 `458e87e8273dd7b97dd7145face43b4b688be076`，随后仅增加本合入报告及状态回写提交；`codex/seckill-spec-design` 已完整成为祖先，原契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f` 保留为祖先。
 - 精确 Phone 快照：2409 个跟踪文件，缺失 0、差异 0。
-- 当前整合应用 APK：SHA256 `1C9E1CE59FF2401772E64D4968138C2FEBA85A96078C0782C928A3B2F2760393`；测试 APK：SHA256 `D7881AC1CF038FA7383FA5D485A3191DBA2B14553D479A8E9245152C17E3A2DF`。上一 C05 双包已移入回收站。
+- 当前 `master` 应用 APK：SHA256 `F6E55271C643BACA0C46C5112436E32EC762DB9B3009D3C94DB08B704DCBEEAA`；测试 APK：SHA256 `126DC1715D12E9578B9C5FB5240443B1773EB0D36AE1BE321398AA9413A0BFF6`。被替代的功能 worktree 双包已移入回收站。
 
 ## 关键结果
 
@@ -23,7 +23,7 @@
 | SK05.2 / C34 | 后端 900 请求、100 积压、真机 20 轮、120 次帧操作 | 通过；边界最大 560 ms，帧 P95 8.51464 ms，冻结帧 0。 |
 | SK05.3 / C35 | 原 C05 全量证据；整合后 Android 483 项、lint、双 APK、Agent 94 项、Spring 受影响 21 项及 JAR | 通过；原完整范围见 C05 报告，本轮共享节点新运行见整合报告。 |
 | SK05.4 | 五维报告、Phone 精确提交、共享进度和清理 | 通过；6 个旧 APK 共 1193396193 字节及恢复校验临时目录已移入回收站，原路径复查不存在，最终双 APK 哈希不变。 |
-| SK05.5 | 合并决策 | 未执行；未合 `master`、未推送、未部署。 |
+| SK05.5 | 合并决策 | 通过；用户明确授权，双仓 `--ff-only` 合入并完成合后复验。未推送、未部署。 |
 
 ## 五维结论
 
@@ -33,4 +33,4 @@
 4. 源码可构建性：精确 Phone 提交树与隔离快照一致，Android 构建退出 0；Agent 契约 94 项通过。
 5. 性能：后端固定矩阵、100 积压和真机边界/帧均达到冻结门槛，结论限定本轮固定条件。
 
-SK05.4 已闭合。当前只需按项目规则取得用户对本次合入 `master` 的明确决定；未获同意前不合并、不推送、不部署。
+SK05.1—SK05.5 已闭合。当前已本地合入两个 `master`；未推送、未部署，功能分支和平台管理的 worktree 暂保留。
