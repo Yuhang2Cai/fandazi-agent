@@ -76,6 +76,7 @@ gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDe
 - 原应用数据归档 SHA256 为 `D6E6B0B8CD5B15302E5A5CE3F8A38BDAD463E85D54F25B9DDBECC805B7BA4DDD`；6 个数据文件逐一核对，差异 0。
 - 测试包 `com.fandazi.app.test` 已卸载；仅移除本任务 `adb reverse tcp:13382`，保留其他任务的 `gnirehtet31416`、`tcp:18130`、`tcp:18132`，未触碰 `com.fandazi.app.performance`。
 - 活动夹具恢复原开始/结束/状态并保存 `restored-activity.json`。真机释放后已立即通知评测体系会话 `01a18110-4285-71d2-8147-b190da5bee1c` 可接管使用。
+- 验收结束后只停止经命令行核对属于本任务的故障代理 PID 85284 和 Spring PID 57956；13381、13382、13384 均不再监听。未停止其他任务进程，未操作 Docker。
 
 ## APK 清理记录
 
