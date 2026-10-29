@@ -6,7 +6,7 @@
 
 需求、代码、真实运行、精确源码构建和适用性能均达到冻结标准，30 个必需场景已有对应证据。最终 Phone/Spring 候选已精确提交为 `d95e8cdba995dc3bc982e148818e7704caa2b895`，Agent 契约与验收主体提交为 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f`。尚未合入任一 `master`、未推送、未部署。
 
-唯一未闭合项是例行旧 APK 文件删除：已精确核对 6 个被替代文件，但本机执行策略拒绝 `Remove-Item`，因此本轮删除数为 0，不能把 SK05.4 标为完成。该限制不影响产品、测试、真机或提交内容，但在文件实际删除前不申请合入 `master`。
+例行旧 APK 清理已在用户明确要求后通过文件资源管理器完成：6 个被替代文件均移入回收站，原路径复查为不存在；恢复校验临时目录也已移入回收站。最终 C05 双 APK 的路径、大小和 SHA256 随后重新核对一致，因此 SK05.4 已闭合。当前只剩 SK05.5 的本次合并决策；尚未合入 `master`、未推送、未部署。
 
 ## 候选身份与冻结边界
 
@@ -80,7 +80,7 @@ gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDe
 
 ## APK 清理记录
 
-C03 已实际删除 61 份旧/重复 APK，共 273370382 字节。本轮盘点时 D 盘可用空间为 77130174464 字节；构建与清理尝试后读取为 77131386880 字节。本轮拟删除但被执行策略拒绝的 6 个文件共 1193396193 字节：
+C03 已实际删除 61 份旧/重复 APK，共 273370382 字节。本轮盘点时 D 盘可用空间为 77130174464 字节，早先构建与清理尝试后读取为 77131386880 字节。用户随后明确要求由 Agent 手动清理，以下 6 个已被最终 C05 包替代的 APK 共 1193396193 字节，均通过文件资源管理器移入回收站：
 
 1. `D:/project/phone-agent/.runtime/seckill-c03/phone/android-app/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk`
 2. `D:/project/phone-agent/.runtime/seckill-c03/phone/android-app/app/build/outputs/apk/debug/app-debug.apk`
@@ -89,7 +89,7 @@ C03 已实际删除 61 份旧/重复 APK，共 273370382 字节。本轮盘点�
 5. `D:/project/phone-agent/.worktrees/codex/seckill-user/.runtime/acceptance/seckill-coupon/sk05-true-device/candidate-device-app.apk`
 6. `D:/project/phone-agent/.worktrees/codex/seckill-user/.runtime/acceptance/seckill-coupon/sk05-true-device/original-phone-app.apk`
 
-最终仅应保留上文 C05 应用包和测试包。系统临时目录 `C:/Users/caid0/AppData/Local/Temp/seckill-restore-verify-20261029` 的恢复校验副本也因同一策略未能删除；其中不含密钥，但在工具策略允许或用户手工处理后应一并移除。
+清理后逐项执行 `Test-Path`，上述 6 个原路径存在数为 0；系统临时目录 `C:/Users/caid0/AppData/Local/Temp/seckill-restore-verify-20261029` 也已移入回收站并复查不存在。最终仅保留上文 C05 应用包和测试包，复核大小分别为 238797451 和 574747 字节，SHA256 与候选身份一致。清理后审计时 D 盘可用空间为 75666980864 字节；由于回收站未清空且主机有其他会话并发使用磁盘，不把该值与早先读数的变化归因于本次清理。为避免永久删除回收站中的无关用户文件，本轮没有清空回收站；本次 6 个 APK 和临时目录仍可恢复。
 
 ## 五维结论与遗留项
 
@@ -99,4 +99,4 @@ C03 已实际删除 61 份旧/重复 APK，共 273370382 字节。本轮盘点�
 4. 源码可构建性：Phone 提交树与隔离快照 2409 个文件一致，Android 全量/lint/双 APK 构建退出 0；后端运行源码沿 C04 精确隔离构建限定复用；Agent 94 项新运行通过。
 5. 性能：后端矩阵、100 积压、真机 20 轮边界和 120 次帧操作全部达到冻结门槛，结论只适用于本次固定设备、数据、缓存与编译条件。
 
-保留限制：真实模型组合只证明协议 2.0/工具 1.1，不冒充 2.2/2.3 在线运行；退款只到 `REQUESTED`，不声称自动到账；没有真实支付渠道或核销后台；15 项条件跳过与 lint 警告保留。SK05.5 仍等待本次合并决策，且在旧 APK 实际清理前不请求合并。
+保留限制：真实模型组合只证明协议 2.0/工具 1.1，不冒充 2.2/2.3 在线运行；退款只到 `REQUESTED`，不声称自动到账；没有真实支付渠道或核销后台；15 项条件跳过与 lint 警告保留。SK05.4 已闭合，SK05.5 仍等待用户对本次合并的明确决定。
