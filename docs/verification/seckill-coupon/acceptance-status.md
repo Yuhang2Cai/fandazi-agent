@@ -1,13 +1,13 @@
 # 秒杀用户端验收状态
 
-日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；精确提交已完成 Phone/Spring，Agent 提交进行中。旧 APK 删除被本机执行策略阻止，因此 SK05.4 尚未闭合；SK05.5 等待本次合并决策。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
+日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；Phone/Spring 与 Agent 契约候选均已精确提交。旧 APK 删除被本机执行策略阻止，因此 SK05.4 尚未闭合；SK05.5 等待本次合并决策。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
 
 最终报告见[C05验收报告](candidate-c05-acceptance.md)，场景到证据映射见[30场景索引](scenario-evidence-index.md)。所有开发、自测、冻结、修复和复验均由同一主 Agent 完成。
 
 ## 候选身份
 
 - Phone/Spring：`codex/feat-seckill-user`，提交 `d95e8cdba995dc3bc982e148818e7704caa2b895`，基线 `afa44da6826c07b33a06ece4d3797082904aaa23`。
-- Agent：`codex/seckill-spec-design`，基线 `74dd3915aa59d0d9ef795e988ae92c5808fa395c`，提交号待本轮文档与契约精确提交后回写。
+- Agent：`codex/seckill-spec-design`，基线 `74dd3915aa59d0d9ef795e988ae92c5808fa395c`，契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f`。
 - 精确 Phone 快照：2409 个跟踪文件，缺失 0、差异 0。
 - 最终应用 APK：SHA256 `187A2B5954D12EA5865F2A213CA129082FEA4FF371BEA73C7145B5E8FBEA1BF9`；测试 APK：SHA256 `3D5CC3FE39E8A200AD16FE93611B17049CDFCB17849036E3118BE6300E07EFD5`。
 
@@ -33,4 +33,4 @@
 4. 源码可构建性：精确 Phone 提交树与隔离快照一致，Android 构建退出 0；Agent 契约 94 项通过。
 5. 性能：后端固定矩阵、100 积压和真机边界/帧均达到冻结门槛，结论限定本轮固定条件。
 
-只有旧 APK 实际清理、Agent 精确提交登记完成后才闭合 SK05.4；随后再向用户询问是否合入 `master`。
+只有旧 APK 实际清理后才闭合 SK05.4；随后再向用户询问是否合入 `master`。

@@ -4,14 +4,14 @@
 
 ## 结论
 
-需求、代码、真实运行、精确源码构建和适用性能均达到冻结标准，30 个必需场景已有对应证据。最终 Phone/Spring 候选已精确提交为 `d95e8cdba995dc3bc982e148818e7704caa2b895`；Agent 契约候选将在本报告随同提交后登记提交号。尚未合入任一 `master`、未推送、未部署。
+需求、代码、真实运行、精确源码构建和适用性能均达到冻结标准，30 个必需场景已有对应证据。最终 Phone/Spring 候选已精确提交为 `d95e8cdba995dc3bc982e148818e7704caa2b895`，Agent 契约与验收主体提交为 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f`。尚未合入任一 `master`、未推送、未部署。
 
 唯一未闭合项是例行旧 APK 文件删除：已精确核对 6 个被替代文件，但本机执行策略拒绝 `Remove-Item`，因此本轮删除数为 0，不能把 SK05.4 标为完成。该限制不影响产品、测试、真机或提交内容，但在文件实际删除前不申请合入 `master`。
 
 ## 候选身份与冻结边界
 
 - Phone/Spring 分支：`codex/feat-seckill-user`，基线 `afa44da6826c07b33a06ece4d3797082904aaa23`，候选提交 `d95e8cdba995dc3bc982e148818e7704caa2b895`。
-- Agent 分支：`codex/seckill-spec-design`，基线与开发 HEAD 均始于 `74dd3915aa59d0d9ef795e988ae92c5808fa395c`；契约、测试与本报告尚待本轮精确提交。
+- Agent 分支：`codex/seckill-spec-design`，基线 `74dd3915aa59d0d9ef795e988ae92c5808fa395c`，契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f`；本次后续提交仅回写该身份，不改变产品、契约或验收标准。
 - 隔离 Phone 快照：`D:/project/phone-agent/.runtime/seckill-c05/phone`。使用 `git -c core.quotepath=false ls-files` 对 2409 个跟踪文件逐一做 SHA256 比较，缺失 0、差异 0。
 - C04 后端产品代码之后仅改变 Android 时钟、图片生命周期、设备性能测试和相应单元测试；后端运行类与资源未变。C04 的后端隔离构建、516 项适用测试和真实 MySQL 证据可按差异限定复用。
 - 规格、计划、Figma 用户端入口和批准摘要保持原冻结预期；商家六屏及商家接口没有重新纳入。
