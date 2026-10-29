@@ -1,15 +1,15 @@
 # 秒杀用户端验收状态
 
-日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；Phone/Spring 与 Agent 契约候选均已精确提交。6 个被替代 APK 和恢复校验临时目录已移入回收站并复查原路径不存在，SK05.4 已闭合；仅 SK05.5 等待本次合并决策。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
+日期：2026-10-29。当前状态：C05 功能、质量、真实运行、精确源码构建和性能验收通过；随后已把活动中心的最新本地 `master` 整合进两个秒杀分支，解决安全配置、Flyway 版本及网络测试兼容问题，并重跑受影响验收。SK05.4 已闭合；仅 SK05.5 等待本次合并决策。范围仅为用户确认的 r1+r3、13 个用户画板及必要交易后端，不含商家端。
 
-最终报告见[C05验收报告](candidate-c05-acceptance.md)，场景到证据映射见[30场景索引](scenario-evidence-index.md)。所有开发、自测、冻结、修复和复验均由同一主 Agent 完成。
+原 C05 报告见[C05验收报告](candidate-c05-acceptance.md)，当前合并候选及新增失败/复验见[活动 master 更新整合报告](2026-10-29-activity-master-update-integration.md)，场景到证据映射见[30场景索引](scenario-evidence-index.md)。所有开发、自测、冻结、修复和复验均由同一主 Agent 完成。
 
 ## 候选身份
 
-- Phone/Spring：`codex/feat-seckill-user`，提交 `d95e8cdba995dc3bc982e148818e7704caa2b895`，基线 `afa44da6826c07b33a06ece4d3797082904aaa23`。
-- Agent：`codex/seckill-spec-design`，基线 `74dd3915aa59d0d9ef795e988ae92c5808fa395c`，契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f`。
+- Phone/Spring：`codex/feat-seckill-user`，当前整合提交 `5158eb632ea6549ca5f9616bb0ba703c16ecfe72`，已包含本地 `master` `1b8f533a9c0f60ce5dfff05eb19c1d01436a3863`；原秒杀提交 `d95e8cdba995dc3bc982e148818e7704caa2b895` 保留为祖先。
+- Agent：`codex/seckill-spec-design`，当前整合提交 `5345de9ea78612cf6927a3f6dcd3c8bc176003f5`，已包含本地 `master` `1846d021191ce1520847abdfd3b5fca9137c21be`；原契约与验收主体提交 `12dbb6b990fd74cfacc51dfa4889ee85ab07e33f` 保留为祖先。
 - 精确 Phone 快照：2409 个跟踪文件，缺失 0、差异 0。
-- 最终应用 APK：SHA256 `187A2B5954D12EA5865F2A213CA129082FEA4FF371BEA73C7145B5E8FBEA1BF9`；测试 APK：SHA256 `3D5CC3FE39E8A200AD16FE93611B17049CDFCB17849036E3118BE6300E07EFD5`。
+- 当前整合应用 APK：SHA256 `1C9E1CE59FF2401772E64D4968138C2FEBA85A96078C0782C928A3B2F2760393`；测试 APK：SHA256 `D7881AC1CF038FA7383FA5D485A3191DBA2B14553D479A8E9245152C17E3A2DF`。上一 C05 双包已移入回收站。
 
 ## 关键结果
 
@@ -21,7 +21,7 @@
 | SK03.5 / C23—24 | 页面、旧 API、Agent 真实工具和账本 | 通过；在线模型范围限定协议 2.0/工具 1.1。 |
 | SK04.2—4 / C26—33 | 13 屏、时钟/慢网/离线、未知结果、账号隔离、300 秒与另一用户再抢 | 通过；当前 APK 由后端数据驱动。 |
 | SK05.2 / C34 | 后端 900 请求、100 积压、真机 20 轮、120 次帧操作 | 通过；边界最大 560 ms，帧 P95 8.51464 ms，冻结帧 0。 |
-| SK05.3 / C35 | Android 471 项、lint、双 APK、Agent 94 项；后端 516 项及 15 条件跳过 | 通过；后端复用理由与差异见 C05 报告。 |
+| SK05.3 / C35 | 原 C05 全量证据；整合后 Android 483 项、lint、双 APK、Agent 94 项、Spring 受影响 21 项及 JAR | 通过；原完整范围见 C05 报告，本轮共享节点新运行见整合报告。 |
 | SK05.4 | 五维报告、Phone 精确提交、共享进度和清理 | 通过；6 个旧 APK 共 1193396193 字节及恢复校验临时目录已移入回收站，原路径复查不存在，最终双 APK 哈希不变。 |
 | SK05.5 | 合并决策 | 未执行；未合 `master`、未推送、未部署。 |
 

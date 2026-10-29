@@ -1,6 +1,6 @@
 # 秒杀购物券实施与验收计划 r3 · 仅用户端
 
-日期：2026-10-28。阶段：C05功能、质量、真实运行、精确构建、性能、报告、精确提交和APK清理均已闭合；仅本次合并决策待处理。输入：[r1交易规格](../specs/2026-10-28-seckill-coupon-design-r1.md)+[r3范围修订](../specs/2026-10-28-seckill-coupon-design-r3.md)+[用户设计r3](../../ui-design/seckill-coupon-r3.md)。遵循[项目级验收流程](../../verification/acceptance-workflow.md)。
+日期：2026-10-28。阶段：C05功能、质量、真实运行、精确构建、性能、报告、精确提交和APK清理均已闭合；活动中心最新 master 已整合进双仓秒杀分支并完成受影响复验，仅本次合并决策待处理。输入：[r1交易规格](../specs/2026-10-28-seckill-coupon-design-r1.md)+[r3范围修订](../specs/2026-10-28-seckill-coupon-design-r3.md)+[用户设计r3](../../ui-design/seckill-coupon-r3.md)。遵循[项目级验收流程](../../verification/acceptance-workflow.md)。
 
 本计划替代r1实施计划；旧文件保留历史，不继续执行其商家步骤。仍由同一主Agent完成开发、自测、冻结、按步骤验收和精确提交。下列每步必须记录候选版本、命令、退出码、实际结果和安全证据路径；未运行不能勾选。非UI行为先建立指定断言，UI按确认Figma到XML。
 
@@ -52,4 +52,4 @@ Phone改动仅覆盖活动/时间/资格/预留/配额/结算/超时领域、必
 
 30个必需场景：SK02覆盖C03/C36；SK03覆盖C08—25；SK04覆盖C26—33；SK05覆盖C34—35和最终全场景。原19屏及35场景不是本轮分母；移出项不当通过项。
 
-19个活动执行步骤保留稳定编号，另4个商家步骤明确移出。[r3检查报告](../../verification/seckill-coupon/scope-review-r3.md)、[开发记录](../../verification/seckill-coupon/development-progress.md)与[C05报告](../../verification/seckill-coupon/candidate-c05-acceptance.md)登记证据后回写本计划。原始证据保存工作树`.runtime/acceptance/seckill-coupon/`；SK02.1—SK05.4已通过，仅SK05.5等待本次明确合并同意。
+19个活动执行步骤保留稳定编号，另4个商家步骤明确移出。[r3检查报告](../../verification/seckill-coupon/scope-review-r3.md)、[开发记录](../../verification/seckill-coupon/development-progress.md)、[C05报告](../../verification/seckill-coupon/candidate-c05-acceptance.md)与[master更新整合报告](../../verification/seckill-coupon/2026-10-29-activity-master-update-integration.md)登记证据后回写本计划。原始证据保存工作树`.runtime/acceptance/seckill-coupon/`；SK02.1—SK05.4及后续共享节点复验已通过，仅SK05.5等待本次明确合并同意。
