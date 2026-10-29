@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-28",
+  "userConfirmation": "确认",
+  "approvedSourceCommit": "74dd3915aa59d0d9ef795e988ae92c5808fa395c",
+  "scope": "仅用户端13屏及必要交易后端，商家功能移出",
+  "figmaFile": "FxsWKGs10z7BL1MhFAOqFN",
+  "figmaPage": "296:2",
+  "files": {
+    "docs/superpowers/specs/2026-10-28-seckill-coupon-design-r1.md": "2e2f2ffa58648ab7f9904f372a869b3318ddebd5875af798f49fc9995d4e6767",
+    "docs/superpowers/specs/2026-10-28-seckill-coupon-design-r3.md": "0deacd062e215334167f6e642b314cd5a63458c82f8192af65cfa4d108c4b485",
+    "docs/ui-design/seckill-coupon-r3.md": "8437a05cd4444af67a6ecf9763ca55314f6e9843260abfbc7fd2bf0f49d10d27",
+    "docs/ui-design/seckill-coupon-r3-scope.json": "e747c44f986c7f7f4b786dfdd83cbddf3d00911054d3284ce6fcc628b09bca51",
+    "docs/ui-design/seckill-coupon-r2-purchase.png": "5ddd345197f689903b8958a8f763203a82b295b09721755d445ed5e4fa49b5c8",
+    "docs/ui-design/seckill-coupon-r2-boundaries.png": "f40068cfe0fea0106f6fa1ebda4b0ec8f4d6e7deaeb70757322eec82f40be496",
+    "docs/ui-design/seckill-coupon-r2-detail.png": "84bbf736ae49376da4469aba2589562a124589c3621db6ee236668d08656e484"
+  }
+}

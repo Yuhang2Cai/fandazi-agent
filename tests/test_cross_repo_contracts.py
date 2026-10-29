@@ -248,7 +248,8 @@ def test_status_enums_and_field_constraints_match_business_boundaries():
     """防止退款申请被误写 PENDING、订单被误写 COMPLETED，以及字符串金额或无边界数量。"""
     document = load_yaml(contract_root() / CONTRACT_NAMES[1])
     definitions = document["definitions"]
-    assert set(definitions["order"]["properties"]["status"]["enum"]) == {"PENDING_PAYMENT", "PAID", "PARTIALLY_USED", "USED", "REFUNDED", "EXPIRED", "CANCELLED"}
+    # 已确认秒杀规格新增超时关闭；保留普通团购所有原状态及未知状态拒绝。
+    assert set(definitions["order"]["properties"]["status"]["enum"]) == {"PENDING_PAYMENT", "PAID", "PARTIALLY_USED", "USED", "REFUNDED", "EXPIRED", "CANCELLED", "CLOSED_TIMEOUT"}
     assert set(definitions["refund_result"]["properties"]["status"]["enum"]) == {"REQUESTED", "APPROVED", "REJECTED", "COMPLETED"}
     for name in ("purchase_quote", "refund_preparation", "complaint_preparation"):
         assert definitions[name]["properties"]["confirmationGrantId"]["type"] == "string"

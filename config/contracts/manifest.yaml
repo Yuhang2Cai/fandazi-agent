@@ -1,20 +1,20 @@
-# 历史契约摘要原值保持，新增2.3及工具2.1权威副本。
+# 按已确认秒杀规格同步工具可选事实、稳定业务原因及公开订单/券卡片，版本及工具集合保持。
 schemaVersion: '1.1'
 authority: phone-agent/contracts
 files:
   agent-protocol-v1.yaml:
-    sha256: 7ae1620f731b024b1cc1d019777e851bd0943116c1a1027aa62fb878de5c79ad
+    sha256: 808230cfe45d8f4b313e8c6e569902e6cf1e5437b9bc549972e8076f27c2b2ad
   agent-tools-v1.yaml:
-    sha256: 2300ef05ddc0b8f17a9db283a56f01fc9efa5129c991ac7b6485d4006f0206be
+    sha256: 33fc26fedba15d08f9cd5ed81a264ec1172283c49d411d2d336cf17443029082
   agent-protocol-v2.yaml:
-    sha256: c68bf77967199b088c632c8f6595e66730e5272a4deac5dd465898d1cc4162b0
+    sha256: 625b762f148d30d6220fa1b492e9dce0b327066210005daa1e2ad5c4af580404
   agent-protocol-v2.1.yaml:
-    sha256: 243ffd92ad59601935da3d35ada5d22fd7698c3a1c30a18ab1e1d38de13165bd
+    sha256: f8100a273242bf15bffef487de482feb0a461e6f582d5be948c33e19d3518d77
   agent-protocol-v2.2.yaml:
-    sha256: 4649d7000a8c1dd88d078c71b26bc5bd728bd47a3e6c9ec2cfc4e51956dee168
+    sha256: dd59c444464529a6348aae617768ebc57849c1f27315ef1d31db2afe7c433755
   agent-protocol-v2.3.yaml:
-    sha256: 4dd447954a8bc1137ac277986103db5f5fe4723710837c0617fb1d44ef766a3d
+    sha256: b1bcb761659e7f54ed35e64f8661573f60eef284a1ca3062091a5dce22f3467a
   agent-tools-v2.yaml:
-    sha256: 32bb6c2dedb4c01dd8dee8035680fa0e0cb8463dda2335736f1826962614aba5
+    sha256: 4129a378cd1bfc0a0f8022fb519d5934ecb3ba9a3095957055f625caa9571968
   agent-tools-v2.1.yaml:
-    sha256: 4b9876b0acf3c551c38190a11ccbe11934d0c5fe726e31dd25d68957c065aaa2
+    sha256: e62ce59e8a268b5cd9321ce950f573381e5dfd7022a2da2012d729d633ba7a9a
