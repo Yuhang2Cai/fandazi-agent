@@ -7,6 +7,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import importlib
+import json
 import os
 import uuid
 
@@ -28,12 +29,17 @@ def repository():
     # 生产连接规范化会固定审计库，配置URL中的新库名不能提供隔离；测试层显式选择本轮空库。
     # 缺名称时直接失败，不让全库保留期测试静默扫描历史验收数据。
     target_database=os.getenv("CONTEXT_TEST_MYSQL_DATABASE")
-    url=isolated_context_url(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),target_database)
+    private_path=os.getenv('AG03_TASK_MYSQL_CONFIG')
+    private=json.loads(Path(private_path).read_text('utf-8')) if private_path else None
+    expected_port=int(os.getenv('AG03_TASK_MYSQL_PORT','13326')) if private_path else None
+    # 只将已核对的任务凭据和端口传给隔离守卫；专用库名仍须逐轮新建，不复用服务审计库。
+    url=isolated_context_url(service_database_url(values["DB_URL"],values["DB_USERNAME"],values["DB_PASSWORD"]),target_database,
+                             private_config=private,expected_port=expected_port)
     engine=create_engine(url,pool_pre_ping=True)
     # Docker 后端磁盘同步故障时允许同任务 Windows 原生实例；仍禁止连接其他主机/端口。
     # AG03复用原AG02短事务回归时使用其独占原生13326；须额外提供该任务私有配置，不能借新端口访问线上。
     allowed_ports={13315,13316}
-    if os.getenv('AG03_TASK_MYSQL_CONFIG'):allowed_ports.add(13326)
+    if private_path:allowed_ports.add(expected_port)
     assert engine.url.host=='127.0.0.1' and engine.url.port in allowed_ports, "本验收仅允许明确任务的隔离端口"
     assert engine.dialect.name=="mysql"
     with engine.connect() as connection:

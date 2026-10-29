@@ -131,11 +131,14 @@ def _build_heavy_http_client(task_model_limits: bool = False) -> Any:
     """
     import httpx
     from service.telemetry import model_request_hook
+    # 同步分类线程复制请求上下文，过期后不得再启动第二层或兜底模型HTTP尝试。
+    from service.request_deadline import limit_http_timeout
 
     # 新任务保持已有25秒网络上限；历史入口保留 OpenAI 客户端默认的600秒等待。
     timeout = 25 if task_model_limits else 600
     proxy = os.getenv("MODEL_HTTP_PROXY") or None
-    return httpx.Client(
+    from service.sync_deadline import protect_sync_client
+    client = httpx.Client(
         timeout=timeout,
         trust_env=False,
         proxy=proxy,
@@ -143,8 +146,14 @@ def _build_heavy_http_client(task_model_limits: bool = False) -> Any:
         # 仍由连接池正常淘汰，不在失败后重放当前用户请求。
         limits=httpx.Limits(keepalive_expiry=120),
         # 只统计客户端实际经过的发送，不能将wrapper调用数当作隐藏重试数量。
-        event_hooks={'request':[model_request_hook]},
+        event_hooks={'request':[limit_http_timeout,model_request_hook]},
     )
+    # 同一池内复用连接仍按每次网络读写检查当前请求余额，阻止持续滴流续期。
+    try:
+        return protect_sync_client(client)
+    except BaseException:
+        client.close()
+        raise
 
 
 def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any, Any]:
@@ -171,11 +180,12 @@ def _build_model_dependencies(task_model_limits: bool = False) -> tuple[Any, Any
 
         decision_options = dict(timeout=8, retry=RetryPolicy(max_retries=0))
         heavy_options = dict(timeout=25, max_retries=0)
-    decision_client = TypeSafeClient(
+    from service.sync_deadline import protect_typesafe_client
+    decision_client = protect_typesafe_client(TypeSafeClient(
         api_key=os.environ["DASHSCOPE_API_KEY"],
         base_url="https://ws-9h27jfsn38izuj2y.cn-beijing.maas.aliyuncs.com/compatible-mode",
         **decision_options,
-    )
+    ))
     decision_model = DecisionModelAdapter(decision_client, template)
 
     # 第三层复用现有 Qwen 兼容模型和严格 JSON 适配器；共享实例只复用连接，不复用答案。
@@ -249,6 +259,7 @@ def _build_orchestrator(
             if confidence_threshold is not None
             else template.thresholds.confidence,
             template.thresholds.margin,
+            require_fallback_intents=template.models["decision"].require_fallback_intents,
         ),
         audit_repository=audit_repository,
         template_version=template.version,

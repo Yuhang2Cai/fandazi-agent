@@ -153,6 +153,9 @@ def create_app(engine=None, internal_secret=None):
     app.state.operations_runtime=None
     app.add_middleware(_WorkAdmissionMiddleware,lifecycle=work_lifecycle,
                        operations=lambda:app.state.operations_runtime)
+    # 最外层持有一次业务请求截止，覆盖权威预检、排队、模型、工具和流发送；控制入口不共享此预算。
+    from service.request_deadline import RequestDeadlineMiddleware
+    app.add_middleware(RequestDeadlineMiddleware,secret=internal_secret)
     from memory.routes import memory_router
     app.include_router(memory_router(ensure_engine, internal_secret))
     # 控制与普通执行分离；即使停止新建任务，已有控制回执仍可持久回读。

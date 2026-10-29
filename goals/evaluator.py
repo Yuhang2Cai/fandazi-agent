@@ -6,8 +6,9 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
+import re
 from typing import Any, Mapping, Sequence
 
 from dag.models import DAGTaskResult
@@ -97,6 +98,10 @@ def _structurally_owned(contract: GoalContract, record: EvidenceRecord) -> bool:
         and record.tool_name == "create_group_buy_order"
         and committed_write
     )
+    # 执行许可仍由原目的策略和独立支付确认决定；这里仅允许已校验购买支付图评价其支付结果。
+    # 错误证据也必须参与，防止排除支付失败后仅凭建单回执宣称整条链成功。
+    purchase_payment = (contract.intent=='group_buy_order' and contract.purpose=='purchase'
+        and contract.constraints.get('desired_outcome')=='order_paid' and record.tool_name=='pay_mock_order')
     version_owned = (
         record.goal_revision <= contract.goal_revision
         and record.execution_generation <= contract.execution_generation
@@ -108,7 +113,7 @@ def _structurally_owned(contract: GoalContract, record: EvidenceRecord) -> bool:
         record.scope == contract.scope
         and record.goal_id == contract.goal_id
         and record.node_id in contract.node_ids
-        and (tool_allowed or historical_dependency)
+        and (tool_allowed or historical_dependency or purchase_payment)
         and version_owned
     )
 
@@ -134,6 +139,29 @@ def _missing_objects(contract: GoalContract, facts: Mapping[str, Any]) -> tuple[
     if not isinstance(objects, Mapping):
         objects = {}
     return tuple(key for key, expected in contract.object_bindings.items() if objects.get(key) != expected)
+
+
+def _resolve_object_references(contract: GoalContract, usable: Sequence[EvidenceRecord], latest: EvidenceRecord) -> GoalContract:
+    """把合同中的直接对象引用解析为同目标前置证据的公开ID，仅生成本次评价副本。
+
+    调用方已核对scope、节点、目标、代次及有效期；本步骤仍要求字段类型一致、来源节点唯一，
+    并禁止用被评价节点自己的结果证明自己选对对象。缺失或非法引用保留原值，后续严格比较必然拒绝。
+    不能忽略未解析对象、采信模型补值，或把当前支付回执反向写成原建单身份。
+    """
+    fields={'store_id':'storeId','deal_id':'dealId','order_id':'orderId','voucher_id':'voucherId'}
+    resolved=dict(contract.object_bindings)
+    for key,expected in contract.object_bindings.items():
+        match=re.fullmatch(r'\$\{([A-Za-z0-9_-]+)\.([A-Za-z0-9_]+)\}',expected) if isinstance(expected,str) else None
+        if not match or fields.get(key)!=match[2] or match[1]==latest.node_id:
+            continue
+        # 一个前置节点只能提供一份当前有效证据；冲突证据不择优拼接，维持失败关闭。
+        sources=[record for record in usable if record.node_id==match[1]]
+        if len(sources)!=1:
+            continue
+        value=sources[0].facts.get('objects',{}).get(key)
+        if isinstance(value,str) and value and not value.startswith('${'):
+            resolved[key]=value
+    return replace(contract,object_bindings=resolved)
 
 
 def _missing_constraints(contract: GoalContract, facts: Mapping[str, Any]) -> tuple[str, ...]:
@@ -223,6 +251,11 @@ def _order_created(contract: GoalContract, facts: Mapping[str, Any]) -> _Decisio
         return _decision(GoalStatus.FAILED, "committed_object_conflict", missing=missing)
     if missing:
         return _decision(GoalStatus.WAITING_INPUT, "order_creation_unverified", missing=missing)
+    if contract.constraints.get('desired_outcome')=='order_paid':
+        # 单纯建单或尚未付款不能满足显式购买并支付的目标；同对象与数量已经在上面严格核对。
+        if facts.get('payment_status') not in {'PAID','SUCCESS'}:
+            return _decision(GoalStatus.WAITING_INPUT,'payment_receipt_missing',missing=('payment_receipt',))
+        return _decision(GoalStatus.SATISFIED,'order_created_and_paid',completed=('order_receipt','payment_receipt'),resource=_resource(facts))
     return _decision(GoalStatus.SATISFIED, "order_created", completed=("order_receipt",), resource=_resource(facts))
 
 
@@ -367,7 +400,8 @@ def _evaluate_contract(
 
     # 最新一份同归属证据作为当前事实，防止把不同时刻/不同参数的片段拼接成虚假满足。
     latest = max(usable, key=lambda record: (record.captured_at, record.result_revision, record.result_ref))
-    return _apply_predicate(contract, latest.facts)
+    # DAG引用是对象来源约束，不是对象ID本身；只通过已过滤的前置权威证据解析，原合同保持不变。
+    return _apply_predicate(_resolve_object_references(contract,usable,latest), latest.facts)
 
 
 def evaluate_goals(

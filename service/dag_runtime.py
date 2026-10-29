@@ -12,6 +12,7 @@ from dag.tool_adapters import ToolExecutionError
 from dag.tool_registry import ToolRegistry
 from dag.validator import DAGPlanValidator
 from service.models import ToolFailure
+from service.knowledge_answer import knowledge_fragments
 from goals.recovery import RecoveryDeadline, RecoveryDisposition
 
 
@@ -512,14 +513,21 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         query = state["query"] if context_session is not None else state["query"] + "\n可信页面资源：" + json.dumps(context, ensure_ascii=False)
         if state.get("goalClarification"):
             query += "\n用户补充目标说明：" + state["goalClarification"]
+        # 追问只补充原目标，不能把第一轮目标正文绑定到补充轮ID。原锚点在首次追问时持久保存，
+        # 后续规划/确认继续核同任务账本。旧检查点缺锚点时明确拒绝，不能猜一个历史来源补造授权。
+        original_goal_source = state.get('goalQuerySourceMessageId') if state.get('goalClarification') else None
+        if context_session is not None and state.get('goalClarification') and not original_goal_source:
+            raise ToolFailure('VALIDATION_ERROR','原目标来源无法核验，请重新明确完整目标')
         feedback = ()
         for _ in range(2):
-            plan = await engine.planner.plan(DAGPlanningRequest(query, request.trace_id, registry.specs(),context_session=context_session,binding_context=context), feedback)
+            plan = await engine.planner.plan(DAGPlanningRequest(query, request.trace_id, registry.specs(),context_session=context_session,
+                binding_context=context,goal_clarification=bool(state.get('goalClarification'))), feedback)
             # 与单意图保持一致：城市是可选筛选，无定位时允许查询真实目录，但不能伪称附近或让模型编造城市。
             # 模型在无可信城市时猜出城市就追问用户；已有城市被改写或无坐标要求距离排序时重规划，仍违规便整体拒绝。
             errors = _validate_authorizations(plan, registry)
             if context_session is not None:
-                evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'])
+                evidence=context_plan_evidence(plan,context_session,engine.intent_policy,state['query'],
+                    origin_source_id=original_goal_source)
                 errors.extend(evidence['errors'])
             for task in plan.tasks:
                 if task.tool != "search_stores":
@@ -547,13 +555,16 @@ async def execute_composite(engine, state, request, emit,context_session=None):
                 goal.description + ("（暂不支持）" if goal.disposition == "unsupported" else "（需要澄清）") for goal in unresolved)
             await engine._pause(state, emit, "query", message)
             state["phase"] = "goal_clarification"
+            if context_session is not None:
+                # 多次追问保持第一次已核验的目标出处；补充消息不改写原query，也不取得新的写入资格。
+                state.setdefault('goalQuerySourceMessageId',context_session.current_source_id)
             await engine.save(state)
             return
         state.update(plan=asdict(plan), completedTasks={}, confirmedTasks=[])
         if context_session is not None:
             state['contextObjects']=evidence['objects']
             # 来源ID由实际受理会话保存，不接收Planner额外字段；恢复/确认复用原目标出处。
-            state['planSourceMessageId']=context_session.current_source_id
+            state['planSourceMessageId']=original_goal_source or context_session.current_source_id
         await engine.save(state)
     else:
         plan = _restore_plan(state["plan"])
@@ -591,11 +602,22 @@ async def execute_composite(engine, state, request, emit,context_session=None):
         goal_runtime=await engine.task_runtime.prepare_goal_runtime(state,request,plan)
         registry.goal_runtime=goal_runtime
     if state.get("phase") == "confirmation":
-        if not engine._confirmation_ready(state, request):
-            await engine._confirm(state, emit, state["action"], state["summary"])
-            return
-        confirmed.add(state["waitingTaskId"])
-        state["confirmedTasks"] = sorted(confirmed)
+        # 未获可信确认只保留等待，仍进入原图重验知识并生成本轮目标结果。
+        # 不能直接重显旧摘要：那会跳过撤回校验，也使2.3缺少必需目标事件。
+        # 只有后端确认与有效期限同时成立才放行当前写节点；其它节点确认集合不扩大。
+        if engine._confirmation_ready(state, request):
+            confirmed.add(state["waitingTaskId"])
+            state["confirmedTasks"] = sorted(confirmed)
+    # 业务准备与已提交写入继续按原检查点复用；知识的有效性可在等待确认期间变化。
+    # 只移除FAQ正文检查点，重新调用原工具键，让Spring权威回放核验撤回、发布和有效期。
+    # 先持久化移除结果，重验失败时失败分支也不能把旧正文投影回客户端。
+    refreshed_knowledge = False
+    for task in plan.tasks:
+        if task.tool == "query_faq" and task.task_id in state["completedTasks"]:
+            state["completedTasks"].pop(task.task_id)
+            refreshed_knowledge = True
+    if refreshed_knowledge:
+        await engine.save(state)
     checkpoints = {key: DAGTaskResult(key, "completed", output=value) for key, value in state["completedTasks"].items()}
     result = await DAGExecutor().execute(plan, registry, frozenset(confirmed), checkpoints)
     # 失败优先于等待；不能在前一步写结果不确定时仍让用户确认另一写操作。
@@ -615,6 +637,18 @@ async def execute_composite(engine, state, request, emit,context_session=None):
                 handled=await _apply_goal_terminal(engine,state,emit,goal_runtime,result.task_results)
                 if handled:return
         raise ToolFailure("DEPENDENCY_UNAVAILABLE", "部分步骤未完成，请先查看已有操作状态，不要重复提交", uncertain=state.get("uncertain", False))
+    # 空业务列表仍是查询事实；知识节点却必须有完整审核来源，不能由另一成功目标掩盖。
+    # 保留已完成业务检查点，追问不会重新执行成功写节点，也不生成缺少证据的成功摘要。
+    missing_knowledge = any(task.tool == "query_faq" and task.task_id in state["completedTasks"]
+                            and not knowledge_fragments(state["completedTasks"][task.task_id]) for task in plan.tasks)
+    if missing_knowledge:
+        await _publish_read_results(engine, state, plan, emit)
+        if goal_runtime is not None:
+            handled = await _apply_goal_terminal(engine, state, emit, goal_runtime, result.task_results)
+            if handled:
+                return
+        await engine._pause(state, emit, "query", "没有找到可核对的完整规则，请补充需要了解的平台问题。")
+        return
     waiting = next((task for task in plan.tasks if result.task_results[task.task_id].status == "waiting_confirmation"), None)
     if waiting:
         # 用户逐个确认写节点，切换到新节点时冻结新动作版本，不能复用上一节点确认。
@@ -704,7 +738,8 @@ async def _publish_read_results(engine, state, plan, emit):
                 card=engine._card(kind,row,action);cards[(kind,card['resourceId'])]=card
             if key in output:counts[kind]=0
         # 文字同样来自实际工具事实；不能只报“执行成功”却遗漏用户要求的规则或查询答案。
-        messages.extend(item["answer"] for item in output.get("faqs", [])[:5])
+        # 审核知识不得沿用评价预览的五条截断，完整条件和否定全部进入最终交付校验。
+        messages.extend(knowledge_fragments(output))
         messages.extend(item["content"] for item in output.get("reviews", [])[:5])
     # 卡片去重先完成再发布，避免先发旧卡、随后再发新卡造成公开DTO重复；计数按最终唯一资源。
     for (kind,_),card in cards.items():

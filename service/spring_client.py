@@ -73,7 +73,13 @@ class SpringToolClient:
         if task_protocol:
             body.update(schemaVersion='2.1' if goal_protocol else '2.0',taskFence=request.context['taskAdmission']['fence'])
             if goal_protocol:
-                body['goalFence']=request.context['goalContext']
+                # 全局上下文用于响应版本连续性；发送围栏只关联本节点的目标，避免取消FAQ后仍被其它目标保留。
+                current=request.context['goalContext'];ids=request._tool_goal_ids
+                if ids is None and len(current['goalIds'])==1:ids=tuple(current['goalIds'])
+                if (not isinstance(ids,tuple) or not ids or any(not isinstance(item,str) for item in ids)
+                        or len(ids)!=len(set(ids)) or not set(ids).issubset(current['goalIds'])):
+                    raise ToolFailure('VALIDATION_ERROR','工具目标归属不可核验')
+                body['goalFence']={**current,'goalIds':list(ids)}
             self.contracts.tool_request(name,body)
         token = jwt.encode({"sub": request.user_id, "exp": int(time.time()) + 60}, self.secret, algorithm="HS256")
         writing = name in {"create_group_buy_order", "pay_mock_order", "request_refund", "submit_complaint"}
@@ -97,6 +103,11 @@ class SpringToolClient:
             raise ToolFailure(error["code"], error["message"], error["retryable"], writing and response.status_code >= 500)
         if not response.is_success:
             raise ToolFailure("DEPENDENCY_UNAVAILABLE", "后端响应状态不合法", not writing, writing)
+        # 合法旧FAQ信封并不证明后端具备来源绑定、撤回及最终交付门控。
+        # 按本次成功响应核对内部能力声明，不缓存跨实例状态，也不从答案中的“来源”文字推导权限。
+        # 未声明或未知版本停止知识链；其它16工具保持原行为，不能降级重发到旧工具入口。
+        if name=="query_faq" and response.headers.get("X-Knowledge-Authority")!="delivery-v1":
+            raise ToolFailure("DEPENDENCY_UNAVAILABLE", "知识服务版本暂不兼容，请稍后重新查询", True, False)
         try:
             self.contracts.tool_output(name, result["data"])
             if goal_protocol:

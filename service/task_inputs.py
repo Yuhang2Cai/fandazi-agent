@@ -25,7 +25,7 @@ from service.auth import verify
 from goals.models import GoalContext
 
 # 归属提示词单独版本化：保持r2阈值/协议/开发金标不变，在线结果不得和旧提示直接混合。
-OWNERSHIP_PROMPT_VERSION='task-ownership-prompt-r8'
+OWNERSHIP_PROMPT_VERSION='task-ownership-prompt-r9'
 # 高分语义只要求展示原停点时的受控原因；仍须先核验完整候选/原文/当前任务版本。
 # 该标记只减少执行权限，不补字段、不生成确认，也不把自由文本当作本地整句规则。
 DISPLAY_STOP_REASON='show_current_stop'
@@ -139,6 +139,11 @@ class OwnershipModel:
             # 等待字段表示当前缺少该答案；首次补齐不能误标为修改已有值，否则修订路径会不必要地重置停点。
             '当前stopPoint.awaitingField是reason/subject/description时，首次回答该等待字段使用continue；'
             '只有明确纠正已经给过的字段值才使用revise，不能因为答案包含退款或投诉字样就误标修订。'
+            # 初始复合目标的补充属于当前任务；真实返回曾暂停原目标并另建带取消前缀的FAQ，导致原义丢失。
+            # 仅解释归属，不从关键词确定动作；目录版本、原文证据、分差和后续逐目标门控仍全部核验。
+            '当前composite任务在等待目标说明时，取消其中一个目标而保留其余目标属于revise当前任务，'
+            '不能把保留的知识问题另建insert任务，也不是cancel整个任务；newRequestSpan保留完整纠正原文。'
+            '仅补齐原先缺失的目标说明而未修改目标使用continue；若用户确实另提独立问题，仍按insert处理。'
             # 真实支付恢复把显式重新准备误当纯展示，导致协调器没有机会按原订单签发新确认。
             # 仍由模型辨认完整原句，未添加子串/模糊控制规则；纯“继续”依旧只能读停点。
             '当前已有等待确认的任务时，明确要求重新准备或重新核对原动作并生成新确认，属于continue且reasonCode为refresh_action_confirmation，'
@@ -288,7 +293,11 @@ class TaskInputCoordinator:
                 classification=await asyncio.to_thread(classify,query,classification_trace,context_supplier=lambda:session)
                 intent=classification.intent
                 if intent=='composite':purpose='mixed'
-                elif intent in {'greeting','chitchat','out_of_scope'}:purpose='unsupported' if intent=='out_of_scope' else 'chat'
+                elif intent in {'greeting','chitchat','faq','out_of_scope'}:
+                    # FAQ 已经由原十三类三层链路分类，它只读公开知识，不带个人业务对象或交易目的。
+                    # 因此与问候/闲聊一样直接确定非业务用途；若继续进入业务对象解释器，
+                    # 审校通过的知识问题会被误拒为 new_goal_invalid。这里不改写分类、原文或任务权限。
+                    purpose={'greeting':'chat','chitchat':'chat','faq':'explain','out_of_scope':'unsupported'}[intent]
                 else:
                     interpretation=await self.engine.extractor.interpret(query,selected,intent,session)
                     if interpretation.get('status')!='ready':

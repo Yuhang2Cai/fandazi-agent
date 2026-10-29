@@ -410,6 +410,9 @@ class RunEngine:
                 if request.schema_version not in {'2.2','2.3'} and await self._interrupt_refund_with_greeting(state, request, emit,
                         context_supplier=context_supplier if self.context_settings is not None else None):
                     return
+                # 已受理的重准备只重用原计划，不把“重新准备”再次解释为对旧报价/套餐的模糊指代。
+                # 仍构造本轮可信来源快照，随后DAG重新核验原目标/对象、重新读取知识并取得新准备。
+                refresh_plan=False
                 if self.context_settings is not None:
                     if state['intent'] in {'greeting','out_of_scope'} and not request.context.get('comparisonDeals'):
                         # 已命中的无工具常量回复不依赖历史，派生采集故障不能强迫读取供应器。
@@ -418,6 +421,7 @@ class RunEngine:
                         session=await asyncio.to_thread(context_supplier)
                         if context_identity.get('contextFault'):state['contextFault']=True
                         state['contextVersion']=session.snapshot.version
+                        refresh_plan=self._trusted_plan_refresh(state,request)
                         # 已确认原动作沿原凭证链继续；对象修订仍先由下面的独立消歧层使旧确认失效。
                         pure_control=request.query.strip() in {'确认','确认退款','确认投诉','确认购买','确认下单','确认支付','确认创建团购订单',
                             '确认模拟支付','确认提交退款申请','确认提交投诉','confirm','就这个'}
@@ -428,10 +432,11 @@ class RunEngine:
                                 '当前复合计划已准备。修改内容请回复“取消当前任务”后重新发起；保留原计划请回复“继续当前任务”。','task_switch')
                             return
                         purpose_wait=state.get('contextClarification',{}).get('kind')=='purpose'
-                        if (not request.context.get('comparisonDeals') and not (state.get('phase')=='confirmation' and pure_control and not purpose_wait)
+                        if (not refresh_plan and not request.context.get('comparisonDeals') and not (state.get('phase')=='confirmation' and pure_control and not purpose_wait)
                                 and (not state.get('contextClarification') or purpose_wait)):
                             # 纯确认、候选澄清答案和非业务类不额外调用模型；固定结果供解释和执行共享。
                             if (self.context_model_resolver is not None and not state.get('contextClarification')
+                                    and not self._awaiting_goal_definition(state)
                                     and state['intent'] not in {'greeting','chitchat','faq','out_of_scope'}
                                     and not self._strict_quantity_answer(state,request)
                                     and self._explicit_quantity_correction(state,request.query,session,
@@ -439,7 +444,7 @@ class RunEngine:
                                     and not self._explicit_id_without_reference(request.query,session.resolution)):
                                 session.resolution=await self.context_model_resolver(request.query,session,request.context.get('selectionRef'))
                             if not await self._interpret_context(state,request,emit,session):return
-                if await self._handle_context_reference(state,request,emit,before_context,session=context_session):
+                if not refresh_plan and await self._handle_context_reference(state,request,emit,before_context,session=context_session):
                     return
                 # 用户在对比页显式选择了只读比较；原三层分类仍已执行并记录，执行范围限制为可信公开事实回答。
                 # 任意问题或确认布尔都不能让该入口准备/执行交易，也不把选择字段当作新的关键词意图分类。
@@ -586,6 +591,40 @@ class RunEngine:
         return dict(status='ready',purpose=purposes[intent][0],purpose_evidence=request.query,turn_role='answer',
             slots={field:request.query},objects=[],unsupported_conditions=[],candidates=[dict(field=field,value=request.query,
                 raw=request.query,start=0,end=len(request.query),operation='set',scope='current_run',confidence=1.)])
+
+    @staticmethod
+    def _awaiting_goal_definition(state):
+        """判断是否仅在等待初始目标说明，不把“这个目标”解释为订单或券的对象指代。
+
+        状态来自已鉴权检查点；只有尚未建立计划、无准备/动作/效果的复合目标追问适用。
+        本分流不接受计划或授予工具权限，补充原文仍交Planner及逐目标来源/对象/授权校验。
+        已有对象澄清或未知写必须留在原安全门控，不用此路径清除历史冲突。
+        """
+        return (state.get('intent')=='composite' and state.get('phase')=='goal_clarification'
+            and state.get('status')=='waiting_input'
+            and not any(state.get(key) for key in ('plan','taskActions','completedTasks','prepared',
+                'uncertain','inFlightWrite','contextClarification','goalOutcomes','goalEvidenceRefs')))
+
+    @staticmethod
+    def _trusted_plan_refresh(state,request):
+        """本轮可信受理与恢复检查点一致时，允许直接重验原图，绝不授予写入或旧确认权限。
+
+        仅由已完成认领及来源核验的执行流程调用。正文摘要、原任务/run、恢复代次都要匹配；
+        修订、新请求、旧准备或未知写入不适用，继续走原解释和澄清流程。
+        """
+        import hashlib
+        decision=state.get('taskInputDecision') or {}
+        fence=request.context.get('taskAdmission',{}).get('fence',{})
+        generation=fence.get('executionGeneration')
+        return (request.schema_version=='2.3' and state.get('intent')=='composite' and bool(state.get('plan'))
+            and state.get('phase')=='initial' and state.get('status') in {'waiting_input','waiting_confirmation'}
+            and not any(state.get(key) for key in ('prepared','uncertain','inFlightWrite','contextClarification'))
+            and state.get('runId')==request.run_id==fence.get('runId')
+            and bool(state.get('conversationTaskId')) and state['conversationTaskId']==fence.get('conversationTaskId')==decision.get('targetTaskId')
+            and type(generation) is int and generation>0 and state.get('freshActionGeneration')==generation
+            and decision.get('action')=='continue' and decision.get('reasonCode')=='refresh_action_confirmation'
+            and decision.get('newRequest') is None
+            and decision.get('executionQuerySha256')==hashlib.sha256(request.query.encode()).hexdigest())
 
     @staticmethod
     def _strict_quantity_answer(state,request):
@@ -801,6 +840,8 @@ class RunEngine:
     async def _handle_context_reference(self,state,request,emit,before_context=None,*,session=None):
         """歧义/澄清门控先于填槽和工具；上下文答案不变成原因，确认仍走原后端凭证路径。"""
         if self.context_resolver is None or request.schema_version not in {'2.1','2.2','2.3'}:return False
+        # 初始目标尚无业务对象，先让规划器解释目标补充；每个具体目标仍经过DAG的独立指代校验。
+        if self._awaiting_goal_definition(state):return False
         # 无业务对象的回复无需读取候选账本；话题视图已由有预算回复入口管理。
         if state.get('intent') in {'greeting','chitchat','faq','out_of_scope'} and not state.get('contextClarification'):return False
         from conversation.clarification import answer
@@ -983,6 +1024,17 @@ class RunEngine:
             call_ref=await self._record_context(state,'tool_call',dict(tool_name=name,task_id=task_id,arguments=public_copy(payload),
                 intent=state['intent'],purpose=purpose,context_version=state.get('contextVersion')))
             if state.get('contextFault'):raise ToolFailure('DEPENDENCY_UNAVAILABLE','工具调用来源保存失败，请稍后重试')
+        # 节点目标来自任务协调器已核验并激活的合同；辅助详情读取沿其原确认节点归属。
+        # 网络请求使用独立副本保存只读归属，不缩小全局goalContext，也不污染并行兄弟节点。
+        network_request=request.model_copy(deep=True) if readonly else request
+        network_request._tool_goal_ids=None
+        if request.schema_version=='2.3' and task_runtime is not None:
+            goal_runtime=task_runtime.active().get('goal_runtime')
+            if goal_runtime is not None:
+                ids=tuple(contract.goal_id for contract in goal_runtime.contracts
+                    if not contract.cancelled and (context_task_id or task_id) in contract.node_ids)
+                if not ids:raise ToolFailure('VALIDATION_ERROR','工具节点没有活动目标归属')
+                network_request._tool_goal_ids=ids
         if writing:
             # 写请求发出前保存进行中标记。进程中断后不能假定未提交，必须先核查后端事实。
             state["inFlightWrite"] = task_id
@@ -990,7 +1042,7 @@ class RunEngine:
             else:await self.save(state)
         await emit("progress", dict(stepId=task_id, label=label, stepStatus="running"))
         return _PreparedCall(name,copy.deepcopy(payload) if readonly else payload,label,task_id,version,call_ref,
-            request.model_copy(deep=True) if readonly else request,task_runtime,context_task_id,readonly,writing,started_ns,
+            network_request,task_runtime,context_task_id,readonly,writing,started_ns,
             None if timeout_seconds is None else started_ns/1_000_000_000+timeout_seconds)
 
     async def _invoke_call(self,prepared):
@@ -1414,7 +1466,13 @@ class RunEngine:
             message = "已查询优惠券" if result["coupons"] else "当前没有可用优惠券"
         elif intent == "faq":
             result = await self._call(state, request, emit, "query_faq", {"question": state["query"]}, "正在查询平台帮助")
-            message = "\n".join(row["answer"] for row in result["faqs"]) or "没有找到对应帮助内容，请进一步说明问题"
+            from service.knowledge_answer import knowledge_fragments
+            fragments = knowledge_fragments(result)
+            # 无完整证据只能追问，不能把HTTP成功或数组查询完成当作知识目标成功。
+            if not fragments:
+                await self._pause(state, emit, "query", "没有找到完整且有效的帮助内容，请进一步说明问题")
+                return
+            message = "\n".join(fragments)
         else:
             raise ToolFailure("VALIDATION_ERROR", "当前意图没有可执行工作流")
         await self._finish(state, emit, message)
@@ -1428,4 +1486,12 @@ class RunEngine:
         if state.get('taskInputDecision',{}).get('action')=='revise' and request.schema_version!='2.3':
             raise ToolFailure('VALIDATION_ERROR','旧任务协议不支持修改复合计划，请在原版本完成或新建任务')
         from service.dag_runtime import execute_composite
-        await execute_composite(self, state, request, emit,context_session=context_session)
+        from dag.planner import DAGPlannerError
+        try:
+            await execute_composite(self, state, request, emit,context_session=context_session)
+        except DAGPlannerError as error:
+            # 结构化模型失败是已知规划边界，不是可忽略编程异常。保存稳定码并经原失败事务关闭空初始化轮次。
+            # 不公开模型原文或供应商报错；已有图/写的目标完成门禁仍生效，不能借此掩盖未知写入。
+            state['plannerFailureCode']=error.code if error.code in {'planner_invalid_output','planner_model_error','planner_config_error'} else 'planner_error'
+            code='VALIDATION_ERROR' if error.code=='planner_invalid_output' else 'DEPENDENCY_UNAVAILABLE'
+            raise ToolFailure(code,'暂时无法生成安全执行计划，请将目标拆开说明') from error

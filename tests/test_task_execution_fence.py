@@ -17,9 +17,9 @@ def test_task_request_must_send_v2_fence_without_legacy_fallback():
     """S17：记录实际HTTP请求，不能只检查客户端返回值或把旧入口成功当新链路通过。"""
     received=[]
     def answer(request):
-        # 明确传输替身只回合法空FAQ；不声称已调用真实Spring或业务数据库。
+        # 明确模拟具备知识交付能力的新Spring；只测传输，不声称调用真实业务数据库。
         received.append((request.url.path,json.loads(request.content)))
-        return httpx.Response(200,json={'schemaVersion':'2.0' if request.url.path.startswith('/internal/v2/') else '1.1','ok':True,'data':{'faqs':[]},'error':None})
+        return httpx.Response(200,headers={'X-Knowledge-Authority':'delivery-v1'},json={'schemaVersion':'2.0' if request.url.path.startswith('/internal/v2/') else '1.1','ok':True,'data':{'faqs':[]},'error':None})
     request=RunRequest.model_validate(v22_request());client=SpringToolClient('http://synthetic.invalid','synthetic-ag03-client-hmac-secret-32-characters',httpx.MockTransport(answer))
     assert asyncio.run(client.invoke('query_faq',{'question':'合成查询'},request,'faq-node',4))=={'faqs':[]}
     path,body=received[0];assert path=='/internal/v2/tools/query_faq','2.2不得发送无栅栏v1工具'
@@ -62,7 +62,8 @@ def runtime_case(c,*,drop_completion=False,pause_in_model=False):
         """只记录本组件实际工具发送，不用此计数声称真实业务执行。"""
         def __init__(self):self.calls=[]
         async def invoke(self,name,payload,request,node,version):
-            self.calls.append((name,payload,node,version));return {'faqs':[]}
+            # 本夹具验证成功完成后的补交幂等，须给出完整合成知识；空知识的正确行为已是追问。
+            self.calls.append((name,payload,node,version));return {'faqs':[{'id':'synthetic-task-rule','question':'合成平台帮助','answer':'仅用于组件补交的完整合成规则。'}]}
     authority=Authority();classifier=Classifier();tools=Tools();runtime=TaskRuntime(c['store'],authority,enabled=True)
     engine=RunEngine(classifier,None,tools,c['runs'],conversation_store=c['ledger'],task_runtime=runtime)
     return engine,request,authority,classifier,tools

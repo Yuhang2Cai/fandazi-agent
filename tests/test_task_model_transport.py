@@ -283,9 +283,9 @@ def test_task_model_uses_only_explicit_proxy_and_one_original_request(monkeypatc
     monkeypatch.setattr(httpx,'AsyncClient',client)
     wire={'model':'synthetic-model','messages':[{'role':'user','content':'合成问题'}],'max_tokens':32}
     body=asyncio.run(providers.task_model_response(wire,'https://model.example.invalid/v1','synthetic-private'))
-    # AG07新增发送前观测，但不能因此放松原代理/超时/请求次数断言或漏掉钩子装配。
+    # AG08先收紧请求余额再执行AG07观测；原代理/默认超时/完整请求和调用次数断言均保留。
     assert observed==[dict(timeout=35,trust_env=False,proxy=proxy,
-                          event_hooks={'request':[providers.async_model_request_hook]})]
+                          event_hooks={'request':[providers.limit_async_http_timeout,providers.async_model_request_hook]})]
     assert len(requests)==1
     assert str(requests[0].url)=='https://model.example.invalid/v1/chat/completions'
     assert requests[0].headers['Authorization']=='Bearer synthetic-private'

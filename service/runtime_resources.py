@@ -58,8 +58,11 @@ def create_http_client(base_url,kind,*,transport=None,settings=None):
     settings=load_resource_settings() if settings is None else settings
     if kind not in {'business','authority'}:raise ValueError('未知资源池类型')
     pool=settings[kind]
+    # 每次请求独立收紧剩余等待，不能修改共享池默认值导致并发用户互相缩短或放宽预算。
+    from service.request_deadline import limit_async_http_timeout
     return httpx.AsyncClient(base_url=base_url,transport=transport,trust_env=False,
         timeout=pool['timeout_seconds'],cookies=CookieJar(policy=_NoIdentityCookies()),
+        event_hooks={'request':[limit_async_http_timeout]},
         limits=httpx.Limits(max_connections=pool['max_connections'],max_keepalive_connections=pool['max_keepalive_connections']))
 
 

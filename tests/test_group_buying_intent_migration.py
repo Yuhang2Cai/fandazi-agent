@@ -140,7 +140,8 @@ def test_both_classifiers_share_twelve_labels_and_one_typesafe_call(template, in
     assert tuple(INTENT_NAMES) == EXPECTED_INTENTS
     assert get_args(IntentName) == EXPECTED_INTENTS
     # v4 只强化重型终态复核及角色隔离，十三类目录和决策模型契约保持一致。
-    assert template.version == "group-buying-intent13-goals-v4"
+    # 本次只升提示词边界版本，十三类与工具安全约束不得随版本变化而放宽。
+    assert template.version == "ag08-intent13-knowledge-v6"
     assert len(client.calls) == 1
     request = client.calls[0]
     assert request["model"] == "decision-model-preview"

@@ -272,7 +272,7 @@ def test_clarification_without_control_evidence_does_not_bind_a_paused_task():
         saved=None
         def input_decision(self,*args):return self.saved
         def save_input_decision(self,scope,request_id,fingerprint,result):self.saved=copy.deepcopy(result);return self.saved
-    query='解释团购订单开票规则。';paused=directory(paused=1,current=False);counts={'classify':0,'interpret':0,'semantic':0}
+    query='解释团购订单开票规则。';paused=directory(paused=1,current=False);counts={'classify':0,'semantic':0}
     paused['pausedTasks'][0].update(intent='group_buy_order',taskKind='transaction',title='购买合成套餐')
     async def semantic(text,tasks):
         """复现归属模型受暂停购买标题干扰而返回澄清。"""
@@ -281,8 +281,8 @@ def test_clarification_without_control_evidence_does_not_bind_a_paused_task():
         """原十三类分类确认完整原文属于 FAQ。"""
         counts['classify']+=1;return SimpleNamespace(intent='faq')
     async def extract(*args):
-        """沿当前受理契约返回 FAQ 的 explain 目的。"""
-        counts['interpret']+=1;return {'status':'ready','purpose':'explain'}
+        """FAQ 没有个人业务对象；调用业务解释器即复现 formal-r5 的错误门控。"""
+        raise AssertionError('FAQ不得调用业务对象解释器')
     engine=SimpleNamespace(classifier=SimpleNamespace(decide=classify),extractor=SimpleNamespace(interpret=extract),
         context_settings=settings(),context_resolver=None)
     coordinator=TaskInputCoordinator(engine,Store(),semantic)
@@ -292,4 +292,5 @@ def test_clarification_without_control_evidence_does_not_bind_a_paused_task():
     result=asyncio.run(coordinator.interpret(TaskInputRequest.model_validate(raw)))
 
     assert result['action']=='insert' and result['intent']=='faq' and result['purpose']=='explain'
-    assert result['newRequest']==query and counts=={'classify':1,'interpret':1,'semantic':1}
+    assert result['taskKind']=='lookup' and result['newRequest']==query
+    assert counts=={'classify':1,'semantic':1}

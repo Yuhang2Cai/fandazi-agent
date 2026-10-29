@@ -1,0 +1,20 @@
+{
+  "phase": "F0",
+  "authorization": "用户在r2之后明确要求按计划进行，不含master合并",
+  "agentMaster": "63d24939937f92643b333b2d281b9396d042d29c",
+  "phoneMaster": "afa44da6826c07b33a06ece4d3797082904aaa23",
+  "agentHead": "d3fd4777a88bcc9a478106bea1dc3dd28cb31e09",
+  "specification": {
+    "sha256": "F3C729F0D9BBE59F2D9F519AF9B0A87935C88E7197373090ABE020C84ED031CF",
+    "path": "docs/superpowers/specs/2026-10-28-ag08-knowledge-qa-design-r2.md"
+  },
+  "correctnessMinimum": 0.95,
+  "evidenceRecallMinimum": 0.95,
+  "testedSafetyMinimum": 1.0,
+  "optionalTechnologies": [
+    "vector_retrieval",
+    "noncritical_generation"
+  ],
+  "contentApproval": "pending",
+  "baselineExecuted": false
+}

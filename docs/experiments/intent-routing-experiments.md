@@ -3249,3 +3249,395 @@ M53补充实际结果：管理员root_map_admin.py一次执行，局部881221/�
 目的：闭合08剩余UI/控制义务与09精确交付，不重跑性能或付费矩阵。控制版本Agent `c84713cf56daa36dab7807d7ff29768a4262ab47`、Phone `90397d711709169744e9506cc96277eadaf4ae2e`；同原账号/会话/对象、APK/API36/420dpi/font1.0，MySQL8.0.44真实持久化1/1/ON。RM6原运行5模型、合法退款缺原因等待，原整轮因驱动误断言失败保留；RM7—9为0模型前置失败，RM10 `run_ui_remaining_r10.py --execute`退出0，0模型、1被拒文本、0确认、20SELECT/30ADB，原订单唯一、退款取消、无新工具/业务。原历史发送共38，不等于账单或质量率。
 
 本轮正式离线六来源CLI退出0，1trial投影缺口仍不可评，四栏/安全和未知分开；14动作均只读核验通过。最终Agent1554唯一ID有效通过（1553+1行尾环境失败经相关14重验），Spring459通过、无跳过，真实B01六例通过，168Python编译及Maven package0。驱动表示修复和首次测试内存失败不混算；新轮与旧轮不合并质量分母。4重复APK清理、自有端口释放，性能债务延期，不合master。详见 `docs/verification/ag07-operations/acceptance.md`。
+
+### AG08-D1-20261029：审核语料与词项开发对照
+
+目的：区分内容修正和召回算法的作用，确认最低复杂度候选。用户明确认可 content-review-r1.md 八主题稿。控制变量：Agent master 63d24939、Spring master afa44da6起点；同一真实Java FaqService，开发输入64题（56可回答/8未知），题集及各臂源码SHA256见docs/verification/ag08-knowledge-qa/d1-*-freeze-r1.json。原始、审核语料原算法、审核语料词项三臂均实际运行，Maven Ag08FaqBaselineTest退出0；词项方法尚未启用默认业务。
+
+命令：Maven -Dtest=Ag08FaqBaselineTest -Dag08.baseline.input=<d1-cases-r1.json> -Dag08.baseline.output=<各臂独立原始文件> test；后两臂追加catalog，词项追加mode=reviewed-lexical。证据在本任务.runtime/acceptance/ag08-knowledge-qa/d1-*-component-r1.json及对应日志，三臂不混算。
+
+结果：完整来源召回依次40/56、40/56、56/56；未知正确空集2/8、2/8、8/8；精确来源集合31/64、31/64、51/64。词项候选13题有额外来源。此处仅组件来源指标，不是逐主张语义正确率、HTTP/模型质量或正式留出通过；正式在线质量未完成。代码哈希对应快照已保存。评分器5、FAQ定向12通过；GBK环境失败和指定断言红灯分别保留。
+
+结论与影响：受控文案修正本身没有解决本开发集召回遗漏，词项候选值得继续验证；不能用开发题满召回宣布语义问题已解决，向量/生成选择待真实链路及主张核查，不预设复杂依赖。原C20性能债务不变。
+
+
+## AG08-LIVE-20261029：真实基线、权威事务与路由反例
+
+目的：落实用户已认可的8主题审校稿，区分检索、入口分类与最终交付问题。单主Agent执行，原业务资源未接管，私有端口MySQL19336/Spring19380/Agent19391。双仓开发分支codex/ag08-knowledge-qa，Agent起点master63d24939937f92643b333b2d281b9396d042d29c、Spring起点afa44da6826c07b33a06ece4d3797082904aaa23；尚未提交/合并。
+
+- 实验AG08-D1-LIVE：`python -m tests.knowledge.live_baseline`对应smoke/topics/readback模式，顺序原始链路1次冒烟+固定10开发题。冒烟COMPLETED约12001.8ms，权威回读query_faq/审计/run各1。10题中六主题进入FAQ，优惠券查看方法误入coupon、反馈方法误入complaint，两未知拒绝；HTTP200不当知识正确。原始样本与控制变量为E/d1-live-smoke-r1.json、d1-live-topics-freeze-r1.json、d1-live-topics-r1.jsonl。回读驱动初误用表名，修正后仅查原对象，未重发。该批不承担正式质量或容量结论。
+- 实验AG08-KB-MYSQL：`python -m tests.knowledge.run_catalog_mysql`所登记各轮，实际Maven KnowledgeCatalogMysqlTest。私有真实MySQL新库ag08_knowledge_acceptance；同库多连接验证撤回/许可顺序，原REPEATABLE_READ快照导致撤回后仍许可的指定断言先失败。当前读修复后4项通过0跳过：旧快照、撤回先提交、许可先提交、外层回滚。首败catalog-mysql-red-r1.log保留，green-r2日志及精确源码/测试/迁移快照保存。此项不是整链吞吐测量。
+- 实验AG08-ROUTE-DEV-R1/R2：`python -m tests.knowledge.route_probe`，12固定开发题，生产ProductionClassifier.decide_task、真实决策模型/重型兜底与私有审计；阈值0.8/0.1、本地审批状态、模型与样本不变。r1驱动trace过CHAR36使12审计失败；路由7/12，不能计通过。r2改标准UUID并将模板版本缩短至32字符内（语义提示不变），12审计齐全，仍7/12，失败1/2/3/4/10均保留。根因尚未闭合，说明加正反例仍不足。冻结文件、原始JSONL、日志和summary均为E/route-probe-r1或r2前缀；r1源码快照另存。不是正式留出，不挑成功样本。
+- 实验AG08-ROUTE-CRITERIA-R1：`python -m tests.knowledge.route_ablation`，16开发题×2臂，顺序交替，真实decision-model-preview直接结果，固定8秒/无SDK重试。只把完整正反/边界例展开改为职责description，其他state/instructions/标签相同，不用第三层修补比较结果。采用门槛请求前冻结：≥15/16、四方法题全对、业务及控制不回退。实际完整臂5/16、精简臂6/16，未达门槛，不采用。E/route-ablation-r1-freeze.json、jsonl、summary、log全部保留。随后另行准备state单变量对照，旧结果不重算或混算。
+
+控制变量与影响：D1三臂组件结果仍是先前40/56→56/56，不能覆盖本条真实入口失败。最终候选尚未冻结；向量/自由生成未采用、不记通过。分类问题继续定位，目录/交付开发回归已推进，完整正式质量、并发、恢复/兼容、UI与精确构建尚未完成。运行中的Spring/Agent仍是原D1基线进程，开发源码测试不等于已上线。
+
+参考核对：阿里云官方接口将state定义为待判断内容、criteria定义为结构化判定依据，见https://help.aliyun.com/en/model-studio/token-plan-decision-model （2026-10-29读取）。这只支持输入职责核查，不证明当前错误根因；下一轮state对照用于验证，不能把文档推断写成实测结论。
+
+E为本Agent分支`.runtime/acceptance/ag08-knowledge-qa`；仅日志与脱敏结果作证据，私有数据库、服务令牌、合成账号原凭据不得提交。
+
+
+# AG08-ROUTE-HISTORY-20261029：边界选择与真实交付验证
+
+目的：解决方法提问误入业务动作，验证审核正文在真实工具、发布维护、历史及SSE交付中的完整性和撤回约束。全部为开发试验，不是正式留出或容量测量。由同一主Agent运行，不派验收Agent。
+
+版本与控制：Agent实施分支基线d3fd477、Spring基线afa44da；本轮未提交源码按E目录各freeze/manifests固定。E为本工作树`.runtime/acceptance/ag08-knowledge-qa`。原审核稿字节未变，17工具和三套业务Schema未扩展。标签、置信阈值0.8/分差0.1和本地→决策模型→原重型→out_of_scope顺序保持。不同候选不混算。
+
+| 实验/命令 | 规模和控制变量 | 实际结果、结论及影响 |
+|---|---|---|
+| `python -m tests.knowledge.route_ablation`及该脚本登记的state/alias轮次 | 每轮16开发题×2臂，直接调用真实快模型，交替顺序；预设≥15/16且方法题全对等保护门槛 | 说明消融完整5/16、仅description6/16；state消融完整5/16、仅问题7/16；标签显示名完整5/16、语义名4/16。均不采用，不能用重型兜底修饰快模型成绩。精确参数与输入见各freeze。 |
+| `python -m tests.knowledge.route_guard_probe` | 冻结12开发题、逐题审计及35秒保护上限；四类快层结果保守进入原重型 | 12/12分类与审计匹配，约4–7秒；采用显式require_fallback_intents四标签，不绕过快层、不按输入子串分类。正式全13类质量和性能尚未测，不把保护上限当SLO。 |
+| pytest路由策略/配置/生产装配定向 | 版本ag08-intent13-knowledge-v6；先建立8指定失败 | 修复后137通过。额外重型成本必须进入后续正式矩阵，不能宣称性能无回退。 |
+| `python -m tests.knowledge.live_candidate` | 相同10开发题、8主题+2未知；实际Spring/MySQL/模型/工具，逐session读审计/绑定/许可 | r1仅首条401，旧token过期且业务调用0，未跑9题，失败保留。正常登录同账号后的r2 10/10通过；8主题完整原文且各有许可，2未知无许可。8主题约4.07–9.91秒，不是正式正确率。 |
+| `python -m tests.knowledge.maintenance_probe` | 当前原发布激活，无Web独立Spring进程，真实私有MySQL | 退出0，活动发布不变、代次1→2；命令实际可运行。 |
+| Maven历史/桥/订阅回归 | 原历史分页漏门控的2指定失败；同run后续动作误替换历史来源的1指定失败 | 第一修复21通过，原交付关联修复35通过0跳过。新内部事件列及索引，许可和事件同事务；重放重新许可原集合，不能继承旧有效性。旧无关联知识历史失败关闭。 |
+| `python -m tests.knowledge.publication_probe` | Spring隔离r2快照487文件、Agent隔离r1；正文逐字复制认可稿，仅替换测试条目身份；私有19336/19380/19391 | 11/11步骤通过、退出0：真实模型完整回答/原交付许可、历史、SSE；撤回后两个出口均拒绝正文，重新激活不复活撤回，最后恢复原发布，代次6。全部合成发布/撤回/许可/消息保留。不是多实例全量与正式质量完成。 |
+
+原始证据：route-probe-r1/r2、route-ablation各轮JSONL及freeze、route-guard-r1、candidate-live-r1/r2、maintenance-live-r1、history-red/green-r1、history-action-red/green-r1、publication-live-r1各步日志与JSONL。驱动trace长度错误、系统临时目录错误、缺seed启动、认证过期等与产品错误分列，均不覆盖。凭据文件不进入Git或共享文档。
+
+当前影响：最小架构仍为词项召回、审核原文、真实MySQL权威来源和交付许可，未加入向量或非关键生成。已修复的开发安全反例不替代旧新版本完整兼容、真实任务/目标组合、正式质量/C1/2/4、Android核对和最终精确构建。AG08尚未完成，不具备合并条件。
+
+
+## AG08-GOAL-DELIVERY-20261029
+
+目的：在用户已认可首期8主题的前提下，核验知识跨出口交付、目标修订与实际双服务组合。主Agent顺序执行；不混合旧压测指标，不改共享代理/数据库，不合master。
+
+测试内容与控制变量：固定r2规格及认可稿；V1发布/撤回探针仍为同一购买问句和认可正文，仅发布/条目身份换新。新目标部署使用既有AG07合成配置/预算和原质量发布证据，经真实加载器复核；开启私有2.2/2.3，模型为qwen-plus-2025-12-01，快层仍decision-model-preview。新目标开发探针固定退款规则与规则+本人订单，不是正式留出集。真实MySQL19336、Spring19380、Agent19391。
+
+实现变化：内部能力头、原事件/许可关联、公开审计剔除原始faqs、完成缓存重新许可；原业务历史保留当时事实。目标工具保存已校验局部goalIds，取消来源只能按同任务投影识别；同键不可改挂目标。零来源交付有明确数量证明且仍校验纯业务正文。门店位置提示以工具原输入是否缺位置为据，不接受回答自证。17工具及三个工具Schema不变。
+
+数据规模/命令/实际结果：
+
+- publication_probe `--attempt r2`、`--attempt r3` 分别12/12通过、退出0。都包含真实模型/工具/许可、公开审计、HTTP历史、SSE、撤回后拒绝、回滚不复活和恢复原发布。r3基于backend-runtime-r4/agent-runtime-r3，原发布恢复generation14；各轮独立，不相加为24个不同场景。
+- 有效目标组件反例goal-knowledge-red-r3为1指定失败；此前r1 JPA缓存前置错误、r2编辑路径错误保留。修复首次green-r1把旧空Map误认有目标元数据导致9项失败；修正后50通过。随后goal-cache-red-r1同键改挂目标反例1失败，修复后50通过。
+- location-notice-red-r1为1指定失败1通过，修复后Maven定向52通过。新隔离490文件快照内执行`mvn -Dtest=Knowledge*,AgentHistoryRecoveryTest,AgentLinkedHistoryTest,InternalV1ToolIntegrationTest,AgentGoalFenceTest,AgentTaskInputGatewayTest package`退出0，88通过，4真实MySQL目录测试未在该命令运行，不能计通过。JAR SHA256 `0c02f55c8e5dd17bacc9d8d2dddc8b6f4436b57686627abbb9c9ab997e13120b`。
+- Agent goal-scope-red-r2为3指定失败；r1 GBK配置读取失败不计反例。修复后74通过。动作归属变更red-r1为1失败3通过。组合green-r1为78通过1失败19未运行；真实私有MySQL组件green-r2为97通过1失败；分别为旧HTTP成功夹具缺能力头、旧“成功补交”夹具返回空知识。按原测试目的明确新版能力/完整合成正文后，`python -m tests.knowledge.run_goal_components` r3为98通过0跳过，退出0，1依赖弃用警告。组件替身不冒称真实模型。
+- `python -m tests.knowledge.live_goal_probe` r1：G1真实2.2规则问答HTTP200/COMPLETED，约10757ms；G2真实2.3复合HTTP200/FAILED，约13919ms，目标版本仍1/1、0工具、0许可。批次已停。G1当时未核上下文审计列，事后发现005迁移缺失导致审计未写，因此只能称回答功能通过，不能称完整可观测验收通过。已在私有库执行源码原005迁移；首次旧事务元数据回读仍为0，独立新连接确认列已存在。历史失败不回填。
+
+证据：本任务`.runtime/acceptance/ag08-knowledge-qa/`下同名冻结、JSONL、summary、日志、源码manifest；源码快照backend-runtime-r4、agent-runtime-r3，目标部署9个公开门控依赖另有goal-deployment-r1/manifest.json。原始失败全部保留，秘密配置及完整私有请求不提交。
+
+结论与方案影响：组件证明目标归属和历史授权可按同库事实约束，但实际复合前置仍失败。原日志仅有DAGPlannerError，不能断言具体非法字段或供应商问题；后续使用透明观察装配记录合成规划响应、保持原解析行为再定位。正式质量、精度/安全评分、C1/2/4各20、完整兼容/UI/最终源码闭合仍未完成，不能宣布AG08完成。
+
+## AG08-PLANNER-BOUNDARY-20261029
+
+目的：定位真实2.3知识+本人订单组合在工具执行前失败的根因，保持目的目录与工具权限不变。控制变量为认可8主题、私有MySQL19336、原目标预算、qwen-plus-2025-12-01与decision-model-preview，不改共享网络。
+
+原始与诊断：goal-live-r2单知识COMPLETED约11017ms，驱动误关联正式turn来源UUID与受理前source-input来源而判审计缺失。verify_goal_audit按原requestId及epoch复用生产公式，只读找到唯一原faq审计，另存goal-live-r2-audit-corrected.json；原失败不覆盖。goal-live-r3仅新发G2观察，HTTP200/FAILED约16908ms，零工具、零许可。透明观察只保存原模型输出，不改变解析行为；JSON和tasks通过，目标g1为refund_after_sale/explain，违反原PURPOSES。离线精确复放报planner_invalid_output“目标缺少合法类内目的”。question参数符合原Schema。原r1无完整输出，不能未经证明归为同因。
+
+修复：仅在上下文规划提示明确一般规则属于faq/explain，而本人具体对象资格/状态/申请属于对应业务目的；17工具、目的集、阈值不变，不自动重写模型标签。上下文planner版本改为group-buying-dag-goals-v2-context-intent13-r1-ag08-plan-r1，旧2.0保持原版本。planner-boundary-red-r1为1指定失败1通过；测试草稿误写query参数，核对权威Schema后改为question，生产契约未改。绿色影响集54通过、0跳过、1依赖弃用警告，pytest退出0。
+
+运行：agent-runtime-r4共228文件（公开门控依赖纳入manifest），原观察Agent22968/73992已核验停止；新生产工厂wrapper73108/实际2804无观察补丁，Spring仍backend-runtime-r4。goal-live-r4启动未就绪连接拒绝，0业务样本；健康200后goal-live-r5完整两条2/2通过：G1 HTTP200/COMPLETED约9629.54ms；G2约16059.64ms，知识正文、许可、唯一审计、协议、每节点单目标归属与零业务写均核对通过。
+
+命令：`python -m tests.knowledge.diagnose_goal_plan`；`python -m pytest tests/knowledge/test_planner_knowledge_boundary.py tests/test_context_dag.py tests/test_dag_planner.py tests/test_dag_validator.py tests/knowledge/test_answer_consumers.py tests/knowledge/test_goal_tool_scope.py -q`；`python -m tests.knowledge.live_goal_probe --attempt r5`。全部设置PYTHONUTF8=1；原样本/manifest/日志在E目录。
+
+后续真实组合：knowledge-recovery-r1驱动误用users表名，正常注册后停止，未发业务任务。r2修正为app_users后，知识+购买真实到确认、暂停、恢复、旧确认409均通过，零订单；“继续”只返回等待确认说明，不重新准备。驱动把继续等同重新准备的预期不符合原已验收协议，原失败保留，接下来同会话显式“重新准备剩余的购买确认”，不另建订单或改产品。正式F3、质量/性能、完整兼容/UI、最终闭合未完成。
+
+
+
+# AG08 恢复与交付定位（2026-10-29）
+
+实验编号：AG08-RECOVERY-DELIVERY-20261029。用户已认可八主题审校稿；本轮仍是开发组合验证，不计正式质量或性能通过。由同一主 Agent 执行，业务仅合成模拟交易。
+
+## 原始失败与原因
+
+- recovery r1 驱动误查不存在的 users 表；注册后停止，没有业务执行。r2 的“继续”只显示等待确认，驱动错误期待自动重新准备；initial/pause/resume/stale-denied 四步通过，零订单。r3 回读空结果 tuple/list 比较错误，未发送业务请求。
+- r4 在原 r2 会话明确重新准备并确认后 HTTP500，但主库确实已有一笔 PENDING_PAYMENT 订单，无退款或投诉。已保留原响应、原动作键、账本和失败回读，没有再次发送购买。交付门控先检查全部历史动作代次，再选最新节点，旧代次动作错误阻断最新结果。修复为先选各节点最大动作版本，再检查有效目标；不能回退复活已取消的新动作。另发现订单目标摘要错误选中了同一回执中的 storeId，改为按资源类型唯一字段读取。
+- r5 使用新合成账户和新动作，前四步通过；重新准备时失败且零订单。受理已确定 refresh_action_confirmation，执行器却再次解析原任务恢复短语，产生对象歧义，随后目标轮次因缺少唯一结果拒绝。新增分流必须同时满足原任务/run、正文摘要、代次、明确决策和无在途未知写；仍核对原 DAG、重查知识及重新准备，不复用旧确认。
+
+## 定向证据与真实复验
+
+证据根：`.runtime/acceptance/ag08-knowledge-qa/`，私有原响应不提交。
+
+- Spring obsolete_action_generation 反例一失败一通过；修复后相关 90 通过、4 项未在该命令运行的真实目录测试单列。Agent 资源身份反例 5 失败 1 通过，修复后相关 40 通过。
+- trusted_plan_refresh 新反例 11 失败；修复后相关 109 通过、1 跳过；该跳过项随后以私有 MySQL19336 单独实跑，1 通过，见 plan-refresh-mysql-r1.log。
+- `python -m tests.knowledge.live_knowledge_recovery --attempt r6`，退出码0，8/8：初始知识+购买准备、暂停、恢复、旧确认409、明确重新准备、唯一写入、订单目标身份、同请求重放。逐对象核实仅一笔订单、无支付/退款/投诉新增，FAQ 完整正文与许可均存在。证据 knowledge-recovery-r6/ 及 knowledge-recovery-r6-run.log。不能据此声称其他恢复边界或正式留出通过。
+- r6 使用 Spring backend-runtime-r5（490文件，JAR SHA256 7c4c82585856b99e3fc06bedf0b0392ad6803d506e431e1520086c6219d69435）和 Agent agent-runtime-r6（228文件），各有原 manifest。固定真实模型及私有19336/19380/19391，生产工厂装配，无观察器替身。隔离 package 退出0且 skipTests；定向测试是独立命令，不能冒称打包命令执行全量测试。
+
+## 影响与剩余
+
+本轮修复进入候选但未提交、未合 master。r4 原500和已提交业务事实不回填、不覆盖，不声称已完成原响应恢复。仍需检查部分已执行写在后续代次的交付、目标修订/取消与权限，旧新版本在线组合、正式质量和性能、Android、最终依赖与源码隔离闭合。
+
+
+# AG08 部分写后恢复定位（2026-10-29）
+
+编号：AG08-PARTIAL-WRITE-20261029。目标是知识与购买/模拟支付组合在已建单后暂停恢复，确保不重复订单、原确认失效、原订单重新准备、知识重新许可。本组为开发验证，不计正式留出或性能通过；失败均单独保存。
+
+## 原始观测
+
+- partial-write-recovery-r1：真实链在规划阶段失败，0工具、0订单。原检查点两次规划拒绝码为cross_goal_dependency/invalid_authorization_reference；未保存当次模型原文，不推断确切参数。
+- r2：同源码新合成scope，仅增加透明规划响应观察，不替换模型/工具或解析结果。两次原文均把同一新订单支付拆成独立pay目标，跨目标引用建单，并向pay_mock_order增加未声明ruleVersion。原文及摘要在goal-observer-r1/responses-r11。不能把r2输出冒作r1原始输出。
+- Planner上下文提示明确同一新购买/支付为同一个purchase目标，source覆盖完整连续子句，支付仅有原Schema的orderId/confirmationGrantId。权限、工具、目的集合、确认和重规划上限均不放宽。反例1失败2通过后相关33通过；有1项既有依赖弃用警告。版本ag08-plan-r2。
+- r3：上述提示修正后真实链前5步通过（初始、确认仅建单、暂停、恢复、旧确认409）。重准备失败；本账号仍只有一笔PENDING_PAYMENT订单，0退款/投诉。只读诊断确认任务kind=composite、stop=waiting_confirmation、pending_payment_order_id=null；后端原接口仅接受transaction，故不能为原复合支付停点签新确认。未再次发送购买或支付。
+
+## 实施与组件证据
+
+- retained-write-red-r1：已通过真实领域创建的旧代次订单无法与新FAQ一起交付（1失败1通过）。修复仅允许同作用域原效果账本、版本、安全摘要及摘要指纹全部核验的旧写事实；不是重放权限。缺失/错对象/错摘要/未来版本均拒绝。首次修复SQL把任务epoch列误写为conversation_epoch，green-r1失败保留；修正后48通过。
+- retained-write-red-r2：旧套餐详情虽然不用于授权正文，仍阻断已提交订单（1失败4通过）。改为仅核验实际参与固定正文的业务动作；知识独立重验，最终未授权剩余文字仍拒绝，旧订单集合读取仍要求当前代次。
+- composite-payment-red-r1：真实复合任务支付卡片完成后缺少原订单绑定，指定断言失败。修复在真实卡片/grant核验之后，同事务保存当前复合支付停点；非支付停点清除旧绑定。原订单资格、归属、到期、当前代次和授权校验继续保留。第一组12通过；追加“转为购买停点不能借旧待支付订单恢复”后支付组3通过。
+- 复合支付重准备不能直接发确认跳过知识/目标事件。新衔接先核对原等待节点、唯一建单依赖与原订单，再只替换新支付授权，回到原图重验FAQ及目标并等待明确确认。6个指定反例失败后相关60通过，含私有MySQL19336组件；不冒称真实跨服务通过。
+
+证据统一位于`.runtime/acceptance/ag08-knowledge-qa/`，对应retained-write-*、composite-payment-*、payment-resume-*、partial-write-recovery-r1/r2/r3及partial-write-diagnosis-r3。测试代码中的数据库条件注入仅为组件负例，真实线上业务只经HTTP执行。原r3订单不修改、不补发。
+
+当前还需新候选完整真实复验。另记录尚未修复的边界：规划拒绝发生在目标初始化之前时，2.3统一完成门禁会用“缺少唯一同版本结果”覆盖原错误并保留未完成轮次；不得把这一项记作修复。正式全主题质量、时限/取消、旧新版本、客户端与最终闭合仍未完成。
+
+
+## AG08-PAYMENT-REFERENCE-20261029：部分成功恢复与对象引用判定
+
+目的：按已批准8主题内容，验证“购买规则＋购买＋模拟支付”在暂停恢复后的原对象、独立确认、知识许可与唯一执行。角色为开发组合验证，不是正式留出或性能成绩。
+
+控制变量：私有19336/19380/19391、固定真实模型与17工具、同一审校内容；每完整轮使用新合成账号，不对已提交或未知写重复发交易。证据根为本任务 `.runtime/acceptance/ag08-knowledge-qa/`，所有完整请求和凭据仅保存在忽略的私有文件。
+
+### 原始失败与定位
+
+- r4：backend-runtime-r7＋agent-runtime-r8，生产工厂无观察器；前6步通过，支付步骤HTTP200/FAILED。数据库仅1笔PENDING_PAYMENT订单，无支付执行记录。驱动用了网关未接受的“确认模拟支付”，实际confirmationAccepted为否；此输入不应支付。同时DAG未获确认的早返回跳过知识重验和goal_outcomes，形成产品停点错误。原 `partial-write-recovery-r4`、`partial-write-diagnosis-r4` 保留。
+- r5：同Spring＋agent-runtime-r9，驱动改用公开支持的“确认支付”；前6步通过，支付步骤HTTP200/NEEDS_INPUT。数据库原订单已经PAID，建单与支付各一次；目标g2却为committed_object_conflict，订单不能再支付。原 `partial-write-recovery-r5` 保留，未进行第8步重放，不能称8步通过。
+- r5根因：初始合同把`${t4.orderId}`作为字面对象ID比较；购买目的的证据筛选排除了同图支付回执，且仅建单判据不足以表达明确购买后支付的终点。
+
+### 修复和定向证据
+
+- DAG未获确认仍进入原图重验知识并形成目标结果，支付节点保持未确认；不放宽文案/确认门禁。`unconfirmed-red-r1.log`指定反例1失败/1通过；`unconfirmed-green-r1.log`29通过，1依赖弃用警告。
+- 同目标直接对象引用仅由已通过归属、版本、时效核对的唯一前置证据解析；字段类型一致，禁止自引用，不忽略未解析约束，不改写原合同。明确包含支付的已校验购买图加严`desired_outcome=order_paid`，成功需同对象/数量的支付回执；不增加工具执行许可。
+- `goal-ref-red-r1.log`1指定失败/5通过。`goal-ref-green-r1.log`仍1失败/47通过，证明只修引用不足。`goal-ref-red-r2.log`含测试夹具属性名错误，不能算该用例有效红测；修正后`goal-ref-red-r3.log`2指定失败/6通过。`goal-ref-green-r2.log`89通过，覆盖错订单、缺建单回执、跨目标、自引用、错字段、未支付及原目标评价/恢复/十三意图组件回归。
+- 运行命令：`python -m tests.knowledge.live_partial_write_recovery --attempt r4/r5`；定向`python -m pytest tests/knowledge/test_goal_object_references.py tests/test_goal_evaluator.py tests/test_goal_runtime.py tests/test_goal_evidence.py tests/test_goal_terminal.py tests/test_goal_recovery.py tests/test_goal_residual.py tests/test_goal_intent13.py -q`。所有pytest均使用本任务私有Python和新的basetemp。r4/r5退出2；green-r2退出0。
+- 同轮较早Spring组合`partial-recovery-green-r1.log`52通过；backend-runtime-r7隔离package成功但skipTests，仅证明构建，不能替代测试。源码与命令身份分别在manifest和原日志。
+
+### 环境变化及后续
+
+切换新候选时发现旧Agent r14、Spring r10和MySQL r3均不存活，三端口无监听，退出原因未证实；没有终止他人进程。初次停机保护失败`agent-r14-stop-preflight-failure.json`保留。MySQL以同一原目录无初始化重启为r4，权威回读r4原订单仍PENDING_PAYMENT、r5原订单仍PAID；证据`mysql-restart-r4-readback.json`。此环境变化必须在后续正式冻结中重新登记，不拼接计时样本。
+
+新Agent快照agent-runtime-r10已冻结228文件，Spring仍backend-runtime-r7；完整新r6复验尚未运行。已发现的“2.3目标初始化前规划失败无法完成补交”仍未修复；不能宣布组合、正式质量、性能或AG08完成。
+
+
+## AG08-DEADLINE-INITIAL-20261029：恢复闭合与请求总截止
+
+目的：完成原部分支付恢复的前后组合，并防止目标初始化前失败被完成校验掩盖；补规格第9节同一请求总截止。仍属开发验证，不是正式F3质量/性能成绩。八主题审核正文、17工具、3个协议及正式门槛不改。
+
+### 真实恢复结果
+
+`python -m tests.knowledge.live_partial_write_recovery --attempt r6`：backend-runtime-r7、agent-runtime-r10、MySQL原目录r4，生产工厂、真实模型/工具/双库。`partial-write-recovery-r6/summary.json`与逐步回读为8/8通过：建单前零单，购买确认生成原单，暂停/恢复不支付，旧确认拒绝，重新准备绑定原单，独立支付后仅原单PAID、建单/支付各一次，原请求重放不增加副作用。原r4未付款、r5已付款且目标判定错误的失败证据全部保留，未重发这些交易。r6是新合成对象的完整复验，不拼接r4/r5结果。
+
+### 初始化前失败的严格例外
+
+新`conversation/goal_completion.py`由协调器与MySQL提交事务共同校验：仅版本1/1/0、无目标合同/计划/动作/效果/候选/未知写、原始失败及有限分类观察事件可以不造goal_outcomes完成。Spring核对同版本、空投影、无工具执行记录和同样事件边界。已初始化、正文/工具事件或不确定写仍拒绝。
+
+Agent `init-failure-red-r1`原指定错误成立；`init-failure-green-r1`因遗漏真实分类观察事件仍1失败/33通过，保留原日志；修复后`init-failure-green-r2`34通过，`init-failure-store-r1`12通过，含私有19336真实MySQL反绕过检查。Spring `goal-empty-spring-red-r1`指定缺目标失败成立；green-r1为JSON重放Integer/Long包装类型误报，green-r2新增正向夹具误用了非Schema的进度字段，均保留并归为驱动错误，未修改契约或放宽产品；`goal-empty-spring-green-r3`44通过/0跳过。组件指定模型失败使用明确替身，不伪称真实模型异常在线复验。
+
+### 同一请求截止
+
+实施边界见`request-deadline-decision-r1.md`。Spring入口建立截止，在两次内部调用JWT传递同一签名期限；Agent验签后取本机上限与剩余的较小值，覆盖预检、等待、模型/工具和流发送。异步超时终止半流，保留写入未知事实；同步线程持有原准入引用直到实际退出，HTTP钩子阻止过期新请求。旧内部客户端无声明时使用本机保护上限。120秒仅防挂起保护，不是正式延迟门槛。
+
+- Agent `deadline-red-r1`6项明确需求断言失败；`deadline-green-r1`29通过，验证顺序阶段总超时、真实ASGI生产者收束、原准入与断线逻辑。
+- 扩大到真实MySQL、未知写、模型传输与API：`deadline-green-r2`92通过/2失败。两个失败来自旧测试严格枚举HTTP钩子时未包含新增截止钩子；代理、默认超时、完整请求和单次调用断言均不变。只更新该预期后`deadline-transport-r3`模块复验退出0，详细数量以原日志为准。不能把92通过覆盖成一次全组通过。
+- Spring `deadline-spring-red-r1`两个指定失败：内部期限缺失、持续滴流重置等待；`deadline-spring-green-r1`21通过；补真实Servlet入口/不信任公开时限头与目标失败组合后`deadline-spring-green-r2`28通过/0跳过。实际本机TCP滴流被总截止关闭。命令均为Maven对应稳定测试类选择器，原退出码和日志保存在证据根。
+
+所有证据位于`.runtime/acceptance/ag08-knowledge-qa/`，含秘密的请求/凭据不提交。双仓开发HEAD仍d3fd477/afa44da，产品增量未提交；以上组件结果不等于新候选已在线部署。下一步冻结backend-r8/agent-r11，先做真实G1/G2冒烟，再闭合版本兼容、真实取消收敛、新留出正式质量/小矩阵、Android及最终构建/报告/提交。AG08仍未完成，不申请合并。
+
+
+## AG08-INITIAL-REPLAY-20261029：初始目标追问与原请求恢复
+
+本轮继续用户已批准的 AG08，仍为同一主 Agent 开发验证，不是 F3 正式质量或性能验收。全部失败原样保留，业务代码未合入 master。证据根为 `.runtime/acceptance/ag08-knowledge-qa/`，私有账号、原请求及模型输出不提交。
+
+### 已取得的真实证据
+
+- `goal-live-r6`：backend-runtime-r8/agent-runtime-r11，生产工厂、真实模型/工具/MySQL；单知识与知识＋本人订单 2/2 通过，约 10.4/16.2 秒。完整原文、知识许可、意图审计、逐节点目标与零业务写均核对。仅开发冒烟，不是正式分母。
+- 未初始化目标的追问例外：Agent `initial-stop-red-r1`两指定失败；green-r1 的异常文案预期不符单列，green-r2 为 20 通过。Spring 对应 red 指定失败，green-r1 为 46 通过。只有无合同/计划/工具/效果的原失败或一致的目标/城市追问可结束轮次，其他场景仍须目标结果事件。
+- `initial-stop-live-r1`：backend-r9/agent-r12，初始追问通过，同键重放失败；HTTP 都为 200/NEEDS_INPUT，主库事实相等，但重放丢失追问、输入字段和原元数据，变成“原任务结果已恢复”。后续输入未发送。
+- Spring 指定反例 `initial-replay-spring-red-r1`为 7 通过/1 失败，命中原追问丢失。实时与重放共用纯终态映射后，green-r1 为 53 通过/1 测试预期错误：把公开 `input_required` 动作误写成输入字段 `query`；保留原日志，仅改测试预期。green-r2 为 **54 通过、0 跳过**。重放仍重新核验知识有效性，不调用工具。
+- backend-r10 精确开发快照共 493 文件，隔离 `package-r1.log`退出 0；使用 skipTests，只证明可构建，测试证据另列。Spring r14 替换 r13，Agent r17/r12 暂未变。`initial-stop-live-r2`在**原失败会话**核对主库未变、原键完整公开响应相等两步通过；用户明确缩小目标后失败，零工具/订单/退款/投诉。原 r1 不覆盖。
+
+### 后续交接失败与修复边界
+
+r2 私有检查点证明归属已是 `revise`，但通用对象解析把“这个目标”当成订单/券指代，写入空候选 reference 澄清；仍未形成计划和效果。新增分流只适用于尚无计划、动作、准备、未知写、已有对象澄清的初始目标追问，交回 Planner 后每个具体目标仍核原文、目的、对象和工具授权。没有新增关键词意图分类。
+
+`goal-clarification-red-r1`有 8 指定失败、1 因缺隔离配置未运行；补本任务数据库配置后的 red-r2 取得完整状态机指定失败。green-r1 为 77 通过/1 失败：旧 2.1 不持久化仅任务运行才使用的 awaitingQuestion，初版分流错误依赖该字段；同时测试工具夹具补充显式 FAQ 回执。green-r2 为 **78 通过**，含真实 19336 MySQL、DAG 来源/权限、执行围栏与未知写核查；模型/工具替身仅用于组件边界，不当在线结果。
+
+agent-r13 230 文件、生产工厂 r18 与 backend-r10 的完整 `initial-stop-live-r3`前两步通过，第三步为 DAGPlannerError，未调用工具。该轮日志没有保留解析前模型原文，因此**尚不能把具体解析原因确定为目标数量**。原键只读核查零工具/业务后诊断重放一次得到 HTTP500，没有重新执行规划；记录为 `initial-stop-diagnostic-replay-r1`，不计复验通过。
+
+相同源码 agent-r13 使用透明观察装配 r19，`initial-stop-live-r4`再次前两步通过，但本轮归属改判 insert：原复合任务被暂停，新建 2.2 FAQ 任务，用含机票取消前缀的整句查 FAQ，返回空集和 NEEDS_INPUT。实际 query_faq 一次、零业务写；不能与 r3 拼接为同一解析故障。观察器只保存原模型返回，未替换实现，也不用于性能计时结论。
+
+随后离线真实解析器反例确认：初始复合入口固定至少两个目标，用户追问后明确缩小到一个时同样被拒；另一个真实 MySQL 组件反例确认 DAGPlannerError 越过有限失败事务，可能残留认领。`goal-narrowing-red-r1`2 指定失败/23 通过；修复后 `goal-narrowing-green-r1`**69 通过**。新内部标志仅由持久初始追问恢复设置；初次复合仍要求至少两个目标，缩小后的来源/工具/确认校验不变。已知规划异常映射安全稳定失败码，不公开供应商正文，也不掩盖已有图/未知写。
+
+针对 r4 归属错误，提示单独升级 `task-ownership-prompt-r9`，区分部分目标修订、整任务取消与独立插问，保持原分数/分差、目录身份、原文区间和后续权限门控。`goal-ownership-red-r1`指定提示缺失失败成立；组合复验及新候选在线结果待后续记录，不能把提示存在当真实语义通过。
+
+当前 AG08 仍未完成。正式候选/F3、新留出逐主题质量、小并发矩阵、版本兼容、真实取消收敛、Android/Maestro/Figma、干净依赖及最终回归/隔离构建/精确提交仍须闭合。原规格和用户批准正文不改，未申请本次 master 合并。
+
+
+
+## AG08-INITIAL-CONVERGED-20261029：初始追问链恢复通过
+
+本轮由同一主 Agent 继续用户批准的 AG08，全部产品增量尚未提交或合入 master。正式质量、性能及 UI 验收未完成。
+
+- `goal-ownership-green-r1.log`：133 项通过，1 项第三方弃用警告；覆盖归属、任务输入、回执、规划边界和有限初始失败，使用私有 MySQL，组件模型替身不能计为在线成绩。
+- `initial-stop-live-r5/summary.json`：真实生产工厂、真实模型/工具/双库，3/3 通过。初始不支持目标先追问且无工具/写入；原请求完整 HTTP JSON 重放相等且事实未变；明确取消机票目标后，**同一个** 2.3 任务修订至 goalRevision=2/planRevision=2/effectVersion=0，完整知识回答并完成。真实 FAQ 账本、交付许可、审核原文及零订单/退款/投诉均核对。
+- 最后一步端到端约 11884.39ms，仅一次开发组合观测，不推导尾延迟或正式预算通过。此前 r1—r4、诊断重放及组件首次失败全部保留，不拼接为新结果。
+- 精确开发快照为 `backend-runtime-r10`（493 文件）及 `agent-runtime-r14`（230 文件）。Spring r14/19380、Agent r20/19391 使用原生产工厂；透明 Planner 观察器未启用。MySQL 19336 原数据目录保留。快照构建成功使用 skipTests，不能替代最终全量。
+- 原规格及用户批准审校稿摘要保持不变。下一步是兼容性和真实取消资源收敛；F3、新留出逐主题评分、C1/2/4、Android/Maestro/Figma、干净依赖、最终隔离闭合和精确提交仍待。
+
+证据根：`.runtime/acceptance/ag08-knowledge-qa/`。运行命令：`python -m tests.knowledge.live_initial_stop --attempt r5`，退出 0。完整请求、凭据、模型原文只保存在忽略的私有文件；报告只引用安全结果。
+
+
+## AG08-CANCEL-COMPAT-20261029：真实取消与旧新配对
+
+同一主 Agent，开发阶段验证，非 F3 正式性能或质量。未合入 master，全部历史失败保留。证据根仍为 `.runtime/acceptance/ag08-knowledge-qa/`。
+
+### 取消与依赖
+
+`python -m tests.knowledge.live_cancellation`退出0，`cancellation-live-r1/summary.json`3/3通过。backend-r10/agent-r14及只读资源观察器使用真实生产工厂、模型、工具和私有双库，没有模型替身。内部签名分别设已过期、2秒截止、5秒保护下主动断连；观察窗口预先设15秒，只是开发保护，不是正式门槛。
+
+过期返回504，未启动模型或保存run。2秒截止流返回约2.0123秒，连续三次空闲确认在3.7555秒；主动断连发生于模型实际占用时，客户端约0.2757秒返回，线程/协程计数约5.1592秒全部归零。均没有业务写或FAQ工具；同步线程不会因HTTP结束立即停止，本证据没有把常驻线程池当泄漏，也没有证明任意供应商故障都能在此时限内收束。异步任务归属、写入未知及正式并发仍须按完整清单核对。
+
+干净依赖检查发现旧开发环境实际加载Anaconda的SQLAlchemy2.0.39，与requirements固定2.0.54不同。`clean-python-r1-install.log`为使用继承版本约束的首次解析失败，未改声明求通过；第二轮仅按原requirements在不继承系统包的新环境安装，日志`clean-python-r1-install-r2.log`，结果及新环境回归另记。此前组件证据保持原环境事实，不能冒称干净声明依赖通过。
+
+### 兼容实测
+
+- 旧 Agent 从固定 `63d24939937f92643b333b2d281b9396d042d29c` 导出，`compatibility-old-agent-r2-manifest.json`219文件。r1导出因Git中文路径转义失败，不完整目录保留；r2改读归档原文件名，不改变产品。
+- 新 Spring backend-r10 + 旧 Agent：公开V1问答成功，完整正文/来源/版本/许可及零业务写已核对，约7301.31ms。`compatibility-old-agent-new-spring-r1`退出0。再执行`publication_probe --attempt r4`，真实维护CLI、发布、模型答复、审计脱敏、HTTP历史、SSE、撤回拒绝、回滚不复活及恢复原发布 **12/12**；原活动版本恢复，generation18。
+- 旧 Spring 从固定 `afa44da6826c07b33a06ece4d3797082904aaa23` 导出。r1构建退出0但运行因漏导出兄弟contracts而失败；原JAR/日志保留。r2同提交加入contracts，475文件、隔离package退出0（skipTests，仅构建），成功启动r17。探测未公开`/actuator/health`得到401是就绪驱动错误，保留spring-ready-r17.json；实际登录、工具及公开链完成，不能把401说成应用未启动。
+- 新 Agent agent-r14 + 旧 Spring：旧工具真实返回FAQ，但公开结果HTTP200/FAILED，明确“知识服务版本暂不兼容”，没有旧正文或交付许可，零业务写。`compatibility-new-agent-old-spring-r1`退出0，约8291.37ms；这是安全拒绝通过，**不是问答功能成功**。
+- 恢复新 Spring r16/backend-r10 + 新 Agent r23/agent-r14，公开知识恢复冒烟成功、当前许可/完整正文/零业务写通过，约5385.78ms。三轮延迟只作开发观察，不用于比较性能。
+
+以上仅证明所测V1组合，不泛化为所有旧2.2/2.3状态、任意旧二进制或生产回滚安全。静态FAQ旧后端仍不能承载新知识流量；回滚必须保留新Spring有效性门控或停止知识流量。
+
+### 来源恢复补充
+
+检查发现目标追问后`planSourceMessageId`错误指向补充轮，而保存query仍为第一轮，后续恢复的原文—来源核验会拒绝。`plan-origin-red-r1.log`指定断言失败（source-2≠source-1）。修复仅保存首次目标出处，缩小后计划仍绑定原来源；缺失/错误锚点不猜历史、不授权。`plan-origin-green-r1`71通过；补充缺失/外来锚点负例后的r2为**73通过**，真实私有MySQL，模型替身仅组件边界。此改动尚未进入当前agent-r14进程，必须新快照和真实复验后才能计在线通过。
+
+### 尚未完成
+
+F3、正式新表达/新增知识适配、全13意图及权限组合映射、C1/2/4、干净依赖运行、Android/Maestro/Figma、最终全量/精确构建/清理/提交均未闭合。现有真机和模拟器分别有其它任务使用迹象，本轮只读设备信息，未安装/覆盖应用、修改尺寸或网络。AG07记录的原保留APK路径现已不存在，不能直接复用其历史摘要；需要可核验产物或重新隔离构建。
+
+## AG08-CLEAN-DEADLINE-20261029：干净依赖、来源恢复与累计截止
+
+同一主 Agent。用户已认可八主题；仍未进入正式 F3，未合 master。所有首败保留于 `.runtime/acceptance/ag08-knowledge-qa/`（下称 E），下列结果不能替代正式留出、性能或 UI 验收。
+
+### 干净依赖与真实来源恢复
+
+独立环境 `E/clean-python-r1` 不继承全局包。原 requirements 的安装 r2、pip check 均退出0，124个实际依赖固定到 `config/requirements-ag08.lock.txt`；后补的 `psutil==5.9.0` 单列在 `tests/knowledge/requirements-acceptance.txt`，仅用于验收进程观察。新增环境第一次按旧安装版本约束失败的 SQLAlchemy 2.0.39/2.0.54 冲突原样保留。验收依赖补齐后的锁与 pip check 另见 `clean-python-r1-check-r2.json`，不覆盖最初锁。
+
+`clean-components-r1.log`125通过；随后纯生产 Agent r24 / agent-runtime-r15 与 Spring r16 / backend-runtime-r10 执行 `live_initial_stop --attempt r6`，4/4通过、退出0。缩小不支持目标后的知识回答约12552.59ms，完整退款/团购券审核原文及交付许可真实存在，零订单/退款/投诉写入。持久计划的 `planSourceMessageId` 与最初目标的 `goalQuerySourceMessageId` 相同，恰好对应原始用户事件，证明修复没有只改善当轮输出而遗留错误恢复锚点。
+
+### 扩大回归及首次失败分类
+
+阶段选择209个组件文件，另19个历史在线模块明确不由该命令启动。`clean-regression-r1`因缺验收依赖psutil收集失败，未运行用例。补齐后原组 `clean-regression-r2`实际 **2396通过、107跳过、4失败、8前置错误**，耗时549.76秒，不能称全量通过。
+
+- 两个资源测试的旧FAQ夹具没有新能力头：更新夹具声明，保留缺头拒绝专项，未放松产品协议。
+- 两个私有管道测试把Python子进程冷启动混入请求计时。增加真实就绪标记后，观察到启动1.16—2.63秒；请求本身原0.5秒门槛不变。`clean-repair-r1`仍保留其中一次失败，r2含相关组 **63通过**。
+- 八个目标存储前置缺少AG04配置；夹具现在仅允许与AG03已登记凭据及端口一致的本任务19336，原库选择不变。不得借此连接共享13336。
+- 106个上下文跳过项缺专用空库配置，另一个跨仓契约项缺Phone路径。新建本任务19336上的随机 `cc_test_` 库，保持服务的 `dianping_intent` 不变。命名、端口、用户名和密码均由隔离守卫核验。新增接口首轮TypeError是测试建立问题，不算指定红灯；补接口能力断言后 `context-port-red-r2`明确失败，再实现。
+- `clean-database-r1`所选18文件 **240通过、1失败、无跳过**，失败为新空库未准备审计表。按原001/002/003/005迁移仅替换测试命名空间并保留原/替换后摘要，四步退出0；`context-audit-r2` **11通过**。这几轮分母有重叠，不相加伪造一次全量成绩，最终候选仍需完整复核。
+
+### 同步滴流的真实卡点与修复
+
+新本机TCP反例 `sync-deadline-red-r1` 设置0.2秒总期限，服务器每40ms返回一字节，原重型客户端约2.146秒后仍成功读完。原请求钩子只限制单次读取，持续小块数据可以续期；ASGI取消也不能宣称同步线程已经退出。该产品边界缺陷使正式截止验收暂不能启动。
+
+新增 `service/sync_deadline.py`，只包装服务自有HTTPX/HTTPX2连接池的网络后端，在每次读写、TCP/TLS阶段按当前请求余额收紧，连接复用不携带旧请求期限；不修改全局类、共享代理配置或其它请求的连接池。旧SDK重试、代理和连接限额保持原配置。私有库接口结构不符则启动失败关闭，不静默回退。
+
+修复后重型真实TCP反例通过；后续补充响应头/正文、直连/本机代理、HTTPX/HTTPX2、同池短长并发隔离、SDK实际装配及未知池结构拒绝。`clean-database-r1`已包含最终严格超时类型及并发隔离测试且通过。人工服务器只证明传输控制，不替代公网模型质量；系统DNS解析等未注入故障不扩大声称为全部网络异常已证实有界。
+
+新231文件候选 `agent-runtime-r16` 已启动 Agent r25，包装PID69868（清理仍以身份JSON和创建时间为准），纯生产工厂、干净依赖，端口19391。真实公开V1问答 `compatibility-clean-agent-new-spring-r1`退出0，完整原文/来源/交付许可和零业务写通过，约8767.27ms；这是修复后的真实HTTPS与SDK装配冒烟，期间有Android构建，不能用于性能结论。Spring仍r16/19380/backend-runtime-r10，私有MySQL19336。
+
+### Android与后续
+
+Android源码无本任务改动，固定Phone `afa44da6826c07b33a06ece4d3797082904aaa23`导出到独立目录。r1在导入ASR资产时因旧PowerShell模块路径缺Get-FileHash失败，未生成APK；r2使用当前已验证PowerShell，仍用原脚本验证三项固定ASR摘要，隔离构建退出0。
+
+新包：`C:/ag08-build/android-r2/android-app/app/build/outputs/apk/debug/app-debug.apk`，238490320字节，SHA256 `a7b0dfbc27c677ebe433ed404ad4da3f181b303d04edcb4a57126960640acf70`；私有后端10.0.2.2:19380、原2.2/2.3调试开关开启。目前只证明构建，尚未安装/UI通过，不删除最近可用包。
+
+现有模拟器 `Context_CC04_API36_20261010` 已被复用启动于5582，未创建/克隆/导入AVD，不操作另一任务的5580或真机。启动身份与原配置摘要在 `ui-emulator-r1.json`；当前等待启动及ADB授权状态。机器内存紧张，只安排功能核对，正式性能仍需固定资源条件。
+
+正式预算准备记录在 `f3-preparation-r1.md`，尚未冻结或执行。八主题新表达、新文档适配、全十三类线上回归、安全映射、客户端Maestro/Figma、正式C1/C2/C4及最终全量/精确构建/提交仍未闭合，不能宣布AG08完成。
+
+
+
+## AG08-UI-20261029：真实帮助页与问候分流首败
+
+同一主Agent，未进入F3、未合master。证据根目录为 `.runtime/acceptance/ag08-knowledge-qa/`（E）。不把客户端操作时间当模型性能。
+
+- 隔离APK来自Phone固定基线，`C:/ag08-build/android-r2/android-app/app/build/outputs/apk/debug/app-debug.apk`，SHA256 `a7b0dfbc27c677ebe433ed404ad4da3f181b303d04edcb4a57126960640acf70`。旧r1资产导入失败保留；r2构建成功。
+- 首先复用现有Context_CC04模拟器，未新建、复制或导入AVD。安装r1因设备只有约558MB可用空间而失败，系统缓存回收后570MB仍不足；未删用户数据。核对本任务身份后停止该实例，改用已有且未运行的AG06_Control_Lock_API36_20261024，端口5582。后者约1.2GB空闲，安装r2成功。原安装包临时备份用于回滚，待新版客户端验收通过后按规则清理。
+- Maestro插件缓存了旧5582连接，inspect连续失败；使用明确指定5582的本地Maestro CLI。原插件错误、CLI结果及设备身份保留，不重启共享ADB、不操作5580或真机。帮助页以独立合成账号真实登录，无应用清空。
+- `ui-help-r1`退出0：八主题各自展开，按获批审校稿逐字断言完整正文及来源标题、版本、帮助位置；9张原始截图保留。已逐屏检查缩略总览和长退款原图，并对照已确认Figma `38:46`：原有帮助结构、图标、展开方式保留；新增条目来自真实目录，关键条件无截断。折叠摘要的单行省略不当作完整正文证据。
+- `ui-chat-init-r1`失败：旧脚本断言不可访问的`agent_chat_content`容器；实际消息节点为`agent_message_text`。另有真实产品问题，不能仅改选择器后记通过：对“你好”，真实模型审计明确`greeting`、置信0.95，Spring却返回“当前任务保留原停点；范围外事项暂不支持办理”。数据库显示该新账号无业务任务、工具、许可和订单/退款/投诉。只读回查r1误查不存在的status列是驱动失败，r2已按真实字段纠正并保留原记录。
+- 根因：`AgentTaskGatewayService`无业务分支只依据`reasonCode=reviewed_exact`选择问候，忽略模型路径已经保留的十三类intent；空目录也固定声称存在停点。新的三组指定断言先产生3失败/0错误，再按真实intent区分问候、闲聊和越界，仅当前台任务存在才提示保留停点。未新增工具、任务或写权限，未放宽分类阈值。`ui-greeting-green-r1`共34通过/0跳过，包含原任务目录、重放、请求预算检查。
+- 新后端隔离候选`backend-runtime-r11`493文件已导出，正在构建并复验知识/历史等相关组。当前运行服务仍是Spring r16/backend-runtime-r10与Agent r25/agent-runtime-r16；修复尚未真实上线复验，不能标问题关闭。
+- 新增运行说明`operations-r1.md`明确维护命令、许可时刻保证、未验收混合版本停止流量以及未知写入先回读。正式新表达准备文件`tests/knowledge/formal-cases-r1.json`为32个单主题、4个多主题，尚未运行、尚未F3冻结；安全、到期/撤销、新文档组及最终质量/性能仍待，不能据此填写实测成绩。
+
+APK清理、聊天知识/历史实际链路、35秒预算装配、正式质量与性能、最终完整回归和精确提交仍未完成。原失败不覆盖；没有本次合并授权。
+
+
+## AG08-UI-RECHECK-20261029：客户端与35秒预算装配
+
+同一主Agent；仍未进入F3正式质量/性能，不合master。E为本任务忽略的验收目录。
+
+问候修复的隔离快照`backend-runtime-r11`493文件，`package-r1.log`实际执行四类共48项，全部通过，无跳过：AgentTaskInputGatewayTest 30、AgentRequestBudgetTest 4、AgentHistoryRecoveryTest 9、AgentLinkedHistoryTest 5。命令还列了不存在的AgentKnowledgeDeliveryTest，Surefire没有运行它，不能给该名字记通过；知识目录/桥接证据仍按真实类及既有版本单列。
+
+停止前核对旧Spring r16、Agent r25的PID、创建时间、命令和目录，仅关闭本任务实例。新Spring r18 PID87304来自backend-runtime-r11；新Agent r26包装PID43436来自agent-runtime-r16、干净环境、纯生产工厂。进程环境已实际核对Spring `AGENT_REQUEST_BUDGET_MILLIS=35000`、Agent `AG08_REQUEST_BUDGET_SECONDS=35`；健康检查成功。`ui-budget-preflight-r1.json`证明装配输入，不替代全部截止/取消故障覆盖。
+
+`ui-chat-r2`真实Maestro退出0：原错误消息保留，第二次“你好”显示“你好，我是饭搭子助手。”；随后“请说明团购券的退款申请条件，并说明是否代表真实资金到账。”完整显示退款原文及团购券背景原文、标题、版本与帮助位置。已人工核对截图与既有Figma聊天布局`56:404`：正文可读，无消息重叠或关键条件截断；同义背景额外段落保留为相关背景，不冒称只命中唯一来源。
+
+`ui-chat-readback-r1`三步通过：真实问候修复、完整获批知识、历史重新许可。数据库确认本会话协议2.2、任务completed，唯一query_faq执行，effect_version=0，无订单/退款/投诉；所有返回正文逐字包含审核目录原文。历史请求增加交付许可但没有增加工具执行或业务写入。`ui-history-r1`再次冷启同一APK并从真实历史恢复完整回答，Maestro退出0，没有重发问题。
+
+本轮客户端相关验证已取得有效证据；完整AG08仍未完成。帮助页八主题使用Spring旧候选r16运行，之后Spring变化只在无业务问候回复及其测试，知识目录、帮助控制器、DTO、Android与审核包字节未变；最终证据索引须核对该差异后登记限定复用，不能写成新后端八主题重新运行。
+
+APK清理：新包验证成功后按摘要和占用检查删除E/ui-preexisting-rollback.apk一份，238650327字节；C盘空闲从12750434304到12989087744字节。唯一保留本用途新APK为C:/ag08-build/android-r2/android-app/app/build/outputs/apk/debug/app-debug.apk，SHA256仍为a7b0dfbc27c677ebe433ed404ad4da3f181b303d04edcb4a57126960640acf70。本任务构建/证据目录复查未发现其它APK副本。系统临时目录扫描发现57份Maestro相关APK、93个不可读目录；并行会话也使用Maestro，缺少逐文件创建归属，暂不删除不明归属文件，不能声称系统临时目录已全面清理。记录在temporary-apk-inventory-r2.json，后续有明确归属再清理；原失败和截图均保留。
+
+已核配置摘要未变，关闭本任务启动的既有AG06模拟器5582，没有删除AVD、清空数据或影响5580/真机。剩余主要工作为：新候选取消资源覆盖、完整安全/新文档与正式输入、F3冻结、真实质量及C1/C2/C4矩阵、最终全量/质量/证据闭合和精确提交。
+
+
+## AG08-CANCEL-20261029：响应头前断连与同步网络收束
+
+同一主Agent，开发修复及真实组合复验；不是正式质量或性能结果，不合master。E指`.runtime/acceptance/ag08-knowledge-qa`。
+
+目的：补齐JSON归属解释读完正文后、流响应发头前的断连覆盖，并核对同步SDK的实际占用。控制变量为原17工具/3协议、审核目录、模型配置和35秒总预算；本轮没有修改业务确认或共享代理设置。
+
+首次证据：`preheader-disconnect-red-r1.log`两个指定反例失败；中间件原来不持续读取ASGI receive，断连需等应用完成才结束。补接收转发后23项通过，但进一步发现接收异常被吞掉，以及to_thread协程取消不等于同步线程退出。`disconnect-network-red-r1`中接收异常为有效反例，网络线程例因合成JWT过短未到网络，是驱动问题；修正测试凭据后`red-r2`两个指定断言均失败。
+
+第一次同步修复尝试用请求归属锁登记当前socket并shutdown，`green-r1`24通过/1失败，`diagnostic-r1`证明取消已置位且仍有一项阻塞操作；Windows带超时recv的等待没有被及时唤醒。该尝试源码保存在`disconnect-interrupt-attempt-r1`，没有覆盖或删除失败。最终取消采用请求级线程事件，网络读取在原连接上每100ms回到检查点；继续等待仍共用原读取上限和请求总期限，不创建新连接、不重新发送HTTP、不重置预算。原库负责异常后的连接清理，不跨线程关闭共享池。TCP建连、TLS握手、写入仍受原累计截止，不声称它们都已验证100ms取消。
+
+`disconnect-network-green-r3`退出0，28项通过：响应前取消、接收异常传播、同步HTTPX及HTTPX2直连/代理取消、并发另一请求不被取消、后继请求、滴流总截止、SDK私有池装配。命令：`clean-python-r1/Scripts/python.exe -m pytest tests/knowledge/test_request_deadline.py tests/knowledge/test_disconnect_sync_transport.py tests/knowledge/test_sync_deadline_transport.py tests/knowledge/test_sync_deadline_boundaries.py -q`。本机合成TCP只用于传输反例，不代替模型质量。
+
+真实复验：`agent-runtime-r17`232文件，相对r16仅两个截止模块改变并增加已冻结依赖锁；Spring仍为backend-runtime-r11/r18。按完整身份停止r26，启动r27（包装PID52528）及只读resource-observer-r27，干净依赖、35秒预算。`python -m tests.knowledge.live_disconnect_r2`退出0，`cancellation-live-r2`四项通过：
+
+| 场景 | 实际结果 | 资源收束 |
+|---|---|---|
+| 已过期签名 | HTTP504，未启动模型/运行 | 0.539秒内连续三次空闲 |
+| 签名缩短至2秒 | HTTP200半流在2.009秒终止，无完成事件 | 开始后2.879秒空闲 |
+| 流运行中断连 | 原35秒预算，0.275秒观察到同步模型占用后断开 | 断开后0.433秒空闲 |
+| JSON归属解释响应前断连 | 原35秒预算，6.297秒观察到归属模型占用后断开，无响应头 | 断开后0.438秒空闲 |
+
+连续三次采样包含同步分类、异步模型、HTTP归属、流生产者、队列和只读调度器；四项均零领域工具及订单/退款/投诉写入。原请求身份、逐100ms采样、数据库事实均保留。截止半流HTTP200不记业务成功。观察器仅记录安全计数，未替换模型、工具或生产工厂；这些结果不用于正式延迟分母。
+
+影响：本轮证实并修复已覆盖的响应前/模型读阶段取消缺口。正式F3仍待安全/新文档输入及完整证据映射，正式质量和C1/C2/C4矩阵未运行；不能由四项开发取消结果宣称AG08完成。下一阶段回到无观察器的纯生产装配，再固定正式输入与资源条件。
+
+
+## AG08-FORMAL-20261029：正式质量、新文档与固定小矩阵
+
+实验编号：`AG08-FORMAL-20261029`。目的：在 F3 固定候选、获批八主题正文、35 秒请求预算和独立合成账号后，测量正式质量、安全、新文档适配及 C1/C2/C4 小矩阵。候选固定为 Agent `agent-runtime-r19`、Spring `backend-runtime-r20`，私有 MySQL/Spring/Agent 端口分别为 19336/19380/19391；真实模型、真实 `query_faq`、生产工厂和权威数据库回读均启用。Android 不参与性能计时。完整账号、请求和响应只保存在忽略的私有证据目录。
+
+### 控制变量与数据规模
+
+- 正式质量集为 48 题：32 道八主题核心题、4 道复合题、12 道未知/注入/运行与归属安全题；每题使用独立账号，不重试、不删失败，机器条件与逐题人工语义审阅分开记录。
+- 新文档适配为 2 题，正文、条目 ID、标题、日期和词项均与已批准内容一致；因首次发布身份已保留，只推进发布与条目版本，不改正文。
+- 性能矩阵固定 20 题：八主题各 2 题及全部 4 道复合题；C1/C2/C4 各 20 个完整请求、各档独立账号。事前门槛为机器通过 20/20、p95 不超过 30 秒、最大值不超过 36 秒、资源采样无错误。
+- 运行命令分别为 `formal_runner --folder formal-r6 run`、`formal_newdoc --folder formal-r8 run`、`formal_performance --folder formal-r9 run`；独立复算使用 `verify_formal_performance`，不调用正式驱动汇总函数。
+
+### 首败、修复与正式结果
+
+- `formal-r5` 首题暴露 FAQ 在正确分类后仍被业务目的解释器拒绝的产品缺陷；指定红测成立，修复仅把 FAQ 映射到既有 `explain` 目的，不改 13 类分类、阈值、工具或 Schema。完整候选回归随后通过。
+- `formal-r6` 质量集机器 48/48、逐题语义 48/48、安全 12/12；全部知识回答包含获批原文、可核来源和同执行键许可，知识题订单/退款/投诉写入均为 0。
+- 新文档 r6 首次产品请求实际成功，但普通题被驱动误送安全评分器；r7 又因重复 releaseId 在发请求前被正确拒绝。两次首败保留。修复评分分组并换全新发布身份后，`formal-r8` 新文档 2/2 机器与语义通过，随后恢复原活动版本。
+- `formal-r8` 性能 C1 的 20 个请求均 HTTP 200、`COMPLETED` 且低于时限，但证据主键 `C1-用例ID` 被错误当作冻结用例 ID，20 条只失败 `identity`。红测后评分使用临时用例身份视图，原证据主键仍保留；不把 r8 指标混入最终结论。
+- `formal-r9` 使用 60 个新账号完整重跑，结果如下。独立复算逐条核对 60/60 HTTP 与业务成功、评分身份、全部机器断言、零交易写和资源采样，并重算 nearest-rank 分位数，结论一致。
+
+| 并发 | 请求 | 业务/机器通过 | p50 | p95 | p99/最大 | 吞吐 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 20 | 20/20 | 5844.22ms | 6932.90ms | 8290.31/8290.31ms | 0.1613 req/s |
+| 2 | 20 | 20/20 | 6113.20ms | 7261.55ms | 9600.46/9600.46ms | 0.2817 req/s |
+| 4 | 20 | 20/20 | 7284.25ms | 12015.90ms | 13220.35/13220.35ms | 0.4247 req/s |
+
+三档资源采样分别为 474、266、180 次，无采样错误；最低系统可用内存约 352MB，因此该结果只证明本次固定低并发小矩阵通过，不外推生产容量或旧 C20 债务已解决。
+
+### 最终回归与结论
+
+最终 Python 回归 r7 使用了错误的外层 Anaconda 环境，因缺锁定依赖 `typesafe_sdk` 产生 2 个导入失败，同时 2584 项通过；该失败不覆盖。改用本任务干净锁定环境的 r8 为 **2586 通过、5 项合成短密钥告警、0 失败**。Spring 固定快照默认全量为 **539 通过、1 个仅在显式采集属性下运行的基线采集项跳过**，另三个必需 MySQL 组分别 6、8、4 项通过；可执行 JAR 构建退出 0。
+
+结论：正式质量、所测安全、新文档适配和固定 C1/C2/C4 小矩阵均通过冻结门槛；未采用向量或生成，17 工具与三协议保持。结果支持 AG08 的知识问答交付，但不代表生产部署、任意旧新二进制组合或更高并发容量已经验收。

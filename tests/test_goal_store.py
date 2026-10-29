@@ -39,7 +39,15 @@ def goal_case():
     values = json.loads(Path(configured).read_text(encoding="utf-8"))
     # 明确私有配置才可选历史AG04或本轮AG07独占组件实例；不借用共享13336服务。
     port=values["port"]
-    assert type(port) is int and port in {13326,13336}
+    allowed_ports = {13326,13336}
+    # 新任务只接受同时登记的私有端口与同一凭据文件，不能单靠任意端口环境变量扩大访问。
+    isolated_config = os.getenv('AG03_TASK_MYSQL_CONFIG')
+    if isolated_config:
+        isolated = json.loads(Path(isolated_config).read_text(encoding='utf-8'))
+        expected = int(os.getenv('AG03_TASK_MYSQL_PORT','13326'))
+        assert isolated == values and isolated['port'] == expected
+        allowed_ports.add(expected)
+    assert type(port) is int and port in allowed_ports
     engine = create_engine(
         URL.create(
             "mysql+pymysql",

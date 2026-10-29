@@ -15,7 +15,9 @@ def test_project_template_contains_all_intents():
     template = load_intent_template(PROJECT_ROOT / "config" / "intent_templates.yaml")
 
     # v4 在重型模型标签目录后增加通用终态复核；十三类名称和原阈值保持不变。
-    assert template.version == "group-buying-intent13-goals-v4"
+    # AG08模板版本声明知识方法与实际操作边界；阈值和标签集合仍按下面固定断言核验。
+    assert template.version == "ag08-intent13-knowledge-v6"
+    assert len(template.version) <= 32, "模板版本必须可写入既有审计列"
     assert len(template.intents) == 13
     assert template.thresholds.confidence == 0.80
     assert template.thresholds.margin == 0.10

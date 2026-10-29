@@ -21,6 +21,8 @@ class RunRequest(BaseModel):
     _task_claim:Any=PrivateAttr(default=None)
     # 只读准入核查保留同次权威返回；不进入协议或持久状态，认领时一次性消费。
     _admission_authority:Any=PrivateAttr(default=None)
+    # 仅执行准备阶段从已激活目标合同取得，按工具节点缩小归属；不进入JSON或接受外部字段赋值。
+    _tool_goal_ids:tuple[str,...]|None=PrivateAttr(default=None)
 
 
 class ToolFailure(RuntimeError):

@@ -28,3 +28,19 @@ def test_external_address_is_rejected(address):
     from tests.context_mysql_isolation import isolated_context_url
     with pytest.raises(ValueError, match="测试端口"):
         isolated_context_url("mysql+pymysql://fixture:synthetic@" + address + "/dianping_intent", "cc_test_" + "a" * 32)
+
+
+def test_new_task_port_requires_matching_explicit_private_identity():
+    """新任务允许19336，但端口、账号和凭据必须匹配显式私有登记；不能只扩大固定端口集合。"""
+    from tests.context_mysql_isolation import isolated_context_url
+    import inspect
+    assert {'private_config','expected_port'} <= set(inspect.signature(isolated_context_url).parameters), '缺少显式任务身份接口'
+    source='mysql+pymysql://fixture:synthetic@127.0.0.1:19336/dianping_intent'
+    identity=dict(user='fixture',password='synthetic',port=19336)
+    with pytest.raises(ValueError):
+        isolated_context_url(source,'cc_test_'+'a'*32)
+    actual=make_url(isolated_context_url(source,'cc_test_'+'a'*32,private_config=identity,expected_port=19336))
+    assert actual.port==19336 and actual.database=='cc_test_'+'a'*32
+    for changed in ({**identity,'port':3306},{**identity,'user':'other'},{**identity,'password':'other'}):
+        with pytest.raises(ValueError):
+            isolated_context_url(source,'cc_test_'+'a'*32,private_config=changed,expected_port=19336)

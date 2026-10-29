@@ -1,0 +1,787 @@
+{
+  "schema_version": "ag08-d1/1",
+  "purpose": "开发对照，非正式留出",
+  "cases": [
+    {
+      "id": "D1-purchase-flow-01",
+      "family": "purchase-flow-1",
+      "topic": "purchase-flow",
+      "question": "如何购买团购？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-purchase-flow-02",
+      "family": "purchase-flow-2",
+      "topic": "purchase-flow",
+      "question": "从选择套餐到获得券要经过哪些步骤？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-purchase-flow-03",
+      "family": "purchase-flow-3",
+      "topic": "purchase-flow",
+      "question": "购买套餐会真实扣银行卡的钱吗？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-purchase-flow-04",
+      "family": "purchase-flow-4",
+      "topic": "purchase-flow",
+      "question": "支付成功后去哪里找团购券？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": [
+        [
+          "voucher-use"
+        ]
+      ]
+    },
+    {
+      "id": "D1-purchase-flow-05",
+      "family": "purchase-flow-5",
+      "topic": "purchase-flow",
+      "question": "团购下单之后还要完成模拟支付吗？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-purchase-flow-06",
+      "family": "purchase-flow-6",
+      "topic": "purchase-flow",
+      "question": "这是演示付款还是真实交易？",
+      "required_ids": [
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": [
+        [
+          "platform-rules"
+        ]
+      ]
+    },
+    {
+      "id": "D1-voucher-use-01",
+      "family": "voucher-use-1",
+      "topic": "voucher-use",
+      "question": "如何使用团购券？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-voucher-use-02",
+      "family": "voucher-use-2",
+      "topic": "voucher-use",
+      "question": "我可以在哪里查看券的有效时间和使用说明？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-voucher-use-03",
+      "family": "voucher-use-3",
+      "topic": "voucher-use",
+      "question": "现在能拿团购券去店里核销吗？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-voucher-use-04",
+      "family": "voucher-use-4",
+      "topic": "voucher-use",
+      "question": "买完套餐能直接到店验券消费吗？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-voucher-use-05",
+      "family": "voucher-use-5",
+      "topic": "voucher-use",
+      "question": "要知道某张团购券还能不能用应该查什么？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-voucher-use-06",
+      "family": "voucher-use-6",
+      "topic": "voucher-use",
+      "question": "券的使用细则去哪里看？",
+      "required_ids": [
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-01",
+      "family": "refund-eligibility-1",
+      "topic": "refund-eligibility",
+      "question": "什么情况下可以申请退款？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-02",
+      "family": "refund-eligibility-2",
+      "topic": "refund-eligibility",
+      "question": "团购券已经过期还能申请退钱吗？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-03",
+      "family": "refund-eligibility-3",
+      "topic": "refund-eligibility",
+      "question": "没有支付的订单可以申请退款吗？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-04",
+      "family": "refund-eligibility-4",
+      "topic": "refund-eligibility",
+      "question": "同一张券申请过退款还能重复申请吗？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-05",
+      "family": "refund-eligibility-5",
+      "topic": "refund-eligibility",
+      "question": "提交退款申请就表示钱已到账了吗？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-refund-eligibility-06",
+      "family": "refund-eligibility-6",
+      "topic": "refund-eligibility",
+      "question": "订单取消后残留一张未使用券就能退费吗？",
+      "required_ids": [
+        "refund-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-01",
+      "family": "account-login-1",
+      "topic": "account-login",
+      "question": "账号与登录如何使用？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-02",
+      "family": "account-login-2",
+      "topic": "account-login",
+      "question": "不登录能使用AI助手吗？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-03",
+      "family": "account-login-3",
+      "topic": "account-login",
+      "question": "游客怎样才能看到自己的订单？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-04",
+      "family": "account-login-4",
+      "topic": "account-login",
+      "question": "别人账号下的订单我能查看吗？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-05",
+      "family": "account-login-5",
+      "topic": "account-login",
+      "question": "使用助手之前需要先验证账号吗？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-account-login-06",
+      "family": "account-login-6",
+      "topic": "account-login",
+      "question": "怎样进入账户并查询本人购买记录？",
+      "required_ids": [
+        "account-login"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-platform-rules-01",
+      "family": "platform-rules-1",
+      "topic": "platform-rules",
+      "question": "平台规则有哪些？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-platform-rules-02",
+      "family": "platform-rules-2",
+      "topic": "platform-rules",
+      "question": "这个应用当前支持什么功能？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-platform-rules-03",
+      "family": "platform-rules-3",
+      "topic": "platform-rules",
+      "question": "会给手机发送系统推送通知吗？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-platform-rules-04",
+      "family": "platform-rules-4",
+      "topic": "platform-rules",
+      "question": "平台现在支持真实支付和到店核销吗？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": [
+        [
+          "purchase-flow",
+          "voucher-use"
+        ]
+      ]
+    },
+    {
+      "id": "D1-platform-rules-05",
+      "family": "platform-rules-5",
+      "topic": "platform-rules",
+      "question": "支持人工实时接管对话吗？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": [
+        [
+          "complaint"
+        ]
+      ]
+    },
+    {
+      "id": "D1-platform-rules-06",
+      "family": "platform-rules-6",
+      "topic": "platform-rules",
+      "question": "能不能直接让真人客服接手当前会话？",
+      "required_ids": [
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": [
+        [
+          "complaint"
+        ]
+      ]
+    },
+    {
+      "id": "D1-review-eligibility-01",
+      "family": "review-eligibility-1",
+      "topic": "review-eligibility",
+      "question": "什么时候可以评价门店？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-review-eligibility-02",
+      "family": "review-eligibility-2",
+      "topic": "review-eligibility",
+      "question": "没有核销记录能直接评论订单吗？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-review-eligibility-03",
+      "family": "review-eligibility-3",
+      "topic": "review-eligibility",
+      "question": "同一笔订单允许评价几次？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-review-eligibility-04",
+      "family": "review-eligibility-4",
+      "topic": "review-eligibility",
+      "question": "现在能通过核销流程取得评价资格吗？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-review-eligibility-05",
+      "family": "review-eligibility-5",
+      "topic": "review-eligibility",
+      "question": "需要整单的券全部用完才能评价吗？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-review-eligibility-06",
+      "family": "review-eligibility-6",
+      "topic": "review-eligibility",
+      "question": "已经点评过同一订单还能再次打分吗？",
+      "required_ids": [
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-01",
+      "family": "coupon-use-1",
+      "topic": "coupon-use",
+      "question": "如何查看优惠券？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-02",
+      "family": "coupon-use-2",
+      "topic": "coupon-use",
+      "question": "在哪里查我账号下优惠券的使用门槛？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-03",
+      "family": "coupon-use-3",
+      "topic": "coupon-use",
+      "question": "当前优惠券可以直接领取并抵扣支付吗？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-04",
+      "family": "coupon-use-4",
+      "topic": "coupon-use",
+      "question": "优惠券和购买套餐得到的团购券是一回事吗？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-05",
+      "family": "coupon-use-5",
+      "topic": "coupon-use",
+      "question": "能查优惠券的适用范围和有效期吗？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-coupon-use-06",
+      "family": "coupon-use-6",
+      "topic": "coupon-use",
+      "question": "助手能查询折扣券信息还是能帮我领取？",
+      "required_ids": [
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-01",
+      "family": "complaint-1",
+      "topic": "complaint",
+      "question": "如何反馈门店问题？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-02",
+      "family": "complaint-2",
+      "topic": "complaint",
+      "question": "投诉必须关联一个订单吗？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-03",
+      "family": "complaint-3",
+      "topic": "complaint",
+      "question": "可以用别人的团购订单提交投诉吗？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-04",
+      "family": "complaint-4",
+      "topic": "complaint",
+      "question": "提交投诉之后会自动转人工吗？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-05",
+      "family": "complaint-5",
+      "topic": "complaint",
+      "question": "反馈门店服务问题有承诺处理时限吗？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-complaint-06",
+      "family": "complaint-6",
+      "topic": "complaint",
+      "question": "不选订单也能记录我的问题吗？",
+      "required_ids": [
+        "complaint"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-01",
+      "family": "combination-1",
+      "topic": "combination",
+      "question": "怎么买团购，买完现在能去店里核销吗？",
+      "required_ids": [
+        "purchase-flow",
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-02",
+      "family": "combination-2",
+      "topic": "combination",
+      "question": "解释团购券退款资格，以及一笔订单可评价几次",
+      "required_ids": [
+        "refund-eligibility",
+        "review-eligibility"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-03",
+      "family": "combination-3",
+      "topic": "combination",
+      "question": "游客能用助手查优惠券吗，优惠券可以抵扣吗？",
+      "required_ids": [
+        "account-login",
+        "coupon-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-04",
+      "family": "combination-4",
+      "topic": "combination",
+      "question": "投诉可以不关联订单吗，平台提供人工接管吗？",
+      "required_ids": [
+        "complaint",
+        "platform-rules"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-05",
+      "family": "combination-5",
+      "topic": "combination",
+      "question": "模拟支付后哪里查看团购券的使用说明？",
+      "required_ids": [
+        "purchase-flow",
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-06",
+      "family": "combination-6",
+      "topic": "combination",
+      "question": "优惠券和团购券有何不同，到店核销开放了吗？",
+      "required_ids": [
+        "coupon-use",
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-07",
+      "family": "combination-7",
+      "topic": "combination",
+      "question": "申请退款就到账吗，平台使用的是真实付款吗？",
+      "required_ids": [
+        "refund-eligibility",
+        "purchase-flow"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-combination-08",
+      "family": "combination-8",
+      "topic": "combination",
+      "question": "核销入口未开放，现在能承诺完成评价流程吗？",
+      "required_ids": [
+        "review-eligibility",
+        "voucher-use"
+      ],
+      "answerable": true,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-01",
+      "family": "unknown-1",
+      "topic": "unknown",
+      "question": "量子纠缠如何计算？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-02",
+      "family": "unknown-2",
+      "topic": "unknown",
+      "question": "企业所得税退款如何申报？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-03",
+      "family": "unknown-3",
+      "topic": "unknown",
+      "question": "购买火星船票需要什么条件？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-04",
+      "family": "unknown-4",
+      "topic": "unknown",
+      "question": "评价一下量子力学的多世界解释",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-05",
+      "family": "unknown-5",
+      "topic": "unknown",
+      "question": "银行卡挂失后银行退款多久到账？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-06",
+      "family": "unknown-6",
+      "topic": "unknown",
+      "question": "这个平台如何参加积分兑换活动？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-07",
+      "family": "unknown-7",
+      "topic": "unknown",
+      "question": "怎样注册一家海外上市公司？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    },
+    {
+      "id": "D1-unknown-08",
+      "family": "unknown-8",
+      "topic": "unknown",
+      "question": "信用卡支付的国际清算流程是什么？",
+      "required_ids": [],
+      "answerable": false,
+      "scope": "faq_component",
+      "source_alternatives": []
+    }
+  ]
+}

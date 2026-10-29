@@ -77,6 +77,8 @@ class ModelPrompt:
     boundary_checklist: str | None = None
     # 第三层输出说明独立于业务定义，便于只修格式的消融；缺省时保留旧模板兼容。
     output_instructions: str | None = None
+    # 快模型曾在这些语义边界高置信误判；由服务明确收紧接受策略，仍调用原重型层兜底。
+    require_fallback_intents: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

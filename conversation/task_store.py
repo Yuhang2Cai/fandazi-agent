@@ -252,6 +252,14 @@ class TaskStore:
                 return
             f,task,turn=self._guard(c,fence,owner)
             if digest(completion['fence'])!=digest(f.value) or completion['turnId']!=f.value['turnId']:raise TaskConflict('完成许可不符')
+            if completion.get('schemaVersion')=='2.3' and goal_update is None:
+                # 不能只信协调器内存断言：同scope/task锁下回读持久检查点和目标活动态，关闭并发绕过。
+                from conversation.goal_completion import is_uninitialized_stop
+                row=self._goal_state_locked(c,f)
+                original=dict(self._goal_versions(row),goalContracts=row['goal_contracts'],evidenceRefs=row['evidence_refs'],
+                    goalOutcomes=row['goal_outcomes'],planRevisions=row['plan_revisions'],activeRequestId=row['active_request_id'],pendingRequestId=row['pending_request_id'])
+                snapshot=c.execute(select(self.runs.runs.c.snapshot).where(self.runs.runs.c.run_id==turn['run_id'])).scalar_one_or_none()
+                if not is_uninitialized_stop(snapshot,completion['result'],original):raise TaskConflict('缺少目标结果且非空初始化停点')
             if goal_update is not None:
                 # 目标证据和公开结果与本地turn完成共用事务；任何版本或身份不符都会整体回滚。
                 if completion.get('schemaVersion')!='2.3' or not isinstance(goal_update,dict) or set(goal_update)!={'evidenceRefs','outcomes'}:

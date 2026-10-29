@@ -107,6 +107,10 @@ def build_initial_goal_contracts(goal_state: Mapping[str, Any], request: Any, pl
                 if value is not None:
                     constraints[contract_name] = value
         predicate = next(iter(predicates))
+        if goal.intent=='group_buy_order' and goal.purpose=='purchase' and any(node.tool=='pay_mock_order' for node in nodes):
+            # 已通过授权链/用户支付目的校验的购买支付图，必须同时完成支付才可整体成功。
+            # 此标志仅由图结构加严完成条件，不进入工具参数、不赋予额外工具或确认权限。
+            constraints['desired_outcome']='order_paid'
         if predicate in {"store_candidates_match", "deal_candidates_match"}:
             constraints.setdefault("query_mode", "find_match")
         if predicate == "requested_store_fields":
@@ -198,9 +202,13 @@ class GoalRevisionCoordinator:
         return value
 
 
-def _identifier(row: Mapping[str, Any]) -> str | None:
-    """按公开协议字段顺序读取资源 ID；不接受任意 ``id`` 以免误绑内部主键。"""
-    for field in ("publicId", "storeId", "dealId", "orderId", "voucherId", "couponId"):
+def _identifier(row: Mapping[str, Any], kind: str) -> str | None:
+    """按当前资源类型读取公开ID；关联门店/套餐不能代替订单，缺失时不猜测内部主键。"""
+    # 列表资源使用publicId，订单协议专用orderId；同一回执可能含多个关联对象，不能按全局字段顺序选择。
+    fields={'order':('orderId',),'store':('publicId','storeId'),'deal':('publicId','dealId'),
+            'voucher':('publicId','voucherId'),'coupon':('publicId','couponId'),
+            'refund':('publicId',),'complaint':('publicId',)}
+    for field in fields.get(kind,()):
         value = row.get(field)
         if isinstance(value, str) and value:
             return value
@@ -209,7 +217,7 @@ def _identifier(row: Mapping[str, Any]) -> str | None:
 
 def _resource(kind: str, row: Mapping[str, Any]) -> dict[str, Any] | None:
     """从已校验工具结果构造评价器允许的有限资源摘要，主动排除凭证和完整正文。"""
-    resource_id = _identifier(row)
+    resource_id = _identifier(row, kind)
     if resource_id is None:
         return None
     title = row.get("name") or row.get("title") or row.get("dealTitle") or row.get("storeName")
@@ -264,12 +272,12 @@ def _facts(contract: GoalContract, tool: str, arguments: Mapping[str, Any], resu
         field, kind = ("stores", "store") if tool == "search_stores" else ("deals", "deal")
         rows = result.get(field)
         safe_rows = rows if isinstance(rows, list) else []
-        facts.update(query_completed=isinstance(rows, list), candidate_ids=[value for row in safe_rows if isinstance(row, Mapping) if (value := _identifier(row))])
+        facts.update(query_completed=isinstance(rows, list), candidate_ids=[value for row in safe_rows if isinstance(row, Mapping) if (value := _identifier(row, kind))])
         if safe_rows and isinstance(safe_rows[0], Mapping):
             facts["resource"] = _resource(kind, safe_rows[0])
     elif tool == "get_store_detail":
         row = result.get("store") if isinstance(result.get("store"), Mapping) else result
-        identifier = _identifier(row)
+        identifier = _identifier(row, "store")
         if identifier:
             facts["objects"]["store_id"] = identifier
         requested = contract.constraints.get("requested_fields")
@@ -289,7 +297,7 @@ def _facts(contract: GoalContract, tool: str, arguments: Mapping[str, Any], resu
         if rows:
             kind = {"orders": "order", "order": "order", "vouchers": "voucher", "coupons": "coupon"}[field]
             facts["resource"] = _resource(kind, rows[0])
-            identifier = _identifier(rows[0])
+            identifier = _identifier(rows[0], kind)
             if identifier:
                 facts["objects"][kind + "_id"] = identifier
             if kind == "order":
@@ -320,9 +328,12 @@ def _facts(contract: GoalContract, tool: str, arguments: Mapping[str, Any], resu
         if isinstance(ticket_id, str) and ticket_id:
             facts["resource"] = _resource("complaint", {"publicId": ticket_id, "status": result.get("status")})
     elif tool == "query_faq":
+        from service.knowledge_answer import knowledge_fragments
         rows = result.get("faqs")
-        first = rows[0] if isinstance(rows, list) and rows and isinstance(rows[0], Mapping) else None
-        facts.update(query_completed=isinstance(rows, list), grounded=first is not None, answer=first.get("answer") if first else None)
+        fragments = knowledge_fragments(result)
+        # 目标事实保留所有完整来源；最终版本和撤回状态仍由Spring交付许可核验。
+        facts.update(query_completed=isinstance(rows, list), grounded=bool(fragments),
+                     answer="\n".join(fragments) if fragments else None)
     return facts
 
 

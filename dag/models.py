@@ -32,6 +32,8 @@ class DAGPlanningRequest:
     context_session: Any = None
     # 可信页面作为有来源的数据提示，不能无条件覆盖每个目标的独立对象。
     binding_context: Mapping[str, Any] | None = None
+    # 只由持久初始目标追问恢复设置，不从用户context或模型字段读取；明确缩小后可只剩一个目标。
+    goal_clarification: bool = False
 
 
 @dataclass(frozen=True)

@@ -120,8 +120,9 @@ def build_client(handler):
 
 
 def success(data):
-    """返回合法 commonResult 信封，业务 data 仍须通过真实具体工具输出校验。"""
-    return httpx.Response(200, json={"schemaVersion": "1.1", "ok": True, "data": data, "error": None})
+    """返回合法信封；FAQ明确模拟具备交付能力的新版实例，旧版拒绝另由兼容反例验证。"""
+    headers={"X-Knowledge-Authority":"delivery-v1"} if "faqs" in data else {}
+    return httpx.Response(200, headers=headers,json={"schemaVersion": "1.1", "ok": True, "data": data, "error": None})
 
 
 @pytest.mark.parametrize("name", EXPECTED_TOOLS)

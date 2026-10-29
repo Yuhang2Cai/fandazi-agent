@@ -1,0 +1,22 @@
+{
+  "stage": "D1-same-corpus-original-algorithm",
+  "change": "只注入用户认可的语料副本，匹配算法未改",
+  "files": [
+    {
+      "sha256": "4ECB90FC5DE537F1221F8A0B25E9F52935C536FDB74C1E8DDE961A277C08E974",
+      "path": "tests/knowledge/d1-cases-r1.json"
+    },
+    {
+      "sha256": "62FBA0EA377701D56C969DBD78EB7B85D60556176AC716A4ED5C30903A8BF52F",
+      "path": "tests/knowledge/audited-catalog-r1.json"
+    },
+    {
+      "sha256": "EFA13754EEF640F4A8C2403F1190AF73FFB6C274A2266B827CE0D0D521F613E8",
+      "path": "D:/project/phone-agent/.worktrees/codex/ag08-knowledge-qa/backend/src/main/java/com/fandazi/feature/support/FaqService.java"
+    },
+    {
+      "sha256": "AD537428959CFE62CFB10290CFBC9E3B517D65B0ABF673656E726AFCC4912871",
+      "path": "D:/project/phone-agent/.worktrees/codex/ag08-knowledge-qa/backend/src/test/java/com/fandazi/feature/support/Ag08FaqBaselineTest.java"
+    }
+  ]
+}

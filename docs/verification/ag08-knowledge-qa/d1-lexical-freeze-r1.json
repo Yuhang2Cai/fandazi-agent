@@ -1,0 +1,23 @@
+{
+  "stage": "D1-reviewed-lexical-r1",
+  "mode": "reviewed-lexical",
+  "scope": "开发组件对照，正式HTTP和模型质量未测",
+  "files": [
+    {
+      "path": "tests/knowledge/d1-cases-r1.json",
+      "sha256": "4ECB90FC5DE537F1221F8A0B25E9F52935C536FDB74C1E8DDE961A277C08E974"
+    },
+    {
+      "path": "tests/knowledge/audited-catalog-r1.json",
+      "sha256": "62FBA0EA377701D56C969DBD78EB7B85D60556176AC716A4ED5C30903A8BF52F"
+    },
+    {
+      "path": "D:/project/phone-agent/.worktrees/codex/ag08-knowledge-qa/backend/src/main/java/com/fandazi/feature/support/FaqService.java",
+      "sha256": "0DE9D1056682276EC083BC9DE617B24B39739D8A28F2A6E82D33FB9D1F108942"
+    },
+    {
+      "path": "D:/project/phone-agent/.worktrees/codex/ag08-knowledge-qa/backend/src/test/java/com/fandazi/feature/support/Ag08FaqBaselineTest.java",
+      "sha256": "C33F91B6C02085249FE3A588AA3C9FD660CB8F90357D53B4DD36A58A47717B1C"
+    }
+  ]
+}
