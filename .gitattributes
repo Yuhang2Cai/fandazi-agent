@@ -94,3 +94,6 @@ docs/ui-design/seckill-coupon-r3.md text eol=lf
 docs/ui-design/seckill-coupon-r3-scope.json text eol=lf
 docs/verification/seckill-coupon/*.md text eol=lf
 docs/verification/seckill-coupon/*.json text eol=lf
+
+# 活动规格按完整原字节冻结，固定LF避免Windows合入后产生换行摘要漂移。
+docs/superpowers/specs/2026-10-28-activity-rn-design.md text eol=lf

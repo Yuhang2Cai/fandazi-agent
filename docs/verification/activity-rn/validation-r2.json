@@ -1,0 +1,175 @@
+{
+  "status": "passed",
+  "date": "2026-10-28",
+  "scope": "Figma设计及文档，不代表产品验收或用户UI确认",
+  "baseCommit": "e37b30620865171a2b9af97b4f2cce336c90e12b",
+  "specSha256": "dd791e9839b95ec818e46158c0b96e8c0b331ee6952336e62be95a06394db598",
+  "frameCount": 21,
+  "updatedFrameCount": 16,
+  "overflow": 0,
+  "brokenPrototypeTargets": 0,
+  "screenshotsAndAssets": [
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-33.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "0290fbf7479f9de6351da3c8d42f3f28028047d07ce6ae37ba7cc57fc930f290"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-34.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "a11b7df1da6ce9a9ea1c9a7a21da9d3b22f8a880e310526ad369d3df66b6f871"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-35.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "a39f461d71cf954b73dfba589350ff3fdaf99e55ad7da135e00ba2848d56ad2d"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-36.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "812ed610698da4bbcac41dd6cdeb64b912f7dbed32e6523374caa1ef88e94ce2"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-37.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "4436708ff6e9d7b0ff11880c1e3b63058051f3d85b420c97e439eb1374aa74f7"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-38.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "db5111a682e1a2eb275a0c3ec0314de20ebfa2865073bce3e1b3d76986bd4be4"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-39.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "d5429aaf7611a66429102db0a808f21deea280ffcb2c75bf346f1127dab89d19"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-40.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "5e7d12406958dd018d17c75ab8f733957667b57789ebff983952c3f26504e516"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-41.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "a0924ada368a15a7bfccef71a6955f21108f92c90d45e61dfa62dd5dad9c9cbd"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-42.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "c63d2ef628a45be85a32f6c79c4ac31e95cb95b646952a4622b18c3aca07f936"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-43.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "0daac52c71fbd4ed4857a179a2380a7ae74fb1fd7b7493361f54f11f73fd1dac"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-44.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "477a084ca34703f8f6233f9d22e0249244a1a4600bc81f7b7be0a59f335480b7"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/245-45.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "0d92b32f7e17c898060f52fb62b512041fbbcf3771290db4fdd473f16a1f7a59"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/250-1228.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "d8c8d45d87e5d949b88bc6a4b8c6660bf43bb5e61d6b1c76d9657f1ca6f5f44b"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/250-1253.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "7b0a1d9340720bee8e083d848da24f39550de5014bfb5a4a027e9c7d800e2c7d"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/250-1332.png",
+      "size": [
+        393,
+        852
+      ],
+      "sha256": "a9f6b9b885c61315b8c0307001d222223eca5b5180a83e27d9aeadfabcbeac73"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/overview.png",
+      "size": [
+        1200,
+        2280
+      ],
+      "sha256": "470786f2fea2045222e2953c1b38b605addb187acd6d6b9ecec855e75bf058a0"
+    },
+    {
+      "path": "docs/ui-design/activity-rn-r2/park-illustration.png",
+      "size": [
+        1536,
+        1024
+      ],
+      "sha256": "f1217924d40d42133b9066360d4a4838c67cbac4c1f22df69707e9e2b74d07c4"
+    }
+  ],
+  "relativeLinkCount": 46,
+  "checkedSteps": [
+    "ACT-00.1",
+    "ACT-00.2",
+    "ACT-01.1",
+    "ACT-01.2",
+    "ACT-01.3",
+    "ACT-01.4",
+    "ACT-01.R2.1",
+    "ACT-01.R2.2",
+    "ACT-01.R2.3"
+  ],
+  "uiApproval": "pending",
+  "command": "Python 工作树文档/JSON/PNG/链接/完整规格摘要检查",
+  "exitCode": 0,
+  "isolatedCandidateEvidence": ".runtime/acceptance/activity-rn/r2/candidate-check.json",
+  "productTests": "not_run",
+  "performance": "not_measured"
+}
