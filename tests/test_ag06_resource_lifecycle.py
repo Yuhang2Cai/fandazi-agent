@@ -53,7 +53,8 @@ def test_borrowed_tool_client_keeps_each_identity_and_is_not_closed():
         """保留真正HTTP请求序列化，响应仅含本例固定的合法FAQ。"""
         sent.append((jwt.decode(request.headers['Authorization'][7:],'synthetic-secret',algorithms=['HS256'])['sub'],json.loads(request.content)))
         await asyncio.sleep(0)
-        return httpx.Response(200,json={'schemaVersion':'1.1','ok':True,'data':data,'error':None})
+        # 合法 FAQ 夹具必须同时声明当前交付能力；缺头拒绝由 AG08 专项覆盖。
+        return httpx.Response(200,json={'schemaVersion':'1.1','ok':True,'data':data,'error':None},headers={'X-Knowledge-Authority':'delivery-v1'})
     async def scenario():
         network=httpx.AsyncClient(base_url='https://spring.invalid',transport=httpx.MockTransport(receive),trust_env=False)
         wrapper=SpringToolClient('https://spring.invalid','synthetic-secret',client=network)
@@ -262,6 +263,8 @@ def test_classification_factory_partial_failure_closes_decision_client(monkeypat
         """模拟创建第二类依赖失败，确保不会只有成功返回的元组才有关闭责任。"""
         raise RuntimeError('合成重型池初始化失败')
     monkeypatch.setitem(sys.modules,'typesafe_sdk',SimpleNamespace(TypeSafeClient=Decision,RetryPolicy=lambda **kwargs:None))
+    # 本例把 SDK 替换为关闭计数器，累计截止的真实网络装配在另一个用例验证。
+    monkeypatch.setattr('service.sync_deadline.protect_typesafe_client',lambda client:client)
     monkeypatch.setenv('DASHSCOPE_API_KEY','synthetic-private')
     monkeypatch.setattr(factory,'_build_heavy_http_client',fail)
     with pytest.raises(RuntimeError,match='合成重型池初始化失败'):factory._build_model_dependencies(True)
@@ -359,6 +362,8 @@ def keepalive_server():
                 with state['lock']:state['active']-=1
             value={'schemaVersion':'1.1','ok':True,'data':faq,'error':None} if self.path.endswith('/query_faq') else {'ok':True}
             encoded=json.dumps(value).encode();self.send_response(200)
+            # 模拟已升级知识工具实例；连接复用测试不应被缺能力协议提前拒绝。
+            if self.path.endswith('/query_faq'):self.send_header('X-Knowledge-Authority','delivery-v1')
             self.send_header('Content-Length',str(len(encoded)));self.end_headers();self.wfile.write(encoded)
         def log_message(self,*args):
             """测试证据仅保留安全计数，禁止自动打印认证或业务正文。"""

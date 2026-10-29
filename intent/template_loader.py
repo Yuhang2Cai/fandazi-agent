@@ -118,6 +118,10 @@ def _load_models(raw: Any) -> dict[str, ModelPrompt]:
         raise ValueError("decision 模型缺少 instructions")
     if not isinstance(fallback, dict) or not isinstance(fallback.get("system_prompt"), str):
         raise ValueError("fallback 模型缺少 system_prompt")
+    # 这是接受策略而非新意图或模型问题；缺省兼容历史模板，显式非法配置必须拒绝启动。
+    guarded = decision.get("require_fallback_intents", [])
+    if not isinstance(guarded, list) or any(not isinstance(item,str) or item not in INTENT_NAMES for item in guarded) or len(set(guarded)) != len(guarded):
+        raise ValueError("decision 的 require_fallback_intents 必须是无重复的合法标签列表")
     # 输出说明缺省表示旧模板；显式提供却为空或类型错误时必须拒绝，不能静默降级。
     output_instructions = None
     if "output_instructions" in fallback:
@@ -133,7 +137,7 @@ def _load_models(raw: Any) -> dict[str, ModelPrompt]:
             raise ValueError("fallback 的 boundary_checklist 必须为非空文本")
         boundary_checklist = value.strip()
     return {
-        "decision": ModelPrompt(instructions=decision["instructions"].strip()),
+        "decision": ModelPrompt(instructions=decision["instructions"].strip(), require_fallback_intents=tuple(guarded)),
         "fallback": ModelPrompt(
             system_prompt=fallback["system_prompt"].strip(),
             boundary_checklist=boundary_checklist,

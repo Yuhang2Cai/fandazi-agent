@@ -1,0 +1,40 @@
+{
+  "scope": "仅规划文档校验，不是产品验收",
+  "agentBaseline": "63d24939937f92643b333b2d281b9396d042d29c",
+  "phoneBaseline": "afa44da6826c07b33a06ece4d3797082904aaa23",
+  "relativeLinksChecked": 5,
+  "brokenLinks": [],
+  "steps": [
+    "AG08-00",
+    "AG08-01",
+    "AG08-02",
+    "AG08-03",
+    "AG08-04",
+    "AG08-05",
+    "AG08-06",
+    "AG08-07",
+    "AG08-08",
+    "AG08-09",
+    "AG08-10"
+  ],
+  "stepCheck": true,
+  "datasetArithmetic": "240=80+160;160=56+32+16+16+12+16+12;104+56=160",
+  "documents": [
+    {
+      "path": "docs/superpowers/specs/2026-10-28-ag08-knowledge-qa-design-r1.md",
+      "sha256": "D0C004887F1244D0788071870E9710C8A59ED68E0E34860E6FF71448C0A6E006",
+      "bytes": 15128
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-28-ag08-knowledge-qa-implementation-r1.md",
+      "sha256": "EB1C9DDCB9EB11BDFE90820314AD9F232FA92B18D224984963080BE1C2A3BD87",
+      "bytes": 8343
+    },
+    {
+      "path": "docs/verification/ag08-knowledge-qa/2026-10-28-planning-review.md",
+      "sha256": "07D68D0D19CF380B08192A5396746FF4C626B31909E0B5CEDAFB0EA6CDC7A077",
+      "bytes": 4528
+    }
+  ],
+  "productTestsRun": false
+}

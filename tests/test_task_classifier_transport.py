@@ -48,6 +48,8 @@ def test_heavy_classifier_http_client_ignores_generic_proxy_and_keeps_explicit_m
         """记录连接参数；本例只验证装配，不建立真实网络连接。"""
         def __init__(self,**kwargs):created.append(kwargs)
     monkeypatch.setattr(httpx,'Client',Client)
+    # 本例只记录装配参数，真实网络后端的累计截止由独立 TCP 滴流用例验证。
+    monkeypatch.setattr('service.sync_deadline.protect_sync_client',lambda client:client)
     monkeypatch.setenv('HTTP_PROXY','http://generic-proxy.example.invalid')
     monkeypatch.setenv('HTTPS_PROXY','http://generic-proxy.example.invalid')
     monkeypatch.delenv('MODEL_HTTP_PROXY',raising=False)
@@ -95,6 +97,8 @@ def test_task_classifier_limits_sdk_wait_and_hidden_retry_without_changing_fallb
         # 正式装配传入的客户端已经替换为本地 MockTransport，不触发任何在线请求。
         return ChatOpenAI(**kwargs)
     monkeypatch.setitem(sys.modules,'typesafe_sdk',SimpleNamespace(TypeSafeClient=DecisionClient,RetryPolicy=RetryPolicy))
+    # 决策 SDK 是此例显式替身；真实 SDK 的传输装配另有本机 TCP 覆盖。
+    monkeypatch.setattr('service.sync_deadline.protect_typesafe_client',lambda client:client)
     monkeypatch.setenv('DASHSCOPE_API_KEY','synthetic-private')
     # 组件只使用合成模型与端点，不能依赖开发机是否加载真实部署环境或泄漏真实密钥。
     monkeypatch.setattr(factory,'QWEN_NAME','synthetic-model')

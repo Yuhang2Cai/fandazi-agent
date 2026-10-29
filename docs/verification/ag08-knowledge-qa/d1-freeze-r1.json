@@ -1,0 +1,29 @@
+{
+  "phase": "D1-original",
+  "contentApproval": "用户明确答复：认可，按审校稿执行",
+  "createdAt": "2026-10-28T23:37:24.8327296+08:00",
+  "cases": 64,
+  "answerable": 56,
+  "unknown": 8,
+  "scope": "先测真实FaqService组件，不等同HTTP或意图模型链路",
+  "files": [
+    {
+      "path": "docs/superpowers/specs/2026-10-28-ag08-knowledge-qa-design-r2.md",
+      "sha256": "F3C729F0D9BBE59F2D9F519AF9B0A87935C88E7197373090ABE020C84ED031CF"
+    },
+    {
+      "path": "docs/verification/ag08-knowledge-qa/content-review-r1.md",
+      "sha256": "6C347B8E426BA8169C17F876CBCF81CAFA236593BEA2C0AAFC1DCBA9150C336B"
+    },
+    {
+      "path": "tests/knowledge/d1-cases-r1.json",
+      "sha256": "4ECB90FC5DE537F1221F8A0B25E9F52935C536FDB74C1E8DDE961A277C08E974"
+    },
+    {
+      "path": "tests/knowledge/evaluation.py",
+      "sha256": "BB1BDF6525F22E27855CC5FB0FCF37A63A92070948E3320E47EC423A124E7CD4"
+    }
+  ],
+  "springBaseline": "afa44da6826c07b33a06ece4d3797082904aaa23",
+  "semanticReviewRequired": true
+}

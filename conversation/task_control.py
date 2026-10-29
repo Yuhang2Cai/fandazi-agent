@@ -74,6 +74,28 @@ def refresh_checkpoint(state,generation):
     return value
 
 
+def restore_composite_payment(state,prepared):
+    """核对原支付节点与唯一已提交订单，再将权威新授权接回原图；不执行写入或直接生成目标结果。
+
+    prepared必须已经通过管理接口Schema和原订单校验。这里继续交叉核对私有图与回执对象，
+    完成全部校验后才更新检查点，后续原工作流负责重新验证知识、目标和新的确认停点。
+    """
+    order=state.get('paymentResumeOrderId');nodes=state.get('plan',{}).get('tasks',[])
+    waiting=[row for row in nodes if row.get('task_id')==state.get('waitingTaskId')]
+    if len(waiting)!=1 or waiting[0].get('tool')!='pay_mock_order':raise TaskConflict('原支付等待节点不可核验')
+    sources=[row for row in nodes if row.get('task_id') in waiting[0].get('depends_on',[]) and row.get('tool')=='create_group_buy_order']
+    if len(sources)!=1:raise TaskConflict('原支付建单依赖必须唯一')
+    original=state.get('completedTasks',{}).get(sources[0]['task_id'])
+    if (not isinstance(order,str) or not order or not isinstance(original,dict) or original.get('orderId')!=order
+            or prepared.get('summary',{}).get('resourceId')!=order):raise TaskConflict('支付恢复对象与原建单不一致')
+    grant=prepared.get('grant',{})
+    if not isinstance(grant.get('confirmationGrantId'),str) or not grant['confirmationGrantId'] or not grant.get('expiresAt'):
+        raise TaskConflict('支付恢复授权不完整')
+    # 原订单和执行键不变，只更新同一节点的支付准备信息；phase保持initial以走完整原图停点计算。
+    original.update(paymentConfirmationGrantId=grant['confirmationGrantId'],paymentConfirmationExpiresAt=grant['expiresAt'])
+    state.pop('paymentResumeOrderId');state.pop('prepared',None);state['phase']='initial'
+
+
 class TaskRuntime:
     """把原工作流包在持久许可内；输出先保存/补交Spring，再发布同一事件身份。"""
     def __init__(self,store,authority,enabled=False,require_input_decision=False):
@@ -233,10 +255,21 @@ class TaskRuntime:
         async with ctx['action_lock']:
             await self.guard();actions=state.setdefault('taskActions',{});old=actions.get(node)
             generation=ctx['fence']['executionGeneration'];fingerprint=digest([tool,payload])
-            if old is not None and old['tool']==tool and old['fingerprint']==fingerprint and (old['generation']==generation or tool in WRITES):return old['version']
+            # FAQ可在修订后保留同节点同问句却服务不同目标；归属变化必须新查询，不能把旧键绑定偷换给新目标。
+            goal_ids=None
+            if tool=='query_faq' and ctx.get('request') is not None and ctx['request'].schema_version=='2.3':
+                runtime=ctx.get('goal_runtime')
+                if runtime is not None:
+                    goal_ids=sorted(item.goal_id for item in runtime.contracts if not item.cancelled and node in item.node_ids)
+                elif len(ctx['request'].context['goalContext']['goalIds'])==1:
+                    goal_ids=sorted(ctx['request'].context['goalContext']['goalIds'])
+                if not goal_ids:raise TaskConflict('知识动作缺少确定目标归属')
+            same_goals=goal_ids is None or (old is not None and old.get('knowledgeGoalIds')==goal_ids)
+            if old is not None and old['tool']==tool and old['fingerprint']==fingerprint and same_goals and (old['generation']==generation or tool in WRITES):return old['version']
             if old is not None and tool in WRITES and old.get('outcome') in {'inflight','uncertain','committed'}:raise TaskConflict('原写动作须保持原执行键并核查')
             version=max(state.get('actionVersion',1),(old['version']+1) if old else 1)
             actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
+            if goal_ids is not None:actions[node]['knowledgeGoalIds']=goal_ids
             state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
             await self.save(state);return version
 
@@ -264,6 +297,8 @@ class TaskRuntime:
             # 新读取必须生成严格更大的动作版本，确保后端收到真实新请求而不是回放首次失败键。
             version=max(state.get('actionVersion',1),old['version'])+1
             actions[node]=dict(tool=tool,fingerprint=fingerprint,generation=generation,version=version,outcome='reserved')
+            # 自动读取重试仍服务原目标，不能丢失归属后在下一次调用中无谓再分配动作版本。
+            if 'knowledgeGoalIds' in old:actions[node]['knowledgeGoalIds']=list(old['knowledgeGoalIds'])
             state.setdefault('taskNodeTools',{})[node]=tool;state['actionVersion']=version
             await self.save(state);return version
 
@@ -370,13 +405,14 @@ class TaskRuntime:
             elif state is not None and state.get('paymentResumeOrderId'):
                 await collect('run_started',{});version=await self.action_version(state,'internal-payment','internal_reprepare_payment',{'orderId':state['paymentResumeOrderId']})
                 prepared=await self.authority.reprepare_payment(request,state['paymentResumeOrderId'],version);await self.guard()
-                state['prepared']=dict(orderId=state.pop('paymentResumeOrderId'),confirmationGrantId=prepared['grant']['confirmationGrantId'],confirmationExpiresAt=prepared['grant']['expiresAt'],paymentConfirmationGrantId=prepared['grant']['confirmationGrantId'])
                 # 复合图支付恢复同样仅展示原订单的新确认；图中已提交写节点保留，不能再次建单。
                 if state.get('plan'):
-                    waiting=next(row for row in state['plan']['tasks'] if row['task_id']==state['waitingTaskId'])
-                    source=next(row for row in state['plan']['tasks'] if row['task_id'] in waiting['depends_on'] and row['tool']=='create_group_buy_order')
-                    state['completedTasks'][source['task_id']].update(paymentConfirmationGrantId=prepared['grant']['confirmationGrantId'],paymentConfirmationExpiresAt=prepared['grant']['expiresAt'])
-                await engine._confirm(state,collect,'pay_mock_order',prepared['summary'])
+                    restore_composite_payment(state,prepared);await self.save(state)
+                    # 不能直接发confirmation_required跳过目标结果与FAQ重验；原图仍以未确认支付节点停下。
+                    await engine._execute_workflow(request,collect)
+                else:
+                    state['prepared']=dict(orderId=state.pop('paymentResumeOrderId'),confirmationGrantId=prepared['grant']['confirmationGrantId'],confirmationExpiresAt=prepared['grant']['expiresAt'],paymentConfirmationGrantId=prepared['grant']['confirmationGrantId'])
+                    await engine._confirm(state,collect,'pay_mock_order',prepared['summary'])
             else:await engine._execute_workflow(request,collect)
             await self.guard();state=await asyncio.to_thread(engine.store.load,request.run_id)
             if state.get('inFlightWrite') or state.get('uncertain'):
@@ -396,9 +432,14 @@ class TaskRuntime:
             if request.schema_version=='2.3':
                 # 目标结果事件必须先于最终停点产生，并与私有证据同版本；缺任一项都不能补交完成。
                 goal_events=[event for event in events if event['eventType']=='goal_outcomes']
-                if len(goal_events)!=1 or state.get('goalOutcomes')!=goal_events[0]['payload']:
-                    raise TaskConflict('目标轮次缺少唯一同版本结果')
-                goal_update=dict(evidenceRefs=state.get('goalEvidenceRefs',[]),outcomes=goal_events[0]['payload']['outcomes'])
+                if len(goal_events)==1 and state.get('goalOutcomes')==goal_events[0]['payload']:
+                    goal_update=dict(evidenceRefs=state.get('goalEvidenceRefs',[]),outcomes=goal_events[0]['payload']['outcomes'])
+                else:
+                    # 尚未建立合同的失败或目标/城市追问保留原停点；有计划/动作的轮次仍必须有目标结果。
+                    from conversation.goal_completion import is_uninitialized_stop
+                    original_goals=await asyncio.to_thread(self.store.goal_state,fence)
+                    if not is_uninitialized_stop(state,result,original_goals):
+                        raise TaskConflict('目标轮次缺少唯一同版本结果')
             await asyncio.to_thread(self.store.complete,fence,ctx['owner'],completion,goal_update)
             await self._submit(request,completion,emit)
         finally:self.current.reset(token)

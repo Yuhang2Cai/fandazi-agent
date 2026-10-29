@@ -17,8 +17,10 @@ def task_case():
     """每例新scope/task/run/turn，使用MySQL8事务，不使用SQLite模拟锁。"""
     configured=os.getenv('AG03_TASK_MYSQL_CONFIG')
     if not configured:pytest.skip('未配置本任务MySQL，未运行事务验收')
-    values=json.loads(Path(configured).read_text(encoding='utf-8'));assert values['port']==13326
-    engine=create_engine(URL.create('mysql+pymysql',username=values['user'],password=values['password'],host='127.0.0.1',port=13326,database='dianping_intent',query={'charset':'utf8mb4'}),pool_pre_ping=True)
+    # 历史默认仍为13326；新任务必须显式登记预期私有端口并与凭据文件一致，不能误用另一任务实例。
+    expected_port=int(os.getenv('AG03_TASK_MYSQL_PORT','13326'))
+    values=json.loads(Path(configured).read_text(encoding='utf-8'));assert values['port']==expected_port
+    engine=create_engine(URL.create('mysql+pymysql',username=values['user'],password=values['password'],host='127.0.0.1',port=expected_port,database='dianping_intent',query={'charset':'utf8mb4'}),pool_pre_ping=True)
     with engine.connect() as c:assert str(c.execute(text('SELECT VERSION()')).scalar()).startswith('8.')
     from service.state import MySqlRunStore
     from conversation.store import ConversationStore

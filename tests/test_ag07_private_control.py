@@ -2,6 +2,8 @@
 import os
 from pathlib import Path
 import sys
+import json
+import time
 import pytest
 from tests.ag07_operations.owned_process import OwnedProcess
 
@@ -17,6 +19,7 @@ def child(tmp_path,mode):
     """有限子进程按两段发布回执，模拟真实文件尚未写完；STOP仍走正常退出。"""
     source='''import sys,json,time,pathlib
 root=pathlib.Path(sys.argv[1]);mode=sys.argv[2]
+(root/'child.ready').touch()
 for line in sys.stdin:
  if line.strip()=='STOP':break
  command=json.loads(line)
@@ -27,7 +30,17 @@ for line in sys.stdin:
   f.write(text[:4]);f.flush();time.sleep(.1);f.write(text[4:]);f.flush()
 '''
     proc=OwnedProcess([sys.executable,'-u','-c',source,str(tmp_path),mode],tmp_path,os.environ,tmp_path/'child.log')
-    proc.start();return proc
+    started=time.monotonic();proc.start()
+    # 子进程导入/启动不是通道请求耗时；先等它实际进入读取循环，仍保留原0.5秒请求截止。
+    # 原用例在新虚拟环境中把启动延迟算作失败回执延迟，导致未测试到指定的拒绝分支。
+    while not (tmp_path/'child.ready').exists() and time.monotonic()-started<5:
+        time.sleep(.01)
+    (tmp_path/'startup-observation.txt').write_text(json.dumps({'ready':(tmp_path/'child.ready').exists(),
+        'elapsed_seconds':time.monotonic()-started}),encoding='utf-8')
+    if not (tmp_path/'child.ready').exists():
+        proc.stop(timeout=3)
+        raise AssertionError('私有控制合成子进程未就绪，尚未测量请求截止')
+    return proc
 
 
 def test_partial_reply_is_not_resent_or_accepted(tmp_path,monkeypatch):

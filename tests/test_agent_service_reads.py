@@ -103,7 +103,9 @@ def build_read_app(intent, slots, expected_tool, result, *, store=None):
         payload = json.loads(request.content)
         calls.append({"path": request.url.path, "body": payload})
         assert request.url.path == f"/internal/v1/tools/{expected_tool}", "只读流程调用了额外工具"
-        return httpx.Response(200, json={
+        # 本组验证新版合法只读链路，显式声明知识能力；缺头旧后端由专门兼容反例覆盖。
+        headers={"X-Knowledge-Authority":"delivery-v1"} if expected_tool=="query_faq" else {}
+        return httpx.Response(200, headers=headers,json={
             "schemaVersion": "1.1", "ok": True, "data": copy.deepcopy(result), "error": None,
         })
 
@@ -207,7 +209,12 @@ def test_parameter_free_reads_do_not_wait_for_unused_slot_model(intent, tool, qu
     """没有缺失参数的已分类读取不调用槽位模型，避免模型超时挡住本可直接执行的真实工具。"""
     client, secret, repository, calls, classifier, extractor = build_read_app(intent, {}, tool, result)
     output = events(send(client, secret, query))
-    assert_successful_read(output, tool)
+    if tool == "query_faq":
+        # AG08空知识属于未回答，但仍无需调用槽位模型；保留本例原来的无额外模型回归目的。
+        assert output[-1]["eventType"] == "input_required"
+        assert output[-1]["status"] == "waiting_input"
+    else:
+        assert_successful_read(output, tool)
     # 仍执行三层分类与真实客户端/Schema，优化的只是业务上无用的后续槽位调用。
     assert classifier.calls == [query] and extractor.calls == []
     assert calls[0]["body"]["payload"] == payload and repository.load("fixture-run")["slots"] == {}

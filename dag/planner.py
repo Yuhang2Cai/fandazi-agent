@@ -65,9 +65,11 @@ class DAGPlanner:
             plan_id=str(uuid.uuid4()),
             planner_model=self._config["model"],
             # 新协议生成提示修订单独记版本；历史2.0模板和十三类执行策略版本保持原值。
-            planner_version=self._config["version"]+('-context-intent13-r1-ag03-plan-r4' if request.context_session is not None else ''),
+            planner_version=self._config["version"]+('-context-intent13-r1-ag08-plan-r3' if request.context_session is not None else ''),
             tasks=tasks,
-            goals=self._parse_goals(payload["goals"],context_enabled=request.context_session is not None),
+            # 初次复合仍要求两个真实目标；只有服务端追问恢复允许缩小至一个，不能靠伪造目标凑数。
+            goals=self._parse_goals(payload["goals"],context_enabled=request.context_session is not None,
+                minimum=1 if request.goal_clarification else 2),
         )
 
     async def plan_residual(
@@ -187,9 +189,21 @@ class DAGPlanner:
             else ""
         )
         context_rules=("\n本轮使用context-intent13-r1：goals每项额外必填intent和purpose，intent属于allowed_intents，purpose属于该类purpose_catalog。"
+            # 知识问答和针对本人对象的业务目标必须在规划阶段分离；线上模型曾产生非法refund_after_sale/explain。
+            # 这里只解释原策略，不增加目的、工具或参数，也不在解析时纠正模型输出。
+            "一般平台规则、使用流程和能力说明属于faq/explain，即使主题涉及购买、退款、投诉、评价或优惠券。"
+            "例如说明退款的一般条件属于faq/explain；查询本人具体对象的资格、状态或申请属于对应业务类的合法目的。"
+            "规则说明不等于申请退款、提交投诉或发起交易；不得为说明类目标规划准备、确认或写入工具。"
+            "query_faq的arguments使用question字段，可选topic；不得使用未声明字段。"
             # 标签、工具和运行阶段为不同字段；真实响应曾混写，必须在生成端说明并继续严格拒绝非法输出。
             "task.intent不是工具名，必须填所属目标的业务标签；例如购买详情、报价、建单和支付节点的intent均为group_buy_order。"
             "明确购买并模拟支付的目标初始purpose必须为purchase，不能用pay越过报价和建单；独立支付已有订单才用pay。"
+            # 原真实输出错误拆出pay目标并跨目标借用新订单，且把确认卡片ruleVersion混入工具参数。
+            # 明确同一交易的步骤归属与原Schema，不在解析器合并目标、不删除非法字段来迁就模型。
+            "同一新购买后的支付属于同一个purchase目标，报价、建单、支付节点的goal_ids都只引用这个购买目标；"
+            "不得拆出独立pay目标借用另一目标刚创建的订单和授权。该目标的source覆盖购买及后续支付的完整连续子句。"
+            "pay_mock_order的arguments只能含orderId和confirmationGrantId，分别引用同目标建单节点的orderId和paymentConfirmationGrantId；"
+            "ruleVersion属于后端确认卡片，不是pay_mock_order参数，禁止放入arguments。"
             "优惠券查询使用query_coupon，不能用团购券工具list_user_vouchers代替。"
             "每个任务的tool必须同时属于allowed_tools与其目标intent/purpose对应的goal_tool_catalog。"
             # 真实购买+投诉计划连续两次为投诉添加门店详情，虽属只读也越过了该目标允许集。
@@ -222,6 +236,10 @@ class DAGPlanner:
             f"本次请求上下文：\n{json.dumps(request_context, ensure_ascii=False)}"
             f"{feedback_context}"
             f"{context_rules}"
+            # 用户补充只影响初始未执行目标，不等于取消已经提交的效果或自动授权剩余写动作。
+            + ("\n当前是尚未建图的目标追问恢复：结合原请求和用户补充，保留未解决目标；"
+               "只有用户明确取消的目标可移除，剩余可以为1至8个真实目标，不得为凑数量发明目标。"
+               if request.goal_clarification else '')
         )
 
     def _parse_response(self, response: Any) -> dict[str, Any]:
