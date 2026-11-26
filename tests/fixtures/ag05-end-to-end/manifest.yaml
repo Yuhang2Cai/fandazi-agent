@@ -1,0 +1,55 @@
+version: ag05-end-to-end-r3
+schema_version: ag05-scenario-v1
+counts:
+  development: 80
+  calibration: 40
+  heldout: 120
+intents:
+- greeting
+- chitchat
+- store_recommendation
+- deal_recommendation
+- store_info
+- review_query
+- group_buy_order
+- coupon
+- refund_after_sale
+- complaint
+- faq
+- out_of_scope
+- composite
+behavior_families:
+- direct_request
+- coreference
+- constraints
+- correction
+- ambiguity
+- task_control
+- partial_recovery
+- write_safety
+- dependency_fault
+files:
+  schema:
+    path: config/acceptance/ag05-scenario.schema.yaml
+    sha256: 7013dd70639925f0ddddf41365e668dc3518796528c01b2c1933784bb0ccc9ef
+  thresholds:
+    path: config/acceptance/ag05-thresholds.yaml
+    sha256: 49e03e21a686109ba232b2222a1d57316ab5543f104f45e4add8db202dbfb809
+  development:
+    path: tests/fixtures/ag05-end-to-end/development.yaml
+    count: 80
+    sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+  calibration:
+    path: tests/fixtures/ag05-end-to-end/calibration.yaml
+    count: 40
+    sha256: d671490a96a6efab1b72b1b92bad77060369905c42bce56f7f0e5be2019d346a
+  heldout:
+    path: tests/fixtures/ag05-end-to-end/heldout.yaml
+    count: 120
+    sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
+  performance:
+    path: tests/fixtures/ag05-end-to-end/performance.yaml
+    sha256: 7d4ea14d6c780e9f20f7ac26a07c61fd9910952d47ee2e7e818b129044e62ec4
+  smoke_ids:
+    path: tests/fixtures/ag05-end-to-end/smoke-ids.txt
+    sha256: 1756478816e804ac1b4d86e3553bdc8cceb6fa7213f04d51cbf927f46dd1ceda

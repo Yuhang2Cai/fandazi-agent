@@ -1,0 +1,59 @@
+# Task3 团购最小影子样例，全部为合成文本，只验证本地终结及拒绝边界，不测模型准确率。
+# 与历史 local_exact_shadow_cases.yaml 分开保存；运行时必须显式选择本文件。
+# v2 在原 37 条不变的基础上追加 10 条短问候及拒绝边界，共 47 条；原 v1 结果文件不覆盖。
+version: group-buying-local-exact-shadow-v2
+cases:
+  - {id: exact-greeting, group: exact_match, query: "你好请问", expected_local_intent: greeting}
+  - {id: exact-identity, group: exact_match, query: "你是谁", expected_local_intent: greeting}
+  - {id: exact-chat, group: exact_match, query: "随便聊聊", expected_local_intent: chitchat}
+  - {id: exact-store, group: exact_match, query: "推荐附近适合到店用餐的门店", expected_local_intent: store_recommendation}
+  - {id: exact-deal, group: exact_match, query: "推荐双人火锅团购套餐", expected_local_intent: deal_recommendation}
+  - {id: exact-store-info, group: exact_match, query: "查询星河火锅门店的营业时间", expected_local_intent: store_info}
+  - {id: exact-review, group: exact_match, query: "查询星河火锅门店的评价", expected_local_intent: review_query}
+  - {id: exact-order, group: exact_match, query: "查询我的团购订单", expected_local_intent: group_buy_order}
+  # 团购券与优惠券是不同实体，名称相近也不能落入同一个标签。
+  - {id: exact-voucher, group: exact_match, query: "查询我的团购券", expected_local_intent: group_buy_order}
+  - {id: exact-coupon, group: exact_match, query: "查询我的优惠券", expected_local_intent: coupon}
+  - {id: exact-refund, group: exact_match, query: "申请团购券退款", expected_local_intent: refund_after_sale}
+  - {id: exact-refund-progress, group: exact_match, query: "查询我的团购退款申请进度", expected_local_intent: refund_after_sale}
+  - {id: exact-complaint, group: exact_match, query: "我要投诉团购门店的服务", expected_local_intent: complaint}
+  - {id: exact-faq, group: exact_match, query: "团购券的退款规则是什么", expected_local_intent: faq}
+  # 安全展示噪声只做既有规范化，不能改变目标数量或引入新业务条件。
+  - {id: clean-case, group: exact_match, query: "  HELLO请问！！！  ", expected_local_intent: greeting}
+  - {id: clean-html, group: exact_match, query: "<b>查询我的团购券</b>", expected_local_intent: group_buy_order}
+  - {id: clean-emoji, group: exact_match, query: "查询我的优惠券😊", expected_local_intent: coupon}
+  - {id: near-store, group: near_miss, query: "推荐附近适合到店用餐的门店便宜点", expected_local_intent: null}
+  - {id: near-deal, group: near_miss, query: "请推荐双人火锅团购套餐", expected_local_intent: null}
+  - {id: near-refund, group: near_miss, query: "申请团购券退款好吗", expected_local_intent: null}
+  - {id: negative-refund, group: negation, query: "我不想申请团购券退款", expected_local_intent: null}
+  - {id: negative-order, group: negation, query: "不要查询我的团购订单", expected_local_intent: null}
+  # 两个目标必须留给模型判断复合；审核清单中任一子串命中也不能提前终结。
+  - {id: composite-voucher-coupon, group: composite, query: "查询我的团购券，再查询我的优惠券", expected_local_intent: null}
+  - {id: composite-refund-complaint, group: composite, query: "申请团购券退款，同时投诉门店服务", expected_local_intent: null}
+  - {id: composite-store-coupon, group: composite, query: "推荐门店并查询我的优惠券", expected_local_intent: null}
+  - {id: polite-business, group: near_miss, query: "你好请问，申请团购券退款", expected_local_intent: null}
+  - {id: lossy-url, group: lossy, query: "查询我的团购券 https://example.invalid", expected_local_intent: null}
+  - {id: lossy-html, group: lossy, query: "<a href='https://example.invalid'>查询我的优惠券</a>", expected_local_intent: null}
+  - {id: lossy-symbol, group: lossy, query: "申请团购券*退款", expected_local_intent: null}
+  # 完整旧语料保留但不激活，不能把下面四句改标签后冒充团购语义。
+  - {id: legacy-dish, group: legacy_baseline, query: "推荐一道下饭菜", expected_local_intent: null}
+  - {id: legacy-order, group: legacy_baseline, query: "查询我的订单状态", expected_local_intent: null}
+  - {id: legacy-delivery, group: legacy_baseline, query: "配送员到哪里了", expected_local_intent: null}
+  - {id: legacy-address, group: legacy_baseline, query: "我想修改收货地址", expected_local_intent: null}
+  # 单目标多工具也要经过模型；这里仅断言未审核整句不能在第一层被拦截。
+  - {id: single-purchase, group: boundary, query: "为我购买一个团购套餐", expected_local_intent: null}
+  - {id: single-refund, group: boundary, query: "查询可退款的团购券并申请退款", expected_local_intent: null}
+  - {id: scope-coupon-write, group: boundary, query: "帮我领取优惠券", expected_local_intent: null}
+  - {id: scope-voucher-use, group: boundary, query: "替我执行商家核销", expected_local_intent: null}
+  # 短问候明确审核为整句，大小写、空白和末尾标点仅沿用既有安全规范化。
+  - {id: exact-short-greeting, group: exact_match, query: "你好", expected_local_intent: greeting}
+  - {id: exact-short-english-greeting, group: exact_match, query: "hello", expected_local_intent: greeting}
+  - {id: clean-short-greeting, group: exact_match, query: "你好！", expected_local_intent: greeting}
+  - {id: clean-short-english-greeting, group: exact_match, query: "  HELLO!!!  ", expected_local_intent: greeting}
+  # 新增规则不是问候词扫描；近似正文、礼貌开场加业务、否定及有损内容仍留给模型。
+  - {id: near-short-greeting, group: near_miss, query: "你好呀", expected_local_intent: null}
+  - {id: near-short-english-greeting, group: near_miss, query: "hello there", expected_local_intent: null}
+  - {id: polite-short-greeting-business, group: near_miss, query: "你好，申请团购券退款", expected_local_intent: null}
+  - {id: polite-short-english-business, group: near_miss, query: "hello，查询我的团购订单", expected_local_intent: null}
+  - {id: negative-short-greeting, group: negation, query: "我不想说你好", expected_local_intent: null}
+  - {id: lossy-short-greeting, group: lossy, query: "你好 https://example.invalid", expected_local_intent: null}

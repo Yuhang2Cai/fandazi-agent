@@ -1,0 +1,16 @@
+{
+  "version": "ag03-task-lifecycle-online-r2",
+  "spec_version": "ag03-task-lifecycle-r2",
+  "synthetic_only": true,
+  "development": {
+    "file": "development.json",
+    "sha256": "bb3deef7a2068328d37dafb9c0556505ccfaf6f26f6e5755b6f39c16ff7050e5",
+    "count": 60
+  },
+  "holdout": {
+    "file": "holdout.json",
+    "sha256": "655a611ab7bfe71e624aa15b8d8789ecb75334fd7bc6030a93a0f542b62d98e0",
+    "count": 120
+  },
+  "note": "r1已调用并因S07误恢复阻塞，原数据/结果保留；本r2未调用，全部原句重新建立并排除旧集及开发/组件整句。60控制/30非控制/30歧义、十三类配额和零业务工具金标保持；恢复含六个唯一候选和六个明确公开标签多候选正例。表达族由同主Agent审阅，无外部盲审，常用控制词不可避免共享。"
+}

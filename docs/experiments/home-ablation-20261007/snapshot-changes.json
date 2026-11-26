@@ -1,0 +1,27 @@
+[
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/cache/CatalogNetworkAccess.kt",
+    "before": "dbb824b0e1186bb697ad9036270a1e2d329b81cf278bb31d784c80fb0bd52118",
+    "after": "99a4adf7e1a6323c9364f8aa9a84de727715d2882abe3f39a628f50f68587508"
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt",
+    "before": "f243b1f3407856d135f247d19783f4fdd0a21bb88d95ab8be8bd6030ffc6bbc5",
+    "after": "f90e20bca324060ca9b82f76733259d616fe5f524c740ff3b47e9d1343321e81"
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogImages.kt",
+    "before": "657013124431fc56a5ac34ba33a7e243b10c5eadcf9251fdc459baea571d0bdb",
+    "after": "bbeea5bface17f237c25b10edc453b5aedd0daba54ce2edb37c41c64a5b03452"
+  },
+  {
+    "path": "app/src/main/java/com/fandazi/app/feature/store/CatalogRenderer.kt",
+    "before": "e92c241c5a3cb84ce36f9765a6c1b33c6051441764326af42706561762baef1a",
+    "after": "7ac749a72ce89966d7b22113012494bf5c8ef52c4718f4e37667ea484f5d76ba"
+  },
+  {
+    "path": "app/src/main/res/layout/item_group_buy_store_card.xml",
+    "before": "6c7df71b3f698f2bf96bc67f2cac01c50f5d8ce541fb2ca9e3ce03fedcb25f01",
+    "after": "c3485b165d2daaa0d9f6a60ef13a9ddea9eb2e499384256726020f274c8ab824"
+  }
+]

@@ -1,0 +1,11 @@
+version: context-quality-v2
+frozen_at: '2026-10-11T02:28:48.227478+00:00'
+synthetic_only: true
+purpose: 旧240金标保持；本批先冻结输入证据完整的补充校准/未见留出，不以模型输出产生答案
+files:
+  calibration:
+    count: 40
+    sha256: 7e5bda9bb9f00a7c200a56da3d94ea780628c9948e1d27cda392d8e63fab9a05
+  heldout:
+    count: 120
+    sha256: 662aa0f5ab1f3e1a14daa6d4e20422acdddfffa46c77165cd55c6e6d81c56044

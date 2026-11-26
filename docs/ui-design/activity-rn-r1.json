@@ -1,0 +1,702 @@
+{
+  "fileKey": "FxsWKGs10z7BL1MhFAOqFN",
+  "sessionId": "39c0c52a-70aa-42ee-9c33-92ce0651e91b",
+  "pageId": "245:32",
+  "uiStatus": "待用户确认",
+  "productCodeWritten": false,
+  "components": {
+    "icons": {
+      "首页": "246:22",
+      "AI助手": "246:25",
+      "订单": "246:29",
+      "我的": "246:33",
+      "活动": "246:37"
+    },
+    "buttons": [
+      {
+        "id": "246:40",
+        "name": "State=Primary"
+      },
+      {
+        "id": "246:42",
+        "name": "State=Secondary"
+      },
+      {
+        "id": "246:44",
+        "name": "State=Disabled"
+      }
+    ],
+    "itemSet": "246:57",
+    "navSet": "246:253",
+    "navs": [
+      {
+        "id": "246:58",
+        "name": "Selected=首页"
+      },
+      {
+        "id": "246:97",
+        "name": "Selected=AI助手"
+      },
+      {
+        "id": "246:136",
+        "name": "Selected=订单"
+      },
+      {
+        "id": "246:175",
+        "name": "Selected=活动"
+      },
+      {
+        "id": "246:214",
+        "name": "Selected=我的"
+      }
+    ],
+    "task": "246:254"
+  },
+  "variableIds": [
+    "VariableID:246:3",
+    "VariableID:246:4",
+    "VariableID:246:5",
+    "VariableID:246:6",
+    "VariableID:246:7",
+    "VariableID:246:8",
+    "VariableID:246:9",
+    "VariableID:246:10",
+    "VariableID:246:11",
+    "VariableID:246:12"
+  ],
+  "styleIds": [
+    "S:5b1293ea4a4a9902c3abdd2051382cbd658af145,",
+    "S:3a9f1e0741b30d21658bdeb60a74459d65a3d87b,",
+    "S:a5076878d961cef9459d2bdfd596bff813ff6cb8,",
+    "S:ffb6b641a2519ff1ee0985fc296e9efab36c3183,",
+    "S:bc1d0d24b814c111ceee7a8d604636cac79c9498,",
+    "S:e18348bb094750ccd3b19900425ea4c2a1d203fb,",
+    "S:9a303f60e7135a5bbb6a83c05a6ab426d6b1ad3a,",
+    "S:ca8d5d34b7fe62a241734cecbdb6fbdd3ba2e5bb,",
+    "S:94e121589b262b520b3cae859135c65d1e1ffc8f,"
+  ],
+  "frames": [
+    {
+      "id": "245:33",
+      "name": "ACT-UI-01 活动首页",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 19,
+        "TEXT": 32,
+        "INSTANCE": 18,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:34",
+      "name": "ACT-UI-02 未登录",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 17,
+        "TEXT": 30,
+        "INSTANCE": 19,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:35",
+      "name": "ACT-UI-03 连续任务详情",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 14,
+        "TEXT": 23,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:36",
+      "name": "ACT-UI-04 领奖成功",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 14,
+        "TEXT": 19,
+        "INSTANCE": 14,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:37",
+      "name": "ACT-UI-05 金币明细",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 18,
+        "TEXT": 27,
+        "INSTANCE": 11,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:38",
+      "name": "ACT-UI-06 活动规则",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 14,
+        "TEXT": 20,
+        "INSTANCE": 11,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:39",
+      "name": "ACT-UI-07 任务中断与过期",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 15,
+        "TEXT": 26,
+        "INSTANCE": 18,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:40",
+      "name": "ACT-UI-08A 网络错误",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 11,
+        "TEXT": 13,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:41",
+      "name": "ACT-UI-08B 空任务",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 13,
+        "TEXT": 17,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:42",
+      "name": "ACT-UI-08C 加载中",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 11,
+        "TEXT": 13,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:43",
+      "name": "ACT-UI-09A 领奖处理中",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 13,
+        "TEXT": 17,
+        "INSTANCE": 12,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:44",
+      "name": "ACT-UI-09B 领奖结果待核查",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 13,
+        "TEXT": 18,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "245:45",
+      "name": "ACT-UI-09C 领奖失败",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 13,
+        "TEXT": 18,
+        "INSTANCE": 13,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "249:729",
+      "name": "ACT-NAV-01 五Tab选中态总览",
+      "width": 473,
+      "height": 560,
+      "counts": {
+        "TEXT": 26,
+        "INSTANCE": 55,
+        "FRAME": 25,
+        "VECTOR": 40
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:877",
+      "name": "ACT-NAV-02A 首页 · 五Tab",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "RECTANGLE": 15,
+        "TEXT": 50,
+        "FRAME": 7,
+        "VECTOR": 11,
+        "INSTANCE": 11
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [
+        {
+          "id": "250:900",
+          "name": "门店图片/蜀香老火锅",
+          "w": 130,
+          "h": 124
+        },
+        {
+          "id": "250:905",
+          "name": "套餐缩略图",
+          "w": 48,
+          "h": 42
+        },
+        {
+          "id": "250:911",
+          "name": "门店图片/北城烧烤",
+          "w": 130,
+          "h": 124
+        },
+        {
+          "id": "250:916",
+          "name": "套餐缩略图",
+          "w": 48,
+          "h": 42
+        },
+        {
+          "id": "250:922",
+          "name": "门店图片/一风堂拉面",
+          "w": 130,
+          "h": 124
+        },
+        {
+          "id": "250:927",
+          "name": "套餐缩略图",
+          "w": 48,
+          "h": 42
+        },
+        {
+          "id": "250:933",
+          "name": "门店图片/M Stand",
+          "w": 130,
+          "h": 124
+        },
+        {
+          "id": "250:938",
+          "name": "套餐缩略图",
+          "w": 48,
+          "h": 42
+        }
+      ],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:977",
+      "name": "ACT-NAV-02B AI助手 · 五Tab",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "TEXT": 16,
+        "FRAME": 9,
+        "ELLIPSE": 2,
+        "INSTANCE": 11,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:1050",
+      "name": "ACT-NAV-02C 订单 · 五Tab",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "TEXT": 29,
+        "RECTANGLE": 1,
+        "FRAME": 11,
+        "INSTANCE": 11,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:1139",
+      "name": "ACT-NAV-02D 我的 · 五Tab",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "TEXT": 26,
+        "ELLIPSE": 4,
+        "FRAME": 8,
+        "RECTANGLE": 3,
+        "INSTANCE": 11,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:1228",
+      "name": "ACT-NAV-02E 活动 · 五Tab",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 19,
+        "TEXT": 32,
+        "INSTANCE": 18,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:1253",
+      "name": "ACT-UI-01B 领取后进行中",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 19,
+        "TEXT": 32,
+        "INSTANCE": 18,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    },
+    {
+      "id": "250:1332",
+      "name": "ACT-UI-01C 奖励已领取",
+      "width": 393,
+      "height": 852,
+      "counts": {
+        "FRAME": 19,
+        "TEXT": 32,
+        "INSTANCE": 18,
+        "VECTOR": 8
+      },
+      "fonts": [
+        "Noto Sans SC"
+      ],
+      "images": [],
+      "overflow": [],
+      "placeholder": false
+    }
+  ],
+  "context": [
+    {
+      "id": "250:877",
+      "name": "ACT-NAV-02A 首页 · 五Tab",
+      "source": "63:2",
+      "selected": 0
+    },
+    {
+      "id": "250:977",
+      "name": "ACT-NAV-02B AI助手 · 五Tab",
+      "source": "56:2",
+      "selected": 1
+    },
+    {
+      "id": "250:1050",
+      "name": "ACT-NAV-02C 订单 · 五Tab",
+      "source": "31:2",
+      "selected": 2
+    },
+    {
+      "id": "250:1139",
+      "name": "ACT-NAV-02D 我的 · 五Tab",
+      "source": "192:2",
+      "selected": 4
+    },
+    {
+      "id": "250:1228",
+      "name": "ACT-NAV-02E 活动 · 五Tab",
+      "source": "245:33",
+      "selected": 3
+    }
+  ],
+  "navigation": {
+    "set": "246:253",
+    "variants": 5,
+    "itemWidth": 78.6,
+    "itemHeight": 54,
+    "order": [
+      "首页",
+      "AI助手",
+      "订单",
+      "活动",
+      "我的"
+    ]
+  },
+  "screenshots": [
+    {
+      "id": "245:33",
+      "path": "activity-rn-r1/245-33.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:34",
+      "path": "activity-rn-r1/245-34.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:35",
+      "path": "activity-rn-r1/245-35.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:36",
+      "path": "activity-rn-r1/245-36.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:37",
+      "path": "activity-rn-r1/245-37.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:38",
+      "path": "activity-rn-r1/245-38.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:39",
+      "path": "activity-rn-r1/245-39.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:40",
+      "path": "activity-rn-r1/245-40.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:41",
+      "path": "activity-rn-r1/245-41.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:42",
+      "path": "activity-rn-r1/245-42.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:43",
+      "path": "activity-rn-r1/245-43.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:44",
+      "path": "activity-rn-r1/245-44.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "245:45",
+      "path": "activity-rn-r1/245-45.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "249:729",
+      "path": "activity-rn-r1/249-729.png",
+      "width": 473,
+      "height": 560
+    },
+    {
+      "id": "250:877",
+      "path": "activity-rn-r1/250-877.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:977",
+      "path": "activity-rn-r1/250-977.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:1050",
+      "path": "activity-rn-r1/250-1050.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:1139",
+      "path": "activity-rn-r1/250-1139.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:1228",
+      "path": "activity-rn-r1/250-1228.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:1253",
+      "path": "activity-rn-r1/250-1253.png",
+      "width": 393,
+      "height": 852
+    },
+    {
+      "id": "250:1332",
+      "path": "activity-rn-r1/250-1332.png",
+      "width": 393,
+      "height": 852
+    }
+  ],
+  "failures": [
+    {
+      "phase": "首轮原型连线",
+      "reason": "明细页跳转自身被Figma拒绝",
+      "result": "原子回滚，无残留；排除自身连线后成功"
+    },
+    {
+      "phase": "四页底栏复制",
+      "reason": "AI等旧稿为9个离散导航层，不是单Frame",
+      "result": "原子回滚；按实际结构复制替换后成功"
+    },
+    {
+      "phase": "布局",
+      "reason": "长按钮文案换行、游客区偏高、规则文字框越界",
+      "result": "修复自适应文本和卡片尺寸，最终21画板零越界"
+    }
+  ]
+}

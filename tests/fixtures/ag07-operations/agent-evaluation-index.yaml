@@ -1,0 +1,42 @@
+# 引用原Agent评测资产，禁止把监控绿色或单次冒烟当质量通过。
+version: ag07-agent-evaluation-reference-r1
+mode: reference_only_not_new_measurement
+intent_names:
+- greeting
+- chitchat
+- store_recommendation
+- deal_recommendation
+- store_info
+- review_query
+- group_buy_order
+- coupon
+- refund_after_sale
+- complaint
+- faq
+- out_of_scope
+- composite
+assets:
+- path: tests/fixtures/ag05-end-to-end/development.yaml
+  sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+  reuse_requires: 同规则、同相关输入、当前变更不影响；历史留出不重新标盲测
+- path: tests/fixtures/ag05-end-to-end/calibration.yaml
+  sha256: d671490a96a6efab1b72b1b92bad77060369905c42bce56f7f0e5be2019d346a
+  reuse_requires: 同规则、同相关输入、当前变更不影响；历史留出不重新标盲测
+- path: tests/fixtures/ag05-end-to-end/heldout.yaml
+  sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
+  reuse_requires: 同规则、同相关输入、当前变更不影响；历史留出不重新标盲测
+- path: config/intent_templates.yaml
+  sha256: 46a00aa6cbfbbca8a0c39a72401042635c437ef097826c85b30d7ef28bd26f00
+  reuse_requires: 同规则、同相关输入、当前变更不影响；历史留出不重新标盲测
+- path: docs/verification/ag06-latency-resources/usability-close/final-evidence-index.json
+  sha256: a2ee2a10e7917c98d13a9fb196098f1d48dcd47df945cfefdd5a3f5f018ef5e5
+  reuse_requires: 同规则、同相关输入、当前变更不影响；历史留出不重新标盲测
+dimensions:
+- end_to_end_goal
+- intent_route
+- context_facts
+- tool_selection_arguments_receipt
+- control_confirmation_recovery
+- answer_faithfulness
+production_sampling_enabled: false
+model_judge_enabled: false

@@ -1,0 +1,146 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build
+
+> Configure project :app
+WARNING: The option setting 'android.overridePathCheck=true' is experimental.
+The current default is 'false'.
+
+> Task :app:verifyLocalAsrAssets
+> Task :app:preBuild
+> Task :app:preDebugBuild
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:dataBindingGenBaseClassesDebug
+> Task :app:generateDebugBuildConfig
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/core/image/AfterSaleImageLoader.kt:85:69 'field scaledDensity: Float' is deprecated. Deprecated in Java.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/core/speech/AsrInputPolicy.kt:12:26 Non-public primary constructor is exposed via the generated 'copy()' method of the 'data' class.
+
+The generated 'copy()' will change its visibility in future releases.
+
+To suppress the warning do one of the following:
+- Annotate the data class with the '@ConsistentCopyVisibility' annotation.
+- Use the '-Xconsistent-data-class-copy-visibility' compiler flag.
+- Annotate the data class with the '@ExposedCopyVisibility' annotation
+  (Discouraged, but can be used to keep binary compatibility).
+
+To learn more, see the documentation of the '@ConsistentCopyVisibility' and '@ExposedCopyVisibility' annotations.
+
+This will become an error in Kotlin 2.2.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSheetFragment.kt:52:43 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/agent/AgentSheetFragment.kt:52:74 'fun cartStateStore(): PreferencesCartStateStore' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/compare/CompareCatalogViewModel.kt:49:71 The corresponding parameter in the supertype 'Factory' is named 'modelClass'. This may cause problems when calling this function with named arguments.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/merchant/DishOptionsBottomSheet.kt:25:43 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/merchant/DishOptionsBottomSheet.kt:25:74 'fun cartStateStore(): PreferencesCartStateStore' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/merchant/MerchantFragment.kt:29:43 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/merchant/MerchantFragment.kt:29:74 'fun cartStateStore(): PreferencesCartStateStore' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/order/CartFragment.kt:29:43 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/order/CartFragment.kt:29:74 'fun cartStateStore(): PreferencesCartStateStore' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/order/PaymentFragment.kt:27:43 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/order/PaymentFragment.kt:27:74 'fun cartStateStore(): PreferencesCartStateStore' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AddressEditFragment.kt:23:73 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AddressFragment.kt:54:56 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AddressFragment.kt:97:55 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AutomationSettingsFragment.kt:55:38 'fun orderingRepository(): OrderingRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AutomationSettingsFragment.kt:58:41 'fun automationSettingsRepository(): AutomationSettingsRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/profile/AutomationSettingsFragment.kt:90:62 'fun automationSettingsRepository(): AutomationSettingsRepository' is deprecated. ����������������.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/purchase/PurchaseViewModel.kt:92:98 Unchecked cast of 'PurchaseViewModel' to 'T (of fun <T : ViewModel> create)'.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/main/java/com/fandazi/app/feature/support/ComplaintFragment.kt:103:33 'var chipCornerRadius: Float' is deprecated. Deprecated in Java.
+
+> Task :app:javaPreCompileDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:desugarDebugFileDependencies
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:checkDebugDuplicateClasses
+> Task :app:mergeExtDexDebug
+> Task :app:mergeLibDexDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libonnxruntime.so, libsherpa-onnx-c-api.so, libsherpa-onnx-cxx-api.so, libsherpa-onnx-jni.so. Run with --info option to learn more.
+
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :app:dataBindingMergeDependencyArtifactsDebugAndroidTest
+> Task :app:generateDebugAndroidTestResValues
+> Task :app:generateDebugAndroidTestResources
+> Task :app:mergeDebugAndroidTestResources
+> Task :app:dataBindingGenBaseClassesDebugAndroidTest
+> Task :app:processDebugAndroidTestManifest
+> Task :app:generateDebugAndroidTestBuildConfig
+> Task :app:checkDebugAndroidTestAarMetadata
+> Task :app:mapDebugAndroidTestSourceSetPaths
+> Task :app:processDebugAndroidTestResources
+> Task :app:kspDebugAndroidTestKotlin
+
+> Task :app:compileDebugAndroidTestKotlin
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/androidTest/java/com/fandazi/app/core/navigation/TopLevelNavigationDeviceTest.kt:34:107 Java type mismatch: inferred type is 'Any?', but 'Any' was expected.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentHistoryDeviceTest.kt:131:31 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+w: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/app/src/androidTest/java/com/fandazi/app/feature/agent/AgentSavedStateBaselineTest.kt:93:33 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+
+> Task :app:javaPreCompileDebugAndroidTest
+> Task :app:compileDebugAndroidTestJavaWithJavac
+> Task :app:mergeDebugAndroidTestShaders
+> Task :app:compileDebugAndroidTestShaders NO-SOURCE
+> Task :app:generateDebugAndroidTestAssets UP-TO-DATE
+> Task :app:mergeDebugAndroidTestAssets
+> Task :app:compressDebugAndroidTestAssets
+> Task :app:desugarDebugAndroidTestFileDependencies
+> Task :app:dexBuilderDebugAndroidTest
+> Task :app:mergeDebugAndroidTestGlobalSynthetics
+> Task :app:processDebugAndroidTestJavaRes
+> Task :app:mergeDebugAndroidTestJavaResource
+> Task :app:checkDebugAndroidTestDuplicateClasses
+> Task :app:mergeExtDexDebugAndroidTest
+> Task :app:mergeLibDexDebugAndroidTest
+> Task :app:mergeProjectDexDebugAndroidTest
+> Task :app:mergeDebugAndroidTestJniLibFolders
+> Task :app:mergeDebugAndroidTestNativeLibs NO-SOURCE
+> Task :app:stripDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :app:validateSigningDebugAndroidTest
+> Task :app:writeDebugAndroidTestSigningConfigVersions
+> Task :app:packageDebugAndroidTest
+> Task :app:createDebugAndroidTestApkListingFileRedirect
+> Task :app:assembleDebugAndroidTest
+
+[Incubating] Problems report is available at: file:///C:/Users/caid0/.codex/worktrees/recyclerview-performance/-Demo-master/.runtime/home-ablation-20261007/android-app/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 2m 39s
+73 actionable tasks: 73 executed

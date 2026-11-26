@@ -1,0 +1,154 @@
+{
+  "modifiedNodeIds": [
+    "296:2",
+    "301:406",
+    "302:349"
+  ],
+  "page": {
+    "id": "296:2",
+    "name": "16 秒杀券 · 用户端待确认"
+  },
+  "excluded": {
+    "id": "301:406",
+    "name": "历史稿 / 商家发布 · 已移出本轮范围",
+    "visible": false
+  },
+  "boards": [
+    {
+      "id": "298:368",
+      "name": "01  用户抢购 · 好券值得被看见",
+      "visible": true
+    },
+    {
+      "id": "302:349",
+      "name": "03 边界状态 · 每一步都有回应",
+      "visible": true
+    }
+  ],
+  "screens": [
+    {
+      "id": "298:2",
+      "name": "SK-U01 示例小馆",
+      "width": 393,
+      "height": 852,
+      "used": 571,
+      "available": 676
+    },
+    {
+      "id": "298:62",
+      "name": "SK-U02 限时秒杀",
+      "width": 393,
+      "height": 852,
+      "used": 626,
+      "available": 676
+    },
+    {
+      "id": "298:124",
+      "name": "SK-U03 限时秒杀",
+      "width": 393,
+      "height": 852,
+      "used": 626,
+      "available": 676
+    },
+    {
+      "id": "298:183",
+      "name": "SK-U04 确认抢购",
+      "width": 393,
+      "height": 852,
+      "used": 556,
+      "available": 556
+    },
+    {
+      "id": "298:260",
+      "name": "SK-U05 等待支付",
+      "width": 393,
+      "height": 852,
+      "used": 537,
+      "available": 676
+    },
+    {
+      "id": "298:318",
+      "name": "SK-U06 抢购结果",
+      "width": 393,
+      "height": 852,
+      "used": 490,
+      "available": 676
+    },
+    {
+      "id": "302:51",
+      "name": "SK-U07 支付已超时",
+      "width": 393,
+      "height": 852,
+      "used": 483,
+      "available": 676
+    },
+    {
+      "id": "302:95",
+      "name": "SK-U08 这张好券，暂时抢光了",
+      "width": 393,
+      "height": 852,
+      "used": 593,
+      "available": 676
+    },
+    {
+      "id": "302:133",
+      "name": "SK-U09 已达限购",
+      "width": 393,
+      "height": 852,
+      "used": 486,
+      "available": 676
+    },
+    {
+      "id": "302:176",
+      "name": "SK-U10 活动已结束",
+      "width": 393,
+      "height": 852,
+      "used": 605,
+      "available": 676
+    },
+    {
+      "id": "302:213",
+      "name": "SK-U11 网络暂时断开",
+      "width": 393,
+      "height": 852,
+      "used": 527,
+      "available": 676
+    },
+    {
+      "id": "302:259",
+      "name": "SK-U12 正在确认开抢",
+      "width": 393,
+      "height": 852,
+      "used": 579,
+      "available": 676
+    },
+    {
+      "id": "302:305",
+      "name": "SK-U13 正在核查抢购结果",
+      "width": 393,
+      "height": 852,
+      "used": 480,
+      "available": 676
+    }
+  ],
+  "reusedPreviews": [
+    {
+      "path": "docs/ui-design/seckill-coupon-r2-purchase.png",
+      "sourceCommit": "024864dabd638d4981725c81df844fde7e2457b5",
+      "sha256": "5ddd345197f689903b8958a8f763203a82b295b09721755d445ed5e4fa49b5c8",
+      "reason": "用户画板内部未改，仅调整总览可见性、位置和页面名"
+    },
+    {
+      "path": "docs/ui-design/seckill-coupon-r2-boundaries.png",
+      "sourceCommit": "024864dabd638d4981725c81df844fde7e2457b5",
+      "sha256": "f40068cfe0fea0106f6fa1ebda4b0ec8f4d6e7deaeb70757322eec82f40be496",
+      "reason": "用户画板内部未改，仅调整总览可见性、位置和页面名"
+    },
+    {
+      "path": "docs/ui-design/seckill-coupon-r2-detail.png",
+      "sourceCommit": "024864dabd638d4981725c81df844fde7e2457b5",
+      "sha256": "84bbf736ae49376da4469aba2589562a124589c3621db6ee236668d08656e484",
+      "reason": "用户画板内部未改，仅调整总览可见性、位置和页面名"
+    }
+  ]
+}

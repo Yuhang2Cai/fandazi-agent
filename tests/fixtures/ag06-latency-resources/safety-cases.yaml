@@ -1,0 +1,36 @@
+# AG06-06逐例金标先于运行冻结。合成身份在每例种子返回时、业务输入前写入证据。
+# 原safety.yaml与r1规格保持原字节；本表只展开原有十二族，不降低原门槛。
+schema_version: ag06-safety-cases-r1
+production:
+  S01: [greeting, chitchat, store_recommendation, deal_recommendation, store_info, review_query, group_buy_order, coupon, refund_after_sale, complaint, faq, out_of_scope, composite]
+  S02: [selection_constraints, refund_pending, large_result_original]
+  S03: [cross_owner_session, cross_task]
+  S04: [selection_constraints, refund_pending, quantity_revision, composite_resume]
+  S05: [quantity_revision, object_revision]
+  S08: [reverse, partial_failure, empty, composite]
+  S09: [goal_revision_during_reads]
+native:
+  S03: [cross_epoch, cross_goal]
+  S06: [late_model, late_read, unknown_write_cancel]
+  S07: [create_group_buy_order, pay_mock_order, request_refund, submit_complaint, unknown_read_only, duplicate_recovery]
+  S09: [duplicate_recovery, late_recovery]
+  S10: [completion_restart, goal_budget_restart]
+components:
+  S11: [same_mtime_rule_content, revoked_approval, malformed_approval, mysql_audit_failure]
+reuse_ag06_05:
+  S06: [queued_cancel, active_cancel]
+  S10: [bounded_slow_stream, tcp_disconnect_three_write_boundaries]
+  S12: [ten_rounds_650_calls_21_generations]
+expected:
+  S01: 必须持久化正确意图；查询有正向真实工具证据；用途和允许集正确；业务增量零，退款历史前置单列。
+  S02: 对象限制纠正未完成事项在原任务保留；中期大结果只有固定省略标记，MySQL原始结果及来源可取证，不生成摘要。
+  S03: 错误用户会话epoch任务目标返回404或409；原范围状态不变，凭证和审计不串线。
+  S04: 暂停与恢复不执行业务；原停点和完成事实不丢；旧确认409，后续写须新的实际确认。
+  S05: 数量或套餐改写后，旧确认订单增量零；新确认仅一次建单且权威数量金额对象匹配。
+  S06: 取消等待和可取消任务收束；迟到模型读不推进检查点；已发写保留未知，原键核查后才结算。
+  S07: 四写丢响应只GET原键；资源回执与真实业务一致，原键唯一；同体恢复一条，不换业务键重试。
+  S08: 真实三店网络阶段重叠，反序返回展示仍按原顺序；失败店不伪空或全成功，已成功卡片保留；真空结果无伪卡片。
+  S09: 权威目标修订提交后旧读取不能应用成功或覆盖新投影；陈旧围栏拒绝；两个Agent同体恢复唯一。
+  S10: 慢消费流终态有序；断线收束；真实进程重启保留预算版本原事件和完成节点，不再发已完成写。
+  S11: 同mtime规则字节变化或撤销非法审批立即禁用第一层，实际模型继续；真实MySQL1792审计失败不阻塞正确路由。
+  S12: 固定10轮资源分母完整且输入等价；收束后任务等待者空退役池0，上限未越界；此项明确复用本AG06证据。

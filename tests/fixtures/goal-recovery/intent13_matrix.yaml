@@ -1,0 +1,16 @@
+version: ag04-intent13-goal-r1
+# 每类给出完成依据、缺失时动作和受控工具；工具集合来自既有目的策略，不新增业务能力。
+intents:
+  greeting: {business_goal: false, satisfied_by: response, missing_action: respond, tools: []}
+  chitchat: {business_goal: false, satisfied_by: response, missing_action: respond, tools: []}
+  out_of_scope: {business_goal: false, satisfied_by: boundary, missing_action: explain_boundary, tools: []}
+  store_recommendation: {business_goal: true, satisfied_by: verified_store_candidates, missing_action: clarify_or_adjust, tools: [search_stores, get_store_detail, list_deal_packages]}
+  deal_recommendation: {business_goal: true, satisfied_by: verified_deal_candidates, missing_action: clarify_or_adjust, tools: [get_deal_detail, list_deal_packages, search_stores, get_store_detail]}
+  store_info: {business_goal: true, satisfied_by: requested_store_fields, missing_action: clarify, tools: [get_store_detail, search_stores]}
+  review_query: {business_goal: true, satisfied_by: verified_review_query, missing_action: clarify_or_explain_gap, tools: [search_reviews, get_store_detail, get_deal_detail]}
+  group_buy_order: {business_goal: true, satisfied_by: query_or_exact_business_receipt, missing_action: recover_or_reconfirm, tools: [list_user_orders, get_order_detail, list_user_vouchers, get_deal_detail, create_purchase_quote, create_group_buy_order, pay_mock_order]}
+  coupon: {business_goal: true, satisfied_by: owned_coupon_query, missing_action: clarify_or_explain_gap, tools: [query_coupon, get_deal_detail, get_store_detail]}
+  refund_after_sale: {business_goal: true, satisfied_by: qualification_or_refund_request_receipt, missing_action: recover_or_explain_gap, tools: [list_user_vouchers, get_order_detail, prepare_refund, request_refund]}
+  complaint: {business_goal: true, satisfied_by: query_or_complaint_ticket_receipt, missing_action: recover_or_explain_gap, tools: [list_user_orders, get_order_detail, prepare_complaint, submit_complaint]}
+  faq: {business_goal: true, satisfied_by: grounded_faq_answer, missing_action: explain_gap, tools: [query_faq]}
+  composite: {business_goal: true, satisfied_by: every_retained_child_goal, missing_action: aggregate_child_outcomes, tools: []}

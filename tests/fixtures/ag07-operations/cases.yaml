@@ -1,0 +1,168 @@
+# 本文件登记14组非延期义务，不是已运行结果；AG06性能债务原文保持。
+version: ag07-operations-r1
+budgets:
+  pre_ui_model_sends: 0
+  ui_model_sends: 40
+  ui_inputs: 8
+  ui_new_order_confirmations: 1
+  fault_rounds_per_case: 1
+  max_concurrent_probe_requests: 3
+  performance_matrix_runs: 0
+cases:
+- case_id: O01
+  title: 追踪和真实工具
+  action_id: ag07.O01
+  obligations:
+  - 同轮同对象关联
+  - 实际发送与权威回执区分
+  - 无越权串任务
+  evidence:
+  - trace
+  - receipt
+  - business_digest
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O02
+  title: 观测正确性和资源
+  action_id: ag07.O02
+  obligations:
+  - 观测失败不改变业务
+  - 有界队列文件
+  - 自有资源归还
+  evidence:
+  - junit
+  - resource_snapshot
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O03
+  title: 费用及统计
+  action_id: ag07.O03
+  obligations:
+  - usage未知不计零
+  - 分母及事件去重
+  - 金额按合成价格精确
+  evidence:
+  - usage_fixture
+  - aggregate
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O04
+  title: 告警
+  action_id: ag07.O04
+  obligations:
+  - 六类触发去重恢复
+  - ack不等于恢复
+  - 不可用不报健康
+  evidence:
+  - alert_lifecycle
+  - cli_receipt
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O05
+  title: 准入
+  action_id: ag07.O05
+  obligations:
+  - 鉴权归属先于额度
+  - 普通拒绝不写
+  - 控制独立和真实在途归还
+  evidence:
+  - http
+  - business_digest
+  - resource_snapshot
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O06
+  title: 配对回退
+  action_id: ag07.O06
+  obligations:
+  - 精确产物身份
+  - 排空失败拒绝
+  - 旧版本读取新状态安全
+  evidence:
+  - release_manifest
+  - rollback_receipt
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O07
+  title: 备份恢复
+  action_id: ag07.O07
+  obligations:
+  - 双库及索引停写一致
+  - 隔离恢复及源不变
+  - 确认不复活和原键唯一
+  evidence:
+  - backup_manifest
+  - restore_digest
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O08
+  title: Agent端到端及UI
+  action_id: ag07.O08
+  obligations:
+  - 目标正确完成或如实待核查
+  - 四类上下文事实及正确工具
+  - 旧确认失效和唯一写
+  - 真实APK交互
+  evidence:
+  - maestro
+  - screenshots
+  - trace
+  - business_digest
+  - send_budget
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: O09
+  title: 最终闭合
+  action_id: ag07.O09
+  obligations:
+  - 权限状态与持久化适用回归
+  - 精确双仓隔离构建
+  - 逐身份处置无漏项
+  - 工程与Agent效果分别结论
+  evidence:
+  - regression
+  - build
+  - evidence_index
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: F01
+  title: 依赖故障
+  action_id: ag07.F01
+  obligations:
+  - 故障时正确报错
+  - 恢复后原键回读
+  - 未知写不重提
+  evidence:
+  - before_during_after
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: F02
+  title: 进程重启
+  action_id: ag07.F02
+  obligations:
+  - 停点限制预算不丢
+  - 旧确认拒绝
+  - 恢复不自执行
+  evidence:
+  - before_during_after
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: F03
+  title: 固定小场景拒绝
+  action_id: ag07.F03
+  obligations:
+  - 最多三请求
+  - 合法控制可达
+  - 资源归还无写
+  evidence:
+  - before_during_after
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: F04
+  title: 真实回退
+  action_id: ag07.F04
+  obligations:
+  - 回到修复后AG06
+  - 业务计数不增
+  - 确认与回执不复活
+  evidence:
+  - before_during_after
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用
+- case_id: F05
+  title: 真实恢复
+  action_id: ag07.F05
+  obligations:
+  - 一个backupSet双库索引
+  - 源前后摘要不变
+  - 恢复原键唯一
+  evidence:
+  - before_during_after
+  failure_stop: 保存首次失败，退出冻结后修复；费用轮次不自动续用

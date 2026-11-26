@@ -1,0 +1,22 @@
+# 仅由部署文件读取；连接限额不接受聊天、模型或HTTP输入覆盖。
+schema_version: ag06-resources-r1
+business:
+  max_connections: 32
+  max_keepalive_connections: 16
+  # 保留工具历史20秒网络阶段超时，不能用缩短超时制造性能改善。
+  timeout_seconds: 20
+authority:
+  max_connections: 8
+  max_keepalive_connections: 4
+  # 管理独立池保留5秒，业务池饱和不占用管理许可。
+  timeout_seconds: 5
+readonly:
+  # 只读网络可关闭回退串行；不能借可信配置提高r1冻结上限，写/准备不进入本队列。
+  enabled: true
+  per_run_limit: 3
+  global_limit: 16
+  max_waiters: 64
+  queue_timeout_seconds: 5
+streaming:
+  # 数据条数上限来自部署；完成信号独立，不额外占一个队列位置。容量1仅作压力夹具。
+  queue_capacity: 64

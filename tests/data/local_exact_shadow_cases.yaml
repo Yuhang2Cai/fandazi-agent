@@ -1,0 +1,71 @@
+# 第一层影子评测集。每条文本均为人工构造的公开样例，不包含真实订单、地址或用户信息。
+version: local-exact-shadow-v1
+cases:
+  - id: exact-greeting
+    group: exact_match
+    query: "你好请问！"
+    expected_local_intent: greeting
+  - id: exact-restaurant
+    group: exact_match
+    query: "推荐附近的火锅店"
+    expected_local_intent: restaurant_recommendation
+  - id: exact-dish
+    group: exact_match
+    query: "推荐一道下饭菜"
+    expected_local_intent: dish_recommendation
+  - id: exact-order
+    group: exact_match
+    query: "查询我的订单状态"
+    expected_local_intent: order
+  - id: exact-coupon
+    group: exact_match
+    query: "告诉我优惠券怎么使用"
+    expected_local_intent: coupon
+  - id: exact-refund
+    group: exact_match
+    query: "处理订单退款"
+    expected_local_intent: refund_after_sale
+  - id: exact-faq
+    group: exact_match
+    query: "告诉我平台怎么开发票"
+    expected_local_intent: faq
+  - id: cleaned-emoji
+    group: exact_match
+    query: "~~~你好请问😊***"
+    expected_local_intent: greeting
+  - id: near-greeting
+    group: near_miss
+    query: "你好请问呀"
+    expected_local_intent: null
+  - id: near-restaurant
+    group: near_miss
+    query: "给我推荐一家安静的餐厅"
+    expected_local_intent: null
+  - id: negative-refund
+    group: negation
+    query: "我不想申请退款"
+    expected_local_intent: null
+  - id: negative-order
+    group: negation
+    query: "不要查询订单"
+    expected_local_intent: null
+  - id: composite-recommend-review
+    group: composite
+    query: "推荐一家川菜馆，再查一下评价"
+    expected_local_intent: null
+  - id: composite-order-refund
+    group: composite
+    query: "先查询订单，再申请退款"
+    expected_local_intent: null
+  - id: lossy-url
+    group: lossy
+    query: "你好 https://example.invalid/menu"
+    expected_local_intent: null
+  - id: lossy-html
+    group: lossy
+    query: "<a href='https://example.invalid'>你好</a>"
+    expected_local_intent: null
+  - id: lossy-decoration
+    group: lossy
+    query: "订单*状态"
+    expected_local_intent: null

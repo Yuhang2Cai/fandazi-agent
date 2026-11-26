@@ -1,0 +1,99 @@
+# 契约摘要基于原始字节，Windows 检出也必须保留 LF，避免受控副本出现伪漂移。
+config/contracts/*.yaml text eol=lf
+config/contracts/source.sha256 text eol=lf
+# 合成验收集的 manifest 同样基于原始字节，Windows 检出必须保持固定换行。
+tests/fixtures/context-coreference/*.yaml text eol=lf
+
+# 发布门槛对原始字节验签；既有策略源码保持LF，不可变测量证据按下方规则原样保存。
+conversation/model_resolver.py text eol=lf
+conversation/resolver.py text eol=lf
+conversation/budget.py text eol=lf
+tests/run_context_coreference_evaluation.py text eol=lf
+config/context_coreference_evaluation.yaml text eol=lf
+# 以下证据在首次模型调用前已按原始字节冻结，包含当时实际生成的CRLF。
+# 禁止Git转换其换行，保留原始证据与签名；不能在测量后改写文件再重算摘要。
+# 仅把CRLF中的CR识别为行尾，仍检查真实行尾空白和缩进错误；不改原字节或跳过验签。
+tests/fixtures/context-quality-*/*.yaml -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/context-online-r*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/results/cc08-quality-v*-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/context-coreference/cc08-policy-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/context-coreference/cc08-release-r*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# AG03首次留出和原始结果按字节验签，隔离检出不得转换换行导致数据SHA失效。
+tests/fixtures/task-lifecycle-online-r*/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/results/ag03-online-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
+# AG01 集成计划由 AG05 清单按原始字节冻结；固定 LF 避免新 worktree 被 autocrlf 改写。
+docs/superpowers/plans/2026-10-10-intent13-b2-master-integration.md text eol=lf
+
+# 验收流程 v2 的规格与执行契约由 selftest 按原始字节冻结，所有 worktree 固定使用 LF。
+docs/superpowers/specs/2026-10-17-acceptance-workflow-v2-design.md text eol=lf
+docs/verification/acceptance-workflow.md text eol=lf
+
+# AG04 规格和质量夹具按原始字节冻结；强制 LF，确保 Windows 检出、归档和隔离构建使用同一摘要。
+docs/superpowers/specs/2026-10-15-ag04-goal-recovery-design.md text eol=lf
+tests/fixtures/goal-recovery/*.yaml text eol=lf
+tests/fixtures/goal-recovery/manifest.json text eol=lf
+
+# AG05 统一场景、门槛和 Schema 按原始字节验签，所有工作树固定使用 LF。
+config/acceptance/ag05-scenario.schema.yaml text eol=lf
+config/acceptance/ag05-thresholds.yaml text eol=lf
+tests/fixtures/ag05-end-to-end/*.yaml text eol=lf
+tests/fixtures/ag05-end-to-end/*.txt text eol=lf
+
+# AG06 规划按完整字节核对，固定新文档为 LF，避免 Windows 隔离检出改变摘要。
+docs/superpowers/specs/2026-10-23-ag06-latency-resource-design.md text eol=lf
+docs/superpowers/plans/2026-10-23-ag06-latency-resource-implementation.md text eol=lf
+docs/verification/ag06-latency-resources/2026-10-23-planning-review.md text eol=lf
+
+# AG06机器门槛、动作输入及插桩补丁按原字节冻结，检出必须保持LF。
+config/acceptance/ag06-thresholds.yaml text eol=lf
+config/acceptance/tasks/ag06-latency-resources.yaml text eol=lf
+config/acceptance/task-manifest.schema.yaml text eol=lf
+tests/fixtures/ag06-latency-resources/** text eol=lf
+
+# AG06 r2/r3规范与受信配置同样按原字节绑定，所有Git过滤/隔离检出固定LF。
+# 仅补换行属性，不改既有冻结文件或重算其批准摘要；旧r1/r2原始失败继续保留。
+docs/superpowers/specs/2026-10-*-ag06-*.md text eol=lf
+docs/superpowers/plans/2026-10-*-ag06-*.md text eol=lf
+config/acceptance/ag06-thresholds-r*.yaml text eol=lf
+config/acceptance/verification-policy-ag06-r*.yaml text eol=lf
+config/acceptance/tasks/ag06-latency-resources-r*.yaml text eol=lf
+tests/ag06_performance/*.py text eol=lf
+# 共同正确性补充的两个新配置名不匹配旧r*模式，独立检出仍须保留完整LF摘要。
+config/acceptance/verification-policy-ag06-control-correctness-r1.yaml text eol=lf
+config/acceptance/tasks/ag06-latency-resources-control-correctness-r1.yaml text eol=lf
+
+# AG07冻结材料保持当前完整字节；动态进度与历史AG06不改。
+docs/superpowers/specs/2026-10-27-ag07-operations-design-r1.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+docs/verification/ag07-operations/agent-evaluation-alignment.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/ag07-operations/*.md -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tests/fixtures/ag07-operations/*.yaml text eol=lf
+config/acceptance/*ag07*.yaml text eol=lf
+config/acceptance/tasks/ag07*.yaml text eol=lf
+# r2规格独立冻结，不因Windows检出转换改变其摘要。
+docs/superpowers/specs/2026-10-27-ag07-operations-design-r2.md -text
+
+# Matrix规划采用全文摘要冻结；固定这四份新文档为LF，避免Windows归档改变验收输入。
+docs/superpowers/specs/2026-10-28-matrix-performance-design-r1.md text eol=lf
+docs/superpowers/plans/2026-10-28-matrix-performance-implementation-r1.md text eol=lf
+docs/verification/matrix-performance/acceptance-matrix-r1.md text eol=lf
+docs/verification/matrix-performance/planning-review-r1.md text eol=lf
+# 单真机需求修订记录同样保持LF，保证隔离归档证据可复核。
+docs/verification/matrix-performance/single-device-amendment.md text eol=lf
+
+# 秒杀规格和设计清单固定为LF，保证用户确认后的完整摘要跨平台一致。
+docs/superpowers/specs/2026-10-28-seckill-coupon-design-r1.md text eol=lf
+docs/superpowers/plans/2026-10-28-seckill-coupon-implementation-r1.md text eol=lf
+docs/ui-design/seckill-coupon-r1.md text eol=lf
+docs/ui-design/seckill-coupon-r1-structure.json text eol=lf
+docs/ui-design/seckill-coupon-r2.md text eol=lf
+docs/ui-design/seckill-coupon-r2-structure.json text eol=lf
+docs/superpowers/specs/2026-10-28-seckill-coupon-design-r3.md text eol=lf
+docs/superpowers/plans/2026-10-28-seckill-coupon-implementation-r3.md text eol=lf
+docs/ui-design/seckill-coupon-r3.md text eol=lf
+docs/ui-design/seckill-coupon-r3-scope.json text eol=lf
+docs/verification/seckill-coupon/*.md text eol=lf
+docs/verification/seckill-coupon/*.json text eol=lf
+
+# 活动规格按完整原字节冻结，固定LF避免Windows合入后产生换行摘要漂移。
+docs/superpowers/specs/2026-10-28-activity-rn-design.md text eol=lf

@@ -1,0 +1,13 @@
+{
+  "productFrozenFiles": 496,
+  "productSnapshotChanged": [],
+  "testSha256": "056c128309e0454b9979f7984e2e9fe77ff7371d3c4dd02163846b7bcf9f039e",
+  "builtTestSourceSha256": "056c128309e0454b9979f7984e2e9fe77ff7371d3c4dd02163846b7bcf9f039e",
+  "planSha256": "90f440d48c0414bd437dafdf3f1577f24ae146bb171bc042a8708448af5b4d15",
+  "buildExit": 0,
+  "batches": 3,
+  "scenarios": 15,
+  "frames": 2672,
+  "callbackDrops": 0,
+  "artifactApkUnchangedSinceMeasurement": true
+}

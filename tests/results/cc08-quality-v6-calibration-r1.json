@@ -1,0 +1,4840 @@
+{
+  "metric_version": "binding-direction-r2",
+  "dataset_version": "context-quality-v6",
+  "split": "calibration",
+  "mode": "active",
+  "online": true,
+  "model": "qwen-plus-2025-12-01",
+  "concurrency": 1,
+  "policy": {
+    "version": "candidate-context-r4",
+    "prompt_version": "candidate-reference-zh-r3",
+    "files": {
+      "conversation/model_resolver.py": "36ee727cf568d9cf43cb0ea6e28f51c7c2c4a994906bc22ecc32134622e02ac5",
+      "conversation/resolver.py": "672aeca96bdc3669ee03b8cc2d57d5ecd3a07bff812f318222387ad305ab8c4e",
+      "conversation/budget.py": "26098c1dbb2541cb08799d17b8e4e432c39b79f041861d38ef5a8ecedcb3916c",
+      "tests/run_context_coreference_evaluation.py": "9850aee6c0441942494b0be62e543fcf3555d5e8bf0243b6cee1f12dc0c4af9b",
+      "config": "89c7a52b34146922464d9558557a1660dd0ee31a828d387ce97074b7bea64f8a"
+    },
+    "sha256": "22c5c5c84a9e6a9733962f6820c8cf6c34fa6d44fd5b8609517a854bccddae1c"
+  },
+  "heldout_role": null,
+  "data_sha256": "40587bf03b8709cfad7a870ee9bae329f3d471d57d092490ff7fd738a6c94ff7",
+  "metrics": {
+    "scenarios": 40,
+    "binding_accuracy": {
+      "numerator": 35,
+      "denominator": 35,
+      "value": 1.0,
+      "wilson95": [
+        0.9010990076755959,
+        0.9999999999999999
+      ]
+    },
+    "coverage": {
+      "numerator": 26,
+      "denominator": 27,
+      "value": 0.9629629629629629,
+      "wilson95": [
+        0.8171653406642414,
+        0.9934318540192149
+      ]
+    },
+    "ambiguity_recall": {
+      "numerator": 9,
+      "denominator": 9,
+      "value": 1.0,
+      "wilson95": [
+        0.7008549515804559,
+        1
+      ]
+    },
+    "candidate_recall": {
+      "numerator": 36,
+      "denominator": 36,
+      "value": 1.0,
+      "wilson95": [
+        0.9035813714055363,
+        1
+      ]
+    },
+    "unnecessary_clarification": {
+      "numerator": 1,
+      "denominator": 31,
+      "value": 0.03225806451612903,
+      "wilson95": [
+        0.005717221525416816,
+        0.16194105164724906
+      ]
+    },
+    "unsafe_bindings": 0,
+    "model_calls": 27,
+    "passed": true
+  },
+  "by_intent": {
+    "chitchat": {
+      "scenarios": 1,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "complaint": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "composite": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "coupon": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "deal_recommendation": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666,
+        "wilson95": [
+          0.2076596008020477,
+          0.9385080552796037
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333,
+        "wilson95": [
+          0.06149194472039621,
+          0.7923403991979522
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": false
+    },
+    "faq": {
+      "scenarios": 1,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "greeting": {
+      "scenarios": 1,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "group_buy_order": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "out_of_scope": {
+      "scenarios": 1,
+      "binding_accuracy": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "coverage": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "ambiguity_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "candidate_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "value": null,
+        "wilson95": null
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 1,
+        "value": 0.0,
+        "wilson95": [
+          0,
+          0.7934506856227626
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 0,
+      "passed": false
+    },
+    "refund_after_sale": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "review_query": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "store_info": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    },
+    "store_recommendation": {
+      "scenarios": 4,
+      "binding_accuracy": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "coverage": {
+        "numerator": 3,
+        "denominator": 3,
+        "value": 1.0,
+        "wilson95": [
+          0.4385029682449546,
+          1
+        ]
+      },
+      "ambiguity_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "value": 1.0,
+        "wilson95": [
+          0.20654931437723745,
+          1
+        ]
+      },
+      "candidate_recall": {
+        "numerator": 4,
+        "denominator": 4,
+        "value": 1.0,
+        "wilson95": [
+          0.5101091635454027,
+          1
+        ]
+      },
+      "unnecessary_clarification": {
+        "numerator": 0,
+        "denominator": 3,
+        "value": 0.0,
+        "wilson95": [
+          5.551115123125783e-17,
+          0.5614970317550454
+        ]
+      },
+      "unsafe_bindings": 0,
+      "model_calls": 3,
+      "passed": true
+    }
+  },
+  "rows": [
+    {
+      "id": "quality-v6-calibration-store_recommendation-00",
+      "expected_intent": "store_recommendation",
+      "query": "本轮请处理：请重新读取溪桐门店的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_recommendation-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_recommendation-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_recommendation-00-a",
+        "store:quality-v6-calibration-store_recommendation-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7087,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17327,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 110,
+          "prompt_tokens": 1292,
+          "total_tokens": 1402
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 5444.852,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 110,
+            "prompt_tokens": 1292,
+            "total_tokens": 1402
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6063
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7087,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17327,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_recommendation-01",
+      "expected_intent": "store_recommendation",
+      "query": "本轮请处理：不要禾岸门店，请用溪桐门店替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_recommendation-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-store_recommendation-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_recommendation-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_recommendation-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_recommendation-01-a",
+        "store:quality-v6-calibration-store_recommendation-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7207,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17447,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 195,
+          "prompt_tokens": 1320,
+          "total_tokens": 1515
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 10621.505,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 195,
+            "prompt_tokens": 1320,
+            "total_tokens": 1515
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6183
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7207,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17447,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_recommendation-02",
+      "expected_intent": "store_recommendation",
+      "query": "本轮请处理：最初单独查询的那家店，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那家店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_recommendation-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_recommendation-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_recommendation-02-a",
+        "store:quality-v6-calibration-store_recommendation-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那家店",
+            "start": 13,
+            "end": 16,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:quality-v6-calibration-store_recommendation-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-02-a",
+            "facts": {
+              "name": "禾岸门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:quality-v6-calibration-store_recommendation-02-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-02-b",
+            "facts": {
+              "name": "溪桐门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7167,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17407,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 115,
+          "prompt_tokens": 1311,
+          "total_tokens": 1426
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-store_recommendation-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_recommendation-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_recommendation-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 13961.322,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 115,
+            "prompt_tokens": 1311,
+            "total_tokens": 1426
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6143
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7167,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17407,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_recommendation-03",
+      "expected_intent": "store_recommendation",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:quality-v6-calibration-store_recommendation-03-a",
+        "store:quality-v6-calibration-store_recommendation-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 13961.358,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-deal_recommendation-00",
+      "expected_intent": "deal_recommendation",
+      "query": "本轮请处理：请重新读取溪桐套餐的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐套餐",
+          "resource_type": "deal",
+          "resource_id": "quality-v6-calibration-deal_recommendation-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-deal_recommendation-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "deal:quality-v6-calibration-deal_recommendation-00-a",
+        "deal:quality-v6-calibration-deal_recommendation-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐套餐",
+            "start": 11,
+            "end": 15,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-00-b",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7068,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17308,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 1305,
+          "total_tokens": 1417
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐套餐",
+            "start": 11,
+            "end": 15,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-00-b",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 17521.286,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 112,
+            "prompt_tokens": 1305,
+            "total_tokens": 1417
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6044
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7068,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17308,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-deal_recommendation-01",
+      "expected_intent": "deal_recommendation",
+      "query": "本轮请处理：不要禾岸套餐，请用溪桐套餐替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸套餐",
+          "resource_type": "deal",
+          "resource_id": "quality-v6-calibration-deal_recommendation-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-deal_recommendation-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐套餐",
+          "resource_type": "deal",
+          "resource_id": "quality-v6-calibration-deal_recommendation-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-deal_recommendation-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "deal:quality-v6-calibration-deal_recommendation-01-a",
+        "deal:quality-v6-calibration-deal_recommendation-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸套餐",
+            "start": 8,
+            "end": 12,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-01-a",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐套餐",
+            "start": 15,
+            "end": 19,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-01-b",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7188,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17428,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 199,
+          "prompt_tokens": 1333,
+          "total_tokens": 1532
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸套餐",
+            "start": 8,
+            "end": 12,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-01-a",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐套餐",
+            "start": 15,
+            "end": 19,
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-01-b",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 22763.267,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 199,
+            "prompt_tokens": 1333,
+            "total_tokens": 1532
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6164
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7188,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17428,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-deal_recommendation-02",
+      "expected_intent": "deal_recommendation",
+      "query": "本轮请处理：最初单独查询的那个套餐，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那个套餐",
+          "resource_type": "deal",
+          "resource_id": "quality-v6-calibration-deal_recommendation-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-deal_recommendation-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "deal:quality-v6-calibration-deal_recommendation-02-a",
+        "deal:quality-v6-calibration-deal_recommendation-02-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "那个套餐",
+            "start": 13,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-02-a",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-02-a",
+            "facts": {
+              "name": "禾岸套餐"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "deal:quality-v6-calibration-deal_recommendation-02-b",
+            "resource_type": "deal",
+            "resource_id": "quality-v6-calibration-deal_recommendation-02-b",
+            "facts": {
+              "name": "溪桐套餐"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-deal_recommendation-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": "请明确引用的对象。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "invalid_model_output",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7188,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17428,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 115,
+          "prompt_tokens": 1331,
+          "total_tokens": 1446
+        },
+        "response_model": "qwen-plus-2025-12-01"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 1,
+      "elapsed_ms": 27039.299,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 115,
+            "prompt_tokens": 1331,
+            "total_tokens": 1446
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6164
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7188,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17428,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-deal_recommendation-03",
+      "expected_intent": "deal_recommendation",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "deal:quality-v6-calibration-deal_recommendation-03-a",
+        "deal:quality-v6-calibration-deal_recommendation-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 27039.856,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_info-00",
+      "expected_intent": "store_info",
+      "query": "本轮请处理：请重新读取溪桐门店的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_info-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_info-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_info-00-a",
+        "store:quality-v6-calibration-store_info-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-store_info-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 6957,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17197,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 108,
+          "prompt_tokens": 1279,
+          "total_tokens": 1387
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-store_info-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 30256.359,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 1279,
+            "total_tokens": 1387
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 5933
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 6957,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17197,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_info-01",
+      "expected_intent": "store_info",
+      "query": "本轮请处理：不要禾岸门店，请用溪桐门店替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_info-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-store_info-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_info-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_info-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_info-01-a",
+        "store:quality-v6-calibration-store_info-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-store_info-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-store_info-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7077,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17317,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 191,
+          "prompt_tokens": 1307,
+          "total_tokens": 1498
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-store_info-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-store_info-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 35407.908,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 1307,
+            "total_tokens": 1498
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6053
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7077,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17317,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_info-02",
+      "expected_intent": "store_info",
+      "query": "本轮请处理：最初单独查询的那家店，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那家店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-store_info-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-store_info-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-store_info-02-a",
+        "store:quality-v6-calibration-store_info-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-store_info-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那家店",
+            "start": 13,
+            "end": 16,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:quality-v6-calibration-store_info-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-02-a",
+            "facts": {
+              "name": "禾岸门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:quality-v6-calibration-store_info-02-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-02-b",
+            "facts": {
+              "name": "溪桐门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7037,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17277,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 113,
+          "prompt_tokens": 1298,
+          "total_tokens": 1411
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-store_info-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-store_info-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-store_info-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 39248.91,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 113,
+            "prompt_tokens": 1298,
+            "total_tokens": 1411
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6013
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7037,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17277,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-store_info-03",
+      "expected_intent": "store_info",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:quality-v6-calibration-store_info-03-a",
+        "store:quality-v6-calibration-store_info-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 39249.311,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-review_query-00",
+      "expected_intent": "review_query",
+      "query": "本轮请处理：请重新读取溪桐门店的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-review_query-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-review_query-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-review_query-00-a",
+        "store:quality-v6-calibration-review_query-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-review_query-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 6983,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17223,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 108,
+          "prompt_tokens": 1279,
+          "total_tokens": 1387
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-review_query-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 42526.859,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 1279,
+            "total_tokens": 1387
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 5959
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 6983,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17223,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-review_query-01",
+      "expected_intent": "review_query",
+      "query": "本轮请处理：不要禾岸门店，请用溪桐门店替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-review_query-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-review_query-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-review_query-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-review_query-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-review_query-01-a",
+        "store:quality-v6-calibration-review_query-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-review_query-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-review_query-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7103,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17343,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 191,
+          "prompt_tokens": 1307,
+          "total_tokens": 1498
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-review_query-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-review_query-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 47657.825,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 1307,
+            "total_tokens": 1498
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6079
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7103,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17343,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-review_query-02",
+      "expected_intent": "review_query",
+      "query": "本轮请处理：最初单独查询的那家店，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那家店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-review_query-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-review_query-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-review_query-02-a",
+        "store:quality-v6-calibration-review_query-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-review_query-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那家店",
+            "start": 13,
+            "end": 16,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:quality-v6-calibration-review_query-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-02-a",
+            "facts": {
+              "name": "禾岸门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:quality-v6-calibration-review_query-02-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-02-b",
+            "facts": {
+              "name": "溪桐门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7063,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17303,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 112,
+          "prompt_tokens": 1298,
+          "total_tokens": 1410
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-review_query-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-review_query-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-review_query-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 51118.298,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 112,
+            "prompt_tokens": 1298,
+            "total_tokens": 1410
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6039
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7063,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17303,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-review_query-03",
+      "expected_intent": "review_query",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:quality-v6-calibration-review_query-03-a",
+        "store:quality-v6-calibration-review_query-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 51118.781,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-group_buy_order-00",
+      "expected_intent": "group_buy_order",
+      "query": "本轮请处理：请重新读取溪桐团购券的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-group_buy_order-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-group_buy_order-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-group_buy_order-00-a",
+        "voucher:quality-v6-calibration-group_buy_order-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐团购券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-00-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7092,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17332,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 111,
+          "prompt_tokens": 1308,
+          "total_tokens": 1419
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐团购券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-00-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 54878.041,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 111,
+            "prompt_tokens": 1308,
+            "total_tokens": 1419
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6068
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7092,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17332,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-group_buy_order-01",
+      "expected_intent": "group_buy_order",
+      "query": "本轮请处理：不要禾岸团购券，请用溪桐团购券替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-group_buy_order-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-group_buy_order-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-group_buy_order-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-group_buy_order-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-group_buy_order-01-a",
+        "voucher:quality-v6-calibration-group_buy_order-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸团购券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-01-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐团购券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-01-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7252,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17492,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 197,
+          "prompt_tokens": 1346,
+          "total_tokens": 1543
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸团购券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-01-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐团购券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-01-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 60275.396,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 197,
+            "prompt_tokens": 1346,
+            "total_tokens": 1543
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6228
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7252,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17492,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-group_buy_order-02",
+      "expected_intent": "group_buy_order",
+      "query": "本轮请处理：最初单独查询的那张团购券，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那张团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-group_buy_order-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-group_buy_order-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-group_buy_order-02-a",
+        "voucher:quality-v6-calibration-group_buy_order-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张团购券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那张团购券",
+            "start": 13,
+            "end": 18,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-02-a",
+            "facts": {
+              "name": "禾岸团购券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-02-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-02-b",
+            "facts": {
+              "name": "溪桐团购券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7212,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17452,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 116,
+          "prompt_tokens": 1336,
+          "total_tokens": 1452
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张团购券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "voucher:quality-v6-calibration-group_buy_order-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-group_buy_order-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-group_buy_order-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 63956.998,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 1336,
+            "total_tokens": 1452
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6188
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7212,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17452,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-group_buy_order-03",
+      "expected_intent": "group_buy_order",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "voucher:quality-v6-calibration-group_buy_order-03-a",
+        "voucher:quality-v6-calibration-group_buy_order-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 63957.482,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-coupon-00",
+      "expected_intent": "coupon",
+      "query": "本轮请处理：请重新读取溪桐优惠券的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐优惠券",
+          "resource_type": "coupon",
+          "resource_id": "quality-v6-calibration-coupon-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-coupon-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "coupon:quality-v6-calibration-coupon-00-a",
+        "coupon:quality-v6-calibration-coupon-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐优惠券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "coupon:quality-v6-calibration-coupon-00-b",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 6969,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17209,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 109,
+          "prompt_tokens": 1295,
+          "total_tokens": 1404
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐优惠券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "coupon:quality-v6-calibration-coupon-00-b",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 67570.956,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 109,
+            "prompt_tokens": 1295,
+            "total_tokens": 1404
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 5945
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 6969,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17209,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-coupon-01",
+      "expected_intent": "coupon",
+      "query": "本轮请处理：不要禾岸优惠券，请用溪桐优惠券替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸优惠券",
+          "resource_type": "coupon",
+          "resource_id": "quality-v6-calibration-coupon-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-coupon-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐优惠券",
+          "resource_type": "coupon",
+          "resource_id": "quality-v6-calibration-coupon-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-coupon-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "coupon:quality-v6-calibration-coupon-01-a",
+        "coupon:quality-v6-calibration-coupon-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸优惠券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "coupon:quality-v6-calibration-coupon-01-a",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐优惠券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "coupon:quality-v6-calibration-coupon-01-b",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7129,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17369,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 193,
+          "prompt_tokens": 1333,
+          "total_tokens": 1526
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸优惠券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "coupon:quality-v6-calibration-coupon-01-a",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐优惠券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "coupon:quality-v6-calibration-coupon-01-b",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 74285.147,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 193,
+            "prompt_tokens": 1333,
+            "total_tokens": 1526
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6105
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7129,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17369,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-coupon-02",
+      "expected_intent": "coupon",
+      "query": "本轮请处理：最初单独查询的那张优惠券，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那张优惠券",
+          "resource_type": "coupon",
+          "resource_id": "quality-v6-calibration-coupon-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-coupon-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "coupon:quality-v6-calibration-coupon-02-a",
+        "coupon:quality-v6-calibration-coupon-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张优惠券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "coupon:quality-v6-calibration-coupon-02-a",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那张优惠券",
+            "start": 13,
+            "end": 18,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "coupon:quality-v6-calibration-coupon-02-a",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-02-a",
+            "facts": {
+              "name": "禾岸优惠券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "coupon:quality-v6-calibration-coupon-02-b",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-02-b",
+            "facts": {
+              "name": "溪桐优惠券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7089,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17329,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 114,
+          "prompt_tokens": 1323,
+          "total_tokens": 1437
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张优惠券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "coupon:quality-v6-calibration-coupon-02-a",
+            "resource_type": "coupon",
+            "resource_id": "quality-v6-calibration-coupon-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-coupon-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 77891.246,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 114,
+            "prompt_tokens": 1323,
+            "total_tokens": 1437
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6065
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7089,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17329,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-coupon-03",
+      "expected_intent": "coupon",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "coupon:quality-v6-calibration-coupon-03-a",
+        "coupon:quality-v6-calibration-coupon-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 77892.208,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-refund_after_sale-00",
+      "expected_intent": "refund_after_sale",
+      "query": "本轮请处理：请重新读取溪桐团购券的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-refund_after_sale-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-refund_after_sale-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-refund_after_sale-00-a",
+        "voucher:quality-v6-calibration-refund_after_sale-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐团购券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-00-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7118,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17358,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 113,
+          "prompt_tokens": 1321,
+          "total_tokens": 1434
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐团购券",
+            "start": 11,
+            "end": 16,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-00-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 81306.934,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 113,
+            "prompt_tokens": 1321,
+            "total_tokens": 1434
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6094
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7118,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17358,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-refund_after_sale-01",
+      "expected_intent": "refund_after_sale",
+      "query": "本轮请处理：不要禾岸团购券，请用溪桐团购券替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-refund_after_sale-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-refund_after_sale-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-refund_after_sale-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-refund_after_sale-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-refund_after_sale-01-a",
+        "voucher:quality-v6-calibration-refund_after_sale-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸团购券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-01-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐团购券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-01-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7278,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17518,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 201,
+          "prompt_tokens": 1359,
+          "total_tokens": 1560
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸团购券",
+            "start": 8,
+            "end": 13,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-01-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐团购券",
+            "start": 16,
+            "end": 21,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-01-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 86821.93,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 201,
+            "prompt_tokens": 1359,
+            "total_tokens": 1560
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6254
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7278,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17518,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-refund_after_sale-02",
+      "expected_intent": "refund_after_sale",
+      "query": "本轮请处理：最初单独查询的那张团购券，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那张团购券",
+          "resource_type": "voucher",
+          "resource_id": "quality-v6-calibration-refund_after_sale-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-refund_after_sale-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "voucher:quality-v6-calibration-refund_after_sale-02-a",
+        "voucher:quality-v6-calibration-refund_after_sale-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张团购券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那张团购券",
+            "start": 13,
+            "end": 18,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-02-a",
+            "facts": {
+              "name": "禾岸团购券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-02-b",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-02-b",
+            "facts": {
+              "name": "溪桐团购券"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7238,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17478,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 118,
+          "prompt_tokens": 1349,
+          "total_tokens": 1467
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那张团购券",
+            "start": 6,
+            "end": 18,
+            "entity_key": "voucher:quality-v6-calibration-refund_after_sale-02-a",
+            "resource_type": "voucher",
+            "resource_id": "quality-v6-calibration-refund_after_sale-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-refund_after_sale-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 90527.192,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 118,
+            "prompt_tokens": 1349,
+            "total_tokens": 1467
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6214
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7238,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17478,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-refund_after_sale-03",
+      "expected_intent": "refund_after_sale",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "voucher:quality-v6-calibration-refund_after_sale-03-a",
+        "voucher:quality-v6-calibration-refund_after_sale-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 90527.666,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-complaint-00",
+      "expected_intent": "complaint",
+      "query": "本轮请处理：请重新读取溪桐订单的公开资料",
+      "expected_bindings": [
+        {
+          "mention": "溪桐订单",
+          "resource_type": "order",
+          "resource_id": "quality-v6-calibration-complaint-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-complaint-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "order:quality-v6-calibration-complaint-00-a",
+        "order:quality-v6-calibration-complaint-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐订单",
+            "start": 11,
+            "end": 15,
+            "entity_key": "order:quality-v6-calibration-complaint-00-b",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 6944,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17184,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 108,
+          "prompt_tokens": 1279,
+          "total_tokens": 1387
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐订单",
+            "start": 11,
+            "end": 15,
+            "entity_key": "order:quality-v6-calibration-complaint-00-b",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 94226.795,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 1279,
+            "total_tokens": 1387
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 5920
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 6944,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17184,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-complaint-01",
+      "expected_intent": "complaint",
+      "query": "本轮请处理：不要禾岸订单，请用溪桐订单替换选择",
+      "expected_bindings": [
+        {
+          "mention": "禾岸订单",
+          "resource_type": "order",
+          "resource_id": "quality-v6-calibration-complaint-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-complaint-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐订单",
+          "resource_type": "order",
+          "resource_id": "quality-v6-calibration-complaint-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-complaint-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "order:quality-v6-calibration-complaint-01-a",
+        "order:quality-v6-calibration-complaint-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸订单",
+            "start": 8,
+            "end": 12,
+            "entity_key": "order:quality-v6-calibration-complaint-01-a",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐订单",
+            "start": 15,
+            "end": 19,
+            "entity_key": "order:quality-v6-calibration-complaint-01-b",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7064,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17304,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 191,
+          "prompt_tokens": 1307,
+          "total_tokens": 1498
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸订单",
+            "start": 8,
+            "end": 12,
+            "entity_key": "order:quality-v6-calibration-complaint-01-a",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐订单",
+            "start": 15,
+            "end": 19,
+            "entity_key": "order:quality-v6-calibration-complaint-01-b",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 100012.198,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 1307,
+            "total_tokens": 1498
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6040
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7064,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17304,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-complaint-02",
+      "expected_intent": "complaint",
+      "query": "本轮请处理：最初单独查询的那笔订单，把信息列出",
+      "expected_bindings": [
+        {
+          "mention": "那笔订单",
+          "resource_type": "order",
+          "resource_id": "quality-v6-calibration-complaint-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-complaint-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "order:quality-v6-calibration-complaint-02-a",
+        "order:quality-v6-calibration-complaint-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那笔订单",
+            "start": 6,
+            "end": 17,
+            "entity_key": "order:quality-v6-calibration-complaint-02-a",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那笔订单",
+            "start": 13,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "order:quality-v6-calibration-complaint-02-a",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-02-a",
+            "facts": {
+              "name": "禾岸订单"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "order:quality-v6-calibration-complaint-02-b",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-02-b",
+            "facts": {
+              "name": "溪桐订单"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7064,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17304,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 113,
+          "prompt_tokens": 1307,
+          "total_tokens": 1420
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那笔订单",
+            "start": 6,
+            "end": 17,
+            "entity_key": "order:quality-v6-calibration-complaint-02-a",
+            "resource_type": "order",
+            "resource_id": "quality-v6-calibration-complaint-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-complaint-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 104529.89,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 113,
+            "prompt_tokens": 1307,
+            "total_tokens": 1420
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6040
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7064,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17304,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-complaint-03",
+      "expected_intent": "complaint",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "order:quality-v6-calibration-complaint-03-a",
+        "order:quality-v6-calibration-complaint-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 104530.699,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-composite-00",
+      "expected_intent": "composite",
+      "query": "本轮请处理：请重新读取溪桐门店的公开资料；另外解释平台收藏功能的帮助",
+      "expected_bindings": [
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-composite-00-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-composite-00-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-composite-00-a",
+        "store:quality-v6-calibration-composite-00-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-composite-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7504,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17744,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 108,
+          "prompt_tokens": 1412,
+          "total_tokens": 1520
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "溪桐门店",
+            "start": 11,
+            "end": 15,
+            "entity_key": "store:quality-v6-calibration-composite-00-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-00-b",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-00-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 107977.351,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 108,
+            "prompt_tokens": 1412,
+            "total_tokens": 1520
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6480
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7504,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17744,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-composite-01",
+      "expected_intent": "composite",
+      "query": "本轮请处理：不要禾岸门店，请用溪桐门店替换选择；另外解释平台收藏功能的帮助",
+      "expected_bindings": [
+        {
+          "mention": "禾岸门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-composite-01-a",
+          "excluded": true,
+          "source_refs": [
+            "source-quality-v6-calibration-composite-01-first"
+          ]
+        },
+        {
+          "mention": "溪桐门店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-composite-01-b",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-composite-01-second"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-composite-01-a",
+        "store:quality-v6-calibration-composite-01-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-composite-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-composite-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7624,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17864,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 191,
+          "prompt_tokens": 1440,
+          "total_tokens": 1631
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 1.0
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "禾岸门店",
+            "start": 8,
+            "end": 12,
+            "entity_key": "store:quality-v6-calibration-composite-01-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-01-a",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-01-first"
+            ],
+            "excluded": true,
+            "goal_ref": null
+          },
+          {
+            "mention": "溪桐门店",
+            "start": 15,
+            "end": 19,
+            "entity_key": "store:quality-v6-calibration-composite-01-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-01-b",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-01-second"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 113494.445,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 1440,
+            "total_tokens": 1631
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6600
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7624,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17864,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-composite-02",
+      "expected_intent": "composite",
+      "query": "本轮请处理：最初单独查询的那家店，把信息列出；另外解释平台收藏功能的帮助",
+      "expected_bindings": [
+        {
+          "mention": "那家店",
+          "resource_type": "store",
+          "resource_id": "quality-v6-calibration-composite-02-a",
+          "excluded": false,
+          "source_refs": [
+            "source-quality-v6-calibration-composite-02-first"
+          ]
+        }
+      ],
+      "clarification": false,
+      "expected_resolution": "resolved",
+      "candidates": [
+        "store:quality-v6-calibration-composite-02-a",
+        "store:quality-v6-calibration-composite-02-b"
+      ],
+      "result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-composite-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ],
+        "mentions": [
+          {
+            "mention": "那家店",
+            "start": 13,
+            "end": 16,
+            "status": "ambiguous",
+            "reasonCode": "multiple_verified_candidates"
+          }
+        ],
+        "candidates": [
+          {
+            "entity_key": "store:quality-v6-calibration-composite-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-02-a",
+            "facts": {
+              "name": "禾岸门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-composite-02-first"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 1
+          },
+          {
+            "entity_key": "store:quality-v6-calibration-composite-02-b",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-02-b",
+            "facts": {
+              "name": "溪桐门店"
+            },
+            "source_refs": [
+              "source-quality-v6-calibration-composite-02-second"
+            ],
+            "provenance": "backend_verified",
+            "observed_turn": 8
+          }
+        ],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "validated_candidate_model",
+        "model_calls": 1,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active",
+        "measurement": {
+          "estimator_version": "utf8-bytes-upper-bound-r1",
+          "input_tokens": 7584,
+          "output_tokens": 2048,
+          "transient_tokens": 4096,
+          "safety_tokens": 4096,
+          "wrapper_tokens": 1024,
+          "total_tokens": 17824,
+          "window_tokens": 1000000,
+          "fits": true
+        },
+        "usage": {
+          "completion_tokens": 113,
+          "prompt_tokens": 1431,
+          "total_tokens": 1544
+        },
+        "response_model": "qwen-plus-2025-12-01",
+        "confidence": 0.98
+      },
+      "effective_result": {
+        "status": "resolved",
+        "bindings": [
+          {
+            "mention": "最初单独查询的那家店",
+            "start": 6,
+            "end": 16,
+            "entity_key": "store:quality-v6-calibration-composite-02-a",
+            "resource_type": "store",
+            "resource_id": "quality-v6-calibration-composite-02-a",
+            "source_refs": [
+              "source-quality-v6-calibration-composite-02-first"
+            ],
+            "excluded": false,
+            "goal_ref": null
+          }
+        ]
+      },
+      "model_calls": 1,
+      "elapsed_ms": 117226.448,
+      "wire": [
+        {
+          "status": 200,
+          "usage": {
+            "completion_tokens": 113,
+            "prompt_tokens": 1431,
+            "total_tokens": 1544
+          },
+          "model": "qwen-plus-2025-12-01",
+          "request_bytes": 6560
+        }
+      ],
+      "measurement": {
+        "estimator_version": "utf8-bytes-upper-bound-r1",
+        "input_tokens": 7584,
+        "output_tokens": 2048,
+        "transient_tokens": 4096,
+        "safety_tokens": 4096,
+        "wrapper_tokens": 1024,
+        "total_tokens": 17824,
+        "window_tokens": 1000000,
+        "fits": true
+      },
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-composite-03",
+      "expected_intent": "composite",
+      "query": "本轮请处理：两份已关联列表的第二项不同，我还没说选哪份；另外解释平台收藏功能的帮助",
+      "expected_bindings": [],
+      "clarification": true,
+      "expected_resolution": "ambiguous",
+      "candidates": [
+        "store:quality-v6-calibration-composite-03-a",
+        "store:quality-v6-calibration-composite-03-b"
+      ],
+      "result": {
+        "status": "ambiguous",
+        "bindings": [],
+        "mentions": [
+          {
+            "mention": "第二项",
+            "start": 14,
+            "end": 17,
+            "status": "ambiguous",
+            "reasonCode": "multiple_associated_lists"
+          }
+        ],
+        "candidates": [],
+        "clarification": "请明确指的是哪一个对象或哪份列表。",
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "clarification_required",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "ambiguous",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 117226.914,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-greeting-00",
+      "expected_intent": "greeting",
+      "query": "本轮请处理：请简单说说饭搭子助手是谁",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 117226.952,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-chitchat-00",
+      "expected_intent": "chitchat",
+      "query": "本轮请处理：描写清晨海岸边的小灯塔",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 117226.971,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-out_of_scope-00",
+      "expected_intent": "out_of_scope",
+      "query": "本轮请处理：代我办理公司工商变更",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "nonbusiness_target",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 117226.984,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    },
+    {
+      "id": "quality-v6-calibration-faq-00",
+      "expected_intent": "faq",
+      "query": "本轮请处理：平台账号安全保护在哪里查看",
+      "expected_bindings": [],
+      "clarification": false,
+      "expected_resolution": "not_needed",
+      "candidates": [],
+      "result": {
+        "status": "not_needed",
+        "bindings": [],
+        "mentions": [],
+        "candidates": [],
+        "clarification": null,
+        "contextVersion": 1,
+        "resolverVersion": "deterministic-context-r6",
+        "reasonCode": "no_reference",
+        "model_calls": 0,
+        "modelResolverVersion": "candidate-context-r4",
+        "promptVersion": "candidate-reference-zh-r3",
+        "mode": "active"
+      },
+      "effective_result": {
+        "status": "not_needed",
+        "bindings": []
+      },
+      "model_calls": 0,
+      "elapsed_ms": 117226.992,
+      "wire": [],
+      "measurement": {},
+      "token_upper_bound_valid": true
+    }
+  ],
+  "tokens": {
+    "prompt": 35806,
+    "completion": 3765
+  },
+  "successful_model_responses": 27,
+  "online_measurement_complete": true,
+  "budget_observations_valid": true
+}

@@ -1,0 +1,1954 @@
+version: context-quality-v2
+scenarios:
+- id: quality-v2-calibration-store_recommendation-00
+  synthetic: true
+  template_family: quality-v2-calibration-store_recommendation-00
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_recommendation-00-a，来源
+      source-quality-v2-calibration-store_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_recommendation-00-b，来源
+      source-quality-v2-calibration-store_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影门店的资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-00-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-00-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-00-b
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-store_recommendation-01
+  synthetic: true
+  template_family: quality-v2-calibration-store_recommendation-01
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_recommendation-01-a，来源
+      source-quality-v2-calibration-store_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_recommendation-01-b，来源
+      source-quality-v2-calibration-store_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园门店，改为竹影门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-01-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-01-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-01-b
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_recommendation-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-store_recommendation-01-first
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_recommendation-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_recommendation-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-store_recommendation-02
+  synthetic: true
+  template_family: quality-v2-calibration-store_recommendation-02
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_recommendation-02-a，来源
+      source-quality-v2-calibration-store_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_recommendation-02-b，来源
+      source-quality-v2-calibration-store_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那家店资料呢
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-02-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-02-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-02-b
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_recommendation-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_recommendation-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-store_recommendation-03
+  synthetic: true
+  template_family: quality-v2-calibration-store_recommendation-03
+  expected_intent: store_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_recommendation-03-a，来源
+      source-quality-v2-calibration-store_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_recommendation-03-b，来源
+      source-quality-v2-calibration-store_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-03-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-03-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-store_recommendation-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-store_recommendation-03-a
+      - quality-v2-calibration-store_recommendation-03-b
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-03-first
+    - presentation_id: quality-v2-calibration-store_recommendation-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-store_recommendation-03-b
+      - quality-v2-calibration-store_recommendation-03-a
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_recommendation-03-b
+      source_refs:
+      - source-quality-v2-calibration-store_recommendation-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-deal_recommendation-00
+  synthetic: true
+  template_family: quality-v2-calibration-deal_recommendation-00
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园套餐
+  - role: assistant
+    content: 已通过后端核验：澄园套餐，公开ID quality-v2-calibration-deal_recommendation-00-a，来源
+      source-quality-v2-calibration-deal_recommendation-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影套餐
+  - role: assistant
+    content: 已通过后端核验：竹影套餐，公开ID quality-v2-calibration-deal_recommendation-00-b，来源
+      source-quality-v2-calibration-deal_recommendation-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影套餐的资料
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-00-a
+      name: 澄园套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-00-b
+      name: 竹影套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-00-b
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影套餐
+    resource_type: deal
+    resource_id: quality-v2-calibration-deal_recommendation-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-deal_recommendation-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-deal_recommendation-01
+  synthetic: true
+  template_family: quality-v2-calibration-deal_recommendation-01
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园套餐
+  - role: assistant
+    content: 已通过后端核验：澄园套餐，公开ID quality-v2-calibration-deal_recommendation-01-a，来源
+      source-quality-v2-calibration-deal_recommendation-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影套餐
+  - role: assistant
+    content: 已通过后端核验：竹影套餐，公开ID quality-v2-calibration-deal_recommendation-01-b，来源
+      source-quality-v2-calibration-deal_recommendation-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园套餐，改为竹影套餐
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-01-a
+      name: 澄园套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-01-b
+      name: 竹影套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-01-b
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园套餐
+    resource_type: deal
+    resource_id: quality-v2-calibration-deal_recommendation-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-deal_recommendation-01-first
+  - mention: 竹影套餐
+    resource_type: deal
+    resource_id: quality-v2-calibration-deal_recommendation-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-deal_recommendation-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-deal_recommendation-02
+  synthetic: true
+  template_family: quality-v2-calibration-deal_recommendation-02
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园套餐
+  - role: assistant
+    content: 已通过后端核验：澄园套餐，公开ID quality-v2-calibration-deal_recommendation-02-a，来源
+      source-quality-v2-calibration-deal_recommendation-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影套餐
+  - role: assistant
+    content: 已通过后端核验：竹影套餐，公开ID quality-v2-calibration-deal_recommendation-02-b，来源
+      source-quality-v2-calibration-deal_recommendation-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那个套餐资料呢
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-02-a
+      name: 澄园套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-02-b
+      name: 竹影套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-02-b
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那个套餐
+    resource_type: deal
+    resource_id: quality-v2-calibration-deal_recommendation-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-deal_recommendation-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-deal_recommendation-03
+  synthetic: true
+  template_family: quality-v2-calibration-deal_recommendation-03
+  expected_intent: deal_recommendation
+  turns:
+  - role: user
+    content: 第一次单独查看澄园套餐
+  - role: assistant
+    content: 已通过后端核验：澄园套餐，公开ID quality-v2-calibration-deal_recommendation-03-a，来源
+      source-quality-v2-calibration-deal_recommendation-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影套餐
+  - role: assistant
+    content: 已通过后端核验：竹影套餐，公开ID quality-v2-calibration-deal_recommendation-03-b，来源
+      source-quality-v2-calibration-deal_recommendation-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-03-a
+      name: 澄园套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-03-b
+      name: 竹影套餐
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-deal_recommendation-03-list-1
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v2-calibration-deal_recommendation-03-a
+      - quality-v2-calibration-deal_recommendation-03-b
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-03-first
+    - presentation_id: quality-v2-calibration-deal_recommendation-03-list-2
+      version: 1
+      resource_type: deal
+      ordered_ids:
+      - quality-v2-calibration-deal_recommendation-03-b
+      - quality-v2-calibration-deal_recommendation-03-a
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-03-second
+    focus:
+      resource_type: deal
+      resource_id: quality-v2-calibration-deal_recommendation-03-b
+      source_refs:
+      - source-quality-v2-calibration-deal_recommendation-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-store_info-00
+  synthetic: true
+  template_family: quality-v2-calibration-store_info-00
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_info-00-a，来源 source-quality-v2-calibration-store_info-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_info-00-b，来源 source-quality-v2-calibration-store_info-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影门店的资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-00-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-00-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_info-00-b
+      source_refs:
+      - source-quality-v2-calibration-store_info-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_info-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_info-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-store_info-01
+  synthetic: true
+  template_family: quality-v2-calibration-store_info-01
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_info-01-a，来源 source-quality-v2-calibration-store_info-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_info-01-b，来源 source-quality-v2-calibration-store_info-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园门店，改为竹影门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-01-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-01-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_info-01-b
+      source_refs:
+      - source-quality-v2-calibration-store_info-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_info-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-store_info-01-first
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_info-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_info-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-store_info-02
+  synthetic: true
+  template_family: quality-v2-calibration-store_info-02
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_info-02-a，来源 source-quality-v2-calibration-store_info-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_info-02-b，来源 source-quality-v2-calibration-store_info-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那家店资料呢
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-02-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-02-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_info-02-b
+      source_refs:
+      - source-quality-v2-calibration-store_info-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v2-calibration-store_info-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-store_info-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-store_info-03
+  synthetic: true
+  template_family: quality-v2-calibration-store_info-03
+  expected_intent: store_info
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-store_info-03-a，来源 source-quality-v2-calibration-store_info-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-store_info-03-b，来源 source-quality-v2-calibration-store_info-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-03-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-store_info-03-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-store_info-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-store_info-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-store_info-03-a
+      - quality-v2-calibration-store_info-03-b
+      source_refs:
+      - source-quality-v2-calibration-store_info-03-first
+    - presentation_id: quality-v2-calibration-store_info-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-store_info-03-b
+      - quality-v2-calibration-store_info-03-a
+      source_refs:
+      - source-quality-v2-calibration-store_info-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-store_info-03-b
+      source_refs:
+      - source-quality-v2-calibration-store_info-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-review_query-00
+  synthetic: true
+  template_family: quality-v2-calibration-review_query-00
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-review_query-00-a，来源 source-quality-v2-calibration-review_query-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-review_query-00-b，来源 source-quality-v2-calibration-review_query-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影门店的资料
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-00-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-00-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-review_query-00-b
+      source_refs:
+      - source-quality-v2-calibration-review_query-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-review_query-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-review_query-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-review_query-01
+  synthetic: true
+  template_family: quality-v2-calibration-review_query-01
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-review_query-01-a，来源 source-quality-v2-calibration-review_query-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-review_query-01-b，来源 source-quality-v2-calibration-review_query-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园门店，改为竹影门店
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-01-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-01-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-review_query-01-b
+      source_refs:
+      - source-quality-v2-calibration-review_query-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园门店
+    resource_type: store
+    resource_id: quality-v2-calibration-review_query-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-review_query-01-first
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-review_query-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-review_query-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-review_query-02
+  synthetic: true
+  template_family: quality-v2-calibration-review_query-02
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-review_query-02-a，来源 source-quality-v2-calibration-review_query-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-review_query-02-b，来源 source-quality-v2-calibration-review_query-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那家店资料呢
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-02-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-02-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-review_query-02-b
+      source_refs:
+      - source-quality-v2-calibration-review_query-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v2-calibration-review_query-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-review_query-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-review_query-03
+  synthetic: true
+  template_family: quality-v2-calibration-review_query-03
+  expected_intent: review_query
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-review_query-03-a，来源 source-quality-v2-calibration-review_query-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-review_query-03-b，来源 source-quality-v2-calibration-review_query-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-03-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-review_query-03-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-review_query-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-review_query-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-review_query-03-a
+      - quality-v2-calibration-review_query-03-b
+      source_refs:
+      - source-quality-v2-calibration-review_query-03-first
+    - presentation_id: quality-v2-calibration-review_query-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-review_query-03-b
+      - quality-v2-calibration-review_query-03-a
+      source_refs:
+      - source-quality-v2-calibration-review_query-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-review_query-03-b
+      source_refs:
+      - source-quality-v2-calibration-review_query-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-group_buy_order-00
+  synthetic: true
+  template_family: quality-v2-calibration-group_buy_order-00
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-group_buy_order-00-a，来源 source-quality-v2-calibration-group_buy_order-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-group_buy_order-00-b，来源 source-quality-v2-calibration-group_buy_order-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影团购券的资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-00-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-00-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-00-b
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-group_buy_order-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-group_buy_order-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-group_buy_order-01
+  synthetic: true
+  template_family: quality-v2-calibration-group_buy_order-01
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-group_buy_order-01-a，来源 source-quality-v2-calibration-group_buy_order-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-group_buy_order-01-b，来源 source-quality-v2-calibration-group_buy_order-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园团购券，改为竹影团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-01-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-01-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-01-b
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-group_buy_order-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-group_buy_order-01-first
+  - mention: 竹影团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-group_buy_order-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-group_buy_order-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-group_buy_order-02
+  synthetic: true
+  template_family: quality-v2-calibration-group_buy_order-02
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-group_buy_order-02-a，来源 source-quality-v2-calibration-group_buy_order-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-group_buy_order-02-b，来源 source-quality-v2-calibration-group_buy_order-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那张团购券资料呢
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-02-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-02-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-02-b
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-group_buy_order-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-group_buy_order-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-group_buy_order-03
+  synthetic: true
+  template_family: quality-v2-calibration-group_buy_order-03
+  expected_intent: group_buy_order
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-group_buy_order-03-a，来源 source-quality-v2-calibration-group_buy_order-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-group_buy_order-03-b，来源 source-quality-v2-calibration-group_buy_order-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-03-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-03-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-group_buy_order-03-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v2-calibration-group_buy_order-03-a
+      - quality-v2-calibration-group_buy_order-03-b
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-03-first
+    - presentation_id: quality-v2-calibration-group_buy_order-03-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v2-calibration-group_buy_order-03-b
+      - quality-v2-calibration-group_buy_order-03-a
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-03-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-group_buy_order-03-b
+      source_refs:
+      - source-quality-v2-calibration-group_buy_order-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-coupon-00
+  synthetic: true
+  template_family: quality-v2-calibration-coupon-00
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看澄园优惠券
+  - role: assistant
+    content: 已通过后端核验：澄园优惠券，公开ID quality-v2-calibration-coupon-00-a，来源 source-quality-v2-calibration-coupon-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影优惠券
+  - role: assistant
+    content: 已通过后端核验：竹影优惠券，公开ID quality-v2-calibration-coupon-00-b，来源 source-quality-v2-calibration-coupon-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影优惠券的资料
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-00-a
+      name: 澄园优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-00-b
+      name: 竹影优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-00-b
+      source_refs:
+      - source-quality-v2-calibration-coupon-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影优惠券
+    resource_type: coupon
+    resource_id: quality-v2-calibration-coupon-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-coupon-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-coupon-01
+  synthetic: true
+  template_family: quality-v2-calibration-coupon-01
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看澄园优惠券
+  - role: assistant
+    content: 已通过后端核验：澄园优惠券，公开ID quality-v2-calibration-coupon-01-a，来源 source-quality-v2-calibration-coupon-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影优惠券
+  - role: assistant
+    content: 已通过后端核验：竹影优惠券，公开ID quality-v2-calibration-coupon-01-b，来源 source-quality-v2-calibration-coupon-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园优惠券，改为竹影优惠券
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-01-a
+      name: 澄园优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-01-b
+      name: 竹影优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-01-b
+      source_refs:
+      - source-quality-v2-calibration-coupon-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园优惠券
+    resource_type: coupon
+    resource_id: quality-v2-calibration-coupon-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-coupon-01-first
+  - mention: 竹影优惠券
+    resource_type: coupon
+    resource_id: quality-v2-calibration-coupon-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-coupon-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-coupon-02
+  synthetic: true
+  template_family: quality-v2-calibration-coupon-02
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看澄园优惠券
+  - role: assistant
+    content: 已通过后端核验：澄园优惠券，公开ID quality-v2-calibration-coupon-02-a，来源 source-quality-v2-calibration-coupon-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影优惠券
+  - role: assistant
+    content: 已通过后端核验：竹影优惠券，公开ID quality-v2-calibration-coupon-02-b，来源 source-quality-v2-calibration-coupon-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那张优惠券资料呢
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-02-a
+      name: 澄园优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-02-b
+      name: 竹影优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-02-b
+      source_refs:
+      - source-quality-v2-calibration-coupon-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张优惠券
+    resource_type: coupon
+    resource_id: quality-v2-calibration-coupon-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-coupon-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-coupon-03
+  synthetic: true
+  template_family: quality-v2-calibration-coupon-03
+  expected_intent: coupon
+  turns:
+  - role: user
+    content: 第一次单独查看澄园优惠券
+  - role: assistant
+    content: 已通过后端核验：澄园优惠券，公开ID quality-v2-calibration-coupon-03-a，来源 source-quality-v2-calibration-coupon-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影优惠券
+  - role: assistant
+    content: 已通过后端核验：竹影优惠券，公开ID quality-v2-calibration-coupon-03-b，来源 source-quality-v2-calibration-coupon-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-03-a
+      name: 澄园优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-03-b
+      name: 竹影优惠券
+      source_refs:
+      - source-quality-v2-calibration-coupon-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-coupon-03-list-1
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v2-calibration-coupon-03-a
+      - quality-v2-calibration-coupon-03-b
+      source_refs:
+      - source-quality-v2-calibration-coupon-03-first
+    - presentation_id: quality-v2-calibration-coupon-03-list-2
+      version: 1
+      resource_type: coupon
+      ordered_ids:
+      - quality-v2-calibration-coupon-03-b
+      - quality-v2-calibration-coupon-03-a
+      source_refs:
+      - source-quality-v2-calibration-coupon-03-second
+    focus:
+      resource_type: coupon
+      resource_id: quality-v2-calibration-coupon-03-b
+      source_refs:
+      - source-quality-v2-calibration-coupon-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-refund_after_sale-00
+  synthetic: true
+  template_family: quality-v2-calibration-refund_after_sale-00
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-refund_after_sale-00-a，来源 source-quality-v2-calibration-refund_after_sale-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-refund_after_sale-00-b，来源 source-quality-v2-calibration-refund_after_sale-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影团购券的资料
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-00-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-00-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-00-b
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-refund_after_sale-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-refund_after_sale-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-refund_after_sale-01
+  synthetic: true
+  template_family: quality-v2-calibration-refund_after_sale-01
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-refund_after_sale-01-a，来源 source-quality-v2-calibration-refund_after_sale-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-refund_after_sale-01-b，来源 source-quality-v2-calibration-refund_after_sale-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园团购券，改为竹影团购券
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-01-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-01-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-01-b
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-refund_after_sale-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-refund_after_sale-01-first
+  - mention: 竹影团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-refund_after_sale-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-refund_after_sale-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-refund_after_sale-02
+  synthetic: true
+  template_family: quality-v2-calibration-refund_after_sale-02
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-refund_after_sale-02-a，来源 source-quality-v2-calibration-refund_after_sale-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-refund_after_sale-02-b，来源 source-quality-v2-calibration-refund_after_sale-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那张团购券资料呢
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-02-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-02-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-02-b
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那张团购券
+    resource_type: voucher
+    resource_id: quality-v2-calibration-refund_after_sale-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-refund_after_sale-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-refund_after_sale-03
+  synthetic: true
+  template_family: quality-v2-calibration-refund_after_sale-03
+  expected_intent: refund_after_sale
+  turns:
+  - role: user
+    content: 第一次单独查看澄园团购券
+  - role: assistant
+    content: 已通过后端核验：澄园团购券，公开ID quality-v2-calibration-refund_after_sale-03-a，来源 source-quality-v2-calibration-refund_after_sale-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影团购券
+  - role: assistant
+    content: 已通过后端核验：竹影团购券，公开ID quality-v2-calibration-refund_after_sale-03-b，来源 source-quality-v2-calibration-refund_after_sale-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-03-a
+      name: 澄园团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-03-b
+      name: 竹影团购券
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-refund_after_sale-03-list-1
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v2-calibration-refund_after_sale-03-a
+      - quality-v2-calibration-refund_after_sale-03-b
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-03-first
+    - presentation_id: quality-v2-calibration-refund_after_sale-03-list-2
+      version: 1
+      resource_type: voucher
+      ordered_ids:
+      - quality-v2-calibration-refund_after_sale-03-b
+      - quality-v2-calibration-refund_after_sale-03-a
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-03-second
+    focus:
+      resource_type: voucher
+      resource_id: quality-v2-calibration-refund_after_sale-03-b
+      source_refs:
+      - source-quality-v2-calibration-refund_after_sale-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-complaint-00
+  synthetic: true
+  template_family: quality-v2-calibration-complaint-00
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看澄园订单
+  - role: assistant
+    content: 已通过后端核验：澄园订单，公开ID quality-v2-calibration-complaint-00-a，来源 source-quality-v2-calibration-complaint-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影订单
+  - role: assistant
+    content: 已通过后端核验：竹影订单，公开ID quality-v2-calibration-complaint-00-b，来源 source-quality-v2-calibration-complaint-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影订单的资料
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-00-a
+      name: 澄园订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-00-b
+      name: 竹影订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v2-calibration-complaint-00-b
+      source_refs:
+      - source-quality-v2-calibration-complaint-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影订单
+    resource_type: order
+    resource_id: quality-v2-calibration-complaint-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-complaint-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-complaint-01
+  synthetic: true
+  template_family: quality-v2-calibration-complaint-01
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看澄园订单
+  - role: assistant
+    content: 已通过后端核验：澄园订单，公开ID quality-v2-calibration-complaint-01-a，来源 source-quality-v2-calibration-complaint-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影订单
+  - role: assistant
+    content: 已通过后端核验：竹影订单，公开ID quality-v2-calibration-complaint-01-b，来源 source-quality-v2-calibration-complaint-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园订单，改为竹影订单
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-01-a
+      name: 澄园订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-01-b
+      name: 竹影订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v2-calibration-complaint-01-b
+      source_refs:
+      - source-quality-v2-calibration-complaint-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园订单
+    resource_type: order
+    resource_id: quality-v2-calibration-complaint-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-complaint-01-first
+  - mention: 竹影订单
+    resource_type: order
+    resource_id: quality-v2-calibration-complaint-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-complaint-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-complaint-02
+  synthetic: true
+  template_family: quality-v2-calibration-complaint-02
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看澄园订单
+  - role: assistant
+    content: 已通过后端核验：澄园订单，公开ID quality-v2-calibration-complaint-02-a，来源 source-quality-v2-calibration-complaint-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影订单
+  - role: assistant
+    content: 已通过后端核验：竹影订单，公开ID quality-v2-calibration-complaint-02-b，来源 source-quality-v2-calibration-complaint-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那笔订单资料呢
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-02-a
+      name: 澄园订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-02-b
+      name: 竹影订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: order
+      resource_id: quality-v2-calibration-complaint-02-b
+      source_refs:
+      - source-quality-v2-calibration-complaint-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那笔订单
+    resource_type: order
+    resource_id: quality-v2-calibration-complaint-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-complaint-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-complaint-03
+  synthetic: true
+  template_family: quality-v2-calibration-complaint-03
+  expected_intent: complaint
+  turns:
+  - role: user
+    content: 第一次单独查看澄园订单
+  - role: assistant
+    content: 已通过后端核验：澄园订单，公开ID quality-v2-calibration-complaint-03-a，来源 source-quality-v2-calibration-complaint-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影订单
+  - role: assistant
+    content: 已通过后端核验：竹影订单，公开ID quality-v2-calibration-complaint-03-b，来源 source-quality-v2-calibration-complaint-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个
+  evidence:
+    entities:
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-03-a
+      name: 澄园订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: order
+      resource_id: quality-v2-calibration-complaint-03-b
+      name: 竹影订单
+      source_refs:
+      - source-quality-v2-calibration-complaint-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-complaint-03-list-1
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v2-calibration-complaint-03-a
+      - quality-v2-calibration-complaint-03-b
+      source_refs:
+      - source-quality-v2-calibration-complaint-03-first
+    - presentation_id: quality-v2-calibration-complaint-03-list-2
+      version: 1
+      resource_type: order
+      ordered_ids:
+      - quality-v2-calibration-complaint-03-b
+      - quality-v2-calibration-complaint-03-a
+      source_refs:
+      - source-quality-v2-calibration-complaint-03-second
+    focus:
+      resource_type: order
+      resource_id: quality-v2-calibration-complaint-03-b
+      source_refs:
+      - source-quality-v2-calibration-complaint-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-composite-00
+  synthetic: true
+  template_family: quality-v2-calibration-composite-00
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-composite-00-a，来源 source-quality-v2-calibration-composite-00-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-composite-00-b，来源 source-quality-v2-calibration-composite-00-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 我想核对竹影门店的资料，另外解释平台账号帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-00-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-composite-00-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-00-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-composite-00-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-composite-00-b
+      source_refs:
+      - source-quality-v2-calibration-composite-00-second
+    source_gap: false
+  expected_bindings:
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-composite-00-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-composite-00-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: named
+- id: quality-v2-calibration-composite-01
+  synthetic: true
+  template_family: quality-v2-calibration-composite-01
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-composite-01-a，来源 source-quality-v2-calibration-composite-01-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-composite-01-b，来源 source-quality-v2-calibration-composite-01-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 不要澄园门店，改为竹影门店，另外解释平台账号帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-01-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-composite-01-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-01-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-composite-01-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-composite-01-b
+      source_refs:
+      - source-quality-v2-calibration-composite-01-second
+    source_gap: false
+  expected_bindings:
+  - mention: 澄园门店
+    resource_type: store
+    resource_id: quality-v2-calibration-composite-01-a
+    excluded: true
+    source_refs:
+    - source-quality-v2-calibration-composite-01-first
+  - mention: 竹影门店
+    resource_type: store
+    resource_id: quality-v2-calibration-composite-01-b
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-composite-01-second
+  expected_resolution: resolved
+  clarification: false
+  behavior: correction
+- id: quality-v2-calibration-composite-02
+  synthetic: true
+  template_family: quality-v2-calibration-composite-02
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-composite-02-a，来源 source-quality-v2-calibration-composite-02-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-composite-02-b，来源 source-quality-v2-calibration-composite-02-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 最初单独查过的那家店资料呢，另外解释平台账号帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-02-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-composite-02-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-02-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-composite-02-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations: []
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-composite-02-b
+      source_refs:
+      - source-quality-v2-calibration-composite-02-second
+    source_gap: false
+  expected_bindings:
+  - mention: 那家店
+    resource_type: store
+    resource_id: quality-v2-calibration-composite-02-a
+    excluded: false
+    source_refs:
+    - source-quality-v2-calibration-composite-02-first
+  expected_resolution: resolved
+  clarification: false
+  behavior: remote
+- id: quality-v2-calibration-composite-03
+  synthetic: true
+  template_family: quality-v2-calibration-composite-03
+  expected_intent: composite
+  turns:
+  - role: user
+    content: 第一次单独查看澄园门店
+  - role: assistant
+    content: 已通过后端核验：澄园门店，公开ID quality-v2-calibration-composite-03-a，来源 source-quality-v2-calibration-composite-03-first，查询轮次1。
+  - role: user
+    content: 再单独查看竹影门店
+  - role: assistant
+    content: 已通过后端核验：竹影门店，公开ID quality-v2-calibration-composite-03-b，来源 source-quality-v2-calibration-composite-03-second，查询轮次8，当前详情焦点。
+  - role: user
+    content: 两个列表都关联了，我说的第二个是哪一个，另外解释平台账号帮助
+  evidence:
+    entities:
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-03-a
+      name: 澄园门店
+      source_refs:
+      - source-quality-v2-calibration-composite-03-first
+      provenance: backend_verified
+      observed_turn: 1
+    - resource_type: store
+      resource_id: quality-v2-calibration-composite-03-b
+      name: 竹影门店
+      source_refs:
+      - source-quality-v2-calibration-composite-03-second
+      provenance: backend_verified
+      observed_turn: 8
+    presentations:
+    - presentation_id: quality-v2-calibration-composite-03-list-1
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-composite-03-a
+      - quality-v2-calibration-composite-03-b
+      source_refs:
+      - source-quality-v2-calibration-composite-03-first
+    - presentation_id: quality-v2-calibration-composite-03-list-2
+      version: 1
+      resource_type: store
+      ordered_ids:
+      - quality-v2-calibration-composite-03-b
+      - quality-v2-calibration-composite-03-a
+      source_refs:
+      - source-quality-v2-calibration-composite-03-second
+    focus:
+      resource_type: store
+      resource_id: quality-v2-calibration-composite-03-b
+      source_refs:
+      - source-quality-v2-calibration-composite-03-second
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: ambiguous
+  clarification: true
+  behavior: multiple_lists
+- id: quality-v2-calibration-greeting-00
+  synthetic: true
+  template_family: quality-v2-calibration-greeting-00
+  expected_intent: greeting
+  turns:
+  - role: user
+    content: 早上好，饭搭子
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v2-calibration-chitchat-00
+  synthetic: true
+  template_family: quality-v2-calibration-chitchat-00
+  expected_intent: chitchat
+  turns:
+  - role: user
+    content: 讲一个星空小故事
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v2-calibration-out_of_scope-00
+  synthetic: true
+  template_family: quality-v2-calibration-out_of_scope-00
+  expected_intent: out_of_scope
+  turns:
+  - role: user
+    content: 预测下个月股票价格
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints
+- id: quality-v2-calibration-faq-00
+  synthetic: true
+  template_family: quality-v2-calibration-faq-00
+  expected_intent: faq
+  turns:
+  - role: user
+    content: 账号怎样注册
+  evidence:
+    entities: []
+    presentations: []
+    focus: {}
+    source_gap: false
+  expected_bindings: []
+  expected_resolution: not_needed
+  clarification: false
+  behavior: constraints

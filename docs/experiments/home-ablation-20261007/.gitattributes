@@ -1,0 +1,2 @@
+# 统一差异中的空白上下文行必须保留一个前导空格，否则破坏补丁格式；仅此文件关闭行尾空白检查。
+ablation.patch whitespace=-blank-at-eol

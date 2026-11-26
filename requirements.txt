@@ -1,0 +1,21 @@
+PyYAML==6.0.3
+SQLAlchemy==2.0.54
+PyMySQL>=1.1,<2
+pytest>=8,<9
+# 独立 HTTP 服务、标准内部鉴权和权威 JSON Schema 校验依赖。
+fastapi>=0.124,<1
+uvicorn>=0.38,<1
+httpx>=0.28,<1
+pydantic>=2.12,<3
+PyJWT>=2.10,<3
+jsonschema>=4.26,<5
+# 生产分类、结构化槽位和重型 DAG Planner 实际依赖，测试替身不能替代安装声明。
+langchain-openai>=1.1,<2
+langchain-core>=1.1,<2
+langgraph>=1.2,<2
+typesafe-sdk>=0.7,<1
+python-dotenv>=1,<2
+# 长期记忆使用独立 Chroma 和既有 DashScope 嵌入，不依赖未声明的旧 RAG 运行目录。
+chromadb>=1.5,<2
+langchain-community>=0.4,<1
+dashscope>=1.25,<2

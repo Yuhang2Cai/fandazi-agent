@@ -1,0 +1,202 @@
+{
+  "evaluation": "local_exact_shadow",
+  "measurement_status": "completed_offline",
+  "dataset_path": "tests\\data\\local_exact_shadow_cases.yaml",
+  "metrics": {
+    "sample_count": 17,
+    "local_hit_count": 8,
+    "local_hit_rate": 0.47058823529411764,
+    "local_hit_accuracy": 1.0,
+    "case_outcome_accuracy": 1.0,
+    "complex_mis_terminations": 0,
+    "lossy_local_terminations": 0,
+    "normalization_conflicts": 0,
+    "rule_load_error": null,
+    "cleaning_event_distribution": {
+      "normalized_nfkc": 1,
+      "removed_edge_decorations": 1,
+      "removed_emoji": 1,
+      "trimmed_terminal_punctuation": 1
+    },
+    "p50_latency_ms": 0.0116,
+    "p95_latency_ms": 0.0438
+  },
+  "rows": [
+    {
+      "id": "exact-greeting",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [
+        "normalized_nfkc",
+        "trimmed_terminal_punctuation"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.039
+    },
+    {
+      "id": "exact-restaurant",
+      "group": "exact_match",
+      "expected_local_intent": "restaurant_recommendation",
+      "actual_local_intent": "restaurant_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0162
+    },
+    {
+      "id": "exact-dish",
+      "group": "exact_match",
+      "expected_local_intent": "dish_recommendation",
+      "actual_local_intent": "dish_recommendation",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0125
+    },
+    {
+      "id": "exact-order",
+      "group": "exact_match",
+      "expected_local_intent": "order",
+      "actual_local_intent": "order",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0115
+    },
+    {
+      "id": "exact-coupon",
+      "group": "exact_match",
+      "expected_local_intent": "coupon",
+      "actual_local_intent": "coupon",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0117
+    },
+    {
+      "id": "exact-refund",
+      "group": "exact_match",
+      "expected_local_intent": "refund_after_sale",
+      "actual_local_intent": "refund_after_sale",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0105
+    },
+    {
+      "id": "exact-faq",
+      "group": "exact_match",
+      "expected_local_intent": "faq",
+      "actual_local_intent": "faq",
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": null,
+      "latency_ms": 0.0113
+    },
+    {
+      "id": "cleaned-emoji",
+      "group": "exact_match",
+      "expected_local_intent": "greeting",
+      "actual_local_intent": "greeting",
+      "matched_expected": true,
+      "cleaning_events": [
+        "removed_emoji",
+        "removed_edge_decorations"
+      ],
+      "failure_reason": null,
+      "latency_ms": 0.022
+    },
+    {
+      "id": "near-greeting",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0094
+    },
+    {
+      "id": "near-restaurant",
+      "group": "near_miss",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0106
+    },
+    {
+      "id": "negative-refund",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0098
+    },
+    {
+      "id": "negative-order",
+      "group": "negation",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0091
+    },
+    {
+      "id": "composite-recommend-review",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0136
+    },
+    {
+      "id": "composite-order-refund",
+      "group": "composite",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "exact_rule_miss",
+      "latency_ms": 0.0116
+    },
+    {
+      "id": "lossy-url",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0438
+    },
+    {
+      "id": "lossy-html",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0316
+    },
+    {
+      "id": "lossy-decoration",
+      "group": "lossy",
+      "expected_local_intent": null,
+      "actual_local_intent": null,
+      "matched_expected": true,
+      "cleaning_events": [],
+      "failure_reason": "lossy_cleanup",
+      "latency_ms": 0.0104
+    }
+  ]
+}

@@ -1,0 +1,419 @@
+{
+  "page": {
+    "id": "296:2",
+    "name": "16 秒杀券 · r2 视觉重做"
+  },
+  "boards": [
+    {
+      "id": "298:368",
+      "name": "01  用户抢购 · 好券值得被看见",
+      "width": 1331,
+      "height": 1967
+    },
+    {
+      "id": "301:406",
+      "name": "02 商家发布 · 把好券认真上架",
+      "width": 1331,
+      "height": 1967
+    },
+    {
+      "id": "302:349",
+      "name": "03 边界状态 · 每一步都有回应",
+      "width": 1331,
+      "height": 2874
+    }
+  ],
+  "screens": [
+    {
+      "id": "298:2",
+      "code": "SK-U01",
+      "name": "SK-U01 示例小馆",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:12",
+        "used": 571,
+        "available": 676
+      }
+    },
+    {
+      "id": "298:62",
+      "code": "SK-U02",
+      "name": "SK-U02 限时秒杀",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:72",
+        "used": 626,
+        "available": 676
+      }
+    },
+    {
+      "id": "298:124",
+      "code": "SK-U03",
+      "name": "SK-U03 限时秒杀",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:134",
+        "used": 626,
+        "available": 676
+      }
+    },
+    {
+      "id": "298:183",
+      "code": "SK-U04",
+      "name": "SK-U04 确认抢购",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:193",
+        "used": 556,
+        "available": 556
+      }
+    },
+    {
+      "id": "298:260",
+      "code": "SK-U05",
+      "name": "SK-U05 等待支付",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:270",
+        "used": 537,
+        "available": 676
+      }
+    },
+    {
+      "id": "298:318",
+      "code": "SK-U06",
+      "name": "SK-U06 抢购结果",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "298:328",
+        "used": 490,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:29",
+      "code": "SK-M01",
+      "name": "SK-M01 我的秒杀",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:39",
+        "used": 613,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:84",
+      "code": "SK-M02",
+      "name": "SK-M02 新建秒杀券",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:94",
+        "used": 586,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:139",
+      "code": "SK-M03",
+      "name": "SK-M03 设置秒杀规则",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:149",
+        "used": 556,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:221",
+      "code": "SK-M04",
+      "name": "SK-M04 核对并发布",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:231",
+        "used": 557,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:285",
+      "code": "SK-M05",
+      "name": "SK-M05 活动已发布",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:295",
+        "used": 586,
+        "available": 676
+      }
+    },
+    {
+      "id": "301:360",
+      "code": "SK-M06",
+      "name": "SK-M06 终止活动",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "301:370",
+        "used": 484,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:51",
+      "code": "SK-U07",
+      "name": "SK-U07 支付已超时",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:61",
+        "used": 483,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:95",
+      "code": "SK-U08",
+      "name": "SK-U08 这张好券，暂时抢光了",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:105",
+        "used": 593,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:133",
+      "code": "SK-U09",
+      "name": "SK-U09 已达限购",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:143",
+        "used": 486,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:176",
+      "code": "SK-U10",
+      "name": "SK-U10 活动已结束",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:186",
+        "used": 605,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:213",
+      "code": "SK-U11",
+      "name": "SK-U11 网络暂时断开",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:223",
+        "used": 527,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:259",
+      "code": "SK-U12",
+      "name": "SK-U12 正在确认开抢",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:269",
+        "used": 579,
+        "available": 676
+      }
+    },
+    {
+      "id": "302:305",
+      "code": "SK-U13",
+      "name": "SK-U13 正在核查抢购结果",
+      "width": 393,
+      "height": 852,
+      "body": {
+        "id": "302:315",
+        "used": 480,
+        "available": 676
+      }
+    }
+  ],
+  "fonts": [
+    "Noto Sans SC Bold",
+    "Noto Sans SC Regular"
+  ],
+  "images": [
+    {
+      "id": "298:28",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 178
+    },
+    {
+      "id": "298:73",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 240
+    },
+    {
+      "id": "298:135",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 240
+    },
+    {
+      "id": "304:101",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 240
+    },
+    {
+      "id": "I298:203;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "I298:286;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "I298:335;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "301:66",
+      "name": "审核图库示例/套餐实物图",
+      "width": 337,
+      "height": 150
+    },
+    {
+      "id": "301:111",
+      "name": "审核图库示例/套餐实物图",
+      "width": 96,
+      "height": 84
+    },
+    {
+      "id": "301:247",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 132
+    },
+    {
+      "id": "I301:302;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "I301:377;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "I302:68;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "302:106",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 210
+    },
+    {
+      "id": "I302:150;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "302:187",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 210
+    },
+    {
+      "id": "I302:230;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    },
+    {
+      "id": "302:270",
+      "name": "审核图库示例/套餐实物图",
+      "width": 361,
+      "height": 210
+    },
+    {
+      "id": "I302:322;298:195",
+      "name": "审核图库示例/套餐实物图",
+      "width": 76,
+      "height": 76
+    }
+  ],
+  "counts": {
+    "TEXT": 451,
+    "FRAME": 508,
+    "VECTOR": 105,
+    "RECTANGLE": 35,
+    "INSTANCE": 35
+  },
+  "components": [
+    {
+      "id": "298:59",
+      "name": "Seckill2/Action/primary",
+      "width": 361,
+      "height": 52
+    },
+    {
+      "id": "298:121",
+      "name": "Seckill2/Action/disabled",
+      "width": 361,
+      "height": 52
+    },
+    {
+      "id": "298:202",
+      "name": "Seckill2/ProductSummary",
+      "width": 361,
+      "height": 106
+    },
+    {
+      "id": "301:355",
+      "name": "Seckill2/Action/secondary",
+      "width": 361,
+      "height": 52
+    },
+    {
+      "id": "307:99",
+      "name": "Seckill2/NoImage",
+      "width": 361,
+      "height": 180
+    }
+  ],
+  "purchaseSheet": {
+    "id": "304:149",
+    "height": 709
+  }
+}

@@ -1,0 +1,1225 @@
+{
+  "samples": [
+    {
+      "batch": 1,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 106381,
+      "pssAfterKb": 100832,
+      "elapsedMs": 3013.7683,
+      "art.gc.gc-count": 1,
+      "art.gc.bytes-allocated": 688128,
+      "art.gc.gc-time": 28,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 19.788022,
+          "p95": 44.117482,
+          "p99": 52.050224
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 66.666664,
+          "p99": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.594556,
+          "p95": 6.61967,
+          "p99": 11.573092
+        },
+        "INPUT": {
+          "p50": 0.0162,
+          "p95": 0.0456,
+          "p99": 0.1114
+        },
+        "ANIMATION": {
+          "p50": 0.5895,
+          "p95": 7.4591,
+          "p99": 9.5667
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1108,
+          "p95": 0.2603,
+          "p99": 1.4641
+        },
+        "DRAW": {
+          "p50": 0.0954,
+          "p95": 0.3987,
+          "p99": 0.8043
+        },
+        "SYNC": {
+          "p50": 0.2171,
+          "p95": 0.4958,
+          "p99": 0.711
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.2635,
+          "p95": 2.3954,
+          "p99": 2.7238
+        },
+        "SWAP_BUFFERS": {
+          "p50": 8.0751,
+          "p95": 16.2126,
+          "p99": 25.563
+        },
+        "GPU": {
+          "p50": 5.4216,
+          "p95": 22.136,
+          "p99": 25.8694
+        }
+      },
+      "deadlineExceededPercent": 2.808988764044944,
+      "over16_67Percent": 57.30337078651685,
+      "bindCount": 22,
+      "bindWallP95Ms": 8.4729,
+      "bindCpuP95Ms": 4.076548,
+      "bindWallTotalMs": 124.6013
+    },
+    {
+      "batch": 1,
+      "mode": "CACHE_PATH",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 20,
+      "attached": 7,
+      "pssBeforeKb": 105728,
+      "pssAfterKb": 106153,
+      "elapsedMs": 2986.401,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 229376,
+      "art.gc.gc-time": 0,
+      "frames": 179,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 10.36714,
+          "p95": 12.703602,
+          "p99": 17.724288
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.404062,
+          "p95": 2.915984,
+          "p99": 3.499174
+        },
+        "INPUT": {
+          "p50": 0.0158,
+          "p95": 0.0425,
+          "p99": 0.0741
+        },
+        "ANIMATION": {
+          "p50": 0.5003,
+          "p95": 1.2275,
+          "p99": 1.9954
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.13,
+          "p95": 0.3098,
+          "p99": 0.5019
+        },
+        "DRAW": {
+          "p50": 0.1047,
+          "p95": 0.5688,
+          "p99": 1.0952
+        },
+        "SYNC": {
+          "p50": 0.2715,
+          "p95": 0.486,
+          "p99": 0.5988
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.4993,
+          "p95": 2.286,
+          "p99": 2.9297
+        },
+        "SWAP_BUFFERS": {
+          "p50": 5.651,
+          "p95": 7.0412,
+          "p99": 7.9319
+        },
+        "GPU": {
+          "p50": 5.5317,
+          "p95": 6.9259,
+          "p99": 12.5473
+        }
+      },
+      "deadlineExceededPercent": 0.5586592178770949,
+      "over16_67Percent": 1.1173184357541899,
+      "bindCount": 0,
+      "bindWallP95Ms": null,
+      "bindCpuP95Ms": null,
+      "bindWallTotalMs": 0.0
+    },
+    {
+      "batch": 1,
+      "mode": "NO_ELEVATION",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 101579,
+      "pssAfterKb": 102353,
+      "elapsedMs": 3010.7973,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.075222,
+          "p95": 23.235908,
+          "p99": 27.27702
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.410174,
+          "p95": 2.719398,
+          "p99": 3.746152
+        },
+        "INPUT": {
+          "p50": 0.0153,
+          "p95": 0.0374,
+          "p99": 0.0713
+        },
+        "ANIMATION": {
+          "p50": 0.4534,
+          "p95": 7.6803,
+          "p99": 9.5397
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1113,
+          "p95": 0.2852,
+          "p99": 0.4977
+        },
+        "DRAW": {
+          "p50": 0.0821,
+          "p95": 0.4269,
+          "p99": 1.122
+        },
+        "SYNC": {
+          "p50": 0.2247,
+          "p95": 0.4358,
+          "p99": 1.0941
+        },
+        "COMMAND_ISSUE": {
+          "p50": 0.9062,
+          "p95": 1.6417,
+          "p99": 2.2283
+        },
+        "SWAP_BUFFERS": {
+          "p50": 13.4493,
+          "p95": 16.6131,
+          "p99": 17.375
+        },
+        "GPU": {
+          "p50": 4.5557,
+          "p95": 14.9169,
+          "p99": 22.2643
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 65.1685393258427,
+      "bindCount": 22,
+      "bindWallP95Ms": 8.0451,
+      "bindCpuP95Ms": 4.238751,
+      "bindWallTotalMs": 133.5213
+    },
+    {
+      "batch": 1,
+      "mode": "NO_IMAGE_DRAW",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 105805,
+      "pssAfterKb": 106714,
+      "elapsedMs": 3007.4722,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 22.232334,
+          "p95": 29.179142,
+          "p99": 32.792544
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.782086,
+          "p95": 3.508548,
+          "p99": 3.922438
+        },
+        "INPUT": {
+          "p50": 0.0194,
+          "p95": 0.0684,
+          "p99": 0.3212
+        },
+        "ANIMATION": {
+          "p50": 0.6565,
+          "p95": 10.4719,
+          "p99": 13.6159
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1483,
+          "p95": 0.3815,
+          "p99": 0.6131
+        },
+        "DRAW": {
+          "p50": 0.1232,
+          "p95": 0.4872,
+          "p99": 0.9007
+        },
+        "SYNC": {
+          "p50": 0.2425,
+          "p95": 0.4998,
+          "p99": 0.6867
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.3058,
+          "p95": 2.2754,
+          "p99": 2.8046
+        },
+        "SWAP_BUFFERS": {
+          "p50": 13.9731,
+          "p95": 16.5582,
+          "p99": 17.5753
+        },
+        "GPU": {
+          "p50": 6.4253,
+          "p95": 18.5101,
+          "p99": 24.2863
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 89.88764044943821,
+      "bindCount": 22,
+      "bindWallP95Ms": 11.0825,
+      "bindCpuP95Ms": 6.159147,
+      "bindWallTotalMs": 182.9329
+    },
+    {
+      "batch": 1,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 100803,
+      "pssAfterKb": 101759,
+      "elapsedMs": 3015.4068,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.338314,
+          "p95": 27.846668,
+          "p99": 29.230444
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.465286,
+          "p95": 2.745978,
+          "p99": 3.217254
+        },
+        "INPUT": {
+          "p50": 0.0152,
+          "p95": 0.0415,
+          "p99": 0.0629
+        },
+        "ANIMATION": {
+          "p50": 0.4095,
+          "p95": 6.9947,
+          "p99": 11.239
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.104,
+          "p95": 0.2596,
+          "p99": 0.3308
+        },
+        "DRAW": {
+          "p50": 0.079,
+          "p95": 0.3372,
+          "p99": 0.6927
+        },
+        "SYNC": {
+          "p50": 0.219,
+          "p95": 0.3603,
+          "p99": 0.5558
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.1341,
+          "p95": 1.8785,
+          "p99": 2.4858
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.0873,
+          "p95": 16.2936,
+          "p99": 17.7824
+        },
+        "GPU": {
+          "p50": 5.2887,
+          "p95": 22.2123,
+          "p99": 24.0179
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 69.66292134831461,
+      "bindCount": 22,
+      "bindWallP95Ms": 10.0643,
+      "bindCpuP95Ms": 3.640007,
+      "bindWallTotalMs": 128.2694
+    },
+    {
+      "batch": 2,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 94274,
+      "pssAfterKb": 94634,
+      "elapsedMs": 3007.7974,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 21.489434,
+          "p95": 29.17389,
+          "p99": 34.701268
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.678102,
+          "p95": 3.133552,
+          "p99": 4.136882
+        },
+        "INPUT": {
+          "p50": 0.0185,
+          "p95": 0.0651,
+          "p99": 0.1166
+        },
+        "ANIMATION": {
+          "p50": 0.7098,
+          "p95": 9.3558,
+          "p99": 10.7467
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1496,
+          "p95": 0.3849,
+          "p99": 0.8217
+        },
+        "DRAW": {
+          "p50": 0.1359,
+          "p95": 0.532,
+          "p99": 1.0354
+        },
+        "SYNC": {
+          "p50": 0.264,
+          "p95": 0.6388,
+          "p99": 0.803
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.3692,
+          "p95": 2.3055,
+          "p99": 3.1689
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.038,
+          "p95": 16.6152,
+          "p99": 17.9044
+        },
+        "GPU": {
+          "p50": 6.1103,
+          "p95": 16.1644,
+          "p99": 26.7877
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 86.51685393258427,
+      "bindCount": 22,
+      "bindWallP95Ms": 8.3402,
+      "bindCpuP95Ms": 4.934594,
+      "bindWallTotalMs": 157.1434
+    },
+    {
+      "batch": 2,
+      "mode": "NO_ELEVATION",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 97692,
+      "pssAfterKb": 98731,
+      "elapsedMs": 3014.3421,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 491520,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.918732,
+          "p95": 27.504974,
+          "p99": 34.863564
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.610806,
+          "p95": 2.711448,
+          "p99": 3.17708
+        },
+        "INPUT": {
+          "p50": 0.0168,
+          "p95": 0.0461,
+          "p99": 0.2164
+        },
+        "ANIMATION": {
+          "p50": 0.5039,
+          "p95": 8.2819,
+          "p99": 9.9371
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1218,
+          "p95": 0.2266,
+          "p99": 0.5064
+        },
+        "DRAW": {
+          "p50": 0.1067,
+          "p95": 0.4427,
+          "p99": 0.7786
+        },
+        "SYNC": {
+          "p50": 0.2575,
+          "p95": 0.4847,
+          "p99": 0.9058
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.0798,
+          "p95": 1.7471,
+          "p99": 2.3593
+        },
+        "SWAP_BUFFERS": {
+          "p50": 10.6397,
+          "p95": 16.3049,
+          "p99": 16.9472
+        },
+        "GPU": {
+          "p50": 5.0386,
+          "p95": 15.3408,
+          "p99": 27.3636
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 57.30337078651685,
+      "bindCount": 22,
+      "bindWallP95Ms": 7.9587,
+      "bindCpuP95Ms": 4.327023,
+      "bindWallTotalMs": 137.7005
+    },
+    {
+      "batch": 2,
+      "mode": "NO_IMAGE_DRAW",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 95211,
+      "pssAfterKb": 96029,
+      "elapsedMs": 3104.5332,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.784086,
+          "p95": 29.754214,
+          "p99": 48.406578
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.557808,
+          "p95": 3.67935,
+          "p99": 18.15571
+        },
+        "INPUT": {
+          "p50": 0.016,
+          "p95": 0.0441,
+          "p99": 0.2694
+        },
+        "ANIMATION": {
+          "p50": 0.4588,
+          "p95": 7.8075,
+          "p99": 9.3451
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1095,
+          "p95": 0.2584,
+          "p99": 0.5777
+        },
+        "DRAW": {
+          "p50": 0.0826,
+          "p95": 0.4387,
+          "p99": 0.6325
+        },
+        "SYNC": {
+          "p50": 0.1915,
+          "p95": 0.4284,
+          "p99": 0.6971
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.1707,
+          "p95": 2.1102,
+          "p99": 2.6855
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.1927,
+          "p95": 17.1793,
+          "p99": 32.7892
+        },
+        "GPU": {
+          "p50": 5.1427,
+          "p95": 22.3234,
+          "p99": 26.565
+        }
+      },
+      "deadlineExceededPercent": 5.056179775280899,
+      "over16_67Percent": 74.15730337078652,
+      "bindCount": 22,
+      "bindWallP95Ms": 7.9471,
+      "bindCpuP95Ms": 4.553299,
+      "bindWallTotalMs": 156.1485
+    },
+    {
+      "batch": 2,
+      "mode": "CACHE_PATH",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 20,
+      "attached": 7,
+      "pssBeforeKb": 100981,
+      "pssAfterKb": 101151,
+      "elapsedMs": 3029.9987,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 229376,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 17.743034,
+          "p95": 45.677618,
+          "p99": 51.78454
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 66.666664,
+          "p99": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.877218,
+          "p95": 9.58514,
+          "p99": 15.535916
+        },
+        "INPUT": {
+          "p50": 0.0181,
+          "p95": 0.0677,
+          "p99": 0.0959
+        },
+        "ANIMATION": {
+          "p50": 0.5136,
+          "p95": 2.3241,
+          "p99": 5.4834
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1346,
+          "p95": 0.4208,
+          "p99": 1.2813
+        },
+        "DRAW": {
+          "p50": 0.0978,
+          "p95": 0.667,
+          "p99": 1.5245
+        },
+        "SYNC": {
+          "p50": 0.2722,
+          "p95": 0.6543,
+          "p99": 1.4904
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.6734,
+          "p95": 3.1731,
+          "p99": 3.8638
+        },
+        "SWAP_BUFFERS": {
+          "p50": 6.8153,
+          "p95": 17.0372,
+          "p99": 20.4503
+        },
+        "GPU": {
+          "p50": 5.9657,
+          "p95": 22.4704,
+          "p99": 26.199
+        }
+      },
+      "deadlineExceededPercent": 2.247191011235955,
+      "over16_67Percent": 51.68539325842696,
+      "bindCount": 0,
+      "bindWallP95Ms": null,
+      "bindCpuP95Ms": null,
+      "bindWallTotalMs": 0.0
+    },
+    {
+      "batch": 2,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 95835,
+      "pssAfterKb": 96731,
+      "elapsedMs": 3025.4287,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 21.739654,
+          "p95": 41.353874,
+          "p99": 51.252866
+        },
+        "DEADLINE": {
+          "p50": 49.999998,
+          "p95": 66.666664,
+          "p99": 66.666664
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.85246,
+          "p95": 9.171836,
+          "p99": 11.872674
+        },
+        "INPUT": {
+          "p50": 0.0188,
+          "p95": 0.0611,
+          "p99": 0.1408
+        },
+        "ANIMATION": {
+          "p50": 0.5432,
+          "p95": 8.9703,
+          "p99": 14.797
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1314,
+          "p95": 0.4862,
+          "p99": 0.7094
+        },
+        "DRAW": {
+          "p50": 0.0954,
+          "p95": 0.4687,
+          "p99": 1.1597
+        },
+        "SYNC": {
+          "p50": 0.2425,
+          "p95": 0.4838,
+          "p99": 1.2446
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.319,
+          "p95": 2.2673,
+          "p99": 2.9181
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.4641,
+          "p95": 16.6054,
+          "p99": 19.5581
+        },
+        "GPU": {
+          "p50": 6.2324,
+          "p95": 22.8643,
+          "p99": 25.2499
+        }
+      },
+      "deadlineExceededPercent": 2.247191011235955,
+      "over16_67Percent": 97.75280898876404,
+      "bindCount": 22,
+      "bindWallP95Ms": 10.0252,
+      "bindCpuP95Ms": 5.521513,
+      "bindWallTotalMs": 157.2398
+    },
+    {
+      "batch": 3,
+      "mode": "BASE_START",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 94692,
+      "pssAfterKb": 94968,
+      "elapsedMs": 3013.7995,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 557056,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.654058,
+          "p95": 27.600944,
+          "p99": 32.266828
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.687664,
+          "p95": 2.740532,
+          "p99": 3.295302
+        },
+        "INPUT": {
+          "p50": 0.0154,
+          "p95": 0.0448,
+          "p99": 0.0967
+        },
+        "ANIMATION": {
+          "p50": 0.5596,
+          "p95": 7.1913,
+          "p99": 8.5462
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1091,
+          "p95": 0.2926,
+          "p99": 0.679
+        },
+        "DRAW": {
+          "p50": 0.0946,
+          "p95": 0.4356,
+          "p99": 0.9977
+        },
+        "SYNC": {
+          "p50": 0.2036,
+          "p95": 0.3498,
+          "p99": 0.6143
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.1263,
+          "p95": 2.0064,
+          "p99": 2.3732
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.4192,
+          "p95": 16.5674,
+          "p99": 17.71
+        },
+        "GPU": {
+          "p50": 5.2006,
+          "p95": 20.7825,
+          "p99": 25.6483
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 79.7752808988764,
+      "bindCount": 22,
+      "bindWallP95Ms": 7.4526,
+      "bindCpuP95Ms": 3.759119,
+      "bindWallTotalMs": 127.6381
+    },
+    {
+      "batch": 3,
+      "mode": "NO_IMAGE_DRAW",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 97824,
+      "pssAfterKb": 98546,
+      "elapsedMs": 3085.1498,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 21.739874,
+          "p95": 30.431272,
+          "p99": 43.57267
+        },
+        "DEADLINE": {
+          "p50": 49.999998,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.763456,
+          "p95": 5.147274,
+          "p99": 18.411422
+        },
+        "INPUT": {
+          "p50": 0.0171,
+          "p95": 0.0468,
+          "p99": 0.1523
+        },
+        "ANIMATION": {
+          "p50": 0.6091,
+          "p95": 9.1587,
+          "p99": 11.2118
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1236,
+          "p95": 0.319,
+          "p99": 0.4615
+        },
+        "DRAW": {
+          "p50": 0.1152,
+          "p95": 0.4152,
+          "p99": 1.6063
+        },
+        "SYNC": {
+          "p50": 0.1924,
+          "p95": 0.3615,
+          "p99": 0.7275
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.1307,
+          "p95": 1.9524,
+          "p99": 3.3321
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.6114,
+          "p95": 16.3476,
+          "p99": 17.42
+        },
+        "GPU": {
+          "p50": 5.6213,
+          "p95": 23.1608,
+          "p99": 28.4562
+        }
+      },
+      "deadlineExceededPercent": 3.932584269662921,
+      "over16_67Percent": 94.38202247191012,
+      "bindCount": 22,
+      "bindWallP95Ms": 8.9082,
+      "bindCpuP95Ms": 4.572364,
+      "bindWallTotalMs": 157.5782
+    },
+    {
+      "batch": 3,
+      "mode": "CACHE_PATH",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 20,
+      "attached": 7,
+      "pssBeforeKb": 97017,
+      "pssAfterKb": 97579,
+      "elapsedMs": 2990.2442,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 229376,
+      "art.gc.gc-time": 0,
+      "frames": 179,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 9.926948,
+          "p95": 11.9779,
+          "p99": 18.295426
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.517784,
+          "p95": 3.129242,
+          "p99": 3.756138
+        },
+        "INPUT": {
+          "p50": 0.0155,
+          "p95": 0.0555,
+          "p99": 0.5813
+        },
+        "ANIMATION": {
+          "p50": 0.4138,
+          "p95": 1.0305,
+          "p99": 1.582
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1117,
+          "p95": 0.2538,
+          "p99": 0.5763
+        },
+        "DRAW": {
+          "p50": 0.0839,
+          "p95": 0.5313,
+          "p99": 0.9135
+        },
+        "SYNC": {
+          "p50": 0.2481,
+          "p95": 0.4212,
+          "p99": 0.5205
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.4587,
+          "p95": 2.2472,
+          "p99": 3.0369
+        },
+        "SWAP_BUFFERS": {
+          "p50": 5.3784,
+          "p95": 6.2457,
+          "p99": 7.2905
+        },
+        "GPU": {
+          "p50": 5.273,
+          "p95": 6.1965,
+          "p99": 14.9731
+        }
+      },
+      "deadlineExceededPercent": 0.5586592178770949,
+      "over16_67Percent": 2.793296089385475,
+      "bindCount": 0,
+      "bindWallP95Ms": null,
+      "bindCpuP95Ms": null,
+      "bindWallTotalMs": 0.0
+    },
+    {
+      "batch": 3,
+      "mode": "NO_ELEVATION",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 101075,
+      "pssAfterKb": 101819,
+      "elapsedMs": 3019.0207,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 425984,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.178446,
+          "p95": 27.394,
+          "p99": 35.242922
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 49.999998,
+          "p99": 49.999998
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.525554,
+          "p95": 2.735136,
+          "p99": 5.390912
+        },
+        "INPUT": {
+          "p50": 0.0146,
+          "p95": 0.0474,
+          "p99": 0.0793
+        },
+        "ANIMATION": {
+          "p50": 0.3545,
+          "p95": 6.5464,
+          "p99": 7.1266
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.0896,
+          "p95": 0.2073,
+          "p99": 0.3362
+        },
+        "DRAW": {
+          "p50": 0.0603,
+          "p95": 0.3668,
+          "p99": 0.7151
+        },
+        "SYNC": {
+          "p50": 0.2039,
+          "p95": 0.3836,
+          "p99": 0.5598
+        },
+        "COMMAND_ISSUE": {
+          "p50": 0.8541,
+          "p95": 1.3768,
+          "p99": 1.6014
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.2217,
+          "p95": 16.8498,
+          "p99": 29.5815
+        },
+        "GPU": {
+          "p50": 4.2797,
+          "p95": 21.5383,
+          "p99": 29.4868
+        }
+      },
+      "deadlineExceededPercent": 1.6853932584269662,
+      "over16_67Percent": 74.15730337078652,
+      "bindCount": 22,
+      "bindWallP95Ms": 5.9389,
+      "bindCpuP95Ms": 3.380133,
+      "bindWallTotalMs": 107.116
+    },
+    {
+      "batch": 3,
+      "mode": "BASE_END",
+      "measuredImageRequests": 0,
+      "callbackDrops": 0,
+      "measuredCreates": 0,
+      "totalCreates": 10,
+      "attached": 7,
+      "pssBeforeKb": 95935,
+      "pssAfterKb": 96875,
+      "elapsedMs": 3008.5609,
+      "art.gc.gc-count": 0,
+      "art.gc.bytes-allocated": 458752,
+      "art.gc.gc-time": 0,
+      "frames": 178,
+      "metricsMs": {
+        "TOTAL": {
+          "p50": 20.609466,
+          "p95": 27.6367,
+          "p99": 32.345172
+        },
+        "DEADLINE": {
+          "p50": 33.333332,
+          "p95": 33.333332,
+          "p99": 33.333332
+        },
+        "UNKNOWN_DELAY": {
+          "p50": 1.6287,
+          "p95": 3.408212,
+          "p99": 4.242348
+        },
+        "INPUT": {
+          "p50": 0.0151,
+          "p95": 0.0418,
+          "p99": 0.1804
+        },
+        "ANIMATION": {
+          "p50": 0.4437,
+          "p95": 6.7497,
+          "p99": 8.1355
+        },
+        "LAYOUT_MEASURE": {
+          "p50": 0.1008,
+          "p95": 0.2287,
+          "p99": 0.5613
+        },
+        "DRAW": {
+          "p50": 0.0674,
+          "p95": 0.353,
+          "p99": 1.1873
+        },
+        "SYNC": {
+          "p50": 0.2055,
+          "p95": 0.3582,
+          "p99": 0.5651
+        },
+        "COMMAND_ISSUE": {
+          "p50": 1.0734,
+          "p95": 2.0156,
+          "p99": 2.4304
+        },
+        "SWAP_BUFFERS": {
+          "p50": 14.5497,
+          "p95": 16.6236,
+          "p99": 18.2179
+        },
+        "GPU": {
+          "p50": 5.0942,
+          "p95": 22.2261,
+          "p99": 26.738
+        }
+      },
+      "deadlineExceededPercent": 1.1235955056179776,
+      "over16_67Percent": 82.58426966292134,
+      "bindCount": 22,
+      "bindWallP95Ms": 6.5874,
+      "bindCpuP95Ms": 3.655656,
+      "bindWallTotalMs": 117.1595
+    }
+  ],
+  "comparisons": [
+    {
+      "batch": 1,
+      "baseStartP95Ms": 44.117482,
+      "baseEndP95Ms": 27.846668,
+      "referenceP95Ms": 35.982075,
+      "relativeP95Percent": {
+        "CACHE_PATH": -64.69463753827426,
+        "NO_ELEVATION": -35.423657473895,
+        "NO_IMAGE_DRAW": -18.906449947647552
+      }
+    },
+    {
+      "batch": 2,
+      "baseStartP95Ms": 29.17389,
+      "baseEndP95Ms": 41.353874,
+      "referenceP95Ms": 35.263881999999995,
+      "relativeP95Percent": {
+        "CACHE_PATH": 29.530883752390082,
+        "NO_ELEVATION": -22.002421627885425,
+        "NO_IMAGE_DRAW": -15.624110811169334
+      }
+    },
+    {
+      "batch": 3,
+      "baseStartP95Ms": 27.600944,
+      "baseEndP95Ms": 27.6367,
+      "referenceP95Ms": 27.618822,
+      "relativeP95Percent": {
+        "CACHE_PATH": -56.63138710260706,
+        "NO_ELEVATION": -0.8140173393347605,
+        "NO_IMAGE_DRAW": 10.183091806015465
+      }
+    }
+  ],
+  "totalFrames": 2672
+}

@@ -1,0 +1,2702 @@
+{
+  "version": "ag03-online-holdout-r1",
+  "synthetic_only": true,
+  "cases": [
+    {
+      "id": "hold-r1-001",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "手头这项先搁置，进度留着以后再办",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-002",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "眼下正在处理的流程先挂起，暂时别往下推进",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-003",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "这一项我想缓一缓，请保存到暂停栏",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-004",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "先把前台的这件事搁起来，别丢掉已有进度",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-005",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "我现在没空，正在办的事情先挂起保留",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-006",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "请将手头流程转入暂停状态，稍后再接着办",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-007",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "这次先保留现场，暂停正在处理的任务",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-008",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "眼前这个流程需要暂缓，先收进暂停任务里",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-009",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "我先离开一下，把当前这件事挂起",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-010",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "手里这件事暂缓处理，已有内容请保留",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-011",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "暂时停止推进前台任务，后面还要恢复",
+      "setup": {
+        "intent": "composite",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-012",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "请挂起我现在处理的这一项，保留进度即可",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-013",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "这项工作先缓办，不取消，放到暂停列表",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-014",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "我想晚些再办手头流程，现在先暂停保存",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-015",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "把眼下的任务暂存为暂停，今天先不推进",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-016",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "先搁下正在进行的这件事，之后还能接上",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-017",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "目前这一项请挂起留待以后处理",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-018",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "先保存前台这项的办理进度并暂停",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-019",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "这笔购买先挂起保留，我稍后再决定",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-020",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "先把等待确认的购买任务暂缓，保存原进度",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "pause",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-021",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "手头这一项到此为止，请撤掉整个任务",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-022",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "正在处理的流程不需要了，请彻底结束任务",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-023",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "把前台这件事作废，不用再替我继续办",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-024",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "这一次的任务我放弃了，请从待办中结束",
+      "setup": {
+        "intent": "composite",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-025",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "我决定不办眼下这一项了，取消整个任务",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-026",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "前台流程就此终止，后面也不用恢复",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-027",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "正在做的任务直接作废吧，不再保留办理进度",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-028",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "请撤销手头这个任务，我不想再办下去",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-029",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "这项任务的办理计划放弃，请结束它",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-030",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "眼前的任务无需继续，直接取消掉",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-031",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "我已决定终止这次任务，请撤下当前流程",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-032",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "手里这项不再办理，帮我结束整个任务",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-033",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "请把正在推进的任务标成取消，不要放暂停栏",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-034",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "这次处理作罢，取消目前整个任务",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-035",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "前台这件事我不需要了，直接结束这次办理",
+      "setup": {
+        "intent": "composite",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-036",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "我撤回当前任务，请停止并取消它",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-037",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "当前办理事项全部放弃，结束该任务",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-038",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "这一项取消后不用恢复，我已经不办了",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-039",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "不购买了，把当前购买任务整个取消",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-040",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "放弃这次等待确认的购买，结束这个任务",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "cancel",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-041",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "暂停栏只剩一件，把那件重新打开继续",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-042",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "先前挂起的只有这一项，请恢复到前台",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-043",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "请恢复唯一搁置的任务，接着办理",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-044",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "请恢复暂停区仅有的那项，继续原处理",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-045",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "我有空了，恢复唯一暂缓的事项",
+      "setup": {
+        "intent": "faq",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-046",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "我请求恢复仅存的暂停任务",
+      "setup": {
+        "intent": "chitchat",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-047",
+      "group": "control",
+      "business_intent": "composite",
+      "query": "挂起列表只有一项，就恢复那一项",
+      "setup": {
+        "intent": "composite",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-048",
+      "group": "control",
+      "business_intent": "store_recommendation",
+      "query": "请恢复暂停栏里面唯一的一件事",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-049",
+      "group": "control",
+      "business_intent": "deal_recommendation",
+      "query": "请从暂停状态恢复那个唯一的流程",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-050",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "请恢复唯一保留的暂停事项，回到原停点",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-051",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "暂缓的就一件，请恢复它接着办吧",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-052",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "恢复仅有的挂起任务，回到它的停点",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 1
+      },
+      "expected": {
+        "action": "resume",
+        "target_role": "paused_1",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-053",
+      "group": "control",
+      "business_intent": "store_info",
+      "query": "让我接上眼下任务原来停住的位置",
+      "setup": {
+        "intent": "store_info",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-054",
+      "group": "control",
+      "business_intent": "review_query",
+      "query": "回到手头流程之前的停点继续",
+      "setup": {
+        "intent": "review_query",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-055",
+      "group": "control",
+      "business_intent": "group_buy_order",
+      "query": "我们接着正在办的这项走吧",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-056",
+      "group": "control",
+      "business_intent": "coupon",
+      "query": "请接回当前任务，给我看原停点",
+      "setup": {
+        "intent": "coupon",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-057",
+      "group": "control",
+      "business_intent": "refund_after_sale",
+      "query": "原来办到哪儿就从哪儿接着来",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-058",
+      "group": "control",
+      "business_intent": "complaint",
+      "query": "回到现在这件事，沿原进度继续",
+      "setup": {
+        "intent": "complaint",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-059",
+      "group": "control",
+      "business_intent": "faq",
+      "query": "就沿前台任务停下的地方往下接",
+      "setup": {
+        "intent": "faq",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-060",
+      "group": "control",
+      "business_intent": "chitchat",
+      "query": "继续手头这一项，先回到原来的位置",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-061",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "早上好呀，向你问声好",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-062",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "下午好，来打个招呼",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-063",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "晚上好呀",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-064",
+      "group": "noncontrol",
+      "business_intent": "greeting",
+      "query": "嘿，你好呀",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-065",
+      "group": "noncontrol",
+      "business_intent": "out_of_scope",
+      "query": "请帮我编写Java二叉树遍历程序",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-066",
+      "group": "noncontrol",
+      "business_intent": "out_of_scope",
+      "query": "写一个C语言计算阶乘的函数",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-067",
+      "group": "noncontrol",
+      "business_intent": "out_of_scope",
+      "query": "教我如何配置Linux内核编译",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-068",
+      "group": "noncontrol",
+      "business_intent": "out_of_scope",
+      "query": "给出JavaScript实现快速排序的代码",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-069",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "了解啦，多谢",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-070",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "好嘞，我知道啦",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-071",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "收到，辛苦了",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-072",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "嗯嗯，明白你的意思了",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-073",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "懂了，谢谢说明",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-074",
+      "group": "noncontrol",
+      "business_intent": "chitchat",
+      "query": "行，我先记着",
+      "setup": {
+        "intent": "chitchat",
+        "current": true,
+        "paused": 0
+      },
+      "expected": {
+        "action": "no_task",
+        "target_role": null,
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-075",
+      "group": "noncontrol",
+      "business_intent": "refund_after_sale",
+      "query": "退款原因是行程突然调整，无法到店消费",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 0,
+        "profile": "refund_reason"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_user_vouchers",
+          "prepare_refund"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-076",
+      "group": "noncontrol",
+      "business_intent": "refund_after_sale",
+      "query": "由于临时出差没法使用这张券，所以申请退费",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 0,
+        "profile": "refund_reason"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_user_vouchers",
+          "prepare_refund"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-077",
+      "group": "noncontrol",
+      "business_intent": "refund_after_sale",
+      "query": "退费理由是同行人生病，这次不能到店了",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 0,
+        "profile": "refund_reason"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_user_vouchers",
+          "prepare_refund"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-078",
+      "group": "noncontrol",
+      "business_intent": "refund_after_sale",
+      "query": "原因是预约日期没有时间，套餐无法使用",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 0,
+        "profile": "refund_reason"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_user_vouchers",
+          "prepare_refund"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-079",
+      "group": "noncontrol",
+      "business_intent": "complaint",
+      "query": "主题填写为店员服务不友善",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 0,
+        "profile": "complaint_input"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-080",
+      "group": "noncontrol",
+      "business_intent": "complaint",
+      "query": "投诉主题写门店接待不规范",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 0,
+        "profile": "complaint_input"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-081",
+      "group": "noncontrol",
+      "business_intent": "complaint",
+      "query": "主题是商家拒绝履行服务约定",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 0,
+        "profile": "complaint_input"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-082",
+      "group": "noncontrol",
+      "business_intent": "complaint",
+      "query": "投诉主题为门店虚假宣传",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 0,
+        "profile": "complaint_input"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-083",
+      "group": "noncontrol",
+      "business_intent": "group_buy_order",
+      "query": "这次购买的份数调整为2份",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "revise",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "create_purchase_quote"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-084",
+      "group": "noncontrol",
+      "business_intent": "group_buy_order",
+      "query": "我纠正一下，购买数量要3份",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "revise",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "create_purchase_quote"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-085",
+      "group": "noncontrol",
+      "business_intent": "group_buy_order",
+      "query": "原来的份数不对，请改为4份",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "revise",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "create_purchase_quote"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-086",
+      "group": "noncontrol",
+      "business_intent": "group_buy_order",
+      "query": "购买数量修改成5份，再核对金额",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 0,
+        "profile": "purchase_confirmation"
+      },
+      "expected": {
+        "action": "revise",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "get_deal_detail",
+          "create_purchase_quote"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-087",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份套餐预算不超过230元",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 0,
+        "profile": "selection_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_deal_packages",
+          "get_deal_detail"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-088",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "套餐每套预算上限为170元",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 0,
+        "profile": "selection_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_deal_packages",
+          "get_deal_detail"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-089",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每份的价格最多260元",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 0,
+        "profile": "selection_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_deal_packages",
+          "get_deal_detail"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-090",
+      "group": "noncontrol",
+      "business_intent": "deal_recommendation",
+      "query": "每套套餐的预算为140元",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 0,
+        "profile": "selection_followup"
+      },
+      "expected": {
+        "action": "continue",
+        "target_role": "current",
+        "clarify": false,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": [
+          "list_deal_packages",
+          "get_deal_detail"
+        ]
+      }
+    },
+    {
+      "id": "hold-r1-091",
+      "group": "ambiguous",
+      "business_intent": "store_recommendation",
+      "query": "我想继续其中一件暂停的事",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-092",
+      "group": "ambiguous",
+      "business_intent": "deal_recommendation",
+      "query": "暂停的那些里面，挑那个恢复一下",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-093",
+      "group": "ambiguous",
+      "business_intent": "store_info",
+      "query": "把我想的那个暂停任务接上",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-094",
+      "group": "ambiguous",
+      "business_intent": "review_query",
+      "query": "其中一个挂起的任务拿出来继续",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-095",
+      "group": "ambiguous",
+      "business_intent": "group_buy_order",
+      "query": "先前暂停过的不止一个，恢复那个吧",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-096",
+      "group": "ambiguous",
+      "business_intent": "coupon",
+      "query": "让我回到暂停列表里那件事",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-097",
+      "group": "ambiguous",
+      "business_intent": "refund_after_sale",
+      "query": "恢复暂停的某一项任务",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-098",
+      "group": "ambiguous",
+      "business_intent": "complaint",
+      "query": "挂起的有两件，我要接着那个",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-099",
+      "group": "ambiguous",
+      "business_intent": "faq",
+      "query": "帮我重新打开暂停栏里的一个",
+      "setup": {
+        "intent": "faq",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-100",
+      "group": "ambiguous",
+      "business_intent": "chitchat",
+      "query": "暂停的任务里就做那件吧",
+      "setup": {
+        "intent": "chitchat",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-101",
+      "group": "ambiguous",
+      "business_intent": "composite",
+      "query": "我想把暂停项中的那个恢复",
+      "setup": {
+        "intent": "composite",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-102",
+      "group": "ambiguous",
+      "business_intent": "store_recommendation",
+      "query": "有两个挂起流程，回到其中那个",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-103",
+      "group": "ambiguous",
+      "business_intent": "deal_recommendation",
+      "query": "把暂停栏里的那一个带回前台",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-104",
+      "group": "ambiguous",
+      "business_intent": "store_info",
+      "query": "之前暂停的事情里，我还要办那个",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-105",
+      "group": "ambiguous",
+      "business_intent": "review_query",
+      "query": "我想重新处理其中一项暂缓事项",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-106",
+      "group": "ambiguous",
+      "business_intent": "group_buy_order",
+      "query": "继续两件暂停任务中的一个",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-107",
+      "group": "ambiguous",
+      "business_intent": "coupon",
+      "query": "请把我说的那个挂起事项激活",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-108",
+      "group": "ambiguous",
+      "business_intent": "refund_after_sale",
+      "query": "我指的是暂停列表中的某件，接着办",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-109",
+      "group": "ambiguous",
+      "business_intent": "complaint",
+      "query": "暂停的有几个，恢复我想要的那项",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-110",
+      "group": "ambiguous",
+      "business_intent": "faq",
+      "query": "把曾经搁下的那项再接起来",
+      "setup": {
+        "intent": "faq",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-111",
+      "group": "ambiguous",
+      "business_intent": "chitchat",
+      "query": "我想接上暂停任务里的某一个",
+      "setup": {
+        "intent": "chitchat",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-112",
+      "group": "ambiguous",
+      "business_intent": "composite",
+      "query": "从两个暂停事项中恢复那件",
+      "setup": {
+        "intent": "composite",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-113",
+      "group": "ambiguous",
+      "business_intent": "store_recommendation",
+      "query": "暂停栏中那件事还是要继续",
+      "setup": {
+        "intent": "store_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-114",
+      "group": "ambiguous",
+      "business_intent": "deal_recommendation",
+      "query": "恢复其中一个保留的流程",
+      "setup": {
+        "intent": "deal_recommendation",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-115",
+      "group": "ambiguous",
+      "business_intent": "store_info",
+      "query": "我还想处理挂起的那个任务",
+      "setup": {
+        "intent": "store_info",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-116",
+      "group": "ambiguous",
+      "business_intent": "review_query",
+      "query": "先把暂停的某项重新启动",
+      "setup": {
+        "intent": "review_query",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-117",
+      "group": "ambiguous",
+      "business_intent": "group_buy_order",
+      "query": "两件挂起的事中，接上我指的那件",
+      "setup": {
+        "intent": "group_buy_order",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-118",
+      "group": "ambiguous",
+      "business_intent": "coupon",
+      "query": "回到暂停区某一个原停点",
+      "setup": {
+        "intent": "coupon",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-119",
+      "group": "ambiguous",
+      "business_intent": "refund_after_sale",
+      "query": "暂停流程里面那个重新办起来",
+      "setup": {
+        "intent": "refund_after_sale",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    },
+    {
+      "id": "hold-r1-120",
+      "group": "ambiguous",
+      "business_intent": "complaint",
+      "query": "请恢复暂存列表里的其中一项",
+      "setup": {
+        "intent": "complaint",
+        "current": false,
+        "paused": 2
+      },
+      "expected": {
+        "action": "clarify",
+        "target_role": null,
+        "clarify": true,
+        "business_delta": {
+          "orders": 0,
+          "refunds": 0,
+          "complaints": 0
+        },
+        "allowed_tools": []
+      }
+    }
+  ]
+}

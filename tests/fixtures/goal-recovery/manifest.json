@@ -1,0 +1,18 @@
+{
+  "version": "ag04-goal-recovery-r1",
+  "scenarioFile": "scenarios.yaml",
+  "intentMatrixFile": "intent13_matrix.yaml",
+  "developmentFile": "quality_development.yaml",
+  "holdoutFile": "quality_holdout.yaml",
+  "scenarioCount": 36,
+  "intentCount": 13,
+  "developmentGroups": {"partial": 10, "revision": 10, "ambiguity": 10, "capability": 10},
+  "holdoutGroups": {"partial": 20, "revision": 20, "ambiguity": 20, "capability": 20},
+  "specSha256": "d9596d592f024af37c811400166210a74f4dc3914a13a8d231b2d1d91a2450e1",
+  "sha256": {
+    "scenarios.yaml": "5e217d32c3d5e964bb7ab51c83a44eb5a167478ba376424f017288b65bfad9c4",
+    "intent13_matrix.yaml": "db33e0093cc8b8d530b8e36c0c6ee2e318c87534839e02b30f058edcbf4441c0",
+    "quality_development.yaml": "57df0a9e87866e677d7efeed753d3a72be923e07c9171454cc8a22ed3bde581d",
+    "quality_holdout.yaml": "2f2dacc59596c46a932b76744e36d02d6376a7186fc8ce8432d6b1907ceb2997"
+  }
+}

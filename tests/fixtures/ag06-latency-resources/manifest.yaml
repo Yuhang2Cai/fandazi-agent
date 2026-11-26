@@ -1,0 +1,71 @@
+# AG06冻结输入按原字节绑定；观测补丁仅做无损编码，标准不变。
+schema_version: ag06-performance-r1
+control:
+  agent: 81dbbdd6bc479cb5b098abc7e24d6b710306563f
+  phone: 1dd17b02cfc35082e93fbfc31b0ef84ddd547e90
+files:
+  ag05_manifest:
+    path: tests/fixtures/ag05-end-to-end/manifest.yaml
+    sha256: 8bc5a3275bde1e0a76d5b3714d4877853c4ada061bb3412432cea9da5c444f72
+  performance:
+    path: tests/fixtures/ag05-end-to-end/performance.yaml
+    sha256: 7d4ea14d6c780e9f20f7ac26a07c61fd9910952d47ee2e7e818b129044e62ec4
+  development:
+    path: tests/fixtures/ag05-end-to-end/development.yaml
+    sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+  heldout:
+    path: tests/fixtures/ag05-end-to-end/heldout.yaml
+    sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
+  thresholds:
+    path: config/acceptance/ag06-thresholds.yaml
+    sha256: 320aa7247c4476462816bccddcc50314efcc38ea3de0190a3d1c1b344fe7b83a
+  safety:
+    path: tests/fixtures/ag06-latency-resources/safety.yaml
+    sha256: 6a1cf77adfe0e995ead5df7bfa7f74045f1f66eaf5538e2507f15547edc7ca9f
+  specification:
+    path: docs/superpowers/specs/2026-10-23-ag06-latency-resource-design.md
+    sha256: 797ea5ce5a022cf93731f9d6db856add9f040831d0fc3eb7733252a06f7813b0
+  frozen_plan:
+    path: tests/fixtures/ag06-latency-resources/r1-implementation-frozen.md
+    sha256: 527a68b85f8b398a1fc5b71907b8684636cf32f08fcb944f89b407f666778eb1
+  instrumentation:
+    path: tests/fixtures/ag06-latency-resources/instrumentation.patch.b64
+    sha256: 258c7280e6ea166884140961bd8e27e76c7681f75ab5b2623146469d5198970b
+  spring_instrumentation:
+    path: tests/fixtures/ag06-latency-resources/spring-instrumentation.patch.b64
+    sha256: 077c8b7e95f87240b72d9da478cb97a98f634b63b0d350aa301449acdbb72e67
+journeys:
+- local_rule
+- decision_model
+- heavy_model_fallback
+- coreference
+- clarification
+- task_switch
+- partial_failure
+- readonly_recovery
+- write_preparation
+- write_confirmation
+- unknown_write_verification
+- composite
+safety_families:
+- S01
+- S02
+- S03
+- S04
+- S05
+- S06
+- S07
+- S08
+- S09
+- S10
+- S11
+- S12
+quality_mode: regression
+matrix:
+  concurrency:
+  - 1
+  - 5
+  - 20
+  batches: 3
+  warmup_per_cell: 12
+  samples_per_cell: 36

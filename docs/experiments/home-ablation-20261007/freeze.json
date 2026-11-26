@@ -1,0 +1,10 @@
+{
+  "baseCommit": "fa69cdade4f6c93550f12e87eabafd20762a5049",
+  "branch": "codex/recyclerview-performance-20261007",
+  "mainRefs": "refs/heads/master 878c109e90e7b0490198d0f84c569b7cd1a30368",
+  "frozenFiles": 500,
+  "manifestSha256": "954ddf1b3ae938fcb28cff0c06c0a9e7809462b91278be6d72cbdf800ef12dc7",
+  "planSha256": "895743a32e84565604b68ee5458d6113664bc1237bf64ee314615cc29361e49d",
+  "probeSha256": "d75265140aee8cbd17464da6f10ea65a7400fd7e1b48520db74e9da523f9fcbe",
+  "testSha256": "eec2dddd308897566c89c603c238541177fb1369629e0ac434fe1aff25ffe858"
+}

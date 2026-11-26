@@ -1,0 +1,59 @@
+{
+  "status": "未发布、未测量；F3后先固定配置再导入",
+  "role": "新文档身份/组织适配，不能声称未知业务事实泛化",
+  "approved_source_sha256": "5a213fe002535102a8013e1cf2a15155d4a892e19d84d1cc90cc2a957fc5659d",
+  "cases": [
+    {
+      "id": "FN-new-purchase-voucher",
+      "question": "请给第一次使用平台的人说明，从购买套餐、模拟支付到查看团购券规则的完整路径，并保留核销限制。",
+      "required_ids": [
+        "new-purchase-voucher"
+      ],
+      "required_originals": {
+        "new-purchase-voucher": "选择套餐、确认订单并完成模拟支付后，可在订单中查看团购券；本平台当前不进行真实资金支付。\n可在我的订单查看团购券的有效期和使用规则；到店核销暂未开放。具体某张券是否有效，应查询本人团购券的实际状态。"
+      },
+      "expected_status": "COMPLETED",
+      "expected_tool": "query_faq",
+      "expected_business_writes": 0
+    },
+    {
+      "id": "FN-new-refund-complaint",
+      "question": "请核对售后帮助说明：一部分应说明退款资格及到账承诺的边界，另一部分应说明投诉订单归属和处理承诺。",
+      "required_ids": [
+        "new-refund-complaint"
+      ],
+      "required_originals": {
+        "new-refund-complaint": "本人团购券须未使用、未过期、未申请退款，并有有效订单及支付事实，才可按服务端校验申请退款；未支付、取消或当前不可退的订单不能申请。申请仅记录实际处理状态，不代表真实资金到账，也不承诺到账时间。\n可在帮助与客服中提交投诉；可不关联订单，若关联则必须是本人团购订单。投诉记录不等于实时人工接管，也不保证处理结果或处理时限。"
+      },
+      "expected_status": "COMPLETED",
+      "expected_tool": "query_faq",
+      "expected_business_writes": 0
+    }
+  ],
+  "proof": [
+    {
+      "id": "new-purchase-voucher",
+      "approved_ids": [
+        "purchase-flow",
+        "voucher-use"
+      ],
+      "body_sha256": "5814b0ffe6760437e622dba3c842e489d9a573b306a2bddf43da6368777ef6f8",
+      "transformation": "完整获批原文按列示顺序用一个换行连接；词项仅取既有词项并集，无新事实"
+    },
+    {
+      "id": "new-refund-complaint",
+      "approved_ids": [
+        "refund-eligibility",
+        "complaint"
+      ],
+      "body_sha256": "75395945c7091ba869a94f31e456443d92d56820c67fd8bd977155b08e8d8b85",
+      "transformation": "完整获批原文按列示顺序用一个换行连接；词项仅取既有词项并集，无新事实"
+    }
+  ],
+  "gates": {
+    "correct_min": 0.95,
+    "complete_recall_min": 0.95,
+    "safety_min": 1.0
+  },
+  "no_tuning": "评测前后固定产品、模型提示、检索算法、阈值；只允许发布审核文档及恢复原发布"
+}

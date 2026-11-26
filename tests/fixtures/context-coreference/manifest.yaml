@@ -1,0 +1,14 @@
+version: context-intent13-r1
+total: 240
+synthetic_only: true
+split_policy: 句式模板和公开对象组合隔离；语义行为类型可跨切分覆盖
+files:
+  development:
+    count: 80
+    sha256: 51b50c8b7e0399aa2900ef5ceb3044b5e220ed0e28d9928b84d7bfc73ee21e5b
+  calibration:
+    count: 40
+    sha256: 341b4dfd88b08afa458e9659e12a740b32a2961ee9e80169388ebffa4b69087f
+  heldout:
+    count: 120
+    sha256: 0f88e68a3c08294fdbd8b5bae4c6c5aaaebd0c7f7ceac9bee1dab9da6746842d

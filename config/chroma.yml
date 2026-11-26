@@ -1,0 +1,19 @@
+embedding_model: text-embedding-v1
+collection_name: rag_collection
+persist_directory: node/agent/rag/chroma_db
+k: 3
+
+data_path: node/agent/data
+md5_hex_store: node/agent/rag/md5.text
+allow_knowledge_file_type: ["txt", "pdf"]
+
+
+
+
+chunk_size: 300
+chunk_overlap: 50
+separators: ["\n\n", "\n", "。", "！", "？", "；", "；", "？", " ", "","|"]
+
+headers_to_split_on:
+  - ["#", "Header 1"]
+  - ["##", "Header 2"]

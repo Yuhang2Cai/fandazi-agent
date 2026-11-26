@@ -1,0 +1,11 @@
+version: context-quality-v6
+frozen_at: '2026-10-11T07:41:05.527028+00:00'
+synthetic_only: true
+purpose: v5传输失败后新一轮冻结；保留历史失败且不外推生产98%保证
+files:
+  calibration:
+    count: 40
+    sha256: 40587bf03b8709cfad7a870ee9bae329f3d471d57d092490ff7fd738a6c94ff7
+  heldout:
+    count: 120
+    sha256: 6908cdc2cc88d5fa23727abe1f4947cde971f862972a8e18af34b0a76637a175

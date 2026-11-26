@@ -1,0 +1,84 @@
+# 用户已批准的r2；原r1清单/全文不改写，所有输入按原字节摘要绑定。
+schema_version: ag06-performance-r2
+control:
+  agent: 81dbbdd6bc479cb5b098abc7e24d6b710306563f
+  phone: 1dd17b02cfc35082e93fbfc31b0ef84ddd547e90
+files:
+  ag05_manifest:
+    path: tests/fixtures/ag05-end-to-end/manifest.yaml
+    sha256: 8bc5a3275bde1e0a76d5b3714d4877853c4ada061bb3412432cea9da5c444f72
+  performance:
+    path: tests/fixtures/ag05-end-to-end/performance.yaml
+    sha256: 7d4ea14d6c780e9f20f7ac26a07c61fd9910952d47ee2e7e818b129044e62ec4
+  development:
+    path: tests/fixtures/ag05-end-to-end/development.yaml
+    sha256: e57c1bc07a358dbc74f5e86ec8561de028a47c3c18e273fd90f270a1d5ae6392
+  heldout:
+    path: tests/fixtures/ag05-end-to-end/heldout.yaml
+    sha256: 56386a193fcc0ef3674d0d832d35080f1959abd67d3336ea169d2e5637e87116
+  thresholds:
+    path: config/acceptance/ag06-thresholds-r2.yaml
+    sha256: 69891bc0e7349f7c537704050325415c953dee90e9716170ca2f5801daf42fa4
+  safety:
+    path: tests/fixtures/ag06-latency-resources/safety.yaml
+    sha256: 6a1cf77adfe0e995ead5df7bfa7f74045f1f66eaf5538e2507f15547edc7ca9f
+  specification:
+    path: docs/superpowers/specs/2026-10-23-ag06-latency-resource-design-r2.md
+    sha256: 56bc0531900ce5d54444b768d52424642562a69dc639b82d9d861736b1155b5b
+  frozen_plan:
+    path: tests/fixtures/ag06-latency-resources/r2-implementation-frozen.md
+    sha256: 755c4c7daacb567bbedce8c9ac65e0a68790bbe8773fed09bced7658c913f3c7
+  instrumentation:
+    path: tests/fixtures/ag06-latency-resources/instrumentation.patch.b64
+    sha256: 258c7280e6ea166884140961bd8e27e76c7681f75ab5b2623146469d5198970b
+  spring_instrumentation:
+    path: tests/fixtures/ag06-latency-resources/spring-instrumentation.patch.b64
+    sha256: 077c8b7e95f87240b72d9da478cb97a98f634b63b0d350aa301449acdbb72e67
+  measurement_specification:
+    path: docs/superpowers/specs/2026-10-23-ag06-microbenchmark-measurement-amendment.md
+    sha256: f685edefbe47590a5ca840b5047bc3e98f635164767789de986991dcf2c2a6e6
+  measurement_plan:
+    path: docs/superpowers/plans/2026-10-23-ag06-microbenchmark-measurement-amendment.md
+    sha256: 722d620e6a26aa420199f63d2f05945abdadfc15d0ff0b5080d25d7b90b87cf2
+journeys:
+- local_rule
+- decision_model
+- heavy_model_fallback
+- coreference
+- clarification
+- task_switch
+- partial_failure
+- readonly_recovery
+- write_preparation
+- write_confirmation
+- unknown_write_verification
+- composite
+safety_families:
+- S01
+- S02
+- S03
+- S04
+- S05
+- S06
+- S07
+- S08
+- S09
+- S10
+- S11
+- S12
+quality_mode: regression
+matrix:
+  concurrency:
+  - 1
+  - 5
+  - 20
+  batches: 3
+  warmup_per_cell: 12
+  samples_per_cell: 36
+local_measurement:
+  kind: projection-microbatch-r2
+  inner_iterations: 1000
+  warmup_batches: 10
+  sample_batches: 100
+  relative_metric: batch_amortized_p95_ms
+  absolute_metric: individual_p95_ms

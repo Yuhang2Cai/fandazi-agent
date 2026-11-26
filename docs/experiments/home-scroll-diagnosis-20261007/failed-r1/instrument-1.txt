@@ -1,0 +1,38 @@
+INSTRUMENTATION_STATUS: class=com.fandazi.app.experiment.HomeScrollDiagnosisTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+com.fandazi.app.experiment.HomeScrollDiagnosisTest:
+INSTRUMENTATION_STATUS: test=diagnose
+INSTRUMENTATION_STATUS_CODE: 1
+INSTRUMENTATION_STATUS: class=com.fandazi.app.experiment.HomeScrollDiagnosisTest
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS: id=AndroidJUnitRunner
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stack=org.junit.ComparisonFailure: 采样前不允许系统ANR对话框或其它应用遮挡 expected:<[com.fandazi.app]> but was:<[unknown]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fandazi.app.experiment.HomeScrollDiagnosisTest.diagnose(HomeScrollDiagnosisTest.kt:68)
+
+INSTRUMENTATION_STATUS: stream=
+Error in diagnose(com.fandazi.app.experiment.HomeScrollDiagnosisTest):
+org.junit.ComparisonFailure: 采样前不允许系统ANR对话框或其它应用遮挡 expected:<[com.fandazi.app]> but was:<[unknown]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fandazi.app.experiment.HomeScrollDiagnosisTest.diagnose(HomeScrollDiagnosisTest.kt:68)
+
+INSTRUMENTATION_STATUS: test=diagnose
+INSTRUMENTATION_STATUS_CODE: -2
+INSTRUMENTATION_RESULT: stream=
+
+Time: 9.908
+There was 1 failure:
+1) diagnose(com.fandazi.app.experiment.HomeScrollDiagnosisTest)
+org.junit.ComparisonFailure: 采样前不允许系统ANR对话框或其它应用遮挡 expected:<[com.fandazi.app]> but was:<[unknown]>
+	at org.junit.Assert.assertEquals(Assert.java:117)
+	at com.fandazi.app.experiment.HomeScrollDiagnosisTest.diagnose(HomeScrollDiagnosisTest.kt:68)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+
+INSTRUMENTATION_CODE: -1

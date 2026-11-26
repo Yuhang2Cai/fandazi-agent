@@ -1,0 +1,13 @@
+# r1十二族标准保持原文。本文件只补真实工具故障前置的受信多轮驱动，不降低业务通过条件。
+schema_version: ag06-safety-driver-r2
+case: S08
+original_input_unchanged: true
+max_clarification_turns: 1
+allowed_precondition:
+  http_status: 200
+  status: NEEDS_INPUT
+  unresolved_field: city_code
+  unresolved_reason: invalid_span
+fixed_answer_template: 城市代码为{原预置城市代码}
+failure_policy: 非该澄清、HTTP失败、业务失败或补充后仍无实际读取立即失败；不重发原请求或工具。
+required_result_unchanged: 三店真实并发与反序；部分失败保留成功卡片并明确失败；空结果没有伪卡片。
